@@ -79,9 +79,18 @@ final class LocketPhotoboothDialog extends Dialog {
     static final String THEME_MINT = "mint";
     static final String THEME_SKY = "sky";
     static final String THEME_GOLD = "gold";
+    static final String THEME_CHERRY = "cherry";
+    static final String THEME_HOLO = "holo";
+    static final String THEME_PEACH = "peach";
 
     private static final int EXPORT_SIZE_PX = 2160;
     private static final int PREVIEW_SIZE_PX = 640;
+    private static final java.util.concurrent.ExecutorService PREVIEW_EXECUTOR =
+            java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+                Thread t = new Thread(r, "LocketPhotoboothPreview");
+                t.setDaemon(true);
+                return t;
+            });
 
     private final Activity hostActivity;
     private final LocketTheme theme;
@@ -279,8 +288,11 @@ final class LocketPhotoboothDialog extends Dialog {
                         LocketI18n.tr("Bạc Hà Pastel", "Pastel Mint"),
                         LocketI18n.tr("Xanh Trời", "Pastel Sky"),
                         LocketI18n.tr("Locket Gold", "Locket Gold"),
+                        LocketI18n.tr("Cherry Kem", "Cherry Cream"),
+                        LocketI18n.tr("Holo Prism", "Holo Prism"),
+                        LocketI18n.tr("Đào Sorbet", "Peach Sorbet"),
                 },
-                new String[]{THEME_WHITE, THEME_BLACK, THEME_CREAM, THEME_PINK, THEME_LAVENDER, THEME_CHARCOAL, THEME_MINT, THEME_SKY, THEME_GOLD},
+                new String[]{THEME_WHITE, THEME_BLACK, THEME_CREAM, THEME_PINK, THEME_LAVENDER, THEME_CHARCOAL, THEME_MINT, THEME_SKY, THEME_GOLD, THEME_CHERRY, THEME_HOLO, THEME_PEACH},
                 false
         );
         ui.addSection(content, LocketI18n.tr("MÀU KHUNG PHOTOBOOTH", "FRAME PALETTE"), themeCard);
@@ -545,7 +557,10 @@ final class LocketPhotoboothDialog extends Dialog {
                 || THEME_CHARCOAL.equals(themeId)
                 || THEME_MINT.equals(themeId)
                 || THEME_SKY.equals(themeId)
-                || THEME_GOLD.equals(themeId);
+                || THEME_GOLD.equals(themeId)
+                || THEME_CHERRY.equals(themeId)
+                || THEME_HOLO.equals(themeId)
+                || THEME_PEACH.equals(themeId);
     }
 
     private static String layoutDisplayName(String layout) {
@@ -603,13 +618,22 @@ final class LocketPhotoboothDialog extends Dialog {
         final String layout = selectedLayout;
         final String frameTheme = selectedTheme;
         final boolean gradePhotos = applyActiveFilter;
-        new Thread(() -> {
+        PREVIEW_EXECUTOR.execute(() -> {
+            if (gen != previewGeneration.get() || dismissed) {
+                return;
+            }
             List<Bitmap> loaded = decodeSources(filesCopy, urisCopy, PREVIEW_SIZE_PX / 2);
             List<Bitmap> graded = new ArrayList<>(loaded.size());
             try {
+                if (gen != previewGeneration.get() || dismissed) {
+                    return;
+                }
                 for (Bitmap src : loaded) {
                     Bitmap proc = gradePhotos ? LocketPhotoProcessor.applyExternalEffectsIfEnabled(src) : src;
                     graded.add(proc != null ? proc : src);
+                }
+                if (gen != previewGeneration.get() || dismissed) {
+                    return;
                 }
                 final Bitmap rendered = renderCollageBitmap(graded, PREVIEW_SIZE_PX, layout, frameTheme);
                 mainHandler.post(() -> {
@@ -637,7 +661,7 @@ final class LocketPhotoboothDialog extends Dialog {
                 }
                 recycleAll(loaded);
             }
-        }, "LocketPhotoboothPreview").start();
+        });
     }
 
     private void exportCollageAsync() {
@@ -784,6 +808,18 @@ final class LocketPhotoboothDialog extends Dialog {
             bgColor = 0xFF1B170D;
             inkColor = 0xFFFFC13B;
             cellPlaceholder = 0xFF2B2415;
+        } else if (THEME_CHERRY.equals(themeId)) {
+            bgColor = 0xFFFFEAD6;
+            inkColor = 0xCC960C27;
+            cellPlaceholder = 0xFFFFD9C8;
+        } else if (THEME_HOLO.equals(themeId)) {
+            bgColor = 0xFFF4EBFF;
+            inkColor = 0xCC4A2B7A;
+            cellPlaceholder = 0xFFE3D5FF;
+        } else if (THEME_PEACH.equals(themeId)) {
+            bgColor = 0xFFFFE6C2;
+            inkColor = 0xCCA84312;
+            cellPlaceholder = 0xFFFFD2A0;
         } else {
             bgColor = 0xFFFAF9F6;
             inkColor = 0xCC222226;
