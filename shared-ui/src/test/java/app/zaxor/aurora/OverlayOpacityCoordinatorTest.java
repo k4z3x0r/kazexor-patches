@@ -145,4 +145,53 @@ public class OverlayOpacityCoordinatorTest {
             OverlayOpacityCoordinator.remove(c);
         }
     }
+
+    @Test public void touchableTransitionRestoresProvenRawHostOpacity() {
+        OverlayOpacityCoordinator.Updater update = (view, lp, alpha) -> { lp.alpha = alpha; return true; };
+        for (float original : new float[]{1f, .65f, .25f, 0f}) {
+            View view = new View(null);
+            WindowManager.LayoutParams lp = params(Math.min(original, .8f));
+            try {
+                // The runtime wrapper forwards alpha captured BEFORE its individual-window cap.
+                OverlayOpacityCoordinator.sanitize(view, lp, true, .8f, 35, update, original, false);
+                float rawAtTransition = lp.alpha;
+                OverlayOpacityCoordinator.sanitize(view, lp, false, .8f, 35, update,
+                        rawAtTransition, true);
+                assertEquals(original, lp.alpha, 0f);
+            } finally {
+                OverlayOpacityCoordinator.remove(view);
+            }
+        }
+    }
+
+    @Test public void hostAlphaChangeWinsOverSavedPassthroughOpacity() {
+        View view = new View(null);
+        WindowManager.LayoutParams lp = params(.8f);
+        OverlayOpacityCoordinator.Updater update = (v, p, alpha) -> { p.alpha = alpha; return true; };
+        try {
+            OverlayOpacityCoordinator.sanitize(view, lp, true, .8f, 35, update, 1f, false);
+            lp.alpha = .4f; // Host fade animation, not a previously applied patch value.
+            assertEquals(.4f, OverlayOpacityCoordinator.requestedAlpha(view, lp), 0f);
+            OverlayOpacityCoordinator.sanitize(view, lp, false, .8f, 35, update, .4f, true);
+            assertEquals(.4f, lp.alpha, 0f);
+        } finally {
+            OverlayOpacityCoordinator.remove(view);
+        }
+    }
+
+    @Test public void hiddenAndEmptyProxyTransitionsNeverRestoreVisibleAlpha() {
+        View view = new View(null);
+        WindowManager.LayoutParams lp = params(.8f);
+        OverlayOpacityCoordinator.Updater update = (v, p, alpha) -> { p.alpha = alpha; return true; };
+        try {
+            OverlayOpacityCoordinator.sanitize(view, lp, true, .8f, 35, update, 1f, false);
+            float rawBeforeHide = lp.alpha;
+            assertEquals(1f, OverlayOpacityCoordinator.requestedAlpha(view, lp), 0f);
+            lp.alpha = 0f; // Host adapter deliberately hides this window or empty touch proxy.
+            OverlayOpacityCoordinator.sanitize(view, lp, false, .8f, 35, update, rawBeforeHide, false);
+            assertEquals(0f, lp.alpha, 0f);
+        } finally {
+            OverlayOpacityCoordinator.remove(view);
+        }
+    }
 }

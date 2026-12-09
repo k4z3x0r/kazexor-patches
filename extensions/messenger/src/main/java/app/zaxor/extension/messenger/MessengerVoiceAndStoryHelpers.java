@@ -791,8 +791,9 @@ public final class MessengerVoiceAndStoryHelpers {
                 }
             } catch (Throwable ignored) {}
         }
+        float rawHostAlpha = lp.alpha;
         int[] fwh = { lp.flags, lp.width, lp.height };
-        float[] alphaArr = { lp.alpha };
+        float[] alphaArr = { app.zaxor.aurora.OverlayOpacityCoordinator.requestedAlpha(view, lp) };
         applyChatHeadSanitization(
                 view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isEmptyProxy, fwh, alphaArr);
         lp.flags = fwh[0];
@@ -800,7 +801,8 @@ public final class MessengerVoiceAndStoryHelpers {
         lp.height = fwh[2];
         lp.alpha = alphaArr[0];
         app.zaxor.aurora.OverlayOpacityCoordinator.sanitize(view, lp,
-                isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0, maxOpacity);
+                isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0, maxOpacity,
+                rawHostAlpha, isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) == 0);
         if (Build.VERSION.SDK_INT >= 30) {
             Api30CutoutHelper.upgradeShortEdgesToAlways(lp);
         }

@@ -17,11 +17,13 @@ public final class OverlayOpacityCoordinator {
         final float requestedAlpha;
         final float maximum;
         float appliedAlpha;
+        float patchAlpha;
 
         State(WindowManager.LayoutParams lp, float requested, float maximum) {
             params = lp;
             requestedAlpha = requested;
             appliedAlpha = lp.alpha;
+            patchAlpha = lp.alpha;
             this.maximum = maximum;
         }
     }
@@ -51,20 +53,34 @@ public final class OverlayOpacityCoordinator {
         sanitize(view, params, passthrough, maximum, Build.VERSION.SDK_INT, FRAMEWORK_UPDATER);
     }
 
-    static synchronized void sanitize(View view, WindowManager.LayoutParams params,
+    public static void sanitize(View view, WindowManager.LayoutParams params,
+            boolean passthrough, float maximum, float rawHostAlpha, boolean restoreTouchableAlpha) {
+        sanitize(view, params, passthrough, maximum, Build.VERSION.SDK_INT,
+                FRAMEWORK_UPDATER, rawHostAlpha, restoreTouchableAlpha);
+    }
+
+    static void sanitize(View view, WindowManager.LayoutParams params,
             boolean passthrough, float maximum, int sdk, Updater updater) {
+        sanitize(view, params, passthrough, maximum, sdk, updater,
+                params == null ? 0f : params.alpha, !passthrough);
+    }
+
+    static synchronized void sanitize(View view, WindowManager.LayoutParams params,
+            boolean passthrough, float maximum, int sdk, Updater updater,
+            float rawHostAlpha, boolean restoreTouchableAlpha) {
         if (view == null || params == null) return;
+        State previous = WINDOWS.get(view);
+        boolean knownOverride = previous != null && previous.params == params
+                && Float.compare(rawHostAlpha, previous.patchAlpha) == 0;
         if (!passthrough || sdk < 31) {
+            if (sdk >= 31 && restoreTouchableAlpha && knownOverride) {
+                params.alpha = previous.requestedAlpha;
+            }
             WINDOWS.remove(view);
             return;
         }
         float limit = finiteAlpha(maximum);
-        State previous = WINDOWS.get(view);
-        float requested = finiteAlpha(params.alpha);
-        if (previous != null && previous.params == params
-                && Float.compare(params.alpha, previous.appliedAlpha) == 0) {
-            requested = previous.requestedAlpha;
-        }
+        float requested = knownOverride ? previous.requestedAlpha : finiteAlpha(rawHostAlpha);
         State current = new State(params, requested, limit);
         WINDOWS.put(view, current);
         for (State state : WINDOWS.values()) limit = Math.min(limit, state.maximum);
@@ -81,6 +97,7 @@ public final class OverlayOpacityCoordinator {
             try {
                 if (updater.update(entry.getKey(), sibling, target)) {
                     state.appliedAlpha = target;
+                    state.patchAlpha = target;
                     // WindowManager may install a copy on ViewRoot. Track that accepted object;
                     // holding LayoutParams does not retain the weak View key.
                     android.view.ViewGroup.LayoutParams installed = entry.getKey().getLayoutParams();
@@ -102,8 +119,18 @@ public final class OverlayOpacityCoordinator {
         // This sanitizer runs before the host's update call. Until another successful sibling
         // update confirms a decrease, retain the larger previous opacity in our accounting.
         // A failed host update must never create imaginary free opacity for a later window.
+        current.patchAlpha = params.alpha;
         current.appliedAlpha = previous == null ? params.alpha
                 : Math.max(previous.appliedAlpha, params.alpha);
+    }
+
+    /** Supplies original opacity to the host adapter's hide/detach snapshot before it zeroes alpha. */
+    public static synchronized float requestedAlpha(View view, WindowManager.LayoutParams params) {
+        if (params == null) return 0f;
+        State state = WINDOWS.get(view);
+        return state != null && state.params == params
+                && Float.compare(params.alpha, state.patchAlpha) == 0
+                ? state.requestedAlpha : params.alpha;
     }
 
     /** Removal never increases remaining windows' opacity or changes their input flags. */
