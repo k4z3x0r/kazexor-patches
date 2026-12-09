@@ -655,7 +655,7 @@ public final class SoundCloudRuntime {
                 CharSequence raw = first != null ? first.getText() : null;
                 if (raw != null) {
                     String orig = raw.toString();
-                    String cleaned = SoundCloudUrlCleaner.cleanText(orig);
+                    String cleaned = SoundCloudUrlCleaner.formatCopiedText(orig, SoundCloudSettings.getCopiedLinkFormat());
                     if (!orig.equals(cleaned)) {
                         CharSequence label = clip.getDescription() != null ? clip.getDescription().getLabel() : "SoundCloud";
                         sanitized = ClipData.newPlainText(label, cleaned);

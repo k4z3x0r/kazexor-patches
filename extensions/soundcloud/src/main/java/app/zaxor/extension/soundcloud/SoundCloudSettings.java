@@ -28,6 +28,7 @@ public final class SoundCloudSettings {
     // Core keys
     public static final String KEY_PAUSED = "sc_master_paused";
     public static final String KEY_LANGUAGE = "sc_language";
+    public static final String KEY_COPY_LINK_FORMAT = "sc_copy_link_format";
 
     // Audio Studio (10-band EQ + DSP + Accessibility)
     public static final String KEY_EQ_ENABLED = "sc_eq_enabled";
@@ -341,6 +342,9 @@ public final class SoundCloudSettings {
     // ---- Domain getters ----
 
     public static String getLanguage() { return getString(KEY_LANGUAGE, "auto"); }
+    public static String getCopiedLinkFormat() {
+        return "url_only".equals(getString(KEY_COPY_LINK_FORMAT, "share_text")) ? "url_only" : "share_text";
+    }
     public static void setLanguage(String lang) {
         String clean = app.zaxor.aurora.AuroraI18n.normalizeMode(lang);
         app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(clean);

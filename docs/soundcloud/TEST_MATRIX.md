@@ -87,6 +87,7 @@
 | 60 | `Player quick dock` | Interface & Themes | ON | Live | L1, L2, L3, L4, L7, L8 | **PASS** (Wave E5.1 verified) |
 | 61 | `Artwork double-tap seek` | Playback & Audio | ON | Live | L1, L2, L3, L4, L7, L8 | **PASS** (Wave E5.1 verified) |
 | 62 | `SoundCloud App Lock` | Widgets, Privacy & System | OFF (opt-in) | Live | L1, L2, L3, L4, L7, L8 | **PASS** (Wave E5.1 live non-root verified `applock=True` + unconditional `onDestroy()` dialog cleanup) |
+| 63 | `Copy URL only from SoundCloud share text` | Widgets, Privacy & System | OFF (opt-in format; default keeps share text) | JVM Unit | L2, L3 | **UNIT PASS** (tracking params removed; supplied short URL retained; no short-link resolution or runtime verification yet) |
 
 ---
 

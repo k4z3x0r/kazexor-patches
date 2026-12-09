@@ -109,6 +109,15 @@ public final class SoundCloudUrlCleaner {
                 || TRACKER_KEYS.contains(lowerKey);
     }
 
+    /** Formats clipboard content without resolving short URLs or making network requests. */
+    public static String formatCopiedText(String text, String format) {
+        if (text == null || text.isEmpty()) return text;
+        String cleaned = cleanText(text);
+        if (!"url_only".equals(format)) return cleaned;
+        String url = extractFirstCleanUrl(text);
+        return url != null ? url : cleaned;
+    }
+
     /** Extracts the first SoundCloud URL from arbitrary share text, cleaned of trackers. */
     public static String extractFirstCleanUrl(String text) {
         if (text == null || text.isEmpty()) {

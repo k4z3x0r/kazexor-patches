@@ -107,6 +107,34 @@ public class SoundCloudExtensionLogicTest {
     }
 
     @Test
+    public void copiedLinkFormatUsesPatchDefaultAndSavedPreferenceSafely() {
+        assertEquals("share_text", SoundCloudSettings.getCopiedLinkFormat());
+        SoundCloudSettings.applyPatchDefault("sc_copy_link_format=url_only");
+        assertEquals("url_only", SoundCloudSettings.getCopiedLinkFormat());
+        SoundCloudSettings.putString(SoundCloudSettings.KEY_COPY_LINK_FORMAT, "unsupported");
+        assertEquals("share_text", SoundCloudSettings.getCopiedLinkFormat());
+    }
+
+    @Test
+    public void copiedLinkFormatCanKeepShareTextOrCopyOnlyTheSuppliedUrl() {
+        String text = "Hör dir HRTATK (clip) von PACKBACK an auf #SoundCloud\n"
+                + "https://on.soundcloud.com/h761cawIO3mbPIXs65?utm_source=app";
+        assertEquals("Hör dir HRTATK (clip) von PACKBACK an auf #SoundCloud\n"
+                + "https://on.soundcloud.com/h761cawIO3mbPIXs65",
+                SoundCloudUrlCleaner.formatCopiedText(text, "share_text"));
+        assertEquals("https://on.soundcloud.com/h761cawIO3mbPIXs65",
+                SoundCloudUrlCleaner.formatCopiedText(text, "url_only"));
+        assertEquals("https://soundcloud.com/artist/track/s-secret-token",
+                SoundCloudUrlCleaner.formatCopiedText(
+                        "Track https://soundcloud.com/artist/track/s-secret-token?si=123", "url_only"));
+        assertEquals("Clipboard text with no SoundCloud URL",
+                SoundCloudUrlCleaner.formatCopiedText("Clipboard text with no SoundCloud URL", "url_only"));
+        assertEquals("Text https://soundcloud.com/artist/track",
+                SoundCloudUrlCleaner.formatCopiedText(
+                        "Text https://soundcloud.com/artist/track?si=123", "unknown"));
+    }
+
+    @Test
     public void dspSoftEffectsNeutralPassthroughEqMonoBalanceAndSafeCeiling() {
         SoftEffects fx = new SoftEffects();
         fx.configure(48_000, 2, SoftEffects.ENCODING_PCM_FLOAT);
