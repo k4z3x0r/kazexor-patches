@@ -1214,9 +1214,9 @@
       "external_patch_name": "Custom themes",
       "provider": "VenusIsJaded/Venus-Patches",
       "commit_sha": "987b7a22d96d",
-      "status": "VERIFIED",
+      "status": "INTEGRATED",
       "kazexor_patch_names": [
-        "Custom JSON themes engine"
+        "Import JSON theme colors"
       ]
     },
     {

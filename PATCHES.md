@@ -451,7 +451,7 @@
 | **Crash-safe persistent drafts &amp; timeout guard** | Guards fileExists() before readFile() on persistent drafts and suppresses unhandled AbortError rejections on losing fetch race timeouts (fifix 0.1.17 hardening). |
 | **CrashGuard &amp; storage cache cleaner** | Enables CrashGuard Safe Mode protection, token-redacted diagnostic logs, and symlink-safe NIO storage cache cleaning. |
 | **Cumulative local voice time tracker** | Persists cumulative on-device personal voice session seconds and hours across disconnects locally with zero tracking of other users. |
-| **Custom JSON themes engine** | Loads Revenge/Vendetta-compatible JSON color themes with built-in Pitch-Black AMOLED React Native tokens and live native surface color sync. |
+| **Import JSON theme colors** | Imports Vendetta/Bunny spec-2 or Revenge colors JSON and maps matching native Discord color resources; JavaScript tokens, backgrounds, and icons are not included. |
 | **Custom app name &amp; notification accent** | Customizes Discord's launcher display label (default Discord X0R) and notification accent color.<br><sub>Options: Custom app name, Notification accent color</sub> |
 | **Custom chat wallpapers** | Applies local device image wallpapers globally or per server/channel with blur, dim alpha, tint, and transparent CHAT_BACKGROUND token. |
 | **Custom idle timeout** | Overrides Discord's default 10-minute IDLE_DURATION dynamically (1-720 minutes or never idle) without restarting. |

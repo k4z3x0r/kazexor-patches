@@ -2191,7 +2191,7 @@
         },
         {
           "external_patch_name": "Custom themes",
-          "status": "VERIFIED",
+          "status": "INTEGRATED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2209,9 +2209,9 @@
             "355.10 - Stable"
           ],
           "kazexor_patch_names": [
-            "Custom JSON themes engine"
+            "Import JSON theme colors"
           ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Custom JSON themes engine' (zero Redex hardcodes, 100% policy-clean)."
+          "rationale": "Local Vendetta/Bunny spec-2 and Revenge color JSON import is integrated with native resource mapping only; JavaScript tokens, backgrounds, icons, and full Revenge plugin compatibility are not implemented. Device acceptance is pending."
         },
         {
           "external_patch_name": "Custom typing indicator",
