@@ -28,6 +28,14 @@ The Gmail API connector handles OAuth; this tool never retrieves browser secrets
 
 GitHub exports are issue arrays containing the complete `comments` list. A comment
 count or missing comments field is insufficient. Preserve source update timestamps.
+`scripts/github_support_sync.py` uses the authenticated GitHub CLI to fetch every
+issue page (open and closed) and every comment page, then writes a private snapshot
+and ingests it transactionally. It does not post comments, change issue state, or
+close issues. Run it from the checkout when a live refresh is needed:
+
+```powershell
+python scripts/github_support_sync.py
+```
 
 ```powershell
 python scripts/support_registry.py ingest gmail <private-gmail-snapshot.json> --complete --cursor '{"query":"<actual search>","scan_started_at":"<actual UTC ISO timestamp>","next_page_token":null}'
@@ -40,8 +48,9 @@ SQLite transactions cover reports, revisions and completed cursors together. Par
 pages do not advance completed cursors; failed batches roll back. Older snapshots
 cannot replace newer source timestamps or scan cursors. Use overlapping scan windows
 when searching incrementally, and restart a complete bounded search when a provider
-cursor expires. No background polling service or Gmail OAuth adapter is installed
-by this script: live connector collection currently runs within the active chat.
+cursor expires. The GitHub synchronizer is manual and read-only; it is not a scheduled
+background poller. Gmail discovery still runs through the connected Gmail tool in the
+active chat; no Gmail OAuth adapter is installed in the repository.
 
 ## Triage and evidence
 
