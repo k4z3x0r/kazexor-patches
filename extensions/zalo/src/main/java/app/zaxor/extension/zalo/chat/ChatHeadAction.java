@@ -71,7 +71,6 @@ public final class ChatHeadAction {
     }
 
     private static final WeakHashMap<Object, SavedOverlayState> SAVED_VISIBLE_STATES = new WeakHashMap<>();
-    private static final WeakHashMap<Object, Boolean> ACTIVE_PASSTHROUGH_OVERLAYS = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> DETACH_CLEANUP_REGISTERED = new WeakHashMap<>();
 
     private static volatile Field cachedCameraModeField;
@@ -326,8 +325,8 @@ public final class ChatHeadAction {
 
     static void clearSavedOverlayState(Object viewToken) {
         if (viewToken == null) return;
-        synchronized (ACTIVE_PASSTHROUGH_OVERLAYS) {
-            ACTIVE_PASSTHROUGH_OVERLAYS.remove(viewToken);
+        if (viewToken instanceof View) {
+            app.zaxor.aurora.OverlayOpacityCoordinator.remove((View) viewToken);
         }
         if (viewToken instanceof View) {
             restoreSavedProxySize((View) viewToken);
@@ -353,31 +352,13 @@ public final class ChatHeadAction {
         float maxOpacity = resolveMaxObscuringOpacity(context);
         int[] fwh = { lp.flags, lp.width, lp.height };
         float[] alphaArr = { lp.alpha };
-        // Restore/compute safeFlags BEFORE updating ACTIVE_PASSTHROUGH_OVERLAYS so a touchable
-        // floating chat transitioning Hide->Show does not pollute the stacked passthrough counter.
         applyOverlaySanitization(view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isEmptyProxy, fwh, alphaArr);
-        boolean isPassthrough = isVisible && !isEmptyProxy && (fwh[0] & FLAG_NOT_TOUCHABLE) != 0;
-        int passthroughCount = 1;
-        if (view != null) {
-            synchronized (ACTIVE_PASSTHROUGH_OVERLAYS) {
-                if (isPassthrough) {
-                    ACTIVE_PASSTHROUGH_OVERLAYS.put(view, Boolean.TRUE);
-                    passthroughCount = Math.max(1, ACTIVE_PASSTHROUGH_OVERLAYS.size());
-                } else {
-                    ACTIVE_PASSTHROUGH_OVERLAYS.remove(view);
-                }
-            }
-        }
-        if (isPassthrough && passthroughCount > 1) {
-            float effectiveOpacityCap = computeStackedOverlayOpacityCap(maxOpacity, passthroughCount);
-            alphaArr[0] = computeSafeOverlayAlpha(
-                Build.VERSION.SDK_INT, alphaArr[0], effectiveOpacityCap, true, true, false
-            );
-        }
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];
         lp.alpha = alphaArr[0];
+        app.zaxor.aurora.OverlayOpacityCoordinator.sanitize(view, lp,
+                isVisible && !isEmptyProxy && (fwh[0] & FLAG_NOT_TOUCHABLE) != 0, maxOpacity);
         if (Build.VERSION.SDK_INT >= 30) {
             Api30Cutout.upgradeShortEdgesToAlways(lp);
         }

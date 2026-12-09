@@ -660,7 +660,6 @@ public final class MessengerVoiceAndStoryHelpers {
     }
 
     private static final WeakHashMap<Object, SavedChatHeadState> SAVED_CHAT_HEAD_STATES = new WeakHashMap<>();
-    private static final WeakHashMap<Object, Boolean> ACTIVE_PASSTHROUGH_CHAT_HEADS = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> DETACH_CLEANUP_ATTACHED = new WeakHashMap<>();
 
     static float computeSafeChatHeadAlpha(
@@ -747,8 +746,8 @@ public final class MessengerVoiceAndStoryHelpers {
 
     static void clearSavedChatHeadState(Object viewToken) {
         if (viewToken == null) return;
-        synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
-            ACTIVE_PASSTHROUGH_CHAT_HEADS.remove(viewToken);
+        if (viewToken instanceof View) {
+            app.zaxor.aurora.OverlayOpacityCoordinator.remove((View) viewToken);
         }
         SavedChatHeadState saved;
         synchronized (SAVED_CHAT_HEAD_STATES) {
@@ -780,31 +779,14 @@ public final class MessengerVoiceAndStoryHelpers {
         }
         int[] fwh = { lp.flags, lp.width, lp.height };
         float[] alphaArr = { lp.alpha };
-        // Compute restored safeFlags BEFORE tracking ACTIVE_PASSTHROUGH_CHAT_HEADS so Hide->Show
-        // touchable chat heads never pollute the stacked passthrough counter.
         applyChatHeadSanitization(
                 view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isEmptyProxy, fwh, alphaArr);
-        boolean isPassthrough = isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
-        int passthroughCount = 1;
-        if (view != null) {
-            synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
-                if (isPassthrough) {
-                    ACTIVE_PASSTHROUGH_CHAT_HEADS.put(view, Boolean.TRUE);
-                    passthroughCount = Math.max(1, ACTIVE_PASSTHROUGH_CHAT_HEADS.size());
-                } else {
-                    ACTIVE_PASSTHROUGH_CHAT_HEADS.remove(view);
-                }
-            }
-        }
-        if (isPassthrough && passthroughCount > 1) {
-            float effectiveCap = computeStackedChatHeadOpacityCap(maxOpacity, passthroughCount);
-            alphaArr[0] = computeSafeChatHeadAlpha(
-                    Build.VERSION.SDK_INT, alphaArr[0], effectiveCap, true, true, false);
-        }
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];
         lp.alpha = alphaArr[0];
+        app.zaxor.aurora.OverlayOpacityCoordinator.sanitize(view, lp,
+                isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0, maxOpacity);
         if (Build.VERSION.SDK_INT >= 30) {
             Api30CutoutHelper.upgradeShortEdgesToAlways(lp);
         }
