@@ -5,7 +5,6 @@ import android.os.Build;
 import android.view.View;
 import android.view.WindowManager;
 
-import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -14,13 +13,13 @@ public final class OverlayOpacityCoordinator {
     private static final WeakHashMap<View, State> WINDOWS = new WeakHashMap<>();
 
     private static final class State {
-        final WeakReference<WindowManager.LayoutParams> params;
+        WindowManager.LayoutParams params;
         final float requestedAlpha;
         final float maximum;
         float appliedAlpha;
 
         State(WindowManager.LayoutParams lp, float requested, float maximum) {
-            params = new WeakReference<>(lp);
+            params = lp;
             requestedAlpha = requested;
             appliedAlpha = lp.alpha;
             this.maximum = maximum;
@@ -59,11 +58,10 @@ public final class OverlayOpacityCoordinator {
             WINDOWS.remove(view);
             return;
         }
-        WINDOWS.entrySet().removeIf(entry -> entry.getValue().params.get() == null);
         float limit = finiteAlpha(maximum);
         State previous = WINDOWS.get(view);
         float requested = finiteAlpha(params.alpha);
-        if (previous != null && previous.params.get() == params
+        if (previous != null && previous.params == params
                 && Float.compare(params.alpha, previous.appliedAlpha) == 0) {
             requested = previous.requestedAlpha;
         }
@@ -76,12 +74,19 @@ public final class OverlayOpacityCoordinator {
         for (Map.Entry<View, State> entry : WINDOWS.entrySet()) {
             if (entry.getKey() == view) continue;
             State state = entry.getValue();
-            WindowManager.LayoutParams sibling = state.params.get();
+            WindowManager.LayoutParams sibling = state.params;
             if (sibling == null) continue;
             float target = Math.min(state.requestedAlpha, equalShare);
             if (Float.compare(target, state.appliedAlpha) == 0) continue;
             try {
-                if (updater.update(entry.getKey(), sibling, target)) state.appliedAlpha = target;
+                if (updater.update(entry.getKey(), sibling, target)) {
+                    state.appliedAlpha = target;
+                    // WindowManager may install a copy on ViewRoot. Track that accepted object;
+                    // holding LayoutParams does not retain the weak View key.
+                    android.view.ViewGroup.LayoutParams installed = entry.getKey().getLayoutParams();
+                    state.params = installed instanceof WindowManager.LayoutParams
+                            ? (WindowManager.LayoutParams) installed : sibling;
+                }
             } catch (RuntimeException ignored) {
                 // A detached/rejected sibling keeps its last known alpha; residual budgeting below
                 // still protects outside input without changing Android's security configuration.

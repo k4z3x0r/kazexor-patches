@@ -105,4 +105,44 @@ public class OverlayOpacityCoordinatorTest {
         OverlayOpacityCoordinator.sanitize(view, lp, true, .8f, 30, unexpected);
         assertEquals(.65f, lp.alpha, 0f);
     }
+
+    @Test public void siblingLayoutParamsReplacementRemainsTrackedAcrossRegistrations() {
+        class Window extends View {
+            android.view.ViewGroup.LayoutParams installed;
+            Window() { super(null); }
+            @Override public android.view.ViewGroup.LayoutParams getLayoutParams() { return installed; }
+        }
+        Window a = new Window(), b = new Window(), c = new Window();
+        WindowManager.LayoutParams first = params(.8f), second = params(.8f), third = params(.8f);
+        a.installed = first;
+        b.installed = second;
+        c.installed = third;
+        OverlayOpacityCoordinator.Updater replacing = (view, lp, alpha) -> {
+            WindowManager.LayoutParams copy = new WindowManager.LayoutParams();
+            copy.copyFrom(lp);
+            copy.alpha = alpha;
+            ((Window) view).installed = copy;
+            return true;
+        };
+        try {
+            OverlayOpacityCoordinator.sanitize(a, first, true, .8f, 35, replacing);
+            OverlayOpacityCoordinator.sanitize(b, second, true, .8f, 35, replacing);
+            assertNotSame(first, a.installed);
+            // Discard the host reference to the original object; later registration must still
+            // update the actual installed sibling rather than an obsolete LayoutParams object.
+            first = null;
+            OverlayOpacityCoordinator.sanitize(c, third, true, .8f, 35, replacing);
+            withinLimit(.8f, (WindowManager.LayoutParams) a.installed,
+                    (WindowManager.LayoutParams) b.installed, third);
+            float previousAlpha = ((WindowManager.LayoutParams) a.installed).alpha;
+            OverlayOpacityCoordinator.remove(c);
+            OverlayOpacityCoordinator.sanitize(a, (WindowManager.LayoutParams) a.installed,
+                    true, .8f, 35, replacing);
+            assertTrue(((WindowManager.LayoutParams) a.installed).alpha > previousAlpha);
+        } finally {
+            OverlayOpacityCoordinator.remove(a);
+            OverlayOpacityCoordinator.remove(b);
+            OverlayOpacityCoordinator.remove(c);
+        }
+    }
 }
