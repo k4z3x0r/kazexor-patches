@@ -266,6 +266,9 @@ class SupportRegistry:
                 CREATE TABLE IF NOT EXISTS transitions (
                     id INTEGER PRIMARY KEY, report_id TEXT NOT NULL, previous TEXT NOT NULL,
                     next TEXT NOT NULL, evidence TEXT NOT NULL, created_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS review_events (
+                    id INTEGER PRIMARY KEY, report_id TEXT NOT NULL, content_hash TEXT NOT NULL,
+                    thread_revision TEXT NOT NULL, evidence TEXT NOT NULL, reviewed_at TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS responses (
                     response_key TEXT PRIMARY KEY, report_id TEXT NOT NULL, content_hash TEXT NOT NULL,
                     body TEXT NOT NULL, status TEXT NOT NULL, provider_id TEXT, created_at TEXT NOT NULL);
@@ -344,6 +347,28 @@ class SupportRegistry:
         rows = self.db.execute("SELECT source_id,content_hash FROM reports WHERE channel=? AND thread_id=? ORDER BY source_id",
                                (report["channel"], report["thread_id"]))
         return digest([list(row) for row in rows])
+
+    def review_thread(self, report_id: str, evidence: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(evidence, dict) or not isinstance(evidence.get("reason"), str) or not evidence["reason"].strip():
+            raise ValueError("A review requires an evidence reason")
+        with transaction(self.db):
+            row = self.get(report_id)
+            revision = self.thread_revision(row)
+            if evidence.get("content_hash") != row["content_hash"] or evidence.get("thread_revision") != revision:
+                raise ValueError("Review evidence must match the current report and complete thread revision")
+            members = list(self.db.execute(
+                "SELECT * FROM reports WHERE channel=? AND thread_id=? ORDER BY source_id",
+                (row["channel"], row["thread_id"])))
+            pending = [member for member in members if member["needs_review"]]
+            if pending:
+                stamp = now()
+                for member in pending:
+                    self.db.execute(
+                        "INSERT INTO review_events(report_id,content_hash,thread_revision,evidence,reviewed_at) VALUES (?,?,?,?,?)",
+                        (member["report_id"], member["content_hash"], revision, json.dumps(evidence, sort_keys=True), stamp))
+                self.db.execute("UPDATE reports SET needs_review=0,updated_at=? WHERE channel=? AND thread_id=?",
+                                (stamp, row["channel"], row["thread_id"]))
+            return {"status": row["status"], "needs_review": False, "reviewed_reports": len(pending)}
 
     def current_acceptance(self, report: sqlite3.Row) -> dict[str, Any]:
         accepted = self.db.execute("SELECT id,evidence FROM transitions WHERE report_id=? AND next='VERIFIED' ORDER BY id DESC LIMIT 1", (report["report_id"],)).fetchone()
@@ -576,6 +601,9 @@ def main() -> int:
     change.add_argument("report_id")
     change.add_argument("state", choices=sorted(STATES))
     change.add_argument("evidence", type=Path)
+    review = sub.add_parser("review")
+    review.add_argument("report_id")
+    review.add_argument("evidence", type=Path)
     args = parser.parse_args()
     with closing(SupportRegistry(args.store)) as registry:
         if args.command == "ingest":
@@ -585,6 +613,8 @@ def main() -> int:
         elif args.command == "transition":
             registry.transition(args.report_id, args.state, read_snapshot(args.evidence))
             result = {"status": args.state}
+        elif args.command == "review":
+            result = registry.review_thread(args.report_id, read_snapshot(args.evidence))
         elif args.command == "duplicates":
             result = registry.duplicate_candidates()
         else:

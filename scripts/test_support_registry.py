@@ -288,6 +288,65 @@ class SupportRegistryTest(unittest.TestCase):
         self.registry.transition(report_id, "TRIAGED", {"reason": "new evidence invalidated acceptance"})
         self.assertEqual(self.registry.get(report_id)["status"], "TRIAGED")
 
+    def test_review_acknowledgment_clears_thread_flag_without_changing_blocked_status(self):
+        report_id = self.add_report(channel="github", source_id="48", updated_at="2026-12-09T20:00:00Z")
+        self.registry.transition(report_id, "TRIAGED", {"reason": "confirmed missing import flow"})
+        self.registry.transition(report_id, "FIXING", {
+            "reason": "implementation authorized by this feature report",
+            "work_type": "feature_request", "source_commit": "a" * 40,
+            "work_item_url": "https://github.com/k4z3x0r/kazexor-patches/pull/35",
+        })
+        self.registry.transition(report_id, "BUILDING", {"reason": "source compiled; runtime pending"})
+        self.registry.transition(report_id, "BLOCKED", {"reason": "device runtime acceptance is queued"})
+        self.registry.ingest("github", [self.report(
+            source_id="48", updated_at="2026-12-09T21:00:00Z", body="reporter confirmed the missing UI flow")])
+        row = self.registry.get(report_id)
+        evidence = {
+            "reason": "Read the complete updated issue thread; build state remains blocked pending runtime acceptance.",
+            "content_hash": row["content_hash"],
+            "thread_revision": self.registry.thread_revision(row),
+        }
+
+        result = self.registry.review_thread(report_id, evidence)
+
+        self.assertEqual(result, {"status": "BLOCKED", "needs_review": False, "reviewed_reports": 1})
+        self.assertEqual(self.registry.get(report_id)["status"], "BLOCKED")
+        self.assertEqual(self.registry.get(report_id)["needs_review"], 0)
+        self.assertEqual(self.registry.db.execute(
+            "SELECT COUNT(*) FROM review_events WHERE report_id=?", (report_id,)).fetchone()[0], 1)
+
+    def test_review_acknowledgment_rejects_stale_source_revision(self):
+        report_id = self.add_report(channel="github", source_id="48")
+        row = self.registry.get(report_id)
+        stale = {"reason": "reviewed old issue state", "content_hash": row["content_hash"],
+                 "thread_revision": self.registry.thread_revision(row)}
+        self.registry.ingest("github", [self.report(source_id="48", body="new reporter details")])
+
+        with self.assertRaisesRegex(ValueError, "current report and complete thread revision"):
+            self.registry.review_thread(report_id, stale)
+
+        self.assertEqual(self.registry.get(report_id)["needs_review"], 1)
+
+    def test_review_acknowledgment_covers_every_report_in_a_thread(self):
+        self.registry.ingest("gmail", [self.report(source_id="message-1")])
+        self.registry.ingest("gmail", [self.report(source_id="message-2", body="follow-up")])
+        first = self.registry.db.execute(
+            "SELECT * FROM reports WHERE channel=? AND source_id=?", ("gmail", "message-1")).fetchone()
+        evidence = {
+            "reason": "Read the full current Gmail thread including its follow-up.",
+            "content_hash": first["content_hash"],
+            "thread_revision": self.registry.thread_revision(first),
+        }
+
+        result = self.registry.review_thread(first["report_id"], evidence)
+
+        self.assertEqual(result["reviewed_reports"], 2)
+        self.assertEqual(self.registry.db.execute(
+            "SELECT COUNT(*) FROM reports WHERE channel=? AND thread_id=? AND needs_review=1",
+            ("gmail", "thread-1")).fetchone()[0], 0)
+        self.assertEqual(self.registry.db.execute(
+            "SELECT COUNT(*) FROM review_events WHERE thread_revision=?", (evidence["thread_revision"],)).fetchone()[0], 2)
+
     def test_source_confirmed_feature_request_can_enter_fixing_with_evidence(self):
         report_id = self.add_report(channel="github", source_id="48", title="Discord appearance imports")
         self.registry.transition(report_id, "TRIAGED", {"reason": "reviewed feature request"})

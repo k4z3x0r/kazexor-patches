@@ -71,6 +71,12 @@ patch, performance, settings, visual or translation defects; and `P3` for featur
 requests. A title or symptom sets triage priority only; it does not establish a root
 cause. Feature requests remain `P3` even when they mention login or accounts.
 
+After inspecting a complete updated thread, record private evidence with its current
+content hash, thread revision, and a concise reason, then run
+`python scripts/support_registry.py review <report_id> <evidence.json>`. This clears
+the thread's needs-review flag without changing engineering state, so a report can
+remain BLOCKED or BUILDING after review. Stale hashes are rejected.
+
 State transitions are explicit and audited. `VERIFIED` requires runtime workflow
 evidence tied to the current report and thread revision, exact source/artifact
 digests, observed results, test steps and hashed log files. A build/startup result

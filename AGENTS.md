@@ -13,6 +13,9 @@ the portfolio mission.
 - Use `scripts/support_registry.py` for transactional snapshot intake and response
   claims. Finish every result page and relevant thread before advancing the cursor;
   record the actual timezone-aware scan start and exact query scope.
+- After reviewing a complete updated source thread, use the registry's `review`
+  command with its current content hash and thread revision. This clears `needs_review`
+  without changing the engineering state; keep its evidence in private storage.
 - New Gmail message IDs may belong to existing threads. Check complete thread
   revisions before drafting. Inspect existing Gmail drafts before external writes.
   Reserve the response atomically, preserve its returned provider ID, and reconcile
