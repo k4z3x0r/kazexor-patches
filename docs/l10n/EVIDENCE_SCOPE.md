@@ -24,6 +24,14 @@ but is excluded from that identity count. Its aliases and actual translation lan
 need research; no resource was relabeled, deleted or translated by this correction.
 Registered identity counts are not counts of fully verified translations.
 
+The phase-one native review queue is validated by
+`python scripts/translation_review_gate.py --root .`. Each record must identify the
+reviewer, an ISO `YYYY-MM-DD` review date, and the SHA-256 of the exact locale JSON
+file. A changed catalog invalidates its review record. The checked-in status file is
+intentionally empty until a person has reviewed a locale; the gate therefore remains
+`FAIL` with all 11 phase-one locales pending. This gate records human attestations but
+cannot independently prove reviewer identity or translation quality.
+
 Application-specific gaps remain: 46 modules call the EN/VI/TR selector, which returns
 English for other locales. Gmail feature titles/descriptions use EN/VI only. Those strings
 are not covered by the shared 204-key denominator. Presence of an extension directory
