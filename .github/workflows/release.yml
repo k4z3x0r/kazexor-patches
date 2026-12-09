@@ -39,6 +39,10 @@ jobs:
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
+      - name: Require localization acceptance before stable promotion
+        if: github.ref == 'refs/heads/main'
+        run: python3 scripts/localization_quality_gate.py --root . --strict --acceptance
+
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release

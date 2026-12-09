@@ -76,6 +76,7 @@ jobs:
           python3 scripts/verify_return_hooks_audit.py --root . --strict
           node scripts/test_discord_bootstrap.mjs
           python3 scripts/test_device_coordinator.py
+          python3 scripts/test_support_registry.py
           python3 scripts/test_crash_triage_engine.py
           python3 scripts/test_diagnostic_processor.py
 
