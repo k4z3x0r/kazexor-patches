@@ -288,6 +288,20 @@ class SupportRegistryTest(unittest.TestCase):
         self.registry.transition(report_id, "TRIAGED", {"reason": "new evidence invalidated acceptance"})
         self.assertEqual(self.registry.get(report_id)["status"], "TRIAGED")
 
+    def test_source_confirmed_feature_request_can_enter_fixing_with_evidence(self):
+        report_id = self.add_report(channel="github", source_id="48", title="Discord appearance imports")
+        self.registry.transition(report_id, "TRIAGED", {"reason": "reviewed feature request"})
+        with self.assertRaisesRegex(ValueError, "feature-request evidence"):
+            self.registry.transition(report_id, "FIXING", {"reason": "starting implementation"})
+        evidence = {
+            "reason": "Missing import UI was confirmed against the released source.",
+            "work_type": "feature_request",
+            "source_commit": "a" * 40,
+            "work_item_url": "https://github.com/k4z3x0r/kazexor-patches/pull/35",
+        }
+        self.registry.transition(report_id, "FIXING", evidence)
+        self.assertEqual(self.registry.get(report_id)["status"], "FIXING")
+
     def test_later_failure_invalidates_exact_runtime_acceptance(self):
         report_id = self.add_report()
         for state in ("TRIAGED", "REPRODUCING", "REPRODUCED", "ROOT_CAUSE_IDENTIFIED", "FIXING", "BUILDING", "QUEUED_FOR_DEVICE", "TESTING"):

@@ -29,7 +29,7 @@ MAX_LOG_BYTES = 64 * 1024 * 1024
 STATES = set("NEW TRIAGED DUPLICATE NEEDS_INFORMATION REPRODUCING REPRODUCED ROOT_CAUSE_IDENTIFIED FIXING BUILDING QUEUED_FOR_DEVICE TESTING FAILED RETESTING VERIFIED RELEASE_PENDING RELEASED RESPONSE_PENDING RESPONDED RESOLVED BLOCKED NOT_PLANNED".split())
 NEXT = {
     "NEW": {"TRIAGED"},
-    "TRIAGED": {"DUPLICATE", "NEEDS_INFORMATION", "REPRODUCING", "BLOCKED", "NOT_PLANNED"},
+    "TRIAGED": {"DUPLICATE", "NEEDS_INFORMATION", "REPRODUCING", "FIXING", "BLOCKED", "NOT_PLANNED"},
     "NEEDS_INFORMATION": {"TRIAGED", "REPRODUCING", "BLOCKED"},
     "REPRODUCING": {"REPRODUCED", "NEEDS_INFORMATION", "BLOCKED"},
     "REPRODUCED": {"ROOT_CAUSE_IDENTIFIED", "NEEDS_INFORMATION"},
@@ -367,6 +367,13 @@ class SupportRegistry:
                 raise ValueError("A state transition requires an evidence reason")
             if row["needs_review"] and row["status"] != "NEW" and state != "TRIAGED":
                 raise ValueError("Updated report must be re-triaged before further engineering or response")
+            if row["status"] == "TRIAGED" and state == "FIXING":
+                source_commit = str(evidence.get("source_commit", ""))
+                work_item_url = str(evidence.get("work_item_url", ""))
+                if (evidence.get("work_type") != "feature_request"
+                        or not re.fullmatch(r"[a-fA-F0-9]{40,64}", source_commit)
+                        or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:pull|issues)/\d+/?", work_item_url)):
+                    raise ValueError("Direct triage-to-fix requires feature-request evidence, a source commit, and a GitHub work item")
             if state == "VERIFIED":
                 required = ("source_commit", "apk_sha256", "bundle_sha256", "test_command", "test_result_path", "environment", "observed_result")
                 if any(not isinstance(evidence.get(key), str) or not evidence[key].strip() for key in required):
