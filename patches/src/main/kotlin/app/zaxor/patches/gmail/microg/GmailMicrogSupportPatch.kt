@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patcher.util.registersUsed
 import app.zaxor.patches.gmail.settings.gmailSettingsMenuPatch
 import app.zaxor.patches.gmail.shared.GmailConstants.BG_SYNC_CLASS
 import app.zaxor.patches.gmail.shared.GmailConstants.CATEGORY_MICROG
@@ -61,6 +62,7 @@ import java.io.File
 private const val MICROG_GMAIL_DEFAULT = "app.zaxor.android.gm.microg"
 private var microgGmailPkg = MICROG_GMAIL_DEFAULT
 private const val STOCK_CERT_SHA1 = "38918a453d07199354f8b19af05ec6562ced5788"
+private const val GNP_ORIGINAL_PACKAGE_MARKER = "__ZAXOR_GNP_ORIGINAL_PACKAGE__"
 private const val APP_NAME_MICROG = "Gmail X0R"
 private const val STOCK_LABEL = "@string/ag_app_name"
 private const val NEW_LABEL = "@string/$GMAIL_CUSTOM_APP_NAME_RES"
@@ -483,54 +485,95 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
             "invoke-static/range { p1 .. p1 }, $PUSH_CLASS->prepare(Landroid/content/Context;)V",
         )
 
-        val tokenGetter = gmailMethodsUsing(setOf(GNP_TOKEN_GETTER)).gmailSingle(GNP_TOKEN_GETTER, "GNP registration token")
-        val tokenStore = tokenGetter.classDef.interfaces.singleOrNull()
-            ?: throw PatchException("Gmail MicroG-RE: GNP token store interface count != 1")
-        fun Instruction.isTokenCall() = ((this as? ReferenceInstruction)?.reference as? MethodReference)?.let {
-            it.definingClass == tokenStore && it.name == tokenGetter.method.name &&
-                it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
-        } == true
-
-        val builders = mutableListOf<String>()
-        classDefForEach { c ->
-            if (isOwnGmailExtension(c.type)) return@classDefForEach
-            if (c.methods.any { m -> m.implementation?.instructions?.any { it.isTokenCall() } == true }) builders += c.type
+        val tokenGetters = gmailMethodsUsing(setOf(GNP_TOKEN_GETTER))[GNP_TOKEN_GETTER].orEmpty()
+        if (tokenGetters.size > 1) {
+            throw PatchException("Gmail MicroG-RE: GNP token getter count=${tokenGetters.size}")
         }
-        var targets = 0
-        for (type in builders) {
-            for (m in mutableClassDefBy(type).methods) {
-                val code = m.implementation?.instructions?.toList() ?: continue
-                if (code.none { it.isTokenCall() }) continue
-                val sites = code.indices.filter { i ->
-                    val ref = (code[i] as? ReferenceInstruction)?.reference as? MethodReference ?: return@filter false
-                    if (code[i].opcode != Opcode.INVOKE_VIRTUAL ||
-                        "${ref.definingClass}->${ref.name}(${ref.parameterTypes.joinToString("")})${ref.returnType}" != GET_PACKAGE_NAME
-                    ) return@filter false
-                    val result = code.getOrNull(i + 1)
-                        ?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT } as? OneRegisterInstruction
-                        ?: return@filter false
-                    code.subList(i + 2, minOf(code.size, i + 5)).any { next ->
-                        val setter = (next as? ReferenceInstruction)?.reference as? MethodReference
-                        next.opcode == Opcode.INVOKE_STATIC && setter != null && setter.returnType == "V" &&
-                            setter.parameterTypes.size == 2 && setter.parameterTypes[0] == "Ljava/lang/String;" &&
-                            (next as Instruction35c).registerC == result.registerA
+        val tokenGetter = tokenGetters.singleOrNull()
+        if (tokenGetter == null && microgGmailPkg != PACKAGE_GMAIL) {
+            throw PatchException(
+                "Gmail MicroG-RE: this GNP version has no supported side-by-side target routing fingerprint",
+            )
+        }
+        if (tokenGetter != null) {
+            val tokenStore = tokenGetter.classDef.interfaces.singleOrNull()
+                ?: throw PatchException("Gmail MicroG-RE: GNP token store interface count != 1")
+            fun Instruction.isTokenCall() = ((this as? ReferenceInstruction)?.reference as? MethodReference)?.let {
+                it.definingClass == tokenStore && it.name == tokenGetter.method.name &&
+                    it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
+            } == true
+
+            val builders = mutableListOf<String>()
+            classDefForEach { c ->
+                if (isOwnGmailExtension(c.type)) return@classDefForEach
+                if (c.methods.any { m -> m.implementation?.instructions?.any { it.isTokenCall() } == true }) builders += c.type
+            }
+            var targets = 0
+            for (type in builders) {
+                for (m in mutableClassDefBy(type).methods) {
+                    val code = m.implementation?.instructions?.toList() ?: continue
+                    if (code.none { it.isTokenCall() }) continue
+                    val sites = code.indices.filter { i ->
+                        val ref = (code[i] as? ReferenceInstruction)?.reference as? MethodReference ?: return@filter false
+                        if (code[i].opcode != Opcode.INVOKE_VIRTUAL ||
+                            "${ref.definingClass}->${ref.name}(${ref.parameterTypes.joinToString("")})${ref.returnType}" != GET_PACKAGE_NAME
+                        ) return@filter false
+                        val result = code.getOrNull(i + 1)
+                            ?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT } as? OneRegisterInstruction
+                            ?: return@filter false
+                        code.subList(i + 2, minOf(code.size, i + 5)).any { next ->
+                            val setter = (next as? ReferenceInstruction)?.reference as? MethodReference
+                            next.opcode == Opcode.INVOKE_STATIC && setter != null && setter.returnType == "V" &&
+                                setter.parameterTypes.size == 2 && setter.parameterTypes[0] == "Ljava/lang/String;" &&
+                                (next as Instruction35c).registerC == result.registerA
+                        }
+                    }
+                    for (i in sites.sortedDescending()) {
+                        val register = (code[i + 1] as OneRegisterInstruction).registerA
+                        if (register > 15) throw PatchException("Gmail MicroG-RE: GNP target builder uses high register")
+                        m.addInstructions(
+                            i + 2,
+                            """
+                                invoke-static { v$register }, $PUSH_CLASS->targetPackage(Ljava/lang/String;)Ljava/lang/String;
+                                move-result-object v$register
+                            """.trimIndent(),
+                        )
+                        targets++
                     }
                 }
-                for (i in sites.sortedDescending()) {
-                    val register = (code[i + 1] as OneRegisterInstruction).registerA
-                    if (register > 15) throw PatchException("Gmail MicroG-RE: GNP target builder uses high register")
-                    m.addInstructions(
-                        i + 2,
-                        """
-                            invoke-static { v$register }, $PUSH_CLASS->targetPackage(Ljava/lang/String;)Ljava/lang/String;
-                            move-result-object v$register
-                        """.trimIndent(),
+            }
+            if (targets != 2) throw PatchException("Gmail MicroG-RE: expected 2 GNP push targets, found $targets")
+        }
+
+        val registrationCount = GmailGnpRegistrationHeadersFingerprint.matchAll(0..1).size
+        val requestCount = GmailGnpRequestHeadersFingerprint.matchAll(0..1).size
+        if (registrationCount != requestCount) {
+            throw PatchException(
+                "Gmail MicroG-RE: incomplete GNP API-key header shape " +
+                    "(registration=$registrationCount, request=$requestCount)",
+            )
+        }
+        if (registrationCount == 1) {
+            for (fingerprint in listOf(GmailGnpRegistrationHeadersFingerprint, GmailGnpRequestHeadersFingerprint)) {
+                fingerprint.method.apply {
+                    val certMatch = fingerprint.instructionMatches[3]
+                    val certRegister = certMatch.instruction.registersUsed.getOrNull(2)
+                        ?: throw PatchException("Gmail MicroG-RE: GNP certificate header has no value register")
+                    addInstructions(
+                        certMatch.index,
+                        "const-string v$certRegister, \"${STOCK_CERT_SHA1.uppercase()}\"",
                     )
-                    targets++
+
+                    val packageNameMatch = fingerprint.instructionMatches[1]
+                    val packageRegister = packageNameMatch.instruction.registersUsed.firstOrNull()
+                        ?: throw PatchException("Gmail MicroG-RE: GNP package header has no value register")
+                    addInstructions(
+                        packageNameMatch.index + 1,
+                        "const-string v$packageRegister, \"$GNP_ORIGINAL_PACKAGE_MARKER\"",
+                    )
                 }
             }
         }
-        if (targets != 2) throw PatchException("Gmail MicroG-RE: expected 2 GNP push targets, found $targets")
     }
 
     finalize {
@@ -538,7 +581,10 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
         classDefForEach { classDef ->
             if (isOwnGmailExtension(classDef.type)) return@classDefForEach
             if (classDef.methods.any { m ->
-                    m.implementation?.instructions?.any { it.gmailStringOrNull()?.let(::renameGmailString) != null } == true
+                    m.implementation?.instructions?.any {
+                        val value = it.gmailStringOrNull()
+                        value == GNP_ORIGINAL_PACKAGE_MARKER || value?.let(::renameGmailString) != null
+                    } == true
                 }
             ) {
                 holders += classDef.type
@@ -551,6 +597,13 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
                 val instructions = method.implementation?.instructions?.toList() ?: continue
                 instructions.forEachIndexed { index, insn ->
                     val value = insn.gmailStringOrNull() ?: return@forEachIndexed
+                    if (value == GNP_ORIGINAL_PACKAGE_MARKER) {
+                        method.replaceInstruction(
+                            index,
+                            "const-string v${(insn as OneRegisterInstruction).registerA}, \"$PACKAGE_GMAIL\"",
+                        )
+                        return@forEachIndexed
+                    }
                     val to = renameGmailString(value) ?: return@forEachIndexed
                     val opcode = if (insn.opcode == Opcode.CONST_STRING) "const-string" else "const-string/jumbo"
                     method.replaceInstruction(index, "$opcode v${(insn as OneRegisterInstruction).registerA}, \"$to\"")
