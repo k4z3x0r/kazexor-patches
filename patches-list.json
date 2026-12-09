@@ -19003,7 +19003,7 @@
     },
     {
       "name": "Clean shared tracking URLs",
-      "description": "Automatically strips si, utm_*, ref, fbclid, and gclid tracking parameters when copying or sharing SoundCloud links.",
+      "description": "Strips tracking parameters from SoundCloud links and optionally copies only the supplied URL. SoundCloud short links are kept as provided.",
       "default": true,
       "category": "Widgets, Privacy & System",
       "compatiblePackages": [
@@ -19070,7 +19070,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "copiedLinkFormat",
+          "title": "Copied link format",
+          "description": "Choose whether Copy Link keeps SoundCloud's message or copies only its supplied link. Short links are not resolved.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "share_text",
+          "values": {
+            "Keep SoundCloud share text": "share_text",
+            "Copy URL only (keep SoundCloud short link)": "url_only"
+          }
+        }
+      ]
     },
     {
       "name": "Clean text quick copy",
@@ -101370,62 +101383,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Skip Unsafe-Package Warning",
-      "description": "Redirects the unsafe-package warning to the template portal instead of blocking the app.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.lemon.lvoverseas",
-          "name": "CapCut",
-          "description": "Customize CapCut with CapCut X0R (79 policy-clean non-root patches): Aurora X0R v4.0 Control Hub (96 languages + 9 RTL), clone deeplink scoping, 120Hz timeline, precision scrub multiplier, compact multi-track density, preview speed presets (0.25x-4x), preview A-B loop region, Okabe-Ito color-blind waveform palette, WCAG AAA high-contrast timeline, hardware keyboard/stylus shortcuts, AMOLED black canvas, B&W luminance contrast check, custom UI font scale, color-grading-safe OLED dimmer, cinema matte & Golden Ratio guides, framing/9:16 safe-zone grid, workspace quick presets, offline editing badge, accidental-exit back guard, offline Script/Shot-List Vault, local project folder/tag organizer, media bin duplicate-clip detector, thumbnail cache budget limiter, low-memory render OOM shield, on-device export bitrate calculator, pre-export auto checkpoint, symlink-safe Draft Inspector, Draft Health Verifier, Auto-Snapshot ZIPs, Render Session Ledger, Storage Breakdown, Export History Log, Pre-Export Checklist, Pinned Projects Ledger & ZIP Backup, Projects-protected Cache Cleaner & Auto-Trim, .nomedia guard, pre-export Storage, Thermal & Battery monitors, headphone auto-pause, preview audio peak headroom meter, ear-health & loudness monitor, sensitive clipboard guard, per-app proxy router, Telemetry blocker, functional host allowlist, VPN compatibility, Biometric/PIN App Lock, CrashGuard, and Side-by-Side Clone. Preserves all platform integrity checks, security warnings, server-side access controls, paid tiers, watermarks, and Play Billing.",
-          "apkFileType": "APK",
-          "appIconColor": "#00E5FF",
-          "signatures": [
-            "6f33fd446f6e83a767d4fff9c19cecf76059814ea6a7ea71df1d0def2d75db31"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "20.5.0",
-              "versionCodes": {
-                "ARM64_V8A": 20501600
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": "20.3.0",
-              "versionCodes": {
-                "ARM64_V8A": 20300002
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": "20.0.0",
-              "versionCodes": {
-                "ARM64_V8A": 20001600
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]

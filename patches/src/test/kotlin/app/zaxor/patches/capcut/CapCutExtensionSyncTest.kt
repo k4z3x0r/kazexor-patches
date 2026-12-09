@@ -119,12 +119,21 @@ class CapCutExtensionSyncTest {
         val names = allPatches.mapNotNull { it.name }
         assertEquals(79, names.size, "Every CapCut patch must declare a non-null name")
         assertEquals(names.toSet().size, names.size, "Duplicate CapCut patch names detected")
+        assertFalse("Skip Unsafe-Package Warning" in names, "CapCut integrity-warning suppression must stay out of the patch bundle")
 
         val versions = CapCutConstants.COMPATIBILITY_CAPCUT.targets.mapNotNull { it.version }
         assertTrue("20.5.0" in versions, "CapCut must target verified official 20.5.0")
         assertEquals("com.lemon.lvoverseas", CapCutConstants.PACKAGE_NAME)
 
         val root = locateRepoRoot()
+        assertFalse(
+            File(root, "patches/src/main/kotlin/app/zaxor/patches/capcut/pro/CapcutBypassUnsafeModalPatch.kt").exists(),
+            "CapCut unsafe-package warning suppression source must be removed",
+        )
+        val manifest = File(root, "patches-list.json").readText()
+        assertFalse(manifest.contains("\"name\": \"Skip Unsafe-Package Warning\""),
+            "Generated patch inventory must not expose CapCut integrity-warning suppression")
+
         val javaEnum = File(root, "extensions/capcut/src/main/java/app/zaxor/extension/capcut/CapCutPatchFeature.java").readText()
         val enumIds = Regex(""""([a-z0-9_]+)",\s*Section\.""").findAll(javaEnum).map { it.groupValues[1] }.toSet()
         assertEquals(CapCutFeatureId.ALL.toSet(), enumIds, "CapCutFeatureId.ALL must match CapCutPatchFeature 1-to-1")

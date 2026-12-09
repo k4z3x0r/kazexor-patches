@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.82.1** (`main`) · **2405 patches** across **52 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.82.1** (`main`) · **2404 patches** across **52 apps** · back to [README](README.md)
 
 ---
 
@@ -282,7 +282,6 @@
 | **Scope internal deep links to own package** | Scopes unpackaged internal capcut:// Activity intents to this app's package ID so side-by-side CapCut X0R never pops Android's 'Open with' resolver. |
 | **Sensitive clipboard flag &amp; auto-clear** | Marks sensitive clipboard exports with Android 13+ EXTRA_IS_SENSITIVE and schedules identity-checked 60-second clipboard auto-clear so system overlays never expose settings backups or private links. |
 | **Settings menu** | Adds the CapCut X0R Aurora v3.5 Cyan-Obsidian Control Hub (96 languages + 9 RTL, Support Center, Theme Studio, Draft Inspector, Script/Shot Vault, Safe Cache Cleaner, Audio Monitor, Quick Profiles &amp; JSON Backup) accessible via floating X0R pill, dynamic launcher shortcut, and zaxor-capcut://settings deep link.<br><sub>Options: Default settings language</sub> |
-| **Skip Unsafe-Package Warning** | Redirects the unsafe-package warning to the template portal instead of blocking the app. |
 | **Studio ear-health volume safety guard** | Clamps headphone STREAM_MUSIC volume to a safe studio threshold (configurable 40-95%, default 75%) when entering Editor/Preview. |
 | **Suppress cold-start &amp; export login nags** | Suppresses repetitive cold-start and post-export login nag prompts while keeping real account login and authentication 100% functional (GPL-3.0 upstream credit: durgesh0505/chiggi_morphe_patches). |
 | **Suppress forced update popups** | Prevents server-driven forced update dialogs inside VersionUpdateService from interrupting editing sessions (GPL-3.0 upstream credit: durgesh0505/chiggi_morphe_patches). |
@@ -2109,7 +2108,7 @@
 | **Block MoEngage promos &amp; upsell banners** | Suppresses startup MoEngage marketing popups and nudges, hides the Library upgrade button, and suppresses SDUI Home upsell/ad banner placeholders. |
 | **Bluetooth reconnect auto-play suppression guard** | Monitors Android AudioDeviceCallback for Bluetooth A2DP/BLE reconnects and suppresses unwanted car-stereo or earbud auto-resume blasts when music was paused. |
 | **Change package name** | Renames the SoundCloud package ID, internal receiver permission, and ContentProvider authorities so modded SoundCloud installs alongside stock SoundCloud.<br><sub>Options: Package name, Update receiver permissions, Update provider authorities</sub> |
-| **Clean shared tracking URLs** | Automatically strips si, utm_*, ref, fbclid, and gclid tracking parameters when copying or sharing SoundCloud links. |
+| **Clean shared tracking URLs** | Strips tracking parameters from SoundCloud links and optionally copies only the supplied URL. SoundCloud short links are kept as provided.<br><sub>Options: Copied link format</sub> |
 | **Compact 2×2 square player widget** | Adds a compact 2×2 dark square home-screen player widget synced live with track artwork, title, artist, and media transport controls. |
 | **Crash log &amp; exit diagnostics** | Records PII-safe uncaught crash traces to a rolling 256 KB fsync file and includes Android 11+ historical process exit reasons (ANR, native crash, OOM) in X0R Diagnostic Logs. |
 | **Curated dark theme palettes** | Applies a curated dark color scheme (Catppuccin Mocha, Nord, Dracula, Tokyo Night, or Midnight Ocean) to SoundCloud surfaces, dialogs, and accents.<br><sub>Options: Dark theme palette</sub> |
