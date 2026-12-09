@@ -2,10 +2,10 @@
 """
 Host-wide Shared Android Device Coordinator & Persistent FIFO Testing Queue.
 
-Guarantees exclusive ownership of each physical Android device (keyed by ADB serial)
-using an OS-backed Windows named mutex (fallback flock on POSIX), transactional JSON
-state persistence, duplicate-job prevention, heartbeat tracking, stale-token rejection,
-dead-waiter queue eviction, and safe crash recovery without ever stealing an active session.
+Coordinates clients using the same state store with an OS-backed Windows named mutex
+(fallback flock on POSIX), transactional JSON persistence, a FIFO queue, ownership tokens
+and bounded ADB execution. Legacy coordinators use separate stores; see
+docs/DEVICE_COORDINATION.md before treating a free local queue as a free device.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import argparse
 import ctypes
 import hashlib
 import json
+import math
 import os
 import secrets
 import shutil
@@ -26,7 +27,15 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 DEFAULT_STATE_DIR = Path.home() / ".gemini" / "shared-device-coordinator"
-STALE_HEARTBEAT_SEC = 180.0
+FORBIDDEN_ADB_SUBCOMMANDS = frozenset({
+    "kill-server", "start-server", "reconnect", "disconnect", "connect", "root", "unroot",
+    "tcpip", "usb", "mdns", "pair", "nodaemon", "reboot", "reboot-bootloader", "sideload",
+    "remount", "disable-verity", "enable-verity", "emu", "forward", "reverse",
+})
+
+
+class CoordinatorStateError(RuntimeError):
+    """Existing ownership state cannot be trusted; leave it intact and refuse handover."""
 
 
 def _resolve_default_adb() -> str:
@@ -79,13 +88,14 @@ def _pid_alive(pid: int) -> bool:
         handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, int(pid))
         if not handle:
             err = ctypes.get_last_error()
-            # ERROR_ACCESS_DENIED (5) means process exists but owned by another context.
-            return err == 5
+            # ERROR_INVALID_PARAMETER (87) identifies an absent PID. Access denial
+            # and other inspection failures cannot establish that an owner exited.
+            return err != 87
         try:
             code = ctypes.c_ulong(0)
             if kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
                 return code.value == STILL_ACTIVE
-            return False
+            return True
         finally:
             kernel32.CloseHandle(handle)
     try:
@@ -175,29 +185,41 @@ class DeviceCoordinator:
         }
 
     def _load(self) -> Dict[str, Any]:
-        if not self.state_file.is_file():
-            return self._default_state()
         try:
             data = json.loads(self.state_file.read_text(encoding="utf-8"))
-            if not isinstance(data, dict) or data.get("serial") != self.serial:
-                return self._default_state()
+            if not isinstance(data, dict) or data.get("serial") != self.serial or data.get("schema_version") != 1:
+                raise ValueError("unrecognized coordinator schema or serial")
+            if not all(key in data for key in ("active", "queue", "history")):
+                raise ValueError("missing ownership state fields")
             active = data.get("active")
             if active is not None and not isinstance(active, dict):
-                active = None
+                raise ValueError("active owner is not an object")
             raw_queue = data.get("queue")
-            queue = [item for item in raw_queue if isinstance(item, dict)] if isinstance(raw_queue, list) else []
             raw_history = data.get("history")
-            history = [item for item in raw_history if isinstance(item, dict)] if isinstance(raw_history, list) else []
+            for name, entries in (("queue", raw_queue), ("history", raw_history)):
+                if not isinstance(entries, list) or any(not isinstance(item, dict) for item in entries):
+                    raise ValueError(f"{name} is not a list of job objects")
+            for job in ([active] if active is not None else []) + raw_queue:
+                if (job.get("serial") != self.serial or not job.get("job_id") or not job.get("owner")
+                        or "host" not in job or "pid" not in job):
+                    raise ValueError("incomplete job ownership record")
+            if active is not None and (active.get("status") != "ACTIVE" or not active.get("token")):
+                raise ValueError("invalid active lease")
+            updated_at = float(data.get("updated_at") or _now())
+            if not math.isfinite(updated_at):
+                raise ValueError("invalid state timestamp")
             return {
                 "schema_version": 1,
                 "serial": self.serial,
                 "active": active,
-                "queue": queue,
-                "history": history,
-                "updated_at": float(data.get("updated_at") or _now()),
+                "queue": raw_queue,
+                "history": raw_history,
+                "updated_at": updated_at,
             }
-        except (OSError, ValueError, TypeError):
+        except FileNotFoundError:
             return self._default_state()
+        except (OSError, ValueError, TypeError) as exc:
+            raise CoordinatorStateError(f"Refusing unreadable or invalid coordinator state {self.state_file}: {exc}") from exc
 
     def _save(self, state: Dict[str, Any]) -> None:
         _ensure_private_dir(self.state_dir)
@@ -228,41 +250,32 @@ class DeviceCoordinator:
         except (TypeError, ValueError):
             return default
 
-    @staticmethod
-    def _safe_float(value: Any, default: float = 0.0) -> float:
-        try:
-            return float(value)
-        except (TypeError, ValueError):
-            return default
-
-    def _is_entry_dead(self, entry: Dict[str, Any], timestamp_key: str) -> Optional[str]:
+    def _is_entry_dead(self, entry: Dict[str, Any]) -> Optional[str]:
         """Returns a dead-owner reason string if the owner process is verified dead, else None."""
         host = str(entry.get("host") or "")
         pid = self._safe_int(entry.get("pid"), 0)
-        same_host = (host == socket.gethostname())
-        if same_host:
-            if _pid_alive(pid):
-                return None
+        if host == socket.gethostname() and pid > 0 and not _pid_alive(pid):
             return f"owner pid={pid} is dead on {host}"
-        ts = self._safe_float(entry.get(timestamp_key), 0.0)
-        age = _now() - ts
-        if age < STALE_HEARTBEAT_SEC:
-            return None
-        return f"remote owner {host} stale ({age:.1f}s)"
+        # An expired heartbeat, unknown PID or remote host is not evidence of death.
+        return None
 
     def _can_safely_recover_active(self, active: Dict[str, Any], check_device: bool) -> Dict[str, Any]:
-        """Never steal solely on timeout on the local host; require owner PID dead and no active test runner."""
-        dead_reason = self._is_entry_dead(active, "heartbeat_at")
+        """Require a verified dead local owner; never reclaim on heartbeat timeout alone."""
+        dead_reason = self._is_entry_dead(active)
         if dead_reason is None:
             host = str(active.get("host") or "")
             pid = self._safe_int(active.get("pid"), 0)
-            return {"recoverable": False, "reason": f"owner pid={pid} is still alive on {host}"}
-        if check_device and Path(self.adb_path).is_file():
+            return {"recoverable": False, "reason": f"owner pid={pid} on {host} is alive or its exit cannot be verified"}
+        if check_device:
+            if not Path(self.adb_path).is_file() and not shutil.which(self.adb_path):
+                return {"recoverable": False, "reason": "requested device inspection unavailable: adb not found"}
             try:
                 proc = subprocess.run(
                     [self.adb_path, "-s", self.serial, "shell", "ps -A -o PID,ARGS"],
                     capture_output=True, text=True, timeout=5,
                 )
+                if proc.returncode != 0:
+                    return {"recoverable": False, "reason": "requested device inspection failed"}
                 for raw_line in proc.stdout.splitlines():
                     line = raw_line.strip()
                     if not line:
@@ -273,15 +286,16 @@ class DeviceCoordinator:
                     if "uiautomator" in lower or "am instrument" in lower:
                         return {"recoverable": False, "reason": f"device-side test process active: {line}"}
             except (OSError, subprocess.SubprocessError):
-                pass
-        return {"recoverable": True, "reason": f"{dead_reason} and no active test runner"}
+                return {"recoverable": False, "reason": "requested device inspection failed"}
+        reason = f"{dead_reason}; device runner inspection {'passed' if check_device else 'not requested'}"
+        return {"recoverable": True, "reason": reason}
 
     def _evict_dead_queue_heads(self, state: Dict[str, Any], keep_job_id: str) -> None:
         """Evicts crashed queued head waiters so subsequent healthy jobs never deadlock."""
         queue: List[Dict[str, Any]] = state["queue"]
         while queue and queue[0].get("job_id") != keep_job_id:
             head = queue[0]
-            dead_reason = self._is_entry_dead(head, "enqueued_at")
+            dead_reason = self._is_entry_dead(head)
             if dead_reason is None:
                 break
             evicted = queue.pop(0)
@@ -363,6 +377,9 @@ class DeviceCoordinator:
         pid_val = int(pid if pid is not None else os.getppid())
         with _os_mutex(self.serial, self.state_dir):
             state = self._load()
+            queued = next((job for job in state["queue"] if job.get("job_id") == job_id), None)
+            if queued and queued.get("owner") != owner:
+                return {"acquired": False, "reason": "owner mismatch for queued job"}
             active = state["active"]
             if active:
                 if active.get("job_id") == job_id:
@@ -464,14 +481,35 @@ class DeviceCoordinator:
             }
 
     def adb_exec(self, token: str, adb_args: List[str], timeout_sec: float = 60.0) -> int:
-        if not self.validate_token(token):
-            sys.stderr.write("ERROR: stale or invalid device ownership token; refusing adb command.\n")
-            return 42
-        self.heartbeat(token)
-        cmd = [self.adb_path, "-s", self.serial] + adb_args
-        proc = subprocess.run(cmd, timeout=timeout_sec)
-        self.heartbeat(token)
-        return proc.returncode
+        if not math.isfinite(timeout_sec) or timeout_sec <= 0:
+            sys.stderr.write("ERROR: ADB timeout must be finite and positive.\n")
+            return 2
+        args = list(adb_args)
+        if args and args[0] == "--":
+            args = args[1:]
+        if (not args or args[0].startswith("-") or args[0].lower() in FORBIDDEN_ADB_SUBCOMMANDS
+                or (args[0].lower() == "logcat" and any(arg in ("-c", "--clear") for arg in args[1:]))):
+            sys.stderr.write("ERROR: invalid, global or disruptive ADB command; refusing shared-device operation.\n")
+            return 4
+        # Keep validation, execution and handover in one critical section. Releasing the
+        # mutex after validation permits another owner to acquire before this command runs.
+        with _os_mutex(self.serial, self.state_dir):
+            state = self._load()
+            active = state["active"]
+            if not active or not token or not secrets.compare_digest(str(active.get("token") or ""), str(token)):
+                sys.stderr.write("ERROR: stale or invalid device ownership token; refusing adb command.\n")
+                return 42
+            active["heartbeat_at"] = _now()
+            self._save(state)
+            try:
+                proc = subprocess.run([self.adb_path, "-s", self.serial] + args, timeout=timeout_sec)
+                return proc.returncode
+            except subprocess.TimeoutExpired:
+                sys.stderr.write("ERROR: ADB command timed out; ownership retained until explicit release.\n")
+                return 124
+            finally:
+                active["heartbeat_at"] = _now()
+                self._save(state)
 
     @staticmethod
     def _queue_position(queue: List[Dict[str, Any]], job_id: str) -> int:
@@ -563,4 +601,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except CoordinatorStateError as exc:
+        sys.stderr.write(f"ERROR: {exc}\n")
+        sys.exit(3)

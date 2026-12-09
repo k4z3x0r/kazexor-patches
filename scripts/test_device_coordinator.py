@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import os
+import json
+import socket
+import subprocess
 import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from device_coordinator import DeviceCoordinator
+from device_coordinator import CoordinatorStateError, DeviceCoordinator
 
 
 class DeviceCoordinatorTest(unittest.TestCase):
@@ -147,6 +151,179 @@ class DeviceCoordinatorTest(unittest.TestCase):
         self.assertIsNone(c2.status()["active"])
         self.assertIsNotNone(c1.status()["active"])
         self.assertTrue(c1.release(r1["token"])["released"])
+
+    def test_different_owner_cannot_acquire_queued_job(self) -> None:
+        job = self.coord.enqueue("audit", "pkg", "owner-bound", "owner-a", pid=os.getpid())
+        rejected = self.coord.acquire(job["job"]["job_id"], "owner-b", pid=os.getpid())
+        self.assertFalse(rejected["acquired"])
+        self.assertIsNone(self.coord.status()["active"])
+        self.assertEqual(self.coord.status()["queue"][0]["owner"], "owner-a")
+        accepted = self.coord.acquire(job["job"]["job_id"], "owner-a", pid=os.getpid())
+        self.assertTrue(accepted["acquired"])
+        self.coord.release(accepted["token"])
+
+    def test_unknown_remote_owner_is_never_recovered_by_timeout(self) -> None:
+        first = self.coord.enqueue("audit", "pkg", "remote-active", "remote", pid=os.getpid())
+        first_lease = self.coord.acquire(first["job"]["job_id"], "remote", pid=os.getpid())
+        state = self.coord._load()
+        state["active"]["host"] = "unverifiable-other-host"
+        state["active"]["heartbeat_at"] = 0
+        self.coord._save(state)
+        second = self.coord.enqueue("audit", "pkg", "local-next", "local", pid=os.getpid())
+        result = self.coord.acquire(second["job"]["job_id"], "local", pid=os.getpid())
+        self.assertFalse(result["acquired"])
+        self.assertTrue(self.coord.validate_token(first_lease["token"]))
+
+    def test_remote_queued_head_and_unknown_pid_are_not_assumed_dead(self) -> None:
+        for host, pid in (("unverifiable-other-host", 999999), (socket.gethostname(), 0)):
+            with self.subTest(host=host, pid=pid):
+                coord = DeviceCoordinator("SERIAL_" + host, self.state_dir, "nonexistent_adb")
+                first = coord.enqueue("audit", "pkg", "first", "first", pid=os.getpid())
+                state = coord._load()
+                state["queue"][0].update(host=host, pid=pid, enqueued_at=0)
+                coord._save(state)
+                second = coord.enqueue("audit", "pkg", "next", "next", pid=os.getpid())
+                self.assertFalse(coord.acquire(second["job"]["job_id"], "next", pid=os.getpid())["acquired"])
+                self.assertEqual(coord.status()["queue"][0]["job_id"], first["job"]["job_id"])
+
+    def test_corrupt_active_state_is_not_reset_to_an_available_device(self) -> None:
+        first = self.coord.enqueue("audit", "pkg", "first", "first", pid=os.getpid())
+        lease = self.coord.acquire(first["job"]["job_id"], "first", pid=os.getpid())
+        valid_state = self.coord._load()
+        malformed = ["{broken-json", "[]", json.dumps({**valid_state, "serial": "OTHER"}),
+                     json.dumps({**valid_state, "active": "invalid"}),
+                     json.dumps({**valid_state, "active": {}}),
+                     json.dumps({**valid_state, "active": {**valid_state["active"], "serial": "OTHER"}}),
+                     json.dumps({**valid_state, "queue": ["invalid"]}),
+                     json.dumps({**valid_state, "schema_version": 99})]
+        for payload in malformed:
+            with self.subTest(payload=payload):
+                self.coord.state_file.write_text(payload, encoding="utf-8")
+                with self.assertRaises(CoordinatorStateError):
+                    self.coord.enqueue("audit", "pkg", "second", "second", pid=os.getpid())
+                self.assertEqual(self.coord.state_file.read_text(encoding="utf-8"), payload)
+        self.coord._save(valid_state)
+        self.assertTrue(self.coord.release(lease["token"])["released"])
+
+    def test_unreadable_state_is_preserved(self) -> None:
+        self.coord.enqueue("audit", "pkg", "unreadable", "owner", pid=os.getpid())
+        original = self.coord.state_file.read_bytes()
+        with patch("device_coordinator.Path.read_text", side_effect=PermissionError("sharing violation")):
+            with self.assertRaises(CoordinatorStateError):
+                self.coord.enqueue("audit", "pkg", "second", "second", pid=os.getpid())
+        self.assertEqual(self.coord.state_file.read_bytes(), original)
+
+    def test_device_inspection_failure_cannot_authorize_recovery(self) -> None:
+        first = self.coord.enqueue("audit", "pkg", "dead", "first", pid=999999)
+        self.coord.acquire(first["job"]["job_id"], "first", pid=999999)
+        second = self.coord.enqueue("audit", "pkg", "next", "next", pid=os.getpid())
+        with patch("device_coordinator.subprocess.run", side_effect=OSError("device unreachable")):
+            result = self.coord.acquire(second["job"]["job_id"], "next", pid=os.getpid(), check_device=True)
+        self.assertFalse(result["acquired"])
+
+    def test_requested_device_inspection_checks_subprocess_failure(self) -> None:
+        first = self.coord.enqueue("audit", "pkg", "dead", "first", pid=999999)
+        self.coord.acquire(first["job"]["job_id"], "first", pid=999999)
+        second = self.coord.enqueue("audit", "pkg", "next", "next", pid=os.getpid())
+        for failure in (subprocess.CompletedProcess("adb", 1, "", "offline"), OSError("offline")):
+            with self.subTest(failure=type(failure).__name__), patch("device_coordinator.shutil.which", return_value="fake-adb"):
+                with patch("device_coordinator.subprocess.run") as run:
+                    if isinstance(failure, BaseException):
+                        run.side_effect = failure
+                    else:
+                        run.return_value = failure
+                    self.assertFalse(self.coord.acquire(second["job"]["job_id"], "next", pid=os.getpid(), check_device=True)["acquired"])
+
+    def test_windows_process_inspection_errors_do_not_prove_owner_exit(self) -> None:
+        import device_coordinator
+        if device_coordinator.os.name != "nt":
+            self.skipTest("Windows process inspection regression")
+        for error_code in (5, 6, 87):
+            with self.subTest(error_code=error_code), patch("device_coordinator.ctypes.WinDLL") as dll:
+                dll.return_value.OpenProcess.return_value = None
+                with patch("device_coordinator.ctypes.get_last_error", return_value=error_code):
+                    self.assertEqual(device_coordinator._pid_alive(999999), error_code != 87)
+        with patch("device_coordinator.ctypes.WinDLL") as dll:
+            dll.return_value.OpenProcess.return_value = 123
+            dll.return_value.GetExitCodeProcess.return_value = False
+            self.assertTrue(device_coordinator._pid_alive(999999))
+
+    def test_release_and_handover_wait_for_inflight_adb_command(self) -> None:
+        first = self.coord.enqueue("audit", "pkg", "first", "first", pid=os.getpid())
+        lease = self.coord.acquire(first["job"]["job_id"], "first", pid=os.getpid())
+        command_entered = threading.Event()
+        finish_command = threading.Event()
+        release_started = threading.Event()
+        release_finished = threading.Event()
+        outcomes = {}
+
+        def fake_run(*args, **kwargs):
+            command_entered.set()
+            if not finish_command.wait(3):
+                raise RuntimeError("test command was not released")
+            return subprocess.CompletedProcess(args[0], 0)
+
+        def command():
+            try:
+                outcomes["command"] = self.coord.adb_exec(lease["token"], ["shell", "echo", "audit"])
+            except BaseException as exc:
+                outcomes["command_error"] = exc
+
+        def release():
+            release_started.set()
+            try:
+                outcomes["release"] = self.coord.release(lease["token"])
+            except BaseException as exc:
+                outcomes["release_error"] = exc
+            finally:
+                release_finished.set()
+
+        with patch("device_coordinator.subprocess.run", side_effect=fake_run):
+            command_thread = threading.Thread(target=command)
+            release_thread = threading.Thread(target=release)
+            command_thread.start()
+            try:
+                self.assertTrue(command_entered.wait(2))
+                release_thread.start()
+                self.assertTrue(release_started.wait(2))
+                self.assertFalse(release_finished.wait(0.1), "lease released while ADB was still executing")
+            finally:
+                finish_command.set()
+                command_thread.join(3)
+                if release_thread.ident is not None:
+                    release_thread.join(3)
+        self.assertFalse(command_thread.is_alive())
+        self.assertFalse(release_thread.is_alive())
+        self.assertNotIn("command_error", outcomes)
+        self.assertNotIn("release_error", outcomes)
+        self.assertEqual(outcomes["command"], 0)
+        self.assertTrue(outcomes["release"]["released"])
+
+    def test_broker_rejects_transport_override_and_disruptive_commands(self) -> None:
+        job = self.coord.enqueue("audit", "pkg", "guard", "owner", pid=os.getpid())
+        lease = self.coord.acquire(job["job"]["job_id"], "owner", pid=os.getpid())
+        with patch("device_coordinator.subprocess.run") as run:
+            for args in (["-s", "OTHER", "shell", "id"], ["-t", "2", "shell", "id"],
+                         ["kill-server"], ["root"], ["reboot"], ["logcat", "--clear"], []):
+                with self.subTest(args=args):
+                    self.assertNotEqual(self.coord.adb_exec(lease["token"], args), 0)
+            run.assert_not_called()
+        self.coord.release(lease["token"])
+
+    def test_adb_timeout_releases_execution_guard_without_revoking_lease(self) -> None:
+        job = self.coord.enqueue("audit", "pkg", "timeout", "owner", pid=os.getpid())
+        lease = self.coord.acquire(job["job"]["job_id"], "owner", pid=os.getpid())
+        with patch("device_coordinator.subprocess.run", side_effect=subprocess.TimeoutExpired("adb", 0.1)):
+            self.assertEqual(self.coord.adb_exec(lease["token"], ["shell", "echo", "audit"], timeout_sec=0.1), 124)
+        self.assertTrue(self.coord.validate_token(lease["token"]))
+        self.assertTrue(self.coord.release(lease["token"])["released"])
+
+    def test_adb_timeout_must_be_bounded(self) -> None:
+        with patch("device_coordinator.subprocess.run") as run:
+            for timeout in (0, -1, float("inf"), float("nan")):
+                with self.subTest(timeout=timeout):
+                    self.assertEqual(self.coord.adb_exec("unused", ["shell", "echo", "audit"], timeout), 2)
+            run.assert_not_called()
 
 
 if __name__ == "__main__":
