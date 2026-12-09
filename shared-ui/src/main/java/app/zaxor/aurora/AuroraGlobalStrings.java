@@ -686,6 +686,13 @@ public final class AuroraGlobalStrings {
         return (en != null && keyId < en.length) ? en[keyId] : "";
     }
 
+    /** Returns the bundled English catalog value without applying user-installed overrides. */
+    public static String getEnglish(int keyId) {
+        if (keyId < 0 || keyId >= KEY_COUNT) return "";
+        String[] en = tableForIndex(0);
+        return (en != null && keyId < en.length && en[keyId] != null) ? en[keyId] : "";
+    }
+
     public static int keyIndex(String key) {
         Integer id = key != null ? KEY_TO_ID.get(key) : null;
         return id != null ? id : -1;

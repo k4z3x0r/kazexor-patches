@@ -31,22 +31,24 @@ public final class GmailI18n {
     }
 
     public static String t(String en, String vi) {
-        return isVietnamese() ? vi : en;
+        String mode = GmailSettings.getLanguage();
+        AuroraI18n.syncActiveLanguageMode(mode);
+        return AuroraI18n.selectEnViOrTr(mode, en, vi);
     }
 
     public static String featureTitle(GmailPatchFeature feature) {
         if (feature == null) return "";
-        return isVietnamese() ? feature.titleVi : feature.titleEn;
+        return t(feature.titleEn, feature.titleVi);
     }
 
     public static String featureDesc(GmailPatchFeature feature) {
         if (feature == null) return "";
-        return isVietnamese() ? feature.descVi : feature.descEn;
+        return t(feature.descEn, feature.descVi);
     }
 
     public static String sectionTitle(GmailPatchFeature.Category category) {
         if (category == null) return "";
-        return isVietnamese() ? category.vi : category.en;
+        return t(category.en, category.vi);
     }
 
     public static String foldForSearch(String input) {

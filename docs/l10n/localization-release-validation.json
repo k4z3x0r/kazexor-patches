@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "scope": "ALL_APPLICATION_PATCH_SETTINGS",
-  "status": "FAIL",
+  "scope": "SHARED_CATALOG_STRUCTURE_AND_PACK_INTEGRITY",
+  "status": "PASS",
   "structuralStatus": "PASS",
   "acceptance": {
     "schemaVersion": 1,

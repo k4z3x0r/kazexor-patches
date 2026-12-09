@@ -236,6 +236,25 @@ public final class GmailExtensionTest {
         assertFalse(GmailSettings.isFeatureToggledOn(GmailPatchFeature.EXTERNAL_LINK_GUARD));
     }
 
+    @Test
+    public void commonCatalogLabelsTranslateForOtherLocalesAndUnknownTextStaysEnglish() {
+        GmailSettings.setLanguage("fr");
+        assertEquals("Enregistrer", GmailI18n.t("Save", "Lưu"));
+        assertEquals("Enregistrer", app.zaxor.aurora.AuroraI18n.t("fr", "Save", null, null));
+        assertEquals("App-specific Gmail label", GmailI18n.t(
+                "App-specific Gmail label", "Nhãn Gmail riêng"));
+    }
+
+    @Test
+    public void vietnameseAndTurkishLegacySelectionRemainIntact() {
+        GmailSettings.setLanguage("vi");
+        assertEquals("Lưu", GmailI18n.t("Save", "Lưu"));
+
+        GmailSettings.setLanguage("tr");
+        assertEquals(app.zaxor.aurora.AuroraI18n.translateEnToTr("Save"),
+                GmailI18n.t("Save", "Lưu"));
+    }
+
     private static final class InMemorySharedPreferences implements SharedPreferences {
         private final Map<String, Object> data = new HashMap<>();
 

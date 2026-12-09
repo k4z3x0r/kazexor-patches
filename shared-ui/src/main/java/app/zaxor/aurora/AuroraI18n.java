@@ -9,8 +9,13 @@ import java.text.Collator;
 import java.text.DateFormat;
 import java.text.Normalizer;
 import java.text.NumberFormat;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Shared global Patch-Settings-only multilingual localization engine (200+ genuinely distinct living
@@ -29,6 +34,7 @@ public final class AuroraI18n {
     public static final String LANG_TR = "tr";
 
     private static volatile String activeLanguageMode = LANG_AUTO;
+    private static volatile Map<String, Integer> uniqueEnglishKeyIds;
 
     private AuroraI18n() { }
 
@@ -361,24 +367,54 @@ public final class AuroraI18n {
         return sb.toString();
     }
 
-    /** Trilingual selector accepting an explicit resolved or raw language mode. */
+    /** Selector accepting an explicit resolved or raw language mode. */
     public static String t(String lang, String en, String vi, String tr) {
         String eff = resolveEffective(lang);
         if (LANG_VI.equals(eff)) return vi != null ? vi : en;
         if (LANG_TR.equals(eff)) return tr != null ? tr : en;
-        return en;
+        return translateCatalogMatch(eff, en);
     }
 
     /**
      * Convenience selector for legacy bilingual {@code (en, vi)} call sites:
      * returns {@code vi} in Vietnamese, translates {@code en} via {@link AuroraTrDictionary} in
-     * Turkish, and returns {@code en} in other locales.
+     * Turkish, translates exact unique shared-catalog matches in other locales, and returns
+     * app-specific strings unchanged when no unambiguous shared key exists.
      */
     public static String selectEnViOrTr(String mode, String en, String vi) {
         String eff = resolveEffective(mode);
         if (LANG_VI.equals(eff)) return vi != null ? vi : en;
         if (LANG_TR.equals(eff)) return translateEnToTr(en);
-        return en;
+        return translateCatalogMatch(eff, en);
+    }
+
+    private static String translateCatalogMatch(String locale, String english) {
+        if (english == null) return null;
+        Integer keyId = uniqueEnglishKeyIds().get(english);
+        return keyId == null ? english : s(locale, keyId);
+    }
+
+    private static Map<String, Integer> uniqueEnglishKeyIds() {
+        Map<String, Integer> cached = uniqueEnglishKeyIds;
+        if (cached != null) return cached;
+        synchronized (AuroraI18n.class) {
+            cached = uniqueEnglishKeyIds;
+            if (cached == null) {
+                HashMap<String, Integer> ids = new HashMap<>(AuroraGlobalStrings.KEY_COUNT * 2);
+                Set<String> ambiguous = new HashSet<>();
+                for (int i = 0; i < AuroraGlobalStrings.KEY_COUNT; i++) {
+                    String value = AuroraGlobalStrings.getEnglish(i);
+                    if (value.isEmpty() || ambiguous.contains(value)) continue;
+                    if (ids.putIfAbsent(value, i) != null) {
+                        ids.remove(value);
+                        ambiguous.add(value);
+                    }
+                }
+                cached = Collections.unmodifiableMap(ids);
+                uniqueEnglishKeyIds = cached;
+            }
+        }
+        return cached;
     }
 
     /** Translates an English UI label, heading, or patch description into natural Turkish. */

@@ -24,10 +24,13 @@ but is excluded from that identity count. Its aliases and actual translation lan
 need research; no resource was relabeled, deleted or translated by this correction.
 Registered identity counts are not counts of fully verified translations.
 
-Application-specific gaps remain: 46 modules call the EN/VI/TR selector, which returns
-English for other locales. Gmail feature titles/descriptions use EN/VI only. Those strings
-are not covered by the shared 204-key denominator. Presence of an extension directory
-does not prove its full translation coverage or runtime locale behavior.
+The legacy bilingual/trilingual selectors used by 46 modules now translate an exact
+English string when it matches one unique value in the shared 204-key catalog; ambiguous,
+app-specific, dynamic, or otherwise unmatched strings keep their English fallback. Gmail's
+feature titles, descriptions, and selector-backed labels use the same path. This improves
+common UI strings without making uncatalogued application copy complete. The 204-key
+shared denominator still does not cover every extension string, and selector coverage does
+not establish linguistic quality, per-application completeness, or runtime locale behavior.
 
 Refresh current evidence without rewriting language packs or the historical translation
 memory using:
