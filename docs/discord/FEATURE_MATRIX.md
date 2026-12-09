@@ -29,6 +29,7 @@ Every candidate feature discovered across `Bettercord` (170), `Fifix` (191), `Ve
 | Native animation speed & 120Hz & Keep awake | Bettercord / Original | `NativeProxy.getIsReducedMotion` + `DurationScale.effectiveScale` + `FragmentAnim` + resolution-matched 120Hz + owned wake flag | **IMPROVE** |
 | AMOLED pure black + OLED night dimmer | Cordly / Original | Dark-mode `colors.xml` `#000000` + in-window warm/auto-night scrim (zero overlay) | **MERGE & IMPROVE** |
 | Biometric/PIN App Lock & Recents Shield | Original (Wave G Security) | `BIOMETRIC_STRONG` + PBKDF2-100k off-UI-thread + cross-reboot lockout + `FLAG_SECURE` | **NEW FEATURE** |
+| Local Font, Color Emoji & JSON Theme Imports | Revenge / Vendetta / Bunny theme formats | SAF file picker; bounded private-cache import; TTF/OTF validation; spec-2 / Revenge color maps matched to native resources | **ADOPT & LIMIT TO MATCHED COLORS** |
 | Double-back exit & Floating X0R pill | Original (Zaxor) | `MainActivity.onBackPressed()` hook + in-window draggable pill (hidden when locked) | **NEW FEATURE** |
 | Pin built-in Hermes bundle (disable OTA) | Bettercord / Venus | Structural OTA download/apply guard | **ADOPT** |
 | Passkey re-sign compatibility hint | Venus-Patches | Actionable `RP ID cannot be validated` error message helper | **ADOPT** |

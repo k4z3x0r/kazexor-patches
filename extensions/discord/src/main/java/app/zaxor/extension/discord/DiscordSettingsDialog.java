@@ -284,7 +284,11 @@ public final class DiscordSettingsDialog extends Dialog {
                 {"cache", DiscordI18n.t("Dọn bộ nhớ đệm", "Safe Cache Cleaner"), DiscordI18n.t("An toàn NIO", "Symlink-safe NIO"),
                         "diag", DiscordI18n.t("Chẩn đoán", "Diagnostics"), DiscordI18n.t("Hook Native + JS", "Native + JS hits")},
                 {"backup", DiscordI18n.t("Sao lưu JSON", "JSON Backup"), DiscordI18n.t("Xuất / Nhập SAF", "SAF Export / Import"),
-                        "reset", DiscordI18n.t("Đặt lại mặc định", "Reset Defaults"), DiscordI18n.t("Giữ khóa bảo mật", "Keeps AppLock")}
+                        "reset", DiscordI18n.t("Đặt lại mặc định", "Reset Defaults"), DiscordI18n.t("Giữ khóa bảo mật", "Keeps AppLock")},
+                {"appearance", DiscordI18n.t("Nhập font, emoji & theme", "Import fonts, emoji & themes"),
+                        DiscordI18n.t("Tệp cục bộ · SAF", "Local files · SAF"),
+                        "appearance_reset", DiscordI18n.t("Xóa tùy chỉnh đã nhập", "Remove imported appearance"),
+                        DiscordI18n.t("Font · emoji · màu theme", "Font · emoji · theme colors")}
         };
 
         for (String[] r : rows) {
@@ -581,6 +585,39 @@ public final class DiscordSettingsDialog extends Dialog {
                     .setPositiveButton(DiscordI18n.t("Chép (đã ẩn token)", "Copy Redacted"), (d, w) -> {
                         DiscordRuntime.copySensitiveToClipboard(host, "Discord X0R Diagnostics", dump);
                         Toast.makeText(host, DiscordI18n.t("Đã chép an toàn", "Copied securely"), Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton(DiscordI18n.t("Đóng", "Close"), null)
+                    .create();
+            DiscordAppLock.secureDialog(dlg);
+            DiscordAppLock.trackOwnedDialog(dlg);
+            dlg.show();
+        } else if ("appearance".equals(id)) {
+            String[] options = {
+                    DiscordI18n.t("Font Discord (.ttf / .otf)", "Discord font (.ttf / .otf)"),
+                    DiscordI18n.t("Font emoji màu (.ttf / .otf)", "Color emoji font (.ttf / .otf)"),
+                    DiscordI18n.t("Theme màu Revenge/Vendetta (JSON)", "Revenge/Vendetta color theme (JSON)"),
+                    DiscordI18n.t("Xóa các tệp đã nhập", "Remove imported files")
+            };
+            AlertDialog dlg = new AlertDialog.Builder(host)
+                    .setTitle(DiscordI18n.t("Tùy chỉnh giao diện Discord", "Discord appearance imports"))
+                    .setItems(options, (d, which) -> {
+                        if (!(host instanceof DiscordSettingsActivity)) return;
+                        DiscordSettingsActivity activity = (DiscordSettingsActivity) host;
+                        if (which == 0) activity.launchSafImportFont();
+                        else if (which == 1) activity.launchSafImportEmojiFont();
+                        else if (which == 2) activity.launchSafImportTheme();
+                        else {
+                            new AlertDialog.Builder(host)
+                                    .setTitle(DiscordI18n.t("Xóa tùy chỉnh đã nhập?", "Remove imported appearance?"))
+                                    .setMessage(DiscordI18n.t("Font, emoji và màu theme cục bộ sẽ bị xóa.",
+                                            "The imported font, emoji font, and theme colors will be removed."))
+                                    .setPositiveButton(DiscordI18n.t("Xóa", "Remove"), (confirm, button) -> {
+                                        activity.resetAppearanceImports();
+                                        Toast.makeText(host, DiscordI18n.t("Đã xóa tùy chỉnh", "Imported appearance removed"), Toast.LENGTH_SHORT).show();
+                                    })
+                                    .setNegativeButton(DiscordI18n.t("Hủy", "Cancel"), null)
+                                    .show();
+                        }
                     })
                     .setNegativeButton(DiscordI18n.t("Đóng", "Close"), null)
                     .create();

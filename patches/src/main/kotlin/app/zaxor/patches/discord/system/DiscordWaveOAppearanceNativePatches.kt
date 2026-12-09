@@ -120,7 +120,7 @@ val discordCustomFontOverridePatch = patch(
 @Suppress("unused")
 val discordSystemEmojiOverridePatch = patch(
     name = "System & custom emoji pack",
-    description = "Renders Unicode emojis using your phone's emoji font or an imported OpenType color-emoji font (CBDT/COLR/sbix/SVG) via structural asset:///emoji- discovery while keeping custom server emojis untouched.",
+    description = "Renders Unicode emojis using the phone's emoji font or a validated local OpenType color-emoji font selected in Discord X0R; server emojis remain untouched.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_DISCORD)
@@ -195,11 +195,11 @@ val discordMaterialYouColorsPatch = patch(
     }
 }
 
-// 4. Custom JSON themes engine (Revenge/Vendetta JSON themes + Pitch-Black AMOLED RN preset + native color sync)
+// 4. Local JSON theme color import (Vendetta/Bunny spec 2 + Revenge colors; native resources only)
 @Suppress("unused")
 val discordCustomJsonThemesPatch = patch(
-    name = "Custom JSON themes engine",
-    description = "Loads Revenge/Vendetta-compatible JSON color themes with built-in Pitch-Black AMOLED React Native tokens and live native surface color sync.",
+    name = "Import JSON theme colors",
+    description = "Imports local Vendetta/Bunny spec-2 or Revenge colors JSON and maps matching native Discord color resources; unmatched colors are reported.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_DISCORD)

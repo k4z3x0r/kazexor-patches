@@ -118,16 +118,18 @@ public final class DiscordNativeWaveO {
     private static final class ColorTable {
         final int[] keys;
         final int[] values;
+        final int[] alpha;
         final String raw;
 
-        ColorTable(int[] keys, int[] values, String raw) {
+        ColorTable(int[] keys, int[] values, int[] alpha, String raw) {
             this.keys = keys;
             this.values = values;
+            this.alpha = alpha;
             this.raw = raw;
         }
     }
 
-    private static final ColorTable EMPTY_COLORS = new ColorTable(new int[0], new int[0], "");
+    private static final ColorTable EMPTY_COLORS = new ColorTable(new int[0], new int[0], new int[0], "");
 
     private static volatile Context appContext;
     private static volatile Typeface importedFont;
@@ -162,7 +164,7 @@ public final class DiscordNativeWaveO {
                 emojiCacheFolder = cache;
             }
             File monetFile = new File(appContext.getFilesDir(), MONET_TABLE_FILE);
-            if (monetFile.isFile() && monetFile.length() <= MAX_MONET_ENTRIES * 12L + 16L) {
+            if (monetFile.isFile() && monetFile.length() <= MAX_MONET_ENTRIES * 14L + 16L) {
                 String raw = new String(Files.readAllBytes(monetFile.toPath()), StandardCharsets.UTF_8).trim();
                 ColorTable parsed = parseColorTable(raw);
                 if (parsed != null) colorTable = parsed;
@@ -555,7 +557,8 @@ public final class DiscordNativeWaveO {
         int at = Arrays.binarySearch(keys, color & 0xFFFFFF);
         if (at < 0 || at >= cur.values.length) return color;
         DiscordLogger.recordHit("native_color_remapped");
-        return (color & 0xFF000000) | cur.values[at];
+        int alpha = cur.alpha[at] < 0 ? (color >>> 24) & 0xFF : cur.alpha[at];
+        return (alpha << 24) | cur.values[at];
     }
 
     public static String readMaterialYouPalettesJson(Context ctx) {
@@ -585,22 +588,46 @@ public final class DiscordNativeWaveO {
 
     public static ColorTable parseColorTable(String text) {
         if (text == null || text.isEmpty()) return null;
-        int size = text.length() / 12;
-        if (size <= 0 || size > MAX_MONET_ENTRIES || text.length() != size * 12) return null;
+        boolean rgba = text.startsWith("v2:");
+        String body = rgba ? text.substring(3) : text;
+        int entrySize = rgba ? 14 : 12;
+        int size = body.length() / entrySize;
+        if (size <= 0 || size > MAX_MONET_ENTRIES || body.length() != size * entrySize) return null;
         int[] keys = new int[size];
         int[] values = new int[size];
+        int[] alpha = new int[size];
         try {
             for (int i = 0; i < size; i++) {
-                int k = Integer.parseInt(text.substring(i * 12, i * 12 + 6), 16);
-                int v = Integer.parseInt(text.substring(i * 12 + 6, i * 12 + 12), 16);
+                int start = i * entrySize;
+                int k = Integer.parseInt(body.substring(start, start + 6), 16);
+                int v = Integer.parseInt(body.substring(start + 6, start + 12), 16);
+                alpha[i] = rgba ? Integer.parseInt(body.substring(start + 12, start + 14), 16) : -1;
                 if (i > 0 && k <= keys[i - 1]) return null;
                 keys[i] = k;
                 values[i] = v;
             }
-            return new ColorTable(keys, values, text);
+            return new ColorTable(keys, values, alpha, text);
         } catch (Throwable ignored) {
             return null;
         }
+    }
+
+    public static String importJsonTheme(Context context, String json) {
+        Context ctx = context != null ? context.getApplicationContext() : appContext;
+        if (ctx == null) return "error:no_context";
+        DiscordThemeColorParser.Result parsed = DiscordThemeColorParser.parse(json, resourceName -> {
+            try {
+                int id = ctx.getResources().getIdentifier(resourceName, "color", ctx.getPackageName());
+                return id == 0 ? null : ctx.getResources().getColor(id, null);
+            } catch (Throwable ignored) {
+                return null;
+            }
+        });
+        if (!parsed.error.isEmpty()) return "error:" + parsed.error;
+        String result = handleMonetBridge("map", parsed.table);
+        if (!"on".equals(result)) return result;
+        DiscordLogger.recordHit("custom_json_theme_imported");
+        return "on:" + parsed.mapped + ":" + parsed.unmapped + ":" + parsed.ambiguous + ":" + parsed.ignored;
     }
 
     public static String handleMonetBridge(String action, String payload) {
