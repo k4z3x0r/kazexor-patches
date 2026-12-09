@@ -4,8 +4,8 @@ KazeXor Patches — Automated Global Localization & RTL Quality Gate (Aurora X0R
 
 Validates:
   1. shared-ui/l10n/manifest.json & all offline-bundled locale catalogs in shared-ui/l10n/locales/*.json:
-     - Minimum >= 200 genuinely distinct living languages (regional/script variants tracked separately
-       and NEVER counted toward the distinct-language threshold).
+     - Minimum >= 200 registered language identities, excluding IANA collections,
+       unresolved IDs and regional/script duplicates. This does not verify translation language.
      - 100% key parity with en.json (zero missing / zero extra keys).
      - Zero empty or whitespace-only values.
      - Exact Java format-placeholder parity (%1$s, %1$d, %2$d, etc.).
@@ -27,6 +27,8 @@ import re
 import subprocess
 import sys
 from typing import Any, Dict, List, Set
+
+from localization_evidence import STRUCTURAL_SCOPE, acceptance_report, language_identity_report
 
 RTL_SCRIPTS = {"Arab", "Hebr", "Syrc", "Thaa", "Nkoo", "Adlm", "Mand", "Samr", "Mend", "Rohg", "Yezi"}
 MIN_DISTINCT_LANGUAGES = 200
@@ -60,6 +62,9 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     locales = manifest.get("locales") or []
+    identities = language_identity_report(root, locales)
+    if not identities["registryAvailable"]:
+        errors.append("Missing cached IANA registry; distinct-language identity cannot be established")
 
     en_path = locales_dir / "en.json"
     if not en_path.is_file():
@@ -71,7 +76,7 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
     en_placeholders = {k: extract_placeholders(v) for k, v in en_data.items()}
 
     seen_codes: Set[str] = set()
-    distinct_languages: Set[str] = set()
+    distinct_languages: Set[str] = set(identities["registeredLanguageIds"])
     regional_variants: List[str] = []
     rtl_codes: Set[str] = set()
     locale_reports: List[Dict[str, Any]] = []
@@ -89,7 +94,6 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
         if code in seen_codes:
             errors.append(f"Duplicate locale code in manifest: {code}")
         seen_codes.add(code)
-        distinct_languages.add(distinct_base)
         if is_regional:
             regional_variants.append(code)
 
@@ -160,11 +164,11 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
 
     if len(distinct_languages) < MIN_DISTINCT_LANGUAGES:
         errors.append(
-            f"Expected >= {MIN_DISTINCT_LANGUAGES} genuinely distinct languages, found {len(distinct_languages)}"
+            f"Expected >= {MIN_DISTINCT_LANGUAGES} registered language identities, found {len(distinct_languages)}"
         )
 
     if len(rtl_codes) < 12:
-        errors.append(f"Expected >= 12 verified RTL locales, found {len(rtl_codes)}")
+        errors.append(f"Expected >= 12 RTL-declared locales, found {len(rtl_codes)}")
 
     # Check orphan files in locales/
     disk_codes = {p.stem for p in locales_dir.glob("*.json")}
@@ -191,6 +195,7 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
         "warnings": warnings,
         "locales": len(seen_codes),
         "distinct_languages": len(distinct_languages),
+        "language_identity": identities,
         "regional_variants": len(regional_variants),
         "rtl_locales": sorted(rtl_codes),
         "keys": len(en_keys),
@@ -294,6 +299,7 @@ def main() -> int:
     parser.add_argument("--root", default=".", help="Repository root directory")
     parser.add_argument("--strict", action="store_true", help="Fail on any warning as well as error")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON output")
+    parser.add_argument("--acceptance", action="store_true", help="Also require complete application, linguistic and runtime acceptance; structural PASS alone is insufficient")
     args = parser.parse_args()
 
     root = pathlib.Path(args.root).resolve()
@@ -303,9 +309,17 @@ def main() -> int:
 
     all_errors = aurora["errors"] + threads["errors"] + universal["errors"]
     all_warnings = aurora["warnings"] + threads["warnings"] + universal["warnings"]
+    identities = aurora.get("language_identity", language_identity_report(root, []))
+    acceptance = acceptance_report(identities)
+    structural_status = "PASS" if (not all_errors and (not args.strict or not all_warnings)) else "FAIL"
+    requested_status = "FAIL" if args.acceptance and acceptance["status"] != "PASS" else structural_status
 
     payload = {
-        "status": "PASS" if (not all_errors and (not args.strict or not all_warnings)) else "FAIL",
+        "schemaVersion": 3,
+        "scope": acceptance["scope"] if args.acceptance else STRUCTURAL_SCOPE,
+        "status": requested_status,
+        "structuralStatus": structural_status,
+        "acceptance": acceptance,
         "aurora_distinct_languages": aurora.get("distinct_languages", 0),
         "aurora_regional_variants": aurora.get("regional_variants", 0),
         "aurora_locales": aurora["locales"],
@@ -328,13 +342,13 @@ def main() -> int:
     else:
         print(
             f"[localization_quality_gate] {payload['status']} — "
-            f"{payload['aurora_distinct_languages']} distinct languages + "
-            f"{payload['aurora_regional_variants']} regional variants = {payload['aurora_locales']} offline locales "
+            f"scope={payload['scope']}; {payload['aurora_distinct_languages']} registered language identities, "
+            f"{payload['aurora_regional_variants']} regional variants, {payload['aurora_locales']} catalog locales "
             f"({len(payload['aurora_rtl_locales'])} RTL) x {payload['aurora_keys_per_locale']} keys = "
-            f"{payload['aurora_total_strings']:,} verified strings; "
+            f"{payload['aurora_total_strings']:,} shared catalog values; "
             f"deliverables={payload['universal_deliverables']}/14, packs_sha256={payload['verified_packs_sha256']}; "
             f"threads_tsv={payload['threads_tsv_files']}; "
-            f"errors={len(all_errors)}, warnings={len(all_warnings)}"
+            f"errors={len(all_errors)}, warnings={len(all_warnings)}; acceptance={acceptance['status']}"
         )
         for w in all_warnings:
             print(f"  WARN: {w}")
@@ -344,6 +358,8 @@ def main() -> int:
     if all_errors:
         return 1
     if args.strict and all_warnings:
+        return 1
+    if args.acceptance and acceptance["status"] != "PASS":
         return 1
     return 0
 

@@ -66,10 +66,11 @@ jobs:
             ./gradlew $GRADLE_ARGS
           fi
 
-      - name: Run All 9 Portfolio, Security, Bytecode & Localization Quality Gates
+      - name: Run Portfolio, Security, Bytecode & Localization Quality Gates
         run: |
           python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
           python3 scripts/localization_quality_gate.py --root . --strict
+          python3 -B -m unittest discover -s scripts -p test_localization_evidence.py -v
           python3 scripts/support_center_gate.py --root . --strict
           python3 scripts/feature_gap_gate.py --root . --strict
           python3 scripts/verify_return_hooks_audit.py --root . --strict
