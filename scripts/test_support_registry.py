@@ -120,6 +120,14 @@ class SupportRegistryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             support.file_digest(path, limit=2)
 
+    def test_login_failures_are_p1_in_english_and_vietnamese_but_requests_stay_p3(self):
+        english = support.report_metadata("Spotify login failure", "Unable to sign in or register")
+        vietnamese = support.report_metadata("[Bug] Không thể đăng nhập", "Đăng nhập hoặc đăng ký đều không khả dụng")
+        request = support.report_metadata("feat: add account login shortcut", "Allow easier sign in")
+        self.assertEqual(english["severity"], "P1")
+        self.assertEqual(vietnamese["severity"], "P1")
+        self.assertEqual(request["severity"], "P3")
+
     def test_generic_exceptions_and_shared_words_do_not_merge_reports(self):
         for source_id, body in (("1", "Camera freezes"), ("2", "Camera freezes")):
             metadata = support.report_metadata("camera", body)

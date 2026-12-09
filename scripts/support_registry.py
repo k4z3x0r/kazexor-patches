@@ -169,6 +169,15 @@ def report_metadata(title: str, body: str) -> dict[str, Any]:
     crashes = [event for event in events if event.get("exception") and event.get("top_frames")]
     priorities = [event["severity"] for event in events]
     feature_request = "feature request" in title.lower() or title.lower().startswith("feat")
+    login_failure = bool(re.search(
+        r"(?:\b(?:cannot|can't|unable to|failed to)\s+(?:log\s*in|sign\s*in|register|sign\s*up)\b"
+        r"|\b(?:login|sign[ -]?in|registration)\s+(?:failure|failed|unavailable)\b"
+        r"|không\s+(?:thể|được)\s+(?:đăng nhập|đăng ký)"
+        r"|(?:đăng nhập|đăng ký).{0,40}(?:thất bại|không khả dụng|không được))",
+        title + "\n" + body, re.IGNORECASE,
+    ))
+    if login_failure:
+        priorities.append("P1")
     return {
         "app_package": package,
         "apk_version": markdown_field(body, "App Version"),

@@ -55,6 +55,13 @@ identity is known. They do not merge tasks or assert a common root cause. Generi
 exceptions and shared words alone are insufficient. Review feature requests and
 multiple requests within a single issue separately.
 
+Prioritize reproducible scope from report evidence: `P0` for startup failure, data
+loss or serious security/privacy defects; `P1` for login failure, repeated crashes,
+ANRs, camera freezes or broken essential workflows; `P2` for individual optional
+patch, performance, settings, visual or translation defects; and `P3` for feature
+requests. A title or symptom sets triage priority only; it does not establish a root
+cause. Feature requests remain `P3` even when they mention login or accounts.
+
 State transitions are explicit and audited. `VERIFIED` requires runtime workflow
 evidence tied to the current report and thread revision, exact source/artifact
 digests, observed results, test steps and hashed log files. A build/startup result
