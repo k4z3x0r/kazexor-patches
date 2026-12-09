@@ -58,8 +58,12 @@ public final class ChatHeadAction {
         final boolean fromHidden;
         final int addedFlagsMask;
         final int clearedFlagsMask;
+        final float alpha;
+        final float appliedAlpha;
 
-        SavedOverlayState(int flags, int width, int height, int appliedHiddenFlags, boolean fromHidden) {
+        SavedOverlayState(int flags, int width, int height, int appliedHiddenFlags, boolean fromHidden, float alpha, float appliedAlpha) {
+            this.alpha = alpha;
+            this.appliedAlpha = appliedAlpha;
             this.flags = flags;
             this.width = width;
             this.height = height;
@@ -191,8 +195,8 @@ public final class ChatHeadAction {
             }
             return base;
         }
-        // Active touchable Mini Chat window: restore crisp 1.0f alpha if previously zeroed or capped.
-        if ((currentAlpha <= clampedMax + 0.01f && currentAlpha >= 0.0f) || Float.isNaN(currentAlpha)) {
+        // Positive opacity belongs to the host. Restore known patch overrides from saved state.
+        if (currentAlpha <= 0.0f || Float.isNaN(currentAlpha)) {
             return 1.0f;
         }
         return currentAlpha;
@@ -211,6 +215,7 @@ public final class ChatHeadAction {
             int[] inoutFlagsWH,
             float[] inoutAlpha
     ) {
+        float origAlpha = inoutAlpha[0];
         int origFlags = inoutFlagsWH[0];
         int origWidth = inoutFlagsWH[1];
         int origHeight = inoutFlagsWH[2];
@@ -221,6 +226,7 @@ public final class ChatHeadAction {
                 saved = SAVED_VISIBLE_STATES.remove(viewToken);
             }
             if (saved != null) {
+                if (Float.compare(origAlpha, saved.appliedAlpha) == 0) origAlpha = saved.alpha;
                 if (saved.fromHidden && origFlags == saved.appliedHiddenFlags) {
                     origFlags = saved.flags;
                 } else {
@@ -250,13 +256,15 @@ public final class ChatHeadAction {
         int safeFlags = computeSafeOverlayFlags(origFlags, origWidth, origHeight, isVisible);
         boolean notTouchable = (safeFlags & FLAG_NOT_TOUCHABLE) != 0;
         boolean isEmptyTouchProxy = (isPlainViewClass && notTouchable);
+        float safeAlpha = computeSafeOverlayAlpha(sdkInt, origAlpha, maxOpacity,
+                notTouchable, isVisible, isEmptyTouchProxy);
 
         if (viewToken != null && (!isVisible || (isEmptyTouchProxy && (origWidth != 0 || origHeight != 0)))) {
             synchronized (SAVED_VISIBLE_STATES) {
                 if (!SAVED_VISIBLE_STATES.containsKey(viewToken)) {
                     SAVED_VISIBLE_STATES.put(
                         viewToken,
-                        new SavedOverlayState(origFlags, origWidth, origHeight, safeFlags, !isVisible)
+                        new SavedOverlayState(origFlags, origWidth, origHeight, safeFlags, !isVisible, origAlpha, safeAlpha)
                     );
                 }
             }
@@ -269,9 +277,7 @@ public final class ChatHeadAction {
         inoutFlagsWH[0] = safeFlags;
         inoutFlagsWH[1] = isEmptyTouchProxy ? 0 : origWidth;
         inoutFlagsWH[2] = isEmptyTouchProxy ? 0 : origHeight;
-        inoutAlpha[0] = computeSafeOverlayAlpha(
-            sdkInt, inoutAlpha[0], maxOpacity, notTouchable, isVisible, isEmptyTouchProxy
-        );
+        inoutAlpha[0] = safeAlpha;
     }
 
     private static int[] readSavedProxySizeTag(View view) {
@@ -312,6 +318,18 @@ public final class ChatHeadAction {
         int restoreW = tagged != null ? tagged[0] : (saved != null ? saved.width : 0);
         int restoreH = tagged != null ? tagged[1] : (saved != null ? saved.height : 0);
         clearProxySizeTag(view);
+        // A detached View may be re-added with the same LayoutParams. Undo only our deltas
+        // before discarding their provenance, keeping unrelated host mutations intact.
+        if (saved != null) {
+            try {
+                ViewGroup.LayoutParams raw = view.getLayoutParams();
+                if (raw instanceof WindowManager.LayoutParams) {
+                    WindowManager.LayoutParams lp = (WindowManager.LayoutParams) raw;
+                    lp.flags = (lp.flags & ~saved.addedFlagsMask) | saved.clearedFlagsMask;
+                    if (Float.compare(lp.alpha, saved.appliedAlpha) == 0) lp.alpha = saved.alpha;
+                }
+            } catch (Throwable ignored) { }
+        }
         if (restoreW != 0 || restoreH != 0) {
             try {
                 ViewGroup.LayoutParams lp = view.getLayoutParams();

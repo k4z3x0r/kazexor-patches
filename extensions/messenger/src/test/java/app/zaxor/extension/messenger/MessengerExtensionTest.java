@@ -1053,8 +1053,8 @@ public class MessengerExtensionTest {
         assertEquals(0.8f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(35, 1.0f, 0.8f, true, true), 0.001f);
         assertEquals(0.65f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(35, 1.0f, 0.65f, true, true), 0.001f);
         assertEquals(1.0f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(30, 1.0f, 0.8f, true, true), 0.001f);
-        // Active touchable Chat Head restores full 1.0f clarity
-        assertEquals(1.0f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(35, 0.8f, 0.8f, false, true), 0.001f);
+        // Preserve host opacity unless saved state proves the patch overrode it
+        assertEquals(0.8f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(35, 0.8f, 0.8f, false, true), 0.001f);
         // Hidden overlay drops alpha to 0.0f
         assertEquals(0.0f, MessengerVoiceAndStoryHelpers.computeSafeChatHeadAlpha(35, 1.0f, 0.8f, false, false), 0.001f);
         // Hidden-then-shown overlay (0.0f -> visible) restores visible opacity cleanly
@@ -1521,5 +1521,75 @@ public class MessengerExtensionTest {
                     combined <= 0.8001d && perWin > 0.0f && perWin < 0.8f);
         }
         assertFalse(MessengerVoiceAndStoryHelpers.isTransparentEmptyChatHeadProxy(null));
+    }
+
+    @Test
+    public void detachThenReAddRestoresOnlyOwnedFlagsAndOriginalAlpha() {
+        class ReusedOverlay extends android.view.View {
+            int visibility = android.view.View.GONE;
+            android.view.ViewGroup.LayoutParams params;
+            final java.util.List<OnAttachStateChangeListener> listeners = new java.util.ArrayList<>();
+            ReusedOverlay() { super(null); }
+            @Override public int getVisibility() { return visibility; }
+            @Override public android.view.ViewGroup.LayoutParams getLayoutParams() { return params; }
+            @Override public void setLayoutParams(android.view.ViewGroup.LayoutParams lp) { params = lp; }
+            @Override public void addOnAttachStateChangeListener(OnAttachStateChangeListener listener) {
+                listeners.add(listener);
+            }
+        }
+        android.view.ViewManager manager = new android.view.ViewManager() {
+            @Override public void addView(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void updateViewLayout(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void removeView(android.view.View v) { }
+        };
+        int hostWatchOutside = android.view.WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
+        for (int hostFlags : new int[]{ 0, MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE, MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_FOCUSABLE | MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE }) {
+            ReusedOverlay view = new ReusedOverlay();
+            android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams();
+            lp.type = 2038;
+            lp.width = 720;
+            lp.height = 960;
+            lp.flags = hostFlags;
+            lp.alpha = .65f;
+            view.setLayoutParams(lp);
+            MessengerVoiceAndStoryHelpers.safeUpdateChatHeadLayout(manager, view, lp);
+            assertEquals(0f, lp.alpha, 0f);
+            lp.flags |= hostWatchOutside;
+            view.listeners.get(0).onViewDetachedFromWindow(view);
+            assertEquals(hostFlags | hostWatchOutside, lp.flags);
+            assertEquals(.65f, lp.alpha, .000001f);
+            view.visibility = android.view.View.VISIBLE;
+            MessengerVoiceAndStoryHelpers.safeAddChatHeadView(manager, view, lp);
+            assertEquals(hostFlags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE, lp.flags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE);
+            int expectedFocusFlag = (hostFlags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0
+                    ? MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_FOCUSABLE : (hostFlags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_FOCUSABLE);
+            assertEquals(expectedFocusFlag, lp.flags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_FOCUSABLE);
+            assertTrue((lp.flags & hostWatchOutside) != 0);
+            assertEquals(.65f, lp.alpha, .000001f);
+            MessengerVoiceAndStoryHelpers.clearSavedChatHeadState(view);
+        }
+    }
+
+    @Test
+    public void detachKeepsHostAlphaMutationMadeWhileHidden() {
+        android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams();
+        lp.type = 2038;
+        lp.width = 640;
+        lp.height = 800;
+        lp.alpha = .65f;
+        android.view.View view = new android.view.View(null) {
+            @Override public int getVisibility() { return android.view.View.GONE; }
+            @Override public android.view.ViewGroup.LayoutParams getLayoutParams() { return lp; }
+        };
+        android.view.ViewManager manager = new android.view.ViewManager() {
+            @Override public void addView(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void updateViewLayout(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void removeView(android.view.View v) { }
+        };
+        MessengerVoiceAndStoryHelpers.safeUpdateChatHeadLayout(manager, view, lp);
+        lp.alpha = .42f;
+        MessengerVoiceAndStoryHelpers.clearSavedChatHeadState(view);
+        assertEquals(.42f, lp.alpha, .000001f);
+        assertEquals(0, lp.flags & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE);
     }
 }

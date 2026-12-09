@@ -83,10 +83,10 @@ public class ChatHeadActionTest {
             35, 1.0f, 0.8f, true, true, true);
         assertEquals(0.0f, proxyAlpha, 0.001f);
 
-        // Maximized active Mini Chat restores crisp 1.0f alpha when touchable again
+        // Unknown positive opacity belongs to the host; never infer an override from its value
         float activeAlpha = ChatHeadAction.computeSafeOverlayAlpha(
             35, 0.8f, 0.8f, false, true, false);
-        assertEquals(1.0f, activeAlpha, 0.001f);
+        assertEquals(0.8f, activeAlpha, 0.001f);
 
         // Hidden Mini Chat overlay drops to 0.0f alpha
         float hiddenAlpha = ChatHeadAction.computeSafeOverlayAlpha(
@@ -400,5 +400,75 @@ public class ChatHeadActionTest {
         FakeOverlayView customLeaf = new FakeOverlayView();
         assertFalse(ChatHeadAction.isTransparentEmptyProxyView(customLeaf));
         assertFalse(ChatHeadAction.isTransparentEmptyProxyView(null));
+    }
+
+    @Test
+    public void detachThenReAddRestoresOnlyOwnedFlagsAndOriginalAlpha() {
+        class ReusedOverlay extends android.view.View {
+            int visibility = android.view.View.GONE;
+            android.view.ViewGroup.LayoutParams params;
+            final java.util.List<OnAttachStateChangeListener> listeners = new java.util.ArrayList<>();
+            ReusedOverlay() { super(null); }
+            @Override public int getVisibility() { return visibility; }
+            @Override public android.view.ViewGroup.LayoutParams getLayoutParams() { return params; }
+            @Override public void setLayoutParams(android.view.ViewGroup.LayoutParams lp) { params = lp; }
+            @Override public void addOnAttachStateChangeListener(OnAttachStateChangeListener listener) {
+                listeners.add(listener);
+            }
+        }
+        android.view.ViewManager manager = new android.view.ViewManager() {
+            @Override public void addView(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void updateViewLayout(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void removeView(android.view.View v) { }
+        };
+        int hostWatchOutside = android.view.WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
+        for (int hostFlags : new int[]{ 0, ChatHeadAction.FLAG_NOT_TOUCHABLE, ChatHeadAction.FLAG_NOT_FOCUSABLE | ChatHeadAction.FLAG_NOT_TOUCHABLE }) {
+            ReusedOverlay view = new ReusedOverlay();
+            android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams();
+            lp.type = 2038;
+            lp.width = 720;
+            lp.height = 960;
+            lp.flags = hostFlags;
+            lp.alpha = .65f;
+            view.setLayoutParams(lp);
+            ChatHeadAction.safeUpdateOverlayLayout(manager, view, lp);
+            assertEquals(0f, lp.alpha, 0f);
+            lp.flags |= hostWatchOutside;
+            view.listeners.get(0).onViewDetachedFromWindow(view);
+            assertEquals(hostFlags | hostWatchOutside, lp.flags);
+            assertEquals(.65f, lp.alpha, .000001f);
+            view.visibility = android.view.View.VISIBLE;
+            ChatHeadAction.safeAddOverlayView(manager, view, lp);
+            assertEquals(hostFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE, lp.flags & ChatHeadAction.FLAG_NOT_TOUCHABLE);
+            int expectedFocusFlag = (hostFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0
+                    ? ChatHeadAction.FLAG_NOT_FOCUSABLE : (hostFlags & ChatHeadAction.FLAG_NOT_FOCUSABLE);
+            assertEquals(expectedFocusFlag, lp.flags & ChatHeadAction.FLAG_NOT_FOCUSABLE);
+            assertTrue((lp.flags & hostWatchOutside) != 0);
+            assertEquals(.65f, lp.alpha, .000001f);
+            ChatHeadAction.clearSavedOverlayState(view);
+        }
+    }
+
+    @Test
+    public void detachKeepsHostAlphaMutationMadeWhileHidden() {
+        android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams();
+        lp.type = 2038;
+        lp.width = 640;
+        lp.height = 800;
+        lp.alpha = .65f;
+        android.view.View view = new android.view.View(null) {
+            @Override public int getVisibility() { return android.view.View.GONE; }
+            @Override public android.view.ViewGroup.LayoutParams getLayoutParams() { return lp; }
+        };
+        android.view.ViewManager manager = new android.view.ViewManager() {
+            @Override public void addView(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void updateViewLayout(android.view.View v, android.view.ViewGroup.LayoutParams p) { }
+            @Override public void removeView(android.view.View v) { }
+        };
+        ChatHeadAction.safeUpdateOverlayLayout(manager, view, lp);
+        lp.alpha = .42f;
+        ChatHeadAction.clearSavedOverlayState(view);
+        assertEquals(.42f, lp.alpha, .000001f);
+        assertEquals(0, lp.flags & ChatHeadAction.FLAG_NOT_TOUCHABLE);
     }
 }

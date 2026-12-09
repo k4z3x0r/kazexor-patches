@@ -621,7 +621,8 @@ public final class MessengerVoiceAndStoryHelpers {
             float base = (currentAlpha <= 0.0f || Float.isNaN(currentAlpha)) ? 1.0f : currentAlpha;
             return sdkInt >= 31 ? Math.min(base, cap) : base;
         }
-        if ((currentAlpha >= 0.0f && currentAlpha <= cap + 0.01f) || Float.isNaN(currentAlpha)) {
+        // Positive opacity belongs to the host; saved state restores known patch overrides.
+        if (currentAlpha <= 0.0f || Float.isNaN(currentAlpha)) {
             return 1.0f;
         }
         return currentAlpha;
@@ -650,8 +651,12 @@ public final class MessengerVoiceAndStoryHelpers {
         final int clearedFlagsMask;
         final int width;
         final int height;
+        final float alpha;
+        final float appliedAlpha;
 
-        SavedChatHeadState(int addedFlagsMask, int clearedFlagsMask, int width, int height) {
+        SavedChatHeadState(int addedFlagsMask, int clearedFlagsMask, int width, int height, float alpha, float appliedAlpha) {
+            this.alpha = alpha;
+            this.appliedAlpha = appliedAlpha;
             this.addedFlagsMask = addedFlagsMask;
             this.clearedFlagsMask = clearedFlagsMask;
             this.width = width;
@@ -705,6 +710,7 @@ public final class MessengerVoiceAndStoryHelpers {
             int[] inoutFlagsWH,
             float[] inoutAlpha
     ) {
+        float origAlpha = inoutAlpha[0];
         int origFlags = inoutFlagsWH[0];
         int origWidth = inoutFlagsWH[1];
         int origHeight = inoutFlagsWH[2];
@@ -715,6 +721,7 @@ public final class MessengerVoiceAndStoryHelpers {
                 saved = SAVED_CHAT_HEAD_STATES.remove(viewToken);
             }
             if (saved != null) {
+                if (Float.compare(origAlpha, saved.appliedAlpha) == 0) origAlpha = saved.alpha;
                 // Undo ONLY the bitmask deltas we injected while preserving any unrelated flags Messenger updated
                 origFlags = (origFlags & ~saved.addedFlagsMask) | saved.clearedFlagsMask;
                 if (origWidth == 0 && origHeight == 0 && (saved.width != 0 || saved.height != 0)) {
@@ -726,6 +733,8 @@ public final class MessengerVoiceAndStoryHelpers {
         int safeFlags = computeSafeChatHeadFlags(origFlags, origWidth, origHeight, isVisible);
         boolean notTouchable = (safeFlags & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
         boolean isEmptyTouchProxy = (isPlainViewClass && notTouchable);
+        float safeAlpha = computeSafeChatHeadAlpha(sdkInt, origAlpha, maxOpacity,
+                notTouchable, isVisible, isEmptyTouchProxy);
         if (viewToken != null && (!isVisible || (isEmptyTouchProxy && (origWidth != 0 || origHeight != 0)))) {
             int added = safeFlags & ~origFlags;
             int cleared = origFlags & ~safeFlags;
@@ -733,15 +742,14 @@ public final class MessengerVoiceAndStoryHelpers {
                 if (!SAVED_CHAT_HEAD_STATES.containsKey(viewToken)) {
                     SAVED_CHAT_HEAD_STATES.put(
                             viewToken,
-                            new SavedChatHeadState(added, cleared, origWidth, origHeight));
+                            new SavedChatHeadState(added, cleared, origWidth, origHeight, origAlpha, safeAlpha));
                 }
             }
         }
         inoutFlagsWH[0] = safeFlags;
         inoutFlagsWH[1] = isEmptyTouchProxy ? 0 : origWidth;
         inoutFlagsWH[2] = isEmptyTouchProxy ? 0 : origHeight;
-        inoutAlpha[0] = computeSafeChatHeadAlpha(
-                sdkInt, inoutAlpha[0], maxOpacity, notTouchable, isVisible, isEmptyTouchProxy);
+        inoutAlpha[0] = safeAlpha;
     }
 
     static void clearSavedChatHeadState(Object viewToken) {
@@ -753,10 +761,16 @@ public final class MessengerVoiceAndStoryHelpers {
         synchronized (SAVED_CHAT_HEAD_STATES) {
             saved = SAVED_CHAT_HEAD_STATES.remove(viewToken);
         }
-        if (saved != null && viewToken instanceof View && (saved.width != 0 || saved.height != 0)) {
+        if (saved != null && viewToken instanceof View) {
             try {
                 ViewGroup.LayoutParams lp = ((View) viewToken).getLayoutParams();
-                if (lp != null && lp.width == 0 && lp.height == 0) {
+                if (lp instanceof WindowManager.LayoutParams) {
+                    WindowManager.LayoutParams overlay = (WindowManager.LayoutParams) lp;
+                    overlay.flags = (overlay.flags & ~saved.addedFlagsMask) | saved.clearedFlagsMask;
+                    if (Float.compare(overlay.alpha, saved.appliedAlpha) == 0) overlay.alpha = saved.alpha;
+                }
+                if (lp != null && lp.width == 0 && lp.height == 0
+                        && (saved.width != 0 || saved.height != 0)) {
                     lp.width = saved.width;
                     lp.height = saved.height;
                 }
