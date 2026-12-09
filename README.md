@@ -232,9 +232,9 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>Sáng Tạo, Chỉnh Sửa Ảnh & Video</strong> — CapCut (90) · Google Photos (60) · Lightroom (10) · VSCO (10) · Alight Motion (9) · InShot (9) · Remini (9) · KineMaster (9) · PicsArt (8)</summary>
+<summary><strong>Sáng Tạo, Chỉnh Sửa Ảnh & Video</strong> — CapCut (89) · Google Photos (60) · Lightroom (10) · VSCO (10) · Alight Motion (9) · InShot (9) · Remini (9) · KineMaster (9) · PicsArt (8)</summary>
 
-- **CapCut (`90` bản vá · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Test`](docs/capcut/TEST_RESULTS.md)):** Hỗ trợ hạng nhất 100% Non-Root — tối ưu trải nghiệm timeline & xem trước, dọn dẹp splash/telemetry/thẻ rườm rà, kho ghi chú & sao lưu nháp ZIP cục bộ, trình dọn cache thông minh, 120Hz AMOLED + Night Dimmer, khóa xoay, khóa sinh trắc học/PIN và nhân bản song song (`com.lemon.lvoverseas.x0r`). *(Bảo toàn toàn vẹn kiểm tra toàn vẹn chữ ký, cảnh báo bảo mật, kiểm soát truy cập máy chủ, gói Pro/VIP, Play Billing, DRM, watermark và `libluster.so`.)*
+- **CapCut (`89` bản vá · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Test`](docs/capcut/TEST_RESULTS.md)):** Hỗ trợ hạng nhất 100% Non-Root — tối ưu trải nghiệm timeline & xem trước, dọn dẹp splash/telemetry/thẻ rườm rà, kho ghi chú & sao lưu nháp ZIP cục bộ, trình dọn cache thông minh, 120Hz AMOLED + Night Dimmer, khóa xoay, khóa sinh trắc học/PIN và nhân bản song song (`com.lemon.lvoverseas.x0r`). *(Bảo toàn toàn vẹn kiểm tra toàn vẹn chữ ký, cảnh báo bảo mật, kiểm soát truy cập máy chủ, gói Pro/VIP, Play Billing, DRM, watermark và `libluster.so`.)*
 - **Google Photos (`60` bản vá · `8.3.0` — [`Catalog`](docs/photos/PATCH_CATALOG.md) · [`Test`](docs/photos/TEST_RESULTS.md)):** Xóa EXIF/GPS JPEG không nén lại (`ITU-T T.81`), dọn thẻ quảng bá Google One/in ảnh, tối ưu truy vấn SQL timeline v8.3, MicroG-RE, khóa PBKDF2-100k, `FLAG_SECURE`, AMOLED 120Hz và nhân bản song song. *(Không giả mạo quyền lưu trữ Pixel.)*
 - **Bộ Ứng Dụng Sáng Tạo Sạch Chính Sách:** **Lightroom Mobile (`10` · [`Docs`](docs/lightroom/README.md))**, **VSCO (`10` · [`Docs`](docs/vsco/README.md))**, **Alight Motion (`9` · [`Docs`](docs/alightmotion/README.md))**, **InShot (`9` · [`Docs`](docs/inshot/README.md))**, **Remini (`9` · [`Docs`](docs/remini/README.md))**, **KineMaster (`9` · [`Docs`](docs/kinemaster/README.md))**, **PicsArt (`8` · [`Docs`](docs/picsart/README.md))** — tập trung dọn quảng cáo/telemetry, 120Hz AMOLED, quyền riêng tư hiển thị & Aurora X0R v4.0 (0% bẻ khóa Pro/Watermark/PairIP).
 
@@ -285,9 +285,9 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>Creative, Photo & Video Editing</strong> — CapCut (90) · Google Photos (60) · Lightroom (10) · VSCO (10) · Alight Motion (9) · InShot (9) · Remini (9) · KineMaster (9) · PicsArt (8)</summary>
+<summary><strong>Creative, Photo & Video Editing</strong> — CapCut (89) · Google Photos (60) · Lightroom (10) · VSCO (10) · Alight Motion (9) · InShot (9) · Remini (9) · KineMaster (9) · PicsArt (8)</summary>
 
-- **CapCut (`90` patches · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Tests`](docs/capcut/TEST_RESULTS.md)):** First-class non-root suite with timeline/preview ergonomics, local draft notes & safe ZIP backup, smart cache cleaner, 120Hz AMOLED & Night Dimmer, splash/telemetry cleanup, Biometric/PIN Lock, and Clone. *(Strictly preserves platform integrity checks, security warnings, server-side access controls, Pro/VIP entitlements, Play Billing, DRM, watermarks, and `libluster.so`.)*
+- **CapCut (`89` patches · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Tests`](docs/capcut/TEST_RESULTS.md)):** First-class non-root suite with timeline/preview ergonomics, local draft notes & safe ZIP backup, smart cache cleaner, 120Hz AMOLED & Night Dimmer, splash/telemetry cleanup, Biometric/PIN Lock, and Clone. *(Strictly preserves platform integrity checks, security warnings, server-side access controls, Pro/VIP entitlements, Play Billing, DRM, watermarks, and `libluster.so`.)*
 - **Google Photos (`60` patches · `8.3.0` — [`Catalog`](docs/photos/PATCH_CATALOG.md) · [`Tests`](docs/photos/TEST_RESULTS.md)):** Lossless `ITU-T T.81` JPEG EXIF/GPS scrubber, Google One/print upsell declutter, hardened v8.3 timeline SQL handling, MicroG-RE, PBKDF2-100k Lock, `FLAG_SECURE`, 120Hz AMOLED, and Clone. *(Zero Pixel storage spoofing.)*
 - **Policy-Clean Creative Suites:** **Lightroom Mobile (`10`)**, **VSCO (`10`)**, **Alight Motion (`9`)**, **InShot (`9`)**, **Remini (`9`)**, **KineMaster (`9`)**, and **PicsArt (`8`)** — ad/telemetry hygiene, 120Hz display comfort, and Aurora X0R v4.0 (zero Pro/Watermark/PairIP bypasses).
 
