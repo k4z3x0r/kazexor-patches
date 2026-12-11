@@ -214,6 +214,16 @@ public final class ConversationMenuRegistry {
         return false;
     }
 
+    /** Baked to {@code true} by {@code ChatPeekPreviewPatch} when applied. */
+    public static boolean isChatPeekPreviewPatchApplied() {
+        return false;
+    }
+
+    /** Baked to {@code true} by {@code HideOfficialAccountsPatch} when applied. */
+    public static boolean isOfficialAccountsPatchApplied() {
+        return false;
+    }
+
     private static volatile boolean defaultsRegistered;
 
     /** Best-effort display title extractor from a Zalo conversation row model, falling back to convId. */
@@ -250,6 +260,8 @@ public final class ConversationMenuRegistry {
                 if (isRemindersPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.MessageReminders", "registerConversationMenu");
                 if (isChatEntityExtractorPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.ChatEntityExtractor", "registerConversationMenu");
                 if (isChatTagsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.ChatTags", "registerMenuContributor");
+                if (isChatPeekPreviewPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.ChatPeekPreview", "registerConversationMenu");
+                if (isOfficialAccountsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.OfficialAccounts", "registerConversationMenu");
             } finally {
                 defaultsRegistered = true;
             }

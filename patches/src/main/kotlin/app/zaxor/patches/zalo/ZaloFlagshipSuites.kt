@@ -12,6 +12,15 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.stringOption
+
+private val mapsApiKeyOption = stringOption(
+    key = "mapsApiKey",
+    default = null,
+    title = "Custom Google Maps API key",
+    description = "Optional Google Maps SDK API key to inject into com.google.android.geo.API_KEY in AndroidManifest.xml (enables Maps directly without MicroG).",
+    required = false,
+)
 
 // =========================================================================
 // 1. VIETNAM ANTI-SCAM, VAULT & SECURITY SHIELDS (4)
@@ -63,7 +72,7 @@ val zaloBiometricRelockGuardPatch = patch(
 @Suppress("unused")
 val zaloRecentsBlurNotifShieldPatch = patch(
     name = "Recents Shield, Message Blur & Lockscreen Redactor",
-    description = "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts sensitive lockscreen push previews.",
+    description = "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, redacts lockscreen previews, and adds opt-in Protected Chat capture & copy freedom.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -72,6 +81,7 @@ val zaloRecentsBlurNotifShieldPatch = patch(
         hideInRecentsPatch,
         messageShieldPatch,
         notificationPrivacyShieldPatch,
+        protectedChatFreedomPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
 }
@@ -113,7 +123,7 @@ val zaloAntiRecallVaultKeeperPatch = patch(
 @Suppress("unused")
 val zaloStealthReceiptTypingShieldsPatch = patch(
     name = "Stealth Read, Delivery & Typing Receipt Shields",
-    description = "Suppresses outbound Read Receipts (with on-demand Mark as Read button), Delivery Receipts, Typing indicator, and Voice-Recording status.",
+    description = "Suppresses outbound Read/Delivery/Typing receipts with quick Hide-Seen & Mark-Read buttons plus Read-Only Peek & Pop chat preview.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -122,6 +132,7 @@ val zaloStealthReceiptTypingShieldsPatch = patch(
         hideReadReceiptsPatch,
         hideDeliveryReceiptsPatch,
         hideTextTypingPatch,
+        chatPeekPreviewPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
 }
@@ -342,7 +353,7 @@ val zaloGlassInboxChipsWorkLabelsPatch = patch(
 @Suppress("unused")
 val zaloMyCloudPinningNicknamesPatch = patch(
     name = "My Cloud PIN Hide, 10-Chat Pinning & Group Nicknames",
-    description = "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, enables group nicknames, and adds quick chat header rename.",
+    description = "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, pins favorite chats at top of Share/Forward sheet, enables group nicknames, and adds quick chat header rename.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -351,6 +362,7 @@ val zaloMyCloudPinningNicknamesPatch = patch(
         unlockMyCloudHideAndPinningPatch,
         enableGroupNicknamesPatch,
         quickRenameInChatHeaderPatch,
+        shareSheetPinnedPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
 }
@@ -538,13 +550,14 @@ val zaloNavTabsMinimalTopBarPatch = patch(
 @Suppress("unused")
 val zaloInboxBoxesOaDeclutterPatch = patch(
     name = "Inbox Declutter (Hide Media, Business & OA Boxes)",
-    description = "Adds per-chat inbox privacy declutter and hides Media Box, Business Box, Official Accounts, and zStyle promos from Messages.",
+    description = "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, per-OA VN Bank/EVN allowlist, and hides Media, Business, OA & zStyle boxes.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(
         nativeSignaturePatch,
         cleanChatListPatch,
+        compactInboxLayoutPatch,
         hideMediaBoxPatch,
         hideBusinessBoxPatch,
         hideOfficialAccountsPatch,
@@ -658,7 +671,7 @@ val zaloVideoCallEnhancementsToastPatch = patch(
 @Suppress("unused")
 val zaloFloatingChatHeadsBoundsGuardPatch = patch(
     name = "Floating Mini Chat Heads & Foldable Bounds Guard",
-    description = "Enables touch-safe floating Mini Chat Heads with smart screen-edge clamping across rotations and foldable screens.",
+    description = "Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables & tablets.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -666,6 +679,7 @@ val zaloFloatingChatHeadsBoundsGuardPatch = patch(
         nativeSignaturePatch,
         chatHeadsPatch,
         miniChatBoundsRotationGuardPatch,
+        dualPaneFoldablePatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
 }
@@ -823,7 +837,7 @@ val zaloChatErgonomicsMultiSelectPinPatch = patch(
 @Suppress("unused")
 val zaloCustomReactionsThanosDeletePatch = patch(
     name = "Custom Reactions, Thanos Delete & Disable Chat FX",
-    description = "Customizes quick chat reaction emojis, adds Thanos snap instant-delete animations, and disables distracting seasonal chat effects.",
+    description = "Unlocks custom & native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -831,6 +845,7 @@ val zaloCustomReactionsThanosDeletePatch = patch(
         nativeSignaturePatch,
         disableChatEffectsPatch,
         reactionControlsPatch,
+        minimalMediaButtonsPatch,
         instantDeleteEffectPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
@@ -874,7 +889,7 @@ val zaloBackupIntervalUnlimitedMediaAgePatch = patch(
 @Suppress("unused")
 val zaloMicroGMapsLocationBridgePatch = patch(
     name = "MicroG Dynamite Google Maps Location Bridge",
-    description = "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps (with ELF alignment preflight & live X0R Settings toggle).",
+    description = "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -883,4 +898,15 @@ val zaloMicroGMapsLocationBridgePatch = patch(
         googleMapsMicroGPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
+    mapsApiKeyOption()
+    execute {
+        val customKey = mapsApiKeyOption.value?.trim().orEmpty()
+        if (customKey.isNotEmpty()) {
+            ZaloPolicyKernel.applyManifestPrivacyPolicy(
+                permissionsToStrip = emptySet(),
+                metaData = mapOf("com.google.android.geo.API_KEY" to customKey),
+            )
+            bakeStringStub(MAPS_MICROG, "bakedMapsKeyMode", "custom")
+        }
+    }
 }

@@ -121,6 +121,13 @@ internal const val IMAGE_OCR_TOOL = "$EXTENSION/media/ImageOcrTool;"
 internal const val OLED_NIGHT_DIMMER = "$EXTENSION/ui/OledNightDimmer;"
 internal const val RECALLED_MESSAGE_KEEPER = "$EXTENSION/chat/ZaloRecalledMessageKeeper;"
 internal const val RECALLED_VAULT_STORE = "$EXTENSION/chat/ZaloRecalledVaultStore;"
+internal const val CHAT_PEEK_PREVIEW = "$EXTENSION/chat/ChatPeekPreview;"
+internal const val PROTECTED_CHAT_FREEDOM = "$EXTENSION/chat/ProtectedChatFreedom;"
+internal const val SHARE_SHEET_PINNED_CHATS = "$EXTENSION/chat/ShareSheetPinnedChats;"
+internal const val DUAL_PANE_FOLDABLE = "$EXTENSION/ui/DualPaneFoldableLayout;"
+internal const val COMPACT_INBOX_LAYOUT = "$EXTENSION/messages/CompactInboxLayout;"
+internal const val MINIMAL_MEDIA_BUTTONS = "$EXTENSION/chat/MinimalMediaButtons;"
+internal const val NOTIFICATION_SOUND_GUARD = "$EXTENSION/sound/NotificationSoundGuard;"
 
 /** Descriptor prefix of every extension class; methods under it are Zaxor code, not Zalo code. */
 internal const val EXTENSION_DESCRIPTOR_PREFIX = "$EXTENSION/"

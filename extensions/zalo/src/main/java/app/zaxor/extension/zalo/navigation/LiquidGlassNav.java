@@ -15,6 +15,7 @@ import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -45,6 +46,7 @@ import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
+import app.zaxor.extension.zalo.settings.ZaxorSettingsPage;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
@@ -95,6 +97,8 @@ public final class LiquidGlassNav {
 
     static final String TAG_SEARCH_GLASS = "zaxor_search_glass";
     static final String TAG_BLUE_DOCK = "zaxor_blue_dock";
+    static final String TAG_HEADER_AVATAR = "zaxor_header_avatar";
+    static final String TAG_DOCK_X0R_BTN = "zaxor_dock_x0r_btn";
     static final int LIGHT_GLASS_BASE_COLOR = 0xFFEEF5FF;
     static final int DARK_GLASS_BASE_COLOR = 0xFF172030;
     static final int LIGHT_HEADER_INK = 0xFF0E1B30;
@@ -145,6 +149,32 @@ public final class LiquidGlassNav {
     public static boolean isFullBleedEnabled(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, true)
             && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false);
+    }
+
+    /** Opt-in circular self-avatar / monogram badge mounted inside the left edge of the floating search pill. */
+    public static boolean isHeaderAvatarEnabled(Context context) {
+        return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, true)
+            && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_HEADER_AVATAR, false);
+    }
+
+    /** Opt-in circular PrismGlass X0R quick-hub jump pill anchored beside the floating bottom dock. */
+    public static boolean isDockX0rShortcutEnabled(Context context) {
+        return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, true)
+            && ZaxorPrefs.bool(context, ZaxorPrefs.DOCK_X0R_SHORTCUT, false);
+    }
+
+    /** Pure-JVM monogram resolver for the header self-avatar badge. */
+    public static String resolveMonogram(String accountOrName) {
+        if (accountOrName != null) {
+            String trimmed = accountOrName.trim();
+            for (int i = 0; i < trimmed.length(); i++) {
+                char c = trimmed.charAt(i);
+                if (Character.isLetterOrDigit(c)) {
+                    return String.valueOf(c).toUpperCase(java.util.Locale.ROOT);
+                }
+            }
+        }
+        return "Z";
     }
 
     /**
@@ -583,6 +613,7 @@ public final class LiquidGlassNav {
                 dark ? 0xFFF4F7FC : LIGHT_HEADER_INK,
                 dark ? 0xFFC5D0E0 : LIGHT_HEADER_HINT);
             registerHeader(glass);
+            installHeaderAvatarIfEnabled(actionBar, search, glass, dark);
 
             final SearchButtonGlass groupGlass = new SearchButtonGlass(
                 actionBar, pager, false, "action_bar_group_tab_btn", "action_bar_group_call_btn");
@@ -643,6 +674,13 @@ public final class LiquidGlassNav {
                         float dy = targetCenterY - currentCenterY;
                         if (Math.abs(glass.getTranslationY() - dy) >= 0.5f) {
                             glass.setTranslationY(dy);
+                        }
+                        View avatarBadge = hostBar.findViewWithTag(TAG_HEADER_AVATAR);
+                        if (avatarBadge != null && avatarBadge.getHeight() > 0) {
+                            float avDy = targetCenterY - (avatarBadge.getTop() + avatarBadge.getHeight() / 2f);
+                            if (Math.abs(avatarBadge.getTranslationY() - avDy) >= 0.5f) {
+                                avatarBadge.setTranslationY(avDy);
+                            }
                         }
                     }
                 }
@@ -740,7 +778,51 @@ public final class LiquidGlassNav {
         }
     }
 
+    private static void installHeaderAvatarIfEnabled(ViewGroup actionBar, View search, LiquidGlassView glass, boolean dark) {
+        if (actionBar == null || search == null) return;
+        Context context = search.getContext();
+        if (!isHeaderAvatarEnabled(context)) return;
+        if (actionBar.findViewWithTag(TAG_HEADER_AVATAR) != null) return;
+        try {
+            int size = dp(search, 28);
+            TextView badge = new TextView(context);
+            badge.setTag(TAG_HEADER_AVATAR);
+            badge.setText(resolveMonogram(ZaloEnv.currentAccount(Patch.LIQUID_GLASS_NAVIGATION_BAR)));
+            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            badge.setTypeface(Typeface.DEFAULT_BOLD);
+            badge.setGravity(Gravity.CENTER);
+            badge.setTextColor(0xFFFFFFFF);
+            int accent = resolveAccentColor(dark);
+            GradientDrawable circle = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[] { 0xFF000000 | (accent & 0x00FFFFFF), dark ? 0xFF2858B8 : 0xFF3A8BFF });
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setStroke(Math.max(1, dp(search, 1)), dark ? 0xAAFFFFFF : 0xDDFFFFFF);
+            badge.setBackground(circle);
+            badge.setElevation(dpf(search, 2f));
+            badge.setClickable(true);
+            badge.setFocusable(true);
+            badge.setContentDescription("Zalo X0R Hub");
+            badge.setOnClickListener(v -> ZaxorSettingsPage.openQuickHub(v.getContext()));
+
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                size, size, Gravity.CENTER_VERTICAL | Gravity.START);
+            lp.leftMargin = dp(search, 14);
+            actionBar.addView(badge, lp);
+            int extraLeft = dp(search, 34);
+            if (search.getPaddingLeft() < extraLeft) {
+                search.setPadding(extraLeft, search.getPaddingTop(), search.getPaddingRight(), search.getPaddingBottom());
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "header avatar mount failed", failure);
+        }
+    }
+
     private static boolean isProtectedBadgeOrAvatar(View view) {
+        Object tag = view.getTag();
+        if (TAG_HEADER_AVATAR.equals(tag) || TAG_DOCK_X0R_BTN.equals(tag)) {
+            return true;
+        }
         int id = view.getId();
         if (id != View.NO_ID) {
             try {
@@ -1004,6 +1086,7 @@ public final class LiquidGlassNav {
         private final int actionMarkReadId;
         private final int[] overlayIds;
         private LiquidGlassView glass;
+        private LiquidGlassView dockX0rPill;
         private GlassTabIndicator indicator;
         private int inset;
         private int lastActionBarHeight;
@@ -1115,6 +1198,7 @@ public final class LiquidGlassNav {
                 throw failure;
             }
             glass = view;
+            installDockX0rShortcutIfEnabled(context, dark);
             try {
                 ChatScreenGlass.applyTransparentStatusBar(frame);
             } catch (RuntimeException | LinkageError ignored) { }
@@ -1143,6 +1227,46 @@ public final class LiquidGlassNav {
             });
         }
 
+        private void installDockX0rShortcutIfEnabled(Context context, boolean dark) {
+            if (!isDockX0rShortcutEnabled(context)) return;
+            if (frame.findViewWithTag(TAG_DOCK_X0R_BTN) != null) return;
+            try {
+                int size = dp(frame, 42);
+                LiquidGlassView pill = new LiquidGlassView(context);
+                pill.setTag(TAG_DOCK_X0R_BTN);
+                pill.setCornerRadius(size / 2f);
+                pill.setBackdropSource(pager);
+                pill.setBackdropBaseColor(baseColor(frame, tab.getContext()));
+                pill.setDynamicBackground(true);
+                pill.setElevation(0f);
+                if (fullBleed) pill.setTranslationZ(dpf(frame, FULL_BLEED_Z_DP));
+                pill.setClickable(true);
+                pill.setFocusable(true);
+                pill.setContentDescription("Zalo X0R");
+
+                TextView label = new TextView(context);
+                label.setTag(TAG_DOCK_X0R_BTN);
+                label.setText("X0R");
+                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+                label.setTypeface(Typeface.DEFAULT_BOLD);
+                label.setGravity(Gravity.CENTER);
+                label.setTextColor(dark ? 0xFFF2F6FF : resolveAccentColor(false));
+                pill.addView(label, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                pill.setOnClickListener(v -> ZaxorSettingsPage.openQuickHub(v.getContext()));
+
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    size, size, Gravity.BOTTOM | Gravity.END);
+                lp.rightMargin = dp(frame, 12);
+                lp.bottomMargin = bottomGap + dp(frame, 5);
+                frame.addView(pill, lp);
+                registerHeader(pill);
+                dockX0rPill = pill;
+            } catch (RuntimeException | LinkageError failure) {
+                ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "dock X0R shortcut failed", failure);
+            }
+        }
+
         /** Live update from the customize dialog. */
         void applyConfig(GlassConfig config) {
             if (glass == null) return;
@@ -1166,6 +1290,14 @@ public final class LiquidGlassNav {
                 if (margins.bottomMargin != bottom) {
                     margins.bottomMargin = bottom;
                     glass.setLayoutParams(margins);
+                }
+            }
+            if (dockX0rPill != null && dockX0rPill.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams dm = (ViewGroup.MarginLayoutParams) dockX0rPill.getLayoutParams();
+                int dockBottom = Math.max(0, bottomInset) + bottomGap + dp(frame, 5);
+                if (dm.bottomMargin != dockBottom) {
+                    dm.bottomMargin = dockBottom;
+                    dockX0rPill.setLayoutParams(dm);
                 }
             }
             if (inset != bottomInset) {
@@ -1210,6 +1342,9 @@ public final class LiquidGlassNav {
             }
             int visibility = shown ? View.INVISIBLE : View.VISIBLE;
             if (glass.getVisibility() != visibility) glass.setVisibility(visibility);
+            if (dockX0rPill != null && dockX0rPill.getVisibility() != visibility) {
+                dockX0rPill.setVisibility(visibility);
+            }
         }
 
         private void scheduleWalk() {

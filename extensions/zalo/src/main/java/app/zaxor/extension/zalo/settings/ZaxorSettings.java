@@ -520,4 +520,28 @@ public final class ZaxorSettings {
     public static void attachGoogleMapsMicroG(View root, View anchor) {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_GOOGLE_MAPS_MICROG);
     }
+
+    public static void attachChatPeekPreview(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CHAT_PEEK_PREVIEW);
+    }
+
+    public static void attachProtectedChatFreedom(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_PROTECTED_CHAT_FREEDOM);
+    }
+
+    public static void attachShareSheetPinned(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_SHARE_SHEET_PINNED);
+    }
+
+    public static void attachDualPaneFoldable(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_DUAL_PANE_FOLDABLE);
+    }
+
+    public static void attachCompactInboxLayout(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_COMPACT_INBOX_LAYOUT);
+    }
+
+    public static void attachHideQuickMediaButtons(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_HIDE_QUICK_MEDIA_BUTTONS);
+    }
 }
