@@ -1,3 +1,14 @@
+## [1.108.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.0...v1.108.0) (2026-12-11)
+
+### ✨ New Features
+
+* **netflix:** add Wave X/Y/Z playback studios, 2026 feedback fixes & hardware-verified hooks ([87ae08d](https://github.com/k4z3x0r/kazexor-patches/commit/87ae08d64ba3b84a1fa03cdcfcef448d32a90ded))
+
+### 🐛 Bug Fixes
+
+* **zalo:** fix 16KB MicroG Maps Location crash, add opt-in Full-Bleed Liquid Glass & GPU Video Call Beauty Studio ([d38e3d3](https://github.com/k4z3x0r/kazexor-patches/commit/d38e3d3369486e1f3c7b6382e31666f67f7f4d1f))
+* **zalo:** sync PatchTest modular patch count (60) and map VideoCallBeautyFilter owner ([884c1f3](https://github.com/k4z3x0r/kazexor-patches/commit/884c1f3ecf08d529653d0e7e1ce152edfbcdffd4))
+
 ## [1.108.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.1-dev.2...v1.108.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
