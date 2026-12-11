@@ -462,8 +462,68 @@ internal object MapsPatchKernel {
         )
 
         instrumentHttpHeaderWriters()
+        instrumentHeaderIdentitySuppliers()
         instrumentScopedApiPackageBuilders()
         state.apiIdentityHooked = true
+    }
+
+    /**
+     * In methods that reference both {@code X-Android-Package} and {@code X-Android-Cert},
+     * normalizes the 0-arg {@code ()Ljava/lang/String;} supplier results immediately after
+     * {@code move-result-object} so gRPC/Cronet/obfuscated header builders always receive the
+     * official Maps package and SHA-1 cert while leaving manifest API-key readers untouched.
+     */
+    private fun instrumentHeaderIdentitySuppliers(): Int {
+        var patched = 0
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            if (!cls.mapsHasStringIgnoreCase("X-Android-Package") ||
+                !cls.mapsHasStringIgnoreCase("X-Android-Cert")
+            ) {
+                return@classDefForEach
+            }
+            val mutCls = mutableClassDefBy(cls.type)
+            for (mutMethod in mutCls.methods) {
+                val insns = mutMethod.implementation?.instructions?.toList() ?: continue
+                val pkgIdx = insns.indexOfFirst { it.mapsStringRef()?.equals("X-Android-Package", ignoreCase = true) == true }
+                val certIdx = insns.indexOfFirst { it.mapsStringRef()?.equals("X-Android-Cert", ignoreCase = true) == true }
+                if (pkgIdx < 0 || certIdx < 0) continue
+
+                val targets = mutableListOf<Pair<Int, String>>()
+                for (i in 0 until insns.size - 1) {
+                    val insn = insns[i]
+                    val next = insns[i + 1]
+                    if (next.opcode != Opcode.MOVE_RESULT_OBJECT) continue
+                    val ref = insn.mapsMethodRef() ?: continue
+                    if (ref.parameterTypes.isNotEmpty() || ref.returnType != "Ljava/lang/String;") continue
+                    val nearPkg = kotlin.math.abs(i - pkgIdx) <= 10
+                    val nearCert = kotlin.math.abs(i - certIdx) <= 10
+                    if (nearPkg && (!nearCert || kotlin.math.abs(i - pkgIdx) <= kotlin.math.abs(i - certIdx))) {
+                        targets += (i + 1) to "X-Android-Package"
+                    } else if (nearCert) {
+                        targets += (i + 1) to "X-Android-Cert"
+                    }
+                }
+                for ((moveIdx, headerName) in targets.asReversed()) {
+                    val reg = (insns[moveIdx] as? OneRegisterInstruction)?.registerA ?: continue
+                    if (reg >= 16) continue
+                    val bridge = if (headerName == "X-Android-Package") {
+                        "$API_IDENTITY_BRIDGE_CLASS->getOfficialApiPackage(Ljava/lang/String;)Ljava/lang/String;"
+                    } else {
+                        "$API_IDENTITY_BRIDGE_CLASS->getOfficialApiCert(Ljava/lang/String;)Ljava/lang/String;"
+                    }
+                    mutMethod.addInstructions(
+                        moveIdx + 1,
+                        """
+                            invoke-static { v$reg }, $bridge
+                            move-result-object v$reg
+                        """.trimIndent(),
+                    )
+                    patched++
+                }
+            }
+        }
+        return patched
     }
 
     /**

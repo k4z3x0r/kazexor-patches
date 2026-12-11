@@ -253,6 +253,16 @@ public final class MapsApiIdentityBridge {
         return OFFICIAL_PACKAGE;
     }
 
+    public static String getOfficialApiPackage(String original) {
+        ZaxorMapsPrefs.recordHit("api_identity.supplier_pkg");
+        return OFFICIAL_PACKAGE;
+    }
+
+    public static String getOfficialApiCert(String original) {
+        ZaxorMapsPrefs.recordHit("api_identity.supplier_cert");
+        return formatCertHeaderLike(original);
+    }
+
     /**
      * Scoped Bundle.putString bridge injected only in classes referencing
      * {@code androidPackageName} or {@code clientPackageName} so MicroG-RE / GmsCore

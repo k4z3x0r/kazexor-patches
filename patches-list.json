@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.108.0",
+  "version": "1.110.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -287,7 +287,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -296,6 +296,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -534,7 +544,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -543,6 +553,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -700,7 +720,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -709,6 +729,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -963,7 +993,7 @@
     },
     {
       "name": "Adaptive Launcher Icon Studio",
-      "description": "[10 Presets] • 9 Built-In Adaptive Launcher Icons (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, Minimal White, Stealth Notes) + Custom User Icon Import • Live switching in Aurora v5.0 Hub with synced splash & notification icons",
+      "description": "[13+ Presets] • 9 Adaptive Icons + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1034,6 +1064,15 @@
           "key": "customBackgroundColor",
           "title": "Custom icon: background color",
           "description": "Solid adaptive icon background. Set this or the background image, not both.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "alternateAppName",
+          "title": "Disguise alias: alternate app name",
+          "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside X0R Settings without re-patching.",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": null,
@@ -1155,7 +1194,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -1164,6 +1203,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -1554,7 +1603,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -1563,6 +1612,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -1969,7 +2028,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -1978,6 +2037,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -2246,7 +2315,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -2255,6 +2324,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -2970,7 +3049,7 @@
     },
     {
       "name": "Custom Reactions, Thanos Delete & Disable Chat FX",
-      "description": "Customizes quick chat reaction emojis, adds Thanos snap instant-delete animations, and disables distracting seasonal chat effects.",
+      "description": "Unlocks custom & native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -3232,7 +3311,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3241,6 +3320,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -3298,7 +3387,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3307,6 +3396,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -3650,7 +3749,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3659,6 +3758,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -3820,7 +3929,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3829,6 +3938,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -3939,7 +4058,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3948,6 +4067,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -4231,7 +4360,7 @@
     },
     {
       "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
-      "description": "Enables touch-safe floating Mini Chat Heads with smart screen-edge clamping across rotations and foldable screens.",
+      "description": "Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables & tablets.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -4670,7 +4799,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4679,6 +4808,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -4901,7 +5040,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4910,6 +5049,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5052,7 +5201,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5061,6 +5210,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5092,7 +5251,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5101,6 +5260,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5277,7 +5446,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5286,6 +5455,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5317,7 +5496,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5326,6 +5505,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5599,7 +5788,7 @@
     },
     {
       "name": "Inbox Declutter (Hide Media, Business & OA Boxes)",
-      "description": "Adds per-chat inbox privacy declutter and hides Media Box, Business Box, Official Accounts, and zStyle promos from Messages.",
+      "description": "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, per-OA VN Bank/EVN allowlist, and hides Media, Business, OA & zStyle boxes.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -5640,7 +5829,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5649,6 +5838,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -5714,7 +5913,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5723,6 +5922,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -6045,7 +6254,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6054,6 +6263,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -6161,7 +6380,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6170,6 +6389,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -6579,7 +6808,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6588,6 +6817,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -7136,7 +7375,7 @@
     },
     {
       "name": "MicroG Dynamite Google Maps Location Bridge",
-      "description": "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps (with ELF alignment preflight & live X0R Settings toggle).",
+      "description": "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -7166,7 +7405,17 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "mapsApiKey",
+          "title": "Custom Google Maps API key",
+          "description": "Optional Google Maps SDK API key to inject into com.google.android.geo.API_KEY in AndroidManifest.xml (enables Maps directly without MicroG).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "MicroG-RE Google Drive Backup & OAuth Recovery",
@@ -7325,7 +7574,7 @@
     },
     {
       "name": "My Cloud PIN Hide, 10-Chat Pinning & Group Nicknames",
-      "description": "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, enables group nicknames, and adds quick chat header rename.",
+      "description": "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, pins favorite chats at top of Share/Forward sheet, enables group nicknames, and adds quick chat header rename.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -8062,7 +8311,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8071,6 +8320,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -8309,7 +8568,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8318,6 +8577,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -8446,7 +8715,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8455,6 +8724,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -8828,7 +9107,7 @@
     },
     {
       "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer with zero native JNI hooks.",
+      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by incoming/outgoing direction and time-of-day slots.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -8930,7 +9209,7 @@
     },
     {
       "name": "Recents Shield, Message Blur & Lockscreen Redactor",
-      "description": "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts sensitive lockscreen push previews.",
+      "description": "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, redacts lockscreen previews, and adds opt-in Protected Chat capture & copy freedom.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -9005,7 +9284,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9014,6 +9293,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -9128,7 +9417,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9137,6 +9426,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -9273,7 +9572,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9282,6 +9581,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -9423,7 +9732,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9432,6 +9741,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -9757,7 +10076,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9766,6 +10085,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -9842,7 +10171,7 @@
     },
     {
       "name": "Stealth Read, Delivery & Typing Receipt Shields",
-      "description": "Suppresses outbound Read Receipts (with on-demand Mark as Read button), Delivery Receipts, Typing indicator, and Voice-Recording status.",
+      "description": "Suppresses outbound Read/Delivery/Typing receipts with quick Hide-Seen & Mark-Read buttons plus Read-Only Peek & Pop chat preview.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -9970,7 +10299,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9979,6 +10308,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -10010,7 +10349,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10019,6 +10358,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -10163,7 +10512,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10172,6 +10521,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -10696,7 +11055,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10705,6 +11064,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
@@ -10847,7 +11216,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (19 focused, zero-bloat non-root patches, 38 live in-app controls, 18 Flagship Studios, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (36 modular Studio & Feature non-root patches, 43 live in-app controls, 26+ Flagship Studios, Aurora X0R v5.1 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/CameraX/WorkManager isolation) + Live 4K Backup & MicroG Health Monitor, 10 GiB 4K Cap & Smart Video Backup Filter, Auto-Scrub EXIF/GPS on Share, Motion Photo MP4 Extractor & Ultra HDR Gainmap Lab, Storage Hygiene & Android 11+ System Trash (3-zone SHA-256 Duplicates, Offline dHash Similar/Blur Detector, Heavy Videos, Old Screenshots), Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Encrypted Vault (.kxv), HEIC->JPEG Converter & Lossless Hardware Video Trimmer, Timeline Filter v2 (Blocklist + Allowlist + Live MediaStore Discovery), MX Viewer Gestures, Video Speed/Hold-2x/Loop/Grid Autoplay Guard, Live EXIF Camera HUD, Bottom Nav Customizer, 6 Real Adaptive Vector Launcher Icons, Hide AI/Gemini & Promos, DCIM Control, Dynamic AMOLED Pure Black, Biometric/PIN App Lock, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10856,6 +11225,16 @@
           ],
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841751,
+                "X86_64": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
             {
               "version": "8.3.0.1035852144",
               "versionCodes": {
