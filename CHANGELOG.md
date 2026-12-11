@@ -1,3 +1,9 @@
+## [1.114.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.113.0...v1.114.0) (2026-12-11)
+
+### ✨ New Features
+
+* **locket:** hook Native 2.2.3 DailyReminderWorker.doWork in StreakNudgeSilencerPatch ([087672e](https://github.com/k4z3x0r/kazexor-patches/commit/087672e89f6ed992aa496dbdee222b510f98f48f))
+
 ## [1.113.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.112.0...v1.113.0) (2026-12-11)
 
 ### ✨ New Features
