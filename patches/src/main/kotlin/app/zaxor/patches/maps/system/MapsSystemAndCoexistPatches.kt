@@ -342,6 +342,7 @@ private val VECTOR_ICON_THEMES = linkedMapOf(
     "cyber_radar" to VectorIconTheme("#090D16", "#06B6D4", "#22D3EE", "#CFFAFE"),
     "midnight_oled" to VectorIconTheme("#000000", "#0EA5E9", "#E2E8F0", "#0F172A"),
     "classic_light" to VectorIconTheme("#F8FAFC", "#0F766E", "#2563EB", "#FFFFFF"),
+    "legacy_classic" to VectorIconTheme("#34A853", "#FBBC05", "#EA4335", "#4285F4"),
 )
 
 private val customAppNameOption = stringOption(
@@ -363,6 +364,7 @@ private val customVectorIconOption = stringOption(
         "Cyber Radar (Cyan Night Vector)" to "cyber_radar",
         "Midnight OLED (Pure Black Vector)" to "midnight_oled",
         "Classic Light (Crisp Light Vector)" to "classic_light",
+        "Legacy Classic Folded Map (Vector)" to "legacy_classic",
     ),
     title = "Original KazeXor vector launcher icon",
     description = "100% original KazeXor geometric Android VectorDrawable adaptive icon (zero third-party artwork).",

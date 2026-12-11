@@ -59,7 +59,8 @@ internal val remoteConfigExplorerPatch = patch {
     execute {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.REMOTE_CONFIG_EXPLORER)
 
-        // 1. Dynamically resolve UniversalFirebaseConfigModule (`Lwj/m;`) from RNFBConfigModule.module field.
+        // 1. Dynamically resolve UniversalFirebaseConfigModule (`Lwj/m;`) from RNFBConfigModule.module field (RN builds only).
+        val rnfbConfigMethod = rnfbConfigGetConstantsFingerprint.methodOrNull ?: return@execute
         val rnfbConfigClass = rnfbConfigGetConstantsFingerprint.classDef
         val universalModuleType = rnfbConfigClass.fields.firstOrNull { field ->
             field.name == "module"

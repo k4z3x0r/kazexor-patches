@@ -148,6 +148,52 @@ public class CallRecordingIndexTest {
     }
 
     @Test
+    public void tagsNotesPlaybackSpeedAndGroupConvIdWorkCleanly() {
+        // Playback speed cycle & clamping
+        assertEquals(125, CallRecordingIndex.nextPlaybackSpeedPct(100));
+        assertEquals(150, CallRecordingIndex.nextPlaybackSpeedPct(125));
+        assertEquals(200, CallRecordingIndex.nextPlaybackSpeedPct(150));
+        assertEquals(100, CallRecordingIndex.nextPlaybackSpeedPct(200));
+        assertEquals(100, CallRecordingIndex.sanitizePlaybackSpeedPct(999));
+        assertEquals("1.25x", CallRecordingIndex.formatSpeedPct(125));
+        assertEquals("2x", CallRecordingIndex.formatSpeedPct(200));
+
+        // Tag allowlist & localization
+        assertEquals(CallRecordingIndex.TAG_IMPORTANT, CallRecordingIndex.normalizeTag(" Important "));
+        assertEquals("", CallRecordingIndex.normalizeTag("injected_bad_tag"));
+        assertTrue(CallRecordingIndex.tagLabel(CallRecordingIndex.TAG_WORK, true).contains("Công việc"));
+        assertEquals("Client", CallRecordingIndex.tagLabel(CallRecordingIndex.TAG_CLIENT, false));
+
+        // Entry with tag & note round-trips through JSON and matches tag/note filters
+        CallRecordingIndex.Entry tagged = new CallRecordingIndex.Entry(
+            "group_42001", "Nhóm Kinh Doanh", "Nhom_Kinh_Doanh_group_in_20261211_150000.m4a",
+            "", "", false, true, false, 1796976000000L, 180_000L, 900_000L,
+            CallRecordingIndex.TAG_CLIENT, "Chốt hợp đồng quý 4 với khách VIP");
+        List<CallRecordingIndex.Entry> roundTripped = CallRecordingIndex.parseList(
+            CallRecordingIndex.serializeList(Arrays.asList(tagged)));
+        assertEquals(1, roundTripped.size());
+        assertEquals(CallRecordingIndex.TAG_CLIENT, roundTripped.get(0).tag);
+        assertEquals("Chốt hợp đồng quý 4 với khách VIP", roundTripped.get(0).note);
+
+        // Filter by tag & diacritic-insensitive note search
+        assertTrue(CallRecordingIndex.matchesFilters(
+            CallRecordingIndex.DIRECTION_INCOMING, tagged.timestampMs, tagged.fileName, tagged.peerName,
+            tagged.tag, tagged.note, CallRecordingIndex.DIRECTION_ALL, CallRecordingIndex.SLOT_ALL,
+            CallRecordingIndex.TAG_CLIENT, "hop dong quy 4", ICT));
+        assertFalse(CallRecordingIndex.matchesFilters(
+            CallRecordingIndex.DIRECTION_INCOMING, tagged.timestampMs, tagged.fileName, tagged.peerName,
+            tagged.tag, tagged.note, CallRecordingIndex.DIRECTION_ALL, CallRecordingIndex.SLOT_ALL,
+            CallRecordingIndex.TAG_FAMILY, "", ICT));
+
+        // Authoritative GroupCallRecorder group convId formatter
+        assertEquals("group_42001", GroupCallRecorder.formatGroupConvId(42001));
+        assertEquals("group_999888", GroupCallRecorder.formatGroupConvId("999888"));
+        assertEquals("group_777", GroupCallRecorder.formatGroupConvId("group_777"));
+        assertEquals("", GroupCallRecorder.formatGroupConvId(0));
+        assertEquals("", GroupCallRecorder.formatGroupConvId(null));
+    }
+
+    @Test
     public void recordingLibraryItemDerivesDirectionAndTimestampFromFilename() {
         RecordingLibrary.Item item = new RecordingLibrary.Item(
             null, null, "Le_Hoang_out_20261211_131530.m4a", 1000L, 45_000L, 240_000L, false);

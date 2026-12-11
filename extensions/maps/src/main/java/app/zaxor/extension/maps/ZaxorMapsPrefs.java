@@ -104,6 +104,21 @@ public final class ZaxorMapsPrefs {
     public static final String KEY_GNSS_MONITOR_ENABLED = "maps_gnss_monitor_enabled";
     public static final String KEY_TUNNEL_DEAD_RECKONING = "maps_tunnel_dead_reckoning";
 
+    // KazeXor Clean-Room UI, Theme, Community Alerts, Car Host & Deep Privacy Keys
+    public static final String KEY_NAV_ZOOM_CONTROLS = "maps_nav_zoom_controls";
+    public static final String KEY_HIDE_ADS_CLUTTER = "maps_hide_ads_clutter";
+    public static final String KEY_HIDE_SIGNIN_PROMPTS = "maps_hide_signin_prompts";
+    public static final String KEY_TRIM_ACCOUNT_MENU = "maps_trim_account_menu";
+    public static final String KEY_MAP_THEME_MODE = "maps_theme_mode";
+    public static final String KEY_RECTANGLE_SHAPES = "maps_rectangle_shapes";
+    public static final String KEY_BLUE_PIN_RETICLE = "maps_blue_pin_reticle";
+    public static final String KEY_AVOID_FLOCK_CAMERAS = "maps_avoid_flock_cameras";
+    public static final String KEY_BETTER_OFFLINE_MAPS = "maps_better_offline_maps";
+    public static final String KEY_ANY_ANDROID_AUTO_HOST = "maps_any_android_auto_host";
+    public static final String KEY_THIRD_PARTY_ALERT_BRIDGE = "maps_third_party_alert_bridge";
+    public static final String KEY_REMOVE_TELEMETRY = "maps_remove_telemetry";
+    public static final String KEY_LOCATION_PROVIDER_MODE = "maps_location_provider_mode";
+
     // Patch presence markers (rewritten to return true at patch time — 53 Active / 0 Dead)
     public static boolean auroraHubPatched() { return false; }
     public static boolean floatingPillPatched() { return false; }
@@ -162,6 +177,17 @@ public final class ZaxorMapsPrefs {
     public static boolean gForceTelemetryPatched() { return false; }
     public static boolean routeOptimizerAlarmPatched() { return false; }
     public static boolean gnssSkyplotPatched() { return false; }
+    public static boolean navZoomControlsPatched() { return false; }
+    public static boolean declutterUiPatched() { return false; }
+    public static boolean amoledThemePatched() { return false; }
+    public static boolean rectangleShapesPatched() { return false; }
+    public static boolean bluePinPatched() { return false; }
+    public static boolean communityAlertsPatched() { return false; }
+    public static boolean offlineMapGuardPatched() { return false; }
+    public static boolean carHostEvPatched() { return false; }
+    public static boolean thirdPartyAlertPatched() { return false; }
+    public static boolean deepTelemetryPatched() { return false; }
+    public static boolean locationProviderPatched() { return false; }
 
     // Fast volatile mirrors refreshed on process start / activity attach / toggle write
     public static volatile boolean MASTER_PAUSED = false;
@@ -232,6 +258,19 @@ public final class ZaxorMapsPrefs {
     public static volatile boolean IMPACT_SOS_GUARD = false;
     public static volatile boolean GNSS_MONITOR_ENABLED = false;
     public static volatile boolean TUNNEL_DEAD_RECKONING = true;
+    public static volatile boolean NAV_ZOOM_CONTROLS = false;
+    public static volatile boolean HIDE_ADS_CLUTTER = false;
+    public static volatile boolean HIDE_SIGNIN_PROMPTS = false;
+    public static volatile boolean TRIM_ACCOUNT_MENU = false;
+    public static volatile String MAP_THEME_MODE = "system";
+    public static volatile boolean RECTANGLE_SHAPES = false;
+    public static volatile boolean BLUE_PIN_RETICLE = false;
+    public static volatile boolean AVOID_FLOCK_CAMERAS = false;
+    public static volatile boolean BETTER_OFFLINE_MAPS = false;
+    public static volatile boolean ANY_ANDROID_AUTO_HOST = false;
+    public static volatile boolean THIRD_PARTY_ALERT_BRIDGE = false;
+    public static volatile boolean REMOVE_TELEMETRY = false;
+    public static volatile String LOCATION_PROVIDER_MODE = "auto";
 
     private static final ConcurrentHashMap<String, AtomicInteger> HOOK_HITS = new ConcurrentHashMap<>();
     private static volatile Context appContext;
@@ -252,6 +291,10 @@ public final class ZaxorMapsPrefs {
             FLOATING_MEDIA_STRIP, !MAP_REGION_CODE.isEmpty(),
             MapsWindshieldHudProjector.isActive(), GFORCE_TELEMETRY_ENABLED, IMPACT_SOS_GUARD,
             GNSS_MONITOR_ENABLED, TUNNEL_DEAD_RECKONING,
+            NAV_ZOOM_CONTROLS, HIDE_ADS_CLUTTER, HIDE_SIGNIN_PROMPTS, TRIM_ACCOUNT_MENU,
+            !"system".equals(MAP_THEME_MODE), RECTANGLE_SHAPES, BLUE_PIN_RETICLE,
+            AVOID_FLOCK_CAMERAS, BETTER_OFFLINE_MAPS, ANY_ANDROID_AUTO_HOST,
+            THIRD_PARTY_ALERT_BRIDGE, REMOVE_TELEMETRY, !"auto".equals(LOCATION_PROVIDER_MODE),
         };
         int active = 0;
         if (!MASTER_PAUSED) {
@@ -354,6 +397,19 @@ public final class ZaxorMapsPrefs {
         m.put(KEY_IMPACT_SOS_GUARD, PrefType.BOOL);
         m.put(KEY_GNSS_MONITOR_ENABLED, PrefType.BOOL);
         m.put(KEY_TUNNEL_DEAD_RECKONING, PrefType.BOOL);
+        m.put(KEY_NAV_ZOOM_CONTROLS, PrefType.BOOL);
+        m.put(KEY_HIDE_ADS_CLUTTER, PrefType.BOOL);
+        m.put(KEY_HIDE_SIGNIN_PROMPTS, PrefType.BOOL);
+        m.put(KEY_TRIM_ACCOUNT_MENU, PrefType.BOOL);
+        m.put(KEY_MAP_THEME_MODE, PrefType.STRING);
+        m.put(KEY_RECTANGLE_SHAPES, PrefType.BOOL);
+        m.put(KEY_BLUE_PIN_RETICLE, PrefType.BOOL);
+        m.put(KEY_AVOID_FLOCK_CAMERAS, PrefType.BOOL);
+        m.put(KEY_BETTER_OFFLINE_MAPS, PrefType.BOOL);
+        m.put(KEY_ANY_ANDROID_AUTO_HOST, PrefType.BOOL);
+        m.put(KEY_THIRD_PARTY_ALERT_BRIDGE, PrefType.BOOL);
+        m.put(KEY_REMOVE_TELEMETRY, PrefType.BOOL);
+        m.put(KEY_LOCATION_PROVIDER_MODE, PrefType.STRING);
         // Deliberately exclude security/privacy-boundary keys (KEY_MASTER_PAUSE, KEY_APP_LOCK_*,
         // KEY_PRIVACY_SHIELD_MODE, KEY_VIRTUAL_LOC_MODE, KEY_VIRTUAL_LOC_COORDS, proxy_*,
         // local_places_*, local_timeline_*, quick_notes_*, trip_notes_*, parking_*) from JSON backup.
@@ -495,6 +551,23 @@ public final class ZaxorMapsPrefs {
             IMPACT_SOS_GUARD = gForceTelemetryPatched() && safeBool(p, KEY_IMPACT_SOS_GUARD, false);
             GNSS_MONITOR_ENABLED = gnssSkyplotPatched() && safeBool(p, KEY_GNSS_MONITOR_ENABLED, false);
             TUNNEL_DEAD_RECKONING = gnssSkyplotPatched() && safeBool(p, KEY_TUNNEL_DEAD_RECKONING, true);
+            NAV_ZOOM_CONTROLS = navZoomControlsPatched() && safeBool(p, KEY_NAV_ZOOM_CONTROLS, false);
+            HIDE_ADS_CLUTTER = declutterUiPatched() && safeBool(p, KEY_HIDE_ADS_CLUTTER, false);
+            HIDE_SIGNIN_PROMPTS = declutterUiPatched() && safeBool(p, KEY_HIDE_SIGNIN_PROMPTS, false);
+            TRIM_ACCOUNT_MENU = declutterUiPatched() && safeBool(p, KEY_TRIM_ACCOUNT_MENU, false);
+            MAP_THEME_MODE = amoledThemePatched()
+                    ? MapsThemeAndShapeEngine.normalizeThemeMode(safeString(p, KEY_MAP_THEME_MODE, "system"))
+                    : "system";
+            RECTANGLE_SHAPES = rectangleShapesPatched() && safeBool(p, KEY_RECTANGLE_SHAPES, false);
+            BLUE_PIN_RETICLE = bluePinPatched() && safeBool(p, KEY_BLUE_PIN_RETICLE, false);
+            AVOID_FLOCK_CAMERAS = communityAlertsPatched() && safeBool(p, KEY_AVOID_FLOCK_CAMERAS, false);
+            BETTER_OFFLINE_MAPS = offlineMapGuardPatched() && safeBool(p, KEY_BETTER_OFFLINE_MAPS, false);
+            ANY_ANDROID_AUTO_HOST = carHostEvPatched() && safeBool(p, KEY_ANY_ANDROID_AUTO_HOST, false);
+            THIRD_PARTY_ALERT_BRIDGE = thirdPartyAlertPatched() && safeBool(p, KEY_THIRD_PARTY_ALERT_BRIDGE, false);
+            REMOVE_TELEMETRY = deepTelemetryPatched() && safeBool(p, KEY_REMOVE_TELEMETRY, false);
+            LOCATION_PROVIDER_MODE = locationProviderPatched()
+                    ? MapsDeepPrivacyAndLocationEngine.normalizeProviderMode(safeString(p, KEY_LOCATION_PROVIDER_MODE, "auto"))
+                    : "auto";
         } catch (Throwable ignored) {}
     }
 

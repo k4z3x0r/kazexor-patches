@@ -1,4 +1,4 @@
-## [1.110.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0...v1.110.0) (2026-12-11)
+## [1.110.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
 

@@ -82,12 +82,14 @@ import app.zaxor.patches.locket.camera.zodiacSeasonSpooferPatch
 import app.zaxor.patches.locket.camera.zoomTapStopsPatch
 import app.zaxor.patches.locket.gold.celebrityStarBadgePatch
 import app.zaxor.patches.locket.gold.customGoldColorPatch
+import app.zaxor.patches.locket.gold.unlockLocketGoldPatch
 import app.zaxor.patches.locket.history.customQuickReactionsPatch
 import app.zaxor.patches.locket.history.exactTimestampsPatch
 import app.zaxor.patches.locket.history.fixHistoryReactionsPatch
 import app.zaxor.patches.locket.history.hideHistoryFriendCardPatch
 import app.zaxor.patches.locket.history.historyCacheAndEventsPatch
 import app.zaxor.patches.locket.history.iosSmoothHistoryBoostPatch
+import app.zaxor.patches.locket.history.keepDeletedLocketsPatch
 import app.zaxor.patches.locket.history.keepReactionAnimationsPatch
 import app.zaxor.patches.locket.history.monthlyRewind247Patch
 import app.zaxor.patches.locket.history.unlockCatchUpPatch
@@ -100,6 +102,8 @@ import app.zaxor.patches.locket.misc.remoteConfigExplorerPatch
 import app.zaxor.patches.locket.misc.scheduledLocketQueuePatch
 import app.zaxor.patches.locket.misc.streakNudgeSilencerPatch
 import app.zaxor.patches.locket.misc.uploadSizeDebugPatch
+import app.zaxor.patches.locket.network.bypassPlayIntegrityPatch
+import app.zaxor.patches.locket.network.bypassSslPinningPatch
 import app.zaxor.patches.locket.network.showEmailLoginPatch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.privacy.accountExportAndLinkPatch
@@ -109,13 +113,16 @@ import app.zaxor.patches.locket.privacy.chatGhostModePatch
 import app.zaxor.patches.locket.privacy.disableTrackingPatch
 import app.zaxor.patches.locket.privacy.friendNotificationMutePatch
 import app.zaxor.patches.locket.privacy.ghostModePatch
+import app.zaxor.patches.locket.privacy.keepUnsentMessagesPatch
 import app.zaxor.patches.locket.privacy.localFriendMutePatch
 import app.zaxor.patches.locket.privacy.momentSearchAndVaultPatch
 import app.zaxor.patches.locket.privacy.notificationPrivacyShieldPatch
 import app.zaxor.patches.locket.privacy.panicPrivacyShieldPatch
 import app.zaxor.patches.locket.privacy.privacyExifScrubberPatch
 import app.zaxor.patches.locket.privacy.recentsPrivacyShieldPatch
+import app.zaxor.patches.locket.privacy.screenshotPrivacyUnblockPatch
 import app.zaxor.patches.locket.privacy.unlockGroupsAndRollcallPatch
+import app.zaxor.patches.locket.privacy.unsendAnyMessagePatch
 import app.zaxor.patches.locket.privacy.unsendDeletePatch
 import app.zaxor.patches.locket.privacy.usernameInFriendListsPatch
 import app.zaxor.patches.locket.privacy.usernameLookupBypassPatch
@@ -977,5 +984,48 @@ val locketRefreshStartTabHapticsPatch = patch(
         highRefreshRatePatch,
         defaultStartTabPatch,
         disableHapticsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketGoldAndUnsendAnytimePatch = patch(
+    name = "Unlock Locket Gold & Anytime Unsend",
+    description = "Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_GOLD_APPEARANCE)
+    dependsOn(
+        unlockLocketGoldPatch,
+        unsendAnyMessagePatch,
+    )
+}
+
+@Suppress("unused")
+val locketAntiDeleteAndScreenshotPatch = patch(
+    name = "Keep Deleted Lockets, Unsent Chat & Screenshot",
+    description = "Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
+        keepDeletedLocketsPatch,
+        keepUnsentMessagesPatch,
+        screenshotPrivacyUnblockPatch,
+    )
+}
+
+@Suppress("unused")
+val locketPlayIntegrityAndSslBypassPatch = patch(
+    name = "Bypass Play Integrity & SSL Pinning",
+    description = "Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SYSTEM_TOOLS)
+    dependsOn(
+        bypassPlayIntegrityPatch,
+        bypassSslPinningPatch,
     )
 }

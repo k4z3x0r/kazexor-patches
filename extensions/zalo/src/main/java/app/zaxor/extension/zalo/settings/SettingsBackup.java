@@ -302,7 +302,11 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.HIDE_QUICK_MEDIA_BUTTONS,
             ZaxorPrefs.GUARD_NOTIF_SOUND_RESET,
             ZaxorPrefs.CALL_RECORDING_REMOTE_ONLY,
-            ZaxorPrefs.VIDEO_SKIP_REENCODE
+            ZaxorPrefs.VIDEO_SKIP_REENCODE,
+            ZaxorPrefs.RECALLED_MEDIA_ARCHIVE,
+            ZaxorPrefs.CALL_SHIELD_ENABLED,
+            ZaxorPrefs.CALL_SHIELD_QUIET_ONLY,
+            ZaxorPrefs.CALL_SHIELD_SHARE_QUIET_VIPS
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -345,7 +349,12 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.VIDEO_BEAUTY_ROSY,
             ZaxorPrefs.VIDEO_BEAUTY_WARMTH,
             ZaxorPrefs.VIDEO_BEAUTY_CLARITY,
-            ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS
+            ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS,
+            ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT,
+            ZaxorPrefs.CALL_SHIELD_MODE,
+            ZaxorPrefs.CALL_SHIELD_SCOPE,
+            ZaxorPrefs.CALL_SHIELD_START_HOUR,
+            ZaxorPrefs.CALL_SHIELD_END_HOUR
         };
         for (String key : intKeys) map.put(key, "i");
 
@@ -649,6 +658,15 @@ public final class SettingsBackup extends Fragment {
         }
         if (ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS.equals(key)) {
             return (value == 30 || value == 60 || value == 90) ? value : 0;
+        }
+        if (ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT.equals(key)) {
+            return (value == 100 || value == 125 || value == 150 || value == 200) ? value : 100;
+        }
+        if (ZaxorPrefs.CALL_SHIELD_MODE.equals(key) || ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key)) {
+            return Math.max(0, Math.min(1, value));
+        }
+        if (ZaxorPrefs.CALL_SHIELD_START_HOUR.equals(key) || ZaxorPrefs.CALL_SHIELD_END_HOUR.equals(key)) {
+            return Math.max(0, Math.min(23, value));
         }
         return value;
     }

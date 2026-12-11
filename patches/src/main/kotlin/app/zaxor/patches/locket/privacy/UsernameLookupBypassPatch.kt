@@ -178,7 +178,7 @@ internal val usernameLookupBypassPatch = patch {
     execute {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.USERNAME_LOOKUP_BYPASS)
 
-        val dispatcher = callableHttpDispatcherFingerprint.method
+        val dispatcher = callableHttpDispatcherFingerprint.methodOrNull ?: return@execute
         val locals = dispatcher.localRegisterCount()
         if (locals < 1) {
             throw PatchException(

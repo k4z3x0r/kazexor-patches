@@ -170,6 +170,67 @@ public class RecordingLibraryUiRobolectricTest {
     }
 
     @Test
+    public void recordingNotesAndTagsPersistAndFilterLiveInUi() throws Exception {
+        Calendar cal = Calendar.getInstance();
+        cal.set(2026, Calendar.DECEMBER, 11, 10, 30, 0);
+        long ts = cal.getTimeInMillis();
+
+        File fTagged = writeDummyRecording("Khach_VIP_in_20261211_103000.m4a");
+        File fPlain = writeDummyRecording("Khach_VIP_out_20261211_110000.m4a");
+        CallRecordingIndex.recordSaved(activity, "666001", "Khách VIP", fTagged.getName(), null, fTagged,
+            false, false, false, ts, 90_000L, 64L);
+        CallRecordingIndex.recordSaved(activity, "666001", "Khách VIP", fPlain.getName(), null, fPlain,
+            true, false, false, ts + 1800_000L, 60_000L, 64L);
+
+        CallRecordingIndex.updateMetadata(activity, null, fTagged, fTagged.getName(), "666001", "Khách VIP",
+            false, false, false, ts, 90_000L, 64L,
+            CallRecordingIndex.TAG_IMPORTANT, "Báo giá gói Enterprise 2027");
+        Thread.sleep(200);
+        CallRecordingIndex.invalidateCache();
+
+        List<RecordingLibrary.Item> items = RecordingLibrary.scanEnrichedRecordings(activity, "666001", "Khách VIP");
+        assertEquals(2, items.size());
+        boolean foundMemo = false;
+        for (RecordingLibrary.Item it : items) {
+            if (it.displayName.equals(fTagged.getName())) {
+                assertEquals(CallRecordingIndex.TAG_IMPORTANT, it.tag);
+                assertEquals("Báo giá gói Enterprise 2027", it.note);
+                foundMemo = true;
+            }
+        }
+        assertTrue("Updated note & tag must survive cache invalidation and reload from disk", foundMemo);
+
+        RecordingLibrary.showForConversation(activity, "666001", "Khách VIP");
+        Thread.sleep(250);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        assertNotNull(dialog);
+        View root = dialog.findViewById(android.R.id.content);
+        assertTrue("Card should render persisted memo note", containsText(root, "Báo giá gói Enterprise 2027"));
+
+        // Tap '★ Important' / '★ Quan trọng' tag filter chip -> hides untagged recording
+        List<TextView> allTvs = new ArrayList<>();
+        collectTextViews(root, allTvs);
+        TextView importantChip = null;
+        for (TextView tv : allTvs) {
+            String s = tv.getText() == null ? "" : tv.getText().toString();
+            if (s.startsWith("★")) {
+                importantChip = tv;
+                break;
+            }
+        }
+        assertNotNull("Important tag filter chip must exist", importantChip);
+        importantChip.performClick();
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertTrue(containsText(root, fTagged.getName()));
+        assertFalse("Untagged call must be hidden when Important tag chip is active",
+            containsText(root, fPlain.getName()));
+
+        dialog.dismiss();
+    }
+
+    @Test
     public void conversationMenuRegistryExtractsDirectTitleCleanly() {
         Object row = new Object() {
             @SuppressWarnings("unused")

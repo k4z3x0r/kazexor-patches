@@ -121,6 +121,13 @@ class MapsExtensionSyncTest {
             "MapsRouteStopOptimizerAndCorridorEngine.java" to listOf("optimizeRoute(", "buildGoogleMapsMultiStopUrls(", "exportOptimizedGpx(", "showDialog("),
             "MapsGnssSatelliteAndTunnelDeadReckoningEngine.java" to listOf("projectPolar(", "evaluateIntegrity(", "projectDeadReckoning(", "showDialog("),
             "MapsGeoFenceAndDestinationWakeAlarmEngine.java" to listOf("evaluateAlarms(", "generateWakeSirenPcm(", "showDialog("),
+            "MapsViewDeclutterAndZoomEngine.java" to listOf("onActivityResume(", "runDeclutterPass(", "performSyntheticPinch(", "exportDebugSnapshot("),
+            "MapsThemeAndShapeEngine.java" to listOf("apply(", "normalizeThemeMode(", "MODE_MIN_POWER_SAVING"),
+            "MapsCommunityAlertsAndOfflineEngine.java" to listOf("parseAlertsJson(", "fetchLiveWazeAlertsAsync(", "computeAvoidanceDetour(", "refreshOfflineCacheTimestamps("),
+            "MapsCarHostAndEvBridge.java" to listOf("initialize(", "formatExternalAlert(", "readEvOrDeviceBatterySummary(", "readCarVehiclePropertyEvSummary(", "isAnyCarHostAllowed("),
+            "MapsX0RCarAppService.java" to listOf("onBind("),
+            "MapsDeepPrivacyAndLocationEngine.java" to listOf("isBlockedTelemetryUrl(", "resolveLocationProvider(", "normalizeProviderMode("),
+            "MapsFloatingMediaStrip.java" to listOf("dismissCurrentTrack(", "isDismissed("),
             "MapsApiIdentityBridge.java" to listOf(
                 "initialize(Context",
                 "normalizeHeaderValue(String",
@@ -175,7 +182,7 @@ class MapsExtensionSyncTest {
     }
 
     @Test
-    fun `Maps X0R exports exactly 37 clean-room modular Studio and Feature patches`() {
+    fun `Maps X0R exports exactly 48 clean-room modular Studio and Feature patches`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val mapsDir = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/maps")
         val namedRe = Regex("""val\s+[a-zA-Z0-9_]+\s*=\s*patch\s*\(\s*name\s*=\s*"([^"]+)"""", RegexOption.DOT_MATCHES_ALL)
@@ -183,7 +190,7 @@ class MapsExtensionSyncTest {
             .filter { it.isFile && it.extension == "kt" }
             .flatMap { namedRe.findAll(it.readText()).map { m -> m.groupValues[1].trim() } }
             .toList()
-        assertEquals(37, names.size, "Expected 37 clean-room Google Maps Studio & Feature patches, found ${names.size}: $names")
+        assertEquals(48, names.size, "Expected 48 clean-room Google Maps Studio & Feature patches, found ${names.size}: $names")
     }
 
     @Test

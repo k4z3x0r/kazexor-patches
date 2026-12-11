@@ -51,7 +51,7 @@ val appIconStudioPatch = patch(
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.APP_ICON_STUDIO)
 
-        val method = changeIconFingerprint.method
+        val method = changeIconFingerprint.methodOrNull ?: return@execute
         if (method.localRegisterCount() < 1) {
             throw PatchException("ChangeIconModule.changeIcon needs >= 1 local register for anti-reset guard.")
         }

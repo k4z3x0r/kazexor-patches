@@ -103,7 +103,8 @@ internal val dualCameraPipPatch = patch {
             (swapMainAndPip ?: false).toString(),
         )
 
-        ensurePreviewGridDrawableHooked(mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS))
+        runCatching { mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS) }.getOrNull()
+            ?.let { ensurePreviewGridDrawableHooked(it) }
         ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
     }
 }

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.110.0",
+  "version": "1.110.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Child Player Touch Lock",
@@ -165,7 +165,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -344,7 +344,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -378,7 +378,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -449,7 +449,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -651,7 +651,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -662,6 +662,48 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED Black, Light Map & Mono Power-Saving Filter",
+      "description": "Applies true-black #000000 AMOLED window contrast, forced light map day mode, or monochrome 2D power-saving OLED dim filter.",
+      "default": true,
+      "category": "Display, Thermal & Audio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -803,6 +845,48 @@
       ]
     },
     {
+      "name": "Ad, Ask Maps & Sign-In Prompt Declutter + Debug Export",
+      "description": "Cleanly hides sponsored ad cards, Ask Maps promo chips, sign-in nags, and redundant account items, plus 1-tap runtime diagnostic snapshot export.",
+      "default": true,
+      "category": "Display, Thermal & Audio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ad-Free History & Zero-Telemetry Blocker",
       "description": "Removes Nimbus history/feed ads and blocks AppsFlyer, Amplitude, Sentry, and Firebase analytics telemetry.",
       "default": true,
@@ -818,7 +902,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1012,7 +1096,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1152,6 +1236,48 @@
       "options": []
     },
     {
+      "name": "Any Android Auto / Open Car Host & EV Telemetry",
+      "description": "Unlocks Android Auto & open-source Car Host manifest metadata for Clone & non-GMS builds and reads BYD/AAOS EV battery telemetry.",
+      "default": true,
+      "category": "Cockpit HUD & Road-Trip",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "App icon studio (35 icons)",
       "description": "[35 Icons] • Visual 35-Icon Launcher Picker (Gold, 3D Pastel, Neon, Waves, Flowers, Gems & Year of the Horse) live inside Settings + prevents auto icon reset",
       "default": true,
@@ -1167,7 +1293,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1290,7 +1416,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1450,7 +1576,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1534,7 +1660,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1713,6 +1839,48 @@
       ]
     },
     {
+      "name": "Blue Pin Precision Center Reticle",
+      "description": "Displays an optional crisp Blue Pin precision reticle at the center of the map viewport.",
+      "default": true,
+      "category": "Display, Thermal & Audio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Bottom Navigation Customizer & Minimal Top Bar",
       "description": "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
       "default": true,
@@ -1784,6 +1952,40 @@
       "options": []
     },
     {
+      "name": "Bypass Play Integrity & SSL Pinning",
+      "description": "Provides App Check placeholder fallback on modified builds and optional OkHttp CertificatePinner bypass.",
+      "default": true,
+      "category": "Widgets & Tools",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Catch Up Recap Deck & 24/7 Monthly Rewind",
       "description": "Unlocks the Catch Up friend recap deck and keeps Monthly Rewind accessible 24/7 all month long.",
       "default": true,
@@ -1799,7 +2001,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -1917,7 +2119,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -2212,7 +2414,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -2333,6 +2535,48 @@
       "options": []
     },
     {
+      "name": "Crisp Rectangular Card Corners",
+      "description": "Converts overly rounded material cards and overlays into crisp 3dp rectangular surfaces.",
+      "default": true,
+      "category": "Display, Thermal & Audio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Custom & Per-Contact Notification Ringtones",
       "description": "Sets custom global alert sounds and distinct per-contact notification tones so you recognize VIP messages instantly.",
       "default": true,
@@ -2382,7 +2626,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -2983,7 +3227,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -3296,6 +3540,48 @@
       ]
     },
     {
+      "name": "Deep Outbound Telemetry & Analytics Blocker",
+      "description": "Drops outbound Clearcut, Firebase logging, Crashlytics, and App Measurement requests cleanly at the HTTP connection layer.",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Default Fill-Screen Video Zoom",
       "description": "Sets granular default video zoom (100%–135% and Fill-Screen crop-to-fill).",
       "default": true,
@@ -3385,7 +3671,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -3863,7 +4149,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -3968,7 +4254,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4122,7 +4408,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4156,7 +4442,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4190,7 +4476,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4350,7 +4636,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4384,7 +4670,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4418,7 +4704,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4486,7 +4772,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4570,7 +4856,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -4633,6 +4919,48 @@
       ]
     },
     {
+      "name": "Hardware GPS-Only / Network Location Switcher",
+      "description": "Lets you switch LocationManager between Auto, pure Hardware GPS-only (no Wi-Fi/Cell tracking), and Network-only modes.",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hardware H.264 Boomerang & Photo Reels",
       "description": "Encodes smooth hardware H.264 boomerang loops and multi-photo kinetic slideshow reels ready to send directly to Locket.",
       "default": true,
@@ -4648,7 +4976,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5091,7 +5419,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5259,7 +5587,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5335,7 +5663,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5369,7 +5697,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5403,7 +5731,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5652,7 +5980,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5686,7 +6014,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5720,7 +6048,41 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Keep Deleted Lockets, Unsent Chat & Screenshot",
+      "description": "Preserves cached deleted Moments and unsent chat messages locally, and clears FLAG_SECURE for screenshots.",
+      "default": true,
+      "category": "Feed & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -5828,7 +6190,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -6151,7 +6513,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -6185,7 +6547,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -6253,7 +6615,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -6329,7 +6691,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -6650,7 +7012,8 @@
             "Neon Pin (Indigo Magenta Vector)": "neon_pin",
             "Cyber Radar (Cyan Night Vector)": "cyber_radar",
             "Midnight OLED (Pure Black Vector)": "midnight_oled",
-            "Classic Light (Crisp Light Vector)": "classic_light"
+            "Classic Light (Crisp Light Vector)": "classic_light",
+            "Legacy Classic Folded Map (Vector)": "legacy_classic"
           }
         }
       ]
@@ -6992,7 +7355,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -7081,6 +7444,48 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Multi-Touch Navigation Zoom Controls (+/-)",
+      "description": "Adds a clean-room floating +/- zoom cluster synthesizing smooth two-finger pinch gestures across all Google Maps versions.",
+      "default": true,
+      "category": "Display, Thermal & Audio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7217,7 +7622,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -7293,7 +7698,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -7538,6 +7943,48 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Offline Map Cache Expiry Guard",
+      "description": "Refreshes local offline tile cache timestamps on launch to protect downloaded regions against premature expiry.",
+      "default": true,
+      "category": "Cockpit HUD & Road-Trip",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -7921,7 +8368,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -8429,7 +8876,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -8606,7 +9053,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -8708,7 +9155,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -8742,7 +9189,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -8810,7 +9257,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9064,7 +9511,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9342,7 +9789,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9429,7 +9876,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9602,7 +10049,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9704,7 +10151,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -9973,6 +10420,48 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Third-Party Speed & Camera Alert Receiver",
+      "description": "Registers a clean-room broadcast receiver so external speed-camera and navigation apps can display live alerts inside Maps.",
+      "default": true,
+      "category": "Cockpit HUD & Road-Trip",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -10277,6 +10766,40 @@
       "options": []
     },
     {
+      "name": "Unlock Locket Gold & Anytime Unsend",
+      "description": "Unlocks Locket Gold entitlement locally and enables Undo Send for chat messages past the 24-hour window.",
+      "default": true,
+      "category": "Gold & Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": "Share live photos from your best friends right to your home screen.",
+          "apkFileType": "APKM",
+          "appIconColor": "#FFB000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Unlock Regional Catalog Languages",
       "description": "Unlocks hidden regional audio and subtitle catalog tracks without requiring a VPN.",
       "default": true,
@@ -10505,7 +11028,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -10666,7 +11189,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -10843,7 +11366,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -10967,7 +11490,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -10978,6 +11501,48 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Waze-Format Live Alerts & Flock Camera Detour",
+      "description": "Fetches & parses Waze-compatible live community alerts (police, hazards, jams) and computes corridor detour routes avoiding Flock/ALPR cameras.",
+      "default": true,
+      "category": "Cockpit HUD & Road-Trip",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.maps",
+          "name": "Google Maps",
+          "description": "100% Clean-Room KazeXor Maps X0R: Aurora v5.1 Hub, Android 18 Guard, Live GPS HUD & Slope, Fuel/EV Range, GPX, Privacy Lock & Coexistence.",
+          "apkFileType": "APK",
+          "appIconColor": "#14B8A6",
+          "signatures": [
+            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.49.00.1032234246",
+              "versionCodes": {
+                "ARM64_V8A": 1068916962,
+                "ARMEABI_V7A": 1068916962,
+                "X86_64": 1068916962,
+                "X86": 1068916962
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -11001,7 +11566,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -11163,7 +11728,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -11278,7 +11843,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "1.247.3",
+              "version": "2.2.3",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,

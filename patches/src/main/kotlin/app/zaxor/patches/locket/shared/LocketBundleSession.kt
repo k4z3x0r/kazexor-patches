@@ -60,7 +60,8 @@ internal object LocketBundleSession {
 
         val bundleFile = resourceFile(HbcDocument.BUNDLE_PATH, copy = true)
         if (!bundleFile.isFile) {
-            throw PatchException("Target APK does not contain ${HbcDocument.BUNDLE_PATH}.")
+            // Native Kotlin/Compose builds (e.g. Locket 2.2.3+) do not ship assets/index.android.bundle.
+            return null
         }
 
         val result = try {

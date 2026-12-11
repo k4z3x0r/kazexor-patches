@@ -5,7 +5,7 @@
   "repositories_probed": 332,
   "active_external_providers": 16,
   "portfolio_apps_count": 4,
-  "total_live_kazexor_patches": 225,
+  "total_live_kazexor_patches": 280,
   "total_unique_external_candidates": 244,
   "global_status_counts": {
     "ALREADY_IMPLEMENTED": 220,
@@ -839,7 +839,7 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "our_patch_count": 62,
+      "our_patch_count": 65,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -2829,7 +2829,7 @@
           "rationale": "Equivalent widget refresh interval control already implemented"
         }
       ],
-      "live_patch_count": 62,
+      "live_patch_count": 65,
       "status_breakdown": {
         "ALREADY_IMPLEMENTED": 103,
         "VERIFIED": 2
@@ -2838,7 +2838,7 @@
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",
-      "our_patch_count": 30,
+      "our_patch_count": 71,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -2873,7 +2873,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Smart Auto-Skip Intros, Recaps & Still-Watching"
+            "Smart Auto-Skip Intros & Recaps"
           ],
           "rationale": "Equivalent auto-skip intro & recap already implemented"
         },
@@ -2893,7 +2893,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "263 Hidden Genre Codes Browser & Surprise Me"
+            "382 Hidden Genre Codes & IMDb/TMDB"
           ],
           "rationale": "Equivalent searchable hidden Netflix genres already implemented"
         },
@@ -2913,7 +2913,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Netflix X0R Core & libkxguard.so Native Guard"
+            "libkxguard.so Native Launch Guard"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -2933,7 +2933,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Autoplay, Post-Play Credits & Advisory Guard"
+            "Disable Trailer & Episode Autoplay"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -2953,7 +2953,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Smart Auto-Skip Intros, Recaps & Still-Watching"
+            "Disable Player Pause Timeout"
           ],
           "rationale": "Equivalent pause timeout disable already implemented"
         },
@@ -2973,7 +2973,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Zero-Telemetry, Hide Device IDs & Clean Share Links"
+            "Mask Device IDs, VPN & Bluetooth"
           ],
           "rationale": "Equivalent device identifier & VPN hiding already implemented"
         },
@@ -2993,7 +2993,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Background Playback, Always-PiP & Split-Screen"
+            "Background Audio Playback"
           ],
           "rationale": "Equivalent background playback already implemented"
         },
@@ -3013,7 +3013,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Child Touch Lock, Fill-Screen Zoom & Rotation Lock"
+            "Preserve System Screen Brightness"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -3033,7 +3033,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Background Playback, Always-PiP & Split-Screen"
+            "Always-On Picture-in-Picture (PiP)"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -3053,7 +3053,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Remove Nav Tabs, Smart Downloads & Promo Alerts"
+            "Remove Unwanted Bottom Nav Tabs"
           ],
           "rationale": "Equivalent bottom navigation tab removal already implemented"
         },
@@ -3073,7 +3073,7 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Child Touch Lock, Fill-Screen Zoom & Rotation Lock"
+            "Respect System Rotation Lock"
           ],
           "rationale": "Exact patch name match already registered in KazeXor Netflix patches-list.json."
         },
@@ -3093,12 +3093,12 @@
             "9.94.0 build 2 74816"
           ],
           "kazexor_patch_names": [
-            "Ad-Free Video, Pause Ads & UMA Upsell Blocker"
+            "Ad-Free Video & Ad Break Skipper"
           ],
           "rationale": "Equivalent opt-in skip video ads already implemented"
         }
       ],
-      "live_patch_count": 30,
+      "live_patch_count": 71,
       "status_breakdown": {
         "ALREADY_IMPLEMENTED": 12
       }
@@ -5150,15 +5150,15 @@
     "com.google.android.apps.maps": {
       "app_name": "Google Maps",
       "package_name": "com.google.android.apps.maps",
-      "our_patch_count": 37,
+      "our_patch_count": 48,
       "external_providers_count": 0,
       "external_providers": [],
       "candidates": [],
-      "live_patch_count": 37,
+      "live_patch_count": 48,
       "status_breakdown": {}
     }
   },
-  "total_live_patches": 94,
+  "total_live_patches": 280,
   "portfolio_packages_count": 5,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {

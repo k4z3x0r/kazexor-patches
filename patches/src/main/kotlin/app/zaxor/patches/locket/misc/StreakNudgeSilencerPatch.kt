@@ -104,8 +104,9 @@ internal val streakNudgeSilencerPatch = patch {
             ),
         )
 
-        // 2. DEX: DailyReminderModule.scheduleReminders — cancel queued reminders & resolve Promise(null) live.
-        val reminderModule = mutableClassDefBy(DAILY_REMINDER_MODULE_CLASS)
+        // 2. DEX: DailyReminderModule.scheduleReminders — cancel queued reminders & resolve Promise(null) live (RN builds).
+        val reminderModule = runCatching { mutableClassDefBy(DAILY_REMINDER_MODULE_CLASS) }.getOrNull()
+            ?: return@execute
         val removeAllMethod = reminderModule.methods.firstOrNull { method ->
             method.name == "removeAllReminders" &&
                 method.parameterTypes.size == 1 &&

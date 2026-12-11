@@ -1,4 +1,4 @@
-﻿/*
+/*
  * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
@@ -69,7 +69,7 @@ class PatchNameOriginalityTest {
             assertEquals(emptyMap(), dups, "Duplicate intra-app patch names in $appKey: $dups")
         }
         val totalPatches = perAppNames.values.sumOf { it.size }
-        assertEquals(266, totalPatches, "Expected 266 modular clean-room Studio & Feature patches across the 5-app KazeXor portfolio (Locket 62, Zalo 60, Google Maps 37, Google Photos 36, Netflix 71)")
+        assertEquals(280, totalPatches, "Expected 280 modular clean-room Studio & Feature patches across the 5-app KazeXor portfolio (Locket 65, Zalo 60, Google Maps 48, Google Photos 36, Netflix 71)")
     }
 
     @Test

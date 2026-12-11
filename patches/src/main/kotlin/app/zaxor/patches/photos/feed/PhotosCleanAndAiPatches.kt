@@ -50,11 +50,13 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val ANCHOR_ASK_AVAILABILITY = "Could not get availability of Ask Photos"
 private const val ANCHOR_ASK_SETTINGS = "AskPhotosFeatureSettings(isReadyToQueryAskPhotos="
 private const val ANCHOR_REMIX_ENUM = "LAUNCH_PHOTO_REMIX"
 private const val ANCHOR_UDON_FLAG = "debug.photos.disable_udon"
+private const val ANCHOR_FALLBACK_SECTION_TOOLS = "fallback_section_tools"
 private const val DESC_BOOL_SUPPLIER = "Ljava/util/function/BooleanSupplier;"
 
 private val CREATE_SHORTCUT_KEYS = setOf("outfit_try_on", "image_to_video", "poptart")
@@ -71,12 +73,17 @@ private val CREATE_AI_TITLE_RESOURCES = listOf(
 private val KNOWN_BOTTOM_NAV_TAB_RESOURCES = listOf(
     "ask" to "tab_ask",
     "ask" to "photos_home_tab_ask",
+    "create" to "tab_aura",
+    "create" to "tab_creations",
     "create" to "tab_create",
     "create" to "photos_home_tab_create",
+    "updates" to "tab_updates_hub",
     "updates" to "tab_updates",
     "updates" to "tab_sharing",
     "collections" to "tab_collections",
     "collections" to "tab_library",
+    "search" to "search_destination",
+    "search" to "search_fab",
     "search" to "tab_search",
 )
 
@@ -122,7 +129,10 @@ val photosHideAiToolsPatch = patch(
         markPhotosFeatureApplied(PhotosFeatureId.HIDE_AI_TOOLS)
         ensurePhotosPromoRenderHooked()
 
-        val index = photosMethodsUsing(setOf(ANCHOR_ASK_AVAILABILITY, ANCHOR_ASK_SETTINGS, ANCHOR_UDON_FLAG) + CREATE_SHORTCUT_KEYS)
+        val index = photosMethodsUsing(
+            setOf(ANCHOR_ASK_AVAILABILITY, ANCHOR_ASK_SETTINGS, ANCHOR_UDON_FLAG, ANCHOR_FALLBACK_SECTION_TOOLS) +
+                CREATE_SHORTCUT_KEYS,
+        )
 
         // 1a. Gate Ask Photos eligibility store getters
         val availabilityGetters = index[ANCHOR_ASK_AVAILABILITY].orEmpty()
@@ -202,16 +212,21 @@ val photosHideAiToolsPatch = patch(
             ExternalLabel("kazexor_photos_allow_create_action", mutAdder.getInstruction(0)),
         )
 
-        // 1d. Filter built-in Create tool rows by dynamically resolved public.xml string IDs
+        // 1d. Filter built-in Create / AuraTab AI tool rows by dynamically resolved public.xml string IDs
         val resolvedTitleIds = CREATE_AI_TITLE_RESOURCES.mapNotNull { resolvePhotosPublicResourceId("string", it) }
+        if (resolvedTitleIds.isEmpty()) {
+            throw PatchException("Photos: Zero Create/AuraTab AI title string resources resolved from public.xml.")
+        }
+        applyPhotosDefault("photos_create_ai_title_ids", resolvedTitleIds.joinToString(","))
+
+        var createToolsHooked = false
         val rowMethodSet = CREATE_SHORTCUT_KEYS.map { key ->
             index[key].orEmpty()
                 .filter { it.method.returnType == "Ljava/util/List;" && it.method.parameterTypes.isEmpty() }
                 .map { it.type to it.method.name }.toSet()
         }.reduce { acc, next -> acc intersect next }
-        if (rowMethodSet.size == 1 && resolvedTitleIds.isNotEmpty()) {
+        if (rowMethodSet.size == 1) {
             val (rowOwner, rowMethodName) = rowMethodSet.single()
-            applyPhotosDefault("photos_create_ai_title_ids", resolvedTitleIds.joinToString(","))
             val mutRows = mutableClassDefBy(rowOwner).methods.single {
                 it.name == rowMethodName && it.returnType == "Ljava/util/List;" && it.parameterTypes.isEmpty()
             }
@@ -225,6 +240,51 @@ val photosHideAiToolsPatch = patch(
                     "invoke-static/range { v$reg .. v$reg }, $HOOKS_CLASS->filterCreateToolsDefault(Ljava/util/List;)Ljava/util/List;",
                 )
             }
+            createToolsHooked = true
+        }
+
+        // Photos 8.4+: AuraTab shortcut list is assembled inside a suspend builder emitting "fallback_section_tools"
+        val fallbackHit = index[ANCHOR_FALLBACK_SECTION_TOOLS]?.singleOrNull()
+        if (fallbackHit != null) {
+            val mutFallback = photosMutable(fallbackHit)
+            val code = mutFallback.implementation!!.instructions.toList()
+            val labelIdx = code.indexOfFirst { it.photosStringRef() == ANCHOR_FALLBACK_SECTION_TOOLS }
+            if (labelIdx >= 0) {
+                for (j in labelIdx + 1 until minOf(code.size, labelIdx + 12)) {
+                    val insn = code[j]
+                    if (insn.opcode != Opcode.INVOKE_DIRECT && insn.opcode != Opcode.INVOKE_DIRECT_RANGE) continue
+                    val ref = insn.photosMethodRef() ?: continue
+                    if (ref.name != "<init>") continue
+                    val params = ref.parameterTypes.map(CharSequence::toString)
+                    val listParamIdx = params.indexOf("Ljava/util/List;")
+                    if (listParamIdx < 0) continue
+                    val argRegs = when (insn) {
+                        is FiveRegisterInstruction -> listOf(
+                            insn.registerC, insn.registerD, insn.registerE, insn.registerF, insn.registerG,
+                        ).take(insn.registerCount)
+                        is RegisterRangeInstruction ->
+                            (insn.startRegister until insn.startRegister + insn.registerCount).toList()
+                        else -> continue
+                    }
+                    val regPos = 1 + listParamIdx // slot 0 is `this`
+                    if (regPos >= argRegs.size) continue
+                    val listReg = argRegs[regPos]
+                    if (listReg > 255) continue
+                    if (argRegs.withIndex().any { (pos, r) -> pos != regPos && r == listReg }) continue
+                    mutFallback.addInstructions(
+                        j,
+                        """
+                            invoke-static/range { v$listReg .. v$listReg }, $HOOKS_CLASS->filterCreateToolsDefault(Ljava/util/List;)Ljava/util/List;
+                            move-result-object v$listReg
+                        """.trimIndent(),
+                    )
+                    createToolsHooked = true
+                    break
+                }
+            }
+        }
+        if (!createToolsHooked) {
+            throw PatchException("Photos: Create/AuraTab AI shortcut list builder not found.")
         }
 
         // 1e. Wire live BooleanSupplier for Magic Editor ("debug.photos.disable_udon")
@@ -386,9 +446,10 @@ val photosCustomizeBottomNavPatch = patch(
         val resolvedIds = KNOWN_BOTTOM_NAV_TAB_RESOURCES.mapNotNull { (key, resName) ->
             resolvePhotosPublicResourceId("id", resName)?.let { id -> "$key=$id" }
         }
-        if (resolvedIds.isNotEmpty()) {
-            applyPhotosDefault("photos_bottom_nav_tab_ids", resolvedIds.joinToString(","))
+        if (resolvedIds.isEmpty()) {
+            throw PatchException("Photos: Could not resolve any bottom navigation tab resource IDs from public.xml.")
         }
+        applyPhotosDefault("photos_bottom_nav_tab_ids", resolvedIds.joinToString(","))
     }
 }
 

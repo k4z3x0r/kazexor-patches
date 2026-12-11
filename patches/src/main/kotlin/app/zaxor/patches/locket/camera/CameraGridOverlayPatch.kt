@@ -87,8 +87,9 @@ internal val cameraGridOverlayPatch = patch {
         applyPatchDefaultInMainApplication(PatchOptionId.GRID_OPACITY_PCT, resolvedOpacity.toString())
         applyPatchDefaultInMainApplication(PatchOptionId.GRID_QUICK_TOGGLE, resolvedQuickToggle.toString())
 
-        // 1. Attach & detach LocketGridDrawable on HybridPreviewViewManager (idempotent).
-        ensurePreviewGridDrawableHooked(mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS))
+        // 1. Attach & detach LocketGridDrawable on HybridPreviewViewManager when present.
+        runCatching { mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS) }.getOrNull()
+            ?.let { ensurePreviewGridDrawableHooked(it) }
 
         // 2. Intercept viewfinder quick-toggle button touches in MainActivity.dispatchTouchEvent (idempotent).
         ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))

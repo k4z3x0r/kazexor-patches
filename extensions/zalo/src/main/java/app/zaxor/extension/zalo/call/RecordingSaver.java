@@ -98,6 +98,7 @@ final class RecordingSaver {
         long when;
         long minDurationMs;
         long peerUid;          // the call peer's Zalo uid, or 0 when unknown
+        String groupConvId;    // authoritative "group_<id>" for group calls, or empty when unknown
         RecordingProgress.Job progress; // what the progress popup shows for this recording
     }
 
@@ -259,7 +260,13 @@ final class RecordingSaver {
         }
         progress.saved(name, folder, saved, savedNote != null);
         try {
-            String indexConvId = (!job.group && job.peerUid > 0) ? String.valueOf(job.peerUid) : "";
+            String indexConvId;
+            if (job.group) {
+                indexConvId = (job.groupConvId != null && !job.groupConvId.trim().isEmpty())
+                    ? job.groupConvId.trim() : "";
+            } else {
+                indexConvId = job.peerUid > 0 ? String.valueOf(job.peerUid) : "";
+            }
             CallRecordingIndex.recordSaved(
                 context,
                 indexConvId,

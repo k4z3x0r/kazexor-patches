@@ -145,7 +145,8 @@ internal val liveCameraFiltersPatch = patch {
         ensurePlayerViewTextureModeHooked()
 
         // 2. Attach viewfinder overlay drawer & touch interceptor (idempotent).
-        ensurePreviewGridDrawableHooked(mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS))
+        runCatching { mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS) }.getOrNull()
+            ?.let { ensurePreviewGridDrawableHooked(it) }
         ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
 
         // 3. Hook Nitro Image saveToFile & ImageManipulator pipeline to bake filters once per photo.
