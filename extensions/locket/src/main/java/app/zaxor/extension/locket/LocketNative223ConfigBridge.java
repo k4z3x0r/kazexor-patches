@@ -61,6 +61,8 @@ public final class LocketNative223ConfigBridge {
         rules.put("gold_badge_enabled", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
         rules.put("android_feature_gates_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "{\"gold\":true,\"subscriber\":true}"));
         rules.put("celebrity_waitlist_bypass", new StaticRule(LocketPatchFeature.CELEBRITY_STAR_BADGE, "true"));
+        rules.put("android_unsend_message_enabled",
+                new StaticRule(LocketPatchFeature.UNSEND_DELETE, LocketPatchFeature.UNSEND_ANY_MESSAGE, "true"));
 
         // Upsells, Paywall v2, Tooltips & Share Watermark
         rules.put("android_subscribe_gold_button_enabled", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "false"));
