@@ -528,7 +528,8 @@ public final class PhotosWindowController {
                 || r.contains("featured_memories")
                 || r.contains("stories_carousel")
                 || r.contains("memories_bar")
-                || r.contains("memory_carousel")) {
+                || r.contains("memory_carousel")
+                || r.contains("gridhighlights_carousel")) {
             return true;
         }
         return (d.contains("memories carousel")
@@ -593,6 +594,7 @@ public final class PhotosWindowController {
         return r.contains("media_route")
                 || r.contains("cast_button")
                 || r.contains("action_cast")
+                || r.contains("action_bar_cast")
                 || r.equals("cast")
                 || d.equals("cast")
                 || d.contains("cast to")
