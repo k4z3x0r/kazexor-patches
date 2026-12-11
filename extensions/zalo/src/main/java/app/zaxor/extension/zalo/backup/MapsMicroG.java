@@ -84,6 +84,43 @@ public final class MapsMicroG {
 
     private MapsMicroG() { }
 
+    /** Baked by {@code zaloMicroGMapsLocationBridgePatch}: {@code "custom"} when user supplied a custom Maps API key. */
+    public static String bakedMapsKeyMode() {
+        return "stock";
+    }
+
+    /** True when the APK was patched with a user-provided {@code com.google.android.geo.API_KEY}. */
+    public static boolean hasCustomApiKey() {
+        return "custom".equals(bakedMapsKeyMode());
+    }
+
+    /** Pure-JVM routing helper: custom API key defaults to direct stock GMS unless MicroG is explicitly forced. */
+    public static boolean shouldUseMicroGBridge(boolean prefEnabled, boolean hasCustomKey, boolean prefExplicitlySet) {
+        if (hasCustomKey && !prefExplicitlySet) {
+            return false;
+        }
+        return prefEnabled;
+    }
+
+    /** Human-readable provider status line for X0R Settings. */
+    public static String providerStatusSummary(Context context, boolean vi) {
+        boolean customKey = hasCustomApiKey();
+        boolean microg = context != null && ZaxorPrefs.bool(context, ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, !customKey);
+        if (customKey && !microg) {
+            return vi
+                ? "Đang dùng Google Maps API Key riêng (chạy trực tiếp không cần MicroG)"
+                : "Using custom Google Maps API key (direct, no MicroG required)";
+        }
+        if (microg) {
+            return vi
+                ? "Đang bật cầu nối MicroG Dynamite Maps (chống crash 16KB page-size)"
+                : "MicroG Dynamite Maps bridge active (16KB page-size crash guard)";
+        }
+        return vi
+            ? "Đang dùng Google Maps mặc định của hệ thống"
+            : "Using stock system Google Maps";
+    }
+
     static BridgePhase currentPhase() {
         return STATE.get().phase;
     }
@@ -94,7 +131,10 @@ public final class MapsMicroG {
 
     public static synchronized Context getMapsContext(Context hostContext) {
         if (hostContext == null) return null;
-        if (!ZaxorPrefs.bool(hostContext, ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true)) {
+        boolean customKey = hasCustomApiKey();
+        boolean explicit = ZaxorPrefs.of(hostContext).contains(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG);
+        boolean prefVal = ZaxorPrefs.bool(hostContext, ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, !customKey);
+        if (!shouldUseMicroGBridge(prefVal, customKey, explicit)) {
             return null;
         }
         BridgeSnapshot current = STATE.get();

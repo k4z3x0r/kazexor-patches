@@ -278,11 +278,14 @@ private fun checkOverwrittenBeforeRead(method: MutableMethod, index: Int, regist
 internal val callRecordingPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
+    dependsOn(nativeSignaturePatch, chatInfoRowsPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.CALL_RECORDING)
+        installSharedConversationMenuHook(PatchId.CALL_RECORDING)
+        enableConversationMenuContributor("isCallRecordingPatchApplied")
+        registerChatInfoRowFeature(PatchId.CALL_RECORDING, RECORDING_LIBRARY)
         check(InCallMinimizeButtonFingerprint.matchAll(1..1).size == 1)
         check(CallStateFingerprint.matchAll(1..1).size == 1)
         check(MakeCallFingerprint.matchAll(1..1).size == 1)

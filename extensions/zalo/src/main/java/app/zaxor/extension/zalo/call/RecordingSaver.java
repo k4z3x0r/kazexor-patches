@@ -130,12 +130,14 @@ final class RecordingSaver {
             }
         }
         long[] segments = null;
+        long recordedDurationMs = job.recordedMs >= 0 ? job.recordedMs : 0L;
         if (info != null) {
             long bytesPerSecond = (long) info.sampleRate * info.channels * 2;
             segments = keptSegments(info.dataLength, info.channels * 2, bytesPerSecond, job.cuts);
             long kept = 0;
             for (int index = 1; index < segments.length; index += 2) kept += segments[index];
             long durationMs = kept * 1000L / bytesPerSecond;
+            recordedDurationMs = durationMs;
             if (durationMs < job.minDurationMs) {
                 ZaxorLog.i(Patch.CALL_RECORDING, TAG, "too short (" + durationMs + " ms), dropped");
                 deleteAll(wav, job.video);
@@ -256,6 +258,25 @@ final class RecordingSaver {
             }
         }
         progress.saved(name, folder, saved, savedNote != null);
+        try {
+            String indexConvId = (!job.group && job.peerUid > 0) ? String.valueOf(job.peerUid) : "";
+            CallRecordingIndex.recordSaved(
+                context,
+                indexConvId,
+                job.peerName,
+                name,
+                saved.uri,
+                saved.file,
+                job.outgoing,
+                job.group,
+                "mp4".equals(extension),
+                job.when,
+                recordedDurationMs,
+                source.length()
+            );
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "recording index update failed", failure);
+        }
         if (videoLost && !"mp4".equals(extension)) {
             RecordingProgressUi.toastIfHidden(
                 CallRecorder.text("Không ghi được hình, đã lưu âm thanh", "Could not record video, saved audio only"));

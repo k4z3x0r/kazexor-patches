@@ -219,8 +219,7 @@ public final class LiquidGlassDialog {
         pill.setBackdropSource(backdrop);
         pill.setBackdropBaseColor(section);
         pill.setDynamicBackground(true);
-        LiquidGlassNav.applyPrismLook(pill, context, draft, dark);
-        LiquidGlassNav.applyThemeEdge(pill, dark);
+        LiquidGlassNav.applyDockPrismLook(pill, context, draft, dark);
 
         FakeTabBar bar = new FakeTabBar(context, s.tabs, textColor, accent);
         pill.addView(bar, new FrameLayout.LayoutParams(
@@ -402,7 +401,7 @@ public final class LiquidGlassDialog {
     private void refresh(boolean controls) {
         binding = true;
         try {
-            LiquidGlassNav.applyPrismLook(pill, context, draft, dark);
+            LiquidGlassNav.applyDockPrismLook(pill, context, draft, dark);
             if (indicator != null) indicator.applyConfig(draft, true);
             int preset = draft.preset();
             styleHeader.setText(preset >= 0 && preset < s.presets.length ? s.style : s.style + " · " + s.custom);

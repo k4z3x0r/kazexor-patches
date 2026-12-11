@@ -1,3 +1,31 @@
+## [1.109.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.3...v1.109.0-dev.4) (2026-12-11)
+
+### ✨ New Features
+
+* **photos:** add verified support for Google Photos 8.4.0.1038368332 stable ([a019ec4](https://github.com/k4z3x0r/kazexor-patches/commit/a019ec4184ba0e82f305f00bd00592edb2063e34))
+
+## [1.109.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.2...v1.109.0-dev.3) (2026-12-11)
+
+### ✨ New Features
+
+* **zalo:** add per-contact call recording history with direction and time-slot filters ([467a659](https://github.com/k4z3x0r/kazexor-patches/commit/467a65985e52ef71fca369756c763d20565009bd))
+
+## [1.109.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.1...v1.109.0-dev.2) (2026-12-11)
+
+### ✨ New Features
+
+* **zalo:** upgrade floating bottom dock to crystal-clear refractive PrismGlass v3 ([a5b3e0d](https://github.com/k4z3x0r/kazexor-patches/commit/a5b3e0dcb1aa8848ba2284b9f612fd3eea9e89ec))
+
+## [1.109.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.108.0...v1.109.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **zalo:** implement 20 clean-room Zalo 26.12.01 flagship features and encrypted vault backup ([3ea9e5a](https://github.com/k4z3x0r/kazexor-patches/commit/3ea9e5a2f32221a5719a060110dd3b20f12d311a)), closes [1-#20](https://github.com/k4z3x0r/1-/issues/20) [#1](https://github.com/k4z3x0r/kazexor-patches/issues/1) [#2](https://github.com/k4z3x0r/kazexor-patches/issues/2) [#3](https://github.com/k4z3x0r/kazexor-patches/issues/3) [#4](https://github.com/k4z3x0r/kazexor-patches/issues/4) [#5](https://github.com/k4z3x0r/kazexor-patches/issues/5) [#6](https://github.com/k4z3x0r/kazexor-patches/issues/6) [#7](https://github.com/k4z3x0r/kazexor-patches/issues/7) [#8](https://github.com/k4z3x0r/kazexor-patches/issues/8) [#9](https://github.com/k4z3x0r/kazexor-patches/issues/9) [#10](https://github.com/k4z3x0r/kazexor-patches/issues/10) [#11](https://github.com/k4z3x0r/kazexor-patches/issues/11) [#12](https://github.com/k4z3x0r/kazexor-patches/issues/12) [#13](https://github.com/k4z3x0r/kazexor-patches/issues/13) [#14](https://github.com/k4z3x0r/kazexor-patches/issues/14) [#15](https://github.com/k4z3x0r/kazexor-patches/issues/15) [#16](https://github.com/k4z3x0r/kazexor-patches/issues/16) [#17](https://github.com/k4z3x0r/kazexor-patches/issues/17) [#19](https://github.com/k4z3x0r/kazexor-patches/issues/19) [#20](https://github.com/k4z3x0r/kazexor-patches/issues/20)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preserve canonical Adaptive Launcher Icon Studio patch name for compatibility ([c2f536d](https://github.com/k4z3x0r/kazexor-patches/commit/c2f536d01ec243ea79f86ca0727d8aac3cb79471))
+
 ## [1.108.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.0...v1.108.0) (2026-12-11)
 
 ### ✨ New Features

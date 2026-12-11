@@ -160,4 +160,36 @@ public class GlassConfigTest {
             210f, 1800f, twoChar[0], twoChar[1], 100f, 1800f, 900f, 1956f, density);
         assertEquals(1800f + 24f + 9f, clampedTop[1], 0.01f);
     }
+
+    @Test
+    public void crystalDockOpticsPreserveClearSeeThroughBlurAndLowAlphaTint() {
+        // Default 8dp slider maps to silky-clear 2.24dp optical mist (<=2.4dp cap, 0 stays 0)
+        assertEquals(0f, LiquidGlassNav.resolveDockBlurDp(0), 0.001f);
+        assertEquals(2.24f, LiquidGlassNav.resolveDockBlurDp(8), 0.01f);
+        assertEquals(2.4f, LiquidGlassNav.resolveDockBlurDp(16), 0.001f);
+
+        // Edge refraction bends light gracefully along outer sapphire bevel without erasing text
+        assertEquals(0f, LiquidGlassNav.resolveDockRefractDp(0), 0.001f);
+        assertEquals(12.0f, LiquidGlassNav.resolveDockRefractDp(24), 0.01f);
+        assertEquals(13.5f, LiquidGlassNav.resolveDockRefractDp(40), 0.001f);
+
+        // Dispersion stays refined diamond-prism glint (<=0.14f, zero neon color smear)
+        assertEquals(0f, LiquidGlassNav.resolveDockDispersion(0f), 0.001f);
+        assertEquals(0.13f, LiquidGlassNav.resolveDockDispersion(0.5f), 0.001f);
+        assertEquals(0.14f, LiquidGlassNav.resolveDockDispersion(1.0f), 0.001f);
+
+        // Dark mode stays ultra-transparent deep crystal obsidian (alpha <= 0x20 = ~12.5%)
+        int darkTint = LiquidGlassNav.resolveDockTintArgb(true, 0x48);
+        int darkAlpha = (darkTint >>> 24) & 0xFF;
+        assertTrue("Dark dock tint must stay crystal-transparent (<= 0x20), got " + darkAlpha,
+            darkAlpha >= 0x0C && darkAlpha <= 0x20);
+        assertEquals(0x00090D14, darkTint & 0x00FFFFFF);
+
+        // Light mode stays crystal-clear ice glass (alpha <= 0x34 = ~20%)
+        int lightTint = LiquidGlassNav.resolveDockTintArgb(false, 0x60);
+        int lightAlpha = (lightTint >>> 24) & 0xFF;
+        assertTrue("Light dock tint must stay crystal-clear ice (<= 0x34), got " + lightAlpha,
+            lightAlpha >= 0x16 && lightAlpha <= 0x34);
+        assertEquals(0x00FFFFFF, lightTint & 0x00FFFFFF);
+    }
 }
