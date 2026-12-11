@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T15:02:24",
-  "description": "## [1.106.2-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.1...v1.106.2-dev.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **locket:** intercept Settings deep-link natively and clear local DM unread badges in Chat Ghost Mode ([#83](https://github.com/k4z3x0r/kazexor-patches/issues/83), [#88](https://github.com/k4z3x0r/kazexor-patches/issues/88)) ([b13584f](https://github.com/k4z3x0r/kazexor-patches/commit/b13584fdb94f81ea3225e9dca77456640959380f))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.106.2-dev.1/patches-1.106.2-dev.1.mpp",
+  "created_at": "2026-12-11T15:10:24",
+  "description": "## [1.106.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.1...v1.106.2) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **locket:** intercept Settings deep-link natively and clear local DM unread badges in Chat Ghost Mode ([#83](https://github.com/k4z3x0r/kazexor-patches/issues/83), [#88](https://github.com/k4z3x0r/kazexor-patches/issues/88)) ([b13584f](https://github.com/k4z3x0r/kazexor-patches/commit/b13584fdb94f81ea3225e9dca77456640959380f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.106.2/patches-1.106.2.mpp",
   "signature_download_url": "",
-  "version": "1.106.2-dev.1"
+  "version": "1.106.2"
 }
