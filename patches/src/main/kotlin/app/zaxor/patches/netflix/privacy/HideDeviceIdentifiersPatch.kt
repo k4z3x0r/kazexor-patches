@@ -174,7 +174,12 @@ private fun staticRewriteTarget(ref: MethodReference): ImmutableMethodReference?
     }
 }
 
-internal val hideDeviceIdentifiersPatch = patch {
+@Suppress("unused")
+val hideDeviceIdentifiersPatch = patch(
+    name = "Mask Device IDs, VPN & Bluetooth",
+    description = "Masks Android ID, WiFi MAC/SSID, carrier identifiers, VPN flags, and Bluetooth scan results.",
+    default = true,
+) {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)
