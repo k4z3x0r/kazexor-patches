@@ -30,6 +30,7 @@ public final class MapsApiIdentityBridgeTest {
     public void tearDown() {
         MapsApiIdentityBridge.setSelfCertsForTest();
         MapsApiIdentityBridge.clearSuppressedFinishForTest();
+        MapsApiIdentityBridge.resetLocationRouterForTest(null);
         ZaxorMapsPrefs.MASTER_PAUSED = false;
     }
 
@@ -128,5 +129,73 @@ public final class MapsApiIdentityBridgeTest {
         // Non-Activity callers do not arm finish suppression; null activity never suppresses
         MapsApiIdentityBridge.recordBlockedUncertifiedLaunch("not-an-activity", 1_000L);
         assertFalse(MapsApiIdentityBridge.shouldSuppressFollowUpFinish(null, 1_100L));
+    }
+
+    @Test
+    public void resolvesMicroGLocationActionsBackToOfficialGmsWithoutAffectingAuthOrOtherServices() {
+        assertEquals(
+                MapsApiIdentityBridge.OFFICIAL_LOCATION_SERVICE_ACTION,
+                MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                        "app.revanced.android.location.internal.GoogleLocationManagerService.START"));
+        assertEquals(
+                MapsApiIdentityBridge.OFFICIAL_LOCATION_SERVICE_ACTION,
+                MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                        "app.morphe.android.location.internal.GoogleLocationManagerService.START"));
+        assertEquals(
+                MapsApiIdentityBridge.OFFICIAL_LOCATION_SETTINGS_ACTION,
+                MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                        "app.revanced.android.gms.location.settings.CHECK_SETTINGS"));
+
+        // Official GMS action, auth/phenotype actions, and nulls must return null (no rewrite)
+        assertEquals(null, MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                MapsApiIdentityBridge.OFFICIAL_LOCATION_SERVICE_ACTION));
+        assertEquals(null, MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                "app.revanced.android.gms.auth.service.START"));
+        assertEquals(null, MapsApiIdentityBridge.resolveStockGmsLocationAction(
+                "app.revanced.android.gms.phenotype.service.START"));
+        assertEquals(null, MapsApiIdentityBridge.resolveStockGmsLocationAction(null));
+        assertEquals(null, MapsApiIdentityBridge.resolveStockGmsLocationAction(""));
+    }
+
+    @Test
+    public void classifiesMaterial3AmoledTokensAndPreservesColoredAccents() {
+        assertEquals(MapsThemeAndShapeEngine.TIER_PURE_BLACK,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("geo_sys_color_surface"));
+        assertEquals(MapsThemeAndShapeEngine.TIER_PURE_BLACK,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("geo_sys_color_aqua_surface"));
+        assertEquals(MapsThemeAndShapeEngine.TIER_PURE_BLACK,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("gm3_sys_color_dark_background"));
+        assertEquals(MapsThemeAndShapeEngine.TIER_CONTAINER,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("geo_sys_color_surface_container"));
+        assertEquals(MapsThemeAndShapeEngine.TIER_CONTAINER_HIGH,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("gm3_sys_color_dark_surface_container_high"));
+        assertEquals(MapsThemeAndShapeEngine.TIER_NONE,
+                MapsThemeAndShapeEngine.classifyMaterial3ColorToken("gm3_ref_palette_primary40"));
+
+        // Dark charcoal M3 grays (#131314, #1F1F1F) -> pure #FF000000
+        assertEquals(0xFF000000, MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFF131314));
+        assertEquals(0xFF000000, MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFF1F1F1F));
+        // Elevated charcoal container (#282A2C) -> dark OLED container (non-zero, very dark)
+        int elev = MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFF282A2C);
+        assertTrue((elev & 0xFF) <= 0x20 && elev != 0);
+        // Colorful buttons/pins/white surfaces MUST NOT be remapped
+        assertEquals(0, MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFF14B8A6));
+        assertEquals(0, MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFF1B6EF3));
+        assertEquals(0, MapsThemeAndShapeEngine.remapDarkGreySurfaceColor(0xFFFFFFFF));
+
+        // Material You dynamic tonal blending stays bounded and opaque
+        int blended = MapsThemeAndShapeEngine.blendDynamicTonalSurface(0xFF0A0D10, 0xFF38BDF8, 0.06f);
+        assertEquals(0xFF000000, blended & 0xFF000000);
+        assertTrue((blended & 0xFF) > 0x10);
+    }
+
+    @Test
+    public void recognizesOfflineMapStorageNamesAcrossDirectories() {
+        assertTrue(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("gmm_offline.db"));
+        assertTrue(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("offline_regions"));
+        assertTrue(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("rasta_tiles"));
+        assertTrue(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("geoxp_cache"));
+        assertFalse(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("shared_prefs"));
+        assertFalse(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName(null));
     }
 }

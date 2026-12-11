@@ -21,6 +21,7 @@ import app.zaxor.aurora.AuroraReflectCache;
  */
 public final class MapsInstallerSpoof {
     public static final String PLAY_STORE_PACKAGE = "com.android.vending";
+    private static volatile boolean installSourceCtorBlocked = false;
 
     private MapsInstallerSpoof() {}
 
@@ -52,7 +53,9 @@ public final class MapsInstallerSpoof {
     }
 
     private static InstallSourceInfo buildSpoofedInstallSourceInfo() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Build.VERSION.SDK_INT >= 34 || installSourceCtorBlocked) {
+            return null;
+        }
         try {
             Object instance = AuroraReflectCache.newInstance(
                     InstallSourceInfo.class,
@@ -69,6 +72,7 @@ public final class MapsInstallerSpoof {
                 return (InstallSourceInfo) instance;
             }
         } catch (Throwable ignored) {}
+        installSourceCtorBlocked = true;
         return null;
     }
 

@@ -15,8 +15,10 @@ import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.ServiceConnection;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.os.Build;
@@ -32,6 +34,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -87,6 +90,16 @@ public final class MapsApiIdentityBridge {
     private static final long FINISH_SUPPRESS_WINDOW_MS = 500L;
     private static final ThreadLocal<Activity> SUPPRESSED_FINISH_ACTIVITY = new ThreadLocal<Activity>();
     private static final ThreadLocal<Long> SUPPRESSED_FINISH_DEADLINE_MS = new ThreadLocal<Long>();
+
+    public static final String STOCK_GMS_PACKAGE = "com.google.android.gms";
+    public static final String OFFICIAL_LOCATION_SERVICE_ACTION =
+            "com.google.android.location.internal.GoogleLocationManagerService.START";
+    public static final String OFFICIAL_LOCATION_SETTINGS_ACTION =
+            "com.google.android.gms.location.settings.CHECK_SETTINGS";
+
+    private static volatile Boolean stockGmsLocationAvailable = null;
+    private static volatile String activeMicroGLocationFallbackPkg = null;
+    private static final AtomicBoolean MICROG_PERM_PROMPTED = new AtomicBoolean(false);
 
     private MapsApiIdentityBridge() {}
 
@@ -510,6 +523,142 @@ public final class MapsApiIdentityBridge {
     static void clearSuppressedFinishForTest() {
         SUPPRESSED_FINISH_ACTIVITY.remove();
         SUPPRESSED_FINISH_DEADLINE_MS.remove();
+    }
+
+    // -------------------------------------------------------------------------
+    // Smart GMS Location Service Router (Fixes #84 MicroG-RE BAL & Null Fix)
+    // -------------------------------------------------------------------------
+
+    /**
+     * Maps MicroG-RE / Morphe GmsCore location service actions back to their official
+     * {@code com.google.android.gms} action names so FusedLocationProvider uses stock GMS
+     * whenever real Google Play Services is installed on the device, eliminating Android 14–17
+     * Background Activity Launch (BAL) blocks on MicroG-RE's {@code AskPermissionActivity} and
+     * restoring sub-second Wi-Fi/Cell/GPS pinpointing indoors and outdoors (#84).
+     */
+    public static String resolveStockGmsLocationAction(String action) {
+        if (action == null || action.isEmpty()) return null;
+        if (action.endsWith(".android.location.internal.GoogleLocationManagerService.START")
+                && !OFFICIAL_LOCATION_SERVICE_ACTION.equals(action)) {
+            return OFFICIAL_LOCATION_SERVICE_ACTION;
+        }
+        if (action.endsWith(".android.gms.location.settings.CHECK_SETTINGS")
+                && !OFFICIAL_LOCATION_SETTINGS_ACTION.equals(action)) {
+            return OFFICIAL_LOCATION_SETTINGS_ACTION;
+        }
+        return null;
+    }
+
+    static boolean hasStockGmsLocationService(Context ctx) {
+        Boolean cached = stockGmsLocationAvailable;
+        if (cached != null) return cached;
+        if (ctx == null) return false;
+        boolean ok = false;
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            if (pm != null) {
+                Intent probe = new Intent(OFFICIAL_LOCATION_SERVICE_ACTION);
+                probe.setPackage(STOCK_GMS_PACKAGE);
+                ResolveInfo ri = pm.resolveService(probe, 0);
+                ok = ri != null && ri.serviceInfo != null && ri.serviceInfo.enabled;
+            }
+        } catch (Throwable ignored) {
+            ok = false;
+        }
+        stockGmsLocationAvailable = ok;
+        return ok;
+    }
+
+    /**
+     * Rewrites MicroG-routed FusedLocationProvider bind intents to stock {@code com.google.android.gms}
+     * when stock GMS is present; on de-Googled / MicroG-only ROMs keeps MicroG routing intact and
+     * arms a foreground-safe permission check to bypass Android 14–17 BAL restrictions.
+     */
+    public static Intent routeLocationServiceIntent(Context ctx, Intent service) {
+        if (service == null) return null;
+        String action = service.getAction();
+        String stockAction = resolveStockGmsLocationAction(action);
+        if (stockAction == null) return service;
+
+        if (hasStockGmsLocationService(ctx)) {
+            Intent routed = new Intent(service);
+            routed.setAction(stockAction);
+            routed.setPackage(STOCK_GMS_PACKAGE);
+            routed.setComponent(null);
+            ZaxorMapsPrefs.recordHit("api_identity.location_stock_gms");
+            return routed;
+        }
+        String pkg = service.getPackage();
+        if (pkg != null && !pkg.isEmpty()) {
+            activeMicroGLocationFallbackPkg = pkg;
+        }
+        ZaxorMapsPrefs.recordHit("api_identity.location_microg_fallback");
+        return service;
+    }
+
+    /** Static DEX bridge for {@link Context#bindService(Intent, ServiceConnection, int)}. */
+    public static boolean interceptBindService(Context ctx, Intent service, ServiceConnection conn, int flags) {
+        if (ctx == null) return false;
+        Intent effective = routeLocationServiceIntent(ctx, service);
+        return ctx.bindService(effective, conn, flags);
+    }
+
+    /** Static DEX bridge for API 29+ {@link Context#bindService(Intent, int, Executor, ServiceConnection)}. */
+    public static boolean interceptBindServiceExecutor(Context ctx, Intent service, int flags, Executor executor, ServiceConnection conn) {
+        if (ctx == null) return false;
+        Intent effective = routeLocationServiceIntent(ctx, service);
+        if (Build.VERSION.SDK_INT >= 29) {
+            return BindServiceApi29.bind(ctx, effective, flags, executor, conn);
+        }
+        return ctx.bindService(effective, conn, flags);
+    }
+
+    @TargetApi(29)
+    private static final class BindServiceApi29 {
+        private BindServiceApi29() {}
+
+        static boolean bind(
+                Context ctx, Intent service, int flags, Executor executor, ServiceConnection conn) {
+            return ctx.bindService(service, flags, executor, conn);
+        }
+    }
+
+    /**
+     * On de-Googled ROMs without stock GMS where MicroG-RE handles location directly, launches
+     * MicroG-RE's {@code AskPermissionActivity} once from the foreground {@link Activity} if
+     * MicroG-RE lacks {@code ACCESS_FINE_LOCATION}, avoiding Android 14–17 BAL blocks.
+     */
+    public static void maybeRequestMicroGLocationFromForeground(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        String microgPkg = activeMicroGLocationFallbackPkg;
+        if (microgPkg == null || microgPkg.isEmpty()) return;
+        if (Boolean.TRUE.equals(stockGmsLocationAvailable)) return;
+        try {
+            PackageManager pm = activity.getPackageManager();
+            if (pm == null) return;
+            int granted = pm.checkPermission(
+                    android.Manifest.permission.ACCESS_FINE_LOCATION, microgPkg);
+            if (granted == PackageManager.PERMISSION_GRANTED) return;
+            if (!MICROG_PERM_PROMPTED.compareAndSet(false, true)) return;
+            Intent ask = new Intent();
+            ask.setClassName(microgPkg, "org.microg.gms.location.manager.AskPermissionActivity");
+            if (pm.resolveActivity(ask, 0) != null) {
+                activity.startActivity(ask);
+                ZaxorMapsPrefs.recordHit("api_identity.microg_fg_perm_prompt");
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    public static String locationRouterSummary() {
+        if (Boolean.TRUE.equals(stockGmsLocationAvailable)) return "stock_gms_fused";
+        if (activeMicroGLocationFallbackPkg != null) return "microg_fallback(" + activeMicroGLocationFallbackPkg + ")";
+        return "auto_unprobed";
+    }
+
+    static void resetLocationRouterForTest(Boolean stockGmsOverride) {
+        stockGmsLocationAvailable = stockGmsOverride;
+        activeMicroGLocationFallbackPkg = null;
+        MICROG_PERM_PROMPTED.set(false);
     }
 
     private static Integer removeDigestState(MessageDigest md) {

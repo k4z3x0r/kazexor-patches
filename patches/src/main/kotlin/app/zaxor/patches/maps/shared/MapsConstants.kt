@@ -23,6 +23,7 @@ internal object MapsConstants {
     const val EXTENSION_PREFIX = "Lapp/zaxor/"
     const val RUNTIME_CLASS = "Lapp/zaxor/extension/maps/MapsX0RRuntime;"
     const val API_IDENTITY_BRIDGE_CLASS = "Lapp/zaxor/extension/maps/MapsApiIdentityBridge;"
+    const val THEME_ENGINE_CLASS = "Lapp/zaxor/extension/maps/MapsThemeAndShapeEngine;"
     const val PREFS_CLASS = "Lapp/zaxor/extension/maps/ZaxorMapsPrefs;"
     const val SETTINGS_ACTIVITY_NAME = "app.zaxor.extension.maps.MapsX0RSettingsActivity"
     const val OLED_POWER_SAVER_ACTIVITY_NAME = "app.zaxor.extension.maps.MapsOledPowerSaverActivity"

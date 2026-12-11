@@ -24,6 +24,7 @@ import app.zaxor.patches.maps.shared.MapsConstants.GOOGLE_MAPS_LEGACY_SHA1
 import app.zaxor.patches.maps.shared.MapsConstants.PACKAGE_NAME
 import app.zaxor.patches.maps.shared.MapsMicroGRouteTable
 import app.zaxor.patches.maps.shared.MapsPatchKernel
+import app.zaxor.patches.maps.shared.MapsPatchKernel.ensureGmsLocationServiceRouterInstalled
 import app.zaxor.patches.maps.shared.MapsPatchKernel.ensureMapsApiIdentityBridged
 import app.zaxor.patches.maps.shared.MapsPatchKernel.ensureMapsLifecycleHooked
 import app.zaxor.patches.maps.shared.MapsPatchKernel.ensurePhenotypeSystemFlagRelaxed
@@ -244,6 +245,7 @@ val mapsCleanRoomMicrogBridgePatch = patch(
 
         if (!originalRomMode) {
             ensurePhenotypeSystemFlagRelaxed()
+            ensureGmsLocationServiceRouterInstalled()
         }
 
         document("AndroidManifest.xml").use { manifest ->
@@ -289,7 +291,11 @@ val mapsCleanRoomMicrogBridgePatch = patch(
             val queryTargets = if (originalRomMode) {
                 listOf("com.google.android.gms")
             } else {
-                listOf(MapsMicroGRouteTable.REVANCED_GMS_PACKAGE, MapsMicroGRouteTable.MORPHE_GMS_PACKAGE)
+                listOf(
+                    "com.google.android.gms",
+                    MapsMicroGRouteTable.REVANCED_GMS_PACKAGE,
+                    MapsMicroGRouteTable.MORPHE_GMS_PACKAGE,
+                )
             }
             for (pkg in queryTargets) {
                 if (queried.add(pkg)) {

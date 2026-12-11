@@ -10,8 +10,11 @@ package app.zaxor.extension.maps;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.location.Location;
 import android.net.Uri;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -201,32 +204,151 @@ public final class MapsCommunityAlertsAndOfflineEngine {
         } catch (Throwable ignored) {}
     }
 
+    private static final long TEN_YEARS_MS = 3650L * 24L * 60L * 60L * 1000L;
+    private static final int MAX_OFFLINE_TOUCH_NODES = 500;
+    private static volatile int lastProtectedFilesCount = 0;
+    private static volatile int lastExtendedDbRowsCount = 0;
+
     /**
-     * Refreshes local offline cache file modification timestamps so Maps does not prematurely purge
-     * downloaded regional map tiles when Better Offline Maps Guard is enabled.
+     * Recursively refreshes local offline map tile/database timestamps (up to depth 4, bounded to
+     * 500 entries for &lt; 2ms startup) AND extends {@code OfflineManifest.expirationTime} in
+     * Maps' local offline SQLite databases (+10 years) when Better Offline Maps Guard is enabled (#85).
      */
     public static int refreshOfflineCacheTimestamps(Context ctx) {
         if (ctx == null || !ZaxorMapsPrefs.offlineMapGuardPatched() || !ZaxorMapsPrefs.BETTER_OFFLINE_MAPS) {
             return 0;
         }
-        int touched = 0;
-        long now = System.currentTimeMillis();
+        return runOfflineGuardInternal(ctx);
+    }
+
+    /** Manually triggers Better Offline Maps protection now and reports protected count via Toast. */
+    public static int runOfflineGuardNow(Context ctx) {
+        if (ctx == null) return 0;
+        int total = runOfflineGuardInternal(ctx);
         try {
-            File[] roots = new File[]{ctx.getFilesDir(), ctx.getCacheDir(), ctx.getExternalFilesDir(null)};
+            Toast.makeText(
+                    ctx,
+                    "Better Offline Maps: " + lastProtectedFilesCount + " files · "
+                            + lastExtendedDbRowsCount + " DB rows extended (+10y)",
+                    Toast.LENGTH_SHORT).show();
+        } catch (Throwable ignored) {}
+        return total;
+    }
+
+    public static String offlineGuardSummary(boolean vi) {
+        if (vi) {
+            return "Đã bảo vệ " + lastProtectedFilesCount + " tệp offline · gia hạn "
+                    + lastExtendedDbRowsCount + " bản ghi DB (+10 năm)";
+        }
+        return "Protected " + lastProtectedFilesCount + " offline files · extended "
+                + lastExtendedDbRowsCount + " DB records (+10 years)";
+    }
+
+    static int runOfflineGuardInternal(Context ctx) {
+        long now = System.currentTimeMillis();
+        int[] counter = new int[]{0};
+        try {
+            File dbDir = ctx.getDatabasePath("gmm_offline.db");
+            File dbParent = dbDir != null ? dbDir.getParentFile() : null;
+            File[] roots = new File[]{
+                    ctx.getFilesDir(),
+                    ctx.getCacheDir(),
+                    ctx.getExternalFilesDir(null),
+                    dbParent
+            };
             for (File r : roots) {
-                if (r == null || !r.isDirectory()) continue;
-                File[] children = r.listFiles();
-                if (children == null) continue;
-                for (File child : children) {
-                    String n = child.getName().toLowerCase(Locale.ROOT);
-                    if (n.contains("offline") || n.contains("rasta") || n.contains("tile")) {
-                        if (child.setLastModified(now)) touched++;
+                touchOfflineTree(r, now, 0, false, counter);
+            }
+            int dbExtended = extendOfflineManifestExpiry(dbParent, now);
+            lastProtectedFilesCount = counter[0];
+            lastExtendedDbRowsCount = dbExtended;
+            if (counter[0] > 0) ZaxorMapsPrefs.recordHit("offline.guard_touched");
+            if (dbExtended > 0) ZaxorMapsPrefs.recordHit("offline.db_extended");
+            return counter[0] + dbExtended;
+        } catch (Throwable ignored) {
+            return counter[0];
+        }
+    }
+
+    static boolean isOfflineStorageName(String name) {
+        if (name == null || name.isEmpty()) return false;
+        String n = name.toLowerCase(Locale.ROOT);
+        return n.contains("offline") || n.contains("rasta") || n.contains("tile") || n.contains("geoxp");
+    }
+
+    private static void touchOfflineTree(File dir, long now, int depth, boolean insideOffline, int[] touched) {
+        if (dir == null || !dir.isDirectory() || depth > 4 || touched[0] >= MAX_OFFLINE_TOUCH_NODES) return;
+        File[] children = dir.listFiles();
+        if (children == null) return;
+        for (File child : children) {
+            if (touched[0] >= MAX_OFFLINE_TOUCH_NODES) break;
+            boolean match = insideOffline || isOfflineStorageName(child.getName());
+            if (match) {
+                if (child.setLastModified(now)) touched[0]++;
+                if (child.isDirectory()) {
+                    touchOfflineTree(child, now, depth + 1, true, touched);
+                }
+            } else if (child.isDirectory() && depth < 2) {
+                touchOfflineTree(child, now, depth + 1, false, touched);
+            }
+        }
+    }
+
+    /** Safely extends {@code OfflineManifest.expirationTime} by +10 years in any local offline SQLite DB. */
+    static int extendOfflineManifestExpiry(File dbDir, long nowMs) {
+        if (dbDir == null || !dbDir.isDirectory()) return 0;
+        File[] files = dbDir.listFiles();
+        if (files == null) return 0;
+        int totalUpdated = 0;
+        long targetExpiry = nowMs + TEN_YEARS_MS;
+        for (File f : files) {
+            if (!f.isFile()) continue;
+            String n = f.getName().toLowerCase(Locale.ROOT);
+            if (!n.contains("offline") || n.endsWith("-wal") || n.endsWith("-shm") || n.endsWith("-journal")) {
+                continue;
+            }
+            SQLiteDatabase db = null;
+            try {
+                db = SQLiteDatabase.openDatabase(f.getAbsolutePath(), null, SQLiteDatabase.OPEN_READWRITE);
+                if (hasTableAndColumn(db, "OfflineManifest", "expirationTime")) {
+                    db.execSQL(
+                            "UPDATE OfflineManifest SET expirationTime = ? WHERE expirationTime IS NOT NULL AND expirationTime < ?",
+                            new Object[]{targetExpiry, targetExpiry - (30L * 86_400_000L)});
+                    Cursor c = db.rawQuery("SELECT changes()", null);
+                    try {
+                        if (c != null && c.moveToFirst()) {
+                            totalUpdated += Math.max(0, c.getInt(0));
+                        }
+                    } finally {
+                        if (c != null) c.close();
                     }
                 }
+            } catch (Throwable ignored) {
+            } finally {
+                if (db != null) {
+                    try { db.close(); } catch (Throwable ignored) {}
+                }
             }
-            if (touched > 0) ZaxorMapsPrefs.recordHit("offline.guard_touched");
-        } catch (Throwable ignored) {}
-        return touched;
+        }
+        return totalUpdated;
+    }
+
+    private static boolean hasTableAndColumn(SQLiteDatabase db, String table, String column) {
+        Cursor c = null;
+        try {
+            c = db.rawQuery("PRAGMA table_info(" + table + ")", null);
+            if (c == null) return false;
+            int nameCol = c.getColumnIndex("name");
+            while (c.moveToNext()) {
+                if (nameCol >= 0 && column.equalsIgnoreCase(c.getString(nameCol))) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (c != null) c.close();
+        }
+        return false;
     }
 
     public static double haversineMeters(double lat1, double lon1, double lat2, double lon2) {

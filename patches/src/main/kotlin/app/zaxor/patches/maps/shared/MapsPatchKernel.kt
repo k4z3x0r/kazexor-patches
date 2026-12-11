@@ -28,6 +28,7 @@ import app.zaxor.patches.maps.shared.MapsConstants.EXTENSION_PREFIX
 import app.zaxor.patches.maps.shared.MapsConstants.PACKAGE_NAME
 import app.zaxor.patches.maps.shared.MapsConstants.PREFS_CLASS
 import app.zaxor.patches.maps.shared.MapsConstants.RUNTIME_CLASS
+import app.zaxor.patches.maps.shared.MapsConstants.THEME_ENGINE_CLASS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -50,6 +51,8 @@ import java.util.WeakHashMap
 internal class MapsRunState {
     var lifecycleHooked = false
     var apiIdentityHooked = false
+    var locationRouterHooked = false
+    var material3ThemeHooked = false
     var playServicesBypassed = false
     var deviceCertificationBypassed = false
     var phenotypeFlagRelaxed = false
@@ -508,6 +511,88 @@ internal object MapsPatchKernel {
     }
 
     /**
+     * Installs KazeXor's clean-room GMS Location Service Router (fixes #84):
+     * redirects `Context.bindService` calls so FusedLocationProvider binds to stock
+     * `com.google.android.gms` whenever real Google Play Services is installed (avoiding
+     * Android 14–17 BAL blocks on MicroG-RE's `AskPermissionActivity`), while transparently
+     * falling back to MicroG-RE + foreground permission prompt on de-Googled ROMs.
+     */
+    fun ensureGmsLocationServiceRouterInstalled(): Int {
+        val state = currentMapsState()
+        if (state.locationRouterHooked) return 0
+        ensureMapsLifecycleHooked()
+        val hooked = redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "bindService",
+                    parameterTypes = listOf(
+                        "Landroid/content/Intent;",
+                        "Landroid/content/ServiceConnection;",
+                        "I",
+                    ),
+                    returnType = "Z",
+                    staticBridge = "$API_IDENTITY_BRIDGE_CLASS->interceptBindService(Landroid/content/Context;Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "bindService",
+                    parameterTypes = listOf(
+                        "Landroid/content/Intent;",
+                        "I",
+                        "Ljava/util/concurrent/Executor;",
+                        "Landroid/content/ServiceConnection;",
+                    ),
+                    returnType = "Z",
+                    staticBridge = "$API_IDENTITY_BRIDGE_CLASS->interceptBindServiceExecutor(Landroid/content/Context;Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z",
+                ),
+            ),
+        )
+        state.locationRouterHooked = true
+        return hooked
+    }
+
+    /**
+     * Installs KazeXor's zero-hardcoded-ID Material 3 AMOLED runtime color bridge (fixes #85):
+     * redirects `Resources.getColor` & `Context.getColor` so Material 3 dark charcoal surfaces
+     * (`geo_sys_color_surface*`, `gm3_sys_color_dark_*`, `m3_sys_color_dark_*`) live-toggle
+     * cleanly to pure `#000000` AMOLED + Material You dynamic tonal containers without breaking
+     * OpenGL map rendering.
+     */
+    fun ensureMapsMaterial3ThemeBridged(): Int {
+        val state = currentMapsState()
+        if (state.material3ThemeHooked) return 0
+        ensureMapsLifecycleHooked()
+        val hooked = redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/res/Resources;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptGetColor(Landroid/content/res/Resources;I)I",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/res/Resources;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I", "Landroid/content/res/Resources\$Theme;"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptGetColorTheme(Landroid/content/res/Resources;ILandroid/content/res/Resources\$Theme;)I",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptContextGetColor(Landroid/content/Context;I)I",
+                ),
+            ),
+        )
+        state.material3ThemeHooked = true
+        return hooked
+    }
+
+    /**
      * In methods that reference both {@code X-Android-Package} and {@code X-Android-Cert},
      * normalizes the 0-arg {@code ()Ljava/lang/String;} supplier results immediately after
      * {@code move-result-object} so gRPC/Cronet/obfuscated header builders always receive the
@@ -639,10 +724,12 @@ internal object MapsPatchKernel {
             }
         }
 
-        if (sigVerifierCls != null && sigVerifierMethod != null) {
-            val mutCls = mutableClassDefBy(sigVerifierCls!!)
+        val resolvedSigCls = sigVerifierCls
+        val resolvedSigMethod = sigVerifierMethod
+        if (resolvedSigCls != null && resolvedSigMethod != null) {
+            val mutCls = mutableClassDefBy(resolvedSigCls)
             val mut = mutCls.methods.firstOrNull {
-                it.name == sigVerifierMethod && it.returnType == "Z" &&
+                it.name == resolvedSigMethod && it.returnType == "Z" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/pm/PackageInfo;", "Z")
             }
             if (mut != null) {
@@ -651,10 +738,12 @@ internal object MapsPatchKernel {
             }
         }
 
-        if (gmsAvailCls != null && gmsAvailMethod != null) {
-            val mutCls = mutableClassDefBy(gmsAvailCls!!)
+        val resolvedGmsCls = gmsAvailCls
+        val resolvedGmsMethod = gmsAvailMethod
+        if (resolvedGmsCls != null && resolvedGmsMethod != null) {
+            val mutCls = mutableClassDefBy(resolvedGmsCls)
             val mut = mutCls.methods.firstOrNull {
-                it.name == gmsAvailMethod && it.returnType == "I" &&
+                it.name == resolvedGmsMethod && it.returnType == "I" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I")
             }
             if (mut != null) {

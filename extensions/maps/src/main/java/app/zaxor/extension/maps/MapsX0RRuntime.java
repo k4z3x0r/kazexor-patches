@@ -443,6 +443,7 @@ public final class MapsX0RRuntime {
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityResume(activity);
                 MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
                 MapsThemeAndShapeEngine.apply(activity);
+                MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
             } catch (Throwable ignored) {}
         }
@@ -466,6 +467,7 @@ public final class MapsX0RRuntime {
                 MapsCornerAndGForceTelemetryEngine.onActivityPause();
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityPause();
                 MapsViewDeclutterAndZoomEngine.onActivityPause(activity);
+                MapsThemeAndShapeEngine.onActivityPause(activity);
             } catch (Throwable ignored) {}
         }
 

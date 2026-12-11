@@ -1,12 +1,13 @@
 # Next Actionable Engineering Tasks (`NEXT_ACTION.md`)
 
-1. **Observe `dev` Pre-Release Validation Window (24–48h):**
-   - Monitor GitHub Issues (especially `#66` follow-up from `@dead-rabbi`) and GitHub Actions on `dev` until the `earliest_stable_promotion_utc` timestamp recorded in [`engineering/RELEASE_STATE.json`](RELEASE_STATE.json).
-2. **Promote Automatic `dev -> main` PR After Validation Window:**
-   - Verify the automatic `dev -> main` PR head SHA matches the verified `dev` pre-release commit, confirm all required CI/CodeQL checks are green, merge using `--match-head-commit` / expected-head-SHA protection, verify the stable tag, `.mpp` SHA-256, and `gh attestation verify` post-release.
-3. **Owner Review & Optional Dispatch of Morphe Compliance Email:**
-   - Review the draft confirmation email in [`engineering/MORPHE_COMPLIANCE_REPORT.md`](MORPHE_COMPLIANCE_REPORT.md) and send manually only when approved by the repository maintainer.
-4. **Optional Non-Root Hardware Matrix Expansion:**
-   - Execute non-root stock-device verification for Locket Widget (`1.247.3`) and Netflix (`9.95.0 build 3 74836`) on a dedicated non-root test device without personal accounts so runtime QA covers non-clone installs without displacing user apps.
-5. **Follow-Up on Upstream MicroG-RE Phenotype Profile for Issue #66:**
-   - Track whether newer MicroG-RE releases populate Heterodyne flag `3015` entries `3016`/`3019` (`portrait_segmenter`) or require an authorized upstream PR to `MorpheApp/MicroG-RE` (only with explicit owner approval).
+Updated: `2026-12-11T23:52:28Z`
+
+1. **Publish Verified TITAN Cycle (`dev` -> Reviewed Automatic `dev -> main` PR):**
+   - Push verified commit to `origin/dev`, confirm `dev CI`, `dev Release`, `CodeQL`, and `Open a PR to main` are 100% GREEN.
+   - Promote via the automatic `dev -> main` PR with `--match-head-commit` protection (documented urgent hotfix restoring red `main CI` + fixing `#84` live Maps X0R location bug).
+   - Verify `main CI`, `main Release`, published `.mpp` SHA-256, `patches-bundle.json`, and `patches-list.json` post-release.
+2. **Community Issue Updates (`#84`, `#85`):**
+   - Post factual, verified release comments on `#84` and `#85` citing the published stable tag, root cause, fix, and SHA-256, keeping issues open until reporters confirm on their devices (`SM-S928B` Android 17).
+3. **Next Engineering Cycle Backlog:**
+   - Validate non-root unrooted OEM behavior on Android 16/17 hardware when available.
+   - Track Dependabot updates for `semantic-release` transitive npm high advisories (`B02`).

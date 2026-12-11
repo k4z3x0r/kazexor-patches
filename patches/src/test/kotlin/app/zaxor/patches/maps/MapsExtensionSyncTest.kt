@@ -122,8 +122,8 @@ class MapsExtensionSyncTest {
             "MapsGnssSatelliteAndTunnelDeadReckoningEngine.java" to listOf("projectPolar(", "evaluateIntegrity(", "projectDeadReckoning(", "showDialog("),
             "MapsGeoFenceAndDestinationWakeAlarmEngine.java" to listOf("evaluateAlarms(", "generateWakeSirenPcm(", "showDialog("),
             "MapsViewDeclutterAndZoomEngine.java" to listOf("onActivityResume(", "runDeclutterPass(", "performSyntheticPinch(", "exportDebugSnapshot("),
-            "MapsThemeAndShapeEngine.java" to listOf("apply(", "normalizeThemeMode(", "MODE_MIN_POWER_SAVING"),
-            "MapsCommunityAlertsAndOfflineEngine.java" to listOf("parseAlertsJson(", "fetchLiveWazeAlertsAsync(", "computeAvoidanceDetour(", "refreshOfflineCacheTimestamps("),
+            "MapsThemeAndShapeEngine.java" to listOf("apply(", "normalizeThemeMode(", "MODE_MIN_POWER_SAVING", "interceptGetColor(", "interceptGetColorTheme(", "interceptContextGetColor(", "classifyMaterial3ColorToken("),
+            "MapsCommunityAlertsAndOfflineEngine.java" to listOf("parseAlertsJson(", "fetchLiveWazeAlertsAsync(", "computeAvoidanceDetour(", "refreshOfflineCacheTimestamps(", "runOfflineGuardNow(", "extendOfflineManifestExpiry("),
             "MapsCarHostAndEvBridge.java" to listOf("initialize(", "formatExternalAlert(", "readEvOrDeviceBatterySummary(", "readCarVehiclePropertyEvSummary(", "isAnyCarHostAllowed("),
             "MapsX0RCarAppService.java" to listOf("onBind("),
             "MapsDeepPrivacyAndLocationEngine.java" to listOf("isBlockedTelemetryUrl(", "resolveLocationProvider(", "normalizeProviderMode("),
@@ -139,6 +139,10 @@ class MapsExtensionSyncTest {
                 "interceptUpdateBytes(MessageDigest",
                 "interceptUpdateSlice(MessageDigest",
                 "interceptReset(MessageDigest",
+                "interceptBindService(Context",
+                "interceptBindServiceExecutor(Context",
+                "routeLocationServiceIntent(Context",
+                "maybeRequestMicroGLocationFromForeground(Activity",
             ),
         )
         for ((rel, sigs) in expectedBridges) {
@@ -238,9 +242,11 @@ class MapsExtensionSyncTest {
         assertTrue(sysKt.contains("PHENOTYPE_UPDATE_BROADCAST"))
         assertTrue(sysKt.contains("ensurePhenotypeSystemFlagRelaxed"))
 
-        // Verify Play Protect / UncertifiedDeviceActivity 3-layer guard wiring (#84)
+        // Verify Play Protect / UncertifiedDeviceActivity 3-layer guard & #84/#85 bridges
         val kernelKt = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/maps/shared/MapsPatchKernel.kt").readText()
         assertTrue(kernelKt.contains("ensureDeviceCertificationGuardInstalled"))
+        assertTrue(kernelKt.contains("ensureGmsLocationServiceRouterInstalled"))
+        assertTrue(kernelKt.contains("ensureMapsMaterial3ThemeBridged"))
         assertTrue(kernelKt.contains("/UncertifiedDeviceActivity;"))
         assertTrue(kernelKt.contains("DO_NOT_ENFORCE"))
         assertTrue(kernelKt.contains("guardedStartActivity"))

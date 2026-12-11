@@ -526,8 +526,8 @@ public final class MapsX0RSettingsActivity extends Activity {
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TRIM_ACCOUNT_MENU, on));
         }
         if (ZaxorMapsPrefs.amoledThemePatched()) {
-            addBoolToggle(box, t("Giao diện Đen Tuyệt Đối (AMOLED Black)", "AMOLED Black Map Filter"),
-                    t("Ép nền tối sâu #000000 tiết kiệm pin OLED khi chạy đêm", "Force deep #000000 OLED contrast filter on window"),
+            addBoolToggle(box, t("Bản đồ Đen Tuyệt Đối AMOLED + Material 3", "AMOLED Black Map + Material 3 Dynamic Theme"),
+                    t("Biến nền tối Material 3 (geo_sys/gm3) thành đen tuyền #000000 giữ màu nhấn Material You, không làm tối bản đồ OpenGL", "True #000000 AMOLED Material 3 surfaces with Material You dynamic accents and clean map canvas"),
                     MapsThemeAndShapeEngine.MODE_AMOLED_BLACK.equals(ZaxorMapsPrefs.MAP_THEME_MODE),
                     on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
                             on ? MapsThemeAndShapeEngine.MODE_AMOLED_BLACK : MapsThemeAndShapeEngine.MODE_SYSTEM));
@@ -556,10 +556,16 @@ public final class MapsX0RSettingsActivity extends Activity {
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AVOID_FLOCK_CAMERAS, on));
         }
         if (ZaxorMapsPrefs.offlineMapGuardPatched()) {
-            addBoolToggle(box, t("Gia hạn & bảo vệ Bản đồ Ngoại tuyến", "Better Offline Maps Guard"),
-                    t("Làm mới dấu thời gian cache bản đồ offline tránh bị xóa sớm", "Refresh offline tile cache timestamps to prevent premature expiry"),
+            addBoolToggle(box, t("Bản đồ Ngoại tuyến Nâng cao (Chống hết hạn +10 năm)", "Better Offline Maps (Anti-Expiry +10y Guard)"),
+                    t("Làm mới đệ quy cache offline & gia hạn OfflineManifest SQLite (+10 năm) tránh tự xóa bản đồ tải sẵn", "Recursively refreshes offline caches & extends OfflineManifest SQLite expiry (+10 years)"),
                     ZaxorMapsPrefs.BETTER_OFFLINE_MAPS,
-                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_BETTER_OFFLINE_MAPS, on));
+                    on -> {
+                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_BETTER_OFFLINE_MAPS, on);
+                        if (on) MapsCommunityAlertsAndOfflineEngine.runOfflineGuardNow(this);
+                    });
+            addActionRow(box, t("Gia hạn ngay Bản đồ Offline đã tải", "Refresh & Extend Downloaded Offline Maps Now"),
+                    MapsCommunityAlertsAndOfflineEngine.offlineGuardSummary(isViUi()),
+                    () -> MapsCommunityAlertsAndOfflineEngine.runOfflineGuardNow(this));
         }
         if (ZaxorMapsPrefs.carHostEvPatched()) {
             addBoolToggle(box, t("Mở khóa mọi Android Auto / Car Host", "Unlock Any Android Auto / Car Host"),

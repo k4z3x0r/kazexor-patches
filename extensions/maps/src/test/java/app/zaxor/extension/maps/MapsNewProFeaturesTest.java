@@ -81,4 +81,70 @@ public class MapsNewProFeaturesTest {
         assertEquals(64.5, MapsFuelRangeGuardian.getSavedCapacity(ctx, true), 0.1);
         assertEquals(90, MapsFuelRangeGuardian.getSavedLevelPct(ctx));
     }
+
+    @Test
+    public void locationServiceRouterPrefersStockGmsWhenAvailableAndFallsBackCleanly() {
+        try {
+            android.content.Intent microgLoc = new android.content.Intent(
+                    "app.revanced.android.location.internal.GoogleLocationManagerService.START");
+            microgLoc.setPackage("app.revanced.android.gms");
+
+            MapsApiIdentityBridge.resetLocationRouterForTest(Boolean.TRUE);
+            android.content.Intent routed = MapsApiIdentityBridge.routeLocationServiceIntent(ctx, microgLoc);
+            assertEquals(MapsApiIdentityBridge.OFFICIAL_LOCATION_SERVICE_ACTION, routed.getAction());
+            assertEquals(MapsApiIdentityBridge.STOCK_GMS_PACKAGE, routed.getPackage());
+            assertEquals("stock_gms_fused", MapsApiIdentityBridge.locationRouterSummary());
+
+            MapsApiIdentityBridge.resetLocationRouterForTest(Boolean.FALSE);
+            android.content.Intent fallback = MapsApiIdentityBridge.routeLocationServiceIntent(ctx, microgLoc);
+            assertEquals("app.revanced.android.location.internal.GoogleLocationManagerService.START", fallback.getAction());
+            assertEquals("app.revanced.android.gms", fallback.getPackage());
+            assertTrue(MapsApiIdentityBridge.locationRouterSummary().contains("microg_fallback"));
+        } finally {
+            MapsApiIdentityBridge.resetLocationRouterForTest(null);
+        }
+    }
+
+    @Test
+    public void betterOfflineMapsExtendsOfflineManifestExpirationAndTouchesNestedTiles() throws Exception {
+        java.io.File offlineDir = new java.io.File(ctx.getFilesDir(), "offline_regions/sub");
+        assertTrue(offlineDir.mkdirs() || offlineDir.isDirectory());
+        java.io.File tile = new java.io.File(offlineDir, "tile_001.bin");
+        java.io.FileOutputStream fos = new java.io.FileOutputStream(tile);
+        fos.write(new byte[]{1, 2, 3});
+        fos.close();
+        assertTrue(tile.setLastModified(1_000_000_000L));
+
+        java.io.File dbFile = ctx.getDatabasePath("gmm_offline.db");
+        if (dbFile.getParentFile() != null) dbFile.getParentFile().mkdirs();
+        android.database.sqlite.SQLiteDatabase db = android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(dbFile, null);
+        long oldExpiry = System.currentTimeMillis() + 86_400_000L;
+        try {
+            db.execSQL("DROP TABLE IF EXISTS OfflineManifest");
+            db.execSQL("CREATE TABLE OfflineManifest (id INTEGER PRIMARY KEY, expirationTime INTEGER)");
+            db.execSQL("INSERT INTO OfflineManifest (id, expirationTime) VALUES (1, ?)", new Object[]{oldExpiry});
+        } finally {
+            db.close();
+        }
+
+        int total = MapsCommunityAlertsAndOfflineEngine.runOfflineGuardInternal(ctx);
+        assertTrue("Expected offline files and DB row to be refreshed, got " + total, total >= 2);
+        assertTrue("Expected nested offline tile timestamp refreshed", tile.lastModified() > 1_000_000_000L);
+
+        android.database.sqlite.SQLiteDatabase verifyDb = android.database.sqlite.SQLiteDatabase.openDatabase(
+                dbFile.getAbsolutePath(), null, android.database.sqlite.SQLiteDatabase.OPEN_READONLY);
+        try {
+            android.database.Cursor c = verifyDb.rawQuery("SELECT expirationTime FROM OfflineManifest WHERE id = 1", null);
+            try {
+                assertTrue(c.moveToFirst());
+                long updatedExpiry = c.getLong(0);
+                assertTrue("Expected expirationTime extended by ~10 years",
+                        updatedExpiry > oldExpiry + (3000L * 86_400_000L));
+            } finally {
+                c.close();
+            }
+        } finally {
+            verifyDb.close();
+        }
+    }
 }
