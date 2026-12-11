@@ -1,44 +1,87 @@
 # KazeXor Patches
 
+<p align="center">
+  <a href="https://morphe.software/add-source?github=k4z3x0r/kazexor-patches"><img src="https://img.shields.io/badge/Morphe-Add%20Source-FFB000?style=for-the-badge&logo=android&logoColor=111111" alt="Add to Morphe"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0%20%2B%20%C2%A77(b)(c)-1F6FEB?style=for-the-badge" alt="GPL-3.0 + Section 7(b)/(c)"></a>
+  <img src="https://img.shields.io/badge/Flagship%20Suites-94%20Suites%20%C2%B7%205%20Apps-10B981?style=for-the-badge" alt="94 Flagship Suites across 5 Apps">
+  <img src="https://img.shields.io/badge/Root%20Required-100%25%20Non--Root-8B5CF6?style=for-the-badge" alt="100% Non-Root">
+  <img src="https://img.shields.io/badge/Aurora%20X0R-222%20Languages%20%C2%B7%20API%2024--38-0EA5E9?style=for-the-badge" alt="222 Languages API 24-38">
+</p>
+
 > **Ngôn ngữ / Language:** 🇻🇳 **Tiếng Việt** *(bên dưới)* · 🇬🇧 [**English**](#english)
 
-Gói bản vá Android không cần root tương thích với [Morphe](https://morphe.software), tập trung chuyên sâu vào **5 ứng dụng Android** (**Google Maps**, **Zalo**, **Google Photos**, **Locket Widget** và **Netflix** — **`94` Gói Tinh Hoa (`Flagship Suites`)** xây dựng 100% kiến trúc clean-room KazeXor với **`modified_by = 0`**).
+**KazeXor Patches** là kho **nghiên cứu độc lập & bản vá Android không cần root** tương thích hoàn toàn với [Morphe](https://morphe.software), được thiết kế theo triết lý **"Chất lượng nghiên cứu hơn số lượng copy"**. Toàn bộ kho tập trung chuyên sâu vào **5 ứng dụng chủ lực** (**Google Maps**, **Zalo**, **Google Photos**, **Locket Widget**, **Netflix**) — tinh luyện thành **`94` Gói Tinh Hoa (`Curated Flagship Suites`)** chứa hơn **`375+` công tắc bật/tắt sống** và **hàng chục Phòng Lab & Studio nguyên bản** tự nghiên cứu bởi **k4z3x0r**.
 
-[Thêm vào Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [Hướng dẫn bản vá](docs/PATCHES.md) · [Danh mục bản vá đầy đủ](PATCHES.md) · [Cài đặt](#huong-dan-cai-dat) · [Giấy phép](#giay-phep)
+[➕ Thêm vào Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [🔬 Công Trình Nghiên Cứu Độc Quyền](#cong-trinh-nghien-cuu-doc-quyen) · [📱 Ứng Dụng Hỗ Trợ](#ung-dung-ho-tro) · [📦 Cài Đặt](#huong-dan-cai-dat) · [⚖️ Bản Quyền & Quyền Sao Chép Theo Luật Morphe](#giay-phep)
 
-## Tổng Quan
+---
 
-**KazeXor Patches** là bộ bản vá Android không cần root chuyên sâu theo giấy phép GPL-3.0, xây dựng 100% clean-room trên nền tảng mở rộng nguyên bản của dự án (`shared-ui/` cùng các nhân chính sách khai báo riêng cho từng ứng dụng). Danh mục được tinh luyện xuống **`94` Gói Tinh Hoa** cho **5 ứng dụng chủ lực** (**Google Maps `23` · Zalo `20` · Google Photos `19` · Locket Widget `18` · Netflix `14`**), bên trong giữ nguyên hơn `375+` công tắc bật/tắt sống ngay trong app:
+<a id="cong-trinh-nghien-cuu-doc-quyen"></a>
 
-- **Nền tảng dùng chung Aurora X0R v5.0 Spatial Glass (`shared-ui/` & `patches/.../shared/`):** Giao diện kính không gian v5.0 (làm mờ nền API 31+, hiệu ứng lò xo 120Hz/144Hz, 14 chủ đề WCAG 2.2 AA & mã chia sẻ `X0R1`), **Thẻ giải thích kép `Khi BẬT / Khi TẮT`** trực tiếp trên từng công tắc, **ô chọn ngôn ngữ hợp nhất tự nhận diện Tiếng Việt / Quốc tế** (222 ngôn ngữ / 248 locale / 17 RTL), **3 Vũ Khí Pro dùng chung 4 app** (**Chế Độ An Toàn 1 Chạm `AuroraSafeMode`**, **Khám Bệnh Hook & CrashGuard `AuroraHookHealth`**, **Sao Lưu Hồ Sơ `.kxprof` kiểm lỗi CRC-32 `AuroraProfileBackup`**), Trung tâm Hỗ trợ & Xuất Log sạch PII tuyến tính `O(N)` (`AuroraRedactor`), `AuroraReflectCache`, `AuroraBackGuard`, `AArch64ElfScanner` và khiên thanh ghi D8 `ReturnVoidSafety` / `ReturnHookSafety`.
-- **4 bộ bản vá tinh hoa kiến trúc KazeXor:** Mỗi ứng dụng chạy trên nhân chính sách clean-room riêng (**Zalo `20` gói:** 8 Xưởng Độc Quyền VN ngoại tuyến gồm VietQR 45+ Ngân hàng CRC-16, Chia Tiền Nhóm + VietQR, Bắt Lịch Họp 1 Chạm không cần quyền Lịch, Auto-Reply theo Lịch Im Lặng & tự né VIP, Dọn Rác Cache an toàn, Che mờ & Đóng dấu CCCD, Két sắt cục bộ AES-256 `.kxv` + PIN Chim Mồi, Lịch Im Lặng Giờ Nghỉ, cùng PrismGlass AGSL & ghi âm thuần Java; **Google Photos `19` gói / `26` Quick Studios:** `PhotosDeviceProfileEngine` không khóa `Auto 4K XL` cô lập codec phần cứng, xóa EXIF/GPS không suy hao, dọn ảnh trùng/mờ dHash, Scan PDF, Soi A/B 8×, Nén đúng KB, Khôi phục EXIF Takeout, Két `.kxv`, Motion/Ultra HDR Lab & 6 icon vector; **Locket `18` gói / `130` công tắc sống:** 22 studio sáng tạo gồm Camera Pro 3D LUT `.cube`, CineStill 800T, Dual-Cam PiP, 35mm Half-Frame, Burst Photobooth, Boomerang/Reels, Wrapped/Radar & HBC v96 một lượt; **Netflix `14` gói / `70` công tắc sống:** thư viện W^X clean-room 16 KB `libkxguard.so`, Hộp công cụ kính X0R trong player, cử chỉ MX an toàn Widevine-L1, lặp A-B, Cinema Audio DSP, Ear Guard, phụ đề WCAG, 263 thể loại ẩn & Proxy SOCKS5/HTTP).
-- **Tương thích hệ sinh thái Morphe:** Biên dịch trên chuỗi công cụ [Morphe](https://morphe.software) và hỗ trợ [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) không cần root.
+## 🔬 Công Trình Nghiên Cứu Độc Quyền KazeXor (`Original R&D Showcase`)
 
-Xem danh sách chi tiết từng bản vá tại [`PATCHES.md`](PATCHES.md) hoặc hướng dẫn phân nhóm tại [`docs/PATCHES.md`](docs/PATCHES.md).
+Khác với các kho tổng hợp rời rạc, **KazeXor Patches** tự nghiên cứu và xây dựng nguyên bản cả **hệ nền tảng giao diện liên ứng dụng (`shared-ui/`)**, **thư viện native AArch64 W^X (`native/kxguard/`)**, **bộ máy sửa bytecode Hermes/SQLite/DEX không hardcode R8**, cùng **hệ sinh thái Phòng Lab chuyên sâu** cho từng ứng dụng:
 
-## Điểm Khác Biệt Của KazeXor
+### 🧊 Nền Tảng Dùng Chung `Aurora X0R v5.1 Spatial Glass` (Chung Cả 5 Ứng Dụng)
+- **Động cơ giao diện kính không gian tự viết (`shared-ui/`):** Bộ kết xuất AGSL `0.25x` (`AuroraGraphics`), làm mờ nền API 31+ (`Window Blur`), lò xo chuyển động `120Hz/144Hz`, 14 chủ đề chuẩn tương phản WCAG 2.2 AA & mã chia sẻ theme `X0R1`.
+- **Trải nghiệm người dùng chuẩn mực:** **Thẻ giải thích kép `Khi BẬT / Khi TẮT`** trực tiếp trên từng công tắc, **Zero Dead Hub Controls** (tự ẩn hoàn toàn nút/studio của bản vá không chọn lúc patch), và **222 ngôn ngữ (248 locale / 17 RTL)** tự nhận diện hệ thống.
+- **3 Vũ Khí Pro tích hợp sẵn trên cả 5 app:**
+  1. **Safe Mode 1 Chạm (`AuroraSafeMode`)** — tạm vô hiệu mọi hook khi cần đối chiếu lỗi mà không phải gỡ app.
+  2. **Khám Bệnh Hook & Crash Flight Recorder (`AuroraHookHealth`)** — đo trạng thái hook thời gian thực và ghi hộp đen lỗi, lọc sạch thông tin cá nhân/token tuyến tính `O(N)` qua `AuroraRedactor`.
+  3. **Sao Lưu Hồ Sơ `.kxprof` CRC-32 (`AuroraProfileBackup`)** — xuất/nhập cấu hình an toàn giữa các máy, tự động tước sạch PIN/mật khẩu.
+- **Giáp an toàn bytecode & kiểm toán tự động:** `ReturnVoidSafety` & `ReturnHookSafety` chặn lỗi `VerifyError` do D8 ghi đè thanh ghi; `AArch64ElfScanner` chỉ quét phân đoạn thực thi `PT_LOAD (PF_X)`; `AnimalSniffer` ép tương thích API 26; và **Radar 3 Tầng Giám Sát Tái Sử Dụng & Bản Quyền GPL-3.0 (`scripts/downstream_reuse_watch.py`)** tự chạy hàng ngày trên `780+` bundle Morphe & GitHub.
 
-1. **Nền Tảng Aurora X0R v5.0 Spatial Glass & 3 Vũ Khí Pro (`shared-ui/`):** Cả 4 ứng dụng dùng chung hệ thống giao diện tương lai v5.0 phát triển độc lập: bộ kết xuất AGSL `0.25x` (`AuroraGraphics.java`), làm mờ nền API 31+ (`Window Blur`), thẻ giải thích kép `Khi BẬT / Khi TẮT` ngay trên mỗi công tắc, thanh lệnh Pro 3 nút (**Safe Mode 1 chạm** · **Khám Bệnh Hook & CrashGuard** · **Sao Lưu Hồ Sơ `.kxprof` CRC-32 tự lọc sạch PIN/mật khẩu**), ô chọn ngôn ngữ hợp nhất tự nhận diện (**222 ngôn ngữ / 248 locale / 17 RTL**), và **Trung tâm Hỗ trợ** hướng dẫn xuất log sạch PII (`AuroraRedactor.java`) gửi GitHub.
-2. **Kiến Trúc Gói Tinh Hoa (`Curated Flagship Suites`) Không Bloat:** Thay vì phình hàng trăm bản vá rời rạc khó chọn, toàn bộ 5 ứng dụng được hợp nhất khoa học thành **`94` Gói Tinh Hoa** (`modified_by = 0`, 100% clean-room) — trong Morphe chỉ cần 1 cú tích `Recommended`, còn bên trong app vẫn giữ nguyên 100% từng công tắc bật/tắt lẻ và tự ẩn hoàn toàn mục chưa cài (`Zero Dead Hub Controls`).
-3. **Gia Cố Cấu Trúc Zero-R8 & An Toàn Bytecode:** `ReturnVoidSafety.kt` và `ReturnHookSafety.kt` chặn lỗi `VerifyError` do D8 ghi đè thanh ghi trước các hook `RETURN_VOID`; `AArch64ElfScanner.kt` chỉ quét đúng phân đoạn thực thi `PT_LOAD` (`PF_X`); `ExtensionBridgeVerificationTest` xác thực mọi lời gọi cầu nối DEX từ Kotlin sang `.mpe`; và `AnimalSniffer` kiểm soát nghiêm ngặt tương thích Android API 26 trên toàn bộ gói `.mpp`.
-4. **Ranh Giới Không Root & An Toàn Nghiêm Ngặt:** Không sử dụng root (`su`, Magisk, KernelSU, LSPosed/Xposed), không xin quyền xâm lấn (`SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`), và không vượt Widevine DRM hay Google Play Billing.
+### 🗺️ Google Maps — `23` Gói Tinh Hoa (100% Nghiên Cứu Clean-Room Độc Quyền)
+- **5 Phòng Lab Độc Quyền KazeXor Apex:**
+  - **`MapsWindshieldHudProjector`**: Chiếu gương kính lái OLED `#000000` (`Windshield HUD`) hiển thị tốc độ, giới hạn tốc độ & mũi tên rẽ ban đêm.
+  - **`MapsCornerAndGForceTelemetryEngine`**: Vòng tròn ma sát **G-Force**, góc nghiêng thân xe, đo tăng tốc `0–100 km/h` và **Auto-SOS khi phát hiện va chạm `>= 2.8g`**.
+  - **`MapsRouteStopOptimizerAndCorridorEngine`**: Bộ giải bài toán lộ trình đa điểm **`TSP 2-Opt` tới 25 điểm hoàn toàn ngoại tuyến**.
+  - **`MapsGeoFenceAndDestinationWakeAlarmEngine`**: Báo thức đánh thức theo vùng tọa độ **`Geo-Fence` ngoại tuyến**.
+  - **`MapsGnssSatelliteAndTunnelDeadReckoningEngine`**: Radar vệ tinh đa chòm sao **`GNSS L5` Polar Skyplot**, cảnh báo giả mạo GPS và **dẫn đường quán tính trong hầm (`Tunnel Dead-Reckoning`)**.
+- **Trợ lý lái xe & Bản địa hóa VN:** True-Black `#000000` AMOLED, Trợ lý giọng nói Co-Pilot ngoại tuyến (TTS + tự hạ nhạc nền), Radar Camera & ALPR (`±45°`) kèm chuông cảnh báo, Kho địa điểm cục bộ + tìm không dấu, Cầu nối **VIETMAP LIVE**, Proxy riêng từng app & **MicroG-RE** hoàn chỉnh.
 
-## Kiến Trúc & Tính Năng Cốt Lõi
+### 💬 Zalo — `20` Gói Tinh Hoa & `8` Xưởng Việt Nam Ngoại Tuyến Độc Quyền
+- **Hệ Xưởng Tài Chính & Giao Dịch VN (`100% Offline`):**
+  - **`ZaloVietQrStudio`**: Tạo thẻ hóa đơn **VietQR chuẩn NAPAS (45+ ngân hàng, CRC-16)** quét trực tiếp & chia sẻ 1 chạm vào đoạn chat.
+  - **`ZaloBillSplitterStudio` & Máy Tính Tiền Việt trong ô chat**: Gõ trực tiếp `=150k*3+30k`, `=1tr5/4`, `=500k-15%` để tính tiền và xuất thẻ VietQR tức thì.
+- **Kỹ thuật lõi tự nghiên cứu:**
+  - **`JavaAudioCaptureSession`**: Ghi âm cuộc gọi 1:1 & nhóm **100% thuần Java** (AAC/Opus/H.264/HEVC), loại bỏ hoàn toàn JNI hook dễ crash.
+  - **`PrismOpticsRenderer` (`KAZEXOR_PRISM_AGSL`)**: Hiệu ứng kính tán sắc Cauchy AGSL sạch nguyên bản trên thanh điều hướng, phòng chat & menu ngữ cảnh.
+  - **Bảo mật & Năng suất:** Chống lừa đảo **Punycode/IDN** (phát hiện link giả ngân hàng/VNeID), **Che mờ & đóng dấu chống lạm dụng CCCD**, **Két sắt AES-256-GCM `.kxv` + PIN Chim Mồi**, **Bắt lịch họp 1 chạm (0 quyền Lịch)**, **Auto-Reply gắn Lịch Im Lặng & né VIP**, **Anti-Recall Vault** (tự bật khi cài, tắt/bật sống) và cầu nối **MicroG Drive/Maps**.
 
-| Ứng dụng | Tính năng nổi bật | Kiến trúc kỹ thuật KazeXor |
-| :--- | :--- | :--- |
-| **Cả 4 Ứng Dụng (`shared-ui`)** | Trung tâm **Aurora X0R v5.0 Spatial Glass**, 3 Vũ Khí Pro (**Safe Mode · Hook Health · `.kxprof`**), thẻ `Khi BẬT / Khi TẮT`, 222 ngôn ngữ (248 locale / 17 RTL), Theme Studio `X0R1`, `AuroraRedactor` | Giao diện liên ứng dụng độc lập, kết xuất AGSL `0.25x` + API 31+ Blur, `AuroraSafeMode`, `AuroraHookHealth`, `AuroraProfileBackup`, `AuroraReflectCache`, `AuroraBackGuard`, `AArch64ElfScanner` và khiên thanh ghi `ReturnVoidSafety` / `ReturnHookSafety`. |
-| **Zalo (`20` gói)** | `20` gói tinh hoa (gọt từ `141`, mất `0` tính năng) + **8 Xưởng VN ngoại tuyến**: VietQR 45+ Ngân hàng CRC-16, Chia Tiền Nhóm + VietQR, Bắt Lịch Họp 1 Chạm (0 quyền), Auto-Reply gắn Lịch Im Lặng & né VIP, Dọn Rác Cache an toàn, Che mờ & Đóng dấu CCCD, Két AES-256 `.kxv` (PIN Chim Mồi), Lịch Im Lặng Giờ Nghỉ, cùng Chống lừa đảo Punycode, PrismGlass AGSL & ghi âm thuần Java | Kiến trúc clean-room trên `ZaloFlagshipSuites`, `ZaloPolicyKernel`, `ZaloAckPacketPolicy` & `ZaloCommandStudiosDeck` (5 tab): `ZaloVietQrStudio`, `ZaloBillSplitterStudio`, `ZaloCalendarMeetingExtractor`, `ZaloSmartCacheSweeper`, `ZaloPrivacyMosaicStudio`, `ZaloLocalKxvVault`, `ZaloWorkQuietSchedule`, `PrismOpticsRenderer`, `JavaAudioCaptureSession` (`#6`) & MicroG Drive/Maps (`#27`). |
-| **Google Photos (`19` gói)** | `19` gói tinh hoa (`38` công tắc sống · **`26` Quick Studios**): `Auto 4K XL` cô lập codec phần cứng, cầu nối **MicroG-RE MDD** tải model AI (`Portrait Blur`, `Unblur`...) không còn lỗi `0 MB`, giới hạn video 10 GiB & lọc sao lưu thông minh, tự tẩy EXIF/GPS khi chia sẻ, dọn trùng SHA-256 + ảnh mờ dHash + Thùng rác API 30+, Che mờ CCCD, Scan Tài Liệu PDF, Soi A/B 8×, Nén đúng KB, Khôi phục EXIF Takeout, Soi lộ GPS Nhà, Két `.kxv`, Motion/Ultra HDR Lab, khóa xoay/đơn sắc, tự dừng khi rút tai nghe & 6 icon vector | Kiến trúc clean-room trên `PhotosPatchKernel`, `PhotosDeviceProfileEngine` & `PhotosMicroGMddBridge`: cô lập cờ thế hệ 2016–2099, giải khóa `FLAG_SYSTEM` & alternate-package MDD cho MicroG-RE non-root, `PhotosCleanShareProvider`, bộ phân tích từ vựng SQLite `PhotosTimelineSqlRewriter`, cầu nối Media3/ExoPlayer không reflection thô. |
-| **Locket Widget (`18` gói)** | `18` gói tinh hoa (gọt từ `132`, giữ đủ `130` công tắc sống) + **22 studio sáng tạo**: Đăng ảnh từ Thư viện & đổi nút Flash 1 chạm, Camera Pro (15 bộ lọc GPU, 3D LUT `.cube`, Burst Photobooth, Dual-Cam PiP, 35mm Half-Frame, CineStill 800T), chuyển mã tải lên HEVC→AVC, Wrapped & Ghost Friends Radar ngoại tuyến, Story Card 9:16, Home Widget Pro & 35 biểu tượng | Kiến trúc clean-room trên `LocketFlagshipSuites`, `LocketPolicyKernel`, `LocketGalleryPhotoUploader` & `Wave9HermesRewriter`: bộ máy HBC v96 một lượt không phụ thuộc offset, `LocketMediaListenerService` hợp nhất, `LocketAccentColorEngine` chuẩn WCAG, `LocketUsernameLookup` đệm TTL & Aurora v5.0 Glass Sheets. |
-| **Netflix (`14` gói)** | `14` gói tinh hoa (gọt từ `71`, giữ đủ `70` công tắc sống): Hộp công cụ kính X0R trong player, cử chỉ vuốt MX an toàn Widevine-L1, lặp A-B, 32 bookmark cảnh, khóa cảm ứng, nền phụ đề WCAG, Cinema Audio DSP & Ear Guard, 120Hz Duyệt / 60Hz Phát theo nhiệt, 263 thể loại ẩn, Proxy SOCKS5/HTTP & thư viện W^X `libkxguard.so` | Kiến trúc clean-room trên `NetflixFlagshipSuites`, `NetflixPolicyBinder`, thư viện AArch64 16 KB BTI/PAC `libkxguard.so` (`native/kxguard/`), `kazexor_genre_catalog.json`, `NetflixAutoSkipper` đệm reflection, `NetflixRotationLock` & Aurora v5.0 Fullscreen Glass Hub. |
-| **Google Maps (`23` gói)** | `23` gói tinh hoa 100% clean-room (0 code copy, 0 code obfuscated, `modified_by = 0`, giáp Android 15–18 Beta): **5 Phòng Lab Độc Quyền KazeXor Apex** (Chiếu Gương Kính Lái OLED `Windshield HUD`, G-Force Friction Circle / Góc Nghiêng / Sprint `0–100` / Auto-SOS Va Chạm `>= 2.8g`, Tối Ưu Lộ Trình Đa Điểm `TSP 2-Opt` tới 25 điểm Offline, Báo Thức Địa Điểm `Geo-Fence` Offline & Radar Vệ Tinh `GNSS L5` + Chống Giả Mạo + Dẫn Đường Hầm `Dead-Reckoning`), cùng Kho Địa Điểm Cục Bộ + Phím Tắt Nhà/Cty + Tìm không dấu, Radar Camera & ALPR (`±45°`) + Chuông Waze, OLED Power-Saver `#000000`, Thanh Nhạc Nổi & System TTS, Per-App Proxy & Vùng Bản Đồ, Live GPS HUD + Độ Dốc, Tầm Chạy Xăng/EV, Tìm Xe, GPX, Khóa Vân Tay, GPS Ảo, Cầu Nối VIETMAP LIVE & Clone/MicroG/6 Vector Icons | Kiến trúc 100% clean-room trên `MapsPatchKernel`, `MapsX0RRuntime`, `MapsWindshieldHudProjector`, `MapsCornerAndGForceTelemetryEngine`, `MapsRouteStopOptimizerAndCorridorEngine`, `MapsGeoFenceAndDestinationWakeAlarmEngine`, `MapsGnssSatelliteAndTunnelDeadReckoningEngine`, `MapsLocalPlacesVault`, `MapsSpeedCameraRadar`, `MapsOledPowerSaverActivity`, `MapsFloatingMediaStrip`, `MapsRegionAndProxy` & `MapsAndroid18CompatGuard`. |
+### 🖼️ Google Photos — `19` Gói Tinh Hoa & `26` Quick Studios
+- **`PhotosMicroGMddBridge` (Nghiên cứu độc quyền):** Cầu nối MobileDataDownload giải quyết triệt để lỗi **`0 MB` không tải được mô hình AI** (`Portrait Blur`, `Unblur`, `Magic Editor`...) trên thiết bị **MicroG-RE không root**.
+- **`PhotosDeviceProfileEngine` (`Auto 4K XL`):** Cô lập cờ thế hệ thiết bị khỏi hardware codec (`Media3`/`ExoPlayer`/`WorkManager`) giúp phát mượt video 4K HDR không văng app.
+- **Động cơ xử lý ảnh & quyền riêng tư cục bộ:** Bộ phân tích từ vựng SQLite (`PhotosTimelineSqlRewriter`), tẩy EXIF/GPS không suy hao theo chuẩn **ITU-T T.81** (`PhotosCleanShareProvider`), dọn ảnh trùng SHA-256 + ảnh mờ dHash, **Soi lộ GPS Nhà**, **Scan Tài Liệu PDF**, **Soi A/B 8×**, **Nén đúng dung lượng KB**, **Khôi phục EXIF Google Takeout**, **Che mờ CCCD** & Két `.kxv`.
+
+### 📸 Locket Widget — `18` Gói Tinh Hoa · `22` Studio Sáng Tạo · `130` Công Tắc Sống
+- **Động cơ Hermes `HBC v96` một lượt không phụ thuộc offset** + **Chuyển mã tải lên HEVC → AVC** thực nghiệm + **Đăng ảnh tĩnh từ Thư viện & đổi nút Flash 1 chạm**.
+- **22 Studio Nhiếp Ảnh & Sáng Tạo Độc Quyền:** 15 Bộ lọc GPU thời gian thực, **Fujifilm Film Recipe Book (`.kxfilm`)**, **Laplacian Best-Shot Sharpness Ranker**, **Custom `.cube` 3D LUT**, **CineStill 800T Halation & Light Leak**, **0.5x Fisheye / Bokeh / Auto-HDR**, **Dual-Cam PiP (BeReal)**, **35mm Half-Frame Diptych**, **4-Shot Burst Photobooth**, **Boomerang & Photo-to-Video Reels H.264**, **Story Card 9:16**, **Doodle/Mosaic/Sticker PNG Cutout**, **Video BGM & Voice FX Mixer**, **Locket Wrapped & Collage Poster**, **Ghost Friends Radar**, **Panic Shake-to-Lock (Máy tính chim mồi)** và **35-Icon Studio**.
+
+### 🎬 Netflix — `14` Gói Tinh Hoa & Thư Viện Native W^X `libkxguard.so`
+- **`libkxguard.so` (`native/kxguard/`) viết mới 100% clean-room:** Thư viện native AArch64 chuẩn **16 KB page-alignment, BTI/PAC**, 0 trang nhớ `RWX`, 0 `And64InlineHook`, bảo toàn **Widevine L1**.
+- **Trải nghiệm rạp chiếu & học ngoại ngữ:** Hộp công cụ kính X0R kéo thả trong player, cử chỉ vuốt MX an toàn Widevine-L1, **Lặp hội thoại A-B + Phòng học Quote xuất Anki `.csv`**, 32 bookmark cảnh, 263 mã thể loại ẩn, bộ điều tốc tần số quét theo nhiệt (`120Hz` duyệt / `60Hz` phát), **Cinema Audio DSP & Ear Guard**, nền phụ đề WCAG AA và **Proxy SOCKS5/HTTP riêng từng app**.
+
+---
+
+## 📊 Bảng Tổng Hợp Kiến Trúc Kỹ Thuật
+
+| Ứng dụng | Phạm vi gói | Thành phần kỹ thuật nghiên cứu bởi KazeXor |
+| :--- | :---: | :--- |
+| **Cả 5 Ứng Dụng (`shared-ui`)** | Nền tảng lõi | `AuroraGraphics` (`0.25x` AGSL + API 31+ Blur), `AuroraSafeMode`, `AuroraHookHealth`, `AuroraProfileBackup` (`.kxprof`), `AuroraRedactor`, `ReturnVoidSafety`, `ReturnHookSafety`, `AArch64ElfScanner`, `downstream_reuse_watch.py` |
+| **Google Maps** | `23` gói | `MapsPatchKernel`, `MapsX0RRuntime`, `MapsWindshieldHudProjector`, `MapsCornerAndGForceTelemetryEngine`, `MapsRouteStopOptimizerAndCorridorEngine`, `MapsGeoFenceAndDestinationWakeAlarmEngine`, `MapsGnssSatelliteAndTunnelDeadReckoningEngine`, `MapsSpeedCameraRadar`, `MapsAndroid18CompatGuard` |
+| **Zalo** | `20` gói | `ZaloFlagshipSuites`, `ZaloPolicyKernel`, `ZaloVietQrStudio`, `ZaloBillSplitterStudio`, `ZaloCalendarMeetingExtractor`, `ZaloPrivacyMosaicStudio`, `ZaloLocalKxvVault`, `ZaloWorkQuietSchedule`, `PrismOpticsRenderer`, `JavaAudioCaptureSession` |
+| **Google Photos** | `19` gói | `PhotosPatchKernel`, `PhotosDeviceProfileEngine`, `PhotosMicroGMddBridge`, `PhotosCleanShareProvider`, `PhotosTimelineSqlRewriter`, `26` Quick Studios |
+| **Locket Widget** | `18` gói | `LocketFlagshipSuites`, `LocketPolicyKernel`, `LocketGalleryPhotoUploader`, `Wave9HermesRewriter`, `LocketMediaListenerService`, `LocketAccentColorEngine`, `22` Creative Studios |
+| **Netflix** | `14` gói | `NetflixFlagshipSuites`, `NetflixPolicyBinder`, `native/kxguard/` (`libkxguard.so` 16 KB BTI/PAC), `kazexor_genre_catalog.json`, `NetflixAutoSkipper`, `NetflixRotationLock` |
+
+---
 
 <a id="ung-dung-ho-tro"></a>
 
-## Ứng Dụng Hỗ Trợ
+## 📱 Ứng Dụng Hỗ Trợ
 
-Bảng dưới đây phản ánh **5 ứng dụng** hiện đang được phân phối trong `patches-list.json` và tự động đồng bộ mỗi khi phát hành. Xem mô tả chi tiết từng bản vá và tùy chọn tại [`PATCHES.md`](PATCHES.md) hoặc hướng dẫn phân nhóm tại [`docs/PATCHES.md`](docs/PATCHES.md).
+Bảng dưới đây phản ánh **5 ứng dụng** hiện đang được phân phối trong `patches-list.json` và tự động đồng bộ mỗi khi phát hành. Xem danh mục chi tiết từng bản vá tại [`PATCHES.md`](PATCHES.md) hoặc hướng dẫn phân nhóm tại [`docs/PATCHES.md`](docs/PATCHES.md).
 
 <!-- PATCHES_START_VI -->
 > **[v1.106.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.106.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**94 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
@@ -52,55 +95,57 @@ Bảng dưới đây phản ánh **5 ứng dụng** hiện đang được phân 
 | 5 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 20 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
+---
+
 <a id="huong-dan-cai-dat"></a>
 
-## Hướng Dẫn Cài Đặt
+## 📦 Hướng Dẫn Cài Đặt
 
-1. Mở **Morphe Manager → Sources → `+`** và thêm `https://github.com/k4z3x0r/kazexor-patches` (hoặc nhấn trực tiếp [Thêm vào Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)).
-2. Tải tệp APK gốc chưa chỉnh sửa khớp với phiên bản đã công bố tại mục [Ứng Dụng Hỗ Trợ](#ung-dung-ho-tro) (ví dụ từ Google Play hoặc APKMirror).
-3. Chọn ứng dụng trong Morphe Manager, tích chọn các bản vá mong muốn, nhấn **Patch** và cài đặt tệp APK đầu ra (không cần root). Các tính năng tùy chọn có thể bật/tắt trực tiếp trong màn hình cài đặt **Aurora X0R** ngay trong ứng dụng.
-4. *(Tùy chọn)* Xác thực nguồn gốc gói phát hành bằng GitHub CLI:
+1. Mở **Morphe Manager → Sources → `+`** và thêm `https://github.com/k4z3x0r/kazexor-patches` (hoặc nhấn trực tiếp [**Thêm vào Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)).
+2. Tải tệp APK/APKM gốc chưa chỉnh sửa khớp phiên bản tại mục [Ứng Dụng Hỗ Trợ](#ung-dung-ho-tro) (Google Play hoặc APKMirror).
+3. Chọn ứng dụng trong Morphe Manager → chọn **Recommended** (hoặc tùy chọn từng gói tinh hoa) → nhấn **Patch** và cài đặt (**100% không cần root**). Toàn bộ công tắc chi tiết đều bật/tắt sống được trong trung tâm **Aurora X0R** ngay trong ứng dụng.
+4. *(Tùy chọn)* Xác thực chữ ký nguồn gốc bản phát hành bằng GitHub CLI:
    ```bash
    gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
    ```
 
-## Kênh Phát Hành
+## 🧪 Kiểm Thử, Kênh Phát Hành & Đóng Góp
 
-- **`main` (Ổn định / Stable):** Các bản phát hành `.mpp` chính thức, được xuất bản từ các pull request `dev -> main` đã qua kiểm duyệt.
-- **`dev` (Phát triển / Thử nghiệm):** Nhánh tích hợp đang hoạt động, nơi tiếp nhận trước mọi thay đổi mới, cập nhật tài liệu, bản sửa lỗi và các bản dựng thử nghiệm (`v*-dev.N`). Các commit chưa phát hành trên `dev` sẽ **chưa** có trong gói `.mpp` ổn định mới nhất cho đến khi pull request `dev -> main` được hợp nhất.
+- **Kênh phát hành:** **`main`** (`.mpp` ổn định chính thức) và **`dev`** (tích hợp & thử nghiệm `v*-dev.N`). Mọi PR nhắm vào nhánh `dev` và tuân thủ [`AGENTS.md`](AGENTS.md) cùng [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+- **Kiểm định đa tầng:** Gradle + JUnit/Robolectric (`./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList`), `AnimalSniffer` API 26, `ExtensionBridgeVerificationTest`, các cổng tĩnh/bytecode/bản địa hóa/bảo mật trong `.github/workflows/ci.yml`, và kiểm chứng thực tế trên thiết bị ARM64 không root khi có APK gốc.
+- **Báo lỗi & bảo mật:** Gửi qua [GitHub Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) (kèm log đã lọc PII từ **Aurora X0R → Support Center**) hoặc báo riêng tư lỗi bảo mật tại [GitHub Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new) ([`.github/SECURITY.md`](.github/SECURITY.md)).
 
-## Quy Trình Phát Triển
-
-Mọi thay đổi phát triển đều nhắm vào nhánh **`dev`** (hoặc các nhánh ngắn hạn `feature/*`, `fix/*`, `docs/*` gộp vào `dev`). Cấm commit phát triển trực tiếp hoặc force push lên `main`. Khi đẩy thay đổi lên `dev`, hệ thống tự động mở hoặc cập nhật pull request `dev -> main` thông qua `.github/workflows/open_pull_request.yml`. Bản phát hành ổn định được nâng cấp bằng cách hợp nhất pull request đó vào `main`, ưu tiên sau giai đoạn kiểm chứng 24–48 giờ trên `dev` (chỉ rút ngắn cho các bản vá lỗi khẩn cấp có lý do rõ ràng).
-
-## Kiểm Thử & Khả Năng Tương Thích
-
-Mọi thay đổi đều được xác thực qua biên dịch Gradle, kiểm thử đơn vị JUnit/Robolectric (`./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList`), `ExtensionBridgeVerificationTest`, kiểm tra Android API 26 bằng `AnimalSniffer`, cùng các cổng CI tự động về phân tích tĩnh/bảo mật/bản địa hóa/bytecode. Khi có sẵn APK gốc chính thức tại máy cục bộ, các bản vá còn được kiểm chứng thêm bằng Morphe CLI `--validate`, `dexdump -c`, `apksigner` và chạy thử trực tiếp trên ART Android 15 ARM64 thực tế (`scripts/art_verify_gate.py`).
-
-**Giới hạn:** Không thể kiểm thử phần cứng mọi tổ hợp ứng dụng/phiên bản/Android-API trên từng commit; các bảng tương thích phản ánh phiên bản mục tiêu đã khai báo, và các cơ chế dự phòng thử nghiệm không khóa phiên bản có thể bị gián đoạn khi ứng dụng gốc thay đổi cách làm rối mã nguồn hoặc kiểm tra phía máy chủ. Các cơ chế kiểm tra toàn vẹn phía máy chủ (như kiểm tra SHA-1 của Google OAuth) được tôn trọng giữ nguyên thay vì vượt qua.
-
-## Đóng Góp & Phản Hồi
-
-- **Báo lỗi & đề xuất tính năng:** Sử dụng [Mẫu Issue của kho](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) hoặc xuất gói chẩn đoán đã ẩn danh thông tin cá nhân từ mục **Aurora X0R → Support Center** ngay trong ứng dụng.
-- **Vấn đề bảo mật:** Báo cáo riêng tư qua [GitHub Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new) (xem [`.github/SECURITY.md`](.github/SECURITY.md)).
-- **Pull request:** Gửi vào nhánh `dev` và tuân thủ [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) cùng [`AGENTS.md`](AGENTS.md).
+---
 
 <a id="giay-phep"></a>
 
-## Giấy Phép
+## ⚖️ Bản Quyền, Quyền Sao Chép & Giữ Tên Người Nghiên Cứu (GPL-3.0 + Luật Morphe)
 
-Bản quyền © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)). Phát hành theo giấy phép **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) kèm các điều khoản ghi nhận nguồn và bảo hộ thương hiệu bổ sung theo **GPL-3.0 §7(b) & §7(c)** tại [`NOTICE`](NOTICE).
+Bản quyền © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)). Phát hành theo **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) kèm điều khoản bổ sung ràng buộc pháp lý theo **GPL-3.0 §7(b) & §7(c)** trong [`NOTICE`](NOTICE) và **Chuẩn Ghi Công Tệp Của Hệ Sinh Thái Morphe**.
 
-Nếu bạn sử dụng, fork, trích xuất mã nguồn hoặc phân phối lại bất kỳ phần nào của kho lưu trữ này, bạn **bắt buộc phải**:
+**Bất kỳ cá nhân, nhóm, bản fork, bản port, trích xuất mã nguồn/kiến trúc, hoặc gói `.mpp` / `.mpe` / APK phân phối lại nào sử dụng một phần hoặc toàn bộ KazeXor Patches BẮT BUỘC phải tuân thủ đủ 5 quy tắc sau:**
 
-1. **Ghi nhận nguồn rõ ràng:** Ghi công dễ thấy và gắn liên kết ngược về **`KazeXor Patches` (`https://github.com/k4z3x0r/kazexor-patches`)** trong `README`, `NOTICE`, trang phân phối/phát hành và mục Giới thiệu/Pháp lý trong ứng dụng (`GPL-3.0 §5(d), §7(b)`).
-2. **Giữ nguyên mọi thông báo pháp lý & tiêu đề tệp:** Bảo toàn nguyên vẹn [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) và toàn bộ tiêu đề `Copyright` / `SPDX` ở từng tệp mã nguồn (`GPL-3.0 §4, §7(b)`).
-3. **Công khai chỉnh sửa & duy trì GPL-3.0:** Đánh dấu rõ các tệp đã chỉnh sửa (`GPL-3.0 §5(a)`) và công bố đầy đủ mã nguồn tương ứng theo **GNU GPL-3.0** (`GPL-3.0 §5(c), §6`).
-4. **Tôn trọng thương hiệu dự án:** Không sử dụng `KazeXor`, `KazeXor Patches`, `Aurora X0R` hay `Morphe` làm tên hoặc thương hiệu cho các bản fork hay sản phẩm phái sinh (`GPL-3.0 §7(c)`).
+1. **Giữ nguyên tên tác giả nghiên cứu & liên kết gốc (`GPL-3.0 §5(d), §7(b)`):**
+   Ghi công nổi bật **`KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)`** tại `README.md`, `NOTICE`, trang nguồn Morphe, trang phát hành và mục *Giới thiệu / Pháp lý* bên trong ứng dụng. **Cấm tuyệt đối** xóa tên tác giả nghiên cứu hoặc đổi tên biến/cấu trúc để tẩy trắng nguồn gốc.
+2. **Bắt buộc tuân thủ chuẩn tiêu đề tệp `Modified by` của Morphe (`GPL-3.0 §4, §5(a), §7(b)`):**
+   Mọi tệp mã nguồn kế thừa hoặc chỉnh sửa từ KazeXor Patches **PHẢI** giữ nguyên dòng `Copyright` gốc của `k4z3x0r` và ghi dòng `Modified by <URL kho của bạn>` ngay bên dưới theo đúng luật Morphe:
+   ```kotlin
+   /*
+    * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+    * Modified by https://github.com/<your-username>/<your-repo>
+    * SPDX-License-Identifier: GPL-3.0-or-later
+    */
+   ```
+3. **Bảo toàn nguyên vẹn toàn bộ hồ sơ pháp lý (`GPL-3.0 §4, §7(b)`):**
+   Giữ nguyên bản các tệp [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) trong mọi bản fork và bản phân phối.
+4. **Mở nguồn công bằng theo GNU GPL-3.0 (`Copyleft — GPL-3.0 §5(c), §6`):**
+   Mọi bản `.mpp`, `.mpe` hoặc APK phái sinh sử dụng mã nguồn KazeXor **PHẢI** công bố đầy đủ mã nguồn tương ứng dưới giấy phép **GNU GPL-3.0-or-later**. Cấm đóng nguồn, phân phối nhị phân giấu code hoặc thương mại hóa vi phạm GPL-3.0.
+5. **Bảo hộ tên dự án & thương hiệu KazeXor / Morphe (`GPL-3.0 §7(c)`):**
+   Không được dùng **`KazeXor`**, **`KazeXor Patches`**, **`Aurora X0R`** hoặc **`Morphe`** làm tên chính hay thương hiệu của bản fork/phái sinh (chỉ được nhắc trong ngữ cảnh ghi công nguồn gốc thực tế hoặc mô tả tương thích *"compatible with Morphe"*).
 
-Việc không tuân thủ các điều khoản trên sẽ tự động chấm dứt quyền sử dụng giấy phép theo **GPL-3.0 §8**.
-
-Thông báo bản quyền, giấy phép thành phần bên thứ ba, nguồn tham khảo cộng đồng và hồ sơ nguồn gốc mã nguồn được lưu trữ minh bạch tại [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE) và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+> **Hiệu lực pháp lý & Giám sát tự động:** Vi phạm bất kỳ điều khoản nào ở trên sẽ **tự động chấm dứt toàn bộ quyền sử dụng giấy phép theo GPL-3.0 §8**. Dự án vận hành hệ thống giám sát tự động hàng ngày ([`scripts/downstream_reuse_watch.py`](scripts/downstream_reuse_watch.py) · [`.github/workflows/downstream-reuse-watch.yml`](.github/workflows/downstream-reuse-watch.yml)) trên toàn bộ danh mục Morphe (`780+` bundles) và GitHub để kiểm tra tính tuân thủ `NOTICE` và bản quyền tác giả.
+>
+> Hồ sơ nguồn gốc, tài liệu tham chiếu cộng đồng và thông báo bên thứ ba được công khai minh bạch tại [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE) và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -110,39 +155,71 @@ Thông báo bản quyền, giấy phép thành phần bên thứ ba, nguồn tha
 
 > **Language / Ngôn ngữ:** 🇻🇳 [**Tiếng Việt**](#kazexor-patches) · 🇬🇧 **English**
 
-Non-root Android patch bundle compatible with [Morphe](https://morphe.software), focused on **5 Android applications** (**Google Maps**, **Zalo**, **Google Photos**, **Locket Widget**, and **Netflix** — **`94` Curated Flagship Suites** built on KazeXor's 100% clean-room architecture with **`modified_by = 0`**).
+**KazeXor Patches** is an independent **Android reverse-engineering research & non-root patch portfolio** built for [Morphe](https://morphe.software), engineered around **originality, bytecode safety, and real-world utility over bloated patch counts**. It focuses deeply on **5 flagship applications** (**Google Maps**, **Zalo**, **Google Photos**, **Locket Widget**, and **Netflix**) — distilled into **`94` Curated Flagship Suites** with **`375+` live in-app toggles** and dozens of original clean-room studios researched and engineered by **k4z3x0r**.
 
-[Add to Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [Patch Guide](docs/PATCHES.md) · [Full Patch Catalog](PATCHES.md) · [Installation](#installation) · [License](#license)
+[➕ Add to Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [🔬 Original Research Showcase](#original-research-showcase) · [📱 Supported Applications](#supported-applications) · [📦 Installation](#installation) · [⚖️ License & Morphe Attribution Rights](#license)
 
-## Overview
+---
 
-**KazeXor Patches** is a focused GPL-3.0 non-root Android patch suite built 100% clean-room on our shared extension platform (`shared-ui/` and dedicated per-app declarative policy kernels). The bundle distills **5 flagship applications** into **`94` Curated Flagship Suites** (**Google Maps `23` · Zalo `20` · Google Photos `19` · Locket Widget `18` · Netflix `14`**), preserving 375+ granular live in-app toggles:
+<a id="original-research-showcase"></a>
 
-- **Shared Aurora X0R v5.0 Spatial Glass Platform (`shared-ui/` & `patches/.../shared/`):** Spatial Glass v5.0 control hub (API 31+ backdrop blur, 120Hz/144Hz kinetic springs, 14 WCAG 2.2 AA themes & `X0R1` share codes), inline **Dual `When ON / When OFF` behavior cards** on every toggle, a **unified auto-detecting Language selector** (222 languages / 248 locales / 17 RTL), **3 Universal Pro Weapons across all 4 apps** (**1-Tap Safe Mode `AuroraSafeMode`**, **Live Hook Health & CrashGuard `AuroraHookHealth`**, **Portable `.kxprof` CRC-32 Profile Backup `AuroraProfileBackup`**), linear `O(N)` PII-redacting Smart Support Center (`AuroraRedactor`), `AuroraReflectCache`, `AuroraBackGuard`, `AArch64ElfScanner`, and D8 `RETURN_VOID` guards (`ReturnVoidSafety` / `ReturnHookSafety`).
-- **4 Deep Clean-Room Flagship Suites:** Each app runs on its own declarative kernel (**Zalo `20` suites:** 8 exclusive offline VN studios — 45+ VN Bank VietQR CRC-16, Group Bill Splitter + VietQR, Zero-Perm Calendar Meeting Extractor, Schedule-Linked VIP-Skip Auto-Reply, Safe Cache Sweeper, Privacy Mosaic & CCCD Stamp, Local AES-256-GCM `.kxv` Vault + Decoy PIN, Work Quiet Schedule & VIP — plus PrismGlass AGSL & pure-Java call capture; **Google Photos `19` suites / `26` Quick Studios:** wait-free `Auto 4K XL` with hardware codec isolation, lossless EXIF/GPS clean share, SHA-256 + dHash/blur hygiene, Document PDF Scanner, 8× A/B Loupe, Target-KB Compressor, Takeout EXIF Restorer, GPS Home-Leak Auditor, `.kxv` Vault, Motion/Ultra HDR Lab & 6 vector icons; **Locket `18` suites / `130` live controls:** 22 creative studios including Camera Pro 3D LUT `.cube`, CineStill 800T, Dual-Cam PiP, 35mm Half-Frame, Burst Photobooth, Boomerang/Reels, Wrapped/Friend Radar & single-pass HBC v96 engine; **Netflix `14` suites / `70` live controls:** clean-room W^X 16 KB `libkxguard.so`, Spatial Glass in-player X0R Toolbox, Widevine-L1-safe MX swipe gestures, A-B loop, Cinema Audio DSP, Ear Guard, WCAG subtitles, 263 hidden genres & Per-App SOCKS5/HTTP proxy).
-- **Morphe Ecosystem Compatibility:** Built with the [Morphe](https://morphe.software) toolchain with non-root [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) integration.
+## 🔬 Original KazeXor Research & Innovations Showcase
 
-Browse complete per-patch entries in [`PATCHES.md`](PATCHES.md) or the categorized application guide in [`docs/PATCHES.md`](docs/PATCHES.md).
+Rather than mirroring fragmented micro-patches, **KazeXor Patches** invests in original cross-app infrastructure (`shared-ui/`), clean-room AArch64 W^X native libraries (`native/kxguard/`), zero-R8-hardcoding Hermes/SQLite/DEX patch kernels, and deep domain-specific engineering labs:
 
-## What Makes KazeXor Different
+### 🧊 Shared `Aurora X0R v5.1 Spatial Glass` Platform (All 5 Apps)
+- **Independent Cross-App UI Engine (`shared-ui/`):** `0.25x` AGSL `RuntimeShader` (`AuroraGraphics`), API 31+ backdrop blur, `120Hz/144Hz` kinetic springs, 14 WCAG 2.2 AA themes & `X0R1` share codes.
+- **Clarity & Zero Bloat:** Inline **Dual `When ON / When OFF` cards** on every toggle, strict **Zero Dead Hub Controls** (`isApplied` / bitmask gating hides unselected patches completely), and unified auto-detecting **222 languages (248 locales / 17 RTL)**.
+- **3 Universal Pro Weapons across all 5 apps:**
+  1. **1-Tap Safe Mode (`AuroraSafeMode`)** — bypass all hooks cleanly without uninstalling to isolate upstream bugs.
+  2. **Live Hook Health & Crash Flight Recorder (`AuroraHookHealth`)** — real-time hook telemetry and linear `O(N)` PII/token-redacted diagnostics (`AuroraRedactor`).
+  3. **Portable `.kxprof` CRC-32 Profile Backup (`AuroraProfileBackup`)** — verified settings export/import with automatic secret/PIN stripping.
+- **Structural Bytecode Armor & Automated Compliance:** `ReturnVoidSafety` / `ReturnHookSafety` (eliminating D8 `RETURN_VOID` `VerifyError`s), `AArch64ElfScanner` (`PT_LOAD PF_X` bounded scanning), `AnimalSniffer` API 26 verification, and our daily **3-Tier Downstream Reuse & GPL-3.0 Attribution Watch (`scripts/downstream_reuse_watch.py`)**.
 
-1. **Unified Aurora X0R v5.0 Spatial Glass & 3 Pro Weapons (`shared-ui/`):** All 4 apps share our independently built v5.0 UI engine: `0.25x` AGSL `RuntimeShader` (`AuroraGraphics.java`), API 31+ backdrop blur, inline Dual `When ON / When OFF` cards on every toggle, a universal 3-pill Pro Command Strip (**1-Tap Safe Mode** · **Live Hook Health & CrashGuard** · **Portable `.kxprof` CRC-32 Backup** with strict secret/PIN stripping), unified auto-detecting **222-language (248-locale / 17-RTL)** Patch Settings, and the **Smart Support Center** with linear `O(N)` PII/token scrubbing (`AuroraRedactor.java`).
-2. **Curated Flagship Suites Without Bloat:** Instead of hundreds of fragmented micro-patches, all 5 apps are composed into **`94` Curated Flagship Suites** (`modified_by = 0`, 100% clean-room) — 1-tap `Recommended` selection in Morphe with 100% granular live toggling inside the app and strict `Zero Dead Hub Controls`.
-3. **Zero-R8 Structural Hardening & Bytecode Safety:** `ReturnVoidSafety.kt` and `ReturnHookSafety.kt` prevent D8 register-clobber `VerifyError`s before `RETURN_VOID` hooks; `AArch64ElfScanner.kt` restricts native scanning strictly to `PT_LOAD` (`PF_X`) executable segments; `ExtensionBridgeVerificationTest` validates every Kotlin-to-`.mpe` DEX bridge call; and `AnimalSniffer` enforces Android API 26 compatibility across the compiled `.mpp` bundle.
-4. **Strict Non-Root & Safety Boundaries:** No root (`su`, Magisk, KernelSU, LSPosed/Xposed), no invasive permissions (`SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`), and no Widevine DRM or Play Billing bypasses.
+### 🗺️ Google Maps — `23` Curated Suites (100% Clean-Room Original Research)
+- **5 Exclusive KazeXor Apex Labs:**
+  - **`MapsWindshieldHudProjector`**: Horizontally mirrored true-black `#000000` OLED **`Windshield HUD`** for night driving.
+  - **`MapsCornerAndGForceTelemetryEngine`**: Real-time **G-Force Friction Circle**, lean angle, `0–100 km/h` sprint timer, and **`>= 2.8g` impact Auto-SOS**.
+  - **`MapsRouteStopOptimizerAndCorridorEngine`**: Fully offline **`TSP 2-Opt` 25-stop route optimizer**.
+  - **`MapsGeoFenceAndDestinationWakeAlarmEngine`**: Offline **`Geo-Fence` arrival wake alarm**.
+  - **`MapsGnssSatelliteAndTunnelDeadReckoningEngine`**: Multi-constellation **`GNSS L5` polar skyplot**, spoofing detection, and **tunnel inertial `Dead-Reckoning`**.
+- **Complete Driving Suite:** True-Black `#000000` AMOLED theme, Offline Voice Co-Pilot (TTS + media ducking), Offline OSM/ALPR Speed Camera Radar (`±45°`), Local Places Vault with diacritic-insensitive search, non-root **VIETMAP LIVE** bridge, per-app proxy & full **MicroG-RE** compatibility.
 
-## Architecture & Core Capabilities
+### 💬 Zalo — `20` Curated Suites & `8` Exclusive Offline VN Studios
+- **Offline Financial & Productivity Studios:** **`ZaloVietQrStudio`** (live scannable NAPAS VietQR PNG invoices for 45+ VN banks with CRC-16), **`ZaloBillSplitterStudio`**, and **Inline VN Money Calculator** (`=150k*3+30k`, `=1tr5/4` → 1-tap VietQR card).
+- **Clean-Room Core Engineering:** **`JavaAudioCaptureSession`** (100% pure-Java 1:1 & group call recorder, zero native JNI hooks), **`PrismOpticsRenderer` (`KAZEXOR_PRISM_AGSL`)** Cauchy-dispersion AGSL glass chrome, **Punycode/IDN Anti-Phishing**, **CCCD Anti-Fraud Mosaic & Watermark**, **Local AES-256-GCM `.kxv` Vault + Decoy PIN**, **Zero-Permission 1-Tap Calendar Meeting Extractor**, **Schedule-Linked VIP-Skip Auto-Reply**, **Anti-Recall Vault**, and **MicroG Drive/Maps** bridge.
 
-| Application | Flagship Capabilities | KazeXor Engineering |
-| :--- | :--- | :--- |
-| **All 4 Apps (`shared-ui`)** | **Aurora X0R v5.0 Spatial Glass Hub**, 3 Pro Weapons (**Safe Mode · Hook Health · `.kxprof`**), Dual `When ON / When OFF` cards, 222 languages (248 locales / 17 RTL), `X0R1` Theme Studio, `AuroraRedactor` | Independently built cross-app UI, `0.25x` AGSL + API 31+ Blur, `AuroraSafeMode`, `AuroraHookHealth`, `AuroraProfileBackup`, `AuroraReflectCache`, `AuroraBackGuard`, `AArch64ElfScanner`, and `ReturnVoidSafety` / `ReturnHookSafety`. |
-| **Zalo (`20` suites)** | `20` flagship suites (consolidated from `141`, zero feature loss) + **8 Exclusive Offline VN Studios**: VietQR (45+ VN Banks CRC-16), Group Bill Splitter + VietQR, Zero-Perm Calendar Meeting Extractor, Schedule-Linked VIP-Skip Auto-Reply, Safe Cache Sweeper, Privacy Mosaic & CCCD Stamp, Local AES-256-GCM `.kxv` Vault (Decoy PIN), Work Quiet Schedule & VIP, plus Punycode Anti-Phishing, PrismGlass AGSL & pure-Java call capture | Clean-room architecture on `ZaloFlagshipSuites`, `ZaloPolicyKernel`, `ZaloAckPacketPolicy` & 5-tab `ZaloCommandStudiosDeck`: `ZaloVietQrStudio`, `ZaloBillSplitterStudio`, `ZaloCalendarMeetingExtractor`, `ZaloSmartCacheSweeper`, `ZaloPrivacyMosaicStudio`, `ZaloLocalKxvVault`, `ZaloWorkQuietSchedule`, `PrismOpticsRenderer`, `JavaAudioCaptureSession` (`#6`) & MicroG Drive/Maps (`#27`). |
-| **Google Photos (`19` suites)** | `19` flagship suites (`38` live controls · **`26` Quick Studios**): wait-free `Auto 4K XL` isolated from hardware codecs, clean-room **MicroG-RE MDD Bridge** fixing `0 MB` on-demand AI models (`Portrait Blur`, `Unblur`), 10 GiB 4K cap & smart backup filter, auto-scrub EXIF/GPS clean share, 3-zone SHA-256 + dHash/blur cleaner + API 30+ System Trash, CCCD Privacy Mosaic, PDF Doc Scanner, 8× A/B Loupe, Target-KB Compressor, Takeout EXIF Restorer, GPS Home-Leak Auditor, `.kxv` Vault, Motion/Ultra HDR Lab, orientation lock/grayscale, headphone disconnect auto-pause & 6 Adaptive Vector Icons | Clean-room architecture on `PhotosPatchKernel`, `PhotosDeviceProfileEngine` & `PhotosMicroGMddBridge`: 2016–2099 generation-flag isolation, structural `FLAG_SYSTEM` & alternate-package MDD bridge for non-root MicroG-RE, `PhotosCleanShareProvider`, finite-state SQLite lexical tokenizer `PhotosTimelineSqlRewriter`, structural Media3/ExoPlayer bridge. |
-| **Locket Widget (`18` suites)** | `18` flagship suites (consolidated from `132`, `130` live controls) + **22 creative studios**: Gallery Photo Upload & 1-tap Flash-button swap, Camera Pro (15 GPU filters, 3D LUT `.cube`, Burst Photobooth, Dual-Cam PiP, 35mm Half-Frame, CineStill 800T), HEVC→AVC upload transcoding, offline Wrapped & Ghost Friends Radar, 9:16 Story Card Studio, Home Widget Pro & 35 icons | Clean-room architecture on `LocketFlagshipSuites`, `LocketPolicyKernel`, `LocketGalleryPhotoUploader` & `Wave9HermesRewriter`: single-pass offset-free HBC v96 engine, unified `LocketMediaListenerService`, WCAG-contrast `LocketAccentColorEngine`, TTL-cached `LocketUsernameLookup` & Aurora v5.0 Glass Sheets. |
-| **Netflix (`14` suites)** | `14` flagship suites (consolidated from `71`, `70` live controls): Spatial Glass in-player X0R Toolbox, Widevine-L1-safe MX swipe gestures, A-B loop, 32 scene bookmarks, Child Touch Lock, WCAG custom subtitle backdrop, Cinema Audio DSP & Ear Guard, 120Hz Browse / 60Hz Playback thermal governor, 263 hidden genres, Per-App SOCKS5/HTTP proxy & clean-room W^X `libkxguard.so` | Clean-room architecture on `NetflixFlagshipSuites`, `NetflixPolicyBinder`, clean-room 16 KB BTI/PAC AArch64 `libkxguard.so` (`native/kxguard/`), `kazexor_genre_catalog.json`, cached-reflection `NetflixAutoSkipper`, `NetflixRotationLock` & Aurora v5.0 Fullscreen Glass Hub. |
-| **Google Maps (`23` suites)** | `23` clean-room flagship suites (zero copied code, zero hardcoded obfuscation, `modified_by = 0`, Android 15–18 Beta ready): **5 Exclusive KazeXor Apex Original Labs** (Horizontally Mirrored OLED `Windshield HUD`, Hardware G-Force Friction Circle / Lean-Angle / `0–100` Sprint / `>= 2.8g` Impact Auto-SOS, Offline `TSP 2-Opt` 25-Stop Route Optimizer, Offline `Geo-Fence` Arrival Wake Alarm & Multi-Constellation `GNSS L5` Polar Skyplot + Anti-Spoof + Tunnel `Dead-Reckoning`), plus On-Device Saved Places Vault + Diacritic Search + Local Timeline, Offline OSM/ALPR Speed Camera Radar (`±45°`) + Waze-Style Chime, Minimal `#000000` OLED Driving Power-Saver, Media Strip & System TTS, Per-App HTTP/SOCKS5 Proxy & Region Override, Live GPS HUD + Slope, Fuel/EV Range, Parked-Car Radar, GPX, Biometric Lock, Virtual GPS, Non-Root VIETMAP LIVE & Clone/MicroG/6 Original Vector Icons | Clean-room architecture on `MapsPatchKernel`, `MapsX0RRuntime`, `MapsWindshieldHudProjector`, `MapsCornerAndGForceTelemetryEngine`, `MapsRouteStopOptimizerAndCorridorEngine`, `MapsGeoFenceAndDestinationWakeAlarmEngine`, `MapsGnssSatelliteAndTunnelDeadReckoningEngine`, `MapsLocalPlacesVault`, `MapsSpeedCameraRadar`, `MapsOledPowerSaverActivity`, `MapsFloatingMediaStrip`, `MapsRegionAndProxy` & `MapsAndroid18CompatGuard`. |
+### 🖼️ Google Photos — `19` Curated Suites & `26` Quick Studios
+- **`PhotosMicroGMddBridge` (Original Research):** Structural clean-room MobileDataDownload bridge fixing the **`0 MB` on-demand AI model download failure** (`Portrait Blur`, `Unblur`, etc.) on non-root **MicroG-RE**.
+- **`PhotosDeviceProfileEngine` (`Auto 4K XL`):** Wait-free device profile engine isolating generation flags from `Media3`/`ExoPlayer`/`WorkManager` hardware codecs for crash-free 4K HDR playback.
+- **Local Privacy & Media Labs:** Finite-state lexical SQLite rewriter (`PhotosTimelineSqlRewriter`), lossless ITU-T T.81 JPEG EXIF/GPS scrubber (`PhotosCleanShareProvider`), SHA-256 duplicate + dHash blur cleaner, **GPS Home-Leak Auditor**, **PDF Document Scanner**, **8× A/B Loupe**, **Target-KB Compressor**, **Google Takeout EXIF Restorer**, **CCCD Privacy Mosaic**, and `.kxv` Vault.
 
-## Supported Applications
+### 📸 Locket Widget — `18` Curated Suites · `22` Creative Studios · `130` Live Controls
+- **Single-pass offset-free Hermes `HBC v96` patch engine** + empirical **HEVC → AVC upload transcoding** + **Gallery Still-Photo Upload & 1-tap Flash-button swap**.
+- **22 Original Creative Studios:** 15 Real-Time GPU Filters, **Fujifilm Film Recipe Book (`.kxfilm`)**, **Laplacian Best-Shot Sharpness Ranker**, **Custom `.cube` 3D LUT Studio**, **CineStill 800T Halation**, **0.5x Fisheye/Bokeh/Auto-HDR**, **Dual-Cam PiP (BeReal)**, **35mm Half-Frame Diptych**, **4-Shot Burst Photobooth**, **H.264 Boomerang & Reels**, **9:16 Story Card**, **Doodle/Mosaic/Sticker PNG Cutout**, **Video BGM & Voice FX**, **Offline Wrapped & Ghost Friends Radar**, **Panic Shake-to-Lock (Decoy Calculator)**, and **35-Icon Studio**.
+
+### 🎬 Netflix — `14` Curated Suites & Clean-Room W^X `libkxguard.so`
+- **`libkxguard.so` (`native/kxguard/`) written 100% clean-room:** AArch64 **16 KB page-aligned BTI/PAC** native guard with zero lingering `RWX` pages, zero `And64InlineHook`, and **Widevine L1 preserved**.
+- **Cinema & Language Learning Suite:** Draggable Spatial Glass X0R In-Player Toolbox, Widevine-L1-safe MX swipe gestures, **Precision A-B Dialogue Loop + Anki `.csv` Quote Study Lab**, 32 scene bookmarks, 263 hidden genre codes, thermal refresh governor (`120Hz` browse / `60Hz` playback), **Cinema Audio DSP & Ear Guard**, WCAG AA subtitle backdrop, and **Per-App SOCKS5/HTTP Proxy**.
+
+---
+
+## 📊 Technical Architecture Summary
+
+| Application | Suites | Original KazeXor Engineering Modules |
+| :--- | :---: | :--- |
+| **All 5 Apps (`shared-ui`)** | Core Platform | `AuroraGraphics` (`0.25x` AGSL + API 31+ Blur), `AuroraSafeMode`, `AuroraHookHealth`, `AuroraProfileBackup` (`.kxprof`), `AuroraRedactor`, `ReturnVoidSafety`, `ReturnHookSafety`, `AArch64ElfScanner`, `downstream_reuse_watch.py` |
+| **Google Maps** | `23` suites | `MapsPatchKernel`, `MapsX0RRuntime`, `MapsWindshieldHudProjector`, `MapsCornerAndGForceTelemetryEngine`, `MapsRouteStopOptimizerAndCorridorEngine`, `MapsGeoFenceAndDestinationWakeAlarmEngine`, `MapsGnssSatelliteAndTunnelDeadReckoningEngine`, `MapsSpeedCameraRadar`, `MapsAndroid18CompatGuard` |
+| **Zalo** | `20` suites | `ZaloFlagshipSuites`, `ZaloPolicyKernel`, `ZaloVietQrStudio`, `ZaloBillSplitterStudio`, `ZaloCalendarMeetingExtractor`, `ZaloPrivacyMosaicStudio`, `ZaloLocalKxvVault`, `ZaloWorkQuietSchedule`, `PrismOpticsRenderer`, `JavaAudioCaptureSession` |
+| **Google Photos** | `19` suites | `PhotosPatchKernel`, `PhotosDeviceProfileEngine`, `PhotosMicroGMddBridge`, `PhotosCleanShareProvider`, `PhotosTimelineSqlRewriter`, `26` Quick Studios |
+| **Locket Widget** | `18` suites | `LocketFlagshipSuites`, `LocketPolicyKernel`, `LocketGalleryPhotoUploader`, `Wave9HermesRewriter`, `LocketMediaListenerService`, `LocketAccentColorEngine`, `22` Creative Studios |
+| **Netflix** | `14` suites | `NetflixFlagshipSuites`, `NetflixPolicyBinder`, `native/kxguard/` (`libkxguard.so` 16 KB BTI/PAC), `kazexor_genre_catalog.json`, `NetflixAutoSkipper`, `NetflixRotationLock` |
+
+---
+
+<a id="supported-applications"></a>
+
+## 📱 Supported Applications
 
 The table below reflects the **5 applications** currently distributed in `patches-list.json` and is automatically synced on release. Browse full patch descriptions and options in [`PATCHES.md`](PATCHES.md) or the categorized guide in [`docs/PATCHES.md`](docs/PATCHES.md).
 
@@ -158,50 +235,54 @@ The table below reflects the **5 applications** currently distributed in `patche
 | 5 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 20 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
-## Installation
+---
 
-1. Open **Morphe Manager → Sources → `+`** and add `https://github.com/k4z3x0r/kazexor-patches` (or tap [Add to Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)).
-2. Obtain an unmodified stock APK matching the declared version in [Supported Applications](#supported-applications) (e.g., from Google Play or APKMirror).
-3. Select the app in Morphe Manager, choose your desired patches, tap **Patch**, and install the output APK (no root required). Optional features can be toggled live inside the in-app **Aurora X0R** settings screen.
-4. *(Optional)* Verify release bundle provenance with GitHub CLI:
+<a id="installation"></a>
+
+## 📦 Installation
+
+1. Open **Morphe Manager → Sources → `+`** and add `https://github.com/k4z3x0r/kazexor-patches` (or tap [**Add to Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)).
+2. Obtain an unmodified stock APK/APKM matching the version in [Supported Applications](#supported-applications) (Google Play or APKMirror).
+3. Select the app in Morphe Manager → pick **Recommended** (or customize suites) → tap **Patch** and install (**100% non-root**). All granular switches remain live-toggleable inside the in-app **Aurora X0R** hub.
+4. *(Optional)* Verify release provenance with GitHub CLI:
    ```bash
    gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
    ```
 
-## Release Channels
+## 🧪 Testing, Release Channels & Contributions
 
-- **`main` (Stable):** Production `.mpp` releases published from reviewed `dev -> main` pull requests.
-- **`dev` (Development / Pre-Release):** Active integration branch where all new changes, documentation updates, bug fixes, and pre-release (`v*-dev.N`) builds land first. Unreleased commits on `dev` are **not** included in the latest stable `.mpp` bundle until the `dev -> main` pull request is merged.
+- **Release channels:** **`main`** (official stable `.mpp` releases) and **`dev`** (integration & `v*-dev.N` pre-releases). Target pull requests to `dev` following [`AGENTS.md`](AGENTS.md) and [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+- **Multi-layer verification:** Gradle + JUnit/Robolectric (`./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList`), `AnimalSniffer` API 26, `ExtensionBridgeVerificationTest`, automated static/bytecode/localization/security CI gates in `.github/workflows/ci.yml`, plus physical non-root ARM64 ART checks when stock APKs are available.
+- **Feedback & security:** Open an issue via [GitHub Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) (export redacted logs from **Aurora X0R → Support Center**) or report vulnerabilities privately via [GitHub Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new) ([`.github/SECURITY.md`](.github/SECURITY.md)).
 
-## Development Workflow
+---
 
-All development changes target the **`dev`** branch (or short-lived `feature/*`, `fix/*`, `docs/*` branches merged into `dev`). Direct development commits and force pushes to `main` are prohibited. Pushing changes to `dev` automatically opens or updates a `dev -> main` pull request via `.github/workflows/open_pull_request.yml`. Stable releases are promoted by merging that pull request into `main`, preferentially after a 24–48 hour validation window on `dev` (shorter only for justified urgent bug fixes).
+<a id="license"></a>
 
-## Testing and Compatibility
+## ⚖️ License, Researcher Attribution & Morphe Redistribution Rules (GPL-3.0 §7(b)/(c))
 
-Every change is validated through Gradle compilation, JUnit/Robolectric unit tests (`./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList`), `ExtensionBridgeVerificationTest`, `AnimalSniffer` Android API 26 verification, and automated CI static/security/localization/bytecode gates. When official stock APKs are available locally, patches are additionally validated with Morphe CLI `--validate`, `dexdump -c`, `apksigner`, and physical ARM64 Android 15 ART testing (`scripts/art_verify_gate.py`).
+Copyright © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)). Licensed under the **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) with legally binding **GPL-3.0 §7(b) & §7(c)** additional attribution and branding terms in [`NOTICE`](NOTICE) and the **Morphe File-Level Attribution Standard**.
 
-**Limitations:** Not every app/version/Android-API combination can be hardware-tested on every commit; compatibility tables report declared targets, and unversioned experimental fallbacks may break when upstream apps change obfuscation or server checks. Server-side integrity checks (such as Google OAuth SHA-1 checks) are preserved rather than bypassed.
+**Anyone who uses, forks, ports, extracts code/architectures from, or redistributes `.mpp` / `.mpe` / patched APK artifacts derived from KazeXor Patches MUST comply with all 5 rules:**
 
-## Contributions and Feedback
+1. **Preserve Researcher Identity & Upstream Credit (`GPL-3.0 §5(d), §7(b)`):**
+   Visibly credit **`KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)`** in your `README.md`, `NOTICE`, Morphe source listing, release notes, and in-app *About / Legal* notices. Stripping researcher names or obscuring origin through cosmetic renaming is strictly forbidden.
+2. **Follow the Morphe File-Level `Modified by` Header Standard (`GPL-3.0 §4, §5(a), §7(b)`):**
+   Every source file copied or modified from KazeXor Patches **MUST** retain the original `k4z3x0r` `Copyright` header and place a `Modified by <your-repo-url>` line immediately below it:
+   ```kotlin
+   /*
+    * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+    * Modified by https://github.com/<your-username>/<your-repo>
+    * SPDX-License-Identifier: GPL-3.0-or-later
+    */
+   ```
+3. **Preserve All Legal Records Verbatim (`GPL-3.0 §4, §7(b)`):**
+   Keep [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) intact across all forks and derivative distributions.
+4. **Full Copyleft Source Disclosure (`GPL-3.0 §5(c), §6`):**
+   Every distributed `.mpp`, `.mpe`, or patched APK incorporating KazeXor Patches code **MUST** publish its complete corresponding source code under **GNU GPL-3.0-or-later**. Closed-source forks and commercial binary-only re-packaging are prohibited.
+5. **Respect KazeXor & Morphe Branding (`GPL-3.0 §7(c)`):**
+   Do not use **`KazeXor`**, **`KazeXor Patches`**, **`Aurora X0R`**, or **`Morphe`** as the primary name or branding of forks or derivative works (factual attribution and descriptive *"compatible with Morphe"* references remain permitted).
 
-- **Bug reports & feature requests:** Use the repository [Issue templates](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) or export a redacted diagnostic bundle from the in-app **Aurora X0R → Support Center**.
-- **Security issues:** Report privately via [GitHub Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new) (see [`.github/SECURITY.md`](.github/SECURITY.md)).
-- **Pull requests:** Target `dev` and follow [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md).
-
-## License
-
-Copyright © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)). Licensed under the **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) with additional **GPL-3.0 §7(b) & §7(c)** attribution and branding terms in [`NOTICE`](NOTICE).
-
-If you use, fork, extract code from, or redistribute any part of this repository, you **must**:
-
-1. **Credit the source:** Visibly attribute and link back to **`KazeXor Patches` (`https://github.com/k4z3x0r/kazexor-patches`)** in your `README`, `NOTICE`, distribution/release page, and in-app About/Legal notices (`GPL-3.0 §5(d), §7(b)`).
-2. **Preserve all legal notices & headers:** Keep [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), and every file-level `Copyright` / `SPDX` header intact (`GPL-3.0 §4, §7(b)`).
-3. **Disclose modifications & keep it GPL-3.0:** Clearly mark modified files (`GPL-3.0 §5(a)`) and publish the complete corresponding source code under **GNU GPL-3.0** (`GPL-3.0 §5(c), §6`).
-4. **Respect project branding:** Do not use `KazeXor`, `KazeXor Patches`, `Aurora X0R`, or `Morphe` as the name/branding of forks or derivative works (`GPL-3.0 §7(c)`).
-
-Failure to comply with these terms automatically terminates license rights under **GPL-3.0 §8**.
-
-Upstream ecosystem references, provenance records, and third-party license notices are maintained transparently in [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-Copyright notices, third-party component licenses, and open-source legal records are maintained in [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+> **Enforcement & Automated Monitoring:** Non-compliance **automatically terminates all license rights under GPL-3.0 §8**. Downstream compliance across public Morphe bundles (`780+` bundles) and GitHub forks is monitored daily via [`scripts/downstream_reuse_watch.py`](scripts/downstream_reuse_watch.py) ([`.github/workflows/downstream-reuse-watch.yml`](.github/workflows/downstream-reuse-watch.yml)).
+>
+> Upstream ecosystem references, provenance ledgers, and third-party notices are maintained transparently in [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
