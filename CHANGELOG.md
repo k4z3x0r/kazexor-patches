@@ -1,3 +1,9 @@
+## [1.107.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.3...v1.107.0) (2026-12-11)
+
+### ✨ New Features
+
+* modularize all 5 flagship apps into 225 studio & feature Morphe patches ([3127328](https://github.com/k4z3x0r/kazexor-patches/commit/3127328f7788712cf6d5a9a6ca5bc7839019fbb3))
+
 ## [1.107.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.3...v1.107.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
