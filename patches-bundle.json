@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T23:21:09",
-  "description": "## [1.111.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.110.0...v1.111.0) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** upgrade to 2.2.3 Pure Native, add O(1) RC bridge, Maps AuroraReflectCache & sync 280-patch matrix ([912a569](https://github.com/k4z3x0r/kazexor-patches/commit/912a56952ef1fbf12de33d45f8ab91163c3e642b))\n* **zalo:** add pro call player/notes/groupId, recalled media vault, smart call shield & full encrypted backup ([5f12c70](https://github.com/k4z3x0r/kazexor-patches/commit/5f12c70d9d4b52de0f71733034ef107feec104c8))\n\n### 🐛 Bug Fixes\n\n* **photos:** eliminate all 8.4.0 soft-hook drifts across Media3, BackupQueue, AuraTab & BottomNav ([774da76](https://github.com/k4z3x0r/kazexor-patches/commit/774da762ee8062eb6acbd130ea19ed42c06ddfa7))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.111.0/patches-1.111.0.mpp",
+  "created_at": "2026-12-11T23:36:23",
+  "description": "## [1.111.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.0...v1.111.1-dev.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **locket,maps:** restore Vietnamese i18n CI green and R8-safe Maps gRPC identity ([00d1f68](https://github.com/k4z3x0r/kazexor-patches/commit/00d1f680cbf348e2729dbe016d8cd0298dfafc68))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.111.1-dev.1/patches-1.111.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.111.0"
+  "version": "1.111.1-dev.1"
 }
