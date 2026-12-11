@@ -1,3 +1,9 @@
+## [1.107.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.0...v1.107.1-dev.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **zalo:** fix 16KB MicroG Maps Location crash, add opt-in Full-Bleed Liquid Glass & GPU Video Call Beauty Studio ([d38e3d3](https://github.com/k4z3x0r/kazexor-patches/commit/d38e3d3369486e1f3c7b6382e31666f67f7f4d1f))
+
 ## [1.107.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.3...v1.107.0) (2026-12-11)
 
 ### ✨ New Features
