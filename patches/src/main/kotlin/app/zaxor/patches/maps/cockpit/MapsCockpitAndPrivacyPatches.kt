@@ -769,3 +769,218 @@ val mapsUpdateSpoofTelemetryHygieneSuitePatch = patch(
         markMapsPatched("installerSpoofPatched", "updateBypassPatched", "disableSurveysPatched")
     }
 }
+
+// =========================================================================
+// 5. CLEAN-ROOM UI DECLUTTER, THEME, COMMUNITY ALERTS, CAR HOST & DEEP PRIVACY (11)
+// =========================================================================
+
+@Suppress("unused")
+val mapsNavZoomControlsPatch = patch(
+    name = "Multi-Touch Navigation Zoom Controls (+/-)",
+    description = "Adds a clean-room floating +/- zoom cluster synthesizing smooth two-finger pinch gestures across all Google Maps versions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_DISPLAY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("navZoomControlsPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsDeclutterUiAndDebugExportPatch = patch(
+    name = "Ad, Ask Maps & Sign-In Prompt Declutter + Debug Export",
+    description = "Cleanly hides sponsored ad cards, Ask Maps promo chips, sign-in nags, and redundant account items, plus 1-tap runtime diagnostic snapshot export.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_DISPLAY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("declutterUiPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsAmoledAndMonoPowerThemePatch = patch(
+    name = "AMOLED Black, Light Map & Mono Power-Saving Filter",
+    description = "Applies true-black #000000 AMOLED window contrast, forced light map day mode, or monochrome 2D power-saving OLED dim filter.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_DISPLAY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("amoledThemePatched")
+    }
+}
+
+@Suppress("unused")
+val mapsRectangleShapesPatch = patch(
+    name = "Crisp Rectangular Card Corners",
+    description = "Converts overly rounded material cards and overlays into crisp 3dp rectangular surfaces.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_DISPLAY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("rectangleShapesPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsBluePinReticlePatch = patch(
+    name = "Blue Pin Precision Center Reticle",
+    description = "Displays an optional crisp Blue Pin precision reticle at the center of the map viewport.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_DISPLAY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("bluePinPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsWazeLiveAlertsAndFlockDetourPatch = patch(
+    name = "Waze-Format Live Alerts & Flock Camera Detour",
+    description = "Fetches & parses Waze-compatible live community alerts (police, hazards, jams) and computes corridor detour routes avoiding Flock/ALPR cameras.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_COCKPIT)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("communityAlertsPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsOfflineMapCacheGuardPatch = patch(
+    name = "Offline Map Cache Expiry Guard",
+    description = "Refreshes local offline tile cache timestamps on launch to protect downloaded regions against premature expiry.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_COCKPIT)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("offlineMapGuardPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsAnyCarHostAndEvTelemetryPatch = patch(
+    name = "Any Android Auto / Open Car Host & EV Telemetry",
+    description = "Unlocks Android Auto & open-source Car Host manifest metadata for Clone & non-GMS builds and reads BYD/AAOS EV battery telemetry.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_COCKPIT)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        document("AndroidManifest.xml").use { manifest ->
+            val app = manifest.getElementsByTagName("application").item(0) as? Element
+            if (app != null) {
+                val metas = app.getElementsByTagName("meta-data")
+                var hasCarApp = false
+                for (i in 0 until metas.length) {
+                    val m = metas.item(i) as? Element ?: continue
+                    if (m.getAttribute("android:name") == "com.google.android.gms.car.application") {
+                        hasCarApp = true
+                        break
+                    }
+                }
+                if (!hasCarApp) {
+                    app.appendChild(
+                        manifest.mapsEl(
+                            "meta-data",
+                            "android:name" to "com.google.android.gms.car.application",
+                            "android:resource" to "@xml/automotive_app_desc",
+                        ),
+                    )
+                }
+            }
+        }
+        markMapsPatched("carHostEvPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsThirdPartyAlertBroadcastPatch = patch(
+    name = "Third-Party Speed & Camera Alert Receiver",
+    description = "Registers a clean-room broadcast receiver so external speed-camera and navigation apps can display live alerts inside Maps.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_COCKPIT)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("thirdPartyAlertPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsDeepTelemetryBlockerPatch = patch(
+    name = "Deep Outbound Telemetry & Analytics Blocker",
+    description = "Drops outbound Clearcut, Firebase logging, Crashlytics, and App Measurement requests cleanly at the HTTP connection layer.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_PRIVACY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        MapsPatchKernel.ensureMapsApiIdentityBridged()
+        markMapsPatched("deepTelemetryPatched")
+    }
+}
+
+@Suppress("unused")
+val mapsLocationProviderSwitcherPatch = patch(
+    name = "Hardware GPS-Only / Network Location Switcher",
+    description = "Lets you switch LocationManager between Auto, pure Hardware GPS-only (no Wi-Fi/Cell tracking), and Network-only modes.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_MAPS)
+    category(CATEGORY_PRIVACY)
+    dependsOn(mapsAuroraHubSuitePatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        ensureMapsLifecycleHooked()
+        markMapsPatched("locationProviderPatched")
+    }
+}

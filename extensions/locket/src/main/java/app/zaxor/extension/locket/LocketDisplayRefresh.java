@@ -200,6 +200,28 @@ public final class LocketDisplayRefresh {
         }
     }
 
+    /** Clears FLAG_SECURE while Locket is active when screenshot unblock is enabled and no lock shield holds it. */
+    public static void applyScreenshotPrivacy(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        if (!LocketPatchesSettings.isApplied(LocketPatchFeature.SCREENSHOT_PRIVACY_UNBLOCK)
+                || !LocketPatchesSettings.isActive(LocketPatchFeature.SCREENSHOT_PRIVACY_UNBLOCK)) {
+            return;
+        }
+        if (LocketAppLock.isLocked() || LocketPanicShield.isShieldActive()) {
+            return;
+        }
+        try {
+            Window window = activity.getWindow();
+            if (window != null) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            }
+        } catch (RuntimeException ignored) {
+            // Ignore window teardown races.
+        }
+    }
+
     /** Pause-time fallback for API 26-32 where {@code setRecentsScreenshotEnabled} does not exist. */
     public static void onActivityPaused(Activity activity) {
         if (activity == null || Build.VERSION.SDK_INT >= 33 || LocketResultActivity.isInFlightOrRecentlyCompleted()) {

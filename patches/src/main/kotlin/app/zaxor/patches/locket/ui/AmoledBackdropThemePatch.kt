@@ -90,8 +90,8 @@ internal val amoledBackdropThemePatch = patch {
             ?: "amoled_black"
         applyPatchDefaultInMainApplication(PatchOptionId.BACKDROP_THEME_PRESET, resolved)
 
-        // 1. Short-circuit BackdropColorModule.getBackdropColor when theme is active.
-        val backdropMethod = getBackdropColorFingerprint.method
+        // 1. Short-circuit BackdropColorModule.getBackdropColor when theme is active (RN builds).
+        val backdropMethod = getBackdropColorFingerprint.methodOrNull ?: return@execute
         if (backdropMethod.localRegisterCount() < 1) {
             throw PatchException("BackdropColorModule.getBackdropColor needs >= 1 local register.")
         }

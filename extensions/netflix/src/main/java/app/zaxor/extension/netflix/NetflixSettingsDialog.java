@@ -1515,7 +1515,12 @@ public final class NetflixSettingsDialog {
                     new Runnable() {
                         @Override
                         public void run() {
-                            NetflixSettings.setShowPlayerToolboxPill(!NetflixSettings.isShowPlayerToolboxPill());
+                            boolean next = !NetflixSettings.isShowPlayerToolboxPill();
+                            NetflixSettings.setShowPlayerToolboxPill(next);
+                            if (!next) {
+                                app.zaxor.aurora.AuroraHubRecovery.notifyPillHiddenRecoveryHint(
+                                        activity, NetflixI18n.isVietnamese());
+                            }
                             NetflixPlayerToolbox.refreshActivePlayerUi();
                             rebuild.run();
                         }

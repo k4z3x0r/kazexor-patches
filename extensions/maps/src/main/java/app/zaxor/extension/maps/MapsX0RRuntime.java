@@ -33,6 +33,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+import app.zaxor.aurora.AuroraHubRecovery;
 
 /**
  * 100% clean-room KazeXor Google Maps runtime orchestrator.
@@ -62,6 +63,10 @@ public final class MapsX0RRuntime {
             MapsRegionAndProxy.applyRegionOverride();
             MapsRegionAndProxy.syncJavaProxySelector();
             MapsWindowSecurity.installLifecycle(app);
+            MapsCarHostAndEvBridge.initialize(app);
+            MapsCommunityAlertsAndOfflineEngine.refreshOfflineCacheTimestamps(app);
+            AuroraHubRecovery.registerLauncherShortcut(
+                    app, "zaxor_maps_settings", "Maps X0R", "Cài đặt Maps X0R");
             ZaxorMapsPrefs.recordHit("runtime.app_create");
             app.registerActivityLifecycleCallbacks(new LifecycleCoordinator());
         } catch (Throwable ignored) {}
@@ -119,7 +124,8 @@ public final class MapsX0RRuntime {
 
     /** Bridges LocationManager.getLastKnownLocation(String) for Virtual GPS Shield. */
     public static Location interceptLastKnownLocation(LocationManager lm, String provider) {
-        return MapsVirtualLocation.getLastKnownLocation(lm, provider);
+        String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
+        return MapsVirtualLocation.getLastKnownLocation(lm, resolved);
     }
 
     /** Bridges Intent.putExtra(String, CharSequence/String) to sanitize shared Maps URLs. */
@@ -225,11 +231,8 @@ public final class MapsX0RRuntime {
         try {
             Intent intent = activity.getIntent();
             if (intent == null) return;
-            Uri data = intent.getData();
-            if (data != null
-                    && DEEP_LINK_SCHEME.equalsIgnoreCase(data.getScheme())
-                    && DEEP_LINK_HOST.equalsIgnoreCase(data.getHost())) {
-                intent.setData(null);
+            if (AuroraHubRecovery.consumeOpenHubTrigger(
+                    intent, DEEP_LINK_SCHEME, DEEP_LINK_HOST)) {
                 if (!MapsAppLock.isLockedOrUnauthenticated(activity)) {
                     openSettingsHub(activity);
                 }
@@ -438,6 +441,8 @@ public final class MapsX0RRuntime {
                 MapsWindshieldHudProjector.syncOverlay(activity, MapsLiveHud.getLastLocation());
                 MapsCornerAndGForceTelemetryEngine.onActivityResume(activity);
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityResume(activity);
+                MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
+                MapsThemeAndShapeEngine.apply(activity);
                 attachFloatingPill(activity);
             } catch (Throwable ignored) {}
         }
@@ -460,6 +465,7 @@ public final class MapsX0RRuntime {
                 MapsFloatingMediaStrip.onForegroundPause(activity);
                 MapsCornerAndGForceTelemetryEngine.onActivityPause();
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityPause();
+                MapsViewDeclutterAndZoomEngine.onActivityPause(activity);
             } catch (Throwable ignored) {}
         }
 

@@ -180,6 +180,24 @@ public final class MapsApiIdentityBridge {
         return value;
     }
 
+    /**
+     * Normalizes gRPC {@code Metadata$Key} / generic header entries when {@code key.toString()}
+     * carries {@code x-android-package} or {@code x-android-cert}.
+     */
+    public static Object normalizeGenericHeaderValue(Object key, Object value) {
+        if (key == null || !(value instanceof String)) return value;
+        String k = key.toString().toLowerCase(Locale.ROOT);
+        if (k.contains("x-android-package")) {
+            ZaxorMapsPrefs.recordHit("api_identity.grpc_pkg");
+            return OFFICIAL_PACKAGE;
+        }
+        if (k.contains("x-android-cert")) {
+            ZaxorMapsPrefs.recordHit("api_identity.grpc_cert");
+            return formatCertHeaderLike((String) value);
+        }
+        return value;
+    }
+
     private static String formatCertHeaderLike(String original) {
         if (original == null || original.isEmpty()) return OFFICIAL_SHA1_UPPER;
         boolean hasColon = original.indexOf(':') >= 0;
@@ -214,12 +232,18 @@ public final class MapsApiIdentityBridge {
     /** Static DEX bridge for {@link URLConnection#setRequestProperty(String, String)}. */
     public static void interceptSetRequestProperty(URLConnection conn, String key, String value) {
         if (conn == null) return;
+        if (conn.getURL() != null && MapsDeepPrivacyAndLocationEngine.isBlockedTelemetryUrl(conn.getURL().toString())) {
+            return;
+        }
         conn.setRequestProperty(key, normalizeHeaderValue(key, value));
     }
 
     /** Static DEX bridge for {@link URLConnection#addRequestProperty(String, String)}. */
     public static void interceptAddRequestProperty(URLConnection conn, String key, String value) {
         if (conn == null) return;
+        if (conn.getURL() != null && MapsDeepPrivacyAndLocationEngine.isBlockedTelemetryUrl(conn.getURL().toString())) {
+            return;
+        }
         conn.addRequestProperty(key, normalizeHeaderValue(key, value));
     }
 
@@ -227,6 +251,23 @@ public final class MapsApiIdentityBridge {
     public static String getApiPackageName(Context ctx) {
         ZaxorMapsPrefs.recordHit("api_identity.api_pkg");
         return OFFICIAL_PACKAGE;
+    }
+
+    /**
+     * Scoped Bundle.putString bridge injected only in classes referencing
+     * {@code androidPackageName} or {@code clientPackageName} so MicroG-RE / GmsCore
+     * requests first-party OAuth tokens under {@link #OFFICIAL_PACKAGE}.
+     */
+    public static void interceptAuthBundlePutString(Bundle bundle, String key, String value) {
+        if (bundle == null) return;
+        if ("androidPackageName".equals(key) || "clientPackageName".equals(key)) {
+            if (value != null && !OFFICIAL_PACKAGE.equals(value)) {
+                ZaxorMapsPrefs.recordHit("api_identity.auth_pkg");
+                bundle.putString(key, OFFICIAL_PACKAGE);
+                return;
+            }
+        }
+        bundle.putString(key, value);
     }
 
     // -------------------------------------------------------------------------

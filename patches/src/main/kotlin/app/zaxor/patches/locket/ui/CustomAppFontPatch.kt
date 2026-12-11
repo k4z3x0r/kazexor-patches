@@ -90,7 +90,7 @@ internal val customAppFontPatch = patch {
         applyPatchDefaultInMainApplication(PatchOptionId.CUSTOM_FONT_PRESET, resolvedFont)
         applyPatchDefaultInMainApplication(PatchOptionId.CUSTOM_FONT_WEIGHT_BOLD, (boldWeight ?: false).toString())
 
-        val loader = reactFontLoaderFingerprint.method
+        val loader = reactFontLoaderFingerprint.methodOrNull ?: return@execute
         if (loader.localRegisterCount() < 1) {
             throw PatchException(
                 "${loader.definingClass}->${loader.name} needs >= 1 local register for CustomAppFont hook.",

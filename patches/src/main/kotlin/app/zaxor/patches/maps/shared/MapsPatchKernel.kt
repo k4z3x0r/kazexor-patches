@@ -299,6 +299,9 @@ internal object MapsPatchKernel {
     private val GLOBAL_HEADER_WRITER_NAMES = setOf(
         "addHeader",
         "header",
+        "setHeader",
+        "putHeader",
+        "addRequestHeader",
     )
 
     private val UNSAFE_PKG_SPOOF_CALLEES = setOf(
@@ -791,7 +794,7 @@ internal object MapsPatchKernel {
                 cls.mapsHasStringIgnoreCase("X-Android-Cert")
             val hit = cls.methods.any { m ->
                 m.implementation?.instructions?.any { insn ->
-                    isHeaderWriterInvoke(insn, hasAndroidHeaderConst)
+                    isHeaderWriterInvoke(insn, hasAndroidHeaderConst) || isGrpcMetadataPutInvoke(insn)
                 } == true
             }
             if (hit) candidateTypes += (cls.type to hasAndroidHeaderConst)
@@ -804,7 +807,17 @@ internal object MapsPatchKernel {
                 val insns = mutMethod.implementation?.instructions?.toList() ?: continue
                 for (i in insns.indices.reversed()) {
                     val insn = insns[i]
-                    if (!isHeaderWriterInvoke(insn, hasAndroidHeaderConst)) continue
+                    val isStrHeader = isHeaderWriterInvoke(insn, hasAndroidHeaderConst)
+                    val isGenericHeader = !isStrHeader && (
+                        isGrpcMetadataPutInvoke(insn) ||
+                            (hasAndroidHeaderConst && isGenericHeaderWriterInvoke(insn))
+                        )
+                    if (!isStrHeader && !isGenericHeader) continue
+                    val bridgeCall = if (isStrHeader) {
+                        "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+                    } else {
+                        "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                    }
                     when (insn) {
                         is FiveRegisterInstruction -> {
                             if (insn.registerCount != 3) continue
@@ -814,7 +827,7 @@ internal object MapsPatchKernel {
                             mutMethod.addInstructions(
                                 i,
                                 """
-                                    invoke-static { v$keyReg, v$valReg }, $API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                                    invoke-static { v$keyReg, v$valReg }, $bridgeCall
                                     move-result-object v$valReg
                                 """.trimIndent(),
                             )
@@ -828,7 +841,7 @@ internal object MapsPatchKernel {
                             mutMethod.addInstructions(
                                 i,
                                 """
-                                    invoke-static/range { v$keyReg .. v$valReg }, $API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+                                    invoke-static/range { v$keyReg .. v$valReg }, $bridgeCall
                                     move-result-object v$valReg
                                 """.trimIndent(),
                             )
@@ -839,6 +852,31 @@ internal object MapsPatchKernel {
             }
         }
         return instrumented
+    }
+
+    private fun isGrpcMetadataPutInvoke(insn: Instruction): Boolean {
+        val op = insn.opcode
+        if (op != Opcode.INVOKE_VIRTUAL && op != Opcode.INVOKE_VIRTUAL_RANGE) return false
+        val ref = insn.mapsMethodRef() ?: return false
+        return ref.definingClass == "Lio/grpc/Metadata;" &&
+            ref.parameterTypes.size == 2 &&
+            ref.parameterTypes[0].toString().contains("Metadata") &&
+            ref.parameterTypes[1].toString() == "Ljava/lang/Object;"
+    }
+
+    private fun isGenericHeaderWriterInvoke(insn: Instruction): Boolean {
+        val op = insn.opcode
+        if (op != Opcode.INVOKE_VIRTUAL && op != Opcode.INVOKE_VIRTUAL_RANGE &&
+            op != Opcode.INVOKE_INTERFACE && op != Opcode.INVOKE_INTERFACE_RANGE
+        ) {
+            return false
+        }
+        val ref = insn.mapsMethodRef() ?: return false
+        if (ref.parameterTypes.size != 2) return false
+        val p0 = ref.parameterTypes[0].toString()
+        val p1 = ref.parameterTypes[1].toString()
+        return (p0 == "Ljava/lang/Object;" && p1 == "Ljava/lang/Object;") ||
+            (ref.definingClass.contains("grpc", ignoreCase = true) && p1 == "Ljava/lang/Object;")
     }
 
     private fun isHeaderWriterInvoke(insn: Instruction, allowAnyTwoStringMethod: Boolean): Boolean {
@@ -864,7 +902,10 @@ internal object MapsPatchKernel {
         val candidateTypes = mutableListOf<String>()
         classDefForEach { cls ->
             if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            if (cls.mapsHasStringIgnoreCase("X-Android-Package")) {
+            if (cls.mapsHasStringIgnoreCase("X-Android-Package") ||
+                cls.mapsHasStringIgnoreCase("X-Android-Cert") ||
+                cls.mapsHasStringIgnoreCase("X-Goog-Spatula")
+            ) {
                 candidateTypes += cls.type
             }
         }
@@ -873,10 +914,13 @@ internal object MapsPatchKernel {
             val mutCls = mutableClassDefBy(clsType)
             for (mutMethod in mutCls.methods) {
                 val insns = mutMethod.implementation?.instructions?.toList() ?: continue
-                val mentionsHeader = insns.any { it.mapsStringRef()?.equals("X-Android-Package", ignoreCase = true) == true }
+                val mentionsHeader = insns.any {
+                    val s = it.mapsStringRef() ?: return@any false
+                    s.equals("X-Android-Package", ignoreCase = true) ||
+                        s.equals("X-Android-Cert", ignoreCase = true) ||
+                        s.equals("X-Goog-Spatula", ignoreCase = true)
+                }
                 if (!mentionsHeader) continue
-                val callsLocalApi = insns.any { it.mapsMethodRef()?.name in UNSAFE_PKG_SPOOF_CALLEES }
-                if (callsLocalApi) continue
                 for (i in insns.indices.reversed()) {
                     val insn = insns[i]
                     if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
@@ -885,6 +929,12 @@ internal object MapsPatchKernel {
                         continue
                     }
                     if (!isMapsSubtypeOf(ref.definingClass, "Landroid/content/Context;")) continue
+                    // Skip only if a local PackageManager/storage API is invoked immediately after this getPackageName()
+                    val windowEnd = minOf(insns.size, i + 8)
+                    val feedsLocalApi = (i + 1 until windowEnd).any { idx ->
+                        insns[idx].mapsMethodRef()?.name in UNSAFE_PKG_SPOOF_CALLEES
+                    }
+                    if (feedsLocalApi) continue
                     val replacement = formatStaticReplacement(
                         insn,
                         "$API_IDENTITY_BRIDGE_CLASS->getApiPackageName(Landroid/content/Context;)Ljava/lang/String;",

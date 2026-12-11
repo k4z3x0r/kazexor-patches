@@ -114,8 +114,8 @@ internal val cleanMinimalWidgetPatch = patch {
         )
 
         // Dynamically locate the Locket widget update helper calling renderer->render(..., RemoteViews, I, I)V
-        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V.
-        val mutableMethod = widgetUpdateApplyFingerprint.method
+        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V (when present).
+        val mutableMethod = widgetUpdateApplyFingerprint.methodOrNull ?: return@execute
         val insns = mutableMethod.instructions
         val updateIdx = insns.indexOfFirst { isUpdateAppWidget(it) }
         if (updateIdx <= 0) {

@@ -69,7 +69,7 @@ class PatchNameOriginalityTest {
             assertEquals(emptyMap(), dups, "Duplicate intra-app patch names in $appKey: $dups")
         }
         val totalPatches = perAppNames.values.sumOf { it.size }
-        assertEquals(225, totalPatches, "Expected 225 modular clean-room Studio & Feature patches across the 5-app KazeXor portfolio (Locket 62, Zalo 60, Google Maps 37, Google Photos 36, Netflix 30)")
+        assertEquals(280, totalPatches, "Expected 280 modular clean-room Studio & Feature patches across the 5-app KazeXor portfolio (Locket 65, Zalo 60, Google Maps 48, Google Photos 36, Netflix 71)")
     }
 
     @Test

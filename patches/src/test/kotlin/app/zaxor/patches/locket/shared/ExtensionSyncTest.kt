@@ -40,11 +40,13 @@ import app.zaxor.patches.locket.camera.vietnameseCaptionPresetsPatch
 import app.zaxor.patches.locket.camera.volumeZoomAndTimerPatch
 import app.zaxor.patches.locket.camera.weatherLocationSpooferPatch
 import app.zaxor.patches.locket.camera.zoomTapStopsPatch
+import app.zaxor.patches.locket.gold.unlockLocketGoldPatch
 import app.zaxor.patches.locket.history.customQuickReactionsPatch
 import app.zaxor.patches.locket.history.exactTimestampsPatch
 import app.zaxor.patches.locket.history.fixHistoryReactionsPatch
 import app.zaxor.patches.locket.history.hideHistoryFriendCardPatch
 import app.zaxor.patches.locket.history.iosSmoothHistoryBoostPatch
+import app.zaxor.patches.locket.history.keepDeletedLocketsPatch
 import app.zaxor.patches.locket.history.keepReactionAnimationsPatch
 import app.zaxor.patches.locket.history.monthlyRewind247Patch
 import app.zaxor.patches.locket.history.unlockCatchUpPatch
@@ -53,6 +55,8 @@ import app.zaxor.patches.locket.misc.locketWrappedStatsPatch
 import app.zaxor.patches.locket.misc.remoteConfigExplorerPatch
 import app.zaxor.patches.locket.misc.streakNudgeSilencerPatch
 import app.zaxor.patches.locket.misc.uploadSizeDebugPatch
+import app.zaxor.patches.locket.network.bypassPlayIntegrityPatch
+import app.zaxor.patches.locket.network.bypassSslPinningPatch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.privacy.accountExportAndLinkPatch
 import app.zaxor.patches.locket.privacy.appChatLockPatch
@@ -61,9 +65,12 @@ import app.zaxor.patches.locket.privacy.chatGhostModePatch
 import app.zaxor.patches.locket.privacy.disableTrackingPatch
 import app.zaxor.patches.locket.privacy.friendNotificationMutePatch
 import app.zaxor.patches.locket.privacy.ghostModePatch
+import app.zaxor.patches.locket.privacy.keepUnsentMessagesPatch
 import app.zaxor.patches.locket.privacy.localFriendMutePatch
 import app.zaxor.patches.locket.privacy.notificationPrivacyShieldPatch
 import app.zaxor.patches.locket.privacy.recentsPrivacyShieldPatch
+import app.zaxor.patches.locket.privacy.screenshotPrivacyUnblockPatch
+import app.zaxor.patches.locket.privacy.unsendAnyMessagePatch
 import app.zaxor.patches.locket.privacy.unsendDeletePatch
 import app.zaxor.patches.locket.privacy.usernameInFriendListsPatch
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
@@ -278,6 +285,13 @@ class ExtensionSyncTest {
         offlineCaptionMusicHistoryPatch,
         highContrastCameraHudPatch,
         galleryPhotoUploadPatch,
+        unlockLocketGoldPatch,
+        keepDeletedLocketsPatch,
+        keepUnsentMessagesPatch,
+        unsendAnyMessagePatch,
+        screenshotPrivacyUnblockPatch,
+        bypassPlayIntegrityPatch,
+        bypassSslPinningPatch,
     )
 
     private val optInPatches = setOf(
@@ -345,6 +359,9 @@ class ExtensionSyncTest {
         app.zaxor.patches.locket.locketGoldAmoledBackdropPatch,
         app.zaxor.patches.locket.locketCustomFontStudioPatch,
         app.zaxor.patches.locket.locketRefreshStartTabHapticsPatch,
+        app.zaxor.patches.locket.locketGoldAndUnsendAnytimePatch,
+        app.zaxor.patches.locket.locketAntiDeleteAndScreenshotPatch,
+        app.zaxor.patches.locket.locketPlayIntegrityAndSslBypassPatch,
         appIconStudioPatch,
         customAppNamePatch,
         disablePlayStoreUpdatesPatch,
@@ -359,8 +376,8 @@ class ExtensionSyncTest {
             Constants.CATEGORY_FEED_PRIVACY,
             Constants.CATEGORY_SYSTEM_TOOLS,
         )
-        assertEquals(133, allPatches.size)
-        assertEquals(62, flagshipSuites.size)
+        assertEquals(140, allPatches.size)
+        assertEquals(65, flagshipSuites.size)
         for (patch in flagshipSuites) {
             assertFalse(patch.name.isNullOrBlank(), "Flagship suite name must not be blank.")
             assertFalse(patch.description.isNullOrBlank(), "Flagship suite ${patch.name} missing description.")
@@ -409,7 +426,7 @@ class ExtensionSyncTest {
             }
             .map { it.name to it.readText() }
             .toList()
-        assertEquals(134, patchSources.size, "Expected 134 Kotlin Locket patch files (133 modules + LocketFlagshipSuites.kt).")
+        assertEquals(141, patchSources.size, "Expected 141 Kotlin Locket patch files (140 modules + LocketFlagshipSuites.kt).")
 
         // 1. Parse all enum feature IDs and runtimeConfigKeys from LocketPatchFeature.java.
         val enumEntryRegex = Regex(
@@ -419,7 +436,7 @@ class ExtensionSyncTest {
         val javaFeatureEntries = enumEntryRegex.findAll(featureJava).toList()
         val javaFeatureIds = javaFeatureEntries.map { it.groupValues[1] }.toSet()
         val javaConfigKeys = javaFeatureEntries.mapNotNull { it.groupValues[4].takeIf(String::isNotEmpty) }.toSet()
-        assertEquals(131, javaFeatureIds.size, "Expected 131 feature entries in LocketPatchFeature.java.")
+        assertEquals(138, javaFeatureIds.size, "Expected 138 feature entries in LocketPatchFeature.java.")
 
         // 2. Every PatchFeatureId.* constant matches a LocketPatchFeature.id 1-to-1.
         val kotlinFeatureIds = setOf(
@@ -554,6 +571,13 @@ class ExtensionSyncTest {
             PatchFeatureId.OFFLINE_CAPTION_MUSIC_HISTORY,
             PatchFeatureId.HIGH_CONTRAST_CAMERA_HUD,
             PatchFeatureId.GALLERY_PHOTO_UPLOAD,
+            PatchFeatureId.UNLOCK_LOCKET_GOLD,
+            PatchFeatureId.KEEP_DELETED_LOCKETS,
+            PatchFeatureId.KEEP_UNSENT_MESSAGES,
+            PatchFeatureId.UNSEND_ANY_MESSAGE,
+            PatchFeatureId.SCREENSHOT_PRIVACY_UNBLOCK,
+            PatchFeatureId.BYPASS_PLAY_INTEGRITY,
+            PatchFeatureId.BYPASS_SSL_PINNING,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin PatchFeatureId must match Java LocketPatchFeature 1-to-1.")
 
@@ -565,7 +589,7 @@ class ExtensionSyncTest {
             .findAll(patchSources.joinToString("\n") { it.second })
             .map { it.groupValues[1] }
             .toSet()
-        assertEquals(131, markedConsts.size, "All 131 PatchFeatureId constants must be marked applied by patches.")
+        assertEquals(138, markedConsts.size, "All 138 PatchFeatureId constants must be marked applied by patches.")
 
         // 4. Every configKey used in runtime-guarded Hermes mutations is declared in LocketPatchFeature or LocketPatchOption.
         val optionEntryRegex = Regex(
@@ -883,7 +907,6 @@ class ExtensionSyncTest {
             "video_upload",
             "anti_unsend",
             "screenshot_privacy",
-            "bypass_ssl_pinning",
             "bypass_recaptcha_gates",
             "keep_deleted_moments",
         )

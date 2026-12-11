@@ -100,7 +100,7 @@ internal const val VOLUME_BUTTON_MODULE_CLASS =
 internal const val PREVIEW_VIEW_MANAGER_CLASS =
     "Lcom/margelo/nitro/camera/views/HybridPreviewViewManager;"
 internal const val MAIN_ACTIVITY_CLASS =
-    "Lcom/locket/Locket/MainActivity;"
+    "Lcom/locket/app/MainActivity;"
 internal const val RN_INTENT_MODULE_CLASS =
     "Lcom/facebook/react/modules/intent/IntentModule;"
 
@@ -239,6 +239,13 @@ internal object PatchFeatureId {
     const val OFFLINE_CAPTION_MUSIC_HISTORY = "offline_caption_music_history"
     const val HIGH_CONTRAST_CAMERA_HUD = "high_contrast_camera_hud"
     const val GALLERY_PHOTO_UPLOAD = "gallery_photo_upload"
+    const val UNLOCK_LOCKET_GOLD = "unlock_locket_gold"
+    const val KEEP_DELETED_LOCKETS = "keep_deleted_lockets"
+    const val KEEP_UNSENT_MESSAGES = "keep_unsent_messages"
+    const val UNSEND_ANY_MESSAGE = "unsend_any_message"
+    const val SCREENSHOT_PRIVACY_UNBLOCK = "screenshot_privacy_unblock"
+    const val BYPASS_PLAY_INTEGRITY = "bypass_play_integrity"
+    const val BYPASS_SSL_PINNING = "bypass_ssl_pinning"
 }
 
 /** Option IDs matching `LocketPatchOption.id` in the Java extension (verified 1:1 by `ExtensionSyncTest`). */
@@ -409,28 +416,28 @@ internal object PatchOptionId {
 }
 
 internal val mainApplicationOnCreateFingerprint = Fingerprint(
-    definingClass = "Lcom/locket/Locket/MainApplication;",
+    definingClass = "Lcom/locket/app/LocketApplication;",
     name = "onCreate",
     parameters = emptyList(),
     returnType = "V",
 )
 
 internal val mainActivityOnCreateFingerprint = Fingerprint(
-    definingClass = "Lcom/locket/Locket/MainActivity;",
+    definingClass = MAIN_ACTIVITY_CLASS,
     name = "onCreate",
     parameters = listOf("Landroid/os/Bundle;"),
     returnType = "V",
 )
 
 internal val mainActivityOnResumeFingerprint = Fingerprint(
-    definingClass = "Lcom/locket/Locket/MainActivity;",
+    definingClass = MAIN_ACTIVITY_CLASS,
     name = "onResume",
     parameters = emptyList(),
     returnType = "V",
 )
 
 internal val mainActivityOnNewIntentFingerprint = Fingerprint(
-    definingClass = "Lcom/locket/Locket/MainActivity;",
+    definingClass = MAIN_ACTIVITY_CLASS,
     name = "onNewIntent",
     parameters = listOf("Landroid/content/Intent;"),
     returnType = "V",
@@ -900,8 +907,8 @@ private val hybridPreviewViewInitFingerprint = Fingerprint(
  *    to cropped gallery Moments (never touching Profile Pics, Group Photos, or Rollcall).
  */
 internal fun ensurePhotoPipelineHooked() {
-    // 1. Nitro Image saveToFile
-    val saveMethod = nitroImageSaveToFileFingerprint.method
+    // 1. Nitro Image saveToFile (absent on Native 2.2.3+ Compose builds)
+    val saveMethod = nitroImageSaveToFileFingerprint.methodOrNull ?: return
     if (!AccessFlags.STATIC.isSet(saveMethod.accessFlags)) {
         throw PatchException(
             "Expected static Nitro Image saveToFile method, got ${saveMethod.definingClass}->${saveMethod.name}.",
@@ -997,7 +1004,7 @@ internal fun ensurePhotoPipelineHooked() {
  * while resolving R8-shrunk `PreviewView$ImplementationMode` dynamically.
  */
 internal fun ensureHybridPreviewViewTracked() {
-    val initMethod = hybridPreviewViewInitFingerprint.method
+    val initMethod = hybridPreviewViewInitFingerprint.methodOrNull ?: return
     val alreadyTracked = initMethod.instructions.any { insn ->
         val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
         ref != null && ref.definingClass == LOCKET_CAMERA_PRO_CLASS && ref.name == "onPreviewViewCreated"
@@ -1014,8 +1021,8 @@ internal fun ensureHybridPreviewViewTracked() {
 }
 
 internal fun ensureCompatiblePreviewModeHooked() {
+    val initMethod = hybridPreviewViewInitFingerprint.methodOrNull ?: return
     ensureHybridPreviewViewTracked()
-    val initMethod = hybridPreviewViewInitFingerprint.method
     val alreadyHooked = initMethod.instructions.any { insn ->
         val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
         ref != null && ref.definingClass == LOCKET_PHOTO_PROCESSOR_CLASS && ref.name == "shouldUseCompatiblePreviewMode"

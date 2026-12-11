@@ -126,8 +126,8 @@ internal val widgetControlPatch = patch {
             resolvedStealthOpen.toString(),
         )
 
-        // 1. Resolve AlarmManager & WorkManager helper classes/methods dynamically.
-        val alarmStartMethod = widgetAlarmStartFingerprint.method
+        // 1. Resolve AlarmManager & WorkManager helper classes/methods dynamically (RN builds).
+        val alarmStartMethod = widgetAlarmStartFingerprint.methodOrNull ?: return@execute
         val alarmClassType = widgetAlarmStartFingerprint.classDef.type
         val alarmClass = mutableClassDefBy(alarmClassType)
         val alarmStopMethod = alarmClass.methods.firstOrNull { method ->

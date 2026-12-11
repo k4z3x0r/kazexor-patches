@@ -53,7 +53,7 @@ internal val microphoneTogglePatch = patch {
     execute {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.MICROPHONE_AUDIO)
 
-        videoOutputGetEnableAudioFingerprint.method.apply {
+        videoOutputGetEnableAudioFingerprint.methodOrNull?.apply {
             removeInstructions(0, instructions.count())
             addInstructions(
                 0,
@@ -67,7 +67,8 @@ internal val microphoneTogglePatch = patch {
 
         // Attach the frosted viewfinder drawer & touch interceptor so the mic quick button is available
         // even if Grid / Timer patches are not selected (both helpers are idempotent).
-        ensurePreviewGridDrawableHooked(mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS))
+        runCatching { mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS) }.getOrNull()
+            ?.let { ensurePreviewGridDrawableHooked(it) }
         ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
     }
 }

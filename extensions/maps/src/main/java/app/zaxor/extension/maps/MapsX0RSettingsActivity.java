@@ -275,9 +275,14 @@ public final class MapsX0RSettingsActivity extends Activity {
                 on -> ZaxorMapsPrefs.setMasterPaused(this, on));
         if (ZaxorMapsPrefs.floatingPillPatched()) {
             addBoolToggle(box, t("Nút nổi mở nhanh Maps X0R (Floating Pill)", "Floating Maps X0R Pill"),
-                    t("Hiển thị nút kéo thả góc trên phải để mở Hub mọi lúc", "Draggable corner pill to open this Hub anytime"),
+                    t("Hiển thị nút kéo thả góc trên phải (nếu tắt: nhấn giữ icon Maps ngoài màn hình chính để mở lại)", "Draggable corner pill (if off: long-press Maps launcher icon to reopen)"),
                     ZaxorMapsPrefs.FLOATING_PILL,
-                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_FLOATING_PILL, on));
+                    on -> {
+                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_FLOATING_PILL, on);
+                        if (!on) {
+                            app.zaxor.aurora.AuroraHubRecovery.notifyPillHiddenRecoveryHint(this, isViUi());
+                        }
+                    });
         }
 
         // 2. Live GPS HUD, Elevation/Slope & Fuel Range Studios
@@ -499,6 +504,92 @@ public final class MapsX0RSettingsActivity extends Activity {
                     t("Bảo vệ Maps, lịch sử & địa điểm đã lưu bằng khóa thiết bị", "Protect Maps with device biometric or PIN lock"),
                     ZaxorMapsPrefs.APP_LOCK_ENABLED,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_APP_LOCK_ENABLED, on));
+        }
+        if (ZaxorMapsPrefs.navZoomControlsPatched()) {
+            addBoolToggle(box, t("Nút phóng to/thu nhỏ (+/-) khi dẫn đường", "Navigation Zoom Controls (+/-)"),
+                    t("Hiện cụm nút +/- dùng cử chỉ chạm đa điểm mượt mà mọi phiên bản Maps", "Floating multi-touch +/- zoom cluster safe across all Maps versions"),
+                    ZaxorMapsPrefs.NAV_ZOOM_CONTROLS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_NAV_ZOOM_CONTROLS, on));
+        }
+        if (ZaxorMapsPrefs.declutterUiPatched()) {
+            addBoolToggle(box, t("Ẩn quảng cáo, Ask Maps & thẻ rác", "Hide Ads, Ask Maps & UI Clutter"),
+                    t("Tự động dọn thẻ tài trợ và gợi ý AI thừa trên màn hình bản đồ", "Cleanly hide sponsored cards and Ask Maps promo chips"),
+                    ZaxorMapsPrefs.HIDE_ADS_CLUTTER,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_HIDE_ADS_CLUTTER, on));
+            addBoolToggle(box, t("Ẩn popup nhắc đăng nhập Google", "Hide Sign-in Prompts"),
+                    t("Chặn biểu ngữ gạ đăng nhập & bật dòng thời gian", "Suppress sign-in & timeline onboarding banners"),
+                    ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_HIDE_SIGNIN_PROMPTS, on));
+            addBoolToggle(box, t("Thu gọn menu tài khoản Google", "Trim Account Menu"),
+                    t("Ẩn bớt các mục quản lý tài khoản thừa trong bảng hồ sơ", "Hide redundant Google account management entries"),
+                    ZaxorMapsPrefs.TRIM_ACCOUNT_MENU,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TRIM_ACCOUNT_MENU, on));
+        }
+        if (ZaxorMapsPrefs.amoledThemePatched()) {
+            addBoolToggle(box, t("Giao diện Đen Tuyệt Đối (AMOLED Black)", "AMOLED Black Map Filter"),
+                    t("Ép nền tối sâu #000000 tiết kiệm pin OLED khi chạy đêm", "Force deep #000000 OLED contrast filter on window"),
+                    MapsThemeAndShapeEngine.MODE_AMOLED_BLACK.equals(ZaxorMapsPrefs.MAP_THEME_MODE),
+                    on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
+                            on ? MapsThemeAndShapeEngine.MODE_AMOLED_BLACK : MapsThemeAndShapeEngine.MODE_SYSTEM));
+            addBoolToggle(box, t("Chế độ Tiết Kiệm Pin Tối Giản (2D Đơn Sắc)", "Minimalist Power-Saving Mode (2D Mono)"),
+                    t("Giảm độ bão hòa về đơn sắc & hạ sáng tối đa như Pixel Power-Saving", "Monochrome high-contrast OLED dim mode for maximum battery life"),
+                    MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING.equals(ZaxorMapsPrefs.MAP_THEME_MODE),
+                    on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
+                            on ? MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING : MapsThemeAndShapeEngine.MODE_SYSTEM));
+        }
+        if (ZaxorMapsPrefs.rectangleShapesPatched()) {
+            addBoolToggle(box, t("Thẻ bo góc vuông sắc nét (Rectangle Shapes)", "Crisp Rectangle Card Corners"),
+                    t("Đổi các thẻ bo tròn quá mức thành góc vuông 3dp gọn gàng", "Convert rounded cards into crisp 3dp rectangular corners"),
+                    ZaxorMapsPrefs.RECTANGLE_SHAPES,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_RECTANGLE_SHAPES, on));
+        }
+        if (ZaxorMapsPrefs.bluePinPatched()) {
+            addBoolToggle(box, t("Tâm ghim Xanh Dương (Blue Pin Reticle)", "Blue Pin Center Reticle"),
+                    t("Hiện tâm ngắm ghim xanh dương chính xác ở giữa bản đồ", "Show precision blue pin reticle at screen center"),
+                    ZaxorMapsPrefs.BLUE_PIN_RETICLE,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_BLUE_PIN_RETICLE, on));
+        }
+        if (ZaxorMapsPrefs.communityAlertsPatched()) {
+            addBoolToggle(box, t("Định tuyến né Camera ALPR / Flock", "Avoid Flock / ALPR Cameras"),
+                    t("Tính điểm vòng né hành lang camera giám sát trên tuyến đường", "Compute corridor detour waypoints around ALPR/Flock cameras"),
+                    ZaxorMapsPrefs.AVOID_FLOCK_CAMERAS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AVOID_FLOCK_CAMERAS, on));
+        }
+        if (ZaxorMapsPrefs.offlineMapGuardPatched()) {
+            addBoolToggle(box, t("Gia hạn & bảo vệ Bản đồ Ngoại tuyến", "Better Offline Maps Guard"),
+                    t("Làm mới dấu thời gian cache bản đồ offline tránh bị xóa sớm", "Refresh offline tile cache timestamps to prevent premature expiry"),
+                    ZaxorMapsPrefs.BETTER_OFFLINE_MAPS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_BETTER_OFFLINE_MAPS, on));
+        }
+        if (ZaxorMapsPrefs.carHostEvPatched()) {
+            addBoolToggle(box, t("Mở khóa mọi Android Auto / Car Host", "Unlock Any Android Auto / Car Host"),
+                    t("Cho phép bản Clone & máy không GMS chạy trên mọi đầu Android Auto", "Allow clone & non-GMS builds on any Android Auto / open car host"),
+                    ZaxorMapsPrefs.ANY_ANDROID_AUTO_HOST,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_ANY_ANDROID_AUTO_HOST, on));
+        }
+        if (ZaxorMapsPrefs.thirdPartyAlertPatched()) {
+            addBoolToggle(box, t("Nhận cảnh báo từ app thứ 3 (Broadcast)", "Receive 3rd-Party Alert Broadcasts"),
+                    t("Hiển thị cảnh báo tốc độ/camera gửi từ app dẫn đường ngoài", "Listen for external speed/camera alert intents"),
+                    ZaxorMapsPrefs.THIRD_PARTY_ALERT_BRIDGE,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_THIRD_PARTY_ALERT_BRIDGE, on));
+        }
+        if (ZaxorMapsPrefs.deepTelemetryPatched()) {
+            addBoolToggle(box, t("Chặn mạng Telemetry & Analytics tận gốc", "Deep Telemetry Network Blocker"),
+                    t("Ngắt kết nối Clearcut, Firebase Logging & Crashlytics từ tầng HTTP", "Drop outbound Clearcut, Firebase logging, and analytics requests"),
+                    ZaxorMapsPrefs.REMOVE_TELEMETRY,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_REMOVE_TELEMETRY, on));
+        }
+        if (ZaxorMapsPrefs.locationProviderPatched()) {
+            addBoolToggle(box, t("Chỉ dùng GPS phần cứng (Tắt Fused Network)", "Hardware GPS-Only Location Provider"),
+                    t("Ép LocationManager dùng thuần GPS vệ tinh thay vì quét Wi-Fi/Cell", "Force LocationManager to use pure GPS provider instead of network"),
+                    MapsDeepPrivacyAndLocationEngine.PROVIDER_GPS_ONLY.equals(ZaxorMapsPrefs.LOCATION_PROVIDER_MODE),
+                    on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_LOCATION_PROVIDER_MODE,
+                            on ? MapsDeepPrivacyAndLocationEngine.PROVIDER_GPS_ONLY : MapsDeepPrivacyAndLocationEngine.PROVIDER_AUTO));
+        }
+        if (ZaxorMapsPrefs.declutterUiPatched()) {
+            addActionRow(box, t("Xuất Nhật Ký Chẩn Đoán (Debug Log Export)", "Export Debug Snapshot Log"),
+                    t("Lưu báo cáo runtime ra tệp .txt sạch sẽ", "Save runtime diagnostic snapshot to app files"),
+                    () -> MapsViewDeclutterAndZoomEngine.exportDebugSnapshot(this));
         }
 
         // 4. Language, Backup, Support & Diagnostics

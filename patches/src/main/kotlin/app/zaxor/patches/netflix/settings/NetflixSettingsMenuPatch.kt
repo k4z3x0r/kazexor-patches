@@ -56,7 +56,12 @@ private val settingsLanguageOption = stringOption(
     required = true,
 ) { it in setOf("auto", "vi", "tr", "en") }
 
-internal val netflixSettingsMenuPatch = patch {
+@Suppress("unused")
+val netflixSettingsMenuPatch = patch(
+    name = "Aurora X0R v5.1 Settings Hub",
+    description = "Injects the Aurora X0R v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
+    default = true,
+) {
     compatibleWith(COMPATIBILITY_NETFLIX)
     category(CATEGORY_SETTINGS)
     dependsOn(bypassTamperProtectionPatch)

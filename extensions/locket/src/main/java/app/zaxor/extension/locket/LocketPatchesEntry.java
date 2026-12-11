@@ -18,12 +18,22 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
@@ -153,8 +163,100 @@ public final class LocketPatchesEntry {
         }
         LocketMicrophone.requestIfNeeded(activity);
         LocketGridDrawable.refreshAll();
+        attachFloatingHubPill(activity);
         registerLauncherShortcut(activity);
         handleIntent(activity, activity.getIntent());
+    }
+
+    private static final String FLOATING_PILL_TAG = "zaxor_floating_hub_pill";
+
+    /**
+     * Attaches a compact, draggable "X0R" pill on MainActivity so users on Native 2.2.3+ Compose
+     * builds can open Aurora X0R Settings Hub with 1 tap without hunting for a RN settings row.
+     */
+    private static void attachFloatingHubPill(final Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            try {
+                Window window = activity.getWindow();
+                if (window == null) {
+                    return;
+                }
+                View decor = window.getDecorView();
+                if (!(decor instanceof ViewGroup)) {
+                    return;
+                }
+                ViewGroup root = (ViewGroup) decor;
+                if (root.findViewWithTag(FLOATING_PILL_TAG) != null) {
+                    return;
+                }
+
+                float density = activity.getResources().getDisplayMetrics().density;
+                TextView pill = new TextView(activity);
+                pill.setTag(FLOATING_PILL_TAG);
+                pill.setText("X0R");
+                pill.setTextColor(Color.parseColor("#FFB000"));
+                pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+                pill.setTypeface(Typeface.DEFAULT_BOLD);
+                pill.setGravity(Gravity.CENTER);
+                int padH = Math.round(10f * density);
+                int padV = Math.round(5f * density);
+                pill.setPadding(padH, padV, padH, padV);
+
+                GradientDrawable bg = new GradientDrawable();
+                bg.setColor(Color.parseColor("#CC141416"));
+                bg.setCornerRadius(16f * density);
+                bg.setStroke(Math.max(1, Math.round(1.2f * density)), Color.parseColor("#FFB000"));
+                pill.setBackground(bg);
+                pill.setElevation(8f * density);
+
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                );
+                lp.gravity = Gravity.TOP | Gravity.END;
+                lp.topMargin = Math.round(108f * density);
+                lp.rightMargin = Math.round(14f * density);
+
+                final float[] downPos = new float[4];
+                final boolean[] moved = new boolean[1];
+                final float slop = 8f * density;
+                pill.setOnTouchListener((v, ev) -> {
+                    switch (ev.getActionMasked()) {
+                        case MotionEvent.ACTION_DOWN:
+                            downPos[0] = ev.getRawX();
+                            downPos[1] = ev.getRawY();
+                            downPos[2] = v.getTranslationX();
+                            downPos[3] = v.getTranslationY();
+                            moved[0] = false;
+                            return true;
+                        case MotionEvent.ACTION_MOVE:
+                            float dx = ev.getRawX() - downPos[0];
+                            float dy = ev.getRawY() - downPos[1];
+                            if (Math.abs(dx) > slop || Math.abs(dy) > slop) {
+                                moved[0] = true;
+                            }
+                            if (moved[0]) {
+                                v.setTranslationX(downPos[2] + dx);
+                                v.setTranslationY(downPos[3] + dy);
+                            }
+                            return true;
+                        case MotionEvent.ACTION_UP:
+                            if (!moved[0]) {
+                                show(activity);
+                            }
+                            return true;
+                        default:
+                            return false;
+                    }
+                });
+                root.addView(pill, lp);
+            } catch (Throwable ignored) {
+                // Best-effort overlay pill.
+            }
+        });
     }
 
     /** Applies live window preferences (Keep Screen Awake & Camera Brightness Boost) on MainActivity. */
@@ -190,6 +292,7 @@ public final class LocketPatchesEntry {
                 }
                 LocketDisplayRefresh.applyRefreshRate(activity);
                 LocketDisplayRefresh.applyRecentsPrivacy(activity);
+                LocketDisplayRefresh.applyScreenshotPrivacy(activity);
                 LocketWaveVEngines.applyHighContrastCameraHud(activity);
             } catch (RuntimeException ex) {
                 LocketPatchesLogger.warn("Entry", "Failed to apply window preferences: " + ex.getMessage());
