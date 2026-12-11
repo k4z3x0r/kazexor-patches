@@ -634,6 +634,33 @@ internal fun MutableMethod.guardBooleanReturnEarly(featureId: String, returnValu
     )
 }
 
+/** Guards an object-returning Dalvik method behind `LocketPatchesSettings.isActive(featureId)`, returning a static field or `Collections.emptyList()`. */
+internal fun MutableMethod.guardObjectReturnStaticOrEmptyList(
+    featureId: String,
+    staticFieldDescriptor: String?,
+) {
+    if (localRegisterCount() < 1) {
+        return
+    }
+    val loadExpr = if (staticFieldDescriptor != null) {
+        "sget-object v0, $staticFieldDescriptor"
+    } else {
+        "invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;\nmove-result-object v0"
+    }
+    addInstructions(
+        0,
+        """
+            const-string v0, "$featureId"
+            invoke-static {v0}, $LOCKET_PATCHES_SETTINGS_CLASS->isActive(Ljava/lang/String;)Z
+            move-result v0
+            if-eqz v0, :cond_stock_obj
+            $loadExpr
+            return-object v0
+            :cond_stock_obj
+        """.trimIndent(),
+    )
+}
+
 /** Guards an array-returning Dalvik method to return a zero-length [arrayType] when [featureId] is active. */
 internal fun MutableMethod.guardEmptyArrayReturnEarly(featureId: String, arrayType: String) {
     if (localRegisterCount() < 1) {

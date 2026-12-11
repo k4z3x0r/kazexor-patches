@@ -12,6 +12,7 @@
 package app.zaxor.extension.locket;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Build;
 import android.view.Display;
 import android.view.Window;
@@ -251,6 +252,24 @@ public final class LocketDisplayRefresh {
     public static void onActivityDestroyed(Activity activity) {
         if (activity != null) {
             addedPauseFlagSecure = false;
+        }
+    }
+
+    public static void onCropActivityCreate(Activity activity) {
+        if (activity == null) {
+            return;
+        }
+        boolean hq = (LocketPatchesSettings.isApplied(LocketPatchFeature.NO_CROP_GALLERY_FIT)
+                && LocketPatchesSettings.isActive(LocketPatchFeature.NO_CROP_GALLERY_FIT))
+                || (LocketPatchesSettings.isApplied(LocketPatchFeature.HIGH_QUALITY_MEDIA)
+                && LocketPatchesSettings.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA));
+        if (!hq) {
+            return;
+        }
+        Intent intent = activity.getIntent();
+        if (intent != null) {
+            intent.putExtra("com.yalantis.ucrop.CompressionQuality", 95);
+            intent.putExtra("quality", 95);
         }
     }
 
