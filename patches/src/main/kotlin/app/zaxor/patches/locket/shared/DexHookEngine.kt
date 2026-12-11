@@ -500,8 +500,29 @@ internal fun MutableMethod.indexAfterSuperCall(superMethodName: String): Int {
     return if (superIdx >= 0) superIdx + 1 else 1.coerceAtMost(instructions.size)
 }
 
+private val RN_ONLY_FEATURES_REQUIRING_BUNDLE = setOf(
+    PatchFeatureId.CAMERA_ROLL_HOME_PREVIEW,
+    PatchFeatureId.CAP_CAMERA_PHOTO_RESOLUTION,
+    PatchFeatureId.DEFAULT_BACK_CAMERA,
+    PatchFeatureId.FASTER_PHOTO_FALLBACK,
+    PatchFeatureId.FIX_HISTORY_REACTIONS,
+    PatchFeatureId.FLASHLIST_GALLERY,
+    PatchFeatureId.KEEP_REACTION_ANIMATIONS,
+    PatchFeatureId.NATIVE_UX_POLISH_PACK,
+    PatchFeatureId.PREVENT_DOUBLE_SHUTTER,
+    PatchFeatureId.SMOOTH_CAMERA_RENDER,
+    PatchFeatureId.UNLOCK_QR_CODE,
+    PatchFeatureId.BYPASS_UPDATES,
+    PatchFeatureId.SHOW_EMAIL_LOGIN,
+    PatchFeatureId.BACKGROUND_BLUR,
+    PatchFeatureId.EXACT_TIMESTAMPS,
+)
+
 /** Registers [featureId] as applied in `MainApplication.onCreate` using the unified `markApplied(String)` hook. */
 internal fun markFeatureAppliedInMainApplication(featureId: String) {
+    if (featureId in RN_ONLY_FEATURES_REQUIRING_BUNDLE && !LocketBundleSession.hasBundle()) {
+        return
+    }
     val method = mainApplicationOnCreateFingerprint.method
     if (method.localRegisterCount() < 1) {
         throw PatchException("MainApplication.onCreate has no spare local register for markApplied(\"$featureId\").")
