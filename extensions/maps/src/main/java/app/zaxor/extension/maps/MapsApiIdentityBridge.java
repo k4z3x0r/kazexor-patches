@@ -76,6 +76,9 @@ public final class MapsApiIdentityBridge {
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
     private static volatile byte[][] selfCertDerList = new byte[0][];
+    private static volatile Object grpcPkgKey;
+    private static volatile Object grpcCertKey;
+    private static volatile String runtimePackageName;
 
     private static final Map<MessageDigest, Integer> DIGEST_STATES =
             Collections.synchronizedMap(new WeakHashMap<MessageDigest, Integer>());
@@ -93,6 +96,7 @@ public final class MapsApiIdentityBridge {
         try {
             PackageManager pm = ctx.getPackageManager();
             String pkg = ctx.getPackageName();
+            if (pkg != null && !pkg.isEmpty()) runtimePackageName = pkg;
             if (pm == null || pkg == null || pkg.isEmpty()) return;
             List<byte[]> certs = collectSelfCertDerBytes(pm, pkg);
             if (!certs.isEmpty()) {
@@ -180,12 +184,26 @@ public final class MapsApiIdentityBridge {
         return value;
     }
 
+    public static void registerGrpcKeys(Object pkgKey, Object certKey) {
+        if (pkgKey != null) grpcPkgKey = pkgKey;
+        if (certKey != null) grpcCertKey = certKey;
+        ZaxorMapsPrefs.recordHit("api_identity.grpc_keys_reg");
+    }
+
     /**
-     * Normalizes gRPC {@code Metadata$Key} / generic header entries when {@code key.toString()}
-     * carries {@code x-android-package} or {@code x-android-cert}.
+     * Normalizes gRPC {@code Metadata$Key} / generic header entries by exact registered key
+     * identity (R8-safe even when {@code toString()} is stripped) or string fallback.
      */
     public static Object normalizeGenericHeaderValue(Object key, Object value) {
         if (key == null || !(value instanceof String)) return value;
+        if (key == grpcPkgKey) {
+            ZaxorMapsPrefs.recordHit("api_identity.grpc_pkg");
+            return OFFICIAL_PACKAGE;
+        }
+        if (key == grpcCertKey) {
+            ZaxorMapsPrefs.recordHit("api_identity.grpc_cert");
+            return formatCertHeaderLike((String) value);
+        }
         String k = key.toString().toLowerCase(Locale.ROOT);
         if (k.contains("x-android-package")) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_pkg");
@@ -261,6 +279,20 @@ public final class MapsApiIdentityBridge {
     public static String getOfficialApiCert(String original) {
         ZaxorMapsPrefs.recordHit("api_identity.supplier_cert");
         return formatCertHeaderLike(original);
+    }
+
+    /**
+     * Ensures Manifest API-key lookups always resolve against the running APK's own package
+     * even when {@code X-Android-Package} supplier returns {@link #OFFICIAL_PACKAGE}.
+     */
+    public static android.content.pm.ApplicationInfo getOwnApplicationInfo(
+            PackageManager pm, String pkg, int flags) throws PackageManager.NameNotFoundException {
+        if (pm == null) throw new PackageManager.NameNotFoundException(pkg);
+        if (OFFICIAL_PACKAGE.equals(pkg) && runtimePackageName != null && !OFFICIAL_PACKAGE.equals(runtimePackageName)) {
+            ZaxorMapsPrefs.recordHit("api_identity.apikey_own_pkg");
+            return pm.getApplicationInfo(runtimePackageName, flags);
+        }
+        return pm.getApplicationInfo(pkg, flags);
     }
 
     /**
