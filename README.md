@@ -84,7 +84,7 @@ Khác với các kho tổng hợp rời rạc, **KazeXor Patches** tự nghiên 
 Bảng dưới đây phản ánh **5 ứng dụng** hiện đang được phân phối trong `patches-list.json` và tự động đồng bộ mỗi khi phát hành. Xem danh mục chi tiết từng bản vá tại [`PATCHES.md`](PATCHES.md) hoặc hướng dẫn phân nhóm tại [`docs/PATCHES.md`](docs/PATCHES.md).
 
 <!-- PATCHES_START_VI -->
-> **[v1.106.3-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.106.3-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**94 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
+> **[v1.106.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.106.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**94 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
 
 | # | Ứng dụng | Số bản vá | Phiên bản | Tên gói |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ Rather than mirroring fragmented micro-patches, **KazeXor Patches** invests in o
 The table below reflects the **5 applications** currently distributed in `patches-list.json` and is automatically synced on release. Browse full patch descriptions and options in [`PATCHES.md`](PATCHES.md) or the categorized guide in [`docs/PATCHES.md`](docs/PATCHES.md).
 
 <!-- PATCHES_START -->
-> **[v1.106.3-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.106.3-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**94 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.106.3](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.106.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**94 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
