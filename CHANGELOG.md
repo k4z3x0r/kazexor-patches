@@ -1,3 +1,9 @@
+## [1.109.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.1...v1.109.0-dev.2) (2026-12-11)
+
+### ✨ New Features
+
+* **zalo:** upgrade floating bottom dock to crystal-clear refractive PrismGlass v3 ([a5b3e0d](https://github.com/k4z3x0r/kazexor-patches/commit/a5b3e0dcb1aa8848ba2284b9f612fd3eea9e89ec))
+
 ## [1.109.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.108.0...v1.109.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
