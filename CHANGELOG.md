@@ -1,3 +1,9 @@
+## [1.110.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0...v1.110.0) (2026-12-11)
+
+### ✨ New Features
+
+* **netflix:** expose all 71 Netflix patches individually for Morphe catalog ([438efc8](https://github.com/k4z3x0r/kazexor-patches/commit/438efc89c4bdef1a601eaed31424cacaf45e021f))
+
 ## [1.109.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.108.0...v1.109.0) (2026-12-11)
 
 ### ✨ New Features
