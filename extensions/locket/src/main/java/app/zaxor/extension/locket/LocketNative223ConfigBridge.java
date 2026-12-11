@@ -104,14 +104,17 @@ public final class LocketNative223ConfigBridge {
         // High-Clarity Media & Video CDN
         rules.put("android_upload_thumbnail_image_quality", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "0.92"));
         rules.put("android_upload_thumbnail_image_size", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "2160"));
-        rules.put("android_upload_use_webp_thumbnail", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "false"));
+        rules.put("android_upload_use_webp_thumbnail",
+                new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, LocketPatchFeature.FORCE_JPEG_UPLOADS, "false"));
         rules.put("android_video_player_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_video_cdn_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
         rules.put("android_cdn_in_app_enabled", new StaticRule(LocketPatchFeature.HIGH_QUALITY_MEDIA, "true"));
 
         // Fast-Load History v4, Friends/Profile Cache & Instant Camera
-        rules.put("android_journaling_cached_months", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "60"));
-        rules.put("android_history_v4_paginated", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "true"));
+        rules.put("android_journaling_cached_months",
+                new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, LocketPatchFeature.HISTORY_CACHE_AND_EVENTS, "60"));
+        rules.put("android_history_v4_paginated",
+                new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, LocketPatchFeature.HISTORY_CACHE_AND_EVENTS, "true"));
         rules.put("android_history_manager_v4_page_size", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "60"));
         rules.put("android_history_manager_v4_min_results", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "30"));
         rules.put("android_friends_cache_threshold_ms", new StaticRule(LocketPatchFeature.IOS_SMOOTH_HISTORY_BOOST, "300000"));

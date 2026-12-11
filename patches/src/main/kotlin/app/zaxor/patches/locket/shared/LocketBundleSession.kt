@@ -47,6 +47,10 @@ internal object LocketBundleSession {
     @Synchronized
     fun pendingCount(): Int = queue.size
 
+    fun hasBundle(): Boolean = runCatching {
+        resourceFile("assets/index.android.bundle").exists()
+    }.getOrDefault(false)
+
     @Synchronized
     fun drain(): List<TaggedMutation> {
         val snapshot = queue.toList()
