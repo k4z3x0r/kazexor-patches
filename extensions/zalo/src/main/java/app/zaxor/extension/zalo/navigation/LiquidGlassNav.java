@@ -11,10 +11,18 @@ package app.zaxor.extension.zalo.navigation;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Resources;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -195,6 +203,208 @@ public final class LiquidGlassNav {
     /** Pure luminous silver-white rim stroke colour for Full-Bleed floating capsules (exposed for unit tests). */
     public static int resolveFullBleedRimStroke(boolean dark) {
         return dark ? 0x96FFFFFF : 0xCCFFFFFF;
+    }
+
+    /**
+     * Pure crystal-clear blur radius (dp) for the floating bottom navigation dock so scrolling
+     * avatars and messages stay recognizably crisp and luminous beneath the glass instead of turning muddy.
+     */
+    public static float resolveDockBlurDp(int configuredBlurDp) {
+        if (configuredBlurDp <= 0) return 0f;
+        return Math.min(2.4f, configuredBlurDp * 0.28f);
+    }
+
+    /**
+     * Pure sculpted edge-refraction depth (dp) for the floating bottom dock: bends light smoothly
+     * along the outer sapphire bevel while keeping the central 65% crystal-clear and distortion-free.
+     */
+    public static float resolveDockRefractDp(int configuredRefractDp) {
+        if (configuredRefractDp <= 0) return 0f;
+        return Math.min(13.5f, configuredRefractDp * 0.50f);
+    }
+
+    /**
+     * Pure diamond-prism chromatic dispersion for the floating bottom dock: keeps iridescent edge
+     * glints refined and jewel-like without neon yellow/magenta color smearing over text or icons.
+     */
+    public static float resolveDockDispersion(float configuredDispersion) {
+        if (configuredDispersion <= 0f) return 0f;
+        return Math.min(0.14f, configuredDispersion * 0.26f);
+    }
+
+    /**
+     * Pure crystal-clear tint ARGB for the floating bottom navigation dock: ultra-transparent smoked
+     * obsidian crystal on dark/AMOLED (~8.6% alpha) and crystal-clear ice glass on light (~13.7% alpha).
+     */
+    public static int resolveDockTintArgb(boolean dark, int configuredAlpha) {
+        int clamped = Math.max(0, Math.min(255, configuredAlpha));
+        if (dark) {
+            int alpha = Math.max(0x0C, Math.min(0x20, Math.round(clamped * 0.30f)));
+            return (alpha << 24) | 0x00090D14;
+        }
+        int alpha = Math.max(0x16, Math.min(0x34, Math.round(clamped * 0.36f)));
+        return (alpha << 24) | 0x00FFFFFF;
+    }
+
+    /** Creates the multi-layer diagonal diamond-bevel specular rim drawable for the dock or active droplet. */
+    static Drawable createCrystalRimDrawable(boolean dark, boolean droplet) {
+        return new CrystalGlassRimDrawable(dark, droplet);
+    }
+
+    /**
+     * Zero-allocation-per-frame sculpted crystal bevel foreground:
+     * <ul>
+     *   <li>Light-mode razor-thin cool-slate outer perimeter so crystal glass stays defined over white.</li>
+     *   <li>Diagonal top-left -> bottom-right multi-stop diamond specular bevel rim.</li>
+     *   <li>Feather-light top internal dome gloss crescent + subtle bottom optical bounce.</li>
+     *   <li>Precision inner micro-hairline giving thick beveled sapphire glass depth.</li>
+     * </ul>
+     */
+    private static final class CrystalGlassRimDrawable extends Drawable {
+        private final boolean dark;
+        private final boolean droplet;
+        private final Paint domePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint bouncePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint lightEdgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint outerStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint innerStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF lightEdgeRect = new RectF();
+        private final RectF outerRect = new RectF();
+        private final RectF innerRect = new RectF();
+        private final RectF clipRect = new RectF();
+        private final Path clipPath = new Path();
+        private float strokePx = 3f;
+        private float innerStrokePx = 1.5f;
+        private float lightEdgePx = 1.5f;
+
+        CrystalGlassRimDrawable(boolean dark, boolean droplet) {
+            this.dark = dark;
+            this.droplet = droplet;
+            lightEdgePaint.setStyle(Paint.Style.STROKE);
+            outerStrokePaint.setStyle(Paint.Style.STROKE);
+            innerStrokePaint.setStyle(Paint.Style.STROKE);
+        }
+
+        @Override
+        protected void onBoundsChange(Rect bounds) {
+            super.onBoundsChange(bounds);
+            float w = bounds.width();
+            float h = bounds.height();
+            if (w <= 0f || h <= 0f) return;
+            // Derive pixel stroke proportionally from capsule height (52dp dock or 38dp droplet).
+            float unit = Math.max(1f, h / (droplet ? 38f : 52f));
+            lightEdgePx = Math.max(1f, unit * (droplet ? 0.75f : 0.85f));
+            strokePx = Math.max(1.5f, unit * (droplet ? 1.20f : 1.45f));
+            innerStrokePx = Math.max(0.8f, unit * 0.60f);
+            lightEdgePaint.setStrokeWidth(lightEdgePx);
+            outerStrokePaint.setStrokeWidth(strokePx);
+            innerStrokePaint.setStrokeWidth(innerStrokePx);
+
+            float halfLight = lightEdgePx * 0.5f;
+            lightEdgeRect.set(bounds.left + halfLight, bounds.top + halfLight,
+                bounds.right - halfLight, bounds.bottom - halfLight);
+            float outerInset = dark ? (strokePx * 0.5f) : (lightEdgePx + strokePx * 0.45f);
+            outerRect.set(bounds.left + outerInset, bounds.top + outerInset,
+                bounds.right - outerInset, bounds.bottom - outerInset);
+            float innerInset = outerInset + strokePx * 0.65f + innerStrokePx * 0.65f;
+            innerRect.set(bounds.left + innerInset, bounds.top + innerInset,
+                bounds.right - innerInset, bounds.bottom - innerInset);
+            clipRect.set(bounds.left + outerInset, bounds.top + outerInset,
+                bounds.right - outerInset, bounds.bottom - outerInset);
+            float clipR = Math.max(0f, Math.min(clipRect.width(), clipRect.height()) * 0.5f);
+            clipPath.reset();
+            clipPath.addRoundRect(clipRect, clipR, clipR, Path.Direction.CW);
+
+            if (!dark) {
+                lightEdgePaint.setShader(new LinearGradient(
+                    bounds.left, bounds.top, bounds.right, bounds.bottom,
+                    droplet
+                        ? new int[] { 0x2412243D, 0x1012243D, 0x2812243D }
+                        : new int[] { 0x2A12243D, 0x1212243D, 0x2E12243D },
+                    new float[] { 0f, 0.50f, 1f },
+                    Shader.TileMode.CLAMP));
+            } else {
+                lightEdgePaint.setShader(null);
+            }
+
+            int[] rimColors = dark
+                ? (droplet
+                    ? new int[] { 0xE8FFFFFF, 0x5AD6EEFF, 0x20FFFFFF, 0x4CCCE4FF, 0xA6FFFFFF }
+                    : new int[] { 0xF2FFFFFF, 0x6AD4ECFF, 0x22FFFFFF, 0x52CBE4FF, 0xB8FFFFFF })
+                : (droplet
+                    ? new int[] { 0xF6FFFFFF, 0x7CE0F0FF, 0x3098B8DC, 0x6CE4F2FF, 0xDCFFFFFF }
+                    : new int[] { 0xFAFFFFFF, 0x84DDEEFF, 0x3496B6DA, 0x72E4F2FF, 0xE6FFFFFF });
+            outerStrokePaint.setShader(new LinearGradient(
+                bounds.left, bounds.top, bounds.right, bounds.bottom,
+                rimColors,
+                new float[] { 0f, 0.22f, 0.50f, 0.78f, 1f },
+                Shader.TileMode.CLAMP));
+
+            innerStrokePaint.setShader(new LinearGradient(
+                bounds.left, bounds.top, bounds.left, bounds.bottom,
+                dark ? new int[] { 0x30FFFFFF, 0x05FFFFFF, 0x1CFFFFFF }
+                     : new int[] { 0x52FFFFFF, 0x0CFFFFFF, 0x24FFFFFF },
+                new float[] { 0f, 0.50f, 1f },
+                Shader.TileMode.CLAMP));
+
+            domePaint.setShader(new LinearGradient(
+                bounds.left, bounds.top, bounds.left, bounds.top + h * 0.26f,
+                dark ? new int[] { droplet ? 0x1EFFFFFF : 0x1AFFFFFF, 0x06FFFFFF, 0x00FFFFFF }
+                     : (droplet
+                         ? new int[] { 0x28FFFFFF, 0x10007AFF, 0x00FFFFFF }
+                         : new int[] { 0x26FFFFFF, 0x0AFFFFFF, 0x00FFFFFF }),
+                new float[] { 0f, 0.45f, 1f },
+                Shader.TileMode.CLAMP));
+
+            bouncePaint.setShader(new LinearGradient(
+                bounds.left, bounds.bottom - h * 0.20f, bounds.left, bounds.bottom,
+                dark ? new int[] { 0x00FFFFFF, droplet ? 0x10D0E8FF : 0x14D0E8FF }
+                     : new int[] { 0x00FFFFFF, 0x169CC0EA },
+                null,
+                Shader.TileMode.CLAMP));
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            if (b.width() <= 0 || b.height() <= 0) return;
+            int save = canvas.save();
+            canvas.clipPath(clipPath);
+            canvas.drawRect(clipRect.left, clipRect.top, clipRect.right, clipRect.top + clipRect.height() * 0.26f, domePaint);
+            canvas.drawRect(clipRect.left, clipRect.bottom - clipRect.height() * 0.20f, clipRect.right, clipRect.bottom, bouncePaint);
+            canvas.restoreToCount(save);
+
+            if (!dark) {
+                float lightR = Math.max(0f, Math.min(lightEdgeRect.width(), lightEdgeRect.height()) * 0.5f);
+                canvas.drawRoundRect(lightEdgeRect, lightR, lightR, lightEdgePaint);
+            }
+            float outerR = Math.max(0f, Math.min(outerRect.width(), outerRect.height()) * 0.5f);
+            canvas.drawRoundRect(outerRect, outerR, outerR, outerStrokePaint);
+            float innerR = Math.max(0f, Math.min(innerRect.width(), innerRect.height()) * 0.5f);
+            if (innerRect.width() > 2f && innerRect.height() > 2f) {
+                canvas.drawRoundRect(innerRect, innerR, innerR, innerStrokePaint);
+            }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            domePaint.setAlpha(alpha);
+            bouncePaint.setAlpha(alpha);
+            lightEdgePaint.setAlpha(alpha);
+            outerStrokePaint.setAlpha(alpha);
+            innerStrokePaint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            outerStrokePaint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
     }
 
     /** Registers a floating header/button/strip glass view so live config changes update it in place. */
@@ -478,28 +688,51 @@ public final class LiquidGlassNav {
         applyTint(view, themed, config, dark);
     }
 
-    /** Applies dock-specific styling, including Soft Blur elevated pill polish and Full-Bleed luminous rim. */
-    private static void applyDockLook(LiquidGlassView view, Context themed, GlassConfig config, boolean dark) {
-        applyLook(view, themed, config, dark);
+    /** Applies dock-specific Crystal Prism Glass styling: ultra-clear translucency, refined sapphire lens & diamond bevel rim. */
+    static void applyDockLook(LiquidGlassView view, Context themed, GlassConfig config, boolean dark) {
         boolean softBlur = ChatScreenGlass.isSoftBlurEnabled(themed);
         if (softBlur) {
-            view.setElevation(dark ? 0f : dp(view, LIGHT_ELEVATION_DP));
-            if (!dark && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                view.setOutlineAmbientShadowColor(0x2D19283A);
-                view.setOutlineSpotShadowColor(0x5019283A);
+            applySoftBlurLook(view, themed, config, dark);
+            view.setBlurRadius(dpf(view, Math.max(2.2f, resolveDockBlurDp(config.blurDp) * 1.35f)));
+            int softGlass = resolveDockTintArgb(dark, config.tintAlpha(dark));
+            int softRgb = softGlass & 0x00FFFFFF;
+            view.setTints(softGlass, (FLAT_TINT_ALPHA << 24) | softRgb, dark ? 0x66FFFFFF : 0x3312243D);
+            view.setLensHairline(false);
+            view.setForeground(createCrystalRimDrawable(dark, false));
+            view.setElevation(dp(view, LIGHT_ELEVATION_DP));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                view.setOutlineAmbientShadowColor(dark ? 0x52000000 : 0x18102038);
+                view.setOutlineSpotShadowColor(dark ? 0x76000000 : 0x30102038);
             }
             return;
         }
-        if (isFullBleedEnabled(themed)) {
-            GradientDrawable rim = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                dark ? new int[] { 0x34FFFFFF, 0x04FFFFFF, 0x1EFFFFFF }
-                     : new int[] { 0x6EFFFFFF, 0x10FFFFFF, 0x2EFFFFFF });
-            rim.setCornerRadius(dpf(view, 26f));
-            rim.setStroke(Math.max(1, dp(view, 1)), resolveFullBleedRimStroke(dark));
-            view.setForeground(rim);
-        } else {
-            view.setForeground(null);
+        applyDockPrismLook(view, themed, config, dark);
+    }
+
+    /** Applies full Crystal Prism Glass dock look (also used by Customize dialog live preview). */
+    static void applyDockPrismLook(LiquidGlassView view, Context themed, GlassConfig config, boolean dark) {
+        applyPrismLook(view, themed, config, dark);
+        // Crystal-clear optical mist + refined sapphire edge bend (no neon smear, zero milky wash).
+        view.setBlurRadius(dpf(view, resolveDockBlurDp(config.blurDp)));
+        view.setLens(
+            dpf(view, 13.5f),
+            dpf(view, resolveDockRefractDp(config.refractDp)),
+            1.95f,
+            resolveDockDispersion(config.dispersionValue())
+        );
+        view.setSaturation(148f);
+        view.setSpecular(1.18f);
+        int crystalGlass = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            ? resolveDockTintArgb(dark, config.tintAlpha(dark))
+            : ((FLAT_TINT_ALPHA << 24) | (dark ? 0x0010141C : 0x00FFFFFF));
+        int flatFallback = (FLAT_TINT_ALPHA << 24) | (dark ? 0x0010141C : 0x00FFFFFF);
+        view.setTints(crystalGlass, flatFallback, dark ? 0x7AFFFFFF : 0x3312243D);
+        view.setLensHairline(false);
+        view.setForeground(createCrystalRimDrawable(dark, false));
+        view.setElevation(dp(view, LIGHT_ELEVATION_DP));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            view.setOutlineAmbientShadowColor(dark ? 0x55000000 : 0x18102038);
+            view.setOutlineSpotShadowColor(dark ? 0x78000000 : 0x30102038);
         }
     }
 
@@ -1158,7 +1391,6 @@ public final class LiquidGlassNav {
             boolean dark = ZaloUi.isDarkMode(tab.getContext());
             GlassConfig config = GlassConfig.fromPrefs(context);
             applyDockLook(view, tab.getContext(), config, dark);
-            applyThemeEdge(view, dark);
 
             FrameLayout.LayoutParams glassParams = new FrameLayout.LayoutParams(
                 dockWidth(), barHeight, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
@@ -1272,7 +1504,6 @@ public final class LiquidGlassNav {
             if (glass == null) return;
             boolean dark = ZaloUi.isDarkMode(tab.getContext());
             applyDockLook(glass, tab.getContext(), config, dark);
-            applyThemeEdge(glass, dark);
             if (indicator != null) indicator.applyConfig(config);
             DockGlassStretch.refreshTheme(glass);
         }
