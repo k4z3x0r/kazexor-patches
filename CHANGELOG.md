@@ -1,3 +1,9 @@
+## [1.113.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.112.0...v1.113.0) (2026-12-11)
+
+### ✨ New Features
+
+* **locket:** add 2.2.3 Room anti-delete, GroupDatabase exporter, push auto-save & SquareCrop quality hooks ([77c54a9](https://github.com/k4z3x0r/kazexor-patches/commit/77c54a9be7b838b3ba87d0513e800af5b6d4ac8f))
+
 ## [1.112.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.1-dev.1...v1.112.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
