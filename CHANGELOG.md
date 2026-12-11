@@ -1,3 +1,13 @@
+## [1.112.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.1-dev.1...v1.112.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **locket:** wire android_unsend_message_enabled into Native 2.2.3 RC bridge ([d4044b6](https://github.com/k4z3x0r/kazexor-patches/commit/d4044b695922063802a896bf5fb359257efc20fc))
+
+### 🐛 Bug Fixes
+
+* **locket:** gate 15 dead RN-only Hub switches on 2.2.3 and wire JPEG/History RC flags ([4673423](https://github.com/k4z3x0r/kazexor-patches/commit/4673423f0aeb9d6ccf9dbe0d39494eee47c9ab46))
+
 ## [1.111.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.0...v1.111.1-dev.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
