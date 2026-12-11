@@ -516,4 +516,8 @@ public final class ZaxorSettings {
     public static void attachChatHeads(View root, View anchor) {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CHAT_HEADS);
     }
+
+    public static void attachGoogleMapsMicroG(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_GOOGLE_MAPS_MICROG);
+    }
 }

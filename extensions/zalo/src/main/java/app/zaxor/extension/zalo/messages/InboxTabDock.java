@@ -328,22 +328,35 @@ public final class InboxTabDock extends LiquidGlassView {
         this.liquidEnabled = glassOn;
         this.softBlurEnabled = softBlur;
 
+        boolean fullBleed = glassOn && LiquidGlassNav.isFullBleedEnabled(ctx);
         if (glassOn) {
             setCornerRadius(dpf(ctx, DOCK_CORNER_DP));
             setDynamicBackground(true);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setBackdropBaseColor(dark ? 0xFF172030 : 0xFFEEF5FF);
+                setBackdropBaseColor(dark ? (fullBleed ? 0xFF101319 : 0xFF172030) : 0xFFEEF5FF);
                 LiquidGlassNav.styleSurface(this, ctx, dark, softBlur);
                 setBackground(null);
             } else {
                 LiquidGlassNav.GlassConfig cfg = LiquidGlassNav.GlassConfig.fromPrefs(ctx);
                 setBackground(ChatScreenGlass.createSurfaceDrawable(ctx, dark, softBlur, cfg, DOCK_CORNER_DP, false));
             }
+            if (fullBleed && !softBlur) {
+                GradientDrawable rim = new GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    dark ? new int[] { 0x30FFFFFF, 0x06FFFFFF, 0x1AFFFFFF }
+                         : new int[] { 0x6AFFFFFF, 0x12FFFFFF, 0x2CFFFFFF });
+                rim.setCornerRadius(dpf(ctx, DOCK_CORNER_DP));
+                rim.setStroke(Math.max(1, dp(ctx, 1)), LiquidGlassNav.resolveFullBleedRimStroke(dark));
+                setForeground(rim);
+            } else {
+                setForeground(null);
+            }
         } else {
             setBackdropSource(null);
             setDynamicBackground(false);
             sampling = false;
             setCornerRadius(dpf(ctx, DOCK_CORNER_DP));
+            setForeground(null);
             GradientDrawable flat = new GradientDrawable();
             flat.setColor(ZaloUi.surface(ctx, dark));
             flat.setCornerRadius(dpf(ctx, DOCK_CORNER_DP));
@@ -450,7 +463,7 @@ public final class InboxTabDock extends LiquidGlassView {
         boolean canAdd = tagsEnabled && (customTags == null || customTags.size() < ChatTags.MAX_TAGS);
         addButton.setVisibility(canAdd ? View.VISIBLE : View.GONE);
         addButton.setContentDescription(vietnamese ? "Th\u00eam tab t\u00f9y ch\u1ec9nh" : "Add custom tab");
-        addButton.setTextColor(ZaloUi.accentColor(dark));
+        addButton.setTextColor((fullBleed && dark) ? 0xFFF4F7FC : ZaloUi.accentColor(dark));
 
         boolean keyChanged = nextKey != null && selectedKey != null && !nextKey.equals(selectedKey);
         selectTabView(nextSelected, nextKey, nextAccent);

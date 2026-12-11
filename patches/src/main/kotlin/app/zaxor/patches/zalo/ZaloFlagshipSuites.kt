@@ -442,7 +442,7 @@ val zaloCustomPerContactRingtonesPatch = patch(
 @Suppress("unused")
 val zaloPrismGlassAgslChromePatch = patch(
     name = "PrismGlass AGSL Nav Dock, Chat & Context Menu",
-    description = "Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus.",
+    description = "Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode with live scrolling behind Search, Filter & Dock.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -643,7 +643,7 @@ val zaloCallNetworkHudVolumeBoostPatch = patch(
 @Suppress("unused")
 val zaloVideoCallEnhancementsToastPatch = patch(
     name = "Video Call Rotation, Beauty & Hide Ended Toast",
-    description = "Unlocks smooth landscape video-call rotation & camera beauty controls and silences intrusive Call-Ended toast banners.",
+    description = "Unlocks smooth landscape video-call rotation, adds a clean-room GPU Bilateral Video Call Beauty Studio (6 presets, 5 live sliders, replaces Zalo's blotchy native blur for preview & outgoing video), and silences intrusive Call-Ended toast banners.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -874,7 +874,7 @@ val zaloBackupIntervalUnlimitedMediaAgePatch = patch(
 @Suppress("unused")
 val zaloMicroGMapsLocationBridgePatch = patch(
     name = "MicroG Dynamite Google Maps Location Bridge",
-    description = "Routes Zalo's in-app location sharing map cleanly through leak-safe MicroG Dynamite Google Maps.",
+    description = "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps (with ELF alignment preflight & live X0R Settings toggle).",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

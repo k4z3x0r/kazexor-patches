@@ -358,6 +358,8 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE3_CHAT_HEADS = 1L << 5;
 
+    static final long FEATURE3_GOOGLE_MAPS_MICROG = 1L << 6;
+
     static void attach(View root, View anchor, long feature) {
         attach(root, anchor, feature, 0L, 0L);
     }
@@ -534,6 +536,10 @@ public final class ZaxorSettingsPage {
             RestartPrompt.track(ZaxorPrefs.USE_LEGACY_MINI_CHAT,
                 ZaxorPrefs.rawBool(context, ZaxorPrefs.USE_LEGACY_MINI_CHAT,
                     app.zaxor.extension.zalo.chat.ChatHeadAction.DEFAULT_USE_LEGACY_MINI_CHAT));
+        }
+        if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
+            RestartPrompt.track(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
+                prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true));
         }
         Map<String, Object> restartSnapshot = carriedSnapshot != null ? carriedSnapshot : RestartPrompt.snapshot();
         Dialog page = ZaloUi.page(context, SettingsLabel.current(context), darkMode);
@@ -1514,7 +1520,7 @@ public final class ZaxorSettingsPage {
             String liquidGlassLabel = vietnamese ? "Thanh điều hướng kính lỏng" : "Liquid glass navigation bar";
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
-            View[] screenGlassChildren = { null, null, null, null, null, null };
+            View[] screenGlassChildren = { null, null, null, null, null, null, null };
             boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true);
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
@@ -1538,6 +1544,20 @@ public final class ZaxorSettingsPage {
                 }
             });
             customizeItem[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+
+            String fullBleedLabel = vietnamese ? "Kính lỏng tràn viền nổi (iOS 26)" : "Full-bleed floating glass (iOS 26)";
+            String fullBleedNote = vietnamese
+                ? "Danh sách tin nhắn cuộn xuyên phía sau cả 3 thanh kính nổi (Tìm kiếm, Lọc tin & Dock đáy) kèm viền sáng bạc; tắt để dùng kiểu chuẩn"
+                : "Lets conversations scroll live behind all 3 floating glass capsules (Search, Filter & Bottom Dock) with luminous silver rims";
+            screenGlassChildren[6] = ZaloUi.toggleRow(glassGroup, context, fullBleedLabel, "magic_stick",
+                ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false), darkMode,
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, checked).apply();
+                    liquidGlassChanged[0] = true;
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[6]), fullBleedLabel, fullBleedNote, darkMode);
+            SettingsSearch.tagKeywords(screenGlassChildren[6], "full bleed floating ios 26 liquid glass tran vien noi vien sang bac");
+            screenGlassChildren[6].setVisibility(glassOn ? View.VISIBLE : View.GONE);
 
             String stretchLabel = vietnamese ? "Kính dock co giãn đàn hồi khi chạm" : "Elastic glass stretch on dock touch";
             String stretchNote = vietnamese
@@ -2372,11 +2392,12 @@ public final class ZaxorSettingsPage {
             ZaloUi.addGroup(list, context, vietnamese ? "Cuộc gọi" : "Calls", darkMode);
         }
         if ((features2 & FEATURE2_ENHANCE_VIDEO_CALLS) != 0) {
+            LinearLayout vidCallGroup = ZaloUi.linkedRows(list, context, darkMode);
             String vidCallLabel = vietnamese ? "Nâng cấp gọi video (xoay ngang, làm đẹp & chặn RBT)" : "Enhance video calls (rotation, filter & no RBT)";
             String vidCallNote = vietnamese
                 ? "Mở khóa xoay màn hình và bộ lọc làm đẹp khi gọi video, đồng thời ẩn banner nhạc chờ sau cuộc gọi (cần khởi động lại Zalo)"
                 : "Unlocks video call rotation & beauty filters and suppresses post-call RBT upsell banners (restart required)";
-            View vidCallRow = ZaloUi.toggleRow(list, context, vidCallLabel, "video",
+            View vidCallRow = ZaloUi.toggleRow(vidCallGroup, context, vidCallLabel, "video",
                 prefs.getBoolean(ZaxorPrefs.ENHANCE_VIDEO_CALLS, false), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.ENHANCE_VIDEO_CALLS, checked).apply();
@@ -2384,6 +2405,26 @@ public final class ZaxorSettingsPage {
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(vidCallRow), vidCallLabel, vidCallNote, darkMode);
             SettingsSearch.tagKeywords(vidCallRow, "video call rotation beauty filter rbt banner goi video xoay man hinh lam dep");
+
+            String beautyLabel = vietnamese ? "Studio Làm đẹp Video Call (Mịn da GPU)" : "Video Call Beauty Studio (GPU)";
+            View[] beautyRowRef = { null };
+            Runnable refreshBeautyRow = () -> {
+                if (beautyRowRef[0] != null) {
+                    ZaloUi.setRowNote(
+                        ZaloUi.rowTitle(beautyRowRef[0]),
+                        beautyLabel,
+                        app.zaxor.extension.zalo.call.VideoCallBeautyFilter.formatSummary(context, vietnamese),
+                        darkMode);
+                }
+            };
+            beautyRowRef[0] = ZaloUi.row(context, beautyLabel, ZaloUi.zdsIcon(context, "magic_stick", darkMode),
+                true, darkMode, null);
+            beautyRowRef[0].setOnClickListener(v -> app.zaxor.extension.zalo.call.VideoCallBeautyFilter.showStudioDialog(
+                context, darkMode, vietnamese, refreshBeautyRow));
+            refreshBeautyRow.run();
+            SettingsSearch.tagKeywords(beautyRowRef[0],
+                "video call beauty filter skin smooth bilateral gpu lam dep min da sang da hong hao studio bo loc");
+            vidCallGroup.addView(beautyRowRef[0]);
         }
         if ((features2 & FEATURE2_BOOST_CALL_VOLUME) != 0) {
             String boostLabel = vietnamese ? "Mở khóa tăng âm lượng cuộc gọi" : "Unlock in-call volume boost";
@@ -2421,8 +2462,10 @@ public final class ZaxorSettingsPage {
             ZaloUi.setRowNote(ZaloUi.rowTitle(callBackground), callBackgroundLabel, callBackgroundNote, darkMode);
         }
         if ((features & FEATURE_CALL_RECORDING) != 0) addCallRecordingRows(list, context, prefs, darkMode, vietnamese);
-        if ((features & FEATURE_BACKUP_INTERVAL) != 0 || (features2 & FEATURE2_RESTORE_GOOGLE_DRIVE_BACKUP) != 0) {
-            ZaloUi.addGroup(list, context, vietnamese ? "Sao lưu" : "Backup", darkMode);
+        if ((features & FEATURE_BACKUP_INTERVAL) != 0
+                || (features2 & FEATURE2_RESTORE_GOOGLE_DRIVE_BACKUP) != 0
+                || (features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
+            ZaloUi.addGroup(list, context, vietnamese ? "Sao lưu & Bản đồ" : "Backup & Maps", darkMode);
             if ((features & FEATURE_BACKUP_INTERVAL) != 0) addBackupIntervalRow(list, context, prefs, darkMode, vietnamese);
             if ((features2 & FEATURE2_RESTORE_GOOGLE_DRIVE_BACKUP) != 0) {
                 String driveLabel = vietnamese ? "Khôi phục mục sao lưu Google Drive bị ẩn" : "Restore hidden Google Drive backup UI";
@@ -2434,6 +2477,22 @@ public final class ZaxorSettingsPage {
                     (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.RESTORE_GOOGLE_DRIVE_BACKUP, checked).apply());
                 ZaloUi.setRowNote(ZaloUi.rowTitle(driveRow), driveLabel, driveNote, darkMode);
                 SettingsSearch.tagKeywords(driveRow, "google drive backup restore hidden sao luu khoi phuc");
+            }
+            if ((features3 & FEATURE3_GOOGLE_MAPS_MICROG) != 0) {
+                String mapsLabel = vietnamese
+                    ? "Bản đồ vị trí qua MicroG (chống văng 16KB)"
+                    : "Google Maps via MicroG (16KB crash-safe)";
+                String mapsNote = vietnamese
+                    ? "Tự kiểm tra căn lề 16KB của MicroG trước khi nạp bản đồ để chống văng khi mở Vị trí; tắt để dùng Google Play Services gốc"
+                    : "Preflights MicroG 16KB ELF alignment before loading Maps to prevent Location crashes; disable to use stock Play Services";
+                View mapsRow = ZaloUi.toggleRow(list, context, mapsLabel, "pin",
+                    prefs.getBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, true), darkMode,
+                    (button, checked) -> {
+                        prefs.edit().putBoolean(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, checked).apply();
+                        RestartPrompt.changed(ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG, checked);
+                    });
+                ZaloUi.setRowNote(ZaloUi.rowTitle(mapsRow), mapsLabel, mapsNote, darkMode);
+                SettingsSearch.tagKeywords(mapsRow, "google maps microg location mapbox 16kb crash vi tri ban do gui vi tri");
             }
         }
         // Experimental S3 ZVault removed; replaced by offline Local AES-256 (.kxv) Vault Studio in Command Studios Deck.

@@ -280,7 +280,11 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.RECALLED_MESSAGE_VAULT,
             ZaxorPrefs.RECALLED_MESSAGE_BADGE,
             ZaxorPrefs.RECALLED_MESSAGE_VAULT_LOG,
-            ZaxorPrefs.INLINE_CHAT_CALC
+            ZaxorPrefs.INLINE_CHAT_CALC,
+            ZaxorPrefs.LIQUID_GLASS_FULL_BLEED,
+            ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
+            ZaxorPrefs.VIDEO_BEAUTY_ENABLED,
+            ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -316,7 +320,13 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.AUTO_REPLY_COOLDOWN_MIN,
             ZaxorPrefs.MESSAGE_SHIELD_BLUR_DP,
             ZaxorPrefs.OLED_DIMMER_INTENSITY,
-            ZaxorPrefs.OLED_DIMMER_WARMTH
+            ZaxorPrefs.OLED_DIMMER_WARMTH,
+            ZaxorPrefs.VIDEO_BEAUTY_PRESET,
+            ZaxorPrefs.VIDEO_BEAUTY_SMOOTH,
+            ZaxorPrefs.VIDEO_BEAUTY_BRIGHT,
+            ZaxorPrefs.VIDEO_BEAUTY_ROSY,
+            ZaxorPrefs.VIDEO_BEAUTY_WARMTH,
+            ZaxorPrefs.VIDEO_BEAUTY_CLARITY
         };
         for (String key : intKeys) map.put(key, "i");
 
@@ -605,6 +615,16 @@ public final class SettingsBackup extends Fragment {
         }
         if (ZaxorPrefs.OLED_DIMMER_WARMTH.equals(key)) {
             return Math.max(0, Math.min(60, value));
+        }
+        if (ZaxorPrefs.VIDEO_BEAUTY_PRESET.equals(key)) {
+            return Math.max(-1, Math.min(5, value));
+        }
+        if (ZaxorPrefs.VIDEO_BEAUTY_SMOOTH.equals(key)
+                || ZaxorPrefs.VIDEO_BEAUTY_BRIGHT.equals(key)
+                || ZaxorPrefs.VIDEO_BEAUTY_ROSY.equals(key)
+                || ZaxorPrefs.VIDEO_BEAUTY_WARMTH.equals(key)
+                || ZaxorPrefs.VIDEO_BEAUTY_CLARITY.equals(key)) {
+            return Math.max(0, Math.min(100, value));
         }
         return value;
     }
