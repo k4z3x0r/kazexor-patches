@@ -174,25 +174,41 @@ class NetflixExtensionSyncTest {
 
     private val flagshipSuites = listOf(
         netflixCoreHubSuitePatch,
-        netflixAdFreeHomeSuitePatch,
-        netflixCodecsHdrSuitePatch,
-        netflixSmartSkipBingeSuitePatch,
-        netflixPlayerToolboxSuitePatch,
-        netflixProGesturesZoomSuitePatch,
-        netflixProAudioSuitePatch,
-        netflixSubtitlesLanguageSuitePatch,
-        netflixOledCinemaSuitePatch,
-        netflixHiddenCategoriesSuitePatch,
-        netflixPrivacySecuritySuitePatch,
+        netflixForcedUpdateCacheCleanerPatch,
+        netflixAdFreePauseUmaBlockerPatch,
+        netflixCleanHomeGamesTrailersPatch,
+        netflixNavTabsSmartDownloadsAlertsPatch,
+        netflixAv1HdrDolbyVisionUnlockerPatch,
+        netflixBitrateOfflineDownloadsPatch,
+        netflixBackgroundPipSplitScreenPatch,
+        netflixAutoProfileSkipSplashPatch,
+        netflixSmartSkipStillWatchingPatch,
+        netflixAutoplayPostPlayAdvisoryPatch,
+        netflixWatchTimeBingePacerPatch,
+        netflixPlayerToolboxAbLoopAnkiPatch,
+        netflixPlaybackSpeedHoldSeekPatch,
+        netflixPlayerTimeoutAwakeButtonsPatch,
+        netflixMxGesturesSwipeVolumeSeekPatch,
+        netflixTouchLockZoomRotationPatch,
+        netflixCinemaAudioBoostBalanceEarPatch,
+        netflixPerDeviceAudioNoisyPausePatch,
+        netflixLanguageCatalogRegionLabPatch,
+        netflixSubtitleStyleWcagBoxPatch,
+        netflixOledCinemaNightGrayscalePatch,
+        netflixRefreshThermalFontExitPatch,
+        netflixHiddenGenreCatalogPatch,
+        netflixOfflineWatchlistNotesPatch,
+        netflixBiometricPinLockPatch,
+        netflixZeroTelemetryCleanSharePatch,
         networkProxyPatch,
         customAppNamePatch,
         disablePlayStoreUpdatesPatch,
     )
 
     @Test
-    fun `all 14 Netflix flagship suites and 71 internal modules have valid defaults and target com_netflix_mediaclient`() {
+    fun `all 30 Netflix Studio patches and 71 internal modules have valid defaults and target com_netflix_mediaclient`() {
         assertEquals(71, allPatches.size)
-        assertEquals(14, flagshipSuites.size)
+        assertEquals(30, flagshipSuites.size)
         val names = flagshipSuites.mapNotNull { it.name }
         assertEquals(flagshipSuites.size, names.size)
         assertEquals(flagshipSuites.size, names.toSet().size)

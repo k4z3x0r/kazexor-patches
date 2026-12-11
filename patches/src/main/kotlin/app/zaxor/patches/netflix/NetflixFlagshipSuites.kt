@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/netflix/NetflixFlagshipSuites.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Curated 14-suite Netflix Flagship catalog (consolidated from 71, 0 feature loss)
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Modular 30-patch Netflix Studio & Feature catalog (71 internal modules, 0 feature loss)
 
 package app.zaxor.patches.netflix
 
@@ -89,15 +89,20 @@ import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 
 /**
- * Curated 11 composed Netflix Flagship Suites (plus 3 standalone patches:
- * Per-app SOCKS5 / HTTP proxy, Custom app name, Disable Play Store auto-updates = 14 total).
- * Consolidates all 71 Netflix patches with zero feature loss and zero external name collisions.
+ * Modular 27 composed Netflix Studio & Feature patches (plus 3 standalone patches:
+ * Per-app SOCKS5 / HTTP proxy, Custom app name, Disable Play Store auto-updates = 30 total).
+ * Surfaces every flagship Netflix engine & lab cleanly with 100% coverage of all 71 internal
+ * modules, zero feature loss, Smart Recommended Defaults, and zero external name collisions.
  */
+
+// =========================================================================
+// 1. CORE HUB & MAINTENANCE (2)
+// =========================================================================
 
 @Suppress("unused")
 val netflixCoreHubSuitePatch = patch(
-    name = "Netflix X0R Core & Aurora Hub",
-    description = "[10 Features] • Widevine-L1 Safe Clean-Room Native Launch Guard (libkxguard.so 16 KB BTI/PAC) • Aurora X0R v5.1 Spatial Glass Fullscreen Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In X0R Update Radar • Portable .kxprof Backup • Bypass Forced Update • Symlink-Safe Storage & Artwork Cache Cleaner",
+    name = "Netflix X0R Core & libkxguard.so Native Guard",
+    description = "Widevine-L1 safe clean-room native launch guard (libkxguard.so 16 KB BTI/PAC) + Aurora X0R v5.1 Spatial Glass Hub (222+ langs, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
     default = true,
 ) {
     category(CATEGORY_SETTINGS)
@@ -106,15 +111,32 @@ val netflixCoreHubSuitePatch = patch(
     dependsOn(
         bypassTamperProtectionPatch,
         netflixSettingsMenuPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixForcedUpdateCacheCleanerPatch = patch(
+    name = "Forced-Update Bypass & Artwork Cache Cleaner",
+    description = "Bypasses forced version-upgrade walls on patched builds and adds a symlink-safe storage & artwork cache cleaner.",
+    default = true,
+) {
+    category(CATEGORY_SETTINGS)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         bypassForcedUpdatePatch,
         storageArtworkCleanerPatch,
     )
 }
 
+// =========================================================================
+// 2. AD-FREE & CLEAN HOME FEED (3)
+// =========================================================================
+
 @Suppress("unused")
-val netflixAdFreeHomeSuitePatch = patch(
-    name = "Ad-Free & Clean Home Feed Shield",
-    description = "[10 Features] • Skip Pre/Mid/Post-Roll Video Ads • Hide Pause Ads • Block UMA Promo & Upsell Popups • Declutter Home Feed Rows • Hide Games Rows • Hide Play Store Rating Prompts • Mute Browse & Feed Trailers • Remove Bottom Navigation Tabs • Disable Smart Downloads • Block Promo Notifications & Permission Nags",
+val netflixAdFreePauseUmaBlockerPatch = patch(
+    name = "Ad-Free Video, Pause Ads & UMA Upsell Blocker",
+    description = "Skips pre/mid/post-roll video ad breaks, hides pause-screen advertisements, and blocks intrusive UMA promo & upsell popups.",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -124,41 +146,108 @@ val netflixAdFreeHomeSuitePatch = patch(
         skipAdsPatch,
         hidePauseAdsPatch,
         blockUmaPopupsPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixCleanHomeGamesTrailersPatch = patch(
+    name = "Clean Home Feed, Hide Games & Mute Trailers",
+    description = "Declutters noisy Home feed rows, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts.",
+    default = true,
+) {
+    category(CATEGORY_ADS)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         declutterHomeFeedPatch,
         hideGamesRowsPatch,
-        hideRatingPromptPatch,
         muteFeedTrailersPatch,
+        hideRatingPromptPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixNavTabsSmartDownloadsAlertsPatch = patch(
+    name = "Remove Nav Tabs, Smart Downloads & Promo Alerts",
+    description = "Hides unwanted bottom navigation tabs, stops unrequested Smart Downloads, and blocks promotional push notifications & permission nags.",
+    default = true,
+) {
+    category(CATEGORY_ADS)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         removeNavTabsPatch,
         disableSmartDownloadsPatch,
         blockPromoNotificationsPatch,
     )
 }
 
+// =========================================================================
+// 3. PLAYBACK, CODECS, TOOLBOX, GESTURES, AUDIO & SUBTITLES (16)
+// =========================================================================
+
 @Suppress("unused")
-val netflixCodecsHdrSuitePatch = patch(
-    name = "Cinema Codecs, HDR & Bitrate Suite",
-    description = "[8 Features] • Unlock AV1, HDR10, Dolby Vision & AV1 HDR10+ • Remove Cellular 600 kbps Bitrate Cap • Offline Download & Surround Tweaks • Background Playback • Always-Available Picture-in-Picture • Split-Screen Multi-Window • Auto-Select Profile • Skip Startup Splash & Tudum Sound",
+val netflixAv1HdrDolbyVisionUnlockerPatch = patch(
+    name = "AV1, HDR10 & Dolby Vision Codec Unlocker",
+    description = "Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly on capable Android devices.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(unlockCodecsAndHdrPatch)
+}
+
+@Suppress("unused")
+val netflixBitrateOfflineDownloadsPatch = patch(
+    name = "Uncapped Cellular Bitrate & Offline Download Tweaks",
+    description = "Removes the restrictive 600 kbps cellular bitrate ceiling and unlocks multi-channel surround & offline download improvements.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     extendWith(EXTENSION_FILE)
     dependsOn(
-        unlockCodecsAndHdrPatch,
         removeBitrateCapPatch,
         offlineDownloadTweaksPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixBackgroundPipSplitScreenPatch = patch(
+    name = "Background Playback, Always-PiP & Split-Screen",
+    description = "Enables background audio playback, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         backgroundPlaybackPatch,
         enablePictureInPicturePatch,
         enableSplitScreenPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixAutoProfileSkipSplashPatch = patch(
+    name = "Auto-Select Profile & Skip Startup Splash",
+    description = "Jumps straight into your default Netflix profile on launch and skips the loud startup splash & Tudum animation.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         autoSelectProfilePatch,
         skipStartupSplashPatch,
     )
 }
 
 @Suppress("unused")
-val netflixSmartSkipBingeSuitePatch = patch(
-    name = "Smart Skip, Autoplay & Binge Controls",
-    description = "[8 Features] • Auto-Skip Intros, Recaps & Credits • Control Trailer & Next-Episode Autoplay • Disable Pause Timeout • Disable Post-Play Credit Shrink • Skip 'Are you still watching?' Prompt • Hide Content Advisory & Rating Badge • Local Watch-Time Binge Guard • 7-Day Watch Sparkline & Bedtime Pacer",
+val netflixSmartSkipStillWatchingPatch = patch(
+    name = "Smart Auto-Skip Intros, Recaps & Still-Watching",
+    description = "Automatically skips show intros, recaps, and credits, dismisses 'Are you still watching?' prompts, and disables pause timeout.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -166,19 +255,43 @@ val netflixSmartSkipBingeSuitePatch = patch(
     extendWith(EXTENSION_FILE)
     dependsOn(
         autoSkipPatch,
-        disableAutoplayPatch,
-        disablePauseTimeoutPatch,
-        disablePostPlayShrinkPatch,
         skipStillWatchingPatch,
-        hideContentAdvisoryPatch,
-        watchTimeGuardPatch,
+        disablePauseTimeoutPatch,
     )
 }
 
 @Suppress("unused")
-val netflixPlayerToolboxSuitePatch = patch(
-    name = "Player X0R Toolbox, Speed & Bookmarks",
-    description = "[10 Features] • Draggable Spatial Glass In-Player X0R Quick Toolbox • Precision A-B Dialogue Loop • Language Learning Quote Study Lab (1-Tap -3s @ 0.75x Slow Replay + Anki .csv Export) • Per-Title Player Profile Memory (LRU 200) • 32 Timestamped Scene Bookmarks • Expanded & Persistent Playback Speed • Custom Hold-to-Speedup Rate • Custom Double-Tap Seek Step • Custom Player Controls Auto-Hide Timeout • Keep Screen Awake, Sleep Timer & Hide Player Overlay Buttons",
+val netflixAutoplayPostPlayAdvisoryPatch = patch(
+    name = "Autoplay, Post-Play Credits & Advisory Guard",
+    description = "Controls trailer and next-episode autoplay, stops end-credits from shrinking into tiny post-play boxes, and hides content advisory overlays.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
+        disableAutoplayPatch,
+        disablePostPlayShrinkPatch,
+        hideContentAdvisoryPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixWatchTimeBingePacerPatch = patch(
+    name = "Watch-Time Binge Guard, Sparkline & Bedtime Pacer",
+    description = "Tracks local 7-day viewing sparklines and reminds you with gentle binge-session and bedtime pacer alerts (100% on-device).",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(watchTimeGuardPatch)
+}
+
+@Suppress("unused")
+val netflixPlayerToolboxAbLoopAnkiPatch = patch(
+    name = "Player X0R Toolbox, A-B Dialogue & Anki Quote Lab",
+    description = "Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, and 32 scene bookmarks.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -187,9 +300,35 @@ val netflixPlayerToolboxSuitePatch = patch(
     dependsOn(
         playerABLoopPatch,
         sceneBookmarksPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixPlaybackSpeedHoldSeekPatch = patch(
+    name = "Persistent Playback Speed, Hold-Rate & Seek Steps",
+    description = "Expands and remembers playback speed across episodes, customizes press-and-hold speedup rate, and sets exact double-tap seek intervals.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         expandedPlaybackSpeedPatch,
         customHoldSpeedPatch,
         customSeekStepPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixPlayerTimeoutAwakeButtonsPatch = patch(
+    name = "Player Controls Timeout, Keep Awake & Hide Buttons",
+    description = "Customizes player HUD auto-hide delay, keeps screen awake with end-of-episode sleep timer, and hides cluttered player overlay buttons.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         customControlsTimeoutPatch,
         keepScreenAwakePatch,
         hidePlayerButtonsPatch,
@@ -197,9 +336,9 @@ val netflixPlayerToolboxSuitePatch = patch(
 }
 
 @Suppress("unused")
-val netflixProGesturesZoomSuitePatch = patch(
-    name = "Pro Gestures, Zoom & Touch Lock",
-    description = "[8 Features] • MX-Style Vertical Brightness & Volume Swipe Gestures • Horizontal Swipe-to-Seek Gesture • Volume-Key Long-Press Seek (works under Touch Lock) • 1-Tap Player Child Touch Lock • Default Fill-Screen Video Zoom • Custom Player Orientation Lock • Enforce System Landscape Rotation Lock • Preserve System Screen Brightness",
+val netflixMxGesturesSwipeVolumeSeekPatch = patch(
+    name = "MX Swipe Gestures, Horizontal & Volume-Key Seek",
+    description = "Adds MX-style vertical brightness & volume edge swipes, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock).",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -209,6 +348,19 @@ val netflixProGesturesZoomSuitePatch = patch(
         playerSwipeGesturesPatch,
         horizontalSwipeSeekPatch,
         volumeKeySeekPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixTouchLockZoomRotationPatch = patch(
+    name = "Child Touch Lock, Fill-Screen Zoom & Rotation Lock",
+    description = "1-tap player touch lock, default fill-screen aspect zoom, custom orientation lock, system rotation enforcement, and preserved system brightness.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         playerTouchLockPatch,
         defaultVideoZoomPatch,
         playerOrientationPatch,
@@ -218,9 +370,9 @@ val netflixProGesturesZoomSuitePatch = patch(
 }
 
 @Suppress("unused")
-val netflixProAudioSuitePatch = patch(
-    name = "Pro Audio Boost, Balance & Ear Guard",
-    description = "[5 Features] • Hardware Loudness Enhancer Volume Boost • Left/Right Stereo Channel Balance (-100% to +100%) • Safe Listening Ear Health Guard • Per-Device Audio Profiles (Headphones/Speaker/BT) • Auto-Pause on Headphone Disconnect (Widevine-L1 safe)",
+val netflixCinemaAudioBoostBalanceEarPatch = patch(
+    name = "Cinema Audio Boost, Stereo Balance & Ear Guard",
+    description = "Hardware LoudnessEnhancer dialogue boost, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -230,15 +382,28 @@ val netflixProAudioSuitePatch = patch(
         audioVolumeBoostPatch,
         audioChannelBalancePatch,
         earHealthGuardPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixPerDeviceAudioNoisyPausePatch = patch(
+    name = "Per-Device Audio Profiles & Headphone Auto-Pause",
+    description = "Remembers separate audio DSP profiles for Headphones, Speaker, and Bluetooth, and auto-pauses cleanly on headphone disconnect.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         perDeviceAudioProfilesPatch,
         autoPauseNoisyPatch,
     )
 }
 
 @Suppress("unused")
-val netflixSubtitlesLanguageSuitePatch = patch(
-    name = "Subtitles, Catalog & Language Lab",
-    description = "[4 Features] • Persistent Default Audio & Subtitle Language • Unlock Catalog Languages Across Regions Without VPN • Custom Subtitle Styling • High-Contrast WCAG AA Subtitle Backdrop Enhancer",
+val netflixLanguageCatalogRegionLabPatch = patch(
+    name = "Default Audio/Sub Language & Unlock Catalog Regions",
+    description = "Persists your preferred audio & subtitle languages and unlocks hidden catalog audio/subtitle tracks across regions without a VPN.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -247,15 +412,32 @@ val netflixSubtitlesLanguageSuitePatch = patch(
     dependsOn(
         preferredLanguagePatch,
         unlockCatalogLanguagesPatch,
+    )
+}
+
+@Suppress("unused")
+val netflixSubtitleStyleWcagBoxPatch = patch(
+    name = "Custom Subtitle Styling & WCAG AA Backdrop Box",
+    description = "Customizes subtitle font, size, color, and bottom padding with a high-contrast WCAG AA backdrop box for crisp legibility.",
+    default = true,
+) {
+    category(CATEGORY_PLAYBACK)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         customSubtitleStylePatch,
         highContrastSubtitleBoxPatch,
     )
 }
 
+// =========================================================================
+// 4. OLED CINEMA, 120Hz, HIDDEN GENRES & WATCHLIST (4)
+// =========================================================================
+
 @Suppress("unused")
-val netflixOledCinemaSuitePatch = patch(
-    name = "OLED Cinema, Night Filter & 120Hz",
-    description = "[8 Features] • True-Black #000000 OLED Cinema Theme • Cinema Night Filter, Extra-Dim & OLED Blackout • Grayscale Late-Night Browse Mode • 60/90/120Hz App Refresh Rate Lock • Thermal-Aware Playback Refresh Governor • Custom Browse Card Font Scale • Silence Player Haptics • Double-Back to Exit",
+val netflixOledCinemaNightGrayscalePatch = patch(
+    name = "True-Black OLED Cinema, Night Filter & Grayscale",
+    description = "True-black #000000 OLED theme, warm Cinema Night Filter & extra-dim blackout, plus grayscale late-night browsing mode.",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
@@ -265,6 +447,19 @@ val netflixOledCinemaSuitePatch = patch(
         amoledDarkThemePatch,
         cinemaNightFilterPatch,
         grayscaleBrowseModePatch,
+    )
+}
+
+@Suppress("unused")
+val netflixRefreshThermalFontExitPatch = patch(
+    name = "120Hz Refresh Lock, Thermal Governor & Browse Font",
+    description = "Locks 60/90/120Hz browse smoothness with thermal-aware playback pacing, custom browse font scale, muted haptics, and double-back exit.",
+    default = true,
+) {
+    category(CATEGORY_APPEARANCE)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(
         appRefreshRatePatch,
         thermalPlaybackGovernorPatch,
         customBrowseFontScalePatch,
@@ -274,31 +469,55 @@ val netflixOledCinemaSuitePatch = patch(
 }
 
 @Suppress("unused")
-val netflixHiddenCategoriesSuitePatch = patch(
-    name = "Hidden Categories & Watchlist Studio",
-    description = "[2 Features] • 263 Secret Netflix Genre Codes Browser + Surprise Me Randomizer • Local Offline Watchlist & Episode Notes Vault (TXT/JSON export)",
+val netflixHiddenGenreCatalogPatch = patch(
+    name = "263 Hidden Genre Codes Browser & Surprise Me",
+    description = "Explores all 263 secret Netflix micro-genre category codes offline with instant deep-link launch and a Surprise Me randomizer.",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     extendWith(EXTENSION_FILE)
-    dependsOn(
-        hiddenCategoriesPatch,
-        watchlistNotesPatch,
-    )
+    dependsOn(hiddenCategoriesPatch)
 }
 
 @Suppress("unused")
-val netflixPrivacySecuritySuitePatch = patch(
-    name = "Biometric Lock & Anti-Tracking Shield",
-    description = "[4 Features] • Fail-Closed Biometric & PIN App Lock • Block Telemetry & Analytics • Hide Device Identifiers & VPN Status • Sanitize Sharing Links (strip trkid/shareUuid/vlang)",
+val netflixOfflineWatchlistNotesPatch = patch(
+    name = "Offline Watchlist & Episode Notes Vault",
+    description = "Saves personal watchlists, ratings, and episode notes completely offline with clean TXT/JSON export.",
+    default = true,
+) {
+    category(CATEGORY_APPEARANCE)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(watchlistNotesPatch)
+}
+
+// =========================================================================
+// 5. PRIVACY & SECURITY SHIELDS (2)
+// =========================================================================
+
+@Suppress("unused")
+val netflixBiometricPinLockPatch = patch(
+    name = "Fail-Closed Biometric & PIN App Lock",
+    description = "Secures Netflix profiles and watch history behind fail-closed Android BiometricPrompt and PIN authentication.",
+    default = true,
+) {
+    category(CATEGORY_PRIVACY)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
+    dependsOn(netflixAppLockPatch)
+}
+
+@Suppress("unused")
+val netflixZeroTelemetryCleanSharePatch = patch(
+    name = "Zero-Telemetry, Hide Device IDs & Clean Share Links",
+    description = "Blocks Netflix telemetry beacons, masks device/carrier identifiers & VPN flags, and strips trkid/shareUuid/vlang trackers from shared links.",
     default = true,
 ) {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     extendWith(EXTENSION_FILE)
     dependsOn(
-        netflixAppLockPatch,
         blockTelemetryPatch,
         hideDeviceIdentifiersPatch,
         sanitizeShareLinksPatch,

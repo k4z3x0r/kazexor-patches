@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/LocketFlagshipSuites.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Curated 18-suite Locket Flagship catalog (consolidated from 133, 0 feature loss)
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Modular 62-patch Locket Studio & Feature catalog (133 internal modules, 0 feature loss)
 
 package app.zaxor.patches.locket
 
@@ -150,15 +150,20 @@ import app.zaxor.patches.locket.widget.widgetControlPatch
 import app.zaxor.patches.locket.widget.widgetProAndEncryptedBackupPatch
 
 /**
- * Curated 15 composed Locket Widget Flagship Suites (plus 3 standalone patches:
- * App icon studio (35 icons), Custom app name, Disable Play Store auto-updates = 18 total).
- * Consolidates all 133 Locket patches with zero feature loss and zero external name collisions.
+ * Modular 59 composed Locket Widget Studio & Feature patches (plus 3 standalone patches:
+ * App icon studio (35 icons), Custom app name, Disable Play Store auto-updates = 62 total).
+ * Surfaces every flagship Locket engine & studio cleanly with 100% coverage of all 133 internal
+ * modules, zero feature loss, Smart Recommended Defaults, and zero external name collisions.
  */
+
+// =========================================================================
+// 1. SETTINGS & CORE HUB (4)
+// =========================================================================
 
 @Suppress("unused")
 val locketCoreHubSuitePatch = patch(
     name = "Locket X0R Core & Aurora Hub",
-    description = "[11 Features] • Firebase Release Signature Compatibility • Aurora X0R v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In X0R Update Radar • Portable .kxprof Backup • Live Remote Config Flag Inspector • Native UI Polish & Upload Size HUD • Forced-Update Skip & Always Show Email Sign-In",
+    description = "Firebase Release Signature Compatibility + Aurora X0R v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -166,18 +171,56 @@ val locketCoreHubSuitePatch = patch(
     dependsOn(
         spoofFirebaseCertPatch,
         locketSettingsMenuPatch,
+    )
+}
+
+@Suppress("unused")
+val locketUpdatesEmailLoginPatch = patch(
+    name = "Forced-Update Skip & Email Sign-In",
+    description = "Skips forced version-wall prompts on patched builds and always shows the direct Email sign-in button on login.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SETTINGS)
+    dependsOn(
         bypassForcedUpdatesPatch,
         showEmailLoginPatch,
-        remoteConfigExplorerPatch,
+    )
+}
+
+@Suppress("unused")
+val locketRemoteConfigInspectorPatch = patch(
+    name = "Live Remote Config Flag Explorer",
+    description = "Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket X0R Settings.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SETTINGS)
+    dependsOn(remoteConfigExplorerPatch)
+}
+
+@Suppress("unused")
+val locketNativeUxUploadHudPatch = patch(
+    name = "Native UI Polish & Upload Size HUD",
+    description = "Adds live JPEG/MP4 upload payload size HUD diagnostics and native UX polish toggles (QR tooltips, username suggestions, festive icon).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SETTINGS)
+    dependsOn(
         nativeUxPolishPackPatch,
         uploadSizeDebugPatch,
     )
 }
 
+// =========================================================================
+// 2. PRO CAMERA ENGINE, OPTICAL CONTROLS & STUDIO FX (34)
+// =========================================================================
+
 @Suppress("unused")
-val locketProCameraEngineSuitePatch = patch(
-    name = "Pro Camera Engine & Shutter Lab",
-    description = "[13 Features] • Low-Latency Instant Shutter • 92% High-Clarity JPEG & 1080p Video Capture • Preview Snapshot Fallback • Double-Shutter Debounce • High-Fluidity Camera UI • Configurable Photo Cap • Rear-Lens Default • Unmirrored Selfie • Landscape Viewfinder Rotation • Home Gallery Thumbnail • Silent Shutter • Mechanical Shutter Sounds • Auto-Save Sent Moments",
+val locketInstantShutterEnginePatch = patch(
+    name = "Instant Shutter & Snapshot Fallback",
+    description = "Cuts camera shutter latency, adds fast preview snapshot fallback on slow HAL devices, and prevents accidental double-shutter captures.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -186,23 +229,83 @@ val locketProCameraEngineSuitePatch = patch(
         fasterCameraShutterPatch,
         fasterPhotoFallbackPatch,
         preventDoubleShutterPatch,
+    )
+}
+
+@Suppress("unused")
+val locketSmoothCameraResolutionPatch = patch(
+    name = "Smooth Camera UI & Photo Resolution Cap",
+    description = "Boosts viewfinder UI frame smoothness and lets you cap high-megapixel camera captures for fast, crisp uploads.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         smoothCameraRenderPatch,
         capCameraPhotoResolutionPatch,
+    )
+}
+
+@Suppress("unused")
+val locketHighClarityMediaUploadPatch = patch(
+    name = "High-Clarity Media & 92% JPEG Upload",
+    description = "Upgrades photo resolution, 92% JPEG clarity, 1080p video capture bitrate/duration, and forces clean JPEG encoding.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         highQualityMediaPatch,
         forceJpegUploadsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketCameraFacingUnmirrorPatch = patch(
+    name = "Rear Camera Default & Unmirrored Selfie",
+    description = "Optionally launches directly onto the rear lens and unmirrors front-camera selfies so text reads naturally.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         defaultBackCameraPatch,
         unmirrorSelfiePatch,
+    )
+}
+
+@Suppress("unused")
+val locketViewfinderRotationPreviewPatch = patch(
+    name = "Landscape Viewfinder & Home Gallery Preview",
+    description = "Unlocks smooth landscape camera orientation rotation and shows your latest camera-roll thumbnail directly on the home viewfinder.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         cameraOrientationRotationPatch,
         cameraRollHomePreviewPatch,
+    )
+}
+
+@Suppress("unused")
+val locketShutterAcousticsPatch = patch(
+    name = "Silent Shutter & Mechanical Shutter Sounds",
+    description = "Silences forced OEM shutter sounds or plays crisp mechanical film-camera shutter audio profiles (Leica / Nikon / Polaroid).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         forceSilentShutterPatch,
         mechanicalShutterSoundPatch,
     )
 }
 
 @Suppress("unused")
-val locketOpticalControlsSuitePatch = patch(
-    name = "Optical Pro, Zoom & Hardware Controls",
-    description = "[15 Features] • Always-Visible Zoom Button • Interactive 0.5x–5x Zoom Bar • Optical Zoom Tap Stops • Pro EV Exposure & Focus Ring • Night Low-Light Boost • Camera Brightness Boost • Soft-Box Selfie Screen Flash • Continuous Hold-to-Torch LED • Gallery Still-Photo Upload & Flash-to-Gallery Button Swap • Composition Grid • Virtual Horizon & Sensor HUD • High-Contrast Outdoor HUD • Volume-Key Zoom & 1–60s Self-Timer • Bluetooth/Shake Shutter • On-Viewfinder Video Mic Mute",
+val locketOpticalZoomBarPatch = patch(
+    name = "Interactive 0.5x–5x Zoom Bar & Tap Stops",
+    description = "Keeps the optical zoom pill always visible with hardware-clamped 0.5x–5x tap stops and a smooth interactive zoom picker.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -211,96 +314,308 @@ val locketOpticalControlsSuitePatch = patch(
         alwaysShowZoomButtonPatch,
         interactiveZoomPickerPatch,
         zoomTapStopsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketProExposureNightBoostPatch = patch(
+    name = "Pro Exposure EV, Focus Ring & Night Boost",
+    description = "Adds live viewfinder EV exposure slider, tap focus ring HUD, low-light night boost, smooth autofocus, and optical distortion correction.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         cameraExposureAndFocusPatch,
         nightBoostAndOpticalProPatch,
-        cameraBrightnessBoostPatch,
+    )
+}
+
+@Suppress("unused")
+val locketSelfieFlashBrightnessPatch = patch(
+    name = "Selfie Screen Flash & Viewfinder Brightness",
+    description = "Adds a warm/cool soft-box front screen flash for low-light selfies and automatic viewfinder brightness boost.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         selfieScreenFlashPatch,
+        cameraBrightnessBoostPatch,
+    )
+}
+
+@Suppress("unused")
+val locketTorchAndMicControlPatch = patch(
+    name = "Hold-to-Torch LED & Viewfinder Mic Mute",
+    description = "Enables continuous hold-to-torch LED lighting on the camera icon plus a 1-tap microphone mute toggle during video capture.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         alwaysOnTorchPatch,
-        galleryPhotoUploadPatch,
-        cameraGridOverlayPatch,
-        virtualHorizonAndProHudPatch,
-        highContrastCameraHudPatch,
-        volumeZoomAndTimerPatch,
-        cameraGesturesAndRemotePatch,
         microphoneTogglePatch,
     )
 }
 
 @Suppress("unused")
-val locketFilmLutFxSuitePatch = patch(
-    name = "Analog Film, 3D LUT & Optical FX Studio",
-    description = "[10 Features] • 15 Real-Time GPU iOS/Film Filters • Fujifilm-Style Film Recipe Book (8 Curated Looks + .kxfilm Share Codes) • Laplacian Best-Shot Sharpness Ranker • Live Viewfinder Pro Color Tone & LUT Preview • Custom .cube 3D LUT Cinema Grading • CineStill 800T Halation, Light Leaks & RGB FX • 0.5x Fisheye, Bokeh & Auto-HDR • Pro-Mist Glow & Leica Frames • Retro Film Date Stamp • Real EXIF Camera Metadata & Signature",
+val locketGalleryStillUploadPatch = patch(
+    name = "Gallery Still-Photo Upload & Flash Swap",
+    description = "Uploads existing still photos straight from your gallery with optional Flash-to-Gallery button swap and auto-shutter handoff.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(galleryPhotoUploadPatch)
+}
+
+@Suppress("unused")
+val locketCameraGridHorizonHudPatch = patch(
+    name = "Composition Grid, Horizon & Outdoor HUD",
+    description = "Overlays Rule-of-Thirds / Golden Ratio grids, haptic virtual horizon level, sensor telemetry, and high-contrast outdoor HUD.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
+        cameraGridOverlayPatch,
+        virtualHorizonAndProHudPatch,
+        highContrastCameraHudPatch,
+    )
+}
+
+@Suppress("unused")
+val locketHardwareShutterTimerPatch = patch(
+    name = "Volume-Key Zoom, Self-Timer & Remote Shutter",
+    description = "Binds hardware volume buttons to optical zoom or capture, adds a 1–60s self-timer, Bluetooth headset remote shutter, and shake gestures.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
+        volumeZoomAndTimerPatch,
+        cameraGesturesAndRemotePatch,
+    )
+}
+
+@Suppress("unused")
+val locketLiveFilmFiltersStudioPatch = patch(
+    name = "Real-Time GPU Film Filters & Recipe Book",
+    description = "15 real-time GPU iOS/film viewfinder filters, Fujifilm-style Film Recipe Book (8 curated looks + .kxfilm share codes), Pro-Mist glow, Leica frames, and Laplacian Best-Shot sharpness ranker.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
     dependsOn(
         liveCameraFiltersPatch,
-        proColorToneStudioPatch,
-        customLut3DStudioPatch,
-        cinemaFilmFxPatch,
-        opticalLensFxPatch,
         proCameraStudioPatch,
+    )
+}
+
+@Suppress("unused")
+val locketProColorToneLabPatch = patch(
+    name = "Live Viewfinder Pro Color Tone Lab",
+    description = "Adjusts color temperature, contrast, saturation, film fade, and live LUT preview directly on the Locket camera pipeline.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(proColorToneStudioPatch)
+}
+
+@Suppress("unused")
+val locketCustomLut3DGradingPatch = patch(
+    name = "Custom .cube 3D LUT Cinema Grading",
+    description = "Imports and renders standard .cube 3D LUT cinema color grading files with adjustable intensity in real time.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(customLut3DStudioPatch)
+}
+
+@Suppress("unused")
+val locketCinemaFilmHalationPatch = patch(
+    name = "CineStill 800T Halation & Light Leak FX",
+    description = "Applies analog CineStill 800T red halation bloom, vintage light leaks, grain, and chromatic RGB film effects.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(cinemaFilmFxPatch)
+}
+
+@Suppress("unused")
+val locketOpticalLensEffectsPatch = patch(
+    name = "Optical 0.5x Fisheye, Bokeh & Auto-HDR FX",
+    description = "Simulates 0.5x fisheye wide-angle distortion, creamy optical lens bokeh, and balanced local Auto-HDR tone mapping.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(opticalLensFxPatch)
+}
+
+@Suppress("unused")
+val locketDateStampExifSignaturePatch = patch(
+    name = "Retro Film Date Stamp & EXIF Signature",
+    description = "Stamps authentic quartz film dates and real EXIF lens/focal-length/ISO camera signatures onto captured moments.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         retroDateStampPatch,
         exifWatermarkAndSignaturePatch,
     )
 }
 
 @Suppress("unused")
-val locketDualCamPhotoboothSuitePatch = patch(
-    name = "Dual-Cam, Half-Frame & Photobooth Studio",
-    description = "[7 Features] • BeReal-Style Dual-Camera PiP • Olympus Pen F 35mm Half-Frame Diptych • Live 4-Shot Burst Photobooth • Hardware H.264 Boomerang & Photo-to-Video Reels • No-Crop Gallery Blur Fit & Polaroid • 9:16 Instagram/TikTok Story Card Studio • Aesthetic Text-Only Status Studio",
+val locketDualCameraPipStudioPatch = patch(
+    name = "BeReal-Style Dual-Camera PiP Studio",
+    description = "Captures simultaneous front-and-rear picture-in-picture moments with customizable corner placement, border style, scale, and lens swap.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(dualCameraPipPatch)
+}
+
+@Suppress("unused")
+val locketHalfFramePhotoboothPatch = patch(
+    name = "35mm Half-Frame Diptych & 4-Shot Photobooth",
+    description = "Composes Olympus Pen F 35mm half-frame side-by-side diptychs and live 4-shot burst photobooth film strips.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
     dependsOn(
-        dualCameraPipPatch,
         halfFrameDiptychPatch,
         burstPhotoboothPatch,
-        boomerangSlideshowPatch,
-        noCropGalleryFitPatch,
+    )
+}
+
+@Suppress("unused")
+val locketBoomerangReelsStudioPatch = patch(
+    name = "Hardware H.264 Boomerang & Photo Reels",
+    description = "Encodes smooth hardware H.264 boomerang loops and multi-photo kinetic slideshow reels ready to send directly to Locket.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(boomerangSlideshowPatch)
+}
+
+@Suppress("unused")
+val locketNoCropGalleryFitStudioPatch = patch(
+    name = "No-Crop Gallery Blur Fit & Polaroid Frame",
+    description = "Fits vertical and wide gallery photos cleanly inside square Locket frames with blurred backdrop padding or classic Polaroid borders.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(noCropGalleryFitPatch)
+}
+
+@Suppress("unused")
+val locketStoryCardTextStatusPatch = patch(
+    name = "9:16 Story Card & Aesthetic Text Status Studio",
+    description = "Generates share-ready 9:16 Instagram/TikTok Story Cards and minimalist gradient/clock Text-Only status moments.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         storyCardStudioPatch,
         textStatusStudioPatch,
     )
 }
 
 @Suppress("unused")
-val locketVideoBgmStudioSuitePatch = patch(
-    name = "Pro Video Speed, BGM & Playback Studio",
-    description = "[5 Features] • Zero-Recrop Square Video Passthrough • GPU Video Filters, Date Stamp & No-Crop • Video Speed (Slow-Mo / 2x) & Mute Export • Video Voice FX & Custom MP3/M4A BGM Mixer • Adaptive Wi-Fi / Tap-to-Play Autoplay & Bandwidth Saver",
+val locketVideoPassthroughEnginePatch = patch(
+    name = "Zero-Recrop Square Video Passthrough",
+    description = "Preserves crisp square video quality without destructive double-recropping or aggressive re-compression.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(videoPassthroughPatch)
+}
+
+@Suppress("unused")
+val locketVideoFiltersStampPatch = patch(
+    name = "GPU Video Filters & Retro Stamp Sync",
+    description = "Syncs your active GPU film filter, retro quartz date stamp, and no-crop aspect fit seamlessly onto recorded videos.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(videoFiltersAndStampPatch)
+}
+
+@Suppress("unused")
+val locketVideoSpeedBgmVoicePatch = patch(
+    name = "Video Slow-Mo, 2x Speed, BGM & Voice FX",
+    description = "Controls video export speed (slow-motion / 2x), mute audio export, fun Voice FX presets, and custom MP3/M4A background music mixing.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
     dependsOn(
-        videoPassthroughPatch,
-        videoFiltersAndStampPatch,
         videoSpeedAndMutePatch,
         videoBgmVoiceFxPatch,
-        videoPlaybackControlPatch,
     )
 }
 
 @Suppress("unused")
-val locketDoodleEditorSuitePatch = patch(
-    name = "Doodle, Mosaic & Sticker Cutout Editor",
-    description = "[3 Features] • Freehand Doodle & Privacy Mosaic Blur Photo Editor • Interactive Sticker & Transparent PNG Cutout Editor (drag/pinch/rotate) • Local Offline Drafts Vault",
+val locketVideoAutoplaySaverPatch = patch(
+    name = "Adaptive Wi-Fi Video Autoplay Control",
+    description = "Configures Wi-Fi-only or tap-to-play video autoplay and start-muted playback to save mobile data and battery.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
-    dependsOn(
-        doodleBlurEditorPatch,
-        stickerOverlayEditorPatch,
-        localDraftsVaultPatch,
-    )
+    dependsOn(videoPlaybackControlPatch)
 }
 
 @Suppress("unused")
-val locketCaptionsSpoofersSuitePatch = patch(
-    name = "Interactive Captions, Spoofers & Packs",
-    description = "[14 Features] • Unlock All Camera Overlays 24/7 • Granular Overlay Filters • Unlimited Multi-Line Captions • Curated & Holiday/Seasonal Packs • Vietnamese Viral Caption Pack • Quick Caption Templates • Interactive Poll, Streak & Zodiac Cards • Live Battery/Love/Music Photo Badges • Now Playing Music Spoofer • Custom Weather & Location Spoofer • Reliable Weather/Location Fix • 12-Zodiac Spoofer • Offline Caption & Music History",
+val locketDoodleMosaicEditorPatch = patch(
+    name = "Freehand Doodle & Privacy Mosaic Editor",
+    description = "Draws freehand ink annotations and pixelates sensitive faces, plates, or text with adjustable privacy mosaic blocks before sending.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(doodleBlurEditorPatch)
+}
+
+@Suppress("unused")
+val locketStickerCutoutEditorPatch = patch(
+    name = "Interactive Sticker & PNG Cutout Editor",
+    description = "Places, drags, pinches, and rotates custom stickers and transparent PNG cutouts right on top of your Locket canvas.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(stickerOverlayEditorPatch)
+}
+
+@Suppress("unused")
+val locketOfflineDraftsVaultPatch = patch(
+    name = "Local Offline Camera Drafts Vault",
+    description = "Saves unfinished photo/caption drafts locally with optional auto-archiving so you can polish and send them later.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(localDraftsVaultPatch)
+}
+
+@Suppress("unused")
+val locketOverlaysAndCaptionLimitsPatch = patch(
+    name = "24/7 Camera Overlays & Unlimited Captions",
+    description = "Unlocks all camera overlays 24/7 with granular category filters, unlimited multi-line caption lengths, and quick caption templates.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -309,10 +624,34 @@ val locketCaptionsSpoofersSuitePatch = patch(
         unlockOverlaysPatch,
         granularCaptionFiltersPatch,
         unlimitedCaptionsPatch,
+        quickCaptionTemplatesPatch,
+    )
+}
+
+@Suppress("unused")
+val locketViralSeasonalCaptionPacksPatch = patch(
+    name = "Vietnamese Viral & Seasonal Caption Packs",
+    description = "Adds curated caption presets, keeps holiday/seasonal overlays unlocked year-round, and includes the Vietnamese viral caption pack.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         extraCaptionPresetsPatch,
         keepHolidayCaptionsPatch,
         vietnameseCaptionPresetsPatch,
-        quickCaptionTemplatesPatch,
+    )
+}
+
+@Suppress("unused")
+val locketInteractiveBadgesSpoofersPatch = patch(
+    name = "Poll, Streak, Live Badges & Music/Weather Spoofer",
+    description = "Adds interactive Poll/Streak/Zodiac caption cards, live battery/love-days/music photo badges, custom Now-Playing Music & 12-Zodiac spoofers, reliable Weather/Location spoofing, and offline caption/music history.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA_MEDIA)
+    dependsOn(
         pollStreakZodiacCaptionsPatch,
         liveDynamicBadgesPatch,
         musicCaptionSpooferPatch,
@@ -323,10 +662,14 @@ val locketCaptionsSpoofersSuitePatch = patch(
     )
 }
 
+// =========================================================================
+// 3. STEALTH PRIVACY, CLEAN FEED, HISTORY & EXPORTS (13)
+// =========================================================================
+
 @Suppress("unused")
-val locketStealthPrivacySuitePatch = patch(
-    name = "Stealth Ghost Mode & Privacy Shield",
-    description = "[11 Features] • Stealth Moment Ghost Mode • Chat Ghost Mode (Manual Mark-Read) • EXIF & GPS Privacy Scrubber • Biometric App & Chat Vault Lock • Shake-to-Lock Panic Privacy Blur • Recents Thumbnail Shield • Lockscreen Push Notification Redactor • Hide Selected Friends from Feed • Per-Friend Alert Mute • Retract & Delete Sent Items • Offline Moment Search & Biometric Secret Vault",
+val locketGhostModeStealthPatch = patch(
+    name = "Stealth Moment & Chat Ghost Mode",
+    description = "Views friends' Locket moments and direct chats discreetly with manual mark-as-seen control.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -334,11 +677,57 @@ val locketStealthPrivacySuitePatch = patch(
     dependsOn(
         ghostModePatch,
         chatGhostModePatch,
-        privacyExifScrubberPatch,
+    )
+}
+
+@Suppress("unused")
+val locketExifPrivacyScrubberPatch = patch(
+    name = "EXIF & GPS Photo Privacy Scrubber",
+    description = "Automatically strips GPS coordinates and camera model EXIF metadata from outgoing moments before upload.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(privacyExifScrubberPatch)
+}
+
+@Suppress("unused")
+val locketBiometricPanicLockPatch = patch(
+    name = "Biometric App Lock & Panic Privacy Blur",
+    description = "Protects Locket & chats with fail-closed biometric/PIN lock plus instant shake-to-lock panic screen blur.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         appChatLockPatch,
         panicPrivacyShieldPatch,
+    )
+}
+
+@Suppress("unused")
+val locketRecentsNotifShieldPatch = patch(
+    name = "Recents Thumbnail & Lockscreen Push Shield",
+    description = "Blanks Locket previews in Android Recents and redacts sender/caption content on lockscreen push notifications.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         recentsPrivacyShieldPatch,
         notificationPrivacyShieldPatch,
+    )
+}
+
+@Suppress("unused")
+val locketFriendMuteUnsendVaultPatch = patch(
+    name = "Friend Mute, Retract Sent & Secret Moment Vault",
+    description = "Locally hides selected friends from feed, mutes per-friend alerts, unlocks retract/unsend on sent items, and adds offline moment search & biometric vault.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         localFriendMutePatch,
         friendNotificationMutePatch,
         unsendDeletePatch,
@@ -347,9 +736,9 @@ val locketStealthPrivacySuitePatch = patch(
 }
 
 @Suppress("unused")
-val locketAdFreeCleanFeedSuitePatch = patch(
-    name = "Ad-Free, Zero-Telemetry & Clean Feed",
-    description = "[6 Features] • Ad-Free History & Feed (Nimbus Blocker) • Block AppsFlyer, Amplitude, Sentry & Firebase Telemetry • Hide Gold Upsell & Referral Banners • Hide Rollcall Prompt Banners • Hide Friend Recommendation Cards • Mute Daily Streak & Nudge Prompts",
+val locketAdFreeTelemetryBlockerPatch = patch(
+    name = "Ad-Free History & Zero-Telemetry Blocker",
+    description = "Removes Nimbus history/feed ads and blocks AppsFlyer, Amplitude, Sentry, and Firebase analytics telemetry.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -357,6 +746,18 @@ val locketAdFreeCleanFeedSuitePatch = patch(
     dependsOn(
         removeAdsPatch,
         disableTrackingPatch,
+    )
+}
+
+@Suppress("unused")
+val locketCleanFeedBannersPatch = patch(
+    name = "Hide Upsells, Rollcall & Streak Nudge Banners",
+    description = "Declutters your feed by hiding Gold referral banners, Rollcall prompts, friend recommendation cards, and daily streak nudges.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         hideUpgradePromptsPatch,
         hideRollcallBannersPatch,
         hideHistoryFriendCardPatch,
@@ -365,9 +766,9 @@ val locketAdFreeCleanFeedSuitePatch = patch(
 }
 
 @Suppress("unused")
-val locketHistoryReactionsSuitePatch = patch(
-    name = "History Archive, Catch Up & Reactions",
-    description = "[11 Features] • iOS-Smooth History & Archive Boost • 120Hz FlashList Fast Gallery • 60-Month History Cache, Birthday & Client Friend Cap • Precise Clock & Date Timestamps • Restore History Emoji Reactions • Smooth Reaction Particle Motion • Custom Quick-React Emoji Bar • Catch Up Recap Deck • 24/7 Monthly Rewind • Hold Caption to Copy • Keep Screen Awake",
+val locketSmoothHistoryGalleryPatch = patch(
+    name = "iOS-Smooth History & 120Hz FlashList Gallery",
+    description = "Unlocks fluid iOS-style history scrolling, 120Hz FlashList grid rendering, and expanded 60-month history cache & friend limits.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -376,21 +777,57 @@ val locketHistoryReactionsSuitePatch = patch(
         iosSmoothHistoryBoostPatch,
         flashListGalleryPatch,
         historyCacheAndEventsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketTimestampsCopyAwakePatch = patch(
+    name = "Exact Timestamps, Caption Copy & Keep Awake",
+    description = "Replaces vague relative times with exact clock/date timestamps, enables long-press caption copy, and keeps the screen awake while browsing.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         exactTimestampsPatch,
-        fixHistoryReactionsPatch,
-        keepReactionAnimationsPatch,
-        customQuickReactionsPatch,
-        unlockCatchUpPatch,
-        monthlyRewind247Patch,
         copyTextPatch,
         keepScreenAwakePatch,
     )
 }
 
 @Suppress("unused")
-val locketVipDownloadExportSuitePatch = patch(
-    name = "VIP Downloads, Bulk Export & Transcripts",
-    description = "[8 Features] • Direct Watermark-Free Moment & MP4 Downloads • Clean Share-Card Exports • Automatic Backup of Sent Moments • VIP Friends Incoming Auto-Save • Batch Moment Gallery Exporter (Original Timestamps) • HD Profile Avatar Inspector & Saver • Offline Chat Transcript Exporter • Account Data Export & Profile Link Copy",
+val locketHistoryReactionsCustomBarPatch = patch(
+    name = "History Emoji Reactions & Custom Quick-React",
+    description = "Restores history emoji reactions, preserves smooth reaction particle animations, and lets you customize your pinned quick-react emoji bar.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
+        fixHistoryReactionsPatch,
+        keepReactionAnimationsPatch,
+        customQuickReactionsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketCatchUpMonthlyRewindPatch = patch(
+    name = "Catch Up Recap Deck & 24/7 Monthly Rewind",
+    description = "Unlocks the Catch Up friend recap deck and keeps Monthly Rewind accessible 24/7 all month long.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
+        unlockCatchUpPatch,
+        monthlyRewind247Patch,
+    )
+}
+
+@Suppress("unused")
+val locketWatermarkFreeDownloadsPatch = patch(
+    name = "Watermark-Free Moment & Clean Share Downloads",
+    description = "Downloads any photo or MP4 video moment directly in full quality without Locket share watermarks.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -398,6 +835,18 @@ val locketVipDownloadExportSuitePatch = patch(
     dependsOn(
         saveMomentsPatch,
         removeShareWatermarksPatch,
+    )
+}
+
+@Suppress("unused")
+val locketAutoSaveBulkExportPatch = patch(
+    name = "Auto-Save Sent, VIP Friends & Batch Exporter",
+    description = "Auto-saves your sent moments and incoming VIP friends' moments, plus batch gallery exporter, HD avatar viewer/saver, offline chat transcripts, and account link export.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_PRIVACY)
+    dependsOn(
         autoSaveSentMomentsPatch,
         autoSaveVipMomentsPatch,
         bulkSaveMomentsPatch,
@@ -407,10 +856,14 @@ val locketVipDownloadExportSuitePatch = patch(
     )
 }
 
+// =========================================================================
+// 4. RADAR, WRAPPED, MEMORIES & HOME WIDGET PRO (5)
+// =========================================================================
+
 @Suppress("unused")
-val locketRadarWrappedMemoriesSuitePatch = patch(
-    name = "Friend Radar, Wrapped & Memories Studio",
-    description = "[9 Features] • Offline Ghost Friends Activity Radar • Locket Wrapped Stats & Charts • Monthly & Bestie Collage Poster Maker (Polaroid 3x3 / 9:16 Story / 35mm Film Strip) • Memories Calendar, Favorites & Streak Guard • Scheduled Locket Queue & Reminders • 3D QR Friend Code & Scanner • Unlock Groups Chat & Rollcall • Display @Handles in Friend Lists • Cached @Username Lookup Fallback",
+val locketGhostRadarWrappedPatch = patch(
+    name = "Ghost Friends Radar & Locket Wrapped Studio",
+    description = "Tracks inactive friend activity offline, builds Locket Wrapped stats & charts, and exports Polaroid 3x3 / 9:16 / 35mm Bestie Collage posters.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -418,8 +871,32 @@ val locketRadarWrappedMemoriesSuitePatch = patch(
     dependsOn(
         ghostFriendsRadarPatch,
         locketWrappedStatsPatch,
+    )
+}
+
+@Suppress("unused")
+val locketMemoriesCalendarQueuePatch = patch(
+    name = "Memories Calendar, Streak Guard & Send Queue",
+    description = "Browse saved moments on a visual Memories calendar with favorites, daily streak guard reminders, and a scheduled Locket send queue.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SYSTEM_TOOLS)
+    dependsOn(
         memoriesCalendarAndFavoritesPatch,
         scheduledLocketQueuePatch,
+    )
+}
+
+@Suppress("unused")
+val locketQrGroupsUsernamesPatch = patch(
+    name = "3D QR Friend Code, Groups Chat & @Handles",
+    description = "Unlocks 3D QR friend scanner, Groups chat & Rollcall, displays @handles in friend lists, and adds cached @username lookup fallback.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SYSTEM_TOOLS)
+    dependsOn(
         unlockQrCodePatch,
         unlockGroupsAndRollcallPatch,
         usernameInFriendListsPatch,
@@ -428,27 +905,43 @@ val locketRadarWrappedMemoriesSuitePatch = patch(
 }
 
 @Suppress("unused")
-val locketWidgetProSuitePatch = patch(
-    name = "Home Widget Pro, Slideshow & Backup",
-    description = "[6 Features] • Configurable Widget Sync Scheduler (Manual / 1–720m) • Clean Frameless Minimal Widget Layout • VIP Home Widget, Slideshow & Frames • Battery-Aware Widget Refresh Throttle • Widget Shuffle, Privacy Blur Tile & .zaxor Encrypted Backup • Quick Settings Tile & Launcher Shortcuts",
+val locketHomeWidgetRefreshVipPatch = patch(
+    name = "Home Widget Scheduler, Minimal & VIP Slideshow",
+    description = "Configures 1–720m widget sync interval with battery throttle, clean frameless minimal widget mode, and VIP home slideshow frames.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
     dependsOn(
         widgetControlPatch,
+        widgetBatteryThrottlePatch,
         cleanMinimalWidgetPatch,
         vipWidgetStudioPatch,
-        widgetBatteryThrottlePatch,
+    )
+}
+
+@Suppress("unused")
+val locketWidgetBlurShortcutsBackupPatch = patch(
+    name = "Widget Privacy Blur, Quick Tiles & .zaxor Backup",
+    description = "Adds tap-to-shuffle & privacy blur on home widgets, Quick Settings tiles, launcher shortcuts, and encrypted .zaxor backup.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_SYSTEM_TOOLS)
+    dependsOn(
         widgetProAndEncryptedBackupPatch,
         quickSettingsTileAndShortcutsPatch,
     )
 }
 
+// =========================================================================
+// 5. VISUAL THEMES, CUSTOM FONT & 120Hz APPEARANCE (3)
+// =========================================================================
+
 @Suppress("unused")
-val locketVisualThemesSuitePatch = patch(
-    name = "Visual Themes, Gold Accent & 120Hz Studio",
-    description = "[8 Features] • Custom Gold Theme & 8-Color WCAG Accent Palette • True-Black AMOLED & Curated Backdrops • Translucent Frosted Backdrop Blur • Global Custom .ttf/.otf Font Studio • 120Hz High Refresh Rate Lock • Custom Initial Startup Screen • Silence Haptic Feedback • Local Self Celebrity Star Badge",
+val locketGoldAmoledBackdropPatch = patch(
+    name = "Gold Accent Palette, AMOLED & Backdrop Blur",
+    description = "Customizes Locket Gold 8-color WCAG accents, true-black AMOLED & curated backdrops, frosted backdrop blur, and local self star badge.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -457,10 +950,32 @@ val locketVisualThemesSuitePatch = patch(
         customGoldColorPatch,
         amoledBackdropThemePatch,
         backgroundBlurPatch,
-        customAppFontPatch,
+        celebrityStarBadgePatch,
+    )
+}
+
+@Suppress("unused")
+val locketCustomFontStudioPatch = patch(
+    name = "Global Custom .ttf/.otf Font Studio",
+    description = "Applies custom .ttf/.otf fonts and adjustable bold weight cleanly across Locket UI and captions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_GOLD_APPEARANCE)
+    dependsOn(customAppFontPatch)
+}
+
+@Suppress("unused")
+val locketRefreshStartTabHapticsPatch = patch(
+    name = "120Hz Refresh Lock, Start Tab & Mute Haptics",
+    description = "Locks smooth 120Hz display refresh rate, sets your preferred initial startup tab, and optionally silences haptic vibrations.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_GOLD_APPEARANCE)
+    dependsOn(
         highRefreshRatePatch,
         defaultStartTabPatch,
         disableHapticsPatch,
-        celebrityStarBadgePatch,
     )
 }

@@ -54,6 +54,9 @@ internal class PhotosRunState {
     var lifecycleHooked = false
     var promoRenderHooked = false
     var dcimCameraHooked = false
+    var backupQueueHooked = false
+    var shareSanitizerHooked = false
+    var videoPlaybackHooked = false
     var cloneTargetPkg = PACKAGE_NAME
     val cloneRenamedMap = linkedMapOf<String, String>()
     var cloneAltPkgClass: String? = null
@@ -314,6 +317,170 @@ internal fun ensurePhotosDcimHooked() {
         ExternalLabel("zaxor_photos_stock_camera_rule", orig),
     )
     state.dcimCameraHooked = true
+}
+
+/**
+ * Shared single deterministic hook for BackupQueue/BackupUpload/backup_item video & power/network predicates
+ * used by both SMART_VIDEO_BACKUP_CAP and SMART_POWER_NETWORK_BACKUP.
+ */
+internal fun ensurePhotosBackupQueueHooked() {
+    val state = currentPhotosState()
+    if (state.backupQueueHooked) return
+
+    val index = photosMethodsUsing(setOf("BackupQueue", "BackupUpload", "backup_item"))
+    val videoPredicates = (
+        index["BackupQueue"].orEmpty() +
+            index["BackupUpload"].orEmpty() +
+            index["backup_item"].orEmpty()
+        )
+        .filter {
+            it.method.returnType == "Z" &&
+                it.method.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
+        }
+        .distinctBy { it.type to it.method.name }
+    for (hit in videoPredicates.take(4)) {
+        val mut = photosMutable(hit)
+        if (mut.photosLocalRegisterCount() < 1) continue
+        val argReg = if (AccessFlags.STATIC.isSet(mut.accessFlags)) "p0" else "p1"
+        mut.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static/range { $argReg .. $argReg }, $HOOKS_CLASS->shouldSkipVideoBackup(Ljava/lang/String;)Z
+                move-result v0
+                if-eqz v0, :kazexor_photos_allow_video_backup
+                const/4 v0, 0x0
+                return v0
+            """.trimIndent(),
+            ExternalLabel("kazexor_photos_allow_video_backup", mut.getInstruction(0)),
+        )
+    }
+    state.backupQueueHooked = true
+}
+
+/**
+ * Shared single deterministic Intent.createChooser share sanitizer hook used by both
+ * AUTO_SCRUB_EXIF_ON_SHARE and SANITIZE_SHARED_LINKS.
+ */
+internal fun ensurePhotosShareSanitizerHooked() {
+    val state = currentPhotosState()
+    if (state.shareSanitizerHooked) return
+
+    val sites = PhotosPatchKernel.bindStaticCallFirstArgObserver(
+        targetClass = "Landroid/content/Intent;",
+        targetMethodName = "createChooser",
+        firstParamType = "Landroid/content/Intent;",
+        observerClass = HOOKS_CLASS,
+        observerMethod = "sanitizeOutgoingIntent",
+    )
+    if (sites == 0) {
+        throw PatchException("Photos: Could not locate any Intent.createChooser share sites.")
+    }
+    state.shareSanitizerHooked = true
+}
+
+/**
+ * Shared single deterministic MediaPlayer + structural Media3/ExoPlayer bridge used by both
+ * VIDEO_PLAYBACK_CONTROLS and DISABLE_GRID_VIDEO_AUTOPLAY.
+ */
+internal fun ensurePhotosVideoPlaybackHooked() {
+    val state = currentPhotosState()
+    if (state.videoPlaybackHooked) return
+
+    PhotosPatchKernel.redirectVirtualCallsToStatic(
+        listOf(
+            PhotosPatchKernel.VirtualCallRedirect(
+                superClass = "Landroid/media/MediaPlayer;",
+                methodName = "start",
+                parameterTypes = emptyList(),
+                returnType = "V",
+                staticBridge = "$HOOKS_CLASS->onMediaPlayerStart(Landroid/media/MediaPlayer;)V",
+            ),
+        ),
+    )
+
+    var playbackParamsDesc: String? = null
+    val exoImplCandidates = mutableListOf<String>()
+
+    classDefForEach { cls ->
+        if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+        if (playbackParamsDesc == null &&
+            cls.methods.any { it.name == "toString" && it.photosContainsString("PlaybackParameters(speed=%.2f, pitch=%.2f)") } &&
+            cls.methods.any { it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == listOf("F", "F") }
+        ) {
+            playbackParamsDesc = cls.type
+        }
+        if (cls.photosHasString("ExoPlayerImpl") && cls.photosHasString("Init ")) {
+            exoImplCandidates += cls.type
+        }
+    }
+
+    val paramsDesc = playbackParamsDesc
+    var bestParamsClassJava = ""
+    var bestSetParamsName = ""
+    var bestSetRepeatName = ""
+    var bestSetVolumeName = ""
+
+    if (paramsDesc != null) {
+        bestParamsClassJava = paramsDesc.removePrefix("L").removeSuffix(";").replace('/', '.')
+    }
+
+    for (exoType in exoImplCandidates) {
+        val mutCls = mutableClassDefBy(exoType)
+        val setParams = if (paramsDesc != null) {
+            mutCls.methods.firstOrNull {
+                !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                    it.returnType == "V" &&
+                    it.parameterTypes.map(CharSequence::toString) == listOf(paramsDesc)
+            }
+        } else {
+            null
+        }
+        if (setParams != null && bestSetParamsName.isEmpty()) {
+            bestSetParamsName = setParams.name
+        }
+
+        val setPlayWhenReady = mutCls.methods.firstOrNull {
+            !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                it.name == "setPlayWhenReady" &&
+                it.returnType == "V" &&
+                it.parameterTypes.map(CharSequence::toString) == listOf("Z") &&
+                it.implementation != null
+        }
+        if (setPlayWhenReady != null) {
+            setPlayWhenReady.addInstructions(
+                0,
+                """
+                    invoke-static/range { p0 .. p1 }, $HOOKS_CLASS->onExoSetPlayWhenReady(Ljava/lang/Object;Z)Z
+                    move-result p1
+                """.trimIndent(),
+            )
+        }
+
+        if (bestSetRepeatName.isEmpty()) {
+            mutCls.methods.firstOrNull {
+                !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                    it.name == "setRepeatMode" &&
+                    it.returnType == "V" &&
+                    it.parameterTypes.map(CharSequence::toString) == listOf("I")
+            }?.let { bestSetRepeatName = it.name }
+        }
+        if (bestSetVolumeName.isEmpty()) {
+            mutCls.methods.firstOrNull {
+                !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                    it.name == "setVolume" &&
+                    it.returnType == "V" &&
+                    it.parameterTypes.map(CharSequence::toString) == listOf("F")
+            }?.let { bestSetVolumeName = it.name }
+        }
+    }
+
+    if (bestParamsClassJava.isNotEmpty() || bestSetRepeatName.isNotEmpty() || bestSetVolumeName.isNotEmpty()) {
+        applyPhotosDefault(
+            "photos_exo_bridge",
+            "$bestParamsClassJava|$bestSetParamsName|$bestSetRepeatName|$bestSetVolumeName",
+        )
+    }
+    state.videoPlaybackHooked = true
 }
 
 // ---- Application & Lifecycle Bootstrap ----

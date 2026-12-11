@@ -248,12 +248,12 @@ val photosHideAiToolsPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 2. Unified Hide Promos, Upsells & Nags (Google One + Storage Card + Memories + Print Shop)
+// 2a. Hide Google One & storage upsell banners
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosHidePromosPatch = patch(
-    name = "Hide promos, upsells & nags",
-    description = "[4 Features] • Hide Google One Storage Upgrade Banners • Hide Account Storage Upsells • Hide Memories/Creations 'Try This' Nags • Hide Photo-Book/Print Shop Offers (preserves legal & storage-full alerts)",
+val photosHideStoragePromosPatch = patch(
+    name = "Hide Google One & storage upsell banners",
+    description = "Hides Google One upgrade banners, backup nags, winback offers, and the account storage upsell card while preserving real storage-full and legal notices.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -263,9 +263,6 @@ val photosHidePromosPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.HIDE_STORAGE_PROMOS)
-        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_NAGS)
-        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_CAROUSEL)
-        markPhotosFeatureApplied(PhotosFeatureId.HIDE_PRINT_SHOP_OFFERS)
         ensurePhotosPromoRenderHooked()
 
         val cardTitleResId = resolvePhotosPublicResourceId("string", "og_bento_storage_card_title")
@@ -293,6 +290,47 @@ val photosHidePromosPatch = patch(
         ) {
             throw PatchException("Photos: Account storage card builder lacks local register.")
         }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2b. Hide Memories nags & top stories carousel
+// ---------------------------------------------------------------------------
+@Suppress("unused")
+val photosHideMemoriesCarouselPatch = patch(
+    name = "Hide Memories nags & top stories carousel",
+    description = "Suppresses 'Try this' launch cards, Creations promo tips, and optionally hides the top Memories stories carousel on the main photo grid.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_PHOTOS)
+    category(CATEGORY_CLEAN_AI)
+    dependsOn(photosSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_NAGS)
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_CAROUSEL)
+        ensurePhotosPromoRenderHooked()
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2c. Hide print & photo-book store offers
+// ---------------------------------------------------------------------------
+@Suppress("unused")
+val photosHidePrintOffersPatch = patch(
+    name = "Hide print & photo-book store offers",
+    description = "Blocks photo book, canvas print, mug, and retail print store promotional cards across Google Photos.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_PHOTOS)
+    category(CATEGORY_CLEAN_AI)
+    dependsOn(photosSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_PRINT_SHOP_OFFERS)
+        ensurePhotosPromoRenderHooked()
     }
 }
 
