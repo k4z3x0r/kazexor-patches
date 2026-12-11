@@ -1,3 +1,9 @@
+## [1.106.3-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.2...v1.106.3-dev.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **maps:** bypass Play Protect UncertifiedDeviceActivity and GmsDeviceCompliance gate ([#84](https://github.com/k4z3x0r/kazexor-patches/issues/84)) ([0164712](https://github.com/k4z3x0r/kazexor-patches/commit/0164712dd473c69ab8fe6bbb8312100f4a88792b))
+
 ## [1.106.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.1...v1.106.2) (2026-12-11)
 
 ### 🐛 Bug Fixes
