@@ -55,12 +55,27 @@ public class GlassConfigTest {
         config.applyPreset(GlassConfig.PRESET_CLEAR);
         assertEquals(GlassConfig.PRESET_CLEAR, config.preset());
         assertEquals(0.3f, config.dispersionValue(), 1e-6f);
+
+        config.applyPreset(GlassConfig.PRESET_IOS26_FLOATING);
+        assertEquals(GlassConfig.PRESET_IOS26_FLOATING, config.preset());
+        assertEquals(3, config.blurDp);
+        assertEquals(20, config.refractDp);
+        assertEquals(44, config.tintLight);
+        assertEquals(24, config.tintDark);
+        assertEquals(85, config.dispersion);
+        assertEquals("iOS 26 Nổi", LiquidGlassDialog.styleName(config, true));
+        assertEquals("iOS 26 Float", LiquidGlassDialog.styleName(config, false));
     }
 
     @Test
     public void compactFloatingDockWidthUses75PercentClampedToSideMargins() {
         // 1080px screen, 48px side margins -> 75% = 810px (well within 1080 - 96 = 984px)
         assertEquals(810, LiquidGlassNav.computeDockWidth(1080, 48));
+        // Full-Bleed iOS 26 mode expands gracefully to 84% (907px) while staying clamped to side margins
+        assertEquals(907, LiquidGlassNav.computeDockWidth(1080, 48, true));
+        assertEquals(40, LiquidGlassNav.computeDockWidth(200, 80, true));
+        assertEquals(0x96FFFFFF, LiquidGlassNav.resolveFullBleedRimStroke(true));
+        assertEquals(0xCCFFFFFF, LiquidGlassNav.resolveFullBleedRimStroke(false));
         // Narrow container where 75% exceeds available - 2*sideMargin
         assertEquals(40, LiquidGlassNav.computeDockWidth(200, 80));
         // Degenerate zero-width fallback -> MATCH_PARENT (-1)

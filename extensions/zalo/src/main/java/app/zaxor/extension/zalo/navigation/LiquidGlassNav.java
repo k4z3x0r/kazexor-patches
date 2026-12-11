@@ -72,8 +72,12 @@ public final class LiquidGlassNav {
     private static final int BOTTOM_GAP_DP = 12;
     /** Compact floating dock width fraction (matches iOS 26 floating tab capsule). */
     static final float DOCK_WIDTH_FRACTION = 0.75f;
+    /** Wider floating dock width fraction for opt-in Full-Bleed iOS 26 Floating Glass mode. */
+    static final float DOCK_WIDTH_FRACTION_FULL_BLEED = 0.84f;
     /** Below maintab_tip_container's 8dp, so tips and showcases still draw over the pill. */
     private static final int LIGHT_ELEVATION_DP = 4;
+    /** Z-lift for floating full-bleed top ActionBar & bottom dock (still below 8dp tip container). */
+    private static final float FULL_BLEED_Z_DP = 5f;
     /**
      * Tint alpha over the refracted backdrop (API 31+) at the default coverage. Keeping it under
      * ~35% preserves real optical refraction instead of looking like opaque frosted plastic.
@@ -125,10 +129,42 @@ public final class LiquidGlassNav {
 
     /** Pure dock width calculation (exposed for unit tests). */
     public static int computeDockWidth(int availableWidthPx, int sideMarginPx) {
+        return computeDockWidth(availableWidthPx, sideMarginPx, false);
+    }
+
+    /** Pure dock width calculation supporting both compact (75%) and Full-Bleed iOS 26 (84%) modes. */
+    public static int computeDockWidth(int availableWidthPx, int sideMarginPx, boolean fullBleed) {
         if (availableWidthPx > sideMarginPx * 2) {
-            return Math.min(Math.round(availableWidthPx * DOCK_WIDTH_FRACTION), availableWidthPx - sideMarginPx * 2);
+            float fraction = fullBleed ? DOCK_WIDTH_FRACTION_FULL_BLEED : DOCK_WIDTH_FRACTION;
+            return Math.min(Math.round(availableWidthPx * fraction), availableWidthPx - sideMarginPx * 2);
         }
         return ViewGroup.LayoutParams.MATCH_PARENT;
+    }
+
+    /** Opt-in Full-Bleed Floating Liquid Glass mode: content scrolls live behind top, filter, and bottom glass bars. */
+    public static boolean isFullBleedEnabled(Context context) {
+        return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, true)
+            && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false);
+    }
+
+    /**
+     * Returns the measured height (px) of the floating top {@code zalo_action_bar} when {@code anchor}
+     * lives inside an active Full-Bleed Floating Liquid Glass screen, or {@code 0} in standard mode.
+     */
+    public static int topOverlapFor(View anchor) {
+        if (anchor == null) return 0;
+        for (ViewParent p = anchor.getParent(); p instanceof View; p = p.getParent()) {
+            Screen screen = SCREENS.get((View) p);
+            if (screen != null) {
+                return screen.fullBleed ? screen.actionBarHeight() : 0;
+            }
+        }
+        return 0;
+    }
+
+    /** Pure luminous silver-white rim stroke colour for Full-Bleed floating capsules (exposed for unit tests). */
+    public static int resolveFullBleedRimStroke(boolean dark) {
+        return dark ? 0x96FFFFFF : 0xCCFFFFFF;
     }
 
     /** Registers a floating header/button/strip glass view so live config changes update it in place. */
@@ -142,19 +178,26 @@ public final class LiquidGlassNav {
     private static void applyHeaderLook(LiquidGlassView view, GlassConfig config) {
         Context context = view.getContext();
         boolean dark = ZaloUi.isDarkMode(context, view);
+        boolean fullBleed = isFullBleedEnabled(context);
         int accent = resolveAccentColor(dark);
         applyLook(view, context, config, dark);
-        view.setBackdropBaseColor(dark ? DARK_GLASS_BASE_COLOR : LIGHT_GLASS_BASE_COLOR);
+        view.setBackdropBaseColor(dark
+            ? (fullBleed ? 0xFF101319 : DARK_GLASS_BASE_COLOR)
+            : LIGHT_GLASS_BASE_COLOR);
         if (ChatScreenGlass.isSoftBlurEnabled(context)) return;
 
         view.setLensHairline(true);
         if (TAG_SEARCH_GLASS.equals(view.getTag())) {
             GradientDrawable rim = new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                dark ? new int[] { withAlpha(accent, 0x2A), withAlpha(accent, 0x0A), withAlpha(accent, 0x1A) }
-                     : new int[] { 0x52FFFFFF, withAlpha(accent, 0x0C), withAlpha(accent, 0x1C) });
+                fullBleed
+                    ? (dark ? new int[] { 0x36FFFFFF, 0x06FFFFFF, 0x1CFFFFFF }
+                            : new int[] { 0x70FFFFFF, 0x14FFFFFF, 0x30FFFFFF })
+                    : (dark ? new int[] { withAlpha(accent, 0x2A), withAlpha(accent, 0x0A), withAlpha(accent, 0x1A) }
+                            : new int[] { 0x52FFFFFF, withAlpha(accent, 0x0C), withAlpha(accent, 0x1C) }));
             rim.setCornerRadius((dp(view, 36) + 4) / 2f);
-            rim.setStroke(Math.max(1, dp(view, 1)), withAlpha(accent, dark ? 0x7A : 0x56));
+            rim.setStroke(Math.max(1, dp(view, 1)),
+                fullBleed ? resolveFullBleedRimStroke(dark) : withAlpha(accent, dark ? 0x7A : 0x56));
             view.setForeground(rim);
         }
     }
@@ -263,16 +306,18 @@ public final class LiquidGlassNav {
         /** Shader dispersion at 100%. */
         public static final float FULL_DISPERSION = 0.5f;
 
-        /** Look presets: Clear, Balanced, Frosted, iOS 27.3 RC; {blur, refract, tintLight, tintDark, dispersion}. */
+        /** Look presets: Clear, Balanced, Frosted, iOS 27.3 RC, iOS 26 Float; {blur, refract, tintLight, tintDark, dispersion}. */
         public static final int PRESET_CLEAR = 0;
         public static final int PRESET_BALANCED = 1;
         public static final int PRESET_FROSTED = 2;
         public static final int PRESET_IOS27_RC = 3;
+        public static final int PRESET_IOS26_FLOATING = 4;
         private static final int[][] PRESETS = {
             { 0, 18, 24, 18, 60 },
             { 2, 14, 38, 28, 44 },
             { 6, 6, 65, 55, 15 },
             { DEFAULT_BLUR_DP, DEFAULT_REFRACT_DP, DEFAULT_TINT_LIGHT, DEFAULT_TINT_DARK, DEFAULT_DISPERSION },
+            { 3, 20, 44, 24, 85 },
         };
 
         public int blurDp = DEFAULT_BLUR_DP;
@@ -403,15 +448,28 @@ public final class LiquidGlassNav {
         applyTint(view, themed, config, dark);
     }
 
-    /** Applies dock-specific styling, including Soft Blur elevated pill polish when enabled. */
+    /** Applies dock-specific styling, including Soft Blur elevated pill polish and Full-Bleed luminous rim. */
     private static void applyDockLook(LiquidGlassView view, Context themed, GlassConfig config, boolean dark) {
         applyLook(view, themed, config, dark);
-        if (ChatScreenGlass.isSoftBlurEnabled(themed)) {
+        boolean softBlur = ChatScreenGlass.isSoftBlurEnabled(themed);
+        if (softBlur) {
             view.setElevation(dark ? 0f : dp(view, LIGHT_ELEVATION_DP));
             if (!dark && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 view.setOutlineAmbientShadowColor(0x2D19283A);
                 view.setOutlineSpotShadowColor(0x5019283A);
             }
+            return;
+        }
+        if (isFullBleedEnabled(themed)) {
+            GradientDrawable rim = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                dark ? new int[] { 0x34FFFFFF, 0x04FFFFFF, 0x1EFFFFFF }
+                     : new int[] { 0x6EFFFFFF, 0x10FFFFFF, 0x2EFFFFFF });
+            rim.setCornerRadius(dpf(view, 26f));
+            rim.setStroke(Math.max(1, dp(view, 1)), resolveFullBleedRimStroke(dark));
+            view.setForeground(rim);
+        } else {
+            view.setForeground(null);
         }
     }
 
@@ -507,6 +565,11 @@ public final class LiquidGlassNav {
             // Clear opaque ActionBar & search container fills so the floating glass pills breathe.
             actionBar.setBackground(null);
             actionBar.setForeground(null);
+            boolean fullBleed = isFullBleedEnabled(context);
+            if (fullBleed) {
+                actionBar.setElevation(0f);
+                actionBar.setTranslationZ(dpf(actionBar, FULL_BLEED_Z_DP));
+            }
             View cur = search;
             while (cur != null && cur != actionBar) {
                 cur.setBackground(null);
@@ -515,9 +578,10 @@ public final class LiquidGlassNav {
             }
 
             boolean dark = ZaloUi.isDarkMode(context, actionBar);
-            tintSearchControls(actionBar, resolveAccentColor(dark),
-                dark ? 0xFFEAF2FF : LIGHT_HEADER_INK,
-                dark ? 0xFFB8CCE6 : LIGHT_HEADER_HINT);
+            int iconColor = (fullBleed && dark) ? 0xFFF4F7FC : resolveAccentColor(dark);
+            tintSearchControls(actionBar, iconColor,
+                dark ? 0xFFF4F7FC : LIGHT_HEADER_INK,
+                dark ? 0xFFC5D0E0 : LIGHT_HEADER_HINT);
             registerHeader(glass);
 
             final SearchButtonGlass groupGlass = new SearchButtonGlass(
@@ -586,7 +650,11 @@ public final class LiquidGlassNav {
                     applySearchStatusBar(hostBar);
                 }
                 boolean isDark = ZaloUi.isDarkMode(search.getContext(), search);
-                ensureAccentSearchIcons(hostBar, isDark);
+                if (isFullBleedEnabled(search.getContext()) && isDark) {
+                    ensureWhiteSearchIcons(hostBar);
+                } else {
+                    ensureAccentSearchIcons(hostBar, isDark);
+                }
                 if (!isDark) {
                     ensureDarkSearchText(search);
                 }
@@ -626,6 +694,25 @@ public final class LiquidGlassNav {
                 if ((controller.getSystemBarsAppearance() & flag) != desired) {
                     controller.setSystemBarsAppearance(desired, flag);
                 }
+            }
+        }
+    }
+
+    private static final ColorFilter WHITE_ICON_FILTER =
+        new PorterDuffColorFilter(0xFFF4F7FC, PorterDuff.Mode.SRC_IN);
+
+    static void ensureWhiteSearchIcons(View view) {
+        if (view == null || view instanceof LiquidGlassView) return;
+        if (view instanceof ImageView && !isProtectedBadgeOrAvatar(view)) {
+            ImageView iv = (ImageView) view;
+            if (iv.getColorFilter() != WHITE_ICON_FILTER) {
+                iv.setColorFilter(WHITE_ICON_FILTER);
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) view;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                ensureWhiteSearchIcons(vg.getChildAt(i));
             }
         }
     }
@@ -759,9 +846,14 @@ public final class LiquidGlassNav {
                 originalForeground = button != null ? button.getForeground() : null;
                 if (button != null) {
                     boolean dark = ZaloUi.isDarkMode(button.getContext(), button);
+                    boolean fullBleed = isFullBleedEnabled(button.getContext());
                     int accent = resolveAccentColor(dark);
                     int[] colors;
-                    if (accentEmphasis) {
+                    if (fullBleed) {
+                        colors = dark
+                            ? new int[] { 0x38FFFFFF, 0x08FFFFFF, 0x1EFFFFFF }
+                            : new int[] { 0x72FFFFFF, 0x18FFFFFF, 0x30FFFFFF };
+                    } else if (accentEmphasis) {
                         colors = dark
                             ? new int[] { withAlpha(accent, 0x3C), withAlpha(accent, 0x1C), withAlpha(accent, 0x2C) }
                             : new int[] { withAlpha(accent, 0x24), withAlpha(accent, 0x10), withAlpha(accent, 0x1C) };
@@ -773,7 +865,9 @@ public final class LiquidGlassNav {
                     GradientDrawable ring = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, colors);
                     ring.setShape(GradientDrawable.OVAL);
                     ring.setStroke(Math.max(1, dp(button, 1)),
-                        withAlpha(accent, accentEmphasis ? (dark ? 0xA8 : 0x80) : (dark ? 0x84 : 0x5C)));
+                        fullBleed
+                            ? resolveFullBleedRimStroke(dark)
+                            : withAlpha(accent, accentEmphasis ? (dark ? 0xA8 : 0x80) : (dark ? 0x84 : 0x5C)));
                     LayerDrawable layer = new LayerDrawable(new Drawable[] { ring });
                     layer.setLayerSize(0, diameter, diameter);
                     layer.setLayerGravity(0, Gravity.CENTER);
@@ -846,7 +940,7 @@ public final class LiquidGlassNav {
             Screen screen = new Screen(frame, tab, pager);
             screen.install();
             SCREENS.put(root, screen);
-            if (ChatScreenGlass.isChatScreenGlassEnabled(root.getContext())) {
+            if (ChatScreenGlass.isChatScreenGlassEnabled(root.getContext()) || screen.fullBleed) {
                 frame.post(() -> installSearchGlass(frame));
             }
         } catch (RuntimeException | LinkageError failure) {
@@ -866,13 +960,31 @@ public final class LiquidGlassNav {
     }
 
     /**
+     * MainTabFrameLayout.onLayout, where {@code pager} would normally be shifted down by
+     * {@code actionBarHeight}. In opt-in Full-Bleed Floating Glass mode, keep {@code pager} at
+     * {@code top} (y = 0) so conversations scroll live behind all three floating glass capsules.
+     */
+    public static int pagerTop(View frame, int top, int actionBarHeight) {
+        Screen screen = SCREENS.get(frame);
+        if (screen == null) return top + actionBarHeight;
+        if (actionBarHeight > 0) screen.lastActionBarHeight = actionBarHeight;
+        return screen.fullBleed ? top : top + actionBarHeight;
+    }
+
+    /**
      * MainTabFrameLayout.onMeasure, before the pager's height spec is made. {@code height} is the
      * original "frame - action bar - bar height - bottom spacing"; a wrapped screen gets the bar
-     * height and bottom spacing back, so the pager ends at the frame bottom.
+     * height and bottom spacing back, and in Full-Bleed mode also reclaims the top action bar
+     * height so the pager fills the entire frame top-to-bottom.
      */
     public static int pagerHeight(View frame, int height) {
         Screen screen = SCREENS.get(frame);
         if (screen == null) return height;
+        if (screen.fullBleed) {
+            int fullHeight = frame.getMeasuredHeight();
+            if (fullHeight > 0) return fullHeight;
+            return height + screen.nativeBarHeight + bottomSpacing(frame, screen.inset) + screen.actionBarHeight();
+        }
         return height + screen.nativeBarHeight + bottomSpacing(frame, screen.inset);
     }
 
@@ -882,6 +994,8 @@ public final class LiquidGlassNav {
         private final ViewGroup frame;
         private final View tab;
         private final View pager;
+        private final View actionBar;
+        private final boolean fullBleed;
         private final int nativeBarHeight;
         private final int barHeight;
         private final int sideMargin;
@@ -892,10 +1006,12 @@ public final class LiquidGlassNav {
         private LiquidGlassView glass;
         private GlassTabIndicator indicator;
         private int inset;
+        private int lastActionBarHeight;
         private boolean walkPending;
         private ViewTreeObserver observer;
 
         private final Map<View, int[]> paddedViews = new WeakHashMap<>();
+        private final Map<View, int[]> topPaddedViews = new WeakHashMap<>();
         private final Map<View, int[]> liftedViews = new WeakHashMap<>();
         private final int[] location = new int[2];
         private final Runnable walk = this::walkPages;
@@ -904,6 +1020,8 @@ public final class LiquidGlassNav {
             this.frame = frame;
             this.tab = tab;
             this.pager = pager;
+            this.actionBar = directChild(frame, id(frame, "zalo_action_bar"));
+            this.fullBleed = isFullBleedEnabled(frame.getContext());
             Resources res = frame.getResources();
             int dimen = resId(res, frame.getContext(), "height_tab_main", "dimen");
             ViewGroup.LayoutParams params = tab.getLayoutParams();
@@ -920,9 +1038,19 @@ public final class LiquidGlassNav {
             };
         }
 
+        int actionBarHeight() {
+            if (actionBar != null && actionBar.getVisibility() != View.GONE) {
+                int h = actionBar.getHeight();
+                if (h > 0) return h;
+                int mh = actionBar.getMeasuredHeight();
+                if (mh > 0) return mh;
+            }
+            return Math.max(0, lastActionBarHeight);
+        }
+
         private int dockWidth() {
             int avail = frame.getWidth() - frame.getPaddingLeft() - frame.getPaddingRight();
-            return computeDockWidth(avail, sideMargin);
+            return computeDockWidth(avail, sideMargin, fullBleed);
         }
 
         void install() {
@@ -930,6 +1058,15 @@ public final class LiquidGlassNav {
             LiquidGlassView view = new LiquidGlassView(context);
             view.setTag(TAG_BLUE_DOCK);
             view.setElevation(0f);
+            if (fullBleed) {
+                view.setTranslationZ(dpf(frame, FULL_BLEED_Z_DP));
+                if (actionBar != null) {
+                    actionBar.setElevation(0f);
+                    actionBar.setTranslationZ(dpf(frame, FULL_BLEED_Z_DP));
+                }
+                frame.setClipChildren(false);
+                frame.setClipToPadding(false);
+            }
             view.setCornerRadius(barHeight / 2f);
             view.setBackdropSource(pager);
             int base = baseColor(frame, tab.getContext());
@@ -1086,14 +1223,16 @@ public final class LiquidGlassNav {
             try {
                 if (pager.getHeight() <= 0) return;
                 pager.getLocationOnScreen(location);
-                int pagerBottom = location[1] + pager.getHeight();
-                visit(pager, pagerBottom, overlap(), 0);
+                int pagerTop = location[1];
+                int pagerBottom = pagerTop + pager.getHeight();
+                int topOverlap = fullBleed ? actionBarHeight() : 0;
+                visit(pager, pagerTop, pagerBottom, overlap(), topOverlap, 0);
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "content padding failed", failure);
             }
         }
 
-        private void visit(View view, int pagerBottom, int overlap, int depth) {
+        private void visit(View view, int pagerTop, int pagerBottom, int overlap, int topOverlap, int depth) {
             int viewId = view.getId();
             if (viewId != View.NO_ID && isOverlay(viewId)) {
                 lift(view, overlap);
@@ -1101,18 +1240,49 @@ public final class LiquidGlassNav {
             }
             if (view instanceof ViewStub || view.getVisibility() == View.GONE) return;
             if (view != pager && isScroller(view)) {
+                ScrollView scroll = view instanceof ScrollView ? (ScrollView) view : null;
+                View target = (scroll != null && scroll.getChildCount() == 1) ? scroll.getChildAt(0) : view;
                 if (reachesBottom(view, pagerBottom)) {
-                    ScrollView scroll = view instanceof ScrollView ? (ScrollView) view : null;
-                    if (scroll != null && scroll.getChildCount() == 1) pad(scroll.getChildAt(0), overlap);
-                    else pad(view, overlap);
+                    pad(target, overlap);
+                }
+                if (topOverlap > 0 && reachesTop(view, pagerTop) && !hasVisibleInboxDock(view)) {
+                    padTop(target, topOverlap);
                 }
                 return;
             }
             if (!(view instanceof ViewGroup) || depth > 24) return;
             ViewGroup group = (ViewGroup) view;
             for (int index = 0; index < group.getChildCount(); index++) {
-                visit(group.getChildAt(index), pagerBottom, overlap, depth + 1);
+                visit(group.getChildAt(index), pagerTop, pagerBottom, overlap, topOverlap, depth + 1);
             }
+        }
+
+        private boolean reachesTop(View view, int pagerTop) {
+            if (view.getHeight() < pager.getHeight() / 3) return false;
+            view.getLocationOnScreen(location);
+            return Math.abs(location[1] - pagerTop) <= dp(view, 4);
+        }
+
+        private boolean hasVisibleInboxDock(View scroller) {
+            ViewParent p = scroller.getParent();
+            for (int up = 0; up < 3 && p instanceof ViewGroup; up++, p = p.getParent()) {
+                View dock = ((ViewGroup) p).findViewWithTag("zaxor-inbox-filter-bar");
+                if (dock != null && dock.getVisibility() == View.VISIBLE) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void padTop(View view, int topOverlap) {
+            int current = view.getPaddingTop();
+            int[] state = topPaddedViews.get(view);
+            int original = state != null && current == state[1] ? state[0] : current;
+            int wanted = original + topOverlap;
+            if (state != null && current == wanted) return;
+            topPaddedViews.put(view, new int[] { original, wanted });
+            view.setPadding(view.getPaddingLeft(), wanted, view.getPaddingRight(), view.getPaddingBottom());
+            if (view instanceof ViewGroup) ((ViewGroup) view).setClipToPadding(false);
         }
 
         private boolean isOverlay(int viewId) {
@@ -1193,18 +1363,24 @@ public final class LiquidGlassNav {
             }
         }
         if (!resolved) color = dark ? DARK_BOTTOM_NAV : LIGHT_BOTTOM_NAV;
+        boolean fullBleed = isFullBleedEnabled(context);
         int rgb;
-        if (!dark && TAG_BLUE_DOCK.equals(view.getTag())) {
-            rgb = 0x0068FF;
+        if (fullBleed && dark) {
+            // Smoked charcoal glass matching iOS 26 dark translucent floating capsules.
+            rgb = 0x12161E;
+        } else if (!dark && TAG_BLUE_DOCK.equals(view.getTag())) {
+            rgb = fullBleed ? 0x00FFFFFF : 0x0068FF;
         } else {
             rgb = dark ? (color & 0x00FFFFFF) : 0x00FFFFFF;
         }
         int lensAlpha = config.tintAlpha(dark);
         int glassAlpha = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? lensAlpha : FLAT_TINT_ALPHA;
         int accent = resolveAccentColor(dark);
-        int hairline = TAG_BLUE_DOCK.equals(view.getTag())
-            ? withAlpha(accent, dark ? 0x4C : 0x36)
-            : withAlpha(accent, dark ? 0x38 : 0x28);
+        int hairline = fullBleed
+            ? (dark ? 0x8CFFFFFF : 0xA8FFFFFF)
+            : (TAG_BLUE_DOCK.equals(view.getTag())
+                ? withAlpha(accent, dark ? 0x4C : 0x36)
+                : withAlpha(accent, dark ? 0x38 : 0x28));
         view.setTints((glassAlpha << 24) | rgb, (FLAT_TINT_ALPHA << 24) | rgb, hairline);
         if (Color.alpha(color) == 0) {
             ZaxorLog.w(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "?BottomNav resolved to a transparent colour");

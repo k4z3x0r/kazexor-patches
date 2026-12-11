@@ -178,6 +178,7 @@ public enum Patch {
         "extras.ZaxorExtras#isTimelinePrecacheReloadDisabled",
         "extras.ZaxorExtras#filterTimelinePrecacheFlag"),
     ENHANCE_VIDEO_CALLS("enhance-video-calls",
+        "call.VideoCallBeautyFilter",
         "extras.ZaxorExtras#isVideoCallsEnhanced",
         "extras.ZaxorExtras#enableVideoCallFeature",
         "extras.ZaxorExtras#enableVideoCallFilterV2",

@@ -504,6 +504,26 @@ public final class ZaxorPrefs {
     public static final String LOCAL_KXV_PIN_SALT = "zaxor_kxv_pin_salt";
     public static final String LOCAL_KXV_PIN_HASH = "zaxor_kxv_pin_hash";
     public static final String LOCAL_KXV_DECOY_HASH = "zaxor_kxv_decoy_hash";
+    /** Opt-in Full-Bleed iOS 26 Floating Liquid Glass mode (content scrolls behind top, filter, and bottom glass bars); default off. */
+    public static final String LIQUID_GLASS_FULL_BLEED = "liquid_glass_full_bleed";
+    /** Route Zalo Location Google Maps via MicroG Dynamite with 16KB ELF preflight safety; default on. */
+    public static final String GOOGLE_MAPS_VIA_MICROG = "google_maps_via_microg";
+    /** Auto-enable GPU Bilateral Studio Beauty filter on all video calls (opt-in); default off. */
+    public static final String VIDEO_BEAUTY_ENABLED = "video_beauty_enabled";
+    /** Upgrade Zalo's native in-call beauty filter shader with KazeXor's clean bilateral GPU shader; default on. */
+    public static final String VIDEO_BEAUTY_UPGRADE_NATIVE = "video_beauty_upgrade_native";
+    /** Active Studio Beauty preset index (-1 = custom, 0..5 = built-in presets). */
+    public static final String VIDEO_BEAUTY_PRESET = "video_beauty_preset";
+    /** Studio Beauty bilateral skin smoothing intensity (0..100). */
+    public static final String VIDEO_BEAUTY_SMOOTH = "video_beauty_smooth";
+    /** Studio Beauty adaptive portrait radiance lift (0..100). */
+    public static final String VIDEO_BEAUTY_BRIGHT = "video_beauty_bright";
+    /** Studio Beauty natural rosé cheek undertone (0..100). */
+    public static final String VIDEO_BEAUTY_ROSY = "video_beauty_rosy";
+    /** Studio Beauty color temperature (0 = cool, 50 = neutral, 100 = warm golden). */
+    public static final String VIDEO_BEAUTY_WARMTH = "video_beauty_warmth";
+    /** Studio Beauty selective eye & detail clarity sharpening (0..100). */
+    public static final String VIDEO_BEAUTY_CLARITY = "video_beauty_clarity";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -557,6 +577,9 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.messages.InboxFilter.refreshGlassTheme(context);
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.call.VideoCallBeautyFilter.invalidateCache();
         } catch (Throwable ignored) { }
     }
 

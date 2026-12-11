@@ -37,7 +37,7 @@
 | **💬 Zalo (`60` bản vá)** | **8 Xưởng Việt Nam ngoại tuyến:** Tạo thẻ **VietQR 45+ ngân hàng NAPAS (CRC-16)**, **Chia tiền nhóm**, **Máy tính tiền ngay trong ô chat** (`=150k*3+30k` → 1 chạm xuất VietQR), **Ghi âm cuộc gọi 100% thuần Java** (`JavaAudioCaptureSession`, 0 JNI hook), kính **PrismGlass Cauchy-Dispersion AGSL**, **Chống lừa đảo Punycode & Đóng dấu CCCD**, **Két AES-256 `.kxv` (PIN Chim Mồi)**, **Bắt lịch họp 0 quyền**, **Anti-Recall Vault** & MicroG Drive/Maps |
 | **🖼️ Google Photos (`36` bản vá)** | **`PhotosMicroGMddBridge`** giải quyết triệt để lỗi **`0 MB` tải model AI** (*Portrait Blur, Unblur...*) trên máy không root dùng MicroG-RE; **`Auto 4K XL`** cô lập hardware codec tránh văng video 4K HDR; bộ phân tích từ vựng SQLite (`PhotosTimelineSqlRewriter`); tẩy EXIF/GPS không suy hao **ITU-T T.81**; dọn ảnh trùng SHA-256 + ảnh mờ dHash; **Soi lộ GPS Nhà**, Scan PDF & **`26` Quick Studios** |
 | **📸 Locket Widget (`62` bản vá)** | Động cơ sửa bytecode **Hermes `HBC v96` một lượt không phụ thuộc offset**, chuyển mã tải lên **HEVC → AVC**, đăng ảnh Thư viện 1 chạm & **`22` Studio sáng tạo** (*15 bộ lọc GPU · Fujifilm `.kxfilm` · Custom `.cube` 3D LUT · CineStill 800T · Dual-Cam PiP · 35mm Half-Frame · 4-Shot Burst Photobooth · Boomerang H.264 · Story Card 9:16 · Doodle/Sticker PNG · Wrapped & Ghost Friends Radar · Panic Máy tính chim mồi · 35 Icon*) |
-| **🎬 Netflix (`30` bản vá)** | Thư viện native AArch64 W^X **`libkxguard.so`** tự viết (`16 KB` page-aligned, `BTI/PAC`, 0 trang nhớ `RWX`, giữ nguyên **Widevine L1**), Hộp công cụ X0R trong player, cử chỉ MX, **Lặp hội thoại A-B + xuất Anki `.csv`**, 263 mã thể loại ẩn, bộ điều tốc tần số quét theo nhiệt (`120Hz/60Hz`), **Cinema Audio DSP & Ear Guard** và **Proxy SOCKS5/HTTP** riêng |
+| **🎬 Netflix (`30` bản vá)** | Thư viện native AArch64 W^X **`libkxguard.so`** tự viết (`16 KB`, `BTI/PAC`, 0 trang `RWX`, giữ nguyên **Widevine L1 / Dolby Vision**), **Phụ đề ngoài `.srt/.vtt` & Song ngữ**, **Lọc `[CC/SDH]` + Chống tối sub HyperOS + HDR Soft Gray**, **Chống spoil tập phim (Blur/Ẩn mô tả)**, **Chip nổi `⭐ IMDb · Fansub` tự lấy tên phim**, **5-Band Cinema EQ Studio**, **Chống chạm nhầm thanh tua Compose**, **1-Tap Soft Reload**, **382 mã thể loại ẩn**, Lặp A-B + Anki `.csv`, X0R HUD & Proxy SOCKS5/HTTP |
 
 ---
 
@@ -46,7 +46,7 @@
 ## 📱 Ứng Dụng Hỗ Trợ
 
 <!-- PATCHES_START_VI -->
-> **[v1.107.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.107.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**225 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
+> **[v1.108.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.108.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**225 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Xem chi tiết](PATCHES.md)
 
 | # | Ứng dụng | Số bản vá | Phiên bản | Tên gói |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@
 | **💬 Zalo (`60` patches)** | **8 Offline VN Studios:** Scannable **45-bank NAPAS VietQR PNG invoices (CRC-16)**, **Group Bill Splitter**, **Inline chat calculator** (`=150k*3+30k` → 1-tap VietQR), **100% pure-Java call recorder** (`JavaAudioCaptureSession`, zero JNI hooks), **PrismGlass Cauchy-Dispersion AGSL**, **Punycode Anti-Phishing & CCCD Watermark**, **AES-256 `.kxv` Vault (Decoy PIN)**, **Zero-Perm Meeting Extractor**, **Anti-Recall Vault** & MicroG Drive/Maps |
 | **🖼️ Google Photos (`36` patches)** | **`PhotosMicroGMddBridge`** fixing the **`0 MB` AI model download failure** (*Portrait Blur, Unblur...*) on non-root MicroG-RE; wait-free **`Auto 4K XL`** hardware-codec isolation; lexical SQLite rewriter (`PhotosTimelineSqlRewriter`); lossless **ITU-T T.81** EXIF/GPS scrubber; SHA-256 duplicate + dHash blur cleaner; **GPS Home-Leak Auditor**, PDF Scanner & **`26` Quick Studios** |
 | **📸 Locket Widget (`62` patches)** | Single-pass offset-free **Hermes `HBC v96`** patch engine, empirical **HEVC → AVC** upload transcoding, 1-tap Gallery photo upload & **`22` Creative Studios** (*15 GPU filters · Fujifilm `.kxfilm` · Custom `.cube` 3D LUT · CineStill 800T · Dual-Cam PiP · 35mm Half-Frame · 4-Shot Burst Photobooth · H.264 Boomerang · 9:16 Story Card · Doodle/Sticker PNG · Wrapped & Ghost Radar · Decoy Calculator Panic Lock · 35 Icons*) |
-| **🎬 Netflix (`30` patches)** | Clean-room AArch64 W^X **`libkxguard.so`** (`16 KB` page-aligned, `BTI/PAC`, zero `RWX` pages, **Widevine L1** intact), Spatial Glass X0R In-Player Toolbox, MX gestures, **A-B Dialogue Loop + Anki `.csv` export**, 263 hidden genre codes, thermal `120Hz/60Hz` governor, **Cinema Audio DSP & Ear Guard**, and per-app **SOCKS5/HTTP Proxy** |
+| **🎬 Netflix (`30` patches)** | Clean-room AArch64 W^X **`libkxguard.so`** (`16 KB`, `BTI/PAC`, zero `RWX`, **Widevine L1 / Dolby Vision** intact), **External `.srt/.vtt` & Dual Subtitles**, **Native `[CC/SDH]` Cleaner + Xiaomi HyperOS Anti-Dim + OLED HDR Soft Gray**, **Anti-Spoiler Episode Blur/Mask**, **Auto-Title `⭐ IMDb · Fansub` Details Chip**, **5-Band Cinema EQ Studio**, **Compose SeekBar Tap-Guard**, **1-Tap Soft Reload**, **382 hidden genre codes**, A-B Loop + Anki `.csv`, Live X0R HUD & per-app SOCKS5/HTTP Proxy |
 
 ---
 
@@ -154,7 +154,7 @@
 ## 📱 Supported Applications
 
 <!-- PATCHES_START -->
-> **[v1.107.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.107.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**225 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.108.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.108.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**225 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

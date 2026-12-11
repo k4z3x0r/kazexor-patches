@@ -345,6 +345,18 @@ class NetflixExtensionSyncTest {
             "NetflixGenreCatalog.java",
             "HiddenCategoriesActivity.java",
             "SurpriseMeActivity.java",
+            // Wave X / Y / Z Clean-Room Studios & 2026 Feedback Killers
+            "NetflixExternalSubtitles.java",
+            "NetflixSubtitlePickerActivity.java",
+            "NetflixCinemaHud.java",
+            "NetflixMediaLookup.java",
+            "NetflixAudioEqStudio.java",
+            "NetflixCinemaClock.java",
+            "NetflixKeyMapper.java",
+            "NetflixHomeFeedGuard.java",
+            "NetflixSubtitleCleaner.java",
+            "NetflixSpoilerGuard.java",
+            "NetflixScreenOffGuard.java",
         )
         requiredJava.forEach { file ->
             assertTrue(File(javaDir, file).isFile, "Missing $file")
@@ -458,8 +470,17 @@ class NetflixExtensionSyncTest {
             "pausePlaybackForNoisyOutput",
             "applyLivePlaybackSpeed",
             "startSleepAtEndOfEpisode",
+            "startSleepAfterEpisodes",
             "consumeEndOfEpisodeSleepTimer",
             "extendSleepTimer",
+            "getBluetoothBondedDevices",
+            "startBluetoothDiscovery",
+            "startBleScanner",
+            "configureCueTextField",
+            "configureEpisodeFields",
+            "filterNativeSubtitleCues",
+            "overrideSubtitleForegroundColor",
+            "onEpisodeRowBound",
         ).forEach { methodName ->
             assertTrue(runtimeText.contains(methodName), "NetflixRuntime missing $methodName")
         }
@@ -490,7 +511,7 @@ class NetflixExtensionSyncTest {
             .getResourceAsStream("/netflix/kazexor_genre_catalog.json")!!
             .bufferedReader().use { it.readText() }
         assertTrue(catalogJson.contains("\"kazexor-netflix-genres-v1\""), "Catalog schema missing")
-        assertTrue(Regex("\"id\":\\s*\"\\d+\"").findAll(catalogJson).count() >= 200, "Catalog should contain >=200 genres")
+        assertTrue(Regex("\"id\":\\s*\"\\d+\"").findAll(catalogJson).count() >= 380, "Catalog should contain >=380 genres")
 
         val forbiddenPolicyTokens = listOf(
             "bypassSslPinningPatch",

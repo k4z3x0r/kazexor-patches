@@ -117,7 +117,7 @@ val netflixCoreHubSuitePatch = patch(
 @Suppress("unused")
 val netflixForcedUpdateCacheCleanerPatch = patch(
     name = "Forced-Update Bypass & Artwork Cache Cleaner",
-    description = "Bypasses forced version-upgrade walls on patched builds and adds a symlink-safe storage & artwork cache cleaner.",
+    description = "Bypasses forced version-upgrade walls on patched builds, adds a symlink-safe storage & artwork cache cleaner, and provides 1-Tap Fix Stuck-Load & Soft Reload Netflix (Error 12001).",
     default = true,
 ) {
     category(CATEGORY_SETTINGS)
@@ -152,7 +152,7 @@ val netflixAdFreePauseUmaBlockerPatch = patch(
 @Suppress("unused")
 val netflixCleanHomeGamesTrailersPatch = patch(
     name = "Clean Home Feed, Hide Games & Mute Trailers",
-    description = "Declutters noisy Home feed rows, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts.",
+    description = "Declutters noisy Home feed rows (2026 Podcasts, Vertical Clips, cross-row Home Deduplicator & local Keyword Blacklist), adds Anti-Spoiler Episode Blur & Synopsis Guard with 1-tap reveal, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts.",
     default = true,
 ) {
     category(CATEGORY_ADS)
@@ -189,7 +189,7 @@ val netflixNavTabsSmartDownloadsAlertsPatch = patch(
 @Suppress("unused")
 val netflixAv1HdrDolbyVisionUnlockerPatch = patch(
     name = "AV1, HDR10 & Dolby Vision Codec Unlocker",
-    description = "Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly on capable Android devices.",
+    description = "Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly, plus 1-tap Force SDR (Disable HDR) for dim displays and a live read-only Cinema Stats HUD.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -201,7 +201,7 @@ val netflixAv1HdrDolbyVisionUnlockerPatch = patch(
 @Suppress("unused")
 val netflixBitrateOfflineDownloadsPatch = patch(
     name = "Uncapped Cellular Bitrate & Offline Download Tweaks",
-    description = "Removes the restrictive 600 kbps cellular bitrate ceiling and unlocks multi-channel surround & offline download improvements.",
+    description = "Removes the restrictive 600 kbps cellular bitrate ceiling, adds a voluntary manual bitrate ceiling (0.5–15 Mbps), and unlocks multi-channel surround & offline download improvements.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -216,7 +216,7 @@ val netflixBitrateOfflineDownloadsPatch = patch(
 @Suppress("unused")
 val netflixBackgroundPipSplitScreenPatch = patch(
     name = "Background Playback, Always-PiP & Split-Screen",
-    description = "Enables background audio playback, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support.",
+    description = "Enables background audio playback, optional Auto-Pause on Screen Off, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -291,7 +291,7 @@ val netflixWatchTimeBingePacerPatch = patch(
 @Suppress("unused")
 val netflixPlayerToolboxAbLoopAnkiPatch = patch(
     name = "Player X0R Toolbox, A-B Dialogue & Anki Quote Lab",
-    description = "Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, and 32 scene bookmarks.",
+    description = "Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, Watch Wrapped report, OLED Cinema Clock, Bluetooth/Gamepad key mapper, 1-tap Force SDR & [CC/SDH] strip, and 32 scene bookmarks.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -338,7 +338,7 @@ val netflixPlayerTimeoutAwakeButtonsPatch = patch(
 @Suppress("unused")
 val netflixMxGesturesSwipeVolumeSeekPatch = patch(
     name = "MX Swipe Gestures, Horizontal & Volume-Key Seek",
-    description = "Adds MX-style vertical brightness & volume edge swipes, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock).",
+    description = "Adds MX-style vertical brightness & volume edge swipes with tunable sensitivity (50–180%), Accidental Tap-to-Seek Guard for Compose seekbars, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock).",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -354,7 +354,7 @@ val netflixMxGesturesSwipeVolumeSeekPatch = patch(
 @Suppress("unused")
 val netflixTouchLockZoomRotationPatch = patch(
     name = "Child Touch Lock, Fill-Screen Zoom & Rotation Lock",
-    description = "1-tap player touch lock, default fill-screen aspect zoom, custom orientation lock, system rotation enforcement, and preserved system brightness.",
+    description = "1-tap player touch lock, granular video zoom (100%–135% + Fill), custom orientation lock, system rotation enforcement, and preserved system brightness.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -372,7 +372,7 @@ val netflixTouchLockZoomRotationPatch = patch(
 @Suppress("unused")
 val netflixCinemaAudioBoostBalanceEarPatch = patch(
     name = "Cinema Audio Boost, Stereo Balance & Ear Guard",
-    description = "Hardware LoudnessEnhancer dialogue boost, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard.",
+    description = "Hardware LoudnessEnhancer dialogue boost, 5-Band Hardware Cinema EQ Studio (DynamicsProcessing API 28+) & Night DRC, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -403,7 +403,7 @@ val netflixPerDeviceAudioNoisyPausePatch = patch(
 @Suppress("unused")
 val netflixLanguageCatalogRegionLabPatch = patch(
     name = "Default Audio/Sub Language & Unlock Catalog Regions",
-    description = "Persists your preferred audio & subtitle languages and unlocks hidden catalog audio/subtitle tracks across regions without a VPN.",
+    description = "Persists your preferred audio & subtitle languages with automatic Clean Non-SDH track preference, and unlocks hidden catalog audio/subtitle tracks across regions without a VPN.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -418,7 +418,7 @@ val netflixLanguageCatalogRegionLabPatch = patch(
 @Suppress("unused")
 val netflixSubtitleStyleWcagBoxPatch = patch(
     name = "Custom Subtitle Styling & WCAG AA Backdrop Box",
-    description = "Customizes subtitle font, size, color, and bottom padding with a high-contrast WCAG AA backdrop box for crisp legibility.",
+    description = "External .srt/.vtt & Dual Subtitles studio, native [CC/SDH] noise cleaner, Xiaomi HyperOS anti-dim guard, OLED HDR Soft Gray / Warm Cream colors, 75% semi-transparent opacity, custom font/size/padding, and a high-contrast WCAG AA backdrop box.",
     default = true,
 ) {
     category(CATEGORY_PLAYBACK)
@@ -437,7 +437,7 @@ val netflixSubtitleStyleWcagBoxPatch = patch(
 @Suppress("unused")
 val netflixOledCinemaNightGrayscalePatch = patch(
     name = "True-Black OLED Cinema, Night Filter & Grayscale",
-    description = "True-black #000000 OLED theme, warm Cinema Night Filter & extra-dim blackout, plus grayscale late-night browsing mode.",
+    description = "True-black #000000 OLED theme, warm Cinema Night Filter, Dark-Scene Brightness Lift (+15/+30/+45%), extra-dim blackout, plus grayscale late-night browsing mode.",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
@@ -471,7 +471,7 @@ val netflixRefreshThermalFontExitPatch = patch(
 @Suppress("unused")
 val netflixHiddenGenreCatalogPatch = patch(
     name = "263 Hidden Genre Codes Browser & Surprise Me",
-    description = "Explores all 263 secret Netflix micro-genre category codes offline with instant deep-link launch and a Surprise Me randomizer.",
+    description = "Explores all 382 secret Netflix micro-genre category codes offline with instant deep-link launch, Surprise Me randomizer, and an Auto-Title 1-tap IMDb / TMDB / SubDL Fansub chip on Movie/Series Details.",
     default = true,
 ) {
     category(CATEGORY_APPEARANCE)
@@ -511,7 +511,7 @@ val netflixBiometricPinLockPatch = patch(
 @Suppress("unused")
 val netflixZeroTelemetryCleanSharePatch = patch(
     name = "Zero-Telemetry, Hide Device IDs & Clean Share Links",
-    description = "Blocks Netflix telemetry beacons, masks device/carrier identifiers & VPN flags, and strips trkid/shareUuid/vlang trackers from shared links.",
+    description = "Blocks Netflix telemetry beacons, masks device/carrier identifiers, VPN flags & Bluetooth scan results, and strips trkid/shareUuid/vlang trackers from shared links.",
     default = true,
 ) {
     category(CATEGORY_PRIVACY)

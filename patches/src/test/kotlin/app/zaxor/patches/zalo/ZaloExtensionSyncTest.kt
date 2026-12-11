@@ -206,6 +206,35 @@ class ZaloExtensionSyncTest {
         assertTrue(suitesSrc.contains("recalledMessageVaultPatch"), "recalledMessageVaultPatch must be bundled in ZaloFlagshipSuites.kt")
     }
 
+    @Test
+    fun `MapsMicroG 16KB preflight, Full-Bleed Liquid Glass opt-in, and GPU Video Call Beauty hooks stay synced`() {
+        val repoRoot = checkNotNull(locateRepoRoot())
+        val mapsPatch = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo/GoogleMapsMicroGPatch.kt").readText()
+        val mapsExt = File(repoRoot, "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/MapsMicroG.java").readText()
+        assertTrue(mapsPatch.contains("attachGoogleMapsMicroG"), "GoogleMapsMicroGPatch must attach its live settings toggle")
+        assertTrue(
+            mapsExt.contains("isElfAlignmentCompatibleWithPageSize") && mapsExt.contains("verifyNativeMapsBackendReady"),
+            "MapsMicroG must preflight 16KB ELF alignment and LibraryLoader before redirecting to MicroG Dynamite",
+        )
+
+        val glassPatch = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo/LiquidGlassNavigationBarPatch.kt").readText()
+        val glassExt = File(repoRoot, "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/LiquidGlassNav.java").readText()
+        assertTrue(glassPatch.contains("->pagerTop(Landroid/view/View;II)I"), "LiquidGlassNavigationBarPatch must hook MainTabFrameLayout.onLayout")
+        assertTrue(
+            glassExt.contains("ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false"),
+            "Full-Bleed Floating Liquid Glass must remain opt-in (default = false)",
+        )
+
+        val videoPatch = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo/EnhanceVideoCallsPatch.kt").readText()
+        assertTrue(
+            videoPatch.contains("Lorg/webrtc/GlShader;") &&
+                videoPatch.contains("->rewriteFragmentShader(Ljava/lang/String;)Ljava/lang/String;") &&
+                videoPatch.contains("->onUseProgram(I)V") &&
+                videoPatch.contains("->onDeleteProgram(I)V"),
+            "EnhanceVideoCallsPatch must wire all three clean-room GlShader beauty hooks",
+        )
+    }
+
     private fun locateRepoRoot(): File? {
         var dir: File? = File(System.getProperty("user.dir")).absoluteFile
         while (dir != null) {

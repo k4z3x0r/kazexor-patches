@@ -27,6 +27,7 @@ import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_PREFIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.RUNTIME_CLASS
 import app.zaxor.patches.netflix.shared.NetflixConstants.SETTINGS_ACTIVITY_NAME
+import app.zaxor.patches.netflix.shared.NetflixConstants.SUBTITLE_PICKER_ACTIVITY
 import app.zaxor.patches.netflix.shared.applyNetflixDefault
 import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.indexAfterSuperCall
@@ -89,6 +90,20 @@ internal val netflixSettingsMenuPatch = patch {
                                 ),
                             ),
                         ),
+                    ),
+                )
+            }
+            val pickerExists = (0 until activities.length).any {
+                (activities.item(it) as? Element)?.getAttribute("android:name") == SUBTITLE_PICKER_ACTIVITY
+            }
+            if (!pickerExists) {
+                application.appendChild(
+                    manifest.el(
+                        "activity",
+                        "android:name" to SUBTITLE_PICKER_ACTIVITY,
+                        "android:exported" to "false",
+                        "android:label" to "Netflix X0R Subtitles",
+                        "android:theme" to "@android:style/Theme.Translucent.NoTitleBar",
                     ),
                 )
             }
