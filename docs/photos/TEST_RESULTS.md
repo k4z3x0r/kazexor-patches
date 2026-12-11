@@ -1,6 +1,16 @@
-# Google Photos X0R (`8.3.0.1035852144`) — Verification & Dual-Device Test Results
+# Google Photos X0R (`8.4.0.1038368332` / `8.3.0.1035852144`) — Verification & Dual-Device Test Results
 
-## 0. Current Build — Wave 24 Sovereign Suite (`10` Clean-Room Pure-Java Engines · `36` Quick Studios · `12`-Action EXIF HUD Bridge, `Photos X0R`, `dev`, 2026-12-11)
+## 0. Current Build — Google Photos `8.4.0.1038368332` Stable Port (`36` Modular Studio & Feature Patches · `43` Live Controls, `dev`, 2026-12-12)
+
+| Gate | Command / Tool | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| Stock APK Cryptographic Verification (`8.4.0.1038368332`) | `apksigner verify --print-certs --verbose` + `aapt2 dump badging` on `com.google.android.apps.photos_8.4.0.1038368332-52841751_minAPI24(arm64-v8a)(nodpi)_apkmirror.com.apk` (`186,824,430` B) | **PASS** | `apksigner` **RC=0** (`v2`/`v3`/`v3.1` + SourceStamp verified), SHA-256 `7ae6a0cf7006e3cb819551e151aca7d5315839938452df2abfbb130880640a2f`, exact official Google signers (`5aad2bee...` API 33+ & `3d7a1223...` / SHA-1 `24bb24c0...` legacy lineage), `versionCode=52841751`, `minSdk=24`, `targetSdk=37`. |
+| Morphe CLI `v2.7.0` `--validate` (Full `36/36` & Recommended `32/32`) + `dexdump -c` | `morphe-desktop-2.7.0-all.jar patch --validate --unsigned` (All 36 incl. MicroG-RE, Clone, Custom Icons, Disable Play Auto-Updates; plus 32 Recommended-only) + `dexdump -c` | **PASS** | **All `36/36` applied cleanly (`15.6s`, `0` failed)**; **Recommended `32/32` applied cleanly (`12.7s`, `4` opt-in cleanly skipped, `0` failed)**; **`dexdump -c` `12/12` DEX files `RC=0` (`TOTAL_DEX_ERRORS=0`)**; manifest verified (`PhotosSettingsActivity exported=false`, `PhotosCleanShareProvider` authority relocated to `com.google.android.apps.photos.x0r.zaxor.cleanshare`, `AD_ID` stripped, `USE_BIOMETRIC` injected). |
+| Isolated Clone Physical Device Smoke Test (`49d8c506` Xiaomi 12T Pro `22081212G`, Android 15 / API 35, note: `/system/bin/su` present on QA device) | `zipalign -p 4` + `apksigner sign/verify` (`v2`/`v3` PASS, local QA keystore) + `adb install -r` isolated `com.google.android.apps.photos.x0r.qa840` + `cmd package compile -m verify -f` + `am start -W` + logcat audit + clean `adb uninstall` | **PASS** | Coexisted cleanly beside untouched stock `com.google.android.apps.photos` & `.x0r`; **ART `compile -m verify` `Success` (`RC=0`)**; **Cold Launch `HomeActivity` `TotalTime=664 ms`**, `PID 2673` alive after 5s; **`PhotosSettingsActivity` non-exported `SecurityException` guard PASS**; **`FATAL_OR_LINKAGE_HITS=0`**; logcat verified **`Photos X0R initialized (applied=43, safeMode=false)`** + **MicroG-RE Phenotype/MDD bootstrap**; QA package cleanly uninstalled. *(Environmental limitation per Rule 15: device `49d8c506` has `/system/bin/su`; non-root parity enforced by zero-root static/unit gates.)* |
+
+---
+
+## 0-prev-w24. Wave 24 Sovereign Suite (`8.3.0.1035852144` · `10` Clean-Room Pure-Java Engines · `36` Quick Studios · `12`-Action EXIF HUD Bridge, `dev`, 2026-12-11)
 
 | Gate | Command / Tool | Status | Notes |
 | :--- | :--- | :---: | :--- |

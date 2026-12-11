@@ -56,7 +56,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="48" height="48" alt="">
 
-**Supported versions:** `8.3.0.1035852144`
+**Supported versions:** `8.4.0.1038368332` `8.3.0.1035852144`
 
 | Patch | Details |
 |---|---|
