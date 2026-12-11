@@ -230,6 +230,14 @@ class MapsExtensionSyncTest {
         assertTrue(sysKt.contains("SPOOFED_PACKAGE_SIGNATURE"))
         assertTrue(sysKt.contains("PHENOTYPE_UPDATE_BROADCAST"))
         assertTrue(sysKt.contains("ensurePhenotypeSystemFlagRelaxed"))
+
+        // Verify Play Protect / UncertifiedDeviceActivity 3-layer guard wiring (#84)
+        val kernelKt = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/maps/shared/MapsPatchKernel.kt").readText()
+        assertTrue(kernelKt.contains("ensureDeviceCertificationGuardInstalled"))
+        assertTrue(kernelKt.contains("/UncertifiedDeviceActivity;"))
+        assertTrue(kernelKt.contains("DO_NOT_ENFORCE"))
+        assertTrue(kernelKt.contains("guardedStartActivity"))
+        assertTrue(kernelKt.contains("guardedFinish"))
     }
 
     private fun locateRepoRoot(): File? {

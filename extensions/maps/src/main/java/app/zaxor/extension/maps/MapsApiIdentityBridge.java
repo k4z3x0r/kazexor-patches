@@ -11,12 +11,17 @@
 package app.zaxor.extension.maps;
 
 import android.annotation.TargetApi;
+import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
 
 import java.net.URLConnection;
 import java.security.MessageDigest;
@@ -75,6 +80,10 @@ public final class MapsApiIdentityBridge {
     private static final Map<MessageDigest, Integer> DIGEST_STATES =
             Collections.synchronizedMap(new WeakHashMap<MessageDigest, Integer>());
     private static volatile boolean anyDigestTracked = false;
+
+    private static final long FINISH_SUPPRESS_WINDOW_MS = 500L;
+    private static final ThreadLocal<Activity> SUPPRESSED_FINISH_ACTIVITY = new ThreadLocal<Activity>();
+    private static final ThreadLocal<Long> SUPPRESSED_FINISH_DEADLINE_MS = new ThreadLocal<Long>();
 
     private MapsApiIdentityBridge() {}
 
@@ -295,6 +304,129 @@ public final class MapsApiIdentityBridge {
         if (md == null) return;
         removeDigestState(md);
         md.reset();
+    }
+
+    /** Returns true when a class name targets Google's Play Protect UncertifiedDeviceActivity wall. */
+    public static boolean isUncertifiedDeviceClassName(String className) {
+        if (className == null || className.isEmpty()) return false;
+        return className.endsWith(".UncertifiedDeviceActivity")
+                || "UncertifiedDeviceActivity".equals(className);
+    }
+
+    /** Returns true when an {@link Intent} launches Google's Play Protect UncertifiedDeviceActivity. */
+    public static boolean isUncertifiedDeviceIntent(Intent intent) {
+        if (intent == null) return false;
+        ComponentName component = intent.getComponent();
+        if (component != null && isUncertifiedDeviceClassName(component.getClassName())) {
+            return true;
+        }
+        String action = intent.getAction();
+        if (action != null && action.contains("UNCERTIFIED_DEVICE")) {
+            return true;
+        }
+        try {
+            Bundle extras = intent.getExtras();
+            if (extras != null
+                    && extras.containsKey("overrideNavBarColor")
+                    && extras.containsKey("customCtaText")) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+            // Unreadable custom Parcelable extras — not an UncertifiedDeviceActivity intent.
+        }
+        return false;
+    }
+
+    /**
+     * Static DEX bridge for {@link Context#startActivity(Intent)} inside methods referencing
+     * {@code UncertifiedDeviceActivity}. Blocks the Play Protect uncertified-device wall while
+     * leaving all unrelated launches in merged R8 lambdas completely untouched.
+     */
+    public static void guardedStartActivity(Context ctx, Intent intent) {
+        if (ctx == null) return;
+        if (isUncertifiedDeviceIntent(intent)) {
+            ZaxorMapsPrefs.recordHit("api_identity.uncertified_blocked");
+            recordBlockedUncertifiedLaunch(ctx, SystemClock.uptimeMillis());
+            return;
+        }
+        ctx.startActivity(intent);
+    }
+
+    /**
+     * Static DEX bridge for {@link Context#startActivity(Intent, Bundle)} inside methods
+     * referencing {@code UncertifiedDeviceActivity}.
+     */
+    public static void guardedStartActivityWithOptions(Context ctx, Intent intent, Bundle options) {
+        if (ctx == null) return;
+        if (isUncertifiedDeviceIntent(intent)) {
+            ZaxorMapsPrefs.recordHit("api_identity.uncertified_blocked");
+            recordBlockedUncertifiedLaunch(ctx, SystemClock.uptimeMillis());
+            return;
+        }
+        ctx.startActivity(intent, options);
+    }
+
+    /**
+     * Static DEX bridge for {@link Activity#finish()} inside methods referencing
+     * {@code UncertifiedDeviceActivity}. Suppresses ONLY the immediate follow-up {@code finish()}
+     * invoked on the same Activity right after blocking {@code UncertifiedDeviceActivity}.
+     */
+    public static void guardedFinish(Activity activity) {
+        if (activity == null) return;
+        if (shouldSuppressFollowUpFinish(activity, SystemClock.uptimeMillis())) {
+            ZaxorMapsPrefs.recordHit("api_identity.uncertified_finish_suppressed");
+            return;
+        }
+        activity.finish();
+    }
+
+    /** Static DEX bridge for {@link Activity#finishAffinity()} paired with {@link #guardedStartActivity}. */
+    public static void guardedFinishAffinity(Activity activity) {
+        if (activity == null) return;
+        if (shouldSuppressFollowUpFinish(activity, SystemClock.uptimeMillis())) {
+            ZaxorMapsPrefs.recordHit("api_identity.uncertified_finish_suppressed");
+            return;
+        }
+        activity.finishAffinity();
+    }
+
+    /** Static DEX bridge for {@link Activity#finishAndRemoveTask()} paired with {@link #guardedStartActivity}. */
+    public static void guardedFinishAndRemoveTask(Activity activity) {
+        if (activity == null) return;
+        if (shouldSuppressFollowUpFinish(activity, SystemClock.uptimeMillis())) {
+            ZaxorMapsPrefs.recordHit("api_identity.uncertified_finish_suppressed");
+            return;
+        }
+        activity.finishAndRemoveTask();
+    }
+
+    static void recordBlockedUncertifiedLaunch(Object caller, long nowMs) {
+        if (caller instanceof Activity) {
+            SUPPRESSED_FINISH_ACTIVITY.set((Activity) caller);
+            SUPPRESSED_FINISH_DEADLINE_MS.set(nowMs + FINISH_SUPPRESS_WINDOW_MS);
+        }
+    }
+
+    static boolean shouldSuppressFollowUpFinish(Activity activity, long nowMs) {
+        Activity pending = SUPPRESSED_FINISH_ACTIVITY.get();
+        Long deadline = SUPPRESSED_FINISH_DEADLINE_MS.get();
+        if (pending == null || deadline == null) {
+            return false;
+        }
+        if (nowMs > deadline) {
+            clearSuppressedFinishForTest();
+            return false;
+        }
+        if (pending == activity) {
+            clearSuppressedFinishForTest();
+            return true;
+        }
+        return false;
+    }
+
+    static void clearSuppressedFinishForTest() {
+        SUPPRESSED_FINISH_ACTIVITY.remove();
+        SUPPRESSED_FINISH_DEADLINE_MS.remove();
     }
 
     private static Integer removeDigestState(MessageDigest md) {

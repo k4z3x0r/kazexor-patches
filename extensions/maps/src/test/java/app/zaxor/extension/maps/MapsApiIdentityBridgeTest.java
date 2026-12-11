@@ -12,6 +12,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.After;
 import org.junit.Test;
@@ -28,6 +29,7 @@ public final class MapsApiIdentityBridgeTest {
     @After
     public void tearDown() {
         MapsApiIdentityBridge.setSelfCertsForTest();
+        MapsApiIdentityBridge.clearSuppressedFinishForTest();
         ZaxorMapsPrefs.MASTER_PAUSED = false;
     }
 
@@ -112,5 +114,19 @@ public final class MapsApiIdentityBridgeTest {
         MapsApiIdentityBridge.interceptReset(normal);
         byte[] normalResult = MapsApiIdentityBridge.interceptDigestBytes(normal, unrelatedPayload);
         assertArrayEquals(MessageDigest.getInstance("SHA-1").digest(unrelatedPayload), normalResult);
+    }
+
+    @Test
+    public void detectsUncertifiedDeviceActivityClassAndBoundsFollowUpFinishSuppression() {
+        assertTrue(MapsApiIdentityBridge.isUncertifiedDeviceClassName(
+                "com.google.android.gms.gmscompliance.ui.UncertifiedDeviceActivity"));
+        assertTrue(MapsApiIdentityBridge.isUncertifiedDeviceClassName("UncertifiedDeviceActivity"));
+        assertFalse(MapsApiIdentityBridge.isUncertifiedDeviceClassName("com.google.android.maps.MapsActivity"));
+        assertFalse(MapsApiIdentityBridge.isUncertifiedDeviceClassName(null));
+        assertFalse(MapsApiIdentityBridge.isUncertifiedDeviceIntent(null));
+
+        // Non-Activity callers do not arm finish suppression; null activity never suppresses
+        MapsApiIdentityBridge.recordBlockedUncertifiedLaunch("not-an-activity", 1_000L);
+        assertFalse(MapsApiIdentityBridge.shouldSuppressFollowUpFinish(null, 1_100L));
     }
 }
