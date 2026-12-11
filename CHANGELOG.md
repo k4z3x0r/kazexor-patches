@@ -1,3 +1,9 @@
+## [1.109.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.3...v1.109.0-dev.4) (2026-12-11)
+
+### ✨ New Features
+
+* **photos:** add verified support for Google Photos 8.4.0.1038368332 stable ([a019ec4](https://github.com/k4z3x0r/kazexor-patches/commit/a019ec4184ba0e82f305f00bd00592edb2063e34))
+
 ## [1.109.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0-dev.2...v1.109.0-dev.3) (2026-12-11)
 
 ### ✨ New Features
