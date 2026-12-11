@@ -627,7 +627,7 @@ val zaloContactsGridFocusReaderMusicPatch = patch(
 @Suppress("unused")
 val zaloPureJavaCallRecorderPatch = patch(
     name = "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-    description = "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer with zero native JNI hooks.",
+    description = "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by incoming/outgoing direction and time-of-day slots.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

@@ -3495,8 +3495,8 @@ public final class ZaxorSettingsPage {
             ZaloUi.zdsIcon(context, "voice_to_text", darkMode), true, darkMode, null);
         ZaloUi.setRowNote(ZaloUi.rowTitle(libraryRow),
             vietnamese ? "Thư viện bản ghi cuộc gọi" : "Call recording library",
-            vietnamese ? "Tìm kiếm, nghe lại, chia sẻ hoặc xóa bản ghi trực tiếp trong Zalo"
-                : "Search, play, share, or delete saved call recordings in-app", darkMode);
+            vietnamese ? "Lọc cuộc gọi đến/đi, khung giờ, nghe lại hoặc nhấn giữ đoạn chat → Cuộc gọi ghi âm"
+                : "Filter incoming/outgoing calls & time slots, play, or long-press any chat → Call recordings", darkMode);
         libraryRow.setOnClickListener(view -> BiometricLock.guardSensitiveAction(context,
             vietnamese ? "Xác thực để mở thư viện bản ghi" : "Authenticate to open recording library",
             () -> RecordingLibrary.show(context, darkMode, vietnamese)));

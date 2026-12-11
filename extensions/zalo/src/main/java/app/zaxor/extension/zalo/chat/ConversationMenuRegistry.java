@@ -224,11 +224,22 @@ public final class ConversationMenuRegistry {
         return false;
     }
 
+    /** Baked to {@code true} by {@code CallRecordingPatch} when applied. */
+    public static boolean isCallRecordingPatchApplied() {
+        return false;
+    }
+
     private static volatile boolean defaultsRegistered;
 
     /** Best-effort display title extractor from a Zalo conversation row model, falling back to convId. */
     public static String extractConversationTitle(Object row, String fallback) {
         if (row != null) {
+            // 1. Inspect attached ContactProfile field (e.g. xeq.c in 26.12.01) for alias-aware display name.
+            String profileName = extractProfileDisplayName(row, fallback);
+            if (profileName != null && !profileName.isEmpty()) {
+                return profileName;
+            }
+            // 2. Fallback to direct String fields on alternative row models.
             for (String field : new String[] { "displayName", "name", "title", "d", "c", "e" }) {
                 try {
                     Field f = findField(row.getClass(), field);
@@ -243,6 +254,57 @@ public final class ConversationMenuRegistry {
             }
         }
         return fallback == null ? "" : fallback;
+    }
+
+    private static String extractProfileDisplayName(Object row, String fallback) {
+        try {
+            Class<?> cls = row.getClass();
+            while (cls != null && cls != Object.class) {
+                for (Field f : cls.getDeclaredFields()) {
+                    if (f.getType().isPrimitive() || f.getType() == String.class) continue;
+                    if (!"com.zing.zalo.control.ContactProfile".equals(f.getType().getName())) continue;
+                    f.setAccessible(true);
+                    Object profile = f.get(row);
+                    if (profile == null) continue;
+                    String resolved = invokeProfileName(profile, fallback);
+                    if (resolved != null) return resolved;
+                }
+                cls = cls.getSuperclass();
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    private static String invokeProfileName(Object profile, String fallback) {
+        Class<?> pCls = profile.getClass();
+        for (String methodName : new String[] { "C0", "u0" }) {
+            try {
+                Method m = ZaloReflectCache.findPublicMethod(pCls, methodName, boolean.class);
+                if (m != null && m.getReturnType() == String.class) {
+                    Object val = m.invoke(profile, Boolean.TRUE);
+                    String clean = cleanDisplayName(val, fallback);
+                    if (clean != null) return clean;
+                }
+            } catch (Throwable ignored) { }
+        }
+        for (String methodName : new String[] { "u0", "getDisplayName", "getName" }) {
+            try {
+                Method m = ZaloReflectCache.findPublicMethod(pCls, methodName);
+                if (m != null && m.getReturnType() == String.class) {
+                    Object val = m.invoke(profile);
+                    String clean = cleanDisplayName(val, fallback);
+                    if (clean != null) return clean;
+                }
+            } catch (Throwable ignored) { }
+        }
+        return null;
+    }
+
+    private static String cleanDisplayName(Object val, String fallback) {
+        if (!(val instanceof String)) return null;
+        String s = ((String) val).trim();
+        if (s.isEmpty() || s.equals(fallback) || s.startsWith("http") || s.length() > 80) return null;
+        return s;
     }
 
     private static void ensureDefaultsRegistered() {
@@ -262,6 +324,7 @@ public final class ConversationMenuRegistry {
                 if (isChatTagsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.ChatTags", "registerMenuContributor");
                 if (isChatPeekPreviewPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.ChatPeekPreview", "registerConversationMenu");
                 if (isOfficialAccountsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.OfficialAccounts", "registerConversationMenu");
+                if (isCallRecordingPatchApplied()) tryRegister("app.zaxor.extension.zalo.call.RecordingLibrary", "registerConversationMenu");
             } finally {
                 defaultsRegistered = true;
             }
