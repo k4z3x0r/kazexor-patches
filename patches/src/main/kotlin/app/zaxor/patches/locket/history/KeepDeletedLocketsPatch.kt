@@ -11,6 +11,8 @@
 
 package app.zaxor.patches.locket.history
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
@@ -18,6 +20,17 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import app.zaxor.patches.locket.shared.PatchFeatureId
+import app.zaxor.patches.locket.shared.guardObjectReturnStaticOrEmptyList
+
+private val historyDeleteExistsFingerprint = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    strings = listOf("SELECT EXISTS(SELECT 1 FROM history_actions WHERE kind = 'delete' AND moment = ?)"),
+)
+
+private val historyDeletedListFingerprint = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    strings = listOf("SELECT moment FROM history_actions WHERE kind = 'delete'"),
+)
 
 /**
  * Registers the `KEEP_DELETED_LOCKETS` policy so locally cached History moments remain accessible
@@ -31,5 +44,23 @@ internal val keepDeletedLocketsPatch = patch {
 
     execute {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.KEEP_DELETED_LOCKETS)
+
+        // Native 2.2.3+ Room DB anti-delete hooks for `history_actions` (zero hardcoded obfuscated IDs).
+        historyDeleteExistsFingerprint.methodOrNull?.let { m ->
+            mutableClassDefBy(m.definingClass).methods
+                .firstOrNull { it.name == m.name && it.parameterTypes == m.parameterTypes }
+                ?.guardObjectReturnStaticOrEmptyList(
+                    PatchFeatureId.KEEP_DELETED_LOCKETS,
+                    "Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+                )
+        }
+        historyDeletedListFingerprint.methodOrNull?.let { m ->
+            mutableClassDefBy(m.definingClass).methods
+                .firstOrNull { it.name == m.name && it.parameterTypes == m.parameterTypes }
+                ?.guardObjectReturnStaticOrEmptyList(
+                    PatchFeatureId.KEEP_DELETED_LOCKETS,
+                    null,
+                )
+        }
     }
 }
