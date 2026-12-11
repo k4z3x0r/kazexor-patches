@@ -1,3 +1,14 @@
+## [1.111.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.110.0...v1.111.0) (2026-12-11)
+
+### ✨ New Features
+
+* **locket:** upgrade to 2.2.3 Pure Native, add O(1) RC bridge, Maps AuroraReflectCache & sync 280-patch matrix ([912a569](https://github.com/k4z3x0r/kazexor-patches/commit/912a56952ef1fbf12de33d45f8ab91163c3e642b))
+* **zalo:** add pro call player/notes/groupId, recalled media vault, smart call shield & full encrypted backup ([5f12c70](https://github.com/k4z3x0r/kazexor-patches/commit/5f12c70d9d4b52de0f71733034ef107feec104c8))
+
+### 🐛 Bug Fixes
+
+* **photos:** eliminate all 8.4.0 soft-hook drifts across Media3, BackupQueue, AuraTab & BottomNav ([774da76](https://github.com/k4z3x0r/kazexor-patches/commit/774da762ee8062eb6acbd130ea19ed42c06ddfa7))
+
 ## [1.110.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.109.0...v1.110.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
