@@ -1,10 +1,10 @@
-# KazeXor Sovereign — Persistent Autonomous Execution State
+# KazeXor Titan — Persistent Autonomous Execution State
 schema: kazexor-goal-state-v1
-updated_utc: "2026-12-10T20:36:48Z"
+updated_utc: "2026-12-11T23:35:00Z"
 repository: "https://github.com/k4z3x0r/kazexor-patches"
 current_branch: "dev"
-latest_stable_release: "v1.99.0"
-cycle_state: "READY_FOR_DEV_RELEASE"
+latest_dev_release: "v1.111.0"
+cycle_state: "DEV_CI_FIX_AND_VALIDATION"
 streams:
   research: "VERIFIED"
   implementation: "VERIFIED"
@@ -13,13 +13,13 @@ streams:
   security: "VERIFIED"
   testing: "VERIFIED"
   issue_resolution: "IN_PROGRESS"
-  dev_publication: "IMPLEMENTED"
+  dev_publication: "IN_PROGRESS"
   stable_publication: "AWAITING_STABLE_VALIDATION"
 metrics:
-  active_apps: 4
-  active_patches: 378
-  morphe_validate_passed: 378
-  upstream_modified_files: 0
+  active_apps: 5
+  active_patches: 280
+  provenance_gate_errors: 0
+  feature_gap_blockers: 0
   exact_patch_name_collisions: 0
-  hardcoded_r8_pins: 0
-  open_github_issues: 1
+  open_github_issues: 8
+  physical_device_smoke_passed: 5

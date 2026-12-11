@@ -534,6 +534,20 @@ public final class LocketI18n {
                 return "HUD máy ảnh tương phản cao ngoài trời";
             case GALLERY_PHOTO_UPLOAD:
                 return "Đăng ảnh từ thư viện & Đổi nút Flash";
+            case UNLOCK_LOCKET_GOLD:
+                return "Mở khóa quyền lợi Locket Gold";
+            case KEEP_DELETED_LOCKETS:
+                return "Giữ lại Locket đã xóa trong Lịch sử";
+            case KEEP_UNSENT_MESSAGES:
+                return "Giữ tin nhắn đã thu hồi";
+            case UNSEND_ANY_MESSAGE:
+                return "Thu hồi mọi tin nhắn (bỏ giới hạn 24h)";
+            case SCREENSHOT_PRIVACY_UNBLOCK:
+                return "Mở khóa chụp màn hình & quay màn hình";
+            case BYPASS_PLAY_INTEGRITY:
+                return "Vượt kiểm tra Play Integrity & App Check";
+            case BYPASS_SSL_PINNING:
+                return "Bỏ qua SSL Pinning (kiểm tra TLS)";
             default:
                 return feature.title;
         }
@@ -812,6 +826,20 @@ public final class LocketI18n {
                 return "Tăng độ tương phản nền mờ WCAG AA cho nhãn zoom, hẹn giờ, đèn flash và đường chân trời khi chụp ngoài trời nắng";
             case GALLERY_PHOTO_UPLOAD:
                 return "Chọn ảnh tĩnh từ thư viện máy để đăng thẳng lên Locket, hỗ trợ chuyển nút Flash thành nút chọn ảnh 1 chạm (nhấn giữ vẫn bật đèn pin LED)";
+            case UNLOCK_LOCKET_GOLD:
+                return "Đánh dấu tài khoản là gói Locket Gold cục bộ và ẩn các màn hình chặn trả phí Gold";
+            case KEEP_DELETED_LOCKETS:
+                return "Giữ nguyên các khoảnh khắc Locket đã lưu cục bộ trong Lịch sử ngay cả khi người gửi xóa";
+            case KEEP_UNSENT_MESSAGES:
+                return "Giữ lại nội dung tin nhắn trò chuyện đã lưu cục bộ sau khi người gửi thu hồi";
+            case UNSEND_ANY_MESSAGE:
+                return "Hiển thị nút Thu hồi cho tin nhắn của bạn ngay cả khi đã quá hạn 24 giờ của Locket";
+            case SCREENSHOT_PRIVACY_UNBLOCK:
+                return "Gỡ cờ FLAG_SECURE khi Locket đang mở để chụp ảnh và quay video màn hình bình thường";
+            case BYPASS_PLAY_INTEGRITY:
+                return "Cung cấp fallback App Check sạch và tra cứu bạn bè fetchUserV2 trên bản APK đã vá";
+            case BYPASS_SSL_PINNING:
+                return "Tắt kiểm tra OkHttp CertificatePinner để chứng chỉ kiểm tra TLS do người dùng cài đặt hoạt động bình thường";
             default:
                 return feature.subtitle;
         }
