@@ -80,6 +80,7 @@ public final class SettingsReset {
         app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
         app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
         app.zaxor.extension.zalo.call.VideoCallBeautyFilter.invalidateCache();
+        app.zaxor.extension.zalo.call.SmartCallShield.invalidateCache();
 
         // Restore Zalo's native online-status sharing flag if Zaxor had forced it OFF.
         if (wasHidingOnline && OnlineStatus.isOnlinePatchAvailable()) {

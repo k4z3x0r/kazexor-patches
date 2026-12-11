@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.108.0** (`main`) · **225 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.110.0-dev.1** (`dev`) · **266 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -56,7 +56,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="48" height="48" alt="">
 
-**Supported versions:** `8.3.0.1035852144`
+**Supported versions:** `8.4.0.1038368332` `8.3.0.1035852144`
 
 | Patch | Details |
 |---|---|
@@ -183,36 +183,77 @@
 
 | Patch | Details |
 |---|---|
-| **120Hz Refresh Lock, Thermal Governor &amp; Browse Font** | Locks 60/90/120Hz browse smoothness with thermal-aware playback pacing, custom browse font scale, muted haptics, and double-back exit. |
-| **263 Hidden Genre Codes Browser &amp; Surprise Me** | Explores all 382 secret Netflix micro-genre category codes offline with instant deep-link launch, Surprise Me randomizer, and an Auto-Title 1-tap IMDb / TMDB / SubDL Fansub chip on Movie/Series Details. |
-| **AV1, HDR10 &amp; Dolby Vision Codec Unlocker** | Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly, plus 1-tap Force SDR (Disable HDR) for dim displays and a live read-only Cinema Stats HUD. |
-| **Ad-Free Video, Pause Ads &amp; UMA Upsell Blocker** | Skips pre/mid/post-roll video ad breaks, hides pause-screen advertisements, and blocks intrusive UMA promo &amp; upsell popups. |
-| **Auto-Select Profile &amp; Skip Startup Splash** | Jumps straight into your default Netflix profile on launch and skips the loud startup splash &amp; Tudum animation. |
-| **Autoplay, Post-Play Credits &amp; Advisory Guard** | Controls trailer and next-episode autoplay, stops end-credits from shrinking into tiny post-play boxes, and hides content advisory overlays. |
-| **Background Playback, Always-PiP &amp; Split-Screen** | Enables background audio playback, optional Auto-Pause on Screen Off, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support. |
-| **Child Touch Lock, Fill-Screen Zoom &amp; Rotation Lock** | 1-tap player touch lock, granular video zoom (100%–135% + Fill), custom orientation lock, system rotation enforcement, and preserved system brightness. |
-| **Cinema Audio Boost, Stereo Balance &amp; Ear Guard** | Hardware LoudnessEnhancer dialogue boost, 5-Band Hardware Cinema EQ Studio (DynamicsProcessing API 28+) &amp; Night DRC, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard. |
-| **Clean Home Feed, Hide Games &amp; Mute Trailers** | Declutters noisy Home feed rows (2026 Podcasts, Vertical Clips, cross-row Home Deduplicator &amp; local Keyword Blacklist), adds Anti-Spoiler Episode Blur &amp; Synopsis Guard with 1-tap reveal, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts. |
-| **Custom Subtitle Styling &amp; WCAG AA Backdrop Box** | External .srt/.vtt &amp; Dual Subtitles studio, native [CC/SDH] noise cleaner, Xiaomi HyperOS anti-dim guard, OLED HDR Soft Gray / Warm Cream colors, 75% semi-transparent opacity, custom font/size/padding, and a high-contrast WCAG AA backdrop box. |
+| **1-Tap Child Player Touch Lock** | Adds a 1-tap touch lock overlay to prevent accidental screen taps during playback. |
+| **120Hz Refresh Rate Lock** | Locks 60Hz, 90Hz, or 120Hz display refresh rate for smoother browse scrolling.<br><sub>Options: Default refresh rate mode</sub> |
+| **382 Hidden Genre Codes &amp; IMDb/TMDB** | Explores 382 secret Netflix micro-genre category codes offline with Surprise Me randomizer and 1-tap IMDb/TMDB/SubDL lookup. |
+| **AV1, HDR10 &amp; Dolby Vision Unlocker** | Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ profiles, plus 1-tap Force SDR and Cinema Stats HUD.<br><sub>Options: Enable AV1 codec, Enable HDR10, Enable Dolby Vision, +2 more</sub> |
+| **Ad-Free Video &amp; Ad Break Skipper** | Skips pre-roll, mid-roll, and post-roll video ad breaks cleanly. |
+| **Always-On Picture-in-Picture (PiP)** | Forces Picture-in-Picture mode to remain available across all titles and plans. |
+| **Artwork Cache Cleaner &amp; Error 12001 Fix** | Symlink-safe artwork cache cleaner preserving DRM &amp; offline downloads, plus 1-tap Soft Reload for Error 12001. |
+| **Aurora X0R v5.1 Settings Hub** | Injects the Aurora X0R v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health &amp; .kxprof Backup).<br><sub>Options: Default settings language</sub> |
+| **Auto-Select Default Profile** | Automatically selects your saved Netflix profile on app launch.<br><sub>Options: Cold launch only</sub> |
+| **Background Audio Playback** | Keeps audio playing in the background with optional Auto-Pause on Screen Off. |
+| **Block Promotional Push Alerts** | Blocks promotional push notifications and notification permission nag dialogs. |
+| **Block UMA Promo &amp; Upsell Popups** | Suppresses server-pushed UMA promotional dialogs and subscription upsell popups.<br><sub>Options: Also block critical/blocking UMAs</sub> |
+| **Bypass Forced Version Updates** | Bypasses forced version-upgrade walls and app expiration lockouts on patched builds. |
+| **Cinema Loudness Boost &amp; 5-Band EQ** | Hardware LoudnessEnhancer dialogue boost (+3 to +15 dB), 5-Band Cinema EQ (API 28+), and Night DRC.<br><sub>Options: Default volume boost gain (dB), Default Cinema Audio DSP preset</sub> |
+| **Cinema Night Filter &amp; Dark-Scene Lift** | Warm blue-light night filter, Dark-Scene Brightness Lift (+15/+30/+45%), and Extra-Dim OLED blackout.<br><sub>Options: Default Extra-Dim strength, Default blue-light tint</sub> |
+| **Custom Browse Typography Scale** | Adjusts browse UI typography scale cleanly (85%–125%) without breaking Widevine L1. |
+| **Custom Double-Tap Seek Duration** | Sets exact double-tap forward and backward seek intervals (5s–30s).<br><sub>Options: Default double-tap seek step</sub> |
+| **Custom Player Controls Timeout** | Customizes how long player HUD controls remain visible before auto-hiding.<br><sub>Options: Default controls auto-hide timeout</sub> |
+| **Custom Player Orientation Lock** | Lets you lock player orientation (landscape, reverse-landscape, or sensor).<br><sub>Options: Default player orientation lock</sub> |
+| **Custom Press-and-Hold Speed** | Customizes the temporary press-and-hold playback speedup rate (1.5x–3.0x).<br><sub>Options: Default press-and-hold speed</sub> |
+| **Custom Subtitle Studio &amp; Dual Subs** | External .srt/.vtt and Dual Subtitles studio, [CC/SDH] noise cleaner, HyperOS anti-dim guard, and custom font/size/opacity.<br><sub>Options: Default subtitle color, Default subtitle font size (%), Default subtitle vertical bottom margin (%), +1 more</sub> |
 | **Custom app name** | [Opt-In] • Changes Netflix's launcher display label (default: Netflix X0R) at patch time<br><sub>Options: App name</sub> |
-| **Default Audio/Sub Language &amp; Unlock Catalog Regions** | Persists your preferred audio &amp; subtitle languages with automatic Clean Non-SDH track preference, and unlocks hidden catalog audio/subtitle tracks across regions without a VPN. |
+| **Declutter Home Feed &amp; Anti-Spoiler Blur** | Filters noisy Home feed rows (Podcasts, Vertical Clips, Top 10/Coming Soon), deduplicates rows, applies local keyword blacklists, and adds Anti-Spoiler episode blur.<br><sub>Options: Hide top Billboard hero banner, Hide Coming Soon / Reminders / Trailers, Hide Top 10 rows, +2 more</sub> |
+| **Default Fill-Screen Video Zoom** | Sets granular default video zoom (100%–135% and Fill-Screen crop-to-fill). |
+| **Disable Haptic &amp; Vibration Feedback** | Silences View, Compose, and Vibrator haptic feedback across the Netflix UI. |
 | **Disable Play Store auto-updates** | [Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK<br><sub>Options: versionCode offset</sub> |
-| **Fail-Closed Biometric &amp; PIN App Lock** | Secures Netflix profiles and watch history behind fail-closed Android BiometricPrompt and PIN authentication. |
-| **Forced-Update Bypass &amp; Artwork Cache Cleaner** | Bypasses forced version-upgrade walls on patched builds, adds a symlink-safe storage &amp; artwork cache cleaner, and provides 1-Tap Fix Stuck-Load &amp; Soft Reload Netflix (Error 12001). |
-| **MX Swipe Gestures, Horizontal &amp; Volume-Key Seek** | Adds MX-style vertical brightness &amp; volume edge swipes with tunable sensitivity (50–180%), Accidental Tap-to-Seek Guard for Compose seekbars, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock). |
-| **Netflix X0R Core &amp; libkxguard.so Native Guard** | Widevine-L1 safe clean-room native launch guard (libkxguard.so 16 KB BTI/PAC) + Aurora X0R v5.1 Spatial Glass Hub (222+ langs, 1-Tap Scenarios, Safe Mode, Hook Health &amp; .kxprof Backup). |
-| **Offline Watchlist &amp; Episode Notes Vault** | Saves personal watchlists, ratings, and episode notes completely offline with clean TXT/JSON export. |
-| **Per-Device Audio Profiles &amp; Headphone Auto-Pause** | Remembers separate audio DSP profiles for Headphones, Speaker, and Bluetooth, and auto-pauses cleanly on headphone disconnect. |
+| **Disable Player Pause Timeout** | Prevents the player from exiting back to browse after being paused for a long time. |
+| **Disable Smart Downloads** | Prevents unrequested Smart Downloads and Downloads For You background downloads. |
+| **Disable Trailer &amp; Episode Autoplay** | Prevents automatic trailer and next-episode autoplay across browse and playback.<br><sub>Options: Stop preview autoplay, Stop next-episode autoplay</sub> |
+| **Double-Back to Exit App** | Requires pressing Back twice on the root screen to avoid accidental app exits. |
+| **Enable Split-Screen Multi-Window** | Allows Netflix to run in Android split-screen and freeform multi-window modes. |
+| **Fail-Closed Biometric &amp; PIN Lock** | Secures Netflix profiles and watch history behind fail-closed BiometricPrompt and device PIN.<br><sub>Options: App Lock re-lock timeout</sub> |
+| **Headphone Disconnect Auto-Pause** | Automatically pauses playback cleanly when wired or Bluetooth headphones disconnect. |
+| **Hide Cluttered Player Buttons** | Selectively hides player overlay buttons (Moments, Cast, Lock, Report, Next Episode, Key Plays).<br><sub>Options: Hide Moments button, Hide Cast / Altcast button, Hide Lock button, +1 more</sub> |
+| **Hide Content Advisory Overlays** | Hides age rating and content advisory banners at the start of playback. |
+| **Hide Netflix Games Rows** | Removes Netflix Games promotional shelves and cards from the Home feed. |
+| **Hide Pause-Screen Ads** | Suppresses advertisements displayed when video playback is paused. |
+| **Hide Play Store Rating Prompts** | Suppresses in-app Play Store review and rating prompt dialogs. |
+| **Horizontal Swipe-to-Seek Scrubbing** | Adds MX-Player-style horizontal drag-to-seek scrubbing with accidental-tap guard. |
+| **Keep End Credits Full-Screen** | Stops end-credits from shrinking into tiny post-play boxes. |
+| **Keep Screen Awake &amp; Sleep Timer** | Keeps the screen awake during playback and adds an end-of-episode sleep timer. |
+| **Late-Night Grayscale Browse Filter** | Applies a Widevine-L1-safe grayscale filter to the browse UI for late-night viewing. |
+| **MX Vertical Brightness &amp; Volume Swipes** | Adds MX-Player-style vertical edge swipes for brightness and volume with tunable sensitivity (50%–180%).<br><sub>Options: Left-side brightness swipe, Right-side volume swipe</sub> |
+| **Mask Device IDs, VPN &amp; Bluetooth** | Masks Android ID, WiFi MAC/SSID, carrier identifiers, VPN flags, and Bluetooth scan results.<br><sub>Options: Spoof Android ID, Zero Google Advertising ID (GAID), Minimize local network fingerprint, +6 more</sub> |
+| **Mute Browse &amp; Home Trailers** | Keeps autoplaying browse and Home preview trailers muted by default. |
+| **Offline Download &amp; Surround Tweaks** | Unlocks multi-channel surround audio for offline downloads and keeps download features enabled.<br><sub>Options: Enable multi-channel offline audio, Ignore server offline-disabled flag</sub> |
+| **Offline Watchlist &amp; Episode Notes** | Saves personal watchlists, ratings, and episode notes completely offline with TXT/JSON export. |
+| **On-Device Scene Timestamp Bookmarks** | Saves up to 32 timestamped scene bookmarks per title locally on device. |
+| **Per-Device Audio DSP Profiles** | Remembers separate audio boost and EQ profiles for Headphones, Speaker, and Bluetooth. |
 | **Per-app SOCKS5 / HTTP proxy** | [1 Feature] • Routes Netflix OkHttp &amp; HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN<br><sub>Options: Proxy protocol, Proxy host (optional), Proxy port (optional)</sub> |
-| **Persistent Playback Speed, Hold-Rate &amp; Seek Steps** | Expands and remembers playback speed across episodes, customizes press-and-hold speedup rate, and sets exact double-tap seek intervals. |
-| **Player Controls Timeout, Keep Awake &amp; Hide Buttons** | Customizes player HUD auto-hide delay, keeps screen awake with end-of-episode sleep timer, and hides cluttered player overlay buttons. |
-| **Player X0R Toolbox, A-B Dialogue &amp; Anki Quote Lab** | Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, Watch Wrapped report, OLED Cinema Clock, Bluetooth/Gamepad key mapper, 1-tap Force SDR &amp; [CC/SDH] strip, and 32 scene bookmarks. |
-| **Remove Nav Tabs, Smart Downloads &amp; Promo Alerts** | Hides unwanted bottom navigation tabs, stops unrequested Smart Downloads, and blocks promotional push notifications &amp; permission nags. |
-| **Smart Auto-Skip Intros, Recaps &amp; Still-Watching** | Automatically skips show intros, recaps, and credits, dismisses 'Are you still watching?' prompts, and disables pause timeout. |
-| **True-Black OLED Cinema, Night Filter &amp; Grayscale** | True-black #000000 OLED theme, warm Cinema Night Filter, Dark-Scene Brightness Lift (+15/+30/+45%), extra-dim blackout, plus grayscale late-night browsing mode. |
-| **Uncapped Cellular Bitrate &amp; Offline Download Tweaks** | Removes the restrictive 600 kbps cellular bitrate ceiling, adds a voluntary manual bitrate ceiling (0.5–15 Mbps), and unlocks multi-channel surround &amp; offline download improvements. |
-| **Watch-Time Binge Guard, Sparkline &amp; Bedtime Pacer** | Tracks local 7-day viewing sparklines and reminds you with gentle binge-session and bedtime pacer alerts (100% on-device). |
-| **Zero-Telemetry, Hide Device IDs &amp; Clean Share Links** | Blocks Netflix telemetry beacons, masks device/carrier identifiers, VPN flags &amp; Bluetooth scan results, and strips trkid/shareUuid/vlang trackers from shared links. |
+| **Persistent 3.0x Playback Speed** | Expands playback speed range up to 3.0x and remembers your speed across episodes.<br><sub>Options: Default persistent playback speed</sub> |
+| **Player X0R Toolbox, A-B Loop &amp; Anki** | Draggable Spatial Glass in-player toolbox with precision A-B dialogue loop, -3s @ 0.75x quote study lab, Anki .csv export, and Watch Wrapped.<br><sub>Options: Show draggable X0R pill inside player</sub> |
+| **Preferred Audio &amp; Clean Non-SDH Subs** | Persists your preferred audio and subtitle languages with automatic Clean Non-SDH track selection.<br><sub>Options: Preferred audio language, Preferred subtitle language</sub> |
+| **Preserve System Screen Brightness** | Prevents Netflix from overriding your system brightness level. |
+| **Remove Unwanted Bottom Nav Tabs** | Hides unwanted bottom navigation bar tabs for a cleaner browse layout.<br><sub>Options: Hide Clips / Fast Laughs tab, Hide New &amp; Hot / Up Next tab, Hide Search tab, +2 more</sub> |
+| **Respect System Rotation Lock** | Forces the player to respect Android's system auto-rotation lock setting. |
+| **Safe-Listening Ear Health Guard** | Protects hearing with configurable maximum volume limits and safe-listening alerts.<br><sub>Options: High-volume exposure threshold (minutes), Auto gentle volume step-down (-15%)</sub> |
+| **Sanitize Shared Tracking Links** | Strips trkid, shareUuid, and vlang tracking parameters from shared Netflix URLs.<br><sub>Options: Strip 2-letter locale path prefix</sub> |
+| **Skip 'Are You Still Watching?'** | Automatically dismisses 'Are you still watching?' idle prompts during binge sessions. |
+| **Skip Startup Splash &amp; Tudum** | Skips the loud Netflix startup splash animation and Tudum intro sound. |
+| **Smart Auto-Skip Intros &amp; Recaps** | Automatically taps Skip Intro, Skip Recap, and Skip Credits buttons during playback.<br><sub>Options: Skip intros, Skip recaps, Auto-play Next Episode immediately</sub> |
+| **Stereo Left/Right Channel Balance** | Adjusts live left/right stereo channel balance (-100% to +100%) on ExoPlayer AudioTrack.<br><sub>Options: Default stereo balance (%)</sub> |
+| **Thermal Playback Refresh Governor** | Dynamically paces UI refresh rates during playback to reduce heat and battery drain. |
+| **True-Black OLED Cinema Theme** | Remaps Netflix surfaces to true-black #000000 OLED backgrounds to save battery and eliminate gray glow.<br><sub>Options: Keep subtle elevated card contrast</sub> |
+| **Uncapped Cellular Streaming Bitrate** | Removes the restrictive 600 kbps cellular bitrate ceiling with an optional manual cap (0.5–15 Mbps). |
+| **Unlock Regional Catalog Languages** | Unlocks hidden regional audio and subtitle catalog tracks without requiring a VPN.<br><sub>Options: Default catalog locale</sub> |
+| **Volume-Key Long-Press Seeking** | Use hardware volume-up/down long-presses to seek forward and backward (even under Touch Lock).<br><sub>Options: Long-press hold duration (ms)</sub> |
+| **WCAG AA Subtitle Backdrop Box** | Adds a high-contrast WCAG AA semi-transparent backdrop box behind subtitles. |
+| **Watch-Time Binge Guard &amp; Sparkline** | Tracks local 7-day watch-time sparklines and provides gentle binge-session and bedtime pacer alerts.<br><sub>Options: Watch-time reminder interval</sub> |
+| **Zero-Telemetry &amp; Analytics Blocker** | Blocks Netflix telemetry beacons, AD_ID tracking, and background analytics.<br><sub>Options: Strip AD_ID &amp; Install Referrer permissions</sub> |
+| **libkxguard.so Native Launch Guard** | Widevine-L1-safe clean-room native tamper bypass and 16 KB BTI/PAC launch guard. |
 
 ---
 
@@ -230,7 +271,7 @@
 | **44.1kHz Studio Voice Notes, Speed &amp; .m4a Saver** | Upgrades voice messages to crisp 44.1kHz studio audio with persistent playback speed control and 1-tap .m4a audio export. |
 | **5x2 Contacts Grid, Focus Reader &amp; Profile MP3 Music** | Expands search recent contacts to a dense 5x2 grid, adds distraction-free Chat Focus Reader mode, and restores Profile MP3 Music. |
 | **Ad-Free Inbox, Timeline, Stories &amp; ZVideo Blocker** | Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, and ZVideo feed advertisements. |
-| **Adaptive Launcher Icon Studio** | [10 Presets] • 9 Built-In Adaptive Launcher Icons (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, Minimal White, Stealth Notes) + Custom User Icon Import • Live switching in Aurora v5.0 Hub with synced splash &amp; notification icons<br><sub>Options: Custom icon: foreground, Custom icon: monochrome, Custom icon: notification, +2 more</sub> |
+| **Adaptive Launcher Icon Studio** | [13+ Presets] • 9 Adaptive Icons + Live Disguise Aliases (Notes, Calculator, Calendar &amp; optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching<br><sub>Options: Custom icon: foreground, Custom icon: monochrome, Custom icon: notification, +3 more</sub> |
 | **Anti-Recall Keeper &amp; Recalled Message Vault** | Keeps incoming recalled messages visible in-place with clean inline badges and archives them in a local searchable Recalled Message Vault with TXT/JSON export. |
 | **Biometric App Lock &amp; Relock Grace Timer** | Secures Zalo &amp; private chats with fail-closed biometric/PIN authentication and configurable background relock grace intervals. |
 | **Bottom Navigation Customizer &amp; Minimal Top Bar** | Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace. |
@@ -243,24 +284,24 @@
 | **Custom App Name** | [Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo X0R) without cloning the package<br><sub>Options: Launcher app name</sub> |
 | **Custom Chat Wallpaper &amp; High-Contrast Timestamps** | Applies custom per-chat wallpapers with legible WCAG AAA high-contrast message timestamps. |
 | **Custom Disappearing Message TTL &amp; E2EE Everywhere** | Unlocks flexible disappearing message timers (10s–7d) and enables End-to-End Encryption controls across supported chats. |
-| **Custom Reactions, Thanos Delete &amp; Disable Chat FX** | Customizes quick chat reaction emojis, adds Thanos snap instant-delete animations, and disables distracting seasonal chat effects. |
+| **Custom Reactions, Thanos Delete &amp; Disable Chat FX** | Unlocks custom &amp; native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects. |
 | **Custom Typeface &amp; App Font Scale (89%–160%)** | Loads custom .ttf/.otf typefaces across Zalo and fine-tunes global interface typography scaling from 89% to 160%. |
 | **Dynamic Accent Colors, Bubble Text &amp; Avatar Comet** | Personalizes header gradients, dynamic accent themes, 5-target chat text &amp; bubble colors, and animated avatar comet rings. |
 | **EXIF Scrubber, CCCD Mosaic &amp; Local .kxv Vault** | Losslessly strips GPS/camera EXIF from shared photos, adds Privacy Mosaic &amp; CCCD Anti-Fraud Watermark Studio, and unlocks the Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN. |
 | **External Browser Links, Substring Copy &amp; Exact Time** | Opens chat links in your default external browser, unlocks partial substring &amp; zero-width-free text copy, and displays exact HH:mm:ss timestamps. |
-| **Floating Mini Chat Heads &amp; Foldable Bounds Guard** | Enables touch-safe floating Mini Chat Heads with smart screen-edge clamping across rotations and foldable screens. |
+| **Floating Mini Chat Heads &amp; Foldable Bounds Guard** | Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables &amp; tablets. |
 | **Glass Inbox Filter Chips, Tags &amp; Work Labels** | Adds Liquid Glass inbox filter chips, custom color chat tags, and unlocks Comm4Work chat classification labels. |
 | **Google Photos Picker Redirect** | [Opt-In] • Redirects Zalo's built-in Google Photos media picker &amp; queries manifest to a patched/cloned Google Photos package<br><sub>Options: Photos package name</sub> |
 | **Hide zCloud, Birthday, Friend Cards, Tooltips &amp; Dots** | Strips friend recommendation cards, chat onboarding tooltips, zCloud upsell prompts, Birthday Hub banners, and Discovery red dots. |
-| **Inbox Declutter (Hide Media, Business &amp; OA Boxes)** | Adds per-chat inbox privacy declutter and hides Media Box, Business Box, Official Accounts, and zStyle promos from Messages. |
+| **Inbox Declutter (Hide Media, Business &amp; OA Boxes)** | Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, per-OA VN Bank/EVN allowlist, and hides Media, Business, OA &amp; zStyle boxes. |
 | **Inline 8-Language Chat Translator &amp; Smart Auto-Reply** | Translates chat messages inline across 8 languages and runs schedule-linked auto-reply profiles (Driving/After-Work/Meeting/Weekend + VIP skip). |
 | **Live Call Network Quality HUD &amp; Call Volume Boost** | Displays real-time Wi-Fi/4G/5G call signal/latency HUD during calls and boosts voice call earpiece/speaker volume cleanly. |
 | **Live Media Info Inspector (EXIF, GPS &amp; HD Verdict)** | Inspects resolution, file size, compression quality, EXIF camera metadata, and GPS risk directly on chat photos and videos. |
 | **Local Message Reminders &amp; Auto-Save Chat Drafts** | Schedules per-chat local follow-up reminders with zero cloud sync and automatically preserves unsent composer drafts. |
 | **Lossless Full-Res Photos &amp; 1080p/60fps Video Upload** | Sends photos in uncompressed original resolution and forces maximum 1080p/60fps video upload bitrate. |
-| **MicroG Dynamite Google Maps Location Bridge** | Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps (with ELF alignment preflight &amp; live X0R Settings toggle). |
+| **MicroG Dynamite Google Maps Location Bridge** | Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).<br><sub>Options: Custom Google Maps API key</sub> |
 | **MicroG-RE Google Drive Backup &amp; OAuth Recovery** | Restores the hidden Google Drive backup UI, bridges Drive tokens &amp; OAuth consent cleanly through MicroG-RE, and bypasses Drive Contacts permission nags. |
-| **My Cloud PIN Hide, 10-Chat Pinning &amp; Group Nicknames** | Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, enables group nicknames, and adds quick chat header rename. |
+| **My Cloud PIN Hide, 10-Chat Pinning &amp; Group Nicknames** | Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, pins favorite chats at top of Share/Forward sheet, enables group nicknames, and adds quick chat header rename. |
 | **Non-Root Fast Push Accelerator &amp; Keep-Alive** | Eliminates delayed Zalo messages on aggressive OEM ROMs with rate-budgeted FCM WakeLock, 15s reconnect cap, and clean Keep-Alive. |
 | **Notification Quick Mark-Read, Promo &amp; Stranger Filter** | Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts. |
 | **OLED Night Comfort Dimmer &amp; 120Hz Refresh Lock** | Adds a zero-overlay OLED night comfort &amp; warm amber dimmer plus 90/120/144Hz high refresh rate lock for silky scrolling. |
@@ -271,11 +312,11 @@
 | **Per-Contact Notes Vault &amp; Message Bookmarks** | Stores searchable offline CRM notes per contact, Group Focus Digest &amp; VN Money Tally, and unlimited local message bookmarks. |
 | **PrismGlass AGSL Nav Dock, Chat &amp; Context Menu** | Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode with live scrolling behind Search, Filter &amp; Dock. |
 | **Punycode Anti-Phishing &amp; Link Redirect Sandbox** | Detects Punycode/IDN/VNeID/VN-Bank lookalike scam links with SSRF-safe HEAD preview, interactive redirect chain sandbox, and URL tracker stripping. |
-| **Pure-Java 1:1 &amp; Group Voice/Video Call Recorder** | Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer with zero native JNI hooks. |
-| **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts sensitive lockscreen push previews. |
+| **Pure-Java 1:1 &amp; Group Voice/Video Call Recorder** | Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu &amp; Chat Info filtered by incoming/outgoing direction and time-of-day slots. |
+| **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, redacts lockscreen previews, and adds opt-in Protected Chat capture &amp; copy freedom. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo<br><sub>Options: Clone package name, Clone app name</sub> |
-| **Stealth Read, Delivery &amp; Typing Receipt Shields** | Suppresses outbound Read Receipts (with on-demand Mark as Read button), Delivery Receipts, Typing indicator, and Voice-Recording status. |
+| **Stealth Read, Delivery &amp; Typing Receipt Shields** | Suppresses outbound Read/Delivery/Typing receipts with quick Hide-Seen &amp; Mark-Read buttons plus Read-Only Peek &amp; Pop chat preview. |
 | **Sticker/GIF Saver, Hidden Packs &amp; Compact Tray** | Saves stickers &amp; GIFs, shares hidden sticker packs, disables sticker autoplay &amp; suggestion clutter, and compacts the sticker tray. |
 | **Timeline Declutter (Stories, ZVideo, Autoplay &amp; Precache)** | Hides Stories bar, Feed Video section &amp; ZVideo tab, disables video autoplay and background precache reload, holds stories at end, and stops auto-sharing profile updates. |
 | **True-Black OLED Static Theme** | [Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen |

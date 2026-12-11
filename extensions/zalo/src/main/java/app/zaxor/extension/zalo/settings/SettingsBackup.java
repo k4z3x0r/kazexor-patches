@@ -284,7 +284,29 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.LIQUID_GLASS_FULL_BLEED,
             ZaxorPrefs.GOOGLE_MAPS_VIA_MICROG,
             ZaxorPrefs.VIDEO_BEAUTY_ENABLED,
-            ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE
+            ZaxorPrefs.VIDEO_BEAUTY_UPGRADE_NATIVE,
+            ZaxorPrefs.CHAT_PEEK_PREVIEW,
+            ZaxorPrefs.PROTECTED_CHAT_FREEDOM,
+            ZaxorPrefs.OA_ALLOWLIST_MODE,
+            ZaxorPrefs.OA_ALLOWLIST_VN_BANKS,
+            ZaxorPrefs.RECALLED_KEEP_OWN,
+            ZaxorPrefs.SHOW_QUICK_SEEN_TOGGLE,
+            ZaxorPrefs.SHARE_SHEET_PINNED_ENABLED,
+            ZaxorPrefs.SHARE_SHEET_PIN_MY_CLOUD,
+            ZaxorPrefs.VOICE_TRANSCRIPT_ENABLED,
+            ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION,
+            ZaxorPrefs.LIQUID_GLASS_HEADER_AVATAR,
+            ZaxorPrefs.DOCK_X0R_SHORTCUT,
+            ZaxorPrefs.DUAL_PANE_FOLDABLE,
+            ZaxorPrefs.COMPACT_INBOX_LAYOUT,
+            ZaxorPrefs.HIDE_QUICK_MEDIA_BUTTONS,
+            ZaxorPrefs.GUARD_NOTIF_SOUND_RESET,
+            ZaxorPrefs.CALL_RECORDING_REMOTE_ONLY,
+            ZaxorPrefs.VIDEO_SKIP_REENCODE,
+            ZaxorPrefs.RECALLED_MEDIA_ARCHIVE,
+            ZaxorPrefs.CALL_SHIELD_ENABLED,
+            ZaxorPrefs.CALL_SHIELD_QUIET_ONLY,
+            ZaxorPrefs.CALL_SHIELD_SHARE_QUIET_VIPS
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -326,7 +348,13 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.VIDEO_BEAUTY_BRIGHT,
             ZaxorPrefs.VIDEO_BEAUTY_ROSY,
             ZaxorPrefs.VIDEO_BEAUTY_WARMTH,
-            ZaxorPrefs.VIDEO_BEAUTY_CLARITY
+            ZaxorPrefs.VIDEO_BEAUTY_CLARITY,
+            ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS,
+            ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT,
+            ZaxorPrefs.CALL_SHIELD_MODE,
+            ZaxorPrefs.CALL_SHIELD_SCOPE,
+            ZaxorPrefs.CALL_SHIELD_START_HOUR,
+            ZaxorPrefs.CALL_SHIELD_END_HOUR
         };
         for (String key : intKeys) map.put(key, "i");
 
@@ -342,7 +370,9 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.DEFAULT_PHOTO_QUALITY,
             ZaxorPrefs.INLINE_TRANSLATOR_LANG,
             ZaxorPrefs.AUTO_REPLY_MESSAGE,
-            ZaxorPrefs.LANGUAGE_OVERRIDE
+            ZaxorPrefs.LANGUAGE_OVERRIDE,
+            ZaxorPrefs.OA_ALLOWLIST_KEYWORDS,
+            ZaxorPrefs.REMINDER_CUSTOM_TEMPLATES_JSON
         };
         for (String key : stringKeys) map.put(key, "s");
 
@@ -625,6 +655,18 @@ public final class SettingsBackup extends Fragment {
                 || ZaxorPrefs.VIDEO_BEAUTY_WARMTH.equals(key)
                 || ZaxorPrefs.VIDEO_BEAUTY_CLARITY.equals(key)) {
             return Math.max(0, Math.min(100, value));
+        }
+        if (ZaxorPrefs.AUTO_CACHE_JANITOR_DAYS.equals(key)) {
+            return (value == 30 || value == 60 || value == 90) ? value : 0;
+        }
+        if (ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT.equals(key)) {
+            return (value == 100 || value == 125 || value == 150 || value == 200) ? value : 100;
+        }
+        if (ZaxorPrefs.CALL_SHIELD_MODE.equals(key) || ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key)) {
+            return Math.max(0, Math.min(1, value));
+        }
+        if (ZaxorPrefs.CALL_SHIELD_START_HOUR.equals(key) || ZaxorPrefs.CALL_SHIELD_END_HOUR.equals(key)) {
+            return Math.max(0, Math.min(23, value));
         }
         return value;
     }
