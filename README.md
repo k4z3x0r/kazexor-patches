@@ -1,26 +1,45 @@
+<div align="center">
+
 # KazeXor Patches
 
-> **Ngôn ngữ / Language:** 🇻🇳 **Tiếng Việt** · 🇬🇧 [**English**](#english)
+**Nghiên Cứu Độc Lập & Bộ Bản Vá Android 100% Không Cần Root Cho Hệ Sinh Thái Morphe**
 
-[![Thêm vào Morphe](https://img.shields.io/badge/%E2%9E%95_Th%C3%AAm_v%C3%A0o_Morphe-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
-[![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![94 Gói · 5 Ứng Dụng · Non-Root](https://img.shields.io/badge/94_G%C3%B3i_%C2%B7_5_%E1%BB%A8ng_D%E1%BB%A5ng_%C2%B7_Non--Root-10B981?style=for-the-badge)
+[![Thêm vào Morphe](https://img.shields.io/badge/%E2%9E%95_TH%C3%8AM_V%C3%80O_MORPHE_(1_CH%E1%BA%A0M)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
+[![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
+![94 Suites · 5 Apps](https://img.shields.io/badge/94_G%C3%B3i_Tinh_Hoa-5_%E1%BB%A8ng_D%E1%BB%A5ng-10B981?style=for-the-badge)
+![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
+![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Ng%C3%B4n_Ng%E1%BB%AF-0EA5E9?style=for-the-badge)
 
-👉 **[➕ Thêm nhanh nguồn KazeXor vào Morphe Manager (1 chạm)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)**
-Hoặc thêm thủ công trong **Morphe Manager → Sources → `+`**: `https://github.com/k4z3x0r/kazexor-patches`
+[**➕ Thêm vào Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [**🔬 Nghiên Cứu Nổi Bật**](#nghien-cuu-noi-bat) · [**📱 Ứng Dụng Hỗ Trợ**](#ung-dung-ho-tro) · [**📦 Cài Đặt**](#huong-dan-cai-dat) · [**⚖️ Bản Quyền & Luật Sao Chép**](#giay-phep) · [**🇬🇧 English**](#english)
 
-**KazeXor Patches** là bộ bản vá Android **100% không cần root** cho [Morphe](https://morphe.software), tập trung sâu vào **5 ứng dụng chủ lực** (**`94` Gói Tinh Hoa · `375+` công tắc bật/tắt sống**) từ các công trình nghiên cứu độc lập của **k4z3x0r**.
+</div>
 
-## 🔬 Các Bản Vá Nghiên Cứu Nổi Bật
+---
 
-| Ứng dụng | Nghiên cứu & tính năng độc quyền KazeXor |
+> [!TIP]
+> **Thêm nguồn vào Morphe Manager ngay:** Nhấn [**➕ Thêm vào Morphe (1 chạm)**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) — hoặc mở **Morphe Manager → Sources → `+` → Remote** và dán:
+> ```text
+> https://github.com/k4z3x0r/kazexor-patches
+> ```
+
+**KazeXor Patches** là kho **nghiên cứu kỹ thuật dịch ngược & bản vá Android không cần root** do **k4z3x0r** phát triển, tập trung chuyên sâu vào **5 ứng dụng chủ lực** (**`94` Gói Tinh Hoa · `375+` công tắc bật/tắt sống**) thay vì gom tràn lan các bản vá rời rạc. Mọi công tắc đều bật/tắt trực tiếp trong ứng dụng, tự ẩn phần chưa chọn lúc patch (`Zero Dead Hub Controls`) và không hardcode ký hiệu làm rối mã (`Zero Hardcoded R8`).
+
+---
+
+<a id="nghien-cuu-noi-bat"></a>
+
+## 🔬 Những Công Trình Nghiên Cứu Vá Độc Quyền
+
+| Mảng nghiên cứu | Đột phá kỹ thuật & bản vá nổi bật của KazeXor |
 | :--- | :--- |
-| **Nền tảng chung (`shared-ui`)** | **Aurora X0R v5.1 Spatial Glass** (`0.25x` AGSL + Blur API 31+), thẻ `Khi BẬT / Khi TẮT`, **222 ngôn ngữ**, 3 công cụ Pro (**Safe Mode · Hook Health · Backup `.kxprof`**) & khiên bytecode `ReturnVoidSafety` |
-| **Google Maps (`23` gói)** | 100% clean-room: **5 Phòng Lab Apex** (*Windshield OLED HUD*, *G-Force & Auto-SOS `>= 2.8g`*, *Tối ưu lộ trình `TSP 2-Opt` 25 điểm offline*, *Báo thức `Geo-Fence`*, *Radar vệ tinh `GNSS L5` & dẫn đường hầm*), AMOLED `#000000`, Co-Pilot TTS & cầu nối **VIETMAP LIVE / MicroG-RE** |
-| **Zalo (`20` gói)** | **8 Xưởng VN ngoại tuyến** (*thẻ VietQR 45+ ngân hàng*, *Chia tiền nhóm*, *Máy tính tiền ngay trong ô chat `=150k*3`*, *Bắt lịch họp 0 quyền*, *Che mờ/đóng dấu CCCD*, *Két AES-256 `.kxv` + PIN Chim Mồi*), kính **PrismGlass AGSL**, ghi âm cuộc gọi **100% thuần Java** & Anti-Recall Vault |
-| **Google Photos (`19` gói)** | **Cầu nối `MicroG-RE MDD`** trị lỗi `0 MB` tải model AI trên máy không root, **`Auto 4K XL`** cô lập hardware codec, tẩy EXIF/GPS không suy hao ITU-T T.81, dọn ảnh trùng/mờ & **`26` Quick Studios** |
-| **Locket Widget (`18` gói)** | Máy sửa **Hermes `HBC v96`** 1 lượt + chuyển mã **HEVC→AVC**, đăng ảnh Thư viện 1 chạm & **`22` Studio sáng tạo** (*3D LUT `.cube`*, *Fujifilm `.kxfilm`*, *CineStill 800T*, *Dual-Cam PiP*, *Half-Frame*, *Photobooth*, *Boomerang*, *Wrapped*, *35 Icon*) |
-| **Netflix (`14` gói)** | Thư viện native AArch64 W^X **`libkxguard.so`** (16 KB BTI/PAC, giữ **Widevine L1**), Hộp công cụ X0R trong player, cử chỉ MX, lặp A-B + xuất **Anki `.csv`**, 263 mã thể loại ẩn, Thermal 120Hz/60Hz & Proxy SOCKS5/HTTP |
+| **🧊 Nền tảng chung (`shared-ui`)** | **Aurora X0R v5.1 Spatial Glass** (`0.25x` AGSL + Window Blur API 31+), thẻ giải thích kép `Khi BẬT / Khi TẮT`, **222 ngôn ngữ (248 locale / 17 RTL)**, **3 Vũ Khí Pro** (*Safe Mode 1 chạm · Hook Health & Crash Flight Recorder lọc PII qua `AuroraRedactor` · Backup `.kxprof` CRC-32*), giáp bytecode **`ReturnVoidSafety` / `ReturnHookSafety` / `AArch64ElfScanner`** |
+| **🗺️ Google Maps (`23` gói)** | **100% nghiên cứu clean-room:** **5 Phòng Lab Apex** (*Chiếu gương kính lái OLED `Windshield HUD`* · *G-Force / Góc nghiêng / Auto-SOS va chạm `>= 2.8g`* · *Tối ưu lộ trình `TSP 2-Opt` 25 điểm offline* · *Báo thức `Geo-Fence` offline* · *Radar vệ tinh `GNSS L5` + dẫn đường hầm `Dead-Reckoning`*), True-Black `#000000` AMOLED, Co-Pilot TTS, Radar Camera `±45°`, cầu nối **VIETMAP LIVE**, **MicroG-RE** & vượt chặn Play Protect Uncertified (`#84`) |
+| **💬 Zalo (`20` gói)** | **8 Xưởng Việt Nam ngoại tuyến:** Tạo thẻ **VietQR 45+ ngân hàng NAPAS (CRC-16)**, **Chia tiền nhóm**, **Máy tính tiền ngay trong ô chat** (`=150k*3+30k` → 1 chạm xuất VietQR), **Ghi âm cuộc gọi 100% thuần Java** (`JavaAudioCaptureSession`, 0 JNI hook), kính **PrismGlass Cauchy-Dispersion AGSL**, **Chống lừa đảo Punycode & Đóng dấu CCCD**, **Két AES-256 `.kxv` (PIN Chim Mồi)**, **Bắt lịch họp 0 quyền**, **Anti-Recall Vault** & MicroG Drive/Maps |
+| **🖼️ Google Photos (`19` gói)** | **`PhotosMicroGMddBridge`** giải quyết triệt để lỗi **`0 MB` tải model AI** (*Portrait Blur, Unblur...*) trên máy không root dùng MicroG-RE; **`Auto 4K XL`** cô lập hardware codec tránh văng video 4K HDR; bộ phân tích từ vựng SQLite (`PhotosTimelineSqlRewriter`); tẩy EXIF/GPS không suy hao **ITU-T T.81**; dọn ảnh trùng SHA-256 + ảnh mờ dHash; **Soi lộ GPS Nhà**, Scan PDF & **`26` Quick Studios** |
+| **📸 Locket Widget (`18` gói)** | Động cơ sửa bytecode **Hermes `HBC v96` một lượt không phụ thuộc offset**, chuyển mã tải lên **HEVC → AVC**, đăng ảnh Thư viện 1 chạm & **`22` Studio sáng tạo** (*15 bộ lọc GPU · Fujifilm `.kxfilm` · Custom `.cube` 3D LUT · CineStill 800T · Dual-Cam PiP · 35mm Half-Frame · 4-Shot Burst Photobooth · Boomerang H.264 · Story Card 9:16 · Doodle/Sticker PNG · Wrapped & Ghost Friends Radar · Panic Máy tính chim mồi · 35 Icon*) |
+| **🎬 Netflix (`14` gói)** | Thư viện native AArch64 W^X **`libkxguard.so`** tự viết (`16 KB` page-aligned, `BTI/PAC`, 0 trang nhớ `RWX`, giữ nguyên **Widevine L1**), Hộp công cụ X0R trong player, cử chỉ MX, **Lặp hội thoại A-B + xuất Anki `.csv`**, 263 mã thể loại ẩn, bộ điều tốc tần số quét theo nhiệt (`120Hz/60Hz`), **Cinema Audio DSP & Ear Guard** và **Proxy SOCKS5/HTTP** riêng |
+
+---
 
 <a id="ung-dung-ho-tro"></a>
 
@@ -40,57 +59,95 @@ Hoặc thêm thủ công trong **Morphe Manager → Sources → `+`**: `https://
 
 <a id="huong-dan-cai-dat"></a>
 
-## 📦 Cài Đặt (3 Bước)
+## 📦 Cài Đặt Nhanh (3 Bước)
 
 1. Nhấn [**➕ Thêm vào Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) *(hoặc vào **Morphe Manager → Sources → `+`** dán `https://github.com/k4z3x0r/kazexor-patches`)*.
-2. Tải APK/APKM gốc đúng phiên bản ở bảng trên (Google Play / APKMirror).
-3. Chọn ứng dụng → **Recommended** → **Patch** → Cài đặt (**không cần root**), bật/tắt chi tiết ngay trong **Aurora X0R**.
+2. Tải APK/APKM gốc đúng phiên bản trong bảng trên (Google Play / APKMirror).
+3. Chọn ứng dụng → **Recommended** → **Patch** → Cài đặt (**100% không cần root**). Bật/tắt từng tính năng sống ngay trong **Aurora X0R**.
+4. *(Tùy chọn)* Xác thực chữ ký bản phát hành: `gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches`
+
+---
 
 <a id="giay-phep"></a>
 
-## ⚖️ Bản Quyền & Quyền Sao Chép (GPL-3.0 + Luật Morphe)
+## ⚖️ Bản Quyền, Quyền Sao Chép & Bảo Hộ Tên Người Nghiên Cứu (GPL-3.0 + Luật Morphe)
 
-Bản quyền © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)) — **GNU GPL-3.0** ([`LICENSE`](LICENSE)) kèm điều khoản **§7(b)/(c)** tại [`NOTICE`](NOTICE).
+> [!IMPORTANT]
+> **Bản quyền © 2026 k4z3x0r ([`https://github.com/k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches))**
+> Dự án phát hành theo giấy phép **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) kèm các điều khoản ràng buộc bổ sung theo **GPL-3.0 §7(b) & §7(c)** trong [`NOTICE`](NOTICE) và **Chuẩn Ghi Công Tệp `Modified by` của Morphe**.
 
-Mọi bản fork, port, sao chép hoặc phân phối lại (`.mpp` / `.mpe` / APK) dùng mã nguồn KazeXor **bắt buộc**:
-1. **Giữ tên tác giả nghiên cứu & link gốc:** Ghi rõ `KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)` trong `README`, `NOTICE`, trang phát hành và mục Giới thiệu trong app (`GPL-3.0 §5(d), §7(b)`).
-2. **Ghi tiêu đề `Modified by` theo chuẩn Morphe** ở mọi tệp chỉnh sửa (`GPL-3.0 §4, §5(a)`):
-   ```kotlin
-   // Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
-   // Modified by https://github.com/<your-username>/<your-repo>
-   ```
-3. **Giữ nguyên `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`** và **công khai mã nguồn theo GPL-3.0-or-later** (`§5(c), §6`).
-4. **Không dùng tên `KazeXor`, `Aurora X0R`, `Morphe`** làm thương hiệu bản fork (`§7(c)`). Vi phạm tự động chấm dứt giấy phép (`§8`).
+### Quyền & Nghĩa Vụ Bắt Buộc Khi Sao Chép, Fork, Port Hoặc Phân Phối Lại
 
-> Giám sát tuân thủ tự động: [`scripts/downstream_reuse_watch.py`](scripts/downstream_reuse_watch.py) · Hướng dẫn chi tiết: [`docs/PATCHES.md`](docs/PATCHES.md) · Nguồn gốc: [`docs/UPSTREAM.md`](docs/UPSTREAM.md) · [`docs/PROVENANCE.md`](docs/PROVENANCE.md) · [Báo lỗi](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) · [Bảo mật](.github/SECURITY.md)
+| Phạm vi | Quy định pháp lý bắt buộc |
+| :--- | :--- |
+| **✅ Được phép** | Sử dụng cá nhân, nghiên cứu học thuật, fork, port bản vá hoặc tích hợp mã nguồn vào dự án mở nguồn khác **khi tuân thủ đầy đủ 100% các nghĩa vụ bên dưới**. |
+| **📌 Bắt buộc — Ghi công người nghiên cứu (`GPL-3.0 §5(d), §7(b)`)** | Ghi rõ và dễ thấy **`KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)`** tại `README.md`, `NOTICE`, trang nguồn Morphe, trang phát hành (`.mpp`/APK) và mục *Giới thiệu / Pháp lý* trong ứng dụng. |
+| **📌 Bắt buộc — Tiêu đề tệp chuẩn Morphe (`GPL-3.0 §4, §5(a)`)** | Mọi tệp sao chép hoặc chỉnh sửa từ KazeXor **PHẢI giữ nguyên dòng `Copyright` của `k4z3x0r`** và thêm dòng `Modified by <URL repo của bạn>` ngay bên dưới (xem khung chuẩn bên dưới). |
+| **📌 Bắt buộc — Mở nguồn Copyleft (`GPL-3.0 §5(c), §6`)** | Bảo toàn nguyên bản [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) và công bố đầy đủ mã nguồn tương ứng dưới **GNU GPL-3.0-or-later** cho mọi gói `.mpp` / `.mpe` / APK phân phối ra ngoài. |
+| **🚫 Nghiêm cấm (`GPL-3.0 §7(c), §8`)** | Xóa/tẩy trắng tên tác giả nghiên cứu (`k4z3x0r`) hoặc tệp `NOTICE`; đổi tên biến/cấu trúc để nhận làm mã nguồn tự viết; đóng nguồn hoặc bán thương mại giấu code; dùng tên **`KazeXor`**, **`KazeXor Patches`**, **`Aurora X0R`** hay **`Morphe`** làm thương hiệu cho bản fork/phái sinh. |
+
+**Mẫu tiêu đề tệp bắt buộc theo Luật Morphe cho mọi bản chỉnh sửa / port từ KazeXor Patches:**
+
+```kotlin
+/*
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Modified by https://github.com/<your-username>/<your-repo>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+```
+
+> [!CAUTION]
+> **Hiệu lực chấm dứt giấy phép & Giám sát tự động 24/7:** Mọi hành vi sao chép vi phạm điều khoản ghi công, xóa `NOTICE` hoặc đóng nguồn sẽ **tự động chấm dứt toàn bộ quyền sử dụng giấy phép theo GPL-3.0 §8**.
+> Hệ thống **[Downstream Code & Feature Reuse Watch](scripts/downstream_reuse_watch.py)** ([workflow](.github/workflows/downstream-reuse-watch.yml)) tự động quét hàng ngày trên `780+` bundle Morphe và toàn bộ GitHub để kiểm toán tính tuân thủ `NOTICE` và bản quyền tác giả.
+
+<sub>Tài liệu chi tiết: [`docs/PATCHES.md`](docs/PATCHES.md) · [`PATCHES.md`](PATCHES.md) · Hồ sơ nguồn gốc & bên thứ ba: [`docs/UPSTREAM.md`](docs/UPSTREAM.md) · [`docs/PROVENANCE.md`](docs/PROVENANCE.md) · [`NOTICE`](NOTICE) · [Báo lỗi](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) · [Bảo mật](.github/SECURITY.md)</sub>
 
 ---
 
 <a id="english"></a>
 
+<div align="center">
+
 # KazeXor Patches (English)
 
-> **Language / Ngôn ngữ:** 🇻🇳 [**Tiếng Việt**](#kazexor-patches) · 🇬🇧 **English**
+**Independent Android Reverse-Engineering Research & 100% Non-Root Patch Portfolio for Morphe**
 
-[![Add to Morphe](https://img.shields.io/badge/%E2%9E%95_Add_to_Morphe-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
-[![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
-![94 Suites · 5 Apps · Non-Root](https://img.shields.io/badge/94_Suites_%C2%B7_5_Apps_%C2%B7_Non--Root-10B981?style=for-the-badge)
+[![Add to Morphe](https://img.shields.io/badge/%E2%9E%95_ADD_TO_MORPHE_(1--TAP)-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
+[![GPL-3.0 + §7(b)(c)](https://img.shields.io/badge/LICENSE-GPL--3.0_%2B_%C2%A77(b)(c)-1F6FEB?style=for-the-badge)](LICENSE)
+![94 Suites · 5 Apps](https://img.shields.io/badge/94_Flagship_Suites-5_Apps-10B981?style=for-the-badge)
+![100% Non-Root](https://img.shields.io/badge/Non--Root-Android_7--18_(API_24--38)-8B5CF6?style=for-the-badge)
+![222 Languages](https://img.shields.io/badge/Aurora_X0R-222_Languages-0EA5E9?style=for-the-badge)
 
-👉 **[➕ 1-Tap Add KazeXor Source to Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)**
-Or add manually in **Morphe Manager → Sources → `+`**: `https://github.com/k4z3x0r/kazexor-patches`
+[**➕ Add to Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [**🔬 Research Highlights**](#research-highlights) · [**📱 Supported Apps**](#supported-applications) · [**📦 Install**](#installation) · [**⚖️ Copyright & Morphe Rules**](#license) · [**🇻🇳 Tiếng Việt**](#kazexor-patches)
 
-**KazeXor Patches** is a **100% non-root** Android patch suite for [Morphe](https://morphe.software), focused deeply on **5 flagship apps** (**`94` Curated Suites · `375+` live switches**) built from independent research by **k4z3x0r**.
+</div>
 
-## 🔬 Original Research Highlights
+---
 
-| Application | Original KazeXor Research & Innovations |
+> [!TIP]
+> **Add this source to Morphe Manager:** Tap [**➕ Add to Morphe (1-Tap)**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) — or open **Morphe Manager → Sources → `+` → Remote** and paste:
+> ```text
+> https://github.com/k4z3x0r/kazexor-patches
+> ```
+
+**KazeXor Patches** is an independent **non-root Android reverse-engineering & patching suite** authored by **k4z3x0r**, laser-focused on **5 flagship apps** (**`94` Curated Suites · `375+` live switches**). Every feature toggles live inside the app, hides unselected controls cleanly (`Zero Dead Hub Controls`), and avoids hardcoded obfuscation (`Zero Hardcoded R8`).
+
+---
+
+<a id="research-highlights"></a>
+
+## 🔬 Signature Original Patch Research
+
+| Research Area | Key KazeXor Innovations & Patch Engineering |
 | :--- | :--- |
-| **Shared Platform (`shared-ui`)** | **Aurora X0R v5.1 Spatial Glass** (`0.25x` AGSL + API 31+ Blur), Dual `When ON / When OFF` cards, **222 languages**, 3 Pro Tools (**Safe Mode · Hook Health · `.kxprof` Backup**) & `ReturnVoidSafety` bytecode guards |
-| **Google Maps (`23` suites)** | 100% clean-room: **5 Apex Labs** (*Windshield OLED HUD*, *G-Force & Auto-SOS `>= 2.8g`*, *Offline `TSP 2-Opt` 25-stop optimizer*, *Offline `Geo-Fence` wake alarm*, *`GNSS L5` radar & tunnel Dead-Reckoning*), `#000000` AMOLED, Co-Pilot TTS & **VIETMAP LIVE / MicroG-RE** |
-| **Zalo (`20` suites)** | **8 Offline VN Studios** (*scannable 45-bank VietQR invoices*, *Group Bill Splitter*, *Inline chat math `=150k*3`*, *Zero-perm Meeting Extractor*, *CCCD Privacy Mosaic*, *AES-256 `.kxv` Vault + Decoy PIN*), **PrismGlass AGSL**, **100% pure-Java call recorder** & Anti-Recall Vault |
-| **Google Photos (`19` suites)** | **`MicroG-RE MDD` Bridge** fixing `0 MB` AI model downloads on non-root, **`Auto 4K XL`** hardware-codec isolation, lossless ITU-T T.81 EXIF/GPS scrubber, duplicate/blur cleaner & **`26` Quick Studios** |
-| **Locket Widget (`18` suites)** | Single-pass **Hermes `HBC v96`** engine + **HEVC→AVC** transcoding, 1-tap Gallery photo upload & **`22` Creative Studios** (*`.cube` 3D LUT*, *Fujifilm `.kxfilm`*, *CineStill 800T*, *Dual-Cam PiP*, *Half-Frame*, *Photobooth*, *Boomerang*, *Wrapped*, *35 Icons*) |
-| **Netflix (`14` suites)** | Clean-room W^X AArch64 **`libkxguard.so`** (16 KB BTI/PAC, **Widevine L1** intact), in-player X0R Toolbox, MX gestures, A-B Loop + **Anki `.csv`**, 263 hidden genres, thermal 120Hz/60Hz governor & SOCKS5/HTTP proxy |
+| **🧊 Shared Platform (`shared-ui`)** | **Aurora X0R v5.1 Spatial Glass** (`0.25x` AGSL + API 31+ Window Blur), Dual `When ON / When OFF` cards, **222 languages (248 locales / 17 RTL)**, **3 Pro Weapons** (*1-Tap Safe Mode · Live Hook Health & PII-redacted Crash Recorder via `AuroraRedactor` · `.kxprof` CRC-32 Backup*), and **`ReturnVoidSafety` / `ReturnHookSafety` / `AArch64ElfScanner`** bytecode armor |
+| **🗺️ Google Maps (`23` suites)** | **100% clean-room research:** **5 Apex Labs** (*OLED `Windshield HUD`* · *G-Force / Lean-Angle / `>= 2.8g` Impact Auto-SOS* · *Offline `TSP 2-Opt` 25-stop route optimizer* · *Offline `Geo-Fence` wake alarm* · *`GNSS L5` polar skyplot + tunnel `Dead-Reckoning`*), `#000000` AMOLED, Offline Co-Pilot TTS, `±45°` Speed Camera Radar, **VIETMAP LIVE**, **MicroG-RE** & Play Protect Uncertified bypass (`#84`) |
+| **💬 Zalo (`20` suites)** | **8 Offline VN Studios:** Scannable **45-bank NAPAS VietQR PNG invoices (CRC-16)**, **Group Bill Splitter**, **Inline chat calculator** (`=150k*3+30k` → 1-tap VietQR), **100% pure-Java call recorder** (`JavaAudioCaptureSession`, zero JNI hooks), **PrismGlass Cauchy-Dispersion AGSL**, **Punycode Anti-Phishing & CCCD Watermark**, **AES-256 `.kxv` Vault (Decoy PIN)**, **Zero-Perm Meeting Extractor**, **Anti-Recall Vault** & MicroG Drive/Maps |
+| **🖼️ Google Photos (`19` suites)** | **`PhotosMicroGMddBridge`** fixing the **`0 MB` AI model download failure** (*Portrait Blur, Unblur...*) on non-root MicroG-RE; wait-free **`Auto 4K XL`** hardware-codec isolation; lexical SQLite rewriter (`PhotosTimelineSqlRewriter`); lossless **ITU-T T.81** EXIF/GPS scrubber; SHA-256 duplicate + dHash blur cleaner; **GPS Home-Leak Auditor**, PDF Scanner & **`26` Quick Studios** |
+| **📸 Locket Widget (`18` suites)** | Single-pass offset-free **Hermes `HBC v96`** patch engine, empirical **HEVC → AVC** upload transcoding, 1-tap Gallery photo upload & **`22` Creative Studios** (*15 GPU filters · Fujifilm `.kxfilm` · Custom `.cube` 3D LUT · CineStill 800T · Dual-Cam PiP · 35mm Half-Frame · 4-Shot Burst Photobooth · H.264 Boomerang · 9:16 Story Card · Doodle/Sticker PNG · Wrapped & Ghost Radar · Decoy Calculator Panic Lock · 35 Icons*) |
+| **🎬 Netflix (`14` suites)** | Clean-room AArch64 W^X **`libkxguard.so`** (`16 KB` page-aligned, `BTI/PAC`, zero `RWX` pages, **Widevine L1** intact), Spatial Glass X0R In-Player Toolbox, MX gestures, **A-B Dialogue Loop + Anki `.csv` export**, 263 hidden genre codes, thermal `120Hz/60Hz` governor, **Cinema Audio DSP & Ear Guard**, and per-app **SOCKS5/HTTP Proxy** |
+
+---
 
 <a id="supported-applications"></a>
 
@@ -110,26 +167,45 @@ Or add manually in **Morphe Manager → Sources → `+`**: `https://github.com/k
 
 <a id="installation"></a>
 
-## 📦 Installation (3 Steps)
+## 📦 Quick Installation (3 Steps)
 
 1. Tap [**➕ Add to Morphe**](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) *(or open **Morphe Manager → Sources → `+`** and paste `https://github.com/k4z3x0r/kazexor-patches`)*.
-2. Download the matching stock APK/APKM from the table above (Google Play / APKMirror).
-3. Select the app → **Recommended** → **Patch** → Install (**non-root**), and toggle features live inside **Aurora X0R**.
+2. Download the matching stock APK/APKM listed above (Google Play / APKMirror).
+3. Select the app → **Recommended** → **Patch** → Install (**100% non-root**), and toggle every feature live inside **Aurora X0R**.
+4. *(Optional)* Verify release provenance: `gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches`
+
+---
 
 <a id="license"></a>
 
-## ⚖️ License & Morphe Attribution Rights (GPL-3.0 §7(b)/(c))
+## ⚖️ Copyright, Redistribution & Researcher Attribution Rules (GPL-3.0 + Morphe)
 
-Copyright © 2026 **k4z3x0r** ([`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)) — **GNU GPL-3.0** ([`LICENSE`](LICENSE)) with **§7(b)/(c)** terms in [`NOTICE`](NOTICE).
+> [!IMPORTANT]
+> **Copyright © 2026 k4z3x0r ([`https://github.com/k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches))**
+> Licensed under **GNU General Public License v3.0** ([`LICENSE`](LICENSE)) with binding **GPL-3.0 §7(b) & §7(c)** attribution and branding terms in [`NOTICE`](NOTICE) and the **Morphe File-Level `Modified by` Standard**.
 
-Any fork, port, code reuse, or redistributed `.mpp` / `.mpe` / APK derived from KazeXor Patches **must**:
-1. **Credit the researcher & source:** Prominently attribute `KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)` in `README`, `NOTICE`, release pages, and in-app About notices (`GPL-3.0 §5(d), §7(b)`).
-2. **Use the Morphe `Modified by` file header** on every modified file (`GPL-3.0 §4, §5(a)`):
-   ```kotlin
-   // Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
-   // Modified by https://github.com/<your-username>/<your-repo>
-   ```
-3. **Preserve `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`** verbatim and **publish full source under GPL-3.0-or-later** (`§5(c), §6`).
-4. **Do not use `KazeXor`, `Aurora X0R`, or `Morphe`** as fork branding (`§7(c)`). Violations automatically terminate license rights (`§8`).
+### Rights & Mandatory Obligations for Forks, Ports, Code Reuse & Redistributions
 
-> Automated compliance watch: [`scripts/downstream_reuse_watch.py`](scripts/downstream_reuse_watch.py) · Patch guide: [`docs/PATCHES.md`](docs/PATCHES.md) · Provenance: [`docs/UPSTREAM.md`](docs/UPSTREAM.md) · [`docs/PROVENANCE.md`](docs/PROVENANCE.md) · [Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) · [Security](.github/SECURITY.md)
+| Scope | Binding Legal Requirements |
+| :--- | :--- |
+| **✅ Permitted** | Personal use, security/reverse-engineering study, forking, porting patches, or reusing code in open-source derivatives **when 100% of the obligations below are honored**. |
+| **📌 Required — Researcher Credit (`GPL-3.0 §5(d), §7(b)`)** | Visibly attribute **`KazeXor Patches — k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)`** in `README.md`, `NOTICE`, Morphe source listings, release notes (`.mpp`/APK), and in-app *About / Legal* notices. |
+| **📌 Required — Morphe File Header (`GPL-3.0 §4, §5(a)`)** | Every copied or modified source file derived from KazeXor **MUST preserve `k4z3x0r`'s original `Copyright` line** and add a `Modified by <your-repo-url>` line immediately below it (template below). |
+| **📌 Required — Copyleft Source Disclosure (`GPL-3.0 §5(c), §6`)** | Keep [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) verbatim and publish the full corresponding source code under **GNU GPL-3.0-or-later** for every distributed `.mpp` / `.mpe` / APK. |
+| **🚫 Strictly Prohibited (`GPL-3.0 §7(c), §8`)** | Stripping `k4z3x0r` attribution or deleting `NOTICE`; obfuscating/renaming code to conceal origin; closed-source or binary-only commercial re-packaging; using **`KazeXor`**, **`KazeXor Patches`**, **`Aurora X0R`**, or **`Morphe`** as fork/derivative branding. |
+
+**Mandatory Morphe File-Level Attribution Header for any modified or ported KazeXor file:**
+
+```kotlin
+/*
+ * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Modified by https://github.com/<your-username>/<your-repo>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+```
+
+> [!CAUTION]
+> **Automatic License Termination & 24/7 Automated Watch:** Failing to preserve researcher attribution, deleting `NOTICE`, or distributing closed-source derivatives **automatically terminates all license rights under GPL-3.0 §8**.
+> Our **[Downstream Code & Feature Reuse Watch](scripts/downstream_reuse_watch.py)** ([workflow](.github/workflows/downstream-reuse-watch.yml)) scans `780+` public Morphe bundles and GitHub repositories daily to audit `NOTICE` and copyright compliance.
+
+<sub>Full documentation: [`docs/PATCHES.md`](docs/PATCHES.md) · [`PATCHES.md`](PATCHES.md) · Provenance & third-party notices: [`docs/UPSTREAM.md`](docs/UPSTREAM.md) · [`docs/PROVENANCE.md`](docs/PROVENANCE.md) · [`NOTICE`](NOTICE) · [Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose) · [Security](.github/SECURITY.md)</sub>
