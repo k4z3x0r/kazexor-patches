@@ -42,6 +42,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import java.util.WeakHashMap
@@ -50,6 +51,7 @@ internal class MapsRunState {
     var lifecycleHooked = false
     var apiIdentityHooked = false
     var playServicesBypassed = false
+    var deviceCertificationBypassed = false
     var phenotypeFlagRelaxed = false
     var applicationClassDesc: String? = null
     var cloneTargetPkg: String? = null
@@ -78,6 +80,9 @@ internal fun Instruction.mapsFieldRef(): FieldReference? =
 
 internal fun Instruction.mapsStringRef(): String? =
     ((this as? ReferenceInstruction)?.reference as? StringReference)?.string
+
+internal fun Instruction.mapsTypeRef(): String? =
+    ((this as? ReferenceInstruction)?.reference as? TypeReference)?.type
 
 internal fun Instruction.mapsIntLiteral(): Int? =
     (this as? NarrowLiteralInstruction)?.narrowLiteral
@@ -502,8 +507,9 @@ internal object MapsPatchKernel {
                 it.name == sigVerifierMethod && it.returnType == "Z" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/pm/PackageInfo;", "Z")
             }
-            if (mut != null && mut.mapsLocalRegisterCount() >= 1) {
-                mut.addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+            if (mut != null) {
+                val retReg = if (mut.mapsLocalRegisterCount() >= 1) "v0" else "p1"
+                mut.addInstructions(0, "const/4 $retReg, 0x1\nreturn $retReg")
             }
         }
 
@@ -513,12 +519,218 @@ internal object MapsPatchKernel {
                 it.name == gmsAvailMethod && it.returnType == "I" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I")
             }
-            if (mut != null && mut.mapsLocalRegisterCount() >= 1) {
-                mut.addInstructions(0, "const/4 v0, 0x0\nreturn v0")
+            if (mut != null) {
+                val retReg = if (mut.mapsLocalRegisterCount() >= 1) "v0" else "p1"
+                mut.addInstructions(0, "const/4 $retReg, 0x0\nreturn $retReg")
             }
         }
 
         state.playServicesBypassed = true
+        ensureDeviceCertificationGuardInstalled()
+    }
+
+    /**
+     * 100% clean-room, zero-R8-hardcoding Play Protect / GmsDeviceCompliance certification guard
+     * (fixes Issue #84 "This device isn't Play Protect certified" blocker on re-signed/Clone/MicroG-RE builds):
+     * 1. Neutralizes Google's `GmsDeviceCompliance` status result class (structurally matched via
+     *    `toString()` containing `"ENFORCE"`, `"DO_NOT_ENFORCE"`, `"NOT_SET"`, `"UNKNOWN"`): forces
+     *    constructor status to `DO_NOT_ENFORCE` and returns non-enforcing from its `()Z` checker.
+     * 2. Guards `startActivity` & follow-up `finish*` calls ONLY inside methods referencing
+     *    `UncertifiedDeviceActivity` (100% safe inside merged R8 synthetic lambda dispatchers).
+     * 3. Short-circuits `UncertifiedDeviceActivity.onCreate(Bundle)` right after `super.onCreate`
+     *    as defense in depth.
+     */
+    fun ensureDeviceCertificationGuardInstalled(): Int {
+        val state = currentMapsState()
+        if (state.deviceCertificationBypassed) return 0
+
+        val complianceStatusClasses = mutableListOf<String>()
+        val uncertifiedActivityClasses = mutableListOf<String>()
+        val uncertifiedLauncherClasses = mutableListOf<String>()
+
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            if (cls.type.endsWith("/UncertifiedDeviceActivity;") &&
+                cls.methods.any {
+                    it.name == "onCreate" &&
+                        it.returnType == "V" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/os/Bundle;") &&
+                        it.implementation != null
+                }
+            ) {
+                uncertifiedActivityClasses += cls.type
+            }
+
+            val toStringMethod = cls.methods.firstOrNull {
+                it.name == "toString" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
+            }
+            if (toStringMethod != null) {
+                val strs = toStringMethod.implementation?.instructions?.mapNotNull { it.mapsStringRef() }?.toSet().orEmpty()
+                if ("ENFORCE" in strs && "DO_NOT_ENFORCE" in strs && "NOT_SET" in strs && "UNKNOWN" in strs) {
+                    complianceStatusClasses += cls.type
+                }
+            }
+
+            val launchesUncertified = cls.methods.any { m -> methodReferencesUncertifiedActivity(m) }
+            if (launchesUncertified) {
+                uncertifiedLauncherClasses += cls.type
+            }
+        }
+
+        var patched = 0
+
+        // Layer 1: Neutralize GmsDeviceCompliance status objects to DO_NOT_ENFORCE.
+        for (clsType in complianceStatusClasses) {
+            val mutCls = mutableClassDefBy(clsType)
+            val toStringInsns = mutCls.methods.firstOrNull {
+                it.name == "toString" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
+            }?.implementation?.instructions?.toList().orEmpty()
+            val (enforceVal, doNotEnforceVal) = resolveComplianceStatusLiterals(toStringInsns)
+
+            // Force (I)V constructor to store DO_NOT_ENFORCE status literal.
+            if (doNotEnforceVal != null) {
+                for (ctor in mutCls.methods) {
+                    if (ctor.name == "<init>" && ctor.returnType == "V" &&
+                        ctor.parameterTypes.map(CharSequence::toString) == listOf("I") &&
+                        ctor.implementation != null
+                    ) {
+                        val p1Reg = ctor.mapsLocalRegisterCount() + 1
+                        val op = if (p1Reg < 16 && doNotEnforceVal in -8..7) {
+                            "const/4 p1, $doNotEnforceVal"
+                        } else {
+                            "const/16 p1, $doNotEnforceVal"
+                        }
+                        ctor.addInstructions(0, op)
+                        patched++
+                    }
+                }
+            }
+
+            // Force 0-arg boolean compliance check to non-enforcing (respecting exact polarity).
+            for (m in mutCls.methods) {
+                if (m.parameterTypes.isEmpty() && m.returnType == "Z" && m.implementation != null) {
+                    val insns = m.implementation!!.instructions.toList()
+                    val cmpLit = insns.firstNotNullOfOrNull { it.mapsIntLiteral()?.takeIf { lit -> lit != 0 } }
+                    val safeBool = when {
+                        doNotEnforceVal != null && cmpLit == doNotEnforceVal -> 1
+                        enforceVal != null && cmpLit == enforceVal -> 0
+                        else -> 0
+                    }
+                    if (m.mapsLocalRegisterCount() >= 1) {
+                        m.addInstructions(0, "const/4 v0, $safeBool\nreturn v0")
+                        patched++
+                    }
+                }
+            }
+        }
+
+        // Layer 2: Guard startActivity & follow-up finish* inside methods referencing UncertifiedDeviceActivity.
+        for (clsType in uncertifiedLauncherClasses) {
+            val mutCls = mutableClassDefBy(clsType)
+            for (mutMethod in mutCls.methods) {
+                if (!methodReferencesUncertifiedActivity(mutMethod)) continue
+                val insns = mutMethod.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices.reversed()) {
+                    val insn = insns[i]
+                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                    val ref = insn.mapsMethodRef() ?: continue
+                    val params = ref.parameterTypes.map(CharSequence::toString)
+                    val bridge = when {
+                        ref.name == "startActivity" && ref.returnType == "V" &&
+                            params == listOf("Landroid/content/Intent;") &&
+                            isMapsSubtypeOf(ref.definingClass, "Landroid/content/Context;") ->
+                            "$API_IDENTITY_BRIDGE_CLASS->guardedStartActivity(Landroid/content/Context;Landroid/content/Intent;)V"
+                        ref.name == "startActivity" && ref.returnType == "V" &&
+                            params == listOf("Landroid/content/Intent;", "Landroid/os/Bundle;") &&
+                            isMapsSubtypeOf(ref.definingClass, "Landroid/content/Context;") ->
+                            "$API_IDENTITY_BRIDGE_CLASS->guardedStartActivityWithOptions(Landroid/content/Context;Landroid/content/Intent;Landroid/os/Bundle;)V"
+                        ref.name == "finish" && ref.returnType == "V" && params.isEmpty() &&
+                            isMapsSubtypeOf(ref.definingClass, "Landroid/app/Activity;") ->
+                            "$API_IDENTITY_BRIDGE_CLASS->guardedFinish(Landroid/app/Activity;)V"
+                        ref.name == "finishAffinity" && ref.returnType == "V" && params.isEmpty() &&
+                            isMapsSubtypeOf(ref.definingClass, "Landroid/app/Activity;") ->
+                            "$API_IDENTITY_BRIDGE_CLASS->guardedFinishAffinity(Landroid/app/Activity;)V"
+                        ref.name == "finishAndRemoveTask" && ref.returnType == "V" && params.isEmpty() &&
+                            isMapsSubtypeOf(ref.definingClass, "Landroid/app/Activity;") ->
+                            "$API_IDENTITY_BRIDGE_CLASS->guardedFinishAndRemoveTask(Landroid/app/Activity;)V"
+                        else -> null
+                    } ?: continue
+                    val replacement = formatStaticReplacement(insn, bridge) ?: continue
+                    mutMethod.replaceInstruction(i, replacement)
+                    patched++
+                }
+            }
+        }
+
+        // Layer 3: Defense-in-depth short-circuit inside UncertifiedDeviceActivity.onCreate(Bundle).
+        for (clsType in uncertifiedActivityClasses) {
+            val mutCls = mutableClassDefBy(clsType)
+            val onCreate = mutCls.methods.firstOrNull {
+                it.name == "onCreate" && it.returnType == "V" &&
+                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/os/Bundle;") &&
+                    it.implementation != null
+            } ?: continue
+            val insns = onCreate.implementation!!.instructions.toList()
+            val superIdx = insns.indexOfFirst { insn ->
+                (insn.opcode == Opcode.INVOKE_SUPER || insn.opcode == Opcode.INVOKE_SUPER_RANGE) &&
+                    insn.mapsMethodRef()?.name == "onCreate"
+            }
+            if (superIdx >= 0) {
+                onCreate.addInstructions(
+                    superIdx + 1,
+                    """
+                        invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
+                        return-void
+                    """.trimIndent(),
+                )
+                patched++
+            }
+        }
+
+        state.deviceCertificationBypassed = true
+        return patched
+    }
+
+    private fun methodReferencesUncertifiedActivity(method: Method): Boolean {
+        val insns = method.implementation?.instructions ?: return false
+        return insns.any { insn ->
+            (insn.opcode == Opcode.CONST_CLASS && insn.mapsTypeRef()?.endsWith("/UncertifiedDeviceActivity;") == true) ||
+                ((insn.opcode == Opcode.CONST_STRING || insn.opcode == Opcode.CONST_STRING_JUMBO) &&
+                    insn.mapsStringRef()?.endsWith(".UncertifiedDeviceActivity") == true)
+        }
+    }
+
+    /**
+     * Extracts `(enforceInt, doNotEnforceInt)` from a `GmsDeviceCompliance` status `toString()`
+     * instruction stream by pairing each `const/4` + `if-eq` branch offset with its target `const-string`.
+     */
+    internal fun resolveComplianceStatusLiterals(insns: List<Instruction>): Pair<Int?, Int?> {
+        if (insns.isEmpty()) return null to null
+        val codeOffsetByIdx = IntArray(insns.size)
+        val idxByCodeOffset = HashMap<Int, Int>(insns.size * 2)
+        var off = 0
+        for (i in insns.indices) {
+            codeOffsetByIdx[i] = off
+            idxByCodeOffset[off] = i
+            off += insns[i].codeUnits
+        }
+        var enforceVal: Int? = null
+        var doNotEnforceVal: Int? = null
+        for (i in 1 until insns.size) {
+            val br = insns[i]
+            if (br.opcode != Opcode.IF_EQ && br.opcode != Opcode.IF_NE) continue
+            val lit = insns[i - 1].mapsIntLiteral() ?: continue
+            val targetOffset = codeOffsetByIdx[i] + (br as OffsetInstruction).codeOffset
+            val targetIdx = idxByCodeOffset[targetOffset] ?: continue
+            val label = insns[targetIdx].mapsStringRef()
+            if (br.opcode == Opcode.IF_EQ) {
+                when (label) {
+                    "ENFORCE" -> enforceVal = lit
+                    "DO_NOT_ENFORCE" -> doNotEnforceVal = lit
+                }
+            }
+        }
+        return enforceVal to doNotEnforceVal
     }
 
     /**
