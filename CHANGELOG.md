@@ -1,3 +1,9 @@
+## [1.107.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.1-dev.1...v1.107.1-dev.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **zalo:** sync PatchTest modular patch count (60) and map VideoCallBeautyFilter owner ([884c1f3](https://github.com/k4z3x0r/kazexor-patches/commit/884c1f3ecf08d529653d0e7e1ce152edfbcdffd4))
+
 ## [1.107.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.0...v1.107.1-dev.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
