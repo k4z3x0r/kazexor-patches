@@ -1,3 +1,9 @@
+## [1.106.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.1...v1.106.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **locket:** intercept Settings deep-link natively and clear local DM unread badges in Chat Ghost Mode ([#83](https://github.com/k4z3x0r/kazexor-patches/issues/83), [#88](https://github.com/k4z3x0r/kazexor-patches/issues/88)) ([b13584f](https://github.com/k4z3x0r/kazexor-patches/commit/b13584fdb94f81ea3225e9dca77456640959380f))
+
 ## [1.106.2-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.106.1...v1.106.2-dev.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
