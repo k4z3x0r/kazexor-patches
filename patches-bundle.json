@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T23:45:25",
-  "description": "## [1.112.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.1-dev.1...v1.112.0-dev.1) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** wire android_unsend_message_enabled into Native 2.2.3 RC bridge ([d4044b6](https://github.com/k4z3x0r/kazexor-patches/commit/d4044b695922063802a896bf5fb359257efc20fc))\n\n### 🐛 Bug Fixes\n\n* **locket:** gate 15 dead RN-only Hub switches on 2.2.3 and wire JPEG/History RC flags ([4673423](https://github.com/k4z3x0r/kazexor-patches/commit/4673423f0aeb9d6ccf9dbe0d39494eee47c9ab46))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.112.0-dev.1/patches-1.112.0-dev.1.mpp",
+  "created_at": "2026-12-11T23:53:26",
+  "description": "## [1.113.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.112.0...v1.113.0) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** add 2.2.3 Room anti-delete, GroupDatabase exporter, push auto-save & SquareCrop quality hooks ([77c54a9](https://github.com/k4z3x0r/kazexor-patches/commit/77c54a9be7b838b3ba87d0513e800af5b6d4ac8f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.113.0/patches-1.113.0.mpp",
   "signature_download_url": "",
-  "version": "1.112.0-dev.1"
+  "version": "1.113.0"
 }
