@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.109.0-dev.2** (`dev`) · **225 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.109.0-dev.3** (`dev`) · **225 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -268,7 +268,7 @@
 | **Per-Contact Notes Vault &amp; Message Bookmarks** | Stores searchable offline CRM notes per contact, Group Focus Digest &amp; VN Money Tally, and unlimited local message bookmarks. |
 | **PrismGlass AGSL Nav Dock, Chat &amp; Context Menu** | Renders clean-room Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode with live scrolling behind Search, Filter &amp; Dock. |
 | **Punycode Anti-Phishing &amp; Link Redirect Sandbox** | Detects Punycode/IDN/VNeID/VN-Bank lookalike scam links with SSRF-safe HEAD preview, interactive redirect chain sandbox, and URL tracker stripping. |
-| **Pure-Java 1:1 &amp; Group Voice/Video Call Recorder** | Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer with zero native JNI hooks. |
+| **Pure-Java 1:1 &amp; Group Voice/Video Call Recorder** | Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu &amp; Chat Info filtered by incoming/outgoing direction and time-of-day slots. |
 | **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, redacts lockscreen previews, and adds opt-in Protected Chat capture &amp; copy freedom. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo<br><sub>Options: Clone package name, Clone app name</sub> |

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.109.0-dev.2",
+  "version": "1.109.0-dev.3",
   "patches": [
     {
       "name": "1-Tap Emergency SOS GPS Location Card",
@@ -6709,7 +6709,7 @@
     },
     {
       "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer with zero native JNI hooks.",
+      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by incoming/outgoing direction and time-of-day slots.",
       "default": true,
       "category": null,
       "compatiblePackages": [
