@@ -1,3 +1,9 @@
+## [1.108.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.1-dev.2...v1.108.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **netflix:** add Wave X/Y/Z playback studios, 2026 feedback fixes & hardware-verified hooks ([87ae08d](https://github.com/k4z3x0r/kazexor-patches/commit/87ae08d64ba3b84a1fa03cdcfcef448d32a90ded))
+
 ## [1.107.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.107.1-dev.1...v1.107.1-dev.2) (2026-12-11)
 
 ### 🐛 Bug Fixes

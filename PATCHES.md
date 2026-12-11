@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.107.1-dev.2** (`dev`) · **225 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.108.0-dev.1** (`dev`) · **225 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -181,35 +181,35 @@
 | Patch | Details |
 |---|---|
 | **120Hz Refresh Lock, Thermal Governor &amp; Browse Font** | Locks 60/90/120Hz browse smoothness with thermal-aware playback pacing, custom browse font scale, muted haptics, and double-back exit. |
-| **263 Hidden Genre Codes Browser &amp; Surprise Me** | Explores all 263 secret Netflix micro-genre category codes offline with instant deep-link launch and a Surprise Me randomizer. |
-| **AV1, HDR10 &amp; Dolby Vision Codec Unlocker** | Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly on capable Android devices. |
+| **263 Hidden Genre Codes Browser &amp; Surprise Me** | Explores all 382 secret Netflix micro-genre category codes offline with instant deep-link launch, Surprise Me randomizer, and an Auto-Title 1-tap IMDb / TMDB / SubDL Fansub chip on Movie/Series Details. |
+| **AV1, HDR10 &amp; Dolby Vision Codec Unlocker** | Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ streaming profiles cleanly, plus 1-tap Force SDR (Disable HDR) for dim displays and a live read-only Cinema Stats HUD. |
 | **Ad-Free Video, Pause Ads &amp; UMA Upsell Blocker** | Skips pre/mid/post-roll video ad breaks, hides pause-screen advertisements, and blocks intrusive UMA promo &amp; upsell popups. |
 | **Auto-Select Profile &amp; Skip Startup Splash** | Jumps straight into your default Netflix profile on launch and skips the loud startup splash &amp; Tudum animation. |
 | **Autoplay, Post-Play Credits &amp; Advisory Guard** | Controls trailer and next-episode autoplay, stops end-credits from shrinking into tiny post-play boxes, and hides content advisory overlays. |
-| **Background Playback, Always-PiP &amp; Split-Screen** | Enables background audio playback, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support. |
-| **Child Touch Lock, Fill-Screen Zoom &amp; Rotation Lock** | 1-tap player touch lock, default fill-screen aspect zoom, custom orientation lock, system rotation enforcement, and preserved system brightness. |
-| **Cinema Audio Boost, Stereo Balance &amp; Ear Guard** | Hardware LoudnessEnhancer dialogue boost, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard. |
-| **Clean Home Feed, Hide Games &amp; Mute Trailers** | Declutters noisy Home feed rows, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts. |
-| **Custom Subtitle Styling &amp; WCAG AA Backdrop Box** | Customizes subtitle font, size, color, and bottom padding with a high-contrast WCAG AA backdrop box for crisp legibility. |
+| **Background Playback, Always-PiP &amp; Split-Screen** | Enables background audio playback, optional Auto-Pause on Screen Off, always-available Picture-in-Picture (PiP), and Android split-screen multi-window support. |
+| **Child Touch Lock, Fill-Screen Zoom &amp; Rotation Lock** | 1-tap player touch lock, granular video zoom (100%–135% + Fill), custom orientation lock, system rotation enforcement, and preserved system brightness. |
+| **Cinema Audio Boost, Stereo Balance &amp; Ear Guard** | Hardware LoudnessEnhancer dialogue boost, 5-Band Hardware Cinema EQ Studio (DynamicsProcessing API 28+) &amp; Night DRC, left/right stereo channel balance (-100% to +100%), and safe-listening ear health volume guard. |
+| **Clean Home Feed, Hide Games &amp; Mute Trailers** | Declutters noisy Home feed rows (2026 Podcasts, Vertical Clips, cross-row Home Deduplicator &amp; local Keyword Blacklist), adds Anti-Spoiler Episode Blur &amp; Synopsis Guard with 1-tap reveal, hides Netflix Games rows, mutes browse trailers, and suppresses Play Store rating prompts. |
+| **Custom Subtitle Styling &amp; WCAG AA Backdrop Box** | External .srt/.vtt &amp; Dual Subtitles studio, native [CC/SDH] noise cleaner, Xiaomi HyperOS anti-dim guard, OLED HDR Soft Gray / Warm Cream colors, 75% semi-transparent opacity, custom font/size/padding, and a high-contrast WCAG AA backdrop box. |
 | **Custom app name** | [Opt-In] • Changes Netflix's launcher display label (default: Netflix X0R) at patch time<br><sub>Options: App name</sub> |
-| **Default Audio/Sub Language &amp; Unlock Catalog Regions** | Persists your preferred audio &amp; subtitle languages and unlocks hidden catalog audio/subtitle tracks across regions without a VPN. |
+| **Default Audio/Sub Language &amp; Unlock Catalog Regions** | Persists your preferred audio &amp; subtitle languages with automatic Clean Non-SDH track preference, and unlocks hidden catalog audio/subtitle tracks across regions without a VPN. |
 | **Disable Play Store auto-updates** | [Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK<br><sub>Options: versionCode offset</sub> |
 | **Fail-Closed Biometric &amp; PIN App Lock** | Secures Netflix profiles and watch history behind fail-closed Android BiometricPrompt and PIN authentication. |
-| **Forced-Update Bypass &amp; Artwork Cache Cleaner** | Bypasses forced version-upgrade walls on patched builds and adds a symlink-safe storage &amp; artwork cache cleaner. |
-| **MX Swipe Gestures, Horizontal &amp; Volume-Key Seek** | Adds MX-style vertical brightness &amp; volume edge swipes, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock). |
+| **Forced-Update Bypass &amp; Artwork Cache Cleaner** | Bypasses forced version-upgrade walls on patched builds, adds a symlink-safe storage &amp; artwork cache cleaner, and provides 1-Tap Fix Stuck-Load &amp; Soft Reload Netflix (Error 12001). |
+| **MX Swipe Gestures, Horizontal &amp; Volume-Key Seek** | Adds MX-style vertical brightness &amp; volume edge swipes with tunable sensitivity (50–180%), Accidental Tap-to-Seek Guard for Compose seekbars, horizontal swipe-to-seek scrubbing, and volume-key long-press seeking (even under Touch Lock). |
 | **Netflix X0R Core &amp; libkxguard.so Native Guard** | Widevine-L1 safe clean-room native launch guard (libkxguard.so 16 KB BTI/PAC) + Aurora X0R v5.1 Spatial Glass Hub (222+ langs, 1-Tap Scenarios, Safe Mode, Hook Health &amp; .kxprof Backup). |
 | **Offline Watchlist &amp; Episode Notes Vault** | Saves personal watchlists, ratings, and episode notes completely offline with clean TXT/JSON export. |
 | **Per-Device Audio Profiles &amp; Headphone Auto-Pause** | Remembers separate audio DSP profiles for Headphones, Speaker, and Bluetooth, and auto-pauses cleanly on headphone disconnect. |
 | **Per-app SOCKS5 / HTTP proxy** | [1 Feature] • Routes Netflix OkHttp &amp; HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN<br><sub>Options: Proxy protocol, Proxy host (optional), Proxy port (optional)</sub> |
 | **Persistent Playback Speed, Hold-Rate &amp; Seek Steps** | Expands and remembers playback speed across episodes, customizes press-and-hold speedup rate, and sets exact double-tap seek intervals. |
 | **Player Controls Timeout, Keep Awake &amp; Hide Buttons** | Customizes player HUD auto-hide delay, keeps screen awake with end-of-episode sleep timer, and hides cluttered player overlay buttons. |
-| **Player X0R Toolbox, A-B Dialogue &amp; Anki Quote Lab** | Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, and 32 scene bookmarks. |
+| **Player X0R Toolbox, A-B Dialogue &amp; Anki Quote Lab** | Draggable Spatial Glass in-player toolbox with precision A-B dialogue looping, 1-tap -3s @ 0.75x Language Quote Study Lab + Anki .csv export, per-title profile memory, Watch Wrapped report, OLED Cinema Clock, Bluetooth/Gamepad key mapper, 1-tap Force SDR &amp; [CC/SDH] strip, and 32 scene bookmarks. |
 | **Remove Nav Tabs, Smart Downloads &amp; Promo Alerts** | Hides unwanted bottom navigation tabs, stops unrequested Smart Downloads, and blocks promotional push notifications &amp; permission nags. |
 | **Smart Auto-Skip Intros, Recaps &amp; Still-Watching** | Automatically skips show intros, recaps, and credits, dismisses 'Are you still watching?' prompts, and disables pause timeout. |
-| **True-Black OLED Cinema, Night Filter &amp; Grayscale** | True-black #000000 OLED theme, warm Cinema Night Filter &amp; extra-dim blackout, plus grayscale late-night browsing mode. |
-| **Uncapped Cellular Bitrate &amp; Offline Download Tweaks** | Removes the restrictive 600 kbps cellular bitrate ceiling and unlocks multi-channel surround &amp; offline download improvements. |
+| **True-Black OLED Cinema, Night Filter &amp; Grayscale** | True-black #000000 OLED theme, warm Cinema Night Filter, Dark-Scene Brightness Lift (+15/+30/+45%), extra-dim blackout, plus grayscale late-night browsing mode. |
+| **Uncapped Cellular Bitrate &amp; Offline Download Tweaks** | Removes the restrictive 600 kbps cellular bitrate ceiling, adds a voluntary manual bitrate ceiling (0.5–15 Mbps), and unlocks multi-channel surround &amp; offline download improvements. |
 | **Watch-Time Binge Guard, Sparkline &amp; Bedtime Pacer** | Tracks local 7-day viewing sparklines and reminds you with gentle binge-session and bedtime pacer alerts (100% on-device). |
-| **Zero-Telemetry, Hide Device IDs &amp; Clean Share Links** | Blocks Netflix telemetry beacons, masks device/carrier identifiers &amp; VPN flags, and strips trkid/shareUuid/vlang trackers from shared links. |
+| **Zero-Telemetry, Hide Device IDs &amp; Clean Share Links** | Blocks Netflix telemetry beacons, masks device/carrier identifiers, VPN flags &amp; Bluetooth scan results, and strips trkid/shareUuid/vlang trackers from shared links. |
 
 ---
 
