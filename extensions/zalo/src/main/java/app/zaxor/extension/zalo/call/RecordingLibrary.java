@@ -19,6 +19,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
+import android.media.PlaybackParams;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -27,6 +28,7 @@ import android.os.Looper;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.text.Editable;
+import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -35,6 +37,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -110,9 +113,11 @@ public final class RecordingLibrary {
         public final int direction;
         public final boolean group;
         public final long callTimestampMs;
+        public final String tag;
+        public final String note;
 
         public Item(Uri uri, File file, String displayName, long dateAddedMs, long durationMs, long sizeBytes, boolean video) {
-            this(uri, file, displayName, dateAddedMs, durationMs, sizeBytes, video, null, null, -1, false, 0L);
+            this(uri, file, displayName, dateAddedMs, durationMs, sizeBytes, video, null, null, -1, false, 0L, "", "");
         }
 
         public Item(
@@ -128,6 +133,26 @@ public final class RecordingLibrary {
                 int direction,
                 boolean group,
                 long callTimestampMs
+        ) {
+            this(uri, file, displayName, dateAddedMs, durationMs, sizeBytes, video,
+                convId, peerName, direction, group, callTimestampMs, "", "");
+        }
+
+        public Item(
+                Uri uri,
+                File file,
+                String displayName,
+                long dateAddedMs,
+                long durationMs,
+                long sizeBytes,
+                boolean video,
+                String convId,
+                String peerName,
+                int direction,
+                boolean group,
+                long callTimestampMs,
+                String tag,
+                String note
         ) {
             this.uri = uri;
             this.file = file;
@@ -163,6 +188,15 @@ public final class RecordingLibrary {
             } else {
                 this.callTimestampMs = dateAddedMs;
             }
+            this.tag = CallRecordingIndex.normalizeTag(tag);
+            String cleanNote = note == null ? "" : note.trim();
+            this.note = cleanNote.length() > CallRecordingIndex.MAX_NOTE_LENGTH
+                ? cleanNote.substring(0, CallRecordingIndex.MAX_NOTE_LENGTH) : cleanNote;
+        }
+
+        Item withMetadata(String newTag, String newNote) {
+            return new Item(uri, file, displayName, dateAddedMs, durationMs, sizeBytes, video,
+                convId, peerName, direction, group, callTimestampMs, newTag, newNote);
         }
 
         public long effectiveTimestampMs() {
@@ -324,9 +358,23 @@ public final class RecordingLibrary {
         final MediaPlayer[] activePlayer = { null };
         final String[] playingKey = { null };
         final int[] playToken = { 0 };
+        final boolean[] playerPaused = { false };
+        final int[] playbackSpeedPct = {
+            CallRecordingIndex.sanitizePlaybackSpeedPct(
+                ZaxorPrefs.integer(appCtx, ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, 100))
+        };
+        final Runnable[] tickerRef = { null };
+        final Runnable stopTicker = () -> {
+            if (tickerRef[0] != null) {
+                MAIN.removeCallbacks(tickerRef[0]);
+                tickerRef[0] = null;
+            }
+        };
         page.setOnDismissListener(d -> {
             playToken[0]++;
             playingKey[0] = null;
+            playerPaused[0] = false;
+            stopTicker.run();
             releasePlayer(activePlayer);
         });
 
@@ -366,16 +414,27 @@ public final class RecordingLibrary {
         LinearLayout slotRow = new LinearLayout(context);
         slotRow.setOrientation(LinearLayout.HORIZONTAL);
         slotRow.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 2),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 6));
+            ZaloUi.px(context, 16), ZaloUi.px(context, 4));
         slotScroll.addView(slotRow);
         list.addView(slotScroll, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Tag filter strip: All tags / Important / Work / Client / Family / Callback
+        HorizontalScrollView tagScroll = new HorizontalScrollView(context);
+        tagScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout tagRow = new LinearLayout(context);
+        tagRow.setOrientation(LinearLayout.HORIZONTAL);
+        tagRow.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 2),
+            ZaloUi.px(context, 16), ZaloUi.px(context, 6));
+        tagScroll.addView(tagRow);
+        list.addView(tagScroll, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Search input
         EditText search = new EditText(context);
         search.setHint(perContact
-            ? (vietnamese ? "Tìm theo ngày, giờ hoặc tên tệp..." : "Search by date, time, or filename...")
-            : (vietnamese ? "Tìm theo tên người gọi hoặc tệp..." : "Search by caller or filename..."));
+            ? (vietnamese ? "Tìm theo ghi chú, nhãn, ngày giờ hoặc tệp..." : "Search by note, tag, date, or filename...")
+            : (vietnamese ? "Tìm theo tên người gọi, ghi chú hoặc tệp..." : "Search by caller, note, or filename..."));
         search.setSingleLine(true);
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         search.setTextColor(ZaloUi.primaryText(context, darkMode));
@@ -400,6 +459,7 @@ public final class RecordingLibrary {
         final List<Item> allItems = new ArrayList<>();
         final int[] selectedDir = { CallRecordingIndex.DIRECTION_ALL };
         final int[] selectedSlot = { CallRecordingIndex.SLOT_ALL };
+        final String[] selectedTag = { CallRecordingIndex.TAG_ALL };
         final boolean[] loaded = { false };
 
         final SimpleDateFormat dayKeyFmt = new SimpleDateFormat("yyyyMMdd", Locale.US);
@@ -414,6 +474,15 @@ public final class RecordingLibrary {
             CallRecordingIndex.DIRECTION_OUTGOING
         };
         final TextView[] slotChips = new TextView[TIME_SLOTS.length];
+        final String[] tagValues = {
+            CallRecordingIndex.TAG_ALL,
+            CallRecordingIndex.TAG_IMPORTANT,
+            CallRecordingIndex.TAG_WORK,
+            CallRecordingIndex.TAG_CLIENT,
+            CallRecordingIndex.TAG_FAMILY,
+            CallRecordingIndex.TAG_CALLBACK
+        };
+        final TextView[] tagChips = new TextView[tagValues.length];
 
         final Runnable[] renderRef = new Runnable[1];
 
@@ -445,10 +514,26 @@ public final class RecordingLibrary {
             slotRow.addView(chip);
         }
 
+        for (int i = 0; i < tagValues.length; i++) {
+            final String tagVal = tagValues[i];
+            TextView chip = makeFilterChip(context,
+                CallRecordingIndex.tagLabel(tagVal, vietnamese),
+                CallRecordingIndex.TAG_ALL.equals(tagVal), darkMode, CallRecordingIndex.DIRECTION_ALL);
+            chip.setOnClickListener(v -> {
+                if (!tagVal.equals(selectedTag[0])) {
+                    selectedTag[0] = tagVal;
+                    if (renderRef[0] != null) renderRef[0].run();
+                }
+            });
+            tagChips[i] = chip;
+            tagRow.addView(chip);
+        }
+
         renderRef[0] = new Runnable() {
             @Override
             public void run() {
                 if (!page.isShowing()) return;
+                stopTicker.run();
                 int totalIn = 0;
                 int totalOut = 0;
                 for (Item it : allItems) {
@@ -467,6 +552,10 @@ public final class RecordingLibrary {
                     styleFilterChip(context, slotChips[i], selectedSlot[0] == TIME_SLOTS[i], darkMode,
                         CallRecordingIndex.DIRECTION_ALL);
                 }
+                for (int i = 0; i < tagValues.length; i++) {
+                    styleFilterChip(context, tagChips[i], tagValues[i].equals(selectedTag[0]), darkMode,
+                        CallRecordingIndex.DIRECTION_ALL);
+                }
 
                 itemsBox.removeAllViews();
                 if (!loaded[0]) return;
@@ -476,7 +565,7 @@ public final class RecordingLibrary {
                 for (Item item : allItems) {
                     if (CallRecordingIndex.matchesFilters(
                             item.direction, item.effectiveTimestampMs(), item.displayName, item.peerName,
-                            selectedDir[0], selectedSlot[0], q, null)) {
+                            item.tag, item.note, selectedDir[0], selectedSlot[0], selectedTag[0], q, null)) {
                         filtered.add(item);
                     }
                 }
@@ -543,7 +632,14 @@ public final class RecordingLibrary {
                     }
                     itemsBox.addView(buildItemRow(context, appCtx, page, item, perContact,
                         dayHeaderFmt, timeFullFmt, timeShortFmt, darkMode, vietnamese,
-                        activePlayer, playingKey, playToken, this, () -> {
+                        activePlayer, playingKey, playToken, playerPaused, playbackSpeedPct,
+                        tickerRef, stopTicker, this,
+                        updated -> {
+                            int idx = allItems.indexOf(item);
+                            if (idx >= 0) allItems.set(idx, updated);
+                            this.run();
+                        },
+                        () -> {
                             allItems.remove(item);
                             this.run();
                         }));
@@ -661,6 +757,10 @@ public final class RecordingLibrary {
         chip.setBackground(bg);
     }
 
+    private interface ItemConsumer {
+        void accept(Item updated);
+    }
+
     private static View buildItemRow(
             Context context,
             Context appCtx,
@@ -675,7 +775,12 @@ public final class RecordingLibrary {
             MediaPlayer[] activePlayer,
             String[] playingKey,
             int[] playToken,
+            boolean[] playerPaused,
+            int[] playbackSpeedPct,
+            Runnable[] tickerRef,
+            Runnable stopTicker,
             Runnable refresh,
+            ItemConsumer onMetadataUpdated,
             Runnable onDeleted
     ) {
         LinearLayout card = new LinearLayout(context);
@@ -731,6 +836,12 @@ public final class RecordingLibrary {
             darkMode ? 0xFF252B36 : 0xFFF1F4F9,
             ZaloUi.secondaryText(darkMode)));
 
+        if (!item.tag.isEmpty()) {
+            int[] tagColors = tagBadgeColors(item.tag, darkMode);
+            badges.addView(makeBadge(context, CallRecordingIndex.tagLabel(item.tag, vietnamese),
+                tagColors[0], tagColors[1]));
+        }
+
         card.addView(badges);
 
         // Title line: Caller/Time clearly highlighted
@@ -763,15 +874,39 @@ public final class RecordingLibrary {
         sub.setText(meta.toString());
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sub.setTextColor(ZaloUi.secondaryText(darkMode));
-        sub.setPadding(0, ZaloUi.px(context, 3), 0, ZaloUi.px(context, 9));
+        sub.setPadding(0, ZaloUi.px(context, 3), 0, ZaloUi.px(context, item.note.isEmpty() ? 9 : 6));
         card.addView(sub);
+
+        if (!item.note.isEmpty()) {
+            TextView noteBox = new TextView(context);
+            noteBox.setText("\uD83D\uDCDD " + item.note);
+            noteBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            noteBox.setTextColor(ZaloUi.primaryText(context, darkMode));
+            GradientDrawable noteBg = new GradientDrawable();
+            noteBg.setCornerRadius(ZaloUi.px(context, 9));
+            noteBg.setColor(darkMode ? 0xFF222834 : 0xFFF5F7FB);
+            noteBox.setBackground(noteBg);
+            noteBox.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 6),
+                ZaloUi.px(context, 10), ZaloUi.px(context, 6));
+            LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            noteLp.bottomMargin = ZaloUi.px(context, 9);
+            card.addView(noteBox, noteLp);
+        }
+
+        final String itemKey = item.uniqueKey();
+        boolean isPlaying = itemKey.equals(playingKey[0]) && activePlayer[0] != null;
+
+        // Pro inline audio player bar with live SeekBar, Pause/Resume & Speed toggle (1x / 1.25x / 1.5x / 2x)
+        if (isPlaying && !item.video) {
+            card.addView(buildActivePlayerBar(context, appCtx, page, item, darkMode, vietnamese,
+                activePlayer, playingKey, playToken, playerPaused, playbackSpeedPct, tickerRef, stopTicker, refresh));
+        }
 
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
 
-        final String itemKey = item.uniqueKey();
-        boolean isPlaying = itemKey.equals(playingKey[0]) && activePlayer[0] != null;
         TextView playBtn = pillButton(context,
             isPlaying ? (vietnamese ? "Dừng" : "Stop") : (vietnamese ? "Phát" : "Play"),
             0xFF0068FF, 0xFFFFFFFF);
@@ -782,6 +917,8 @@ public final class RecordingLibrary {
             }
             if (itemKey.equals(playingKey[0]) && activePlayer[0] != null) {
                 playToken[0]++;
+                stopTicker.run();
+                playerPaused[0] = false;
                 releasePlayer(activePlayer);
                 playingKey[0] = null;
                 refresh.run();
@@ -789,6 +926,8 @@ public final class RecordingLibrary {
             }
             playToken[0]++;
             final int myToken = playToken[0];
+            stopTicker.run();
+            playerPaused[0] = false;
             releasePlayer(activePlayer);
             playingKey[0] = null;
             MediaPlayer mp = null;
@@ -809,9 +948,13 @@ public final class RecordingLibrary {
                         return;
                     }
                     try {
+                        applyPlaybackSpeed(p, playbackSpeedPct[0]);
                         p.start();
+                        refresh.run();
                     } catch (RuntimeException failure) {
                         ZaxorLog.w(Patch.CALL_RECORDING, TAG, "playback start failed", failure);
+                        stopTicker.run();
+                        playerPaused[0] = false;
                         releasePlayer(activePlayer);
                         playingKey[0] = null;
                         refresh.run();
@@ -819,6 +962,8 @@ public final class RecordingLibrary {
                 });
                 mp.setOnCompletionListener(p -> {
                     if (myToken != playToken[0]) return;
+                    stopTicker.run();
+                    playerPaused[0] = false;
                     releasePlayer(activePlayer);
                     playingKey[0] = null;
                     refresh.run();
@@ -828,6 +973,8 @@ public final class RecordingLibrary {
                         safeRelease(p);
                         return true;
                     }
+                    stopTicker.run();
+                    playerPaused[0] = false;
                     releasePlayer(activePlayer);
                     playingKey[0] = null;
                     refresh.run();
@@ -842,6 +989,8 @@ public final class RecordingLibrary {
             } catch (Exception failure) {
                 ZaxorLog.w(Patch.CALL_RECORDING, TAG, "playback failed", failure);
                 if (mp != null && activePlayer[0] != mp) safeRelease(mp);
+                stopTicker.run();
+                playerPaused[0] = false;
                 releasePlayer(activePlayer);
                 playingKey[0] = null;
                 refresh.run();
@@ -850,6 +999,16 @@ public final class RecordingLibrary {
             }
         });
         actions.addView(playBtn);
+
+        TextView noteBtn = pillButton(context,
+            item.note.isEmpty() && item.tag.isEmpty()
+                ? (vietnamese ? "Ghi chú" : "Note")
+                : (vietnamese ? "Sửa chú thích" : "Edit note"),
+            darkMode ? 0xFF282442 : 0xFFF3EEFF,
+            darkMode ? 0xFFC4B5FD : 0xFF6D28D9);
+        noteBtn.setOnClickListener(v -> showNoteAndTagDialog(
+            context, appCtx, item, darkMode, vietnamese, onMetadataUpdated));
+        actions.addView(noteBtn);
 
         TextView shareBtn = pillButton(context, vietnamese ? "Chia sẻ" : "Share",
             darkMode ? 0xFF2B3240 : 0xFFE9EEF7, ZaloUi.primaryText(context, darkMode));
@@ -867,6 +1026,8 @@ public final class RecordingLibrary {
             .setPositiveButton(vietnamese ? "Xóa" : "Delete", (dlg, which) -> {
                 if (itemKey.equals(playingKey[0])) {
                     playToken[0]++;
+                    stopTicker.run();
+                    playerPaused[0] = false;
                     releasePlayer(activePlayer);
                     playingKey[0] = null;
                 }
@@ -889,6 +1050,295 @@ public final class RecordingLibrary {
 
         card.addView(actions);
         return card;
+    }
+
+    private static View buildActivePlayerBar(
+            Context context,
+            Context appCtx,
+            Dialog page,
+            Item item,
+            boolean darkMode,
+            boolean vietnamese,
+            MediaPlayer[] activePlayer,
+            String[] playingKey,
+            int[] playToken,
+            boolean[] playerPaused,
+            int[] playbackSpeedPct,
+            Runnable[] tickerRef,
+            Runnable stopTicker,
+            Runnable refresh
+    ) {
+        LinearLayout bar = new LinearLayout(context);
+        bar.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(ZaloUi.px(context, 10));
+        bg.setColor(darkMode ? 0xFF141B29 : 0xFFEFF5FF);
+        bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF283B5E : 0xFFC8DCFF);
+        bar.setBackground(bg);
+        bar.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 8),
+            ZaloUi.px(context, 10), ZaloUi.px(context, 8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ZaloUi.px(context, 9);
+        bar.setLayoutParams(lp);
+
+        LinearLayout top = new LinearLayout(context);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView timeView = new TextView(context);
+        timeView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        timeView.setTypeface(Typeface.DEFAULT_BOLD);
+        timeView.setTextColor(darkMode ? 0xFF93C5FD : 0xFF0052CC);
+        top.addView(timeView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView pauseBtn = pillButton(context,
+            playerPaused[0] ? (vietnamese ? "▶ Tiếp" : "▶ Resume") : (vietnamese ? "⏸ Tạm dừng" : "⏸ Pause"),
+            darkMode ? 0xFF1E3254 : 0xFFDCEBFF,
+            darkMode ? 0xFF93C5FD : 0xFF0052CC);
+        pauseBtn.setOnClickListener(v -> {
+            MediaPlayer mp = activePlayer[0];
+            if (mp == null) return;
+            try {
+                if (playerPaused[0]) {
+                    applyPlaybackSpeed(mp, playbackSpeedPct[0]);
+                    mp.start();
+                    playerPaused[0] = false;
+                } else if (mp.isPlaying()) {
+                    mp.pause();
+                    playerPaused[0] = true;
+                }
+                refresh.run();
+            } catch (RuntimeException ignored) { }
+        });
+        top.addView(pauseBtn);
+
+        TextView speedBtn = pillButton(context,
+            CallRecordingIndex.formatSpeedPct(playbackSpeedPct[0]),
+            darkMode ? 0xFF1D6CE0 : 0xFF0068FF, 0xFFFFFFFF);
+        ((LinearLayout.LayoutParams) speedBtn.getLayoutParams()).setMarginEnd(0);
+        speedBtn.setOnClickListener(v -> {
+            int nextPct = CallRecordingIndex.nextPlaybackSpeedPct(playbackSpeedPct[0]);
+            playbackSpeedPct[0] = nextPct;
+            ZaxorPrefs.of(appCtx).edit().putInt(ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, nextPct).apply();
+            speedBtn.setText(CallRecordingIndex.formatSpeedPct(nextPct));
+            MediaPlayer mp = activePlayer[0];
+            if (mp != null) {
+                applyPlaybackSpeed(mp, nextPct);
+            }
+        });
+        top.addView(speedBtn);
+        bar.addView(top);
+
+        SeekBar seekBar = new SeekBar(context);
+        seekBar.setTag("zaxor-rec-seekbar");
+        int initialDur = (int) Math.max(1L, item.durationMs);
+        int initialPos = 0;
+        try {
+            MediaPlayer mp = activePlayer[0];
+            if (mp != null) {
+                int d = mp.getDuration();
+                if (d > 0) initialDur = d;
+                int p = mp.getCurrentPosition();
+                if (p >= 0) initialPos = Math.min(p, initialDur);
+            }
+        } catch (RuntimeException ignored) { }
+        seekBar.setMax(initialDur);
+        seekBar.setProgress(initialPos);
+        timeView.setText(formatDuration(initialPos) + " / " + formatDuration(initialDur));
+
+        final boolean[] dragging = { false };
+        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
+                if (fromUser) {
+                    timeView.setText(formatDuration(progress) + " / " + formatDuration(sb.getMax()));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar sb) {
+                dragging[0] = true;
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar sb) {
+                dragging[0] = false;
+                MediaPlayer mp = activePlayer[0];
+                if (mp != null) {
+                    try {
+                        mp.seekTo(sb.getProgress());
+                    } catch (RuntimeException ignored) { }
+                }
+            }
+        });
+        LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        seekLp.topMargin = ZaloUi.px(context, 4);
+        bar.addView(seekBar, seekLp);
+
+        final String expectedKey = item.uniqueKey();
+        final int expectedToken = playToken[0];
+        if (!playerPaused[0]) {
+            Runnable tick = new Runnable() {
+                @Override
+                public void run() {
+                    if (!page.isShowing() || expectedToken != playToken[0]
+                            || !expectedKey.equals(playingKey[0]) || playerPaused[0]) {
+                        return;
+                    }
+                    MediaPlayer mp = activePlayer[0];
+                    if (mp == null) return;
+                    try {
+                        int dur = mp.getDuration();
+                        int pos = mp.getCurrentPosition();
+                        if (dur > 0 && seekBar.getMax() != dur) seekBar.setMax(dur);
+                        if (!dragging[0] && pos >= 0) {
+                            seekBar.setProgress(Math.min(pos, seekBar.getMax()));
+                            timeView.setText(formatDuration(pos) + " / " + formatDuration(seekBar.getMax()));
+                        }
+                        if (mp.isPlaying()) {
+                            MAIN.postDelayed(this, 250L);
+                        }
+                    } catch (RuntimeException ignored) { }
+                }
+            };
+            stopTicker.run();
+            tickerRef[0] = tick;
+            MAIN.postDelayed(tick, 250L);
+        }
+        return bar;
+    }
+
+    private static void applyPlaybackSpeed(MediaPlayer mp, int speedPct) {
+        if (mp == null) return;
+        try {
+            float speed = CallRecordingIndex.sanitizePlaybackSpeedPct(speedPct) / 100.0f;
+            PlaybackParams params = mp.getPlaybackParams();
+            if (params == null) params = new PlaybackParams();
+            params.setSpeed(speed);
+            mp.setPlaybackParams(params);
+        } catch (RuntimeException failure) {
+            ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "playback speed unsupported on codec", failure);
+        }
+    }
+
+    private static int[] tagBadgeColors(String tag, boolean darkMode) {
+        if (CallRecordingIndex.TAG_IMPORTANT.equals(tag)) {
+            return new int[] { darkMode ? 0xFF422814 : 0xFFFFF3E0, darkMode ? 0xFFFBBF24 : 0xFFB45309 };
+        }
+        if (CallRecordingIndex.TAG_WORK.equals(tag)) {
+            return new int[] { darkMode ? 0xFF172E4A : 0xFFE6F2FF, darkMode ? 0xFF60A5FA : 0xFF1D4ED8 };
+        }
+        if (CallRecordingIndex.TAG_CLIENT.equals(tag)) {
+            return new int[] { darkMode ? 0xFF123632 : 0xFFE6FAF7, darkMode ? 0xFF2DD4BF : 0xFF0F766E };
+        }
+        if (CallRecordingIndex.TAG_FAMILY.equals(tag)) {
+            return new int[] { darkMode ? 0xFF3E1C2E : 0xFFFCE7F3, darkMode ? 0xFFF472B6 : 0xFFBE185D };
+        }
+        return new int[] { darkMode ? 0xFF3B2418 : 0xFFFFEFE6, darkMode ? 0xFFFB923C : 0xFFC2410C };
+    }
+
+    private static void showNoteAndTagDialog(
+            Context context,
+            Context appCtx,
+            Item item,
+            boolean darkMode,
+            boolean vietnamese,
+            ItemConsumer onUpdated
+    ) {
+        int theme = darkMode
+            ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+            : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+        LinearLayout body = new LinearLayout(context);
+        body.setOrientation(LinearLayout.VERTICAL);
+        int pad = ZaloUi.px(context, 16);
+        body.setPadding(pad, ZaloUi.px(context, 10), pad, ZaloUi.px(context, 6));
+
+        TextView tagHdr = new TextView(context);
+        tagHdr.setText(vietnamese ? "Chọn nhãn phân loại:" : "Select tag:");
+        tagHdr.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        tagHdr.setTypeface(Typeface.DEFAULT_BOLD);
+        tagHdr.setTextColor(ZaloUi.secondaryText(darkMode));
+        body.addView(tagHdr);
+
+        String[] choices = {
+            CallRecordingIndex.TAG_ALL,
+            CallRecordingIndex.TAG_IMPORTANT,
+            CallRecordingIndex.TAG_WORK,
+            CallRecordingIndex.TAG_CLIENT,
+            CallRecordingIndex.TAG_FAMILY,
+            CallRecordingIndex.TAG_CALLBACK
+        };
+        final String[] pickedTag = { item.tag };
+        TextView[] tagBtns = new TextView[choices.length];
+
+        HorizontalScrollView scroll = new HorizontalScrollView(context);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, ZaloUi.px(context, 8), 0, ZaloUi.px(context, 12));
+        Runnable styleTagBtns = () -> {
+            for (int i = 0; i < choices.length; i++) {
+                styleFilterChip(context, tagBtns[i], choices[i].equals(pickedTag[0]), darkMode,
+                    CallRecordingIndex.DIRECTION_ALL);
+            }
+        };
+        for (int i = 0; i < choices.length; i++) {
+            final String c = choices[i];
+            String label = c.isEmpty() ? (vietnamese ? "Không nhãn" : "None")
+                : CallRecordingIndex.tagLabel(c, vietnamese);
+            TextView chip = makeFilterChip(context, label, c.equals(pickedTag[0]), darkMode,
+                CallRecordingIndex.DIRECTION_ALL);
+            chip.setOnClickListener(v -> {
+                pickedTag[0] = c;
+                styleTagBtns.run();
+            });
+            tagBtns[i] = chip;
+            row.addView(chip);
+        }
+        scroll.addView(row);
+        body.addView(scroll);
+
+        EditText noteInput = new EditText(context);
+        noteInput.setHint(vietnamese ? "Nhập ghi chú cho cuộc gọi này (vd: chốt đơn, hẹn gọi lại...)"
+            : "Add a memo note for this call recording...");
+        noteInput.setText(item.note);
+        noteInput.setMinLines(2);
+        noteInput.setMaxLines(5);
+        noteInput.setFilters(new InputFilter[] { new InputFilter.LengthFilter(CallRecordingIndex.MAX_NOTE_LENGTH) });
+        noteInput.setTextColor(ZaloUi.primaryText(context, darkMode));
+        noteInput.setHintTextColor(ZaloUi.secondaryText(darkMode));
+        body.addView(noteInput);
+
+        new AlertDialog.Builder(context, theme)
+            .setTitle(vietnamese ? "Ghi chú & Nhãn cuộc gọi" : "Call Note & Tag")
+            .setView(body)
+            .setPositiveButton(vietnamese ? "Lưu" : "Save", (dlg, which) -> {
+                String newNote = noteInput.getText() == null ? "" : noteInput.getText().toString().trim();
+                String newTag = pickedTag[0];
+                CallRecordingIndex.updateMetadata(
+                    appCtx,
+                    item.uri,
+                    item.file,
+                    item.displayName,
+                    item.convId,
+                    item.peerName,
+                    item.direction == CallRecordingIndex.DIRECTION_OUTGOING,
+                    item.group,
+                    item.video,
+                    item.effectiveTimestampMs(),
+                    item.durationMs,
+                    item.sizeBytes,
+                    newTag,
+                    newNote
+                );
+                if (onUpdated != null) {
+                    onUpdated.accept(item.withMetadata(newTag, newNote));
+                }
+            })
+            .setNegativeButton(vietnamese ? "Hủy" : "Cancel", null)
+            .show();
     }
 
     private static TextView makeBadge(Context context, String label, int bgColor, int textColor) {
@@ -1088,7 +1538,9 @@ public final class RecordingLibrary {
                 match.peerName,
                 match.direction(),
                 match.group,
-                match.timestampMs > 0L ? match.timestampMs : disk.callTimestampMs
+                match.timestampMs > 0L ? match.timestampMs : disk.callTimestampMs,
+                match.tag,
+                match.note
             );
             if (!filtering || CallRecordingIndex.matchesConversation(
                     filterConvId, filterTitle, enriched.convId, enriched.peerName, enriched.displayName)) {
@@ -1118,7 +1570,8 @@ public final class RecordingLibrary {
             if (!isReadableTarget(context, uri, file)) continue;
             merged.put(key, new Item(
                 uri, file, e.fileName, e.timestampMs, e.durationMs, e.sizeBytes,
-                e.video, e.convId, e.peerName, e.direction(), e.group, e.timestampMs));
+                e.video, e.convId, e.peerName, e.direction(), e.group, e.timestampMs,
+                e.tag, e.note));
         }
 
         List<Item> result = new ArrayList<>(merged.values());

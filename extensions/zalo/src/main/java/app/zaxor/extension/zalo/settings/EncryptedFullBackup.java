@@ -97,6 +97,9 @@ public final class EncryptedFullBackup extends Fragment {
         "zaxor_bookmarks_",
         "zaxor_contact_notes_",
         "zaxor_recalled_",
+        "zaxor_call_rec_index_",
+        "zaxor_call_shield_",
+        "zaxor_notif_history_",
     };
 
     private static final String[] PRIVATE_PREF_PREFIXES = {
@@ -109,6 +112,10 @@ public final class EncryptedFullBackup extends Fragment {
         ZaxorPrefs.CLEAN_CHAT_HIDDEN_AVATAR_IDS,
         ZaxorPrefs.CLEAN_CHAT_NO_UNREAD_IDS,
         ZaxorPrefs.CHAT_TAGS_ASSIGNMENTS_PREFIX,
+        ZaxorPrefs.READ_ONLY_CHAT_IDS,
+        ZaxorPrefs.SEND_GUARD_CHAT_IDS,
+        ZaxorPrefs.MUTE_ALL_GROUP_OVERRIDE,
+        ZaxorPrefs.WORK_QUIET_SCHEDULE_JSON,
     };
 
     private static final String ARG_DARK = "dark";
@@ -252,7 +259,7 @@ public final class EncryptedFullBackup extends Fragment {
 
     // ==================== Bundle serialization & restoration ====================
 
-    private static byte[] buildVaultBundleJson(Context context) {
+    static byte[] buildVaultBundleJson(Context context) {
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("bundleFormat", "kazexor-full-vault");
         root.put("bundleVersion", 1);
@@ -311,7 +318,7 @@ public final class EncryptedFullBackup extends Fragment {
     }
 
     @SuppressWarnings("unchecked")
-    private static int applyVaultBundleJson(Context context, byte[] plaintext) throws Exception {
+    static int applyVaultBundleJson(Context context, byte[] plaintext) throws Exception {
         String raw = new String(plaintext, StandardCharsets.UTF_8);
         Map<String, Object> root = SimpleJson.parseObject(raw);
         if (!"kazexor-full-vault".equals(root.get("bundleFormat"))) {
@@ -371,7 +378,18 @@ public final class EncryptedFullBackup extends Fragment {
                 restoredItems++;
             }
         }
+        invalidateRestoredVaultCaches();
         return restoredItems;
+    }
+
+    private static void invalidateRestoredVaultCaches() {
+        try { app.zaxor.extension.zalo.call.CallRecordingIndex.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.call.SmartCallShield.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.chat.ZaloRecalledVaultStore.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.messages.ZaloWorkQuietSchedule.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.messages.ChatTags.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.messages.CleanChatList.invalidateCache(); } catch (Throwable ignored) { }
+        try { app.zaxor.extension.zalo.messages.NotificationRules.invalidateCache(); } catch (Throwable ignored) { }
     }
 
     private static byte[] readFileBytes(File f) {

@@ -47,6 +47,18 @@ public final class CallRecordingIndex {
     private static final String FILE_PREFIX = "zaxor_call_rec_index_";
     private static final int MAX_ENTRIES = 1000;
     private static final int MAX_STORE_BYTES = 2_500_000;
+    public static final int MAX_NOTE_LENGTH = 500;
+
+    /** Recording organization tag constants. */
+    public static final String TAG_ALL = "";
+    public static final String TAG_IMPORTANT = "important";
+    public static final String TAG_WORK = "work";
+    public static final String TAG_CLIENT = "client";
+    public static final String TAG_FAMILY = "family";
+    public static final String TAG_CALLBACK = "callback";
+    public static final String[] ALL_TAGS = {
+        TAG_IMPORTANT, TAG_WORK, TAG_CLIENT, TAG_FAMILY, TAG_CALLBACK
+    };
 
     /** Direction filter / classification constants. */
     public static final int DIRECTION_ALL = 0;
@@ -91,6 +103,8 @@ public final class CallRecordingIndex {
         public final long timestampMs;
         public final long durationMs;
         public final long sizeBytes;
+        public final String tag;
+        public final String note;
 
         public Entry(
                 String convId,
@@ -105,6 +119,25 @@ public final class CallRecordingIndex {
                 long durationMs,
                 long sizeBytes
         ) {
+            this(convId, peerName, fileName, uriString, filePath, outgoing, group, video,
+                timestampMs, durationMs, sizeBytes, "", "");
+        }
+
+        public Entry(
+                String convId,
+                String peerName,
+                String fileName,
+                String uriString,
+                String filePath,
+                boolean outgoing,
+                boolean group,
+                boolean video,
+                long timestampMs,
+                long durationMs,
+                long sizeBytes,
+                String tag,
+                String note
+        ) {
             this.convId = convId == null ? "" : convId.trim();
             this.peerName = peerName == null ? "" : peerName.trim();
             this.fileName = fileName == null ? "" : fileName.trim();
@@ -116,6 +149,9 @@ public final class CallRecordingIndex {
             this.timestampMs = Math.max(0L, timestampMs);
             this.durationMs = Math.max(0L, durationMs);
             this.sizeBytes = Math.max(0L, sizeBytes);
+            this.tag = normalizeTag(tag);
+            String cleanNote = note == null ? "" : note.trim();
+            this.note = cleanNote.length() > MAX_NOTE_LENGTH ? cleanNote.substring(0, MAX_NOTE_LENGTH) : cleanNote;
         }
 
         public int direction() {
@@ -200,6 +236,51 @@ public final class CallRecordingIndex {
         if (direction == DIRECTION_INCOMING) return vi ? "Cuộc gọi đến" : "Incoming";
         if (direction == DIRECTION_OUTGOING) return vi ? "Cuộc gọi đi" : "Outgoing";
         return vi ? "Cuộc gọi" : "Call";
+    }
+
+    /** Normalizes a recording tag key against the allowlist (unknown keys become empty). */
+    public static String normalizeTag(String raw) {
+        if (raw == null) return "";
+        String t = raw.trim().toLowerCase(Locale.ROOT);
+        for (String allowed : ALL_TAGS) {
+            if (allowed.equals(t)) return allowed;
+        }
+        return "";
+    }
+
+    /** Localized label for a recording tag (or "All tags" when empty). */
+    public static String tagLabel(String tag, boolean vi) {
+        String norm = normalizeTag(tag);
+        if (TAG_IMPORTANT.equals(norm)) return vi ? "★ Quan trọng" : "★ Important";
+        if (TAG_WORK.equals(norm)) return vi ? "Công việc" : "Work";
+        if (TAG_CLIENT.equals(norm)) return vi ? "Khách hàng" : "Client";
+        if (TAG_FAMILY.equals(norm)) return vi ? "Gia đình" : "Family";
+        if (TAG_CALLBACK.equals(norm)) return vi ? "Cần gọi lại" : "Callback";
+        return vi ? "Mọi nhãn" : "All tags";
+    }
+
+    /** Clamps a stored playback speed percentage to the supported discrete steps (100/125/150/200). */
+    public static int sanitizePlaybackSpeedPct(int pct) {
+        if (pct == 125 || pct == 150 || pct == 200) return pct;
+        return 100;
+    }
+
+    /** Cycles call recording audio playback speed: 100% -> 125% -> 150% -> 200% -> 100%. */
+    public static int nextPlaybackSpeedPct(int currentPct) {
+        int cur = sanitizePlaybackSpeedPct(currentPct);
+        if (cur == 100) return 125;
+        if (cur == 125) return 150;
+        if (cur == 150) return 200;
+        return 100;
+    }
+
+    /** Formats a playback speed percentage as a compact pill label (1x / 1.25x / 1.5x / 2x). */
+    public static String formatSpeedPct(int pct) {
+        int cur = sanitizePlaybackSpeedPct(pct);
+        if (cur == 125) return "1.25x";
+        if (cur == 150) return "1.5x";
+        if (cur == 200) return "2x";
+        return "1x";
     }
 
     /** Normalizes a peer name or filename slug for strict diacritic-insensitive matching. */
@@ -320,17 +401,45 @@ public final class CallRecordingIndex {
             String query,
             TimeZone tz
     ) {
+        return matchesFilters(itemDirection, effectiveTimestampMs, displayName, peerName,
+            "", "", filterDirection, filterSlot, TAG_ALL, query, tz);
+    }
+
+    /** Extended filter predicate supporting tag filtering and note/tag search. */
+    public static boolean matchesFilters(
+            int itemDirection,
+            long effectiveTimestampMs,
+            String displayName,
+            String peerName,
+            String itemTag,
+            String itemNote,
+            int filterDirection,
+            int filterSlot,
+            String filterTag,
+            String query,
+            TimeZone tz
+    ) {
         if (filterDirection != DIRECTION_ALL && itemDirection != filterDirection) {
             return false;
         }
         if (filterSlot != SLOT_ALL && timeSlotOf(effectiveTimestampMs, tz) != filterSlot) {
             return false;
         }
+        String normFilterTag = normalizeTag(filterTag);
+        if (!normFilterTag.isEmpty() && !normFilterTag.equals(normalizeTag(itemTag))) {
+            return false;
+        }
         if (query != null && !query.trim().isEmpty()) {
             boolean nameMatch = RecordingLibrary.matchesQuery(displayName, query);
             boolean peerMatch = peerName != null && !peerName.isEmpty()
                 && RecordingLibrary.matchesQuery(peerName, query);
-            return nameMatch || peerMatch;
+            boolean noteMatch = itemNote != null && !itemNote.isEmpty()
+                && RecordingLibrary.matchesQuery(itemNote, query);
+            String normItemTag = normalizeTag(itemTag);
+            boolean tagMatch = !normItemTag.isEmpty()
+                && (RecordingLibrary.matchesQuery(tagLabel(normItemTag, true), query)
+                    || RecordingLibrary.matchesQuery(tagLabel(normItemTag, false), query));
+            return nameMatch || peerMatch || noteMatch || tagMatch;
         }
         return true;
     }
@@ -354,6 +463,8 @@ public final class CallRecordingIndex {
                 obj.put("ts", e.timestampMs);
                 obj.put("dur", e.durationMs);
                 obj.put("size", e.sizeBytes);
+                if (!e.tag.isEmpty()) obj.put("tag", e.tag);
+                if (!e.note.isEmpty()) obj.put("note", e.note);
                 arr.add(obj);
             }
         }
@@ -388,7 +499,9 @@ public final class CallRecordingIndex {
                     bool(m.get("video")),
                     num(m.get("ts")),
                     num(m.get("dur")),
-                    num(m.get("size"))
+                    num(m.get("size")),
+                    str(m.get("tag"), 32),
+                    str(m.get("note"), MAX_NOTE_LENGTH)
                 ));
             }
         } catch (Exception ignored) { }
@@ -418,6 +531,14 @@ public final class CallRecordingIndex {
 
     private static File storeFile(Context context, String suffix) {
         return new File(context.getFilesDir(), FILE_PREFIX + suffix + ".json");
+    }
+
+    /** Clears the in-memory ledger cache (e.g. immediately after an encrypted vault restore). */
+    public static void invalidateCache() {
+        synchronized (LOCK) {
+            cachedAccountSuffix = null;
+            cachedEntries = null;
+        }
     }
 
     public static List<Entry> loadAll(Context context) {
@@ -497,6 +618,83 @@ public final class CallRecordingIndex {
             list.add(0, entry);
             while (list.size() > MAX_ENTRIES) {
                 list.remove(list.size() - 1);
+            }
+            saveAllLocked(context, list);
+        }
+    }
+
+    /** Updates (or creates) the tag and memo note for a recording, persisting atomically. */
+    public static void updateMetadata(
+            Context context,
+            Uri uri,
+            File file,
+            String fileName,
+            String convId,
+            String peerName,
+            boolean outgoing,
+            boolean group,
+            boolean video,
+            long timestampMs,
+            long durationMs,
+            long sizeBytes,
+            String tag,
+            String note
+    ) {
+        if (context == null || fileName == null || fileName.trim().isEmpty()) return;
+        String uriStr = uri != null ? uri.toString() : "";
+        String path = file != null ? file.getAbsolutePath() : "";
+        String name = fileName.trim();
+        String normTag = normalizeTag(tag);
+        String cleanNote = note == null ? "" : note.trim();
+        synchronized (LOCK) {
+            List<Entry> list = loadAll(context);
+            Entry matched = null;
+            int matchedIdx = -1;
+            for (int i = 0; i < list.size(); i++) {
+                if (sameEntry(list.get(i), uriStr, path, name)) {
+                    matched = list.get(i);
+                    matchedIdx = i;
+                    break;
+                }
+            }
+            Entry updated;
+            if (matched != null) {
+                updated = new Entry(
+                    !matched.convId.isEmpty() ? matched.convId : convId,
+                    !matched.peerName.isEmpty() ? matched.peerName : peerName,
+                    matched.fileName,
+                    !matched.uriString.isEmpty() ? matched.uriString : uriStr,
+                    !matched.filePath.isEmpty() ? matched.filePath : path,
+                    matched.outgoing,
+                    matched.group,
+                    matched.video,
+                    matched.timestampMs > 0L ? matched.timestampMs : timestampMs,
+                    matched.durationMs > 0L ? matched.durationMs : durationMs,
+                    matched.sizeBytes > 0L ? matched.sizeBytes : sizeBytes,
+                    normTag,
+                    cleanNote
+                );
+                list.set(matchedIdx, updated);
+            } else {
+                updated = new Entry(
+                    convId,
+                    peerName,
+                    name,
+                    uriStr,
+                    path,
+                    outgoing,
+                    group,
+                    video,
+                    timestampMs > 0L ? timestampMs : System.currentTimeMillis(),
+                    durationMs,
+                    sizeBytes,
+                    normTag,
+                    cleanNote
+                );
+                list.add(0, updated);
+                while (list.size() > MAX_ENTRIES) {
+                    list.remove(list.size() - 1);
+                }
             }
             saveAllLocked(context, list);
         }

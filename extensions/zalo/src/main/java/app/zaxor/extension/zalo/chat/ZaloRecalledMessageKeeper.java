@@ -103,6 +103,7 @@ public final class ZaloRecalledMessageKeeper {
     public static final boolean DEFAULT_ENABLED = true;
     public static final boolean DEFAULT_BADGE_ENABLED = true;
     public static final boolean DEFAULT_VAULT_LOG_ENABLED = true;
+    public static final boolean DEFAULT_MEDIA_ARCHIVE_ENABLED = true;
     public static final boolean DEFAULT_KEEP_OWN_ENABLED = false;
 
     public static boolean isEnabled(Context context) {
@@ -117,6 +118,11 @@ public final class ZaloRecalledMessageKeeper {
     /** Child toggle: whether to record recalled message snapshots into the local searchable vault. */
     public static boolean isVaultLoggingEnabled(Context context) {
         return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.RECALLED_MESSAGE_VAULT_LOG, DEFAULT_VAULT_LOG_ENABLED);
+    }
+
+    /** Child toggle: whether to preserve local copies of recalled photos, voice notes, stickers & files. */
+    public static boolean isMediaArchiveEnabled(Context context) {
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.RECALLED_MEDIA_ARCHIVE, DEFAULT_MEDIA_ARCHIVE_ENABLED);
     }
 
     /** Opt-in child toggle: also keep & archive messages recalled by the signed-in account itself. */

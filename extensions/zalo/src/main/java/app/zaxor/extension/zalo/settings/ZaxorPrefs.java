@@ -577,6 +577,24 @@ public final class ZaxorPrefs {
     public static final String AUTO_CACHE_JANITOR_DAYS = "auto_cache_janitor_days";
     /** Device-local timestamp of last automatic media cache janitor sweep. */
     public static final String AUTO_CACHE_JANITOR_LAST_SWEEP = "auto_cache_janitor_last_sweep";
+    /** Call recording library audio playback speed in percent (100, 125, 150, 200); default 100. */
+    public static final String CALL_RECORDING_PLAYBACK_SPEED_PCT = "call_recording_playback_speed_pct";
+    /** Archive local images/voice notes/files before incoming recall deletes Zalo's temp cache; default on. */
+    public static final String RECALLED_MEDIA_ARCHIVE = "recalled_media_archive";
+    /** Opt-in Smart Stranger & Quiet-Hours Call Shield master toggle; default off. */
+    public static final String CALL_SHIELD_ENABLED = "call_shield_enabled";
+    /** Call Shield action mode: 0 = Silence ringer safely (default), 1 = Auto-decline incoming call. */
+    public static final String CALL_SHIELD_MODE = "call_shield_mode";
+    /** Call Shield caller scope: 0 = Strangers / non-friends only, 1 = All non-VIP calls. */
+    public static final String CALL_SHIELD_SCOPE = "call_shield_scope";
+    /** Call Shield schedule gate: true = active only during quiet hours (default), false = always active 24/7. */
+    public static final String CALL_SHIELD_QUIET_ONLY = "call_shield_quiet_only";
+    /** Call Shield quiet window start hour (0..23); default 22. */
+    public static final String CALL_SHIELD_START_HOUR = "call_shield_start_hour";
+    /** Call Shield quiet window end hour (0..23); default 7. */
+    public static final String CALL_SHIELD_END_HOUR = "call_shield_end_hour";
+    /** Also treat Work Quiet Schedule VIP contacts as Call Shield VIPs; default on. */
+    public static final String CALL_SHIELD_SHARE_QUIET_VIPS = "call_shield_share_quiet_vips";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -633,6 +651,9 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.call.VideoCallBeautyFilter.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.call.SmartCallShield.invalidateCache();
         } catch (Throwable ignored) { }
     }
 

@@ -53,6 +53,7 @@ import app.zaxor.extension.zalo.call.CallRecorder;
 import app.zaxor.extension.zalo.call.RecordingFolder;
 import app.zaxor.extension.zalo.call.RecordingLibrary;
 import app.zaxor.extension.zalo.call.RecordingRetention;
+import app.zaxor.extension.zalo.call.SmartCallShield;
 import app.zaxor.extension.zalo.chat.GhostMode;
 import app.zaxor.extension.zalo.chat.InstantDeleteEffect;
 import app.zaxor.extension.zalo.chat.MessageInputLines;
@@ -733,6 +734,7 @@ public final class ZaxorSettingsPage {
                 : "Preserves incoming recalled messages (including deferred batches), shows a badge, and logs snapshots on-device";
             View[] badgeChildRef = { null };
             View[] logChildRef = { null };
+            View[] mediaChildRef = { null };
             View[] ownChildRef = { null };
             boolean recallOn = ZaloRecalledMessageKeeper.isEnabled(context);
             View recallRow = ZaloUi.toggleRow(recallGroup, context, recallLabel, "shield",
@@ -740,6 +742,7 @@ public final class ZaxorSettingsPage {
                     prefs.edit().putBoolean(ZaxorPrefs.RECALLED_MESSAGE_VAULT, checked).apply();
                     if (badgeChildRef[0] != null) ZaloUi.setChildRowVisible(list, badgeChildRef[0], checked, true);
                     if (logChildRef[0] != null) ZaloUi.setChildRowVisible(list, logChildRef[0], checked, true);
+                    if (mediaChildRef[0] != null) ZaloUi.setChildRowVisible(list, mediaChildRef[0], checked, true);
                     if (ownChildRef[0] != null) ZaloUi.setChildRowVisible(list, ownChildRef[0], checked, true);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(recallRow), recallLabel, recallNote, darkMode);
@@ -758,6 +761,19 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.RECALLED_MESSAGE_VAULT_LOG, checked).apply());
             logChildRef[0].setVisibility(recallOn ? View.VISIBLE : View.GONE);
             SettingsSearch.tagKeywords(logChildRef[0], "recall vault history kho lich su tin thu hoi");
+
+            String mediaArchiveLabel = vietnamese
+                ? "Sao l\u01b0u \u1ea2nh, Ghi \u00e2m, Sticker & T\u1ec7p b\u1ecb thu h\u1ed3i"
+                : "Archive recalled photos, voice notes & files";
+            String mediaArchiveNote = vietnamese
+                ? "T\u1ef1 \u0111\u1ed9ng ch\u00e9p b\u1ea3n sao c\u1ee5c b\u1ed9 (t\u1ed1i \u0111a 8MB/t\u1ec7p, 80MB t\u1ed5ng) \u0111\u1ec3 xem \u1ea3nh & nghe ghi \u00e2m ngay trong Kho"
+                : "Locally archives small media copies (max 8 MB/file, 80 MB LRU cap) for inline preview & playback";
+            mediaChildRef[0] = ZaloUi.toggleRow(recallGroup, context, mediaArchiveLabel, "gallery",
+                ZaloRecalledMessageKeeper.isMediaArchiveEnabled(context), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.RECALLED_MEDIA_ARCHIVE, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(mediaChildRef[0]), mediaArchiveLabel, mediaArchiveNote, darkMode);
+            mediaChildRef[0].setVisibility(recallOn ? View.VISIBLE : View.GONE);
+            SettingsSearch.tagKeywords(mediaChildRef[0], "recall media photo voice sticker file anh ghi am thu hoi");
 
             String ownRecallLabel = vietnamese ? "Gi\u1eef l\u1ea1i c\u1ea3 tin nh\u1eafn do ch\u00ednh m\u00ecnh thu h\u1ed3i" : "Also keep messages recalled by yourself";
             String ownRecallNote = vietnamese
@@ -3110,8 +3126,8 @@ public final class ZaxorSettingsPage {
             ? "Sao lưu toàn phần mã hóa AES-256 (.kxbackup)"
             : "Encrypted full X0R Vault backup (.kxbackup)";
         String fullVaultNote = vietnamese
-            ? "Gói toàn bộ cài đặt, ghi chú, tem chat, dấu trang, lịch nhắc & kho tin thu hồi vào tệp mã hóa mật khẩu (AES-256-GCM)"
-            : "Bundles settings, notes, tags, bookmarks, reminders & local vaults into a passphrase-encrypted AES-256-GCM archive";
+            ? "Gói toàn bộ cài đặt, ghi chú cuộc gọi, lá chắn VIP, lịch nhắc, tem chat, dấu trang & kho tin thu hồi vào tệp mã hóa mật khẩu (AES-256-GCM)"
+            : "Bundles settings, call recording notes/tags, Call Shield VIPs, reminders, tags, bookmarks & recalled vault into an AES-256-GCM archive";
         View fullVaultRow = ZaloUi.row(context, fullVaultTitle, ZaloUi.zdsIcon(context, "lock", darkMode),
             true, darkMode, null);
         ZaloUi.setRowNote(ZaloUi.rowTitle(fullVaultRow), fullVaultTitle, fullVaultNote, darkMode);
@@ -3502,6 +3518,17 @@ public final class ZaxorSettingsPage {
             () -> RecordingLibrary.show(context, darkMode, vietnamese)));
         SettingsSearch.tagKeywords(libraryRow, "call recording library player audio video thu vien ghi am nghe lai");
         list.addView(libraryRow);
+
+        String shieldTitle = vietnamese ? "Lá chắn cuộc gọi lạ & Giờ nghỉ" : "Smart Call Shield & Quiet Hours";
+        View shieldRow = ZaloUi.row(context, shieldTitle, ZaloUi.zdsIcon(context, "shield", darkMode),
+            true, darkMode, null);
+        TextView shieldLabel = ZaloUi.rowTitle(shieldRow);
+        Runnable updateShield = () -> ZaloUi.setRowNote(shieldLabel, shieldTitle,
+            SmartCallShield.summary(context, vietnamese), darkMode);
+        updateShield.run();
+        shieldRow.setOnClickListener(view -> SmartCallShield.showSettingsPage(context, darkMode, vietnamese, updateShield));
+        SettingsSearch.tagKeywords(shieldRow, "call shield block stranger quiet hours vip la chan cuoc goi la gio nghi tat chuong tu choi");
+        list.addView(shieldRow);
 
         String retentionTitle = vietnamese ? "Tự động xóa bản ghi cũ" : "Auto-delete old recordings";
         View retentionRow = ZaloUi.row(context, retentionTitle, ZaloUi.zdsIcon(context, "auto_clockwise", darkMode),
