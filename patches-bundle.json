@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T23:53:26",
-  "description": "## [1.113.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.112.0...v1.113.0) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** add 2.2.3 Room anti-delete, GroupDatabase exporter, push auto-save & SquareCrop quality hooks ([77c54a9](https://github.com/k4z3x0r/kazexor-patches/commit/77c54a9be7b838b3ba87d0513e800af5b6d4ac8f))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.113.0/patches-1.113.0.mpp",
+  "created_at": "2026-12-11T23:58:00",
+  "description": "## [1.114.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.113.0...v1.114.0) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** hook Native 2.2.3 DailyReminderWorker.doWork in StreakNudgeSilencerPatch ([087672e](https://github.com/k4z3x0r/kazexor-patches/commit/087672e89f6ed992aa496dbdee222b510f98f48f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.114.0/patches-1.114.0.mpp",
   "signature_download_url": "",
-  "version": "1.113.0"
+  "version": "1.114.0"
 }
