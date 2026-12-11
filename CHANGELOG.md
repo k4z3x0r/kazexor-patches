@@ -1,3 +1,9 @@
+## [1.111.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.111.0...v1.111.1-dev.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **locket,maps:** restore Vietnamese i18n CI green and R8-safe Maps gRPC identity ([00d1f68](https://github.com/k4z3x0r/kazexor-patches/commit/00d1f680cbf348e2729dbe016d8cd0298dfafc68))
+
 ## [1.111.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.110.0...v1.111.0) (2026-12-11)
 
 ### ✨ New Features
