@@ -11,7 +11,10 @@
 
 package app.zaxor.patches.locket
 
+import app.morphe.patcher.patch.booleanOption
+import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.locket.ads.removeAdsPatch
 import app.zaxor.patches.locket.camera.alwaysOnTorchPatch
 import app.zaxor.patches.locket.camera.alwaysShowZoomButtonPatch
@@ -82,6 +85,7 @@ import app.zaxor.patches.locket.camera.zodiacSeasonSpooferPatch
 import app.zaxor.patches.locket.camera.zoomTapStopsPatch
 import app.zaxor.patches.locket.gold.celebrityStarBadgePatch
 import app.zaxor.patches.locket.gold.customGoldColorPatch
+import app.zaxor.patches.locket.gold.isValidAccentHex
 import app.zaxor.patches.locket.gold.unlockLocketGoldPatch
 import app.zaxor.patches.locket.history.customQuickReactionsPatch
 import app.zaxor.patches.locket.history.exactTimestampsPatch
@@ -137,6 +141,10 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_GOLD_APPEARANCE
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SETTINGS
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SYSTEM_TOOLS
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
+import app.zaxor.patches.locket.shared.PatchOptionId
+import app.zaxor.patches.locket.shared.applySuitePatchDefaultInMainApplication
+import app.zaxor.patches.locket.shared.hermes.HermesMutation
+import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.ui.amoledBackdropThemePatch
 import app.zaxor.patches.locket.ui.backgroundBlurPatch
 import app.zaxor.patches.locket.ui.copyTextPatch
@@ -265,6 +273,70 @@ val locketHighClarityMediaUploadPatch = patch(
         highQualityMediaPatch,
         forceJpegUploadsPatch,
     )
+
+    val imageSizePx by intOption(
+        key = "imageSizePx",
+        default = 2160,
+        values = mapOf(
+            "1020 px (Stock)" to 1020,
+            "1440 px (HD+)" to 1440,
+            "1920 px (Full HD)" to 1920,
+            "2160 px (4K XL — Default)" to 2160,
+        ),
+        title = "Photo upload size (px)",
+        description = "Square photo resolution uploaded to Locket (1020–2160 px; editable live in Settings).",
+        required = false,
+    ) { value -> value != null && value in 1020..2160 }
+
+    val imageQualityPct by intOption(
+        key = "imageQualityPct",
+        default = 92,
+        values = mapOf(
+            "83% (Stock)" to 83,
+            "90% (Safe 4K)" to 90,
+            "92% (Default)" to 92,
+            "95% (High)" to 95,
+            "100% (Max)" to 100,
+        ),
+        title = "Photo JPEG quality (%)",
+        description = "Compression quality for photo uploads (80–100%).",
+        required = false,
+    ) { value -> value != null && value in 80..100 }
+
+    val videoResolutionPx by intOption(
+        key = "videoResolutionPx",
+        default = 1080,
+        values = mapOf(
+            "720p (Stock)" to 720,
+            "1080p (Default)" to 1080,
+            "1440p (2K)" to 1440,
+            "2160p (4K)" to 2160,
+        ),
+        title = "Video recording resolution",
+        description = "Target square video resolution (720–2160p).",
+        required = false,
+    ) { value -> value != null && value in 720..2160 }
+
+    val maxRecordingSec by intOption(
+        key = "maxRecordingSec",
+        default = 15,
+        values = mapOf(
+            "10 s (Stock Gold)" to 10,
+            "15 s (Default)" to 15,
+            "30 s" to 30,
+            "60 s" to 60,
+        ),
+        title = "Max video recording length (s)",
+        description = "Max duration in seconds (3–10 s on Native 2.2.3+ parser cap; 3–60 s on legacy RN).",
+        required = false,
+    ) { value -> value != null && value in 3..60 }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.HQ_IMAGE_SIZE_PX, (imageSizePx ?: 2160).coerceIn(1020, 2160).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.HQ_IMAGE_QUALITY_PCT, (imageQualityPct ?: 92).coerceIn(80, 100).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.HQ_VIDEO_RESOLUTION_PX, (videoResolutionPx ?: 1080).coerceIn(720, 2160).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.HQ_MAX_RECORDING_SEC, (maxRecordingSec ?: 15).coerceIn(3, 60).toString())
+    }
 }
 
 @Suppress("unused")
@@ -322,6 +394,26 @@ val locketOpticalZoomBarPatch = patch(
         interactiveZoomPickerPatch,
         zoomTapStopsPatch,
     )
+
+    val zoomStops by stringOption(
+        key = "zoomStops",
+        default = "0.5, 1, 2, 3",
+        values = mapOf(
+            "0.5× · 1× · 2×" to "0.5, 1, 2",
+            "0.5× · 1× · 3×" to "0.5, 1, 3",
+            "0.5× · 1× · 2× · 3× (Default)" to "0.5, 1, 2, 3",
+            "0.5× · 1× · 2× · 3× · 5×" to "0.5, 1, 2, 3, 5",
+            "1× · 2× · 3× (No ultrawide)" to "1, 2, 3",
+        ),
+        title = "Zoom tap stops",
+        description = "Comma-separated optical zoom tap cycle (2–8 stops, 0.5–10).",
+        required = false,
+    ) { value -> !value.isNullOrBlank() }
+
+    execute {
+        val stops = zoomStops?.trim().takeUnless { it.isNullOrEmpty() } ?: "0.5, 1, 2, 3"
+        applySuitePatchDefaultInMainApplication(PatchOptionId.ZOOM_TAP_STOPS_LIST, stops)
+    }
 }
 
 @Suppress("unused")
@@ -404,6 +496,40 @@ val locketHardwareShutterTimerPatch = patch(
         volumeZoomAndTimerPatch,
         cameraGesturesAndRemotePatch,
     )
+
+    val volumeKeyAction by stringOption(
+        key = "volumeKeyAction",
+        default = "zoom_stops",
+        values = mapOf(
+            "Zoom stops (Default)" to "zoom_stops",
+            "Smooth zoom (±0.5×)" to "zoom_smooth",
+            "Stock shutter" to "shutter",
+            "System volume" to "system",
+        ),
+        title = "Volume rocker action",
+        description = "Action mapped to hardware Volume Up/Down while the camera viewfinder is open.",
+        required = false,
+    ) { value -> value in setOf("zoom_stops", "zoom_smooth", "shutter", "system") }
+
+    val selfTimerSec by intOption(
+        key = "selfTimerSec",
+        default = 0,
+        values = mapOf(
+            "Off (0 s)" to 0,
+            "2 seconds" to 2,
+            "3 seconds" to 3,
+            "5 seconds" to 5,
+            "10 seconds" to 10,
+        ),
+        title = "Default self-timer (s)",
+        description = "Initial camera countdown timer in seconds (0–60 s; toggleable live on the viewfinder).",
+        required = false,
+    ) { value -> value != null && value in 0..60 }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.VOLUME_KEY_ACTION, volumeKeyAction ?: "zoom_stops")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAMERA_SELF_TIMER_SEC, (selfTimerSec ?: 0).coerceIn(0, 60).toString())
+    }
 }
 
 @Suppress("unused")
@@ -418,6 +544,57 @@ val locketLiveFilmFiltersStudioPatch = patch(
         liveCameraFiltersPatch,
         proCameraStudioPatch,
     )
+
+    val cameraFilterPreset by stringOption(
+        key = "cameraFilterPreset",
+        default = "none",
+        values = mapOf(
+            "Original (Off)" to "none",
+            "iOS Vivid" to "ios_vivid",
+            "Fuji Classic" to "fuji_classic",
+            "Golden Hour" to "golden_hour",
+            "Cool Tokyo" to "cool_tokyo",
+            "B&W Noir" to "bw_noir",
+            "Pastel Dream" to "pastel_dream",
+            "Kodak 90s" to "kodak_90s",
+            "Moody Night" to "moody_night",
+            "Peach Glow" to "peach_glow",
+            "CPM35 Film" to "cpm35",
+            "D Classic" to "d_classic",
+            "GRD R" to "grd_r",
+            "Soft Pink" to "soft_pink",
+            "CineTeal" to "cine_teal",
+            "Disposable 98" to "disposable",
+        ),
+        title = "Default live camera filter",
+        description = "Initial GPU film color filter (live switchable from the viewfinder drawer).",
+        required = false,
+    ) { value ->
+        value in setOf(
+            "none", "ios_vivid", "fuji_classic", "golden_hour", "cool_tokyo",
+            "bw_noir", "pastel_dream", "kodak_90s", "moody_night", "peach_glow",
+            "cpm35", "d_classic", "grd_r", "soft_pink", "cine_teal", "disposable",
+        )
+    }
+
+    val cameraFilterIntensityPct by intOption(
+        key = "cameraFilterIntensityPct",
+        default = 100,
+        values = mapOf(
+            "25% (Subtle)" to 25,
+            "50% (Balanced)" to 50,
+            "75% (Strong)" to 75,
+            "100% (Full — Default)" to 100,
+        ),
+        title = "Filter blend intensity (%)",
+        description = "Strength of the active GPU color filter (20–100%).",
+        required = false,
+    ) { value -> value != null && value in 20..100 }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAMERA_FILTER_PRESET, cameraFilterPreset ?: "none")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAMERA_FILTER_INTENSITY_PCT, (cameraFilterIntensityPct ?: 100).coerceIn(20, 100).toString())
+    }
 }
 
 @Suppress("unused")
@@ -476,6 +653,55 @@ val locketDateStampExifSignaturePatch = patch(
         retroDateStampPatch,
         exifWatermarkAndSignaturePatch,
     )
+
+    val dateStampStyle by stringOption(
+        key = "dateStampStyle",
+        default = "film_yy_mm_dd",
+        values = mapOf(
+            "Retro '26 12 06 (Default)" to "film_yy_mm_dd",
+            "Film 06.12.26" to "film_dd_mm_yy",
+            "Full '26 12 06  20:30" to "film_datetime",
+            "Minimal White 2026.12.06" to "minimal_white",
+        ),
+        title = "Date stamp style",
+        description = "Retro quartz date imprint format (live switchable in Settings).",
+        required = false,
+    ) { value -> value in setOf("film_yy_mm_dd", "film_dd_mm_yy", "film_datetime", "minimal_white") }
+
+    val dateStampPosition by stringOption(
+        key = "dateStampPosition",
+        default = "bottom_right",
+        values = mapOf(
+            "Bottom-right (Default)" to "bottom_right",
+            "Bottom-left" to "bottom_left",
+            "Top-right" to "top_right",
+            "Top-left" to "top_left",
+        ),
+        title = "Date stamp corner",
+        description = "Photo corner for the retro date imprint.",
+        required = false,
+    ) { value -> value in setOf("bottom_right", "bottom_left", "top_right", "top_left") }
+
+    val dateStampColor by stringOption(
+        key = "dateStampColor",
+        default = "amber",
+        values = mapOf(
+            "Classic Amber Orange (Default)" to "amber",
+            "Golden Yellow" to "gold",
+            "Crisp White" to "white",
+            "Vintage Red" to "red",
+            "Neon Cyan" to "cyan",
+        ),
+        title = "Date stamp LED color",
+        description = "Quartz LED glow color for retro date stamps.",
+        required = false,
+    ) { value -> value in setOf("amber", "gold", "white", "red", "cyan") }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.DATE_STAMP_STYLE, dateStampStyle ?: "film_yy_mm_dd")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.DATE_STAMP_POSITION, dateStampPosition ?: "bottom_right")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.DATE_STAMP_COLOR, dateStampColor ?: "amber")
+    }
 }
 
 @Suppress("unused")
@@ -633,6 +859,54 @@ val locketOverlaysAndCaptionLimitsPatch = patch(
         unlimitedCaptionsPatch,
         quickCaptionTemplatesPatch,
     )
+
+    val maxLines by intOption(
+        key = "maxLines",
+        default = 12,
+        values = mapOf(
+            "4 lines (Stock)" to 4,
+            "8 lines" to 8,
+            "12 lines (Default)" to 12,
+            "20 lines" to 20,
+        ),
+        title = "Max caption lines",
+        description = "Maximum vertical lines in caption composer (4–30).",
+        required = false,
+    ) { value -> value != null && value in 4..30 }
+
+    val maxMultilineChars by intOption(
+        key = "maxMultilineChars",
+        default = 1000,
+        values = mapOf(
+            "200 chars (Stock)" to 200,
+            "500 chars" to 500,
+            "1000 chars (Default)" to 1000,
+            "2500 chars" to 2500,
+        ),
+        title = "Max multiline caption length",
+        description = "Character limit for multiline text captions (200–5000).",
+        required = false,
+    ) { value -> value != null && value in 200..5000 }
+
+    val maxSingleLineChars by intOption(
+        key = "maxSingleLineChars",
+        default = 240,
+        values = mapOf(
+            "36 chars (Stock)" to 36,
+            "120 chars" to 120,
+            "240 chars (Default)" to 240,
+            "500 chars" to 500,
+        ),
+        title = "Max single-line caption length",
+        description = "Character limit for single-line overlay captions (36–1000).",
+        required = false,
+    ) { value -> value != null && value in 36..1000 }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAPTIONS_MAX_LINES, (maxLines ?: 12).coerceIn(4, 30).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAPTIONS_MAX_MULTILINE_CHARS, (maxMultilineChars ?: 1000).coerceIn(200, 5000).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CAPTIONS_MAX_SINGLE_LINE_CHARS, (maxSingleLineChars ?: 240).coerceIn(36, 1000).toString())
+    }
 }
 
 @Suppress("unused")
@@ -805,7 +1079,7 @@ val locketTimestampsCopyAwakePatch = patch(
 @Suppress("unused")
 val locketHistoryReactionsCustomBarPatch = patch(
     name = "History Emoji Reactions & Custom Quick-React",
-    description = "Restores history emoji reactions, preserves smooth reaction particle animations, and lets you customize your pinned quick-react emoji bar.",
+    description = "Restores history emoji reactions, preserves smooth reaction particle animations on Native 2.2.3+ & RN, and lets you customize your pinned quick-react emoji bar.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -815,6 +1089,24 @@ val locketHistoryReactionsCustomBarPatch = patch(
         keepReactionAnimationsPatch,
         customQuickReactionsPatch,
     )
+
+    val quickReactionsEmojis by stringOption(
+        key = "quickReactionsEmojis",
+        default = "❤️ 🔥 😂 😭 💀",
+        values = mapOf(
+            "Classic (❤️ 🔥 😂 😭 💀)" to "❤️ 🔥 😂 😭 💀",
+            "Warm (❤️ 🥰 ✨ 🔥 😂)" to "❤️ 🥰 ✨ 🔥 😂",
+            "Hype (🔥 💀 😭 💯 🫶)" to "🔥 💀 😭 💯 🫶",
+        ),
+        title = "Custom quick-react emojis",
+        description = "1–9 emojis pinned on the Moment quick-reaction bar.",
+        required = false,
+    ) { value -> !value.isNullOrBlank() }
+
+    execute {
+        val emojis = quickReactionsEmojis?.trim().takeUnless { it.isNullOrEmpty() } ?: "❤️ 🔥 😂 😭 💀"
+        applySuitePatchDefaultInMainApplication(PatchOptionId.QUICK_REACTIONS_EMOJIS, emojis)
+    }
 }
 
 @Suppress("unused")
@@ -925,6 +1217,40 @@ val locketHomeWidgetRefreshVipPatch = patch(
         cleanMinimalWidgetPatch,
         vipWidgetStudioPatch,
     )
+
+    val widgetRefreshMinutes by intOption(
+        key = "widgetRefreshMinutes",
+        default = 15,
+        values = mapOf(
+            "Manual only (0 min)" to 0,
+            "5 min (Alarm)" to 5,
+            "15 min (Default)" to 15,
+            "30 min" to 30,
+            "60 min" to 60,
+        ),
+        title = "Widget sync interval (min)",
+        description = "Background refresh interval in minutes (0 = manual only, 1–720 min; live editable in Settings).",
+        required = false,
+    ) { value -> value != null && value in 0..720 }
+
+    val vipWidgetFrame by stringOption(
+        key = "vipWidgetFrame",
+        default = "none",
+        values = mapOf(
+            "None (Clean)" to "none",
+            "Gold Glow Border" to "gold_glow",
+            "Neon Cyber Glow" to "neon_cyber",
+            "Classic Polaroid VIP" to "polaroid",
+        ),
+        title = "VIP Widget frame style",
+        description = "Decorative border painted around your home-screen widget photo.",
+        required = false,
+    ) { value -> value in setOf("none", "gold_glow", "neon_cyber", "polaroid") }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.WIDGET_REFRESH_MINUTES, (widgetRefreshMinutes ?: 15).coerceIn(0, 720).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.VIP_WIDGET_FRAME, vipWidgetFrame ?: "none")
+    }
 }
 
 @Suppress("unused")
@@ -948,7 +1274,7 @@ val locketWidgetBlurShortcutsBackupPatch = patch(
 @Suppress("unused")
 val locketGoldAmoledBackdropPatch = patch(
     name = "Gold Accent Palette, AMOLED & Backdrop Blur",
-    description = "Customizes Locket Gold 8-color WCAG accents, true-black AMOLED & curated backdrops, frosted backdrop blur, and local self star badge.",
+    description = "Live Native 2.2.3+ Jetpack Compose & RN theming: 12 WCAG Gold/accent swatches + custom #HEX, true-black AMOLED + 10 curated dark backdrops, 5 card/chat surface styles, Android 12+ backdrop blur, and local self star badge.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -959,17 +1285,150 @@ val locketGoldAmoledBackdropPatch = patch(
         backgroundBlurPatch,
         celebrityStarBadgePatch,
     )
+
+    val backdropThemePreset by stringOption(
+        key = "backdropThemePreset",
+        default = "amoled_black",
+        values = mapOf(
+            "AMOLED Pure Black (#000000)" to "amoled_black",
+            "Midnight Navy (#070D19)" to "midnight_navy",
+            "Obsidian Dark (#111216)" to "obsidian_gray",
+            "Rose Noir (#170910)" to "rose_noir",
+            "Emerald Night (#07140E)" to "emerald_night",
+            "Warm Espresso (#160F0A)" to "warm_espresso",
+            "Royal Indigo (#0E0A1D)" to "royal_indigo",
+            "Cyber Violet (#120822)" to "cyber_violet",
+            "Cherry Velvet (#1A080D)" to "cherry_velvet",
+            "Deep Teal (#061518)" to "deep_teal",
+        ),
+        title = "Dark backdrop theme (or #RRGGBB)",
+        description = "Live dark surface palette (or any custom #RRGGBB hex) applied across Compose 2.2.3+ & RN screens.",
+        required = false,
+    ) { value ->
+        value in setOf(
+            "amoled_black", "midnight_navy", "obsidian_gray", "rose_noir", "emerald_night",
+            "warm_espresso", "royal_indigo", "cyber_violet", "cherry_velvet", "deep_teal", "custom_hex",
+        ) || isValidAccentHex(value)
+    }
+
+    val backdropSurfaceStyle by stringOption(
+        key = "backdropSurfaceStyle",
+        default = "auto",
+        values = mapOf(
+            "Auto Tonal (Default)" to "auto",
+            "Flat Pure OLED" to "flat_oled",
+            "Accent Tinted Glow" to "accent_tinted",
+            "Frosted Dark Glass" to "frosted_glass",
+            "High Contrast" to "high_contrast",
+        ),
+        title = "Card & chat surface style",
+        description = "Controls how elevated cards, sheets, pills & chat bubbles blend over your dark backdrop.",
+        required = false,
+    ) { value -> value in setOf("auto", "flat_oled", "accent_tinted", "frosted_glass", "high_contrast") }
+
+    val goldColor by stringOption(
+        key = "goldColor",
+        default = "#FFD871",
+        values = mapOf(
+            "Locket Gold (#FFD871)" to "#FFD871",
+            "Hot Pink (#FF2D65)" to "#FF2D65",
+            "Cyber Cyan (#19F1FF)" to "#19F1FF",
+            "Neon Lime (#88FF6A)" to "#88FF6A",
+            "Royal Lavender (#EAAAFF)" to "#EAAAFF",
+            "Pure Amber (#FFB800)" to "#FFB800",
+            "Pearl White (#FFFFFF)" to "#FFFFFF",
+            "Obsidian Black (#000000)" to "#000000",
+            "Sakura Blush (#FF7EB6)" to "#FF7EB6",
+            "Electric Violet (#A855F7)" to "#A855F7",
+            "Mint Aurora (#34D399)" to "#34D399",
+            "Sunset Coral (#FF6B4A)" to "#FF6B4A",
+        ),
+        title = "Gold & brand accent color (or #RRGGBB)",
+        description = "Live WCAG-safe accent color (12 presets or any custom #RRGGBB hex) for Compose Gold UI, badges, rings & Studio.",
+        required = false,
+    ) { value -> isValidAccentHex(value) }
+
+    execute {
+        val resolvedBackdrop = backdropThemePreset?.trim()?.let { raw ->
+            if (isValidAccentHex(raw)) raw.uppercase() else raw
+        } ?: "amoled_black"
+        applySuitePatchDefaultInMainApplication(PatchOptionId.BACKDROP_THEME_PRESET, resolvedBackdrop)
+        applySuitePatchDefaultInMainApplication(PatchOptionId.BACKDROP_SURFACE_STYLE, backdropSurfaceStyle ?: "auto")
+
+        val resolvedAccent = goldColor?.trim()?.uppercase()?.takeIf { isValidAccentHex(it) } ?: "#FFD871"
+        applySuitePatchDefaultInMainApplication(PatchOptionId.GOLD_ACCENT_COLOR, resolvedAccent)
+        if (resolvedAccent != "#FFD871") {
+            queueBundleMutations(
+                "Custom Gold theme & accent color",
+                HermesMutation.CustomGoldColor(replacementHex = resolvedAccent),
+            )
+        }
+    }
 }
 
 @Suppress("unused")
 val locketCustomFontStudioPatch = patch(
     name = "Global Custom .ttf/.otf Font Studio",
-    description = "Applies custom .ttf/.otf fonts and adjustable bold weight cleanly across Locket UI and captions.",
+    description = "Applies 8 curated fonts or imported .ttf/.otf files, bold weight, and 85%–125% UI text scaling live across Locket Compose 2.2.3+ UI, widgets, and captions.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
     dependsOn(customAppFontPatch)
+
+    val defaultFont by stringOption(
+        key = "defaultFont",
+        default = "system",
+        values = mapOf(
+            "Locket Default (Off)" to "system",
+            "Elegant Serif" to "serif",
+            "Tech Monospace" to "monospace",
+            "Condensed Sans" to "sans_condensed",
+            "Casual Rounded" to "casual",
+            "Thin Editorial" to "sans_thin",
+            "Handwritten Cursive" to "cursive",
+            "Modern Light" to "sans_light",
+            "Bold Display" to "sans_black",
+        ),
+        title = "Default global app font",
+        description = "Initial font family (also live-previewable and customizable with .ttf/.otf files in Font Studio).",
+        required = false,
+    ) { value ->
+        value in setOf(
+            "system", "serif", "monospace", "sans_condensed", "casual",
+            "sans_thin", "cursive", "sans_light", "sans_black", "custom_file",
+        )
+    }
+
+    val boldWeight by booleanOption(
+        key = "boldWeight",
+        default = false,
+        title = "Crisp bold weight",
+        description = "Applies bolder weight across the active custom font for higher legibility.",
+        required = false,
+    )
+
+    val fontScalePct by intOption(
+        key = "fontScalePct",
+        default = 100,
+        values = mapOf(
+            "85% (Compact)" to 85,
+            "92% (Slightly Smaller)" to 92,
+            "100% (Default)" to 100,
+            "108% (Comfort)" to 108,
+            "115% (Large)" to 115,
+            "125% (Extra Large)" to 125,
+        ),
+        title = "UI text size scale (%)",
+        description = "Scales Jetpack Compose text size across Locket (85–125%; live adjustable in Font Studio).",
+        required = false,
+    ) { value -> value != null && value in 85..125 }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CUSTOM_FONT_PRESET, defaultFont ?: "system")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CUSTOM_FONT_WEIGHT_BOLD, (boldWeight ?: false).toString())
+        applySuitePatchDefaultInMainApplication(PatchOptionId.CUSTOM_FONT_SCALE_PCT, (fontScalePct ?: 100).coerceIn(85, 125).toString())
+    }
 }
 
 @Suppress("unused")
@@ -985,6 +1444,37 @@ val locketRefreshStartTabHapticsPatch = patch(
         defaultStartTabPatch,
         disableHapticsPatch,
     )
+
+    val refreshRateMode by stringOption(
+        key = "refreshRateMode",
+        default = "max",
+        values = mapOf(
+            "Maximum Hz (120Hz / 144Hz)" to "max",
+            "Balanced (90Hz cap)" to "hz90",
+            "Battery saver (60Hz cap)" to "hz60",
+        ),
+        title = "Display refresh rate mode",
+        description = "Preferred display refresh rate requested for Locket's window.",
+        required = false,
+    ) { value -> value in setOf("max", "hz90", "hz60") }
+
+    val defaultStartTab by stringOption(
+        key = "defaultStartTab",
+        default = "camera",
+        values = mapOf(
+            "Camera (Stock)" to "camera",
+            "History feed" to "history",
+            "Chat" to "chat",
+        ),
+        title = "Default start tab",
+        description = "Tab opened on a plain cold launch from the launcher.",
+        required = false,
+    ) { value -> value in setOf("camera", "history", "chat") }
+
+    execute {
+        applySuitePatchDefaultInMainApplication(PatchOptionId.DISPLAY_REFRESH_MODE, refreshRateMode ?: "max")
+        applySuitePatchDefaultInMainApplication(PatchOptionId.DEFAULT_START_TAB_TARGET, defaultStartTab ?: "camera")
+    }
 }
 
 @Suppress("unused")

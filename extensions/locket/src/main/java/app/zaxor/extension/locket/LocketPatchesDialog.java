@@ -719,7 +719,7 @@ final class LocketPatchesDialog extends Dialog {
                             "ic_gold_heart",
                             LocketTheme.COLOR_GOLD,
                             LocketTheme.COLOR_GOLD_TINT,
-                            LocketI18n.tr("Mở kho chọn 35 biểu tượng", "Open 35-icon launcher picker"),
+                            LocketI18n.tr("Mở kho chọn 35+ biểu tượng", "Open 35+ launcher icon picker"),
                             buildAppIconStudioSubtitle(),
                             LocketTheme.COLOR_WHITE,
                             () -> new LocketAppIconDialog(hostActivity, theme, () -> {
@@ -736,6 +736,33 @@ final class LocketPatchesDialog extends Dialog {
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.APP_ICON_STUDIO)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.APP_ICON_STUDIO)
+                    );
+                }
+                if (feature == LocketPatchFeature.AMOLED_BACKDROP_THEME) {
+                    TextView themeStudioSub = ui.addActionRow(
+                            card,
+                            "ic_sparkle",
+                            LocketTheme.COLOR_GOLD,
+                            LocketTheme.COLOR_GOLD_TINT,
+                            LocketI18n.tr("Mở Studio Giao Diện AMOLED, Thẻ & Bộ 1 Chạm", "Open AMOLED Theme, Surface & 1-Tap Lookbook Studio"),
+                            LocketI18n.tr(
+                                    "6 bộ giao diện 1 chạm, 10 nền tối AMOLED + mã Hex tự do & 5 kiểu thẻ/bong bóng chat áp trực tiếp",
+                                    "6 one-tap theme combos, 10 dark AMOLED backdrops + custom hex & 5 card/chat surface styles live"
+                            ),
+                            LocketTheme.COLOR_WHITE,
+                            () -> new LocketBackdropThemeStudioDialog(hostActivity, theme, () -> {
+                                updateFeatureOptionRowStates(LocketPatchFeature.AMOLED_BACKDROP_THEME);
+                                updateFeatureOptionRowStates(LocketPatchFeature.CUSTOM_GOLD_COLOR);
+                            }).show()
+                    );
+                    View themeRow = (View) themeStudioSub.getParent().getParent();
+                    registerSearchEntry(
+                            themeRow,
+                            null,
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " theme amoled giao dien nen toi surface bubble hex combo custom",
+                            "",
+                            () -> LocketPatchesSettings.isApplied(LocketPatchFeature.AMOLED_BACKDROP_THEME)
+                                    && LocketPatchesSettings.isActive(LocketPatchFeature.AMOLED_BACKDROP_THEME)
                     );
                 }
                 if (feature == LocketPatchFeature.WEATHER_LOCATION_SPOOFER) {
@@ -1019,22 +1046,21 @@ final class LocketPatchesDialog extends Dialog {
                             "ic_text",
                             LocketTheme.COLOR_GOLD,
                             LocketTheme.COLOR_GOLD_TINT,
-                            LocketI18n.tr("Mở Studio Phông Chữ & Nạp .TTF/.OTF", "Open Global Font & .TTF/.OTF Studio"),
+                            LocketI18n.tr("Mở Studio Phông Chữ, Cỡ Chữ & Nạp .TTF/.OTF", "Open Global Font, Scale & .TTF/.OTF Studio"),
                             LocketI18n.tr(
-                                    "Xem trước trực tiếp 6 kiểu chữ hệ thống hoặc nhập file .ttf / .otf riêng",
-                                    "Live preview 6 curated typefaces or import your own .ttf / .otf font file"
+                                    "8 kiểu chữ hệ thống + nhập .ttf/.otf riêng + phóng cỡ chữ 85%–125% áp trực tiếp trên Compose 2.2.3+",
+                                    "8 curated typefaces + custom .ttf/.otf import + 85%–125% UI font scaling live on Compose 2.2.3+"
                             ),
                             LocketTheme.COLOR_WHITE,
                             () -> new LocketFontStudioDialog(hostActivity, theme, () -> {
                                 updateFeatureOptionRowStates(LocketPatchFeature.CUSTOM_APP_FONT);
-                                showRestartBanner();
                             }).show()
                     );
                     View fontRow = (View) fontSub.getParent().getParent();
                     registerSearchEntry(
                             fontRow,
                             null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " font phong chu ttf otf serif monospace typeface studio",
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " font phong chu co chu scale ttf otf serif monospace cursive typeface studio",
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.CUSTOM_APP_FONT)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.CUSTOM_APP_FONT)
@@ -1046,10 +1072,10 @@ final class LocketPatchesDialog extends Dialog {
                             "ic_sparkle",
                             LocketTheme.COLOR_GOLD,
                             LocketTheme.COLOR_GOLD_TINT,
-                            LocketI18n.tr("Mở Bảng Màu Gold & Điểm Nhấn", "Open Gold Theme & Accent Studio"),
+                            LocketI18n.tr("Mở Bảng Màu Gold & Điểm Nhấn (12 Màu + Hex)", "Open Gold Theme & Accent Studio (12 Colors + Hex)"),
                             LocketI18n.tr(
-                                    "Chọn 1 trong 8 màu chuẩn Locket (Vàng, Hồng Neon, Cyber Cyan, Lavender...) có xem trước",
-                                    "Pick from 8 curated Locket palette colors (Gold, Hot Pink, Cyber Cyan, Lavender...) with live preview"
+                                    "12 màu chuẩn + nhập mã #RRGGBB tự do đổi màu nút, viền & huy hiệu trực tiếp trên Locket 2.2.3+",
+                                    "12 curated colors + custom #RRGGBB hex live across Locket 2.2.3+ Compose buttons, rings & badges"
                             ),
                             LocketTheme.COLOR_WHITE,
                             () -> new LocketAccentColorStudioDialog(hostActivity, theme, () -> {

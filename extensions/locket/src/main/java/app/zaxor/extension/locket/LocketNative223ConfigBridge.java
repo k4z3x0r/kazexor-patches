@@ -11,6 +11,8 @@
 
 package app.zaxor.extension.locket;
 
+import android.animation.ValueAnimator;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -107,6 +109,15 @@ public final class LocketNative223ConfigBridge {
         rules.put("android_username_suggestions_enabled", new StaticRule(LocketPatchFeature.SHOW_USERNAMES, "true"));
         rules.put("android_username_tip_enabled", new StaticRule(LocketPatchFeature.SHOW_USERNAMES, "true"));
         rules.put("android_year_of_the_horse_icon_enabled", new StaticRule(LocketPatchFeature.APP_ICON_STUDIO, "true"));
+        // Native 2.2.3 Rescues: QR Code Profile+Scanner, Email-First Auth & Store Review Bypass
+        rules.put("android_qr_code_config",
+                new StaticRule(LocketPatchFeature.UNLOCK_QR_CODE, "{\"profile_enabled\":true,\"scanning_enabled\":true}"));
+        rules.put("android_auth_config",
+                new StaticRule(
+                        LocketPatchFeature.SHOW_EMAIL_LOGIN,
+                        "{\"sign_in_auth_type_config\":\"email_primary_phone_secondary\",\"create_account_auth_type_config\":\"email_primary_phone_secondary\"}"
+                ));
+        rules.put("android_store_review_send", new StaticRule(LocketPatchFeature.BYPASS_UPDATES, "false"));
 
         // Haptics, Privacy Choices & Zero-Telemetry
         rules.put("android_haptics_enabled", new StaticRule(LocketPatchFeature.DISABLE_HAPTICS, "false"));
@@ -211,6 +222,17 @@ public final class LocketNative223ConfigBridge {
         gold.put("android_feature_gates_override", "false");
         gold.put("feature_gates", ALL_ENABLED_FEATURE_GATES_JSON);
         return gold;
+    }
+
+    /**
+     * Hooked in place of {@link ValueAnimator#areAnimatorsEnabled()} on Native 2.2.3+ so
+     * emoji reaction &amp; tilt animations remain active even when Android Reduced Motion is enabled.
+     */
+    public static boolean resolveAnimatorsEnabled() {
+        if (isActive(LocketPatchFeature.KEEP_REACTION_ANIMATIONS)) {
+            return true;
+        }
+        return ValueAnimator.areAnimatorsEnabled();
     }
 
     private static boolean isActive(LocketPatchFeature feature) {

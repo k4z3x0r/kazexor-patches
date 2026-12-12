@@ -18,6 +18,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefForEach
 import app.zaxor.patches.shared.isParamIntact
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -27,8 +28,10 @@ import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -83,6 +86,10 @@ internal const val LOCKET_CLEAN_WIDGET_CLASS =
     "Lapp/zaxor/extension/locket/LocketCleanWidget;"
 internal const val LOCKET_BACKDROP_THEME_CLASS =
     "Lapp/zaxor/extension/locket/LocketBackdropTheme;"
+internal const val LOCKET_COMPOSE_THEME_ENGINE_CLASS =
+    "Lapp/zaxor/extension/locket/LocketComposeThemeEngine;"
+internal const val LOCKET_NATIVE_223_CONFIG_BRIDGE_CLASS =
+    "Lapp/zaxor/extension/locket/LocketNative223ConfigBridge;"
 internal const val LOCKET_APP_ICON_MANAGER_CLASS =
     "Lapp/zaxor/extension/locket/LocketAppIconManager;"
 internal const val LOCKET_CAMERA_PRO_CONTROLLER_CLASS =
@@ -315,6 +322,7 @@ internal object PatchOptionId {
     const val VIDEO_DATE_STAMP_SYNC = "video_date_stamp_sync"
     const val VIDEO_NO_CROP_FIT = "video_no_crop_fit"
     const val BACKDROP_THEME_PRESET = "backdrop_theme_preset"
+    const val BACKDROP_SURFACE_STYLE = "backdrop_surface_style"
     const val SPOOF_WEATHER_ENABLED = "spoof_weather_enabled"
     const val SPOOF_WEATHER_TEMP_C = "spoof_weather_temp_c"
     const val SPOOF_WEATHER_CONDITION = "spoof_weather_condition"
@@ -344,6 +352,7 @@ internal object PatchOptionId {
     const val SHAKE_SENSITIVITY = "shake_sensitivity"
     const val CUSTOM_FONT_PRESET = "custom_font_preset"
     const val CUSTOM_FONT_WEIGHT_BOLD = "custom_font_weight_bold"
+    const val CUSTOM_FONT_SCALE_PCT = "custom_font_scale_pct"
     const val GOLD_ACCENT_COLOR = "gold_accent_color"
     const val SCRUB_EXIF_CAMERA_MODEL = "scrub_exif_camera_model"
     const val ZOOM_PICKER_STOPS = "zoom_picker_stops"
@@ -564,14 +573,9 @@ private val RN_ONLY_FEATURES_REQUIRING_BUNDLE = setOf(
     PatchFeatureId.FASTER_PHOTO_FALLBACK,
     PatchFeatureId.FIX_HISTORY_REACTIONS,
     PatchFeatureId.FLASHLIST_GALLERY,
-    PatchFeatureId.KEEP_REACTION_ANIMATIONS,
     PatchFeatureId.NATIVE_UX_POLISH_PACK,
     PatchFeatureId.PREVENT_DOUBLE_SHUTTER,
     PatchFeatureId.SMOOTH_CAMERA_RENDER,
-    PatchFeatureId.UNLOCK_QR_CODE,
-    PatchFeatureId.BYPASS_UPDATES,
-    PatchFeatureId.SHOW_EMAIL_LOGIN,
-    PatchFeatureId.BACKGROUND_BLUR,
     PatchFeatureId.EXACT_TIMESTAMPS,
 )
 
@@ -605,6 +609,30 @@ internal fun applyPatchDefaultInMainApplication(optionId: String, value: String)
     val escaped = escapeSmaliString("$optionId=$value")
     method.addInstructions(
         method.indexAfterSuperCall("onCreate"),
+        """
+            const-string v0, "$escaped"
+            invoke-static {v0}, $LOCKET_PATCHES_SETTINGS_CLASS->applyPatchDefault(Ljava/lang/String;)V
+        """.trimIndent(),
+    )
+}
+
+/**
+ * Records a public Morphe suite option override immediately before `LocketPatchesSettings.init(Context)`
+ * in `MainApplication.onCreate`, guaranteeing it overrides defaults set by internal `dependsOn(...)` patches.
+ */
+internal fun applySuitePatchDefaultInMainApplication(optionId: String, value: String) {
+    val method = resolveMainApplicationOnCreateMethod()
+    if (method.localRegisterCount() < 1) {
+        throw PatchException("MainApplication.onCreate has no spare local register for applySuitePatchDefault(\"$optionId\").")
+    }
+    val initIdx = method.instructions.indexOfFirst { insn ->
+        val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+        ref != null && ref.definingClass == LOCKET_PATCHES_SETTINGS_CLASS && ref.name == "init"
+    }
+    val insertIdx = if (initIdx >= 0) initIdx else method.indexAfterSuperCall("onCreate")
+    val escaped = escapeSmaliString("$optionId=$value")
+    method.addInstructions(
+        insertIdx,
         """
             const-string v0, "$escaped"
             invoke-static {v0}, $LOCKET_PATCHES_SETTINGS_CLASS->applyPatchDefault(Ljava/lang/String;)V
@@ -1208,4 +1236,275 @@ internal fun ensureCompatiblePreviewModeHooked() {
             """.trimIndent(),
         )
     }
+}
+
+/**
+ * Clean-room structural Jetpack Compose color interceptor (zero hardcoded R8 names, idempotent):
+ * matches Compose's `AndroidPaint.setColor-8_81llA(J)V` and `AndroidTextPaint.setColor-8_81llA(J)V`
+ * (`parameters == ["J"]`, `returnType == "V"`, invokes `Landroid/graphics/Paint;->setColor(I)V`)
+ * and performs a 1-for-1 zero-extra-register redirect to `LocketComposeThemeEngine.applyPaintColor`.
+ */
+internal fun ensureComposePaintColorHookInstalled(): Int {
+    var patched = 0
+    classDefForEach { cls ->
+        if (cls.type.startsWith("Lapp/zaxor/")) return@classDefForEach
+        val candidateMethods = cls.methods.filter { m ->
+            m.returnType == "V" &&
+                m.parameterTypes.size == 1 &&
+                m.parameterTypes[0].toString() == "J" &&
+                m.implementation?.instructions?.any { insn ->
+                    (insn.opcode == Opcode.INVOKE_VIRTUAL || insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                        ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                            (ref.definingClass == "Landroid/graphics/Paint;" || ref.definingClass == "Landroid/text/TextPaint;") &&
+                                ref.name == "setColor" &&
+                                ref.parameterTypes.size == 1 &&
+                                ref.parameterTypes[0].toString() == "I" &&
+                                ref.returnType == "V"
+                        } == true
+                } == true
+        }
+        if (candidateMethods.isEmpty()) return@classDefForEach
+        val mutClass = mutableClassDefBy(cls.type)
+        for (orig in candidateMethods) {
+            val mutMethod = mutClass.methods.firstOrNull {
+                it.name == orig.name && it.parameterTypes == orig.parameterTypes && it.returnType == orig.returnType
+            } ?: continue
+            val insns = mutMethod.instructions.toList()
+            for (idx in insns.indices) {
+                val insn = insns[idx]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if ((ref.definingClass != "Landroid/graphics/Paint;" && ref.definingClass != "Landroid/text/TextPaint;") ||
+                    ref.name != "setColor" ||
+                    ref.parameterTypes.size != 1 ||
+                    ref.parameterTypes[0].toString() != "I" ||
+                    ref.returnType != "V"
+                ) continue
+                val replacement = when (insn) {
+                    is FiveRegisterInstruction -> {
+                        val rPaint = mutMethod.smaliRegisterName(insn.registerC)
+                        val rColor = mutMethod.smaliRegisterName(insn.registerD)
+                        "invoke-static {$rPaint, $rColor}, $LOCKET_COMPOSE_THEME_ENGINE_CLASS->applyPaintColor(Landroid/graphics/Paint;I)V"
+                    }
+                    is RegisterRangeInstruction -> {
+                        val rStart = mutMethod.smaliRegisterName(insn.startRegister)
+                        val rEnd = mutMethod.smaliRegisterName(insn.startRegister + 1)
+                        "invoke-static/range {$rStart .. $rEnd}, $LOCKET_COMPOSE_THEME_ENGINE_CLASS->applyPaintColor(Landroid/graphics/Paint;I)V"
+                    }
+                    else -> continue
+                }
+                mutMethod.replaceInstruction(idx, replacement)
+                patched++
+            }
+        }
+    }
+    return patched
+}
+
+/**
+ * Clean-room structural Jetpack Compose & Widget Canvas font + text-scale interceptor (idempotent):
+ * 1. Redirects `Paint.setTypeface(Typeface)` across non-extension classes to
+ *    `LocketCustomFontManager.applyTypefaceToPaint(Paint, Typeface)`.
+ * 2. Inside methods that configure typography via `Paint.setTypeface` (such as Compose
+ *    `AndroidParagraphIntrinsics.<init>` and Home Widget Canvas renderers) or `TextPaint`
+ *    subclasses, redirects `Paint.setTextSize(F)V` to
+ *    `LocketCustomFontManager.applyTextSizeToPaint(Paint, float)` for live 85%–125% UI scaling.
+ */
+internal fun ensureNative223FontAndScaleHookInstalled(): Int {
+    var patched = 0
+    classDefForEach { cls ->
+        if (cls.type.startsWith("Lapp/zaxor/")) return@classDefForEach
+        val isTextPaintSub = cls.superclass == "Landroid/text/TextPaint;"
+        val allowTextScaleInClass = !cls.type.startsWith("Landroid/") &&
+            !cls.type.startsWith("Landroidx/") &&
+            !cls.type.startsWith("Lcom/google/") &&
+            !cls.type.startsWith("Lcom/canhub/")
+        val candidateMethods = cls.methods.filter { m ->
+            val insns = m.implementation?.instructions ?: return@filter false
+            var hasSetTypeface = false
+            var hasSetTextSize = false
+            for (insn in insns) {
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                val paintOwner = ref.definingClass == "Landroid/graphics/Paint;" || ref.definingClass == "Landroid/text/TextPaint;"
+                if (!paintOwner || ref.parameterTypes.size != 1) continue
+                if (ref.name == "setTypeface" &&
+                    ref.parameterTypes[0].toString() == "Landroid/graphics/Typeface;" &&
+                    ref.returnType == "Landroid/graphics/Typeface;"
+                ) {
+                    hasSetTypeface = true
+                } else if (ref.name == "setTextSize" &&
+                    ref.parameterTypes[0].toString() == "F" &&
+                    ref.returnType == "V"
+                ) {
+                    hasSetTextSize = true
+                }
+            }
+            hasSetTypeface || (isTextPaintSub && allowTextScaleInClass && hasSetTextSize)
+        }
+        if (candidateMethods.isEmpty()) return@classDefForEach
+        val mutClass = mutableClassDefBy(cls.type)
+        for (orig in candidateMethods) {
+            val mutMethod = mutClass.methods.firstOrNull {
+                it.name == orig.name && it.parameterTypes == orig.parameterTypes && it.returnType == orig.returnType
+            } ?: continue
+            val insns = mutMethod.instructions.toList()
+            val methodHasSetTypeface = insns.any { insn ->
+                (insn.opcode == Opcode.INVOKE_VIRTUAL || insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                        (ref.definingClass == "Landroid/graphics/Paint;" || ref.definingClass == "Landroid/text/TextPaint;") &&
+                            ref.name == "setTypeface" &&
+                            ref.parameterTypes.size == 1 &&
+                            ref.parameterTypes[0].toString() == "Landroid/graphics/Typeface;" &&
+                            ref.returnType == "Landroid/graphics/Typeface;"
+                    } == true
+            }
+            val hookTextSizeHere = allowTextScaleInClass && (isTextPaintSub || methodHasSetTypeface)
+            for (idx in insns.indices) {
+                val insn = insns[idx]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/graphics/Paint;" && ref.definingClass != "Landroid/text/TextPaint;") continue
+                if (ref.parameterTypes.size != 1) continue
+                val targetSig = when {
+                    ref.name == "setTypeface" &&
+                        ref.parameterTypes[0].toString() == "Landroid/graphics/Typeface;" &&
+                        ref.returnType == "Landroid/graphics/Typeface;" ->
+                        "$LOCKET_CUSTOM_FONT_MANAGER_CLASS->applyTypefaceToPaint(Landroid/graphics/Paint;Landroid/graphics/Typeface;)Landroid/graphics/Typeface;"
+                    hookTextSizeHere &&
+                        ref.name == "setTextSize" &&
+                        ref.parameterTypes[0].toString() == "F" &&
+                        ref.returnType == "V" ->
+                        "$LOCKET_CUSTOM_FONT_MANAGER_CLASS->applyTextSizeToPaint(Landroid/graphics/Paint;F)V"
+                    else -> continue
+                }
+                val replacement = when (insn) {
+                    is FiveRegisterInstruction -> {
+                        val r0 = mutMethod.smaliRegisterName(insn.registerC)
+                        val r1 = mutMethod.smaliRegisterName(insn.registerD)
+                        "invoke-static {$r0, $r1}, $targetSig"
+                    }
+                    is RegisterRangeInstruction -> {
+                        val rStart = mutMethod.smaliRegisterName(insn.startRegister)
+                        val rEnd = mutMethod.smaliRegisterName(insn.startRegister + 1)
+                        "invoke-static/range {$rStart .. $rEnd}, $targetSig"
+                    }
+                    else -> continue
+                }
+                mutMethod.replaceInstruction(idx, replacement)
+                patched++
+            }
+        }
+    }
+    return patched
+}
+
+/**
+ * Clean-room structural Native 2.2.3 App Icon anti-reset guard (idempotent):
+ * routes `PackageManager.setComponentEnabledSetting(ComponentName, int, int)` calls outside
+ * `Lapp/zaxor/` and `Landroidx/` through `LocketAppIconManager.guardedSetComponentEnabledSetting`.
+ */
+internal fun ensureNative223AppIconGuardInstalled(): Int {
+    var patched = 0
+    classDefForEach { cls ->
+        if (cls.type.startsWith("Lapp/zaxor/") || cls.type.startsWith("Landroidx/")) return@classDefForEach
+        val candidateMethods = cls.methods.filter { m ->
+            m.implementation?.instructions?.any { insn ->
+                (insn.opcode == Opcode.INVOKE_VIRTUAL || insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                        ref.definingClass == "Landroid/content/pm/PackageManager;" &&
+                            ref.name == "setComponentEnabledSetting" &&
+                            ref.parameterTypes.size == 3 &&
+                            ref.returnType == "V"
+                    } == true
+            } == true
+        }
+        if (candidateMethods.isEmpty()) return@classDefForEach
+        val mutClass = mutableClassDefBy(cls.type)
+        for (orig in candidateMethods) {
+            val mutMethod = mutClass.methods.firstOrNull {
+                it.name == orig.name && it.parameterTypes == orig.parameterTypes && it.returnType == orig.returnType
+            } ?: continue
+            val insns = mutMethod.instructions.toList()
+            for (idx in insns.indices) {
+                val insn = insns[idx]
+                if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass != "Landroid/content/pm/PackageManager;" ||
+                    ref.name != "setComponentEnabledSetting" ||
+                    ref.parameterTypes.size != 3 ||
+                    ref.returnType != "V"
+                ) continue
+                val targetSig =
+                    "$LOCKET_APP_ICON_MANAGER_CLASS->guardedSetComponentEnabledSetting(Landroid/content/pm/PackageManager;Landroid/content/ComponentName;II)V"
+                val replacement = when (insn) {
+                    is FiveRegisterInstruction -> {
+                        val r0 = mutMethod.smaliRegisterName(insn.registerC)
+                        val r1 = mutMethod.smaliRegisterName(insn.registerD)
+                        val r2 = mutMethod.smaliRegisterName(insn.registerE)
+                        val r3 = mutMethod.smaliRegisterName(insn.registerF)
+                        "invoke-static {$r0, $r1, $r2, $r3}, $targetSig"
+                    }
+                    is RegisterRangeInstruction -> {
+                        val rStart = mutMethod.smaliRegisterName(insn.startRegister)
+                        val rEnd = mutMethod.smaliRegisterName(insn.startRegister + 3)
+                        "invoke-static/range {$rStart .. $rEnd}, $targetSig"
+                    }
+                    else -> continue
+                }
+                mutMethod.replaceInstruction(idx, replacement)
+                patched++
+            }
+        }
+    }
+    return patched
+}
+
+/**
+ * Clean-room structural Native 2.2.3 animator-enabled override (idempotent):
+ * redirects `ValueAnimator.areAnimatorsEnabled()Z` calls outside `Lapp/zaxor/` to
+ * `LocketNative223ConfigBridge.resolveAnimatorsEnabled()Z` so reaction animations stay fluid
+ * even under Android Reduced Motion.
+ */
+internal fun ensureNative223AnimatorsEnabledHookInstalled(): Int {
+    var patched = 0
+    classDefForEach { cls ->
+        if (cls.type.startsWith("Lapp/zaxor/")) return@classDefForEach
+        val candidateMethods = cls.methods.filter { m ->
+            m.implementation?.instructions?.any { insn ->
+                insn.opcode == Opcode.INVOKE_STATIC &&
+                    ((insn as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
+                        ref.definingClass == "Landroid/animation/ValueAnimator;" &&
+                            ref.name == "areAnimatorsEnabled" &&
+                            ref.parameterTypes.isEmpty() &&
+                            ref.returnType == "Z"
+                    } == true
+            } == true
+        }
+        if (candidateMethods.isEmpty()) return@classDefForEach
+        val mutClass = mutableClassDefBy(cls.type)
+        for (orig in candidateMethods) {
+            val mutMethod = mutClass.methods.firstOrNull {
+                it.name == orig.name && it.parameterTypes == orig.parameterTypes && it.returnType == orig.returnType
+            } ?: continue
+            val insns = mutMethod.instructions.toList()
+            for (idx in insns.indices) {
+                val insn = insns[idx]
+                if (insn.opcode != Opcode.INVOKE_STATIC) continue
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                if (ref.definingClass == "Landroid/animation/ValueAnimator;" &&
+                    ref.name == "areAnimatorsEnabled" &&
+                    ref.parameterTypes.isEmpty() &&
+                    ref.returnType == "Z"
+                ) {
+                    mutMethod.replaceInstruction(
+                        idx,
+                        "invoke-static {}, $LOCKET_NATIVE_223_CONFIG_BRIDGE_CLASS->resolveAnimatorsEnabled()Z",
+                    )
+                    patched++
+                }
+            }
+        }
+    }
+    return patched
 }
