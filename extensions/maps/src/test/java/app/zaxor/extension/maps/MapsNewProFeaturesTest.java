@@ -238,4 +238,14 @@ public class MapsNewProFeaturesTest {
         assertEquals(MapsApiIdentityBridge.OFFICIAL_SHA1_UPPER,
                 MapsApiIdentityBridge.normalizeGenericHeaderString(cronetCertKey, "AABBCCDDEEFF00112233445566778899AABBCCDD"));
     }
+
+    @Test
+    public void highRefreshApplyOverridesSixtyHzWindowEvenWhenDisplayAlreadyAt120Hz() {
+        // Maps natively sets preferredRefreshRate=60.0 with modeId=0 even when the panel is currently at modeId=2 (120Hz).
+        assertTrue(MapsX0RRuntime.needsHighRefreshApply(0, 60.0f, 2, 120.0f));
+        assertTrue(MapsX0RRuntime.needsHighRefreshApply(2, 60.0f, 2, 120.0f));
+        assertTrue(MapsX0RRuntime.needsHighRefreshApply(0, 120.0f, 2, 120.0f));
+        assertFalse(MapsX0RRuntime.needsHighRefreshApply(2, 120.0f, 2, 120.0f));
+        assertFalse(MapsX0RRuntime.needsHighRefreshApply(0, 0f, 0, 120.0f));
+    }
 }
