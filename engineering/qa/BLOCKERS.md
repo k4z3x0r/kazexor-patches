@@ -1,14 +1,14 @@
 # KAZEXOR TITAN — Verified Blockers & Limitations
 
-Updated: 2026-12-12T02:50:00Z
+Updated: 2026-12-12T03:15:00Z
 
 ## Active Release-Verification Blockers
 
 1. **BLOCKER-01 — Missing Unpatched Stock Locket `2.2.3` (versionCode 671) APK in Local Corpus**
-   - **Impact:** Prevents running Morphe CLI clean-stock repatch, `dexdump -c`, `apksigner`, `art_verify_gate.py`, and physical-device retest of our 8 Native `2.2.3`-specific code fixes (`BUG-LOCKET-01..07`, `BUG-LOCKET-09`).
+   - **Impact:** Prevents running Morphe CLI clean-stock repatch, `dexdump -c`, `apksigner`, `art_verify_gate.py`, and physical-device retest of our 9 Native `2.2.3`-specific code fixes (`BUG-LOCKET-01..07`, `BUG-LOCKET-09`, `BUG-LOCKET-10`).
    - **Observed State:** Exhaustive scan of `~/.kazexor/` confirmed local corpus `locket.apks` contains legacy React Native `1.247.3` (versionCode `636`, SHA-256 `1fdd4693...`); installed `com.locket.Locket` (`2.2.3`, `671`) on device `49d8c506` is already patched (`v1.108.0`, signature `6c976819`) and preserved untouched per Section 04.
-   - **Dual-Arch Mitigation Verified (`86dba650`):** Fixed `BUG-LOCKET-08` so `locket.apks` (`1.247.3`, `version = null` compatibility path) now patches **63/63 Recommended** (`validationErrors=0`), passes `dexdump -c` `7/7`, and verifies v3 signature (`7aefa5f7...`), confirming zero regressions in shared Locket extension/patch infrastructure.
-   - **Resolution Required:** Place an authorized unmodified stock Locket `2.2.3` APK into the local corpus outside Git, patch with `patches-1.115.0.mpp` (SHA-256 `ccb2816742e8fe4ca75af5465887ad95a4758dc0c92ba24751bfc7cbab29d82a`), sign, and retest `BUG-LOCKET-01..07, 09` on device.
+   - **Dual-Arch Mitigation Verified (`86dba650`, `114a0db7`):** `locket.apks` (`1.247.3`, `version = null` compatibility path) patches **63/63 Recommended** (`validationErrors=0`), passes `dexdump -c` `7/7`, and verifies v3 signature (`403605954653...`), confirming zero regressions in shared Locket infrastructure.
+   - **Resolution Required:** Place an authorized unmodified stock Locket `2.2.3` APK into the local corpus outside Git, patch with the rebuilt `.mpp` (local SHA-256 `0300acc99a7e9cf0e6e0138ca345bba6e908914267539cdf85793efbc351515d`), sign, and retest `BUG-LOCKET-01..07, 09, 10` on device.
 
 2. **BLOCKER-02 — Environment Coverage (Android 17 / One UI 9 & Non-Root Stock Devices)**
    - **Impact:** Physical testing ran exclusively on a single rooted Xiaomi `22081212G` (Android 15 / API 35, `arm64-v8a`). Issue `#83` was reported on a non-root Samsung Galaxy A36 (One UI 9 / Android 17 / API 37).
@@ -21,4 +21,4 @@ Updated: 2026-12-12T02:50:00Z
    - **Netflix:** Active Widevine DRM video playback (Auto-Skip, A-B Loop, 5-Band EQ DSP audio session, External SRT overlay during playback).
 
 4. **BLOCKER-04 — Morphe 24–48 Hour Dev Validation Period**
-   - Stable promotion (`dev -> main`) MUST wait until changes are pushed to `dev`, GitHub Actions + `dev` pre-release are verified, BLOCKER-01 is resolved, and the 24–48h `dev` validation period elapses.
+   - Stable promotion (`dev -> main`, PR `#103`) MUST wait until the updated `dev` pre-release passes remote CI/release verification, BLOCKER-01 is resolved, and the 24–48h `dev` validation period elapses.

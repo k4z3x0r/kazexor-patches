@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T02:50:00Z",
-  "headCodeCommit": "ce66ebb3",
+  "generatedAt": "2026-12-12T03:15:00Z",
+  "headCodeCommit": "114a0db7",
   "signingKeyIdentity": {
     "alias": "kazexor-local-test",
     "certSha256": "8bb99386fa22c88b796f90b9e0d035c2af015ea62df4e1e596ba208fb01e17d0",
@@ -81,14 +81,13 @@
     }
   },
   "artifacts": {
-    "patches-1.115.0.mpp": "ccb2816742e8fe4ca75af5465887ad95a4758dc0c92ba24751bfc7cbab29d82a",
-    "maps_26.49.00_signed_titanqa_v2": "55a774f84c14cb846820db72b07cfde4921d36e2ca575c965de5aeff8075d69c",
-    "photos_8.4.0_signed_titanqa": "d86b2e07e37232070b91ef9c9048a52d37cd8b4cf7331a58bf1fa74aa9d44887",
-    "photos_8.3.0_signed_titanqa83": "21e1e9686819a3f1f96b080062277d6e0b727f9287e692c92a8bfb96886d2e92",
-    "zalo_26.12.01_signed_clone": "2c0aca8931994d97006b2e669fbc0fa7cc60c74ebf74a73bb610edc0daa1ddb5",
-    "zalo_26.12.01_signed_titanqa": "88795c9782e1165e75baebadc525aff0729f8b5f6c190e0a034efd6d5c2c64d3",
-    "locket_1.247.3_signed_rn": "7aefa5f719602b722f091d3a4828a1d015ff732ff2ad68d1116787b3261de1c2",
-    "netflix_9.95.0_signed": "bb15d2b110dba4c307a832a744efbefc717e6edc254c47295d785295ad1df4c1"
+    "patches-1.115.1-dev.1.mpp": "0300acc99a7e9cf0e6e0138ca345bba6e908914267539cdf85793efbc351515d",
+    "maps_26.49.00_signed_titanqa_r4": "0c678b33199a3dd81b17f0aff2d36ebe71e59a8c5775f2d6d573ead5095ba2a2",
+    "photos_8.4.0_signed_titanqa_r4": "496f4397a7d80df8c67460ed4900427293d143c37020b74f082c6f3f29c3a480",
+    "photos_8.3.0_signed_titanqa83_r4": "4052e653ceab9b5b514e17e0ec73c3ce29d3f4fa2573a7830bb76a284efe4a70",
+    "zalo_26.12.01_signed_clone_r4": "746ce202b345ce54c46404da85e8449160a659d7cb27f6be015ac7c680158131",
+    "locket_1.247.3_signed_rn_r4": "40360595465396d26b7bf789a99aa6c0f9ef56e79c17d3a1b228c32f11c64d79",
+    "netflix_9.95.0_signed_r4": "3568a25ff398e21f85f892e8ee148d8bc9ffc99993d40343e4f7654bda131bfd"
   },
   "performanceBenchmarks": {
     "device": "49d8c506 (Xiaomi 22081212G, Android 15 / API 35, 12GB RAM)",
@@ -250,8 +249,8 @@
       "issue": 102,
       "app": "Zalo",
       "status": "FIXED_AND_VERIFIED_ON_DEVICE",
-      "fixCommit": "f1738830",
-      "note": "Root cause proven in Zalo DEX (PopoverConfig.i -> PopoverView.n1 -> Ljnj; slide-to-select calling performClick() on release during expanded menu scroll). Fixed structurally via ConversationMenuRegistry.shouldEnableSlideToSelect() + ConversationContextMenuHook.kt; verified live on 49d8c506 com.zing.zalo.clone with 550ms hold + 750px drag + 1200ms slow swipe (0 accidental clicks, smooth 600px scroll)."
+      "fixCommit": "f1738830, 4a0502e3",
+      "note": "Root cause proven in Zalo DEX (PopoverConfig.i -> PopoverView.n1 -> Ljnj; slide-to-select calling performClick() on release during expanded menu scroll). Fixed structurally via ConversationMenuRegistry.shouldEnableSlideToSelect(boolean) preserving stock false + ConversationContextMenuHook.kt (Z)Z; verified live on 49d8c506 com.zing.zalo.clone."
     },
     {
       "issue": 90,
@@ -269,8 +268,8 @@
       "issue": 85,
       "app": "Google Maps",
       "status": "FIXED_AND_VERIFIED_ON_DEVICE",
-      "fixCommit": "8465736e, 37cd5618, ce66ebb3",
-      "note": "AMOLED Black + Material 3 unified 4-mode theme selector, live Hero sync, non-root zaxor-maps://settings deep link (BUG-MAPS-14), and 120Hz lock/clear (BUG-MAPS-13) verified live on 49d8c506."
+      "fixCommit": "8465736e, 37cd5618, ce66ebb3, 36820b0d",
+      "note": "AMOLED Black + M3 unified 4-mode theme, live Hero sync, non-root zaxor-maps://settings deep link, 120Hz lock/clear, Quick Sheet live Master Pause sync (BUG-MAPS-16), and full 248-locale AuroraConfig sync with zero VI leak (BUG-MAPS-15) verified live on 49d8c506."
     },
     {
       "issue": 84,
@@ -283,8 +282,8 @@
       "issue": 83,
       "app": "Locket Widget",
       "status": "ROOT_CAUSE_FIXED_REPATCH_BLOCKED_BY_MISSING_STOCK_2_2_3_APK",
-      "fixCommit": "68bdbe56, b7dee2fc, 86dba650",
-      "note": "9 Locket defects fixed (BUG-LOCKET-01..09): live-gated GoldAccess.d, leaf RemoteViews hook pre-Map-wrap, Hero parity, tk5.D0 10000ms clamp + aligned Native 2.2.3+ UI picker/formatter, inverted android_feature_gates_override, 11-key feature_gates map, dual-arch 1.247.3/2.2.3 entrypoints (1.247.3 63/63 PASS). Requires stock 2.2.3 APK repatch + Android 17 confirmation."
+      "fixCommit": "68bdbe56, b7dee2fc, 86dba650, 114a0db7",
+      "note": "10 Locket defects fixed (BUG-LOCKET-01..10): live-gated GoldAccess.d, leaf RemoteViews hook pre-Map-wrap, Hero parity, tk5.D0 10000ms clamp + aligned Native 2.2.3+ UI picker/formatter/isOptionModified, inverted android_feature_gates_override, 11-key feature_gates map, dual-arch 1.247.3/2.2.3 entrypoints (1.247.3 63/63 PASS), Api30Display outlining. Requires stock 2.2.3 APK repatch + Android 17 confirmation."
     },
     {
       "issue": 82,
