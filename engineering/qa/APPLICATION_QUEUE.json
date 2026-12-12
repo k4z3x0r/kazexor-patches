@@ -1,8 +1,8 @@
 {
   "campaign": "KAZEXOR TITAN — ABSOLUTE RUNTIME QA",
-  "generatedAt": "2026-12-12T01:15:16Z",
+  "generatedAt": "2026-12-12T01:55:00Z",
   "bundleVersion": "1.115.0",
-  "bundleMppSha256": "d88064938b23de3ad2a53a74133e06fba6194672b6f30d9820574ed4a3d44de1",
+  "bundleMppSha256": "78dbe01b68467628b9eaa8c666cc1636395c55c7011792461e6b0fb6f4e22b51",
   "totalApplications": 5,
   "totalPatches": 280,
   "queue": [
@@ -15,13 +15,13 @@
       "defaultPatchCount": 44,
       "optInPatchCount": 4,
       "status": "COMPLETED_WITH_PARTIAL_MANUAL_OUTDOOR_TESTS",
-      "morpheValidation": "PASS (45/45 Recommended+Clone applied, 0 failed; dexdump -c 13/13 DEX 0 errors)",
-      "artVerifyGate": "PASS (hard_errors=0, 2279ms)",
-      "coldLaunchMs": 1067,
-      "warmLaunchMs": 1035,
+      "morpheValidation": "PASS (45/45 Recommended+Clone+GmsCore --validate 0 errors; dexdump -c 13/13 OK; 6 Lbquk; header hooks; 0 AD_ID/ADSERVICES perms)",
+      "artVerifyGate": "PASS (hard_errors=0, 1930ms)",
+      "coldLaunchMs": 755,
+      "warmLaunchMs": 429,
       "logcatCriticalErrors": 0,
-      "bugsDiscovered": 7,
-      "bugsFixed": 7
+      "bugsDiscovered": 11,
+      "bugsFixed": 11
     },
     {
       "order": 2,
@@ -32,13 +32,13 @@
       "defaultPatchCount": 32,
       "optInPatchCount": 4,
       "status": "COMPLETED_WITH_CLOUD_UPLOAD_MANUAL_TESTS",
-      "morpheValidation": "PASS (34/34 Recommended+Clone applied, 0 failed; dexdump -c 12/12 DEX 0 errors)",
+      "morpheValidation": "PASS (32/32 --validate 0 errors on 8.3.0 corpus + dexdump -c 11/11 OK; 34/34 Rec+Clone + dexdump -c 12/12 OK on 8.4.0)",
       "artVerifyGate": "PASS (hard_errors=0, 2313ms)",
       "coldLaunchMs": 515,
       "warmLaunchMs": 168,
       "logcatCriticalErrors": 0,
-      "bugsDiscovered": 1,
-      "bugsFixed": 1
+      "bugsDiscovered": 2,
+      "bugsFixed": 2
     },
     {
       "order": 3,
@@ -49,13 +49,13 @@
       "defaultPatchCount": 55,
       "optInPatchCount": 5,
       "status": "COMPLETED_WITH_LIVE_CALL_MSG_MANUAL_TESTS",
-      "morpheValidation": "PASS (56/56 Recommended+Clone & 60/60 All-Patches applied, 0 failed; dexdump -c 8/8 DEX 0 errors)",
-      "artVerifyGate": "PASS (hard_errors=0, 1756ms on clone; 1825ms on com.zing.zalo)",
-      "coldLaunchMs": 1126,
+      "morpheValidation": "PASS (56/56 Recommended+Clone --validate 0 errors on .titanqa & .clone; dexdump -c 8/8 OK)",
+      "artVerifyGate": "PASS (hard_errors=0, 1829ms on .titanqa; 1836ms on .clone)",
+      "coldLaunchMs": 977,
       "warmLaunchMs": 92,
       "logcatCriticalErrors": 0,
-      "bugsDiscovered": 5,
-      "bugsFixed": 5
+      "bugsDiscovered": 6,
+      "bugsFixed": 6
     },
     {
       "order": 4,
@@ -71,8 +71,8 @@
       "coldLaunchMs": null,
       "warmLaunchMs": null,
       "logcatCriticalErrors": 0,
-      "bugsDiscovered": 4,
-      "bugsFixed": 4
+      "bugsDiscovered": 7,
+      "bugsFixed": 7
     },
     {
       "order": 5,
@@ -83,13 +83,13 @@
       "defaultPatchCount": 69,
       "optInPatchCount": 2,
       "status": "COMPLETED_WITH_DRM_STREAM_PLAYBACK_MANUAL_TESTS",
-      "morpheValidation": "PASS (69/69 Recommended & 71/71 All-Patches applied, 0 failed; dexdump -c 8/8 DEX 0 errors; libkxguard.so ARM64 16KB-aligned)",
-      "artVerifyGate": "PASS (hard_errors=0, 1487ms)",
+      "morpheValidation": "PASS (69/69 Recommended --validate 0 errors; dexdump -c 8/8 OK; libkxguard.so ARM64 16KB-aligned)",
+      "artVerifyGate": "PASS (hard_errors=0, 1537ms)",
       "coldLaunchMs": 930,
       "warmLaunchMs": 151,
       "logcatCriticalErrors": 0,
-      "bugsDiscovered": 3,
-      "bugsFixed": 3
+      "bugsDiscovered": 4,
+      "bugsFixed": 4
     }
   ]
 }

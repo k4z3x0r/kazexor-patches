@@ -1,13 +1,14 @@
 # KAZEXOR TITAN — Verified Blockers & Limitations
 
-Updated: 2026-12-12T01:15:16Z
+Updated: 2026-12-12T01:55:00Z
 
 ## Active Release-Verification Blockers
 
 1. **BLOCKER-01 — Missing Unpatched Stock Locket `2.2.3` (versionCode 671) APK in Local Corpus**
-   - **Impact:** Prevents running Morphe CLI clean-stock repatch, `dexdump -c`, `apksigner`, `art_verify_gate.py`, and physical-device retest of our 4 verified Locket `2.2.3` code fixes (`BUG-LOCKET-01..04`).
+   - **Impact:** Prevents running Morphe CLI clean-stock repatch, `dexdump -c`, `apksigner`, `art_verify_gate.py`, and physical-device retest of our 7 verified Locket `2.2.3` code fixes (`BUG-LOCKET-01..07`).
    - **Observed State:** Local corpus `locket.apks` contains legacy React Native `1.247.3`; the installed `com.locket.Locket` (`2.2.3`, `671`) on device `49d8c506` is already patched (`v1.108.0`, signature `6c976819`, different from local test key `b15669c9`).
-   - **Resolution Required:** Place an authorized unmodified stock Locket `2.2.3` APK into the local corpus outside Git, patch with `patches-1.115.0.mpp` (SHA-256 `d88064938b23de3ad2a53a74133e06fba6194672b6f30d9820574ed4a3d44de1`), sign, and retest `BUG-LOCKET-01..04` on device.
+   - **Architectural Note (`locket_widget.xml` on `2.2.3`):** Live `2.2.3` disassembly showed `res/layout/locket_widget.xml` contains only a single `FrameLayout -> ImageView (id/widget_image)`, and `Llwf;.i` renders photo/caption/avatar/badge onto a single `Canvas` `Bitmap` before wrapping leaves in `RemoteViews(Map<SizeF, RemoteViews>)` in `Llwf;.h` on API 31+. `BUG-LOCKET-06` hooks leaf `RemoteViews` inside `Llwf;.i` prior to Map wrapping so `LocketVipWidgetEngine` operates safely on Android 12–17 without `UnsupportedOperationException`, while `LocketCleanWidget`'s RN sub-view visibility toggles (`locket_caption_view`, etc.) remain safe no-ops on `2.2.3`'s single-`ImageView` layout.
+   - **Resolution Required:** Place an authorized unmodified stock Locket `2.2.3` APK into the local corpus outside Git, patch with `patches-1.115.0.mpp` (SHA-256 `78dbe01b68467628b9eaa8c666cc1636395c55c7011792461e6b0fb6f4e22b51`), sign, and retest `BUG-LOCKET-01..07` on device.
 
 2. **BLOCKER-02 — Environment Coverage (Android 17 / One UI 9 & Non-Root Stock Devices)**
    - **Impact:** Physical testing ran exclusively on a single rooted Xiaomi `22081212G` (Android 15 / API 35, `arm64-v8a`). Issue `#83` was reported on a non-root Samsung Galaxy A36 (One UI 9 / Android 17 / API 37).

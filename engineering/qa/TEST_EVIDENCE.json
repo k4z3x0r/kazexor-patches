@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T01:15:16Z",
+  "generatedAt": "2026-12-12T01:55:00Z",
   "signingKeyIdentity": {
     "alias": "kazexor-local-test",
     "certSha256": "8bb99386fa22c88b796f90b9e0d035c2af015ea62df4e1e596ba208fb01e17d0",
@@ -7,11 +7,12 @@
     "note": "Private keystore stored strictly outside Git under ~/.kazexor/signing/."
   },
   "artifacts": {
-    "patches-1.115.0.mpp": "d88064938b23de3ad2a53a74133e06fba6194672b6f30d9820574ed4a3d44de1",
-    "maps_26.49.00_signed_titanqa": "d891ae3f8778866b6008b48b5116e520ece4e3b1d12c1136c21702f52da12738",
+    "patches-1.115.0.mpp": "78dbe01b68467628b9eaa8c666cc1636395c55c7011792461e6b0fb6f4e22b51",
+    "maps_26.49.00_signed_titanqa": "31eb6413768f0e7086d46dfefcf14b048eb653ff136c40195dfe1348b6198780",
     "photos_8.4.0_signed_titanqa": "829261df855231a65eefc965f889c19294843fa3ca4e68bcfeaa790bbe6d629f",
-    "zalo_26.12.01_signed_clone": "f3983f1864331f83aed5339a1aff22bebcf0539dbe77c4c26c636d4cf06dc2c2",
-    "netflix_9.95.0_signed": "5fafa9059a8604ac7001561695bb2017e1dfa72fe4a66694ce6437ff2590d4e0"
+    "zalo_26.12.01_signed_titanqa": "b7be6a3ccc01515213508379bc84465a249a24adc8646fd755ce206d91fe582c",
+    "zalo_26.12.01_signed_clone": "75e61b60c928766643c09d3d91cfd1f9084dc21e7aa9e239740b496c66984259",
+    "netflix_9.95.0_signed": "bb15d2b110dba4c307a832a744efbefc717e6edc254c47295d785295ad1df4c1"
   },
   "githubIssuesTriaged": [
     {
@@ -30,37 +31,37 @@
       "issue": 85,
       "app": "Google Maps",
       "status": "FIXED_AND_VERIFIED_ON_DEVICE",
-      "note": "AMOLED Black + Material 3 unified 4-mode theme selector (BUG-MAPS-03) and Offline Guard verified live on 49d8c506."
+      "note": "AMOLED Black + Material 3 unified 4-mode theme selector (BUG-MAPS-03), Offline Guard, live Hero sync + Sensor Landscape + gated sub-dialogs (BUG-MAPS-11) verified live on 49d8c506."
     },
     {
       "issue": 84,
       "app": "Google Maps",
       "status": "FIXED_AND_VERIFIED_ON_DEVICE",
-      "note": "Smart GMS Location Router + multi-class gRPC Metadata.Key hook (BUG-MAPS-06) + live GPS SOS/Compass/MicroG sign-in verified on 49d8c506."
+      "note": "Multi-type gRPC/Cronet header-key bridge (BUG-MAPS-06 + BUG-MAPS-08: verified 6 active normalizeGenericHeaderString hooks in Lbquk; for X-Android-Package/X-Android-Cert via dexdump -d) + Morphe --validate 0 errors (BUG-MAPS-10) + live GPS/ART PASS on 49d8c506."
     },
     {
       "issue": 83,
       "app": "Locket Widget",
       "status": "ROOT_CAUSE_FIXED_REPATCH_BLOCKED_BY_MISSING_STOCK_2_2_3_APK",
-      "note": "Found 4 real 2.2.3 defects explaining user's 2026-12-12 report: GoldAccess.equals() StateFlow corruption (BUG-LOCKET-01), dead CleanMinimalWidget/VipWidget hooks + widget_image ID mismatch on 2.2.3 (BUG-LOCKET-02), Hero 137 vs 136 off-by-one + missing search keywords (BUG-LOCKET-03), and flat JSON fallback schema in android_camera_video_recording (BUG-LOCKET-04). Requires stock 2.2.3 APK repatch + Samsung Android 17 physical confirmation."
+      "note": "Found 7 real 2.2.3 defects (BUG-LOCKET-01..07): GoldAccess.equals() corruption + 0-local-register unconditional hook (now live-gated on z56.d), Android 12+ sized RemoteViews UnsupportedOperationException (now hooked on leaf renderer Llwf;.i before Map wrapping), Hero 137 vs 136 + live Hero refresh + search keywords, tk5.D0 10000ms hard clamp, and inverted android_feature_gates_override boolean + missing feature_gates 11-key JSON map. Requires stock 2.2.3 APK repatch + Samsung Android 17 confirmation."
     },
     {
       "issue": 82,
       "app": "Zalo",
       "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
-      "note": "Custom Unicode Emoji Reaction switch & description verified live in com.zing.zalo.clone v1.115.0."
+      "note": "Custom Unicode Emoji Reaction switch & description verified live in com.zing.zalo.clone."
     },
     {
       "issue": 78,
       "app": "Zalo",
       "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
-      "note": "Bubble Glass AMOLED-safe toggle verified live in com.zing.zalo.clone v1.115.0 (incl. BUG-ZALO-05 instant toggle counter fix)."
+      "note": "Bubble Glass AMOLED-safe toggle + live Hero/search-filter counter parity (BUG-ZALO-04/05/06) verified live in com.zing.zalo.clone."
     },
     {
       "issue": 77,
       "app": "Zalo",
       "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
-      "note": "Legacy Mini Chat Bubbles toggle verified live in com.zing.zalo.clone v1.115.0."
+      "note": "Legacy Mini Chat Bubbles toggle verified live in com.zing.zalo.clone."
     }
   ]
 }

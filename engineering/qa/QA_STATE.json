@@ -2,7 +2,7 @@
   "campaign": "KAZEXOR TITAN — ABSOLUTE RUNTIME QA",
   "branch": "dev",
   "baseCommit": "684a0870",
-  "updatedAt": "2026-12-12T01:15:16Z",
+  "updatedAt": "2026-12-12T01:55:00Z",
   "completedApps": [
     "Google Maps",
     "Google Photos",
@@ -10,12 +10,13 @@
     "Netflix"
   ],
   "blockedApps": [
-    "Locket Widget (repatch/device-retest of 4 fixes blocked by missing stock unpatched 2.2.3 APK)"
+    "Locket Widget (repatch/device-retest of 7 fixes blocked by missing stock unpatched 2.2.3 APK)"
   ],
-  "totalBugsFound": 20,
-  "totalBugsFixedInCode": 20,
-  "totalBugsVerifiedOnDevice": 16,
-  "totalBugsPendingStockApkRetest": 4,
+  "totalBugsFound": 30,
+  "totalBugsFixedInCode": 30,
+  "totalBugsVerifiedOnDevice": 22,
+  "totalBugsVerifiedUnitOnly": 1,
+  "totalBugsPendingStockApkRetest": 7,
   "allCiGatesPass": true,
   "stablePromotionEligible": false,
   "stablePromotionBlocker": "Locket 2.2.3 clean-stock APK repatch/device-retest pending + Morphe 24-48h dev validation period not yet elapsed."
