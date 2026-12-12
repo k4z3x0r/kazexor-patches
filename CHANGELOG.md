@@ -1,3 +1,9 @@
+## [1.118.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0-dev.2...v1.118.0-dev.3) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **locket:** fix 2.2.3 Coil3 disk cache, fetch_users batch cap, OkHttp concurrency & inlined AppCheck stall ([2da722f](https://github.com/k4z3x0r/kazexor-patches/commit/2da722f96d33c1b64cfc80a6235e84323b14acca))
+
 ## [1.118.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0-dev.1...v1.118.0-dev.2) (2026-12-12)
 
 ### 🐛 Bug Fixes
