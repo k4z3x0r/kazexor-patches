@@ -1,3 +1,13 @@
+## [1.120.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.119.0...v1.120.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **all-apps:** unlock verified hidden client flags across Locket, Photos, and Zalo ([9532108](https://github.com/k4z3x0r/kazexor-patches/commit/953210815192277c29c430573491321dce3ae2e7))
+
+### 🐛 Bug Fixes
+
+* **photos,maps:** default Photos GmsCore/MicroG-RE ON with variant routing & Dynamite guard ([#120](https://github.com/k4z3x0r/kazexor-patches/issues/120)), restore Maps Android 10-11 minSdk=29 & base Dynamite/API-30 safety ([#118](https://github.com/k4z3x0r/kazexor-patches/issues/118)) ([030e65a](https://github.com/k4z3x0r/kazexor-patches/commit/030e65aee95b6fd92640345af059e6273da367f8))
+
 ## [1.119.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.1...v1.119.0) (2026-12-12)
 
 ### ✨ New Features
