@@ -1,26 +1,28 @@
 {
   "schema": "kazexor-release-state-v1",
-  "updated_utc": "2026-12-12T00:05:00Z",
+  "updated_utc": "2026-12-12T00:08:00Z",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "latest_stable_release": {
-    "version": "v1.112.0",
-    "tag": "v1.112.0",
-    "commit_sha": "8449790be5714fec8b998c1f4e893af29a803ebb",
-    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.112.0",
-    "asset_name": "patches-1.112.0.mpp",
-    "asset_size_bytes": 14057538,
-    "asset_sha256": "08a13150ccf3c281fd70f8e0d2797526f9ef4dda432bb0ef63f744b3d11e06c4",
-    "status": "CURRENT_STABLE_PRE_TITAN_MAPS_84_85"
+    "version": "v1.114.0",
+    "tag": "v1.114.0",
+    "commit_sha": "69c2958bac4c84ed74ff5ac0e1d2ec24d119b499",
+    "published_utc": "2026-12-11T23:59:48Z",
+    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.114.0",
+    "asset_name": "patches-1.114.0.mpp",
+    "asset_size_bytes": 14065558,
+    "asset_sha256": "f66272d8a1631ac3bf9be9372f98ad1ddba7a362ffa7c8f614a6576433167473",
+    "status": "PUBLISHED_STABLE"
   },
   "active_dev_cycle": {
     "branch": "dev",
     "status": "READY_FOR_DEV_PUSH",
-    "promotion_policy": "URGENT_HOTFIX_JUSTIFIED (Fixes active #84 Google Maps X0R Android 14-17 MicroG-RE BAL location/route block + eliminates D8 HIGH return-object bytecode hazard in LocketSettingsMenuPatch + ships #85 Material 3 AMOLED & Better Offline Maps +10y guard)",
+    "promotion_policy": "STANDARD_24_48H_DEV_VALIDATION_WINDOW (Observe 24-48h dev validation after dev pre-release publication before promoting automatic dev -> main PR)",
     "target_changes": [
-      "fix(locket): guard native RC return-object hook with isParamRegisterClobbered and <16 bounds (HIGH=0)",
-      "fix(maps): add Smart GMS Location Service Router eliminating Android 14-17 MicroG-RE BAL location block (#84) and MapsInstallerSpoof hidden-API spam",
-      "feat(maps): add live Material 3 AMOLED Dynamic Surface Engine & recursive/SQLite Better Offline Maps +10y guard (#85)",
-      "docs(engineering): sync 5-app/280-patch provenance, FEATURE_LANDSCAPE.json, and all TITAN ledgers"
+      "fix(maps): add ART-verifier-safe normalizeGenericHeaderString bridge eliminating bwie VerifyError on 26.49.00",
+      "fix(maps): disable geofence.RestartDetectionBroadcastReceiver under MicroG-RE to eliminate 10s BOOT_COMPLETED ANR and move non-critical startup off main thread (-28.5% cold start: 1066ms -> 762ms)",
+      "fix(maps): remove overridePins=true from user CA trust config and add 1-tap MicroG-RE GPS permission check row in Hub",
+      "perf(shared-ui): cache PowerManager.getCurrentThermalStatus reflection in AuroraPerformanceGovernor and redact x-goog-spatula / x-firebase-appcheck in AuroraRedactor",
+      "docs(engineering): sync PATCHES.md and TITAN verification/decision ledgers"
     ]
   },
   "rollback_procedure": {

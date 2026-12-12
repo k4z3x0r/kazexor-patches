@@ -1,11 +1,11 @@
 {
   "schema": "kazexor-verification-ledger-v1",
-  "generated_utc": "2026-12-11T23:52:28Z",
-  "morphe_cli_jar": "morphe-desktop-2.7.0-all.jar",
+  "generated_utc": "2026-12-12T00:08:00Z",
+  "morphe_cli_jar": "morphe-desktop-2.7.0-dev.5-all.jar / morphe-desktop-2.7.0-all.jar",
   "local_built_mpp": {
-    "path": "patches/build/libs/patches-1.111.0.mpp",
-    "size_bytes": 14058483,
-    "sha256": "009a7266c097e547272c9cc6951bfdac8e271f78f5c4121739f0fd7b40dc6db2",
+    "path": "patches/build/libs/patches-1.114.0-dev.1.mpp",
+    "size_bytes": 14078824,
+    "sha256": "9529d5ac521f83becfb57c9deb5cba0046eb0bb0de0e1496519f4b2af1e2a6df",
     "mpe_modules": [
       "extensions/locket.mpe",
       "extensions/maps.mpe",
@@ -168,6 +168,60 @@
       },
       "limitations": "Rooted KernelSU device (non-destructive isolated QA clone; stock com.google.android.apps.maps verified restored to 4 original Google-signed splits); does not independently prove unrooted OEM Android 17 behavior.",
       "timestamp_utc": "2026-12-11T23:52:28Z"
+    },
+    {
+      "id": "TITAN-CONVERGED-HARDWARE-QA",
+      "level": "PHYSICAL_DEVICE_ANDROID15_3_ISOLATED_CLONES",
+      "command": "Gradle full test/API26/buildAndroid + 20 CI Python/Node gates + Morphe CLI + zipalign + apksigner verify + Android 15 (49d8c506) live install/ART-verify/launch across Maps X0R, Photos 8.4.0 Clone & Zalo 26.12.01 Clone",
+      "result": "PASS",
+      "observed": {
+        "gradle_full_54s": "PASS (264 tasks; all 5 extensions + shared-ui + :patches:test + checkAndroidApi + buildAndroid + generatePatchesList)",
+        "ci_20_gates": "PASS (12/12 batches; portfolio_quality blockers=0 warnings=0; bytecode_safety HIGH=0 MEDIUM=0 LOW=0 GUARDED=12; feature_gap blockers=0 apps=5 live_patches=280; localization 248 locales x 204 keys = 50,592 strings; provenance modified_by=0)",
+        "maps_x0r_converged": {
+          "applied": 45,
+          "signed_size_bytes": 91307675,
+          "signed_sha256": "E2EDA38038D9748F5B9C67996F08C0CFEB38164E8EB2B439CC569B0C958CB134",
+          "cert_sha256": "8bb99386fa22c88b796f90b9e0d035c2af015ea62df4e1e596ba208fb01e17d0",
+          "aapt2_restart_detection_enabled": false,
+          "install": "PASS",
+          "art_verify": "PASS",
+          "cold_total_time_ms": 762,
+          "cold_wait_time_ms": 774,
+          "cold_startup_delta_vs_1066ms": "-304 ms (-28.5%)",
+          "x0r_pill_visible": true,
+          "fatal_verify_anr": 0,
+          "bal_microg": 0,
+          "hidden_api_spam": 0
+        },
+        "photos_840_clone": {
+          "applied": 34,
+          "signed_size_bytes": 192923377,
+          "signed_sha256": "A0EB8CA1B8A0B510A4D6953304EE9F73E9354248630D7768CA4309A6A091121E",
+          "install": "PASS",
+          "art_verify": "PASS",
+          "focus": "com.google.android.apps.photos.x0r/com.google.android.apps.photos.home.HomeActivity",
+          "fatal_verify_anr": 0
+        },
+        "zalo_261201_clone": {
+          "applied": 56,
+          "signed_size_bytes": 129329817,
+          "signed_sha256": "57B4B78E0D7FE8DE4B3DE4FF9BEEFEC889B6B22C53607EF17922B79C8A8C79EB",
+          "install": "PASS",
+          "art_verify": "PASS",
+          "focus": "com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original",
+          "fatal_verify_anr": 0
+        },
+        "netflix_995_artifact": {
+          "applied": 69,
+          "signed_size_bytes": 67667859,
+          "signed_sha256": "0B00FCB4D2D12AB7DC307940A03A34170FEA282A82E834B33CC1CE04F3D27BA1",
+          "dex_files": 8,
+          "libkxguard_so": "lib/arm64-v8a/libkxguard.so (13752 B)",
+          "device_install": "NOT_RUN_TO_PROTECT_STOCK_APP"
+        }
+      },
+      "limitations": "Physical QA ran on rooted KernelSU Xiaomi 22081212G (Android 15 / API 35, arm64-v8a) via isolated clones only; stock user apps untouched; rooted device does not independently establish unrooted OEM Android 16/17 compatibility.",
+      "timestamp_utc": "2026-12-12T00:08:00Z"
     }
   ]
 }

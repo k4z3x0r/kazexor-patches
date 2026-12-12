@@ -7076,7 +7076,7 @@
     },
     {
       "name": "Maps X0R HTTPS Proxy & User CA Certificate Trust",
-      "description": "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates (overridePins=true) for AdGuard HTTPS Filtering or Local Proxies Without Root (Opt-in)",
+      "description": "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates for Local Debugging or Enterprise Proxies Without Root (Opt-in)",
       "default": false,
       "category": "System & Coexistence",
       "compatiblePackages": [

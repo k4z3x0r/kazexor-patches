@@ -63,12 +63,66 @@ public final class MapsX0RRuntime {
             MapsRegionAndProxy.applyRegionOverride();
             MapsRegionAndProxy.syncJavaProxySelector();
             MapsWindowSecurity.installLifecycle(app);
-            MapsCarHostAndEvBridge.initialize(app);
-            MapsCommunityAlertsAndOfflineEngine.refreshOfflineCacheTimestamps(app);
-            AuroraHubRecovery.registerLauncherShortcut(
-                    app, "zaxor_maps_settings", "Maps X0R", "Cài đặt Maps X0R");
             ZaxorMapsPrefs.recordHit("runtime.app_create");
             app.registerActivityLifecycleCallbacks(new LifecycleCoordinator());
+            // Run non-critical disk/Binder initialization off main thread to prevent BOOT_COMPLETED ANRs.
+            Thread bgInit = new Thread(() -> {
+                try {
+                    MapsCarHostAndEvBridge.initialize(app);
+                    MapsCommunityAlertsAndOfflineEngine.refreshOfflineCacheTimestamps(app);
+                    AuroraHubRecovery.registerLauncherShortcut(
+                            app, "zaxor_maps_settings", "Maps X0R", "Cài đặt Maps X0R");
+                } catch (Throwable ignored) {}
+            }, "zaxor-maps-bg-init");
+            bgInit.setDaemon(true);
+            bgInit.start();
+        } catch (Throwable ignored) {}
+    }
+
+    /** Resolves the installed MicroG-RE / Morphe GmsCore package name when MicroG bridge is patched. */
+    public static String resolveInstalledMicrogPackage(Context ctx) {
+        if (ctx == null) return null;
+        PackageManager pm = ctx.getPackageManager();
+        if (pm == null) return null;
+        String[] candidates = {"app.revanced.android.gms", "app.morphe.android.gms"};
+        for (String pkg : candidates) {
+            try {
+                pm.getPackageInfo(pkg, 0);
+                return pkg;
+            } catch (Throwable ignored) {}
+        }
+        return null;
+    }
+
+    /** Returns true when installed MicroG-RE / Morphe GmsCore lacks Android Location permission. */
+    public static boolean isMicrogMissingLocationPermission(Context ctx) {
+        if (ctx == null || !ZaxorMapsPrefs.microgCleanRoomPatched()) return false;
+        String gmsPkg = resolveInstalledMicrogPackage(ctx);
+        if (gmsPkg == null) return false;
+        PackageManager pm = ctx.getPackageManager();
+        if (pm == null) return false;
+        try {
+            int fine = pm.checkPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, gmsPkg);
+            int coarse = pm.checkPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION, gmsPkg);
+            return fine != PackageManager.PERMISSION_GRANTED && coarse != PackageManager.PERMISSION_GRANTED;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Opens Android App Info for installed MicroG-RE so users can grant Location in 1 tap. */
+    public static void openMicrogPermissionSettings(Context ctx) {
+        if (ctx == null) return;
+        String gmsPkg = resolveInstalledMicrogPackage(ctx);
+        if (gmsPkg == null) gmsPkg = "app.revanced.android.gms";
+        try {
+            Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + gmsPkg));
+            if (!(ctx instanceof Activity)) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            }
+            ctx.startActivity(intent);
+            ZaxorMapsPrefs.recordHit("microg.loc_settings_opened");
         } catch (Throwable ignored) {}
     }
 

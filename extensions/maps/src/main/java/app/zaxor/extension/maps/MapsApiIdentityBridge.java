@@ -209,13 +209,23 @@ public final class MapsApiIdentityBridge {
      */
     public static Object normalizeGenericHeaderValue(Object key, Object value) {
         if (key == null || !(value instanceof String)) return value;
+        return normalizeGenericHeaderString(key, (String) value);
+    }
+
+    /**
+     * Type-preserving {@link String}-returning variant for ART-verifier-safe instrumentation of
+     * provably-{@code String} registers (eliminates {@code VerifyError} when the register is
+     * subsequently read as {@code java.lang.String}).
+     */
+    public static String normalizeGenericHeaderString(Object key, String value) {
+        if (key == null) return value;
         if (key == grpcPkgKey) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_pkg");
             return OFFICIAL_PACKAGE;
         }
         if (key == grpcCertKey) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_cert");
-            return formatCertHeaderLike((String) value);
+            return formatCertHeaderLike(value);
         }
         String k = key.toString().toLowerCase(Locale.ROOT);
         if (k.contains("x-android-package")) {
@@ -224,7 +234,7 @@ public final class MapsApiIdentityBridge {
         }
         if (k.contains("x-android-cert")) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_cert");
-            return formatCertHeaderLike((String) value);
+            return formatCertHeaderLike(value);
         }
         return value;
     }

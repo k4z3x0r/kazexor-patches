@@ -198,4 +198,24 @@ public final class MapsApiIdentityBridgeTest {
         assertFalse(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName("shared_prefs"));
         assertFalse(MapsCommunityAlertsAndOfflineEngine.isOfflineStorageName(null));
     }
+
+    @Test
+    public void normalizesGenericHeaderStringPreservingExactReturnType() {
+        Object pkgKey = new Object();
+        Object certKey = new Object();
+        MapsApiIdentityBridge.registerGrpcKeys(pkgKey, certKey);
+        try {
+            assertEquals(
+                    MapsApiIdentityBridge.OFFICIAL_PACKAGE,
+                    MapsApiIdentityBridge.normalizeGenericHeaderString(pkgKey, "com.google.android.apps.maps.x0r"));
+            assertEquals(
+                    MapsApiIdentityBridge.OFFICIAL_SHA1_UPPER,
+                    MapsApiIdentityBridge.normalizeGenericHeaderString(certKey, "AABBCCDDEEFF00112233445566778899AABBCCDD"));
+            assertEquals(
+                    "untouched-value",
+                    MapsApiIdentityBridge.normalizeGenericHeaderString("X-Other-Header", "untouched-value"));
+        } finally {
+            MapsApiIdentityBridge.clearSuppressedFinishForTest();
+        }
+    }
 }

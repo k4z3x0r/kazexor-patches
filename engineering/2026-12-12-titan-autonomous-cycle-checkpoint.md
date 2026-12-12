@@ -21,3 +21,8 @@
    - `Google Photos 8.4.0.1038368332`: `36/36` applied, `0` failed, `12/12` DEXes `0` errors, `apksigner PASS`.
    - `Netflix 9.95.0 build 3 74836`: `70` applied (`1` opt-in), `0` failed, `8/8` DEXes `0` errors, `apksigner PASS`.
    - `Zalo 26.12.01`: `55` applied (`5` opt-in), `0` failed, `8/8` DEXes `0` errors, `apksigner PASS`.
+6. **TITAN Wave 2 Hardware Convergence (`2026-12-12T00:08:00Z`):**
+   - Added `MapsApiIdentityBridge.normalizeGenericHeaderString(Object, String)String` + `isDefinitelyStringAt` / `isRegisterSafeToWidenAfter` eliminating `bwie` `VerifyError`.
+   - Disabled `geofence.RestartDetectionBroadcastReceiver` (`android:enabled="false"`, verified via `aapt2 dump xmltree`) under MicroG-RE + moved non-critical Maps startup onto `zaxor-maps-bg-init` -> **cold startup `1066 ms -> 762 ms` (`-28.5%`)**, `0` ANR, `0` `VerifyError`, `0` BAL blocks.
+   - Removed `overridePins="true"` from `zaxor_maps_network_security_config.xml`; added 1-tap `MicroG-RE GPS Location Permission Check` row in Maps Hub; cached `PowerManager.getCurrentThermalStatus` reflection in `AuroraPerformanceGovernor`; added `x-goog-spatula` & `x-firebase-appcheck` redaction in `AuroraRedactor`.
+   - Verified live on Android 15 (`49d8c506`) across all 3 isolated clones (`com.google.android.apps.maps.x0r`, `com.google.android.apps.photos.x0r`, `com.zing.zalo.clone`) with `install=0, art=0, fatal_verify_anr=0`.

@@ -567,6 +567,14 @@ public final class MapsX0RSettingsActivity extends Activity {
                     MapsCommunityAlertsAndOfflineEngine.offlineGuardSummary(isViUi()),
                     () -> MapsCommunityAlertsAndOfflineEngine.runOfflineGuardNow(this));
         }
+        if (ZaxorMapsPrefs.microgCleanRoomPatched()) {
+            boolean missingLoc = MapsX0RRuntime.isMicrogMissingLocationPermission(this);
+            addActionRow(box, t("Kiểm tra quyền Vị trí MicroG-RE (Định vị GPS)", "MicroG-RE GPS Location Permission Check"),
+                    missingLoc
+                            ? t("THIẾU QUYỀN VỊ TRÍ — Nhấn để mở quyền MicroG-RE (khi máy không có GMS gốc)", "MISSING LOCATION PERMISSION — Tap to grant Location to MicroG-RE (on de-Googled ROMs)")
+                            : t("MicroG-RE đã sẵn sàng định vị GPS", "MicroG-RE Location permission looks healthy"),
+                    () -> MapsX0RRuntime.openMicrogPermissionSettings(this));
+        }
         if (ZaxorMapsPrefs.carHostEvPatched()) {
             addBoolToggle(box, t("Mở khóa mọi Android Auto / Car Host", "Unlock Any Android Auto / Car Host"),
                     t("Cho phép bản Clone & máy không GMS chạy trên mọi đầu Android Auto", "Allow clone & non-GMS builds on any Android Auto / open car host"),

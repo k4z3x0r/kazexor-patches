@@ -275,6 +275,17 @@ val mapsCleanRoomMicrogBridgePatch = patch(
                     val routed = routeTable.actionMap[act.getAttribute("android:name")] ?: continue
                     act.setAttribute("android:name", routed)
                 }
+                // MicroG-RE does not answer Play Services GeofencingClient goAsync() callbacks on
+                // BOOT_COMPLETED / MY_PACKAGE_REPLACED, triggering a 10s broadcast ANR in
+                // RestartDetectionBroadcastReceiver on Android 14–16. Disable only that receiver.
+                for (receiver in manifest.allElements("receiver")) {
+                    val rName = receiver.getAttribute("android:name")
+                    if (rName == "com.google.android.apps.gmm.geofence.RestartDetectionBroadcastReceiver"
+                        || rName.endsWith(".geofence.RestartDetectionBroadcastReceiver")
+                    ) {
+                        receiver.setAttribute("android:enabled", "false")
+                    }
+                }
             }
 
             val queriesNodes = root.getElementsByTagName("queries")
@@ -508,7 +519,7 @@ val mapsVersionLockPatch = patch(
 @Suppress("unused")
 val mapsUserCaTrustPatch = patch(
     name = "Maps X0R HTTPS Proxy & User CA Certificate Trust",
-    description = "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates (overridePins=true) for AdGuard HTTPS Filtering or Local Proxies Without Root (Opt-in)",
+    description = "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates for Local Debugging or Enterprise Proxies Without Root (Opt-in)",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -527,7 +538,7 @@ val mapsUserCaTrustPatch = patch(
                 <base-config cleartextTrafficPermitted="false">
                     <trust-anchors>
                         <certificates src="system" />
-                        <certificates src="user" overridePins="true" />
+                        <certificates src="user" />
                     </trust-anchors>
                 </base-config>
             </network-security-config>

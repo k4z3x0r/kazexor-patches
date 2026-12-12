@@ -1039,17 +1039,13 @@ internal object MapsPatchKernel {
                             (hasAndroidHeaderConst && isGenericHeaderWriterInvoke(insn))
                         )
                     if (!isStrHeader && !isGenericHeader) continue
-                    val bridgeCall = if (isStrHeader) {
-                        "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
-                    } else {
-                        "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
-                    }
                     when (insn) {
                         is FiveRegisterInstruction -> {
                             if (insn.registerCount != 3) continue
                             val keyReg = insn.registerD
                             val valReg = insn.registerE
                             if (keyReg == valReg || !isSafeStringRegisterForRewrite(insns, i, valReg)) continue
+                            val bridgeCall = resolveHeaderBridgeCall(insns, i, isStrHeader, keyReg, valReg) ?: continue
                             mutMethod.addInstructions(
                                 i,
                                 """
@@ -1064,6 +1060,7 @@ internal object MapsPatchKernel {
                             val keyReg = insn.startRegister + 1
                             val valReg = insn.startRegister + 2
                             if (valReg >= 256 || !isSafeStringRegisterForRewrite(insns, i, valReg)) continue
+                            val bridgeCall = resolveHeaderBridgeCall(insns, i, isStrHeader, keyReg, valReg) ?: continue
                             mutMethod.addInstructions(
                                 i,
                                 """
@@ -1078,6 +1075,35 @@ internal object MapsPatchKernel {
             }
         }
         return instrumented
+    }
+
+    /**
+     * Chooses the ART-verifier-safe static bridge signature for a header write at [callIdx]:
+     * - String header writers use `normalizeHeaderValue(String, String)String`.
+     * - Generic/gRPC header writers where `valReg` is provably a `String` use
+     *   `normalizeGenericHeaderString(Object, String)String` (preserving exact `String` type so
+     *   subsequent `String` uses never trigger `VerifyError`).
+     * - Generic/gRPC header writers where `valReg` is an arbitrary `Object` use
+     *   `normalizeGenericHeaderValue(Object, Object)Object` ONLY if `valReg` is never read again
+     *   after [callIdx] before being overwritten or returning.
+     */
+    private fun resolveHeaderBridgeCall(
+        insns: List<Instruction>,
+        callIdx: Int,
+        isStrHeader: Boolean,
+        keyReg: Int,
+        valReg: Int,
+    ): String? {
+        if (isStrHeader) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+        }
+        if (isDefinitelyStringAt(insns, callIdx, valReg) || isKnownStringHeaderKey(insns, callIdx, keyReg)) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;"
+        }
+        if (isRegisterSafeToWidenAfter(insns, callIdx, valReg)) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        }
+        return null
     }
 
     /**
@@ -1246,6 +1272,105 @@ internal object MapsPatchKernel {
             insn.opcode == Opcode.CONST || insn.opcode == Opcode.CONST_HIGH16) &&
             (insn as? OneRegisterInstruction)?.registerA == reg &&
             insn.mapsIntLiteral() == 0
+    }
+
+    private fun isKnownStringHeaderKey(insns: List<Instruction>, callIdx: Int, keyReg: Int): Boolean {
+        val floor = maxOf(0, callIdx - 8)
+        for (j in (callIdx - 1) downTo floor) {
+            val prev = insns[j]
+            val op = prev.opcode
+            if (prev is OffsetInstruction) return false
+            if ((op == Opcode.CONST_STRING || op == Opcode.CONST_STRING_JUMBO) &&
+                (prev as? OneRegisterInstruction)?.registerA == keyReg
+            ) {
+                val s = prev.mapsStringRef() ?: return false
+                return s.equals("X-Android-Package", ignoreCase = true) ||
+                    s.equals("X-Android-Cert", ignoreCase = true) ||
+                    s.equals("X-Goog-Spatula", ignoreCase = true)
+            }
+            if ((prev as? OneRegisterInstruction)?.registerA == keyReg && op in OBJECT_PRODUCING_OPCODES) {
+                return false
+            }
+        }
+        return false
+    }
+
+    private fun isDefinitelyStringAt(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
+        val floor = maxOf(0, callIdx - 16)
+        for (j in (callIdx - 1) downTo floor) {
+            val prev = insns[j]
+            val op = prev.opcode
+            if (prev is OffsetInstruction || op == Opcode.RETURN_VOID || op == Opcode.RETURN ||
+                op == Opcode.RETURN_WIDE || op == Opcode.RETURN_OBJECT || op == Opcode.THROW
+            ) {
+                return false
+            }
+            val dest = (prev as? OneRegisterInstruction)?.registerA
+            if (dest != reg) continue
+            return when (op) {
+                Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO -> true
+                Opcode.CHECK_CAST -> prev.mapsTypeRef() == "Ljava/lang/String;"
+                Opcode.IGET_OBJECT, Opcode.SGET_OBJECT -> prev.mapsFieldRef()?.type == "Ljava/lang/String;"
+                Opcode.MOVE_RESULT_OBJECT -> j > 0 && insns[j - 1].mapsMethodRef()?.returnType == "Ljava/lang/String;"
+                else -> false
+            }
+        }
+        return false
+    }
+
+    /**
+     * Conservative forward scan ensuring widening [reg] to `Ljava/lang/Object;` at [callIdx]
+     * cannot cause an ART `VerifyError`: only returns true if the basic block terminates cleanly
+     * or unconditionally overwrites [reg] before any read or branch.
+     */
+    private fun isRegisterSafeToWidenAfter(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
+        val limit = minOf(insns.size, callIdx + 24)
+        for (j in (callIdx + 1) until limit) {
+            val next = insns[j]
+            val op = next.opcode
+            if (op == Opcode.RETURN_VOID) return true
+            if (op == Opcode.RETURN_OBJECT) {
+                return (next as? OneRegisterInstruction)?.registerA != reg
+            }
+            if (op == Opcode.RETURN || op == Opcode.RETURN_WIDE || op == Opcode.THROW) {
+                return (next as? OneRegisterInstruction)?.registerA != reg
+            }
+            if (next is OffsetInstruction) return false
+            if (next is FiveRegisterInstruction) {
+                val count = next.registerCount
+                if ((count >= 1 && next.registerC == reg) ||
+                    (count >= 2 && next.registerD == reg) ||
+                    (count >= 3 && next.registerE == reg) ||
+                    (count >= 4 && next.registerF == reg) ||
+                    (count >= 5 && next.registerG == reg)
+                ) {
+                    return false
+                }
+            } else if (next is RegisterRangeInstruction) {
+                val start = next.startRegister
+                if (reg in start until (start + next.registerCount)) return false
+            } else if (next is TwoRegisterInstruction) {
+                if (next.registerB == reg) return false
+                if (op == Opcode.IPUT_OBJECT || op == Opcode.IPUT || op == Opcode.IPUT_WIDE ||
+                    op == Opcode.IPUT_BOOLEAN || op == Opcode.IPUT_BYTE || op == Opcode.IPUT_CHAR ||
+                    op == Opcode.IPUT_SHORT
+                ) {
+                    if (next.registerA == reg) return false
+                } else if (next.registerA == reg) {
+                    return true
+                }
+            } else if (next is OneRegisterInstruction && next.registerA == reg) {
+                if (op == Opcode.CONST_STRING || op == Opcode.CONST_STRING_JUMBO ||
+                    op == Opcode.CONST_4 || op == Opcode.CONST_16 || op == Opcode.CONST ||
+                    op == Opcode.CONST_HIGH16 || op == Opcode.MOVE_RESULT_OBJECT ||
+                    op == Opcode.SGET_OBJECT || op == Opcode.NEW_INSTANCE
+                ) {
+                    return true
+                }
+                return false
+            }
+        }
+        return false
     }
 
     private fun isSafeStringRegisterForRewrite(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
