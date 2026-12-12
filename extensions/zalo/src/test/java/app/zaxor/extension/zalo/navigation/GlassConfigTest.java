@@ -192,4 +192,34 @@ public class GlassConfigTest {
             lightAlpha >= 0x16 && lightAlpha <= 0x34);
         assertEquals(0x00FFFFFF, lightTint & 0x00FFFFFF);
     }
+
+    @Test
+    public void unifiedCrystalSurfaceOpticsMatchDockClarityWhilePreservingTextContrast() {
+        assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(0), 0.001f);
+        assertEquals(3.36f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(8), 0.01f);
+        assertEquals(3.4f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(16), 0.001f);
+
+        assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(0), 0.001f);
+        assertEquals(12.96f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(24), 0.01f);
+        assertEquals(14.5f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(40), 0.001f);
+
+        assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalDispersion(0f), 0.001f);
+        assertEquals(0.15f, LiquidGlassNav.resolveSurfaceCrystalDispersion(0.5f), 0.001f);
+        assertEquals(0.16f, LiquidGlassNav.resolveSurfaceCrystalDispersion(1.0f), 0.001f);
+
+        int darkSurface = LiquidGlassNav.resolveSurfaceCrystalTintArgb(true, 0x48, false);
+        int darkSurfaceA = (darkSurface >>> 24) & 0xFF;
+        assertTrue("Dark crystal bar tint stays translucent [0x1C..0x36], got " + darkSurfaceA,
+            darkSurfaceA >= 0x1C && darkSurfaceA <= 0x36);
+        int lightSurface = LiquidGlassNav.resolveSurfaceCrystalTintArgb(false, 0x60, false);
+        int lightSurfaceA = (lightSurface >>> 24) & 0xFF;
+        assertTrue("Light crystal bar tint stays legible ice [0x32..0x54], got " + lightSurfaceA,
+            lightSurfaceA >= 0x32 && lightSurfaceA <= 0x54);
+
+        // Long-press popup overlay carries slightly stronger frosted opacity for dense menu rows
+        int darkOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(true, 0x48, true) >>> 24) & 0xFF;
+        int lightOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(false, 0x60, true) >>> 24) & 0xFF;
+        assertTrue(darkOverlayA > darkSurfaceA && darkOverlayA <= 0x58);
+        assertTrue(lightOverlayA > lightSurfaceA && lightOverlayA <= 0x78);
+    }
 }
