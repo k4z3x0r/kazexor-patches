@@ -1,0 +1,41 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+package app.zaxor.extension.netflix;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.util.Locale;
+
+public class NetflixDialogRegressionTest {
+
+    @Test
+    public void isViUiRespectsNonVietnameseExplicitAuroraLocalesEvenOnVietnameseSystem() {
+        Locale prevLocale = Locale.getDefault();
+        String prevLang = NetflixSettings.getLanguage();
+        try {
+            Locale.setDefault(new Locale("vi", "VN"));
+            NetflixSettings.setLanguage("vi");
+            assertTrue(NetflixSettingsDialog.isViUi());
+
+            NetflixSettings.setLanguage("en");
+            assertFalse(NetflixSettingsDialog.isViUi());
+
+            NetflixSettings.setLanguage("ar");
+            assertFalse("Explicit Arabic locale must not fall back to system VI", NetflixSettingsDialog.isViUi());
+
+            NetflixSettings.setLanguage("tr");
+            assertFalse("Explicit Turkish locale must not fall back to system VI", NetflixSettingsDialog.isViUi());
+
+            NetflixSettings.setLanguage("ja");
+            assertFalse("Explicit Japanese locale must not fall back to system VI", NetflixSettingsDialog.isViUi());
+        } finally {
+            NetflixSettings.setLanguage(prevLang);
+            Locale.setDefault(prevLocale);
+        }
+    }
+}
