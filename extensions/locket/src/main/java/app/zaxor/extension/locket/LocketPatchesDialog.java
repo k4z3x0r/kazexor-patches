@@ -1006,7 +1006,7 @@ final class LocketPatchesDialog extends Dialog {
                     registerSearchEntry(
                             vwRow,
                             null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " vip widget slideshow khung vien gold glow neon cyber polaroid man hinh chinh",
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " vip widget customize widget tuy chinh tien ich slideshow khung vien gold glow neon cyber polaroid man hinh chinh",
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.VIP_WIDGET_STUDIO)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.VIP_WIDGET_STUDIO)
@@ -1516,7 +1516,7 @@ final class LocketPatchesDialog extends Dialog {
                     registerSearchEntry(
                             vaRow,
                             null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " voice fx chipmunk deep bass bgm mp3 m4a mixer video audio studio",
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " voice fx chipmunk deep bass bgm mp3 m4a mixer video quay video audio studio",
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.VIDEO_BGM_VOICE_FX)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.VIDEO_BGM_VOICE_FX)
@@ -1963,6 +1963,16 @@ final class LocketPatchesDialog extends Dialog {
         return active;
     }
 
+    private int countAppliedFeatures() {
+        int applied = 0;
+        for (LocketPatchFeature f : LocketPatchFeature.values()) {
+            if (LocketPatchesSettings.isApplied(f)) {
+                applied++;
+            }
+        }
+        return applied;
+    }
+
     private void refreshSmartFilterStrip() {
         if (smartFilterHost == null) return;
         int total = 0;
@@ -2404,7 +2414,7 @@ final class LocketPatchesDialog extends Dialog {
                     public String getNonSensitiveFlagsSummary() {
                         return "paused=" + LocketPatchesSettings.isPaused()
                                 + ", active=" + countActiveFeatures()
-                                + "/" + LocketPatchesSettings.getAppliedPatchCount()
+                                + "/" + countAppliedFeatures()
                                 + ", logMode=" + LocketPatchesLogger.getMode().id
                                 + ", vfIcons=" + LocketPatchesSettings.isViewfinderIconsVisible();
                     }
@@ -2421,7 +2431,7 @@ final class LocketPatchesDialog extends Dialog {
                 theme.auroraConfig,
                 theme.aurora,
                 countActiveFeatures(),
-                LocketPatchesSettings.getAppliedPatchCount(),
+                countAppliedFeatures(),
                 LocketI18n.isVietnamese(),
                 () -> {
                     dismiss();

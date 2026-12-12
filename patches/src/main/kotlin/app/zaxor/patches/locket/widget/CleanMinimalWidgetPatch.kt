@@ -14,9 +14,11 @@ package app.zaxor.patches.locket.widget
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
@@ -114,8 +116,46 @@ internal val cleanMinimalWidgetPatch = patch {
         )
 
         // Dynamically locate the Locket widget update helper calling renderer->render(..., RemoteViews, I, I)V
-        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V (when present).
-        val mutableMethod = widgetUpdateApplyFingerprint.methodOrNull ?: return@execute
+        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V (RN 1.247.x), or redirect all
+        // AppWidgetManager.updateAppWidget(I, RemoteViews)V call sites structurally on Native 2.2.3+ builds.
+        val mutableMethod = widgetUpdateApplyFingerprint.methodOrNull
+        if (mutableMethod == null) {
+            val candidateTypes = mutableListOf<String>()
+            classDefForEach { cls ->
+                if (cls.type.startsWith("Lapp/zaxor/extension/")) return@classDefForEach
+                val hasCall = cls.methods.any { m ->
+                    m.implementation?.instructions?.any { isUpdateAppWidgetAny(it) } == true
+                }
+                if (hasCall) candidateTypes.add(cls.type)
+            }
+            for (type in candidateTypes) {
+                val mCls = mutableClassDefBy(type)
+                for (m in mCls.methods) {
+                    val impl = m.implementation ?: continue
+                    val list = impl.instructions.toList()
+                    for (i in list.indices.reversed()) {
+                        val insn = list[i]
+                        if (!isUpdateAppWidgetAny(insn)) continue
+                        val replacement = when (insn) {
+                            is FiveRegisterInstruction -> {
+                                val r0 = m.smaliRegisterName(insn.registerC)
+                                val r1 = m.smaliRegisterName(insn.registerD)
+                                val r2 = m.smaliRegisterName(insn.registerE)
+                                "invoke-static {$r0, $r1, $r2}, $LOCKET_CLEAN_WIDGET_CLASS->updateAppWidget(${APP_WIDGET_MANAGER_TYPE}I$REMOTE_VIEWS_TYPE)V"
+                            }
+                            is RegisterRangeInstruction -> {
+                                val first = m.smaliRegisterName(insn.startRegister)
+                                val last = m.smaliRegisterName(insn.startRegister + insn.registerCount - 1)
+                                "invoke-static/range {$first .. $last}, $LOCKET_CLEAN_WIDGET_CLASS->updateAppWidget(${APP_WIDGET_MANAGER_TYPE}I$REMOTE_VIEWS_TYPE)V"
+                            }
+                            else -> null
+                        } ?: continue
+                        m.replaceInstruction(i, replacement)
+                    }
+                }
+            }
+            return@execute
+        }
         val insns = mutableMethod.instructions
         val updateIdx = insns.indexOfFirst { isUpdateAppWidget(it) }
         if (updateIdx <= 0) {
@@ -224,6 +264,15 @@ private fun collectReferencedRegisters(insn: Instruction, out: MutableSet<Int>) 
 
 private fun isUpdateAppWidget(insn: com.android.tools.smali.dexlib2.iface.instruction.Instruction): Boolean {
     if (insn.opcode != Opcode.INVOKE_VIRTUAL) return false
+    return isUpdateAppWidgetRef(insn)
+}
+
+private fun isUpdateAppWidgetAny(insn: com.android.tools.smali.dexlib2.iface.instruction.Instruction): Boolean {
+    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return false
+    return isUpdateAppWidgetRef(insn)
+}
+
+private fun isUpdateAppWidgetRef(insn: com.android.tools.smali.dexlib2.iface.instruction.Instruction): Boolean {
     val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: return false
     return ref.definingClass == APP_WIDGET_MANAGER_TYPE &&
         ref.name == "updateAppWidget" &&

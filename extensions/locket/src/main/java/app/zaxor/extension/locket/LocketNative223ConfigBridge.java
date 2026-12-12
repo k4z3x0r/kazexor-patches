@@ -149,10 +149,15 @@ public final class LocketNative223ConfigBridge {
         }
         if ("android_camera_video_recording".equals(key)
                 && (isActive(LocketPatchFeature.VIDEO_PASSTHROUGH) || isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA))) {
-            if (stockValue != null && stockValue.contains("\"maximum_duration\"")) {
-                return MAX_DURATION_PATTERN.matcher(stockValue).replaceAll("$160000");
+            int maxSec = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_MAX_RECORDING_SEC);
+            if (maxSec < 3 || maxSec > 60) {
+                maxSec = 15;
             }
-            return "{\"maximum_duration\":60000}";
+            long maxMs = maxSec * 1000L;
+            if (stockValue != null && stockValue.contains("\"maximum_duration\"")) {
+                return MAX_DURATION_PATTERN.matcher(stockValue).replaceAll("$1" + maxMs);
+            }
+            return "{\"default\":{\"maximum_duration\":" + maxMs + "},\"gold\":{\"maximum_duration\":" + maxMs + "}}";
         }
         if ("android_fof_config".equals(key) && isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
             if (stockValue != null && stockValue.contains("\"max_friends_count\"")) {

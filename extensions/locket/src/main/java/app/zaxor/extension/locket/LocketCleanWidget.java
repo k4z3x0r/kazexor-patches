@@ -74,6 +74,23 @@ public final class LocketCleanWidget {
     }
 
     /**
+     * Static bridge invoked in place of {@code AppWidgetManager.updateAppWidget(int, RemoteViews)}
+     * on Native 2.2.3+ builds so both minimalist widget masks and VIP Widget Studio frames apply
+     * before the widget bitmap reaches the launcher.
+     */
+    public static void updateAppWidget(AppWidgetManager manager, int appWidgetId, RemoteViews views) {
+        if (views != null) {
+            Context ctx = LocketPatchesSettings.getAppContext();
+            if (ctx != null) {
+                apply(ctx, views);
+            }
+        }
+        if (manager != null) {
+            manager.updateAppWidget(appWidgetId, views);
+        }
+    }
+
+    /**
      * Hooked right before {@code AppWidgetManager.updateAppWidget(int, RemoteViews)} in Locket's
      * widget render pipeline. Live-hides configured overlay groups on {@code views}.
      */

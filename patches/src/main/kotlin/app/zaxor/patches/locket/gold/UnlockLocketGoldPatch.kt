@@ -49,13 +49,17 @@ internal val unlockLocketGoldPatch = patch {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.UNLOCK_LOCKET_GOLD)
 
         // Native 2.2.3+ GoldAccess entitlement check hook (resolved structurally via GoldAccess.toString()).
+        // Exclude Object.equals(Object)Z so Kotlin StateFlow<GoldAccess> equality diffing is never corrupted.
         goldAccessToStringFingerprint.methodOrNull?.let { goldToString ->
             mutableClassDefBy(goldToString.definingClass).methods
                 .filter { m ->
                     m.returnType == "Z" &&
+                        m.name != "equals" &&
                         m.implementation != null &&
                         (
-                            (!AccessFlags.STATIC.isSet(m.accessFlags) && m.parameterTypes.size == 1) ||
+                            (!AccessFlags.STATIC.isSet(m.accessFlags) &&
+                                m.parameterTypes.size == 1 &&
+                                m.parameterTypes[0].toString() != "Ljava/lang/Object;") ||
                                 (AccessFlags.STATIC.isSet(m.accessFlags) && m.parameterTypes.size == 2)
                             )
                 }
