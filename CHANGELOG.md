@@ -1,3 +1,9 @@
+## [1.117.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.116.0...v1.117.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** unify Crystal Prism Glass across all bars, fix search elevation occlusion & polish auto-fit filter dock ([80c5796](https://github.com/k4z3x0r/kazexor-patches/commit/80c5796ac0de7cf792dc2d34f84d21a79230c166))
+
 ## [1.116.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.1...v1.116.0) (2026-12-12)
 
 ### ✨ New Features
