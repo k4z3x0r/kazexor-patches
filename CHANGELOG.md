@@ -1,3 +1,9 @@
+## [1.115.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.114.0...v1.115.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **maps:** add Smart GMS Location Router ([#84](https://github.com/k4z3x0r/kazexor-patches/issues/84)), Material 3 AMOLED & Offline Guard ([#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)), and fix Locket CI ([6360bd3](https://github.com/k4z3x0r/kazexor-patches/commit/6360bd3ef86eb28c6225ac503024cf99e5001fd5)), closes [#48896988915](https://github.com/k4z3x0r/kazexor-patches/issues/48896988915) [#48896953160](https://github.com/k4z3x0r/kazexor-patches/issues/48896953160)
+
 ## [1.114.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.113.0...v1.114.0) (2026-12-11)
 
 ### ✨ New Features
