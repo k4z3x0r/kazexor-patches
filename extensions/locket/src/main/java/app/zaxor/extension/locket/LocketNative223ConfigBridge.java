@@ -52,6 +52,7 @@ public final class LocketNative223ConfigBridge {
     private static final FeatureGate LIVE_GATE = LocketNative223ConfigBridge::isActive;
 
     private static final Map<String, String> OBSERVED_VALUES = new ConcurrentHashMap<>();
+    private static volatile boolean observedLiveLookup;
     private static final Map<String, StaticRule> STATIC_RULES = buildStaticRules();
     private static final Pattern MAX_DURATION_PATTERN = Pattern.compile("(\"maximum_duration\"\\s*:\\s*)\\d+");
     private static final Pattern MAX_FRIENDS_PATTERN = Pattern.compile("(\"max_friends_count\"\\s*:\\s*)\\d+");
@@ -141,7 +142,16 @@ public final class LocketNative223ConfigBridge {
     }
 
     public static String resolveOverride(String key, String stockValue) {
+        observedLiveLookup = true;
         return resolveOverrideWithGate(key, stockValue, LIVE_GATE);
+    }
+
+    static boolean hasObservedCalls() {
+        return observedLiveLookup;
+    }
+
+    static void resetObservedCallsForTest() {
+        observedLiveLookup = false;
     }
 
     static String resolveOverrideWithGate(String key, String stockValue, FeatureGate gate) {

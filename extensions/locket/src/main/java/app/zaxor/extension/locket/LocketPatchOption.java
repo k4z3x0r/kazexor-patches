@@ -93,7 +93,7 @@ public enum LocketPatchOption {
             "15",
             "s",
             "Max recording length",
-            "Maximum camera video recording duration (3–60 s)",
+            "Maximum camera video recording duration (3–10 s on Native 2.2.3+; 3–60 s on legacy RN)",
             new Preset[]{
                     new Preset("10 s (Stock Gold)", "10"),
                     new Preset("15 s (Default)", "15"),
@@ -3089,6 +3089,27 @@ public enum LocketPatchOption {
                 || type == Type.INT_PERCENT_TO_DOUBLE
                 || type == Type.INT_SECONDS_TO_MS
                 || type == Type.INT_MIB_TO_BYTES;
+    }
+
+    private static final Preset[] NATIVE_223_MAX_RECORDING_PRESETS = new Preset[]{
+            new Preset("3 s", "3"),
+            new Preset("5 s", "5"),
+            new Preset("8 s", "8"),
+            new Preset("10 s (Max on 2.2.3+)", "10"),
+    };
+
+    public int effectiveMaxValue(boolean native223Host) {
+        if (this == HQ_MAX_RECORDING_SEC && native223Host) {
+            return (int) (LocketNative223ConfigBridge.MAX_NATIVE_223_VIDEO_DURATION_MS / 1000L);
+        }
+        return maxValue;
+    }
+
+    public Preset[] effectivePresets(boolean native223Host) {
+        if (this == HQ_MAX_RECORDING_SEC && native223Host) {
+            return NATIVE_223_MAX_RECORDING_PRESETS;
+        }
+        return presets;
     }
 
     public int clampInt(int value) {

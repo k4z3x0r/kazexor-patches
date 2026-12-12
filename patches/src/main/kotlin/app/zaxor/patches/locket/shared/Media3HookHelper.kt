@@ -220,7 +220,7 @@ private fun installEditedMediaItemSpeedAndMuteHooks(editedCtor: MutableMethod) {
     }
 
     // 3. Register SpeedProvider interface & method names in MainApplication.onCreate.
-    val appOnCreate = mainApplicationOnCreateFingerprint.method
+    val appOnCreate = resolveMainApplicationOnCreateMethod()
     if (!appOnCreate.containsCallToMethod(LOCKET_VIDEO_HELPER_CLASS, "registerMedia3SpeedProviderSpec")) {
         val packedSpec = "${descriptorToJavaName(resolvedSpeedIface)}|$speedGetMethodName|$speedNextMethodName"
         appOnCreate.addInstructions(
@@ -593,7 +593,7 @@ private fun hookMedia3SpeedAudioPitchPreservation() {
 }
 
 private fun registerDynamicMedia3OverlayClasses() {
-    val appOnCreate = mainApplicationOnCreateFingerprint.method
+    val appOnCreate = resolveMainApplicationOnCreateMethod()
     if (appOnCreate.containsCallToMethod(LOCKET_VIDEO_HELPER_CLASS, "registerMedia3OverlaySpec")) {
         return
     }

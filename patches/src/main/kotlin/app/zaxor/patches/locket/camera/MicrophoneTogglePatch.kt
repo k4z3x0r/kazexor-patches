@@ -22,7 +22,7 @@ import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_MICROPHONE_CLASS
-import app.zaxor.patches.locket.shared.MAIN_ACTIVITY_CLASS
+import app.zaxor.patches.locket.shared.resolveMainActivityClass
 import app.zaxor.patches.locket.shared.PREVIEW_VIEW_MANAGER_CLASS
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.ensureMainActivityTouchHooked
@@ -69,6 +69,6 @@ internal val microphoneTogglePatch = patch {
         // even if Grid / Timer patches are not selected (both helpers are idempotent).
         runCatching { mutableClassDefBy(PREVIEW_VIEW_MANAGER_CLASS) }.getOrNull()
             ?.let { ensurePreviewGridDrawableHooked(it) }
-        ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
+        ensureMainActivityTouchHooked(resolveMainActivityClass())
     }
 }

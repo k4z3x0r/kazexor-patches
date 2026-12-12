@@ -640,6 +640,13 @@ public final class LocketPatchesSettings {
             if (option == LocketPatchOption.HQ_VIDEO_BITRATE_KBPS && val == 0) {
                 return LocketI18n.tr("Tự động", "Auto");
             }
+            if (option == LocketPatchOption.HQ_MAX_RECORDING_SEC && LocketLifecycle.isNative223Host()) {
+                int nativeCap = option.effectiveMaxValue(true);
+                if (val > nativeCap) {
+                    return nativeCap + " " + LocketI18n.unitLabel(option.unit)
+                            + LocketI18n.tr(" (tối đa 2.2.3+)", " (2.2.3+ cap)");
+                }
+            }
             if (option == LocketPatchOption.CAMERA_SELF_TIMER_SEC) {
                 return val <= 0 ? LocketI18n.tr("Tắt", "Off") : (val + " " + LocketI18n.tr("giây", "s"));
             }

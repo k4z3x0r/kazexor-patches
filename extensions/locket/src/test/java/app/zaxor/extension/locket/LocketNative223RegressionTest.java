@@ -57,4 +57,29 @@ public class LocketNative223RegressionTest {
         assertEquals(0, LocketVipWidgetEngine.resolveWidgetImageId(null, "com.locket.Locket"));
         assertEquals(0, LocketVipWidgetEngine.resolveWidgetImageId(null, ""));
     }
+
+    @Test
+    public void recordingDurationOptionAlignsWithNative223ClampAndHostActivityFallback() {
+        String prevHost = LocketLifecycle.getHostMainActivityClassName();
+        try {
+            LocketNative223ConfigBridge.resetObservedCallsForTest();
+            LocketLifecycle.setHostMainActivityClassNameForTest("com.locket.Locket.MainActivity");
+            assertEquals("com.locket.Locket.MainActivity", LocketLifecycle.getHostMainActivityClassName());
+            assertEquals(60, LocketPatchOption.HQ_MAX_RECORDING_SEC.effectiveMaxValue(false));
+            assertEquals(10, LocketPatchOption.HQ_MAX_RECORDING_SEC.effectiveMaxValue(true));
+            LocketPatchOption.Preset[] nativePresets = LocketPatchOption.HQ_MAX_RECORDING_SEC.effectivePresets(true);
+            for (LocketPatchOption.Preset preset : nativePresets) {
+                assertTrue(Integer.parseInt(preset.value) <= 10);
+            }
+
+            LocketLifecycle.setHostMainActivityClassNameForTest("com.locket.app.MainActivity");
+            assertEquals("com.locket.app.MainActivity", LocketLifecycle.getHostMainActivityClassName());
+            LocketPatchesSettings.applyPatchDefault(LocketPatchOption.HQ_MAX_RECORDING_SEC.id + "=15");
+            String formatted = LocketPatchesSettings.formatOptionValue(LocketPatchOption.HQ_MAX_RECORDING_SEC);
+            assertTrue("Expected capped 10s display on Native 2.2.3+, got: " + formatted, formatted.startsWith("10 "));
+        } finally {
+            LocketLifecycle.setHostMainActivityClassNameForTest(prevHost);
+            LocketNative223ConfigBridge.resetObservedCallsForTest();
+        }
+    }
 }

@@ -1205,7 +1205,7 @@ public final class LocketI18n {
             case HQ_VIDEO_RESOLUTION_PX:
                 return "Độ phân giải khung vuông khi quay video (720–2160p)";
             case HQ_MAX_RECORDING_SEC:
-                return "Thời gian quay video tối đa mỗi lần (3–60 giây)";
+                return "Thời gian quay video tối đa mỗi lần (3–10 giây trên Native 2.2.3+; 3–60 giây trên RN cũ)";
             case CAPTIONS_MAX_LINES:
                 return "Số dòng dọc tối đa trong khung nhập chú thích (4–30)";
             case CAPTIONS_MAX_MULTILINE_CHARS:
@@ -1561,7 +1561,14 @@ public final class LocketI18n {
                 if ("2160".equals(v)) return "2160p (4K)";
                 return preset.label;
             case HQ_MAX_RECORDING_SEC:
-                if ("10".equals(v)) return "10 giây (Gold gốc)";
+                if ("3".equals(v)) return "3 giây";
+                if ("5".equals(v)) return "5 giây";
+                if ("8".equals(v)) return "8 giây";
+                if ("10".equals(v)) {
+                    return preset.label.contains("2.2.3")
+                            ? "10 giây (Tối đa trên 2.2.3+)"
+                            : "10 giây (Gold gốc)";
+                }
                 if ("15".equals(v)) return "15 giây (Mặc định)";
                 if ("30".equals(v)) return "30 giây";
                 if ("60".equals(v)) return "60 giây";
