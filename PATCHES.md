@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.115.1** (`main`) · **280 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.115.2-dev.1** (`dev`) · **280 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -44,7 +44,7 @@
 | **Mute Map Touch &amp; Navigation UI Haptics** | Optionally mutes map pinch, pin-drop, and navigation touch haptic feedback vibrations across Google Maps. |
 | **Navigation Audio Channel Router &amp; System TTS Pro** | Routes turn-by-turn guidance audio cleanly to car head-units (including BYD/Bluetooth HFP), warms up TTS, and supports System TTS engines (Sherpa-ONNX / Samsung). |
 | **Offline GPX Trip Recorder &amp; Waypoint Importer** | Records GPS tracks to standard GPX 1.1 files offline with a coordinate converter toolkit and imports external GPX waypoints for direct route launch. |
-| **Offline Map Cache Expiry Guard** | Better Offline Maps: recursively refreshes local offline tile/database caches and extends OfflineManifest SQLite expiration timestamps (+10 years) so downloaded areas never expire prematurely. |
+| **Offline Map Cache Expiry Guard** | Better Offline Maps: lifts max selectable offline download area (12x larger region box, up to ~1.5M km²), recursively refreshes local offline tile/database caches, and extends OfflineManifest SQLite expiration timestamps (+10 years). |
 | **Offline Multi-Stop Route Optimizer (TSP 2-Opt) &amp; Arrival Alarm** | Offline TSP 2-Opt route optimizer (up to 25 stops in &lt; 2ms, open/loop, GPX 1.1 export) plus offline proximity geo-fence commuter arrival wake alarm (PCM siren + vibration + TTS). |
 | **Offline Parked-Car Saver &amp; Meter Countdown** | Saves your exact parked vehicle GPS pin 100% offline with optional parking-meter expiration countdown alerts. |
 | **Offline Speed Camera Radar, ALPR &amp; Multi-Alert Chime** | Offline OSM Speed Camera &amp; ALPR radar (JSON/CSV/GPX up to 10,000 nodes), spherical ±45° heading-cone filter, Waze-style approach chimes, and external road-alert bridge. |
