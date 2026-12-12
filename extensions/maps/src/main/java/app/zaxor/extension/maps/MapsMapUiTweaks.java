@@ -8,12 +8,66 @@
  */
 package app.zaxor.extension.maps;
 
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
+
 /**
  * Clean-room runtime helpers for Google Maps X0R typography, display density (DPI),
  * and survey/feedback hygiene controls.
  */
 public final class MapsMapUiTweaks {
+    private static final Map<Activity, float[]> BASE_METRICS =
+            Collections.synchronizedMap(new WeakHashMap<Activity, float[]>());
+
     private MapsMapUiTweaks() {}
+
+    /**
+     * Applies user-configured custom font scale and/or DPI density to an Activity's Resources
+     * and cleanly restores its captured baseline when reset to Auto or Master Paused.
+     */
+    @SuppressWarnings("deprecation")
+    public static void applyToActivity(Activity activity) {
+        if (activity == null) return;
+        if (!ZaxorMapsPrefs.fontScalePatched() && !ZaxorMapsPrefs.customDensityPatched()) return;
+        try {
+            Resources res = activity.getResources();
+            if (res == null) return;
+            Configuration cfg = res.getConfiguration();
+            DisplayMetrics dm = res.getDisplayMetrics();
+            if (cfg == null || dm == null) return;
+
+            float[] base = BASE_METRICS.get(activity);
+            if (base == null) {
+                base = new float[] { cfg.fontScale, cfg.densityDpi, dm.density, dm.scaledDensity };
+                BASE_METRICS.put(activity, base);
+            }
+
+            float targetFont = effectiveFontScale();
+            float desiredFont = targetFont > 0f ? targetFont : base[0];
+            int baseDpi = Math.round(base[1]);
+            int targetDpi = effectiveDensityDpi(baseDpi);
+            int desiredDpi = targetDpi > 0 ? targetDpi : baseDpi;
+
+            boolean changed = Math.abs(cfg.fontScale - desiredFont) > 0.005f
+                    || (desiredDpi > 0 && cfg.densityDpi != desiredDpi);
+            if (!changed) return;
+
+            Configuration next = new Configuration(cfg);
+            next.fontScale = desiredFont;
+            if (desiredDpi > 0) {
+                next.densityDpi = desiredDpi;
+                dm.densityDpi = desiredDpi;
+                dm.density = desiredDpi / 160f;
+            }
+            dm.scaledDensity = dm.density * desiredFont;
+            res.updateConfiguration(next, dm);
+        } catch (Throwable ignored) {}
+    }
 
     /** Clamps custom UI font scale percentage (0 = Auto/System, or 75..160; UI presets offer 85..145). */
     public static int clampFontScalePct(int pct) {

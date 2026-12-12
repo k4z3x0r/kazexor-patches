@@ -147,4 +147,51 @@ public class MapsNewProFeaturesTest {
             verifyDb.close();
         }
     }
+
+    @Test
+    public void liveHudIdleDoesNotSubscribeWhenOnlyTunnelDrDefaultTrue() {
+        ZaxorMapsPrefs.MASTER_PAUSED = false;
+        ZaxorMapsPrefs.LIVE_HUD = false;
+        ZaxorMapsPrefs.SPEED_CAM_RADAR_ENABLED = false;
+        ZaxorMapsPrefs.SPEEDING_CHIME_ENABLED = false;
+        ZaxorMapsPrefs.LOCAL_TIMELINE_ENABLED = false;
+        ZaxorMapsPrefs.GFORCE_TELEMETRY_ENABLED = false;
+        ZaxorMapsPrefs.IMPACT_SOS_GUARD = false;
+        ZaxorMapsPrefs.GNSS_MONITOR_ENABLED = false;
+        ZaxorMapsPrefs.TUNNEL_DEAD_RECKONING = true;
+        assertFalse("Idle Maps must not poll GPS when all HUD/GNSS overlays are off",
+                MapsLiveHud.hasAnyTelemetrySubscriber(null));
+    }
+
+    @Test
+    public void liveUpdateControlSanitizesPromotedOngoingExtraWhenEnabled() {
+        android.app.Notification n = new android.app.Notification();
+        n.extras = new android.os.Bundle();
+        n.extras.putBoolean("android.requestPromotedOngoing", true);
+        ZaxorMapsPrefs.MASTER_PAUSED = false;
+        ZaxorMapsPrefs.NO_LIVE_UPDATE = true;
+        // In unpatched JVM unit test noLiveUpdatePatched() is false, so sanitize is a safe no-op;
+        // filterPromotedOngoing directly validates the policy gate.
+        assertFalse(MapsLiveUpdateControl.filterPromotedOngoing(true));
+        ZaxorMapsPrefs.NO_LIVE_UPDATE = false;
+        assertTrue(MapsLiveUpdateControl.filterPromotedOngoing(true));
+        MapsLiveUpdateControl.sanitizeNotification(n);
+        assertTrue(n.extras.getBoolean("android.requestPromotedOngoing", false));
+    }
+
+    @Test
+    public void resolveBestKnownLocationSafelyReturnsNullWithoutPermissionOrFix() {
+        ZaxorMapsPrefs.VIRTUAL_LOC_MODE = MapsVirtualLocation.MODE_OFF;
+        assertEquals(null, MapsLiveHud.resolveBestKnownLocation(null));
+        // Should never throw on Robolectric context even without location permission
+        MapsLiveHud.resolveBestKnownLocation(ctx);
+    }
+
+    @Test
+    public void mapUiTweaksAppliesAndClampsSafelyWithoutCrash() {
+        assertEquals(0, MapsMapUiTweaks.scaleDensityDpi(480, 0));
+        assertEquals(0, MapsMapUiTweaks.scaleDensityDpi(480, 100));
+        assertEquals(528, MapsMapUiTweaks.scaleDensityDpi(480, 110));
+        MapsMapUiTweaks.applyToActivity(null);
+    }
 }

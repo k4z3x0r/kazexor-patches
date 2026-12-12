@@ -9,14 +9,17 @@
 package app.zaxor.extension.maps;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Typeface;
+import android.location.Location;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
@@ -311,15 +314,48 @@ public final class MapsX0RSettingsActivity extends Activity {
                                     + MapsTripSplitAndChecklist.CHECKLIST_ITEM_COUNT + ")"),
                     () -> MapsTripSplitAndChecklist.showDialog(this));
         }
+        if (ZaxorMapsPrefs.parkingSpotPatched()) {
+            addActionRow(box, t("Lưu vị trí đỗ xe & Đếm ngược đồng hồ đỗ", "Offline Parked-Car Saver & Meter Countdown"),
+                    MapsParkingSpot.summary(this),
+                    this::showParkingSpotDialog);
+        }
         if (ZaxorMapsPrefs.compassRadarPatched()) {
             addActionRow(box, t("La bàn số & Radar tìm xe đỗ", "Digital Compass & Parked-Car Radar"),
                     t("Chỉ hướng đường chim bay & khoảng cách về vị trí đã lưu xe", "Straight-line bearing & distance back to your parked vehicle"),
-                    () -> MapsCompassRadar.showDialog(this, 0.0, 0.0, false));
+                    () -> {
+                        Location loc = MapsLiveHud.resolveBestKnownLocation(this);
+                        if (loc != null) {
+                            MapsCompassRadar.showDialog(this, loc.getLatitude(), loc.getLongitude(), true);
+                        } else {
+                            MapsCompassRadar.showDialog(this, 0.0, 0.0, false);
+                        }
+                    });
         }
         if (ZaxorMapsPrefs.emergencySosPatched()) {
             addActionRow(box, t("Thẻ cấp cứu SOS tọa độ GPS", "Emergency SOS Location Card"),
                     t("Sao chép / chia sẻ nhanh tọa độ GPS & link Maps khi khẩn cấp", "1-tap copy/share GPS coordinates & Maps link in emergencies"),
-                    () -> MapsSosCard.show(this, null));
+                    () -> MapsSosCard.show(this, MapsLiveHud.resolveBestKnownLocation(this)));
+        }
+        if (ZaxorMapsPrefs.speedLimitAlertPatched()) {
+            addActionRow(box, t("Cảnh báo giới hạn tốc độ cá nhân", "Personal Speed Limit Alert"),
+                    ZaxorMapsPrefs.SPEED_ALERT_KMH > 0
+                            ? t("Ngưỡng: " + ZaxorMapsPrefs.SPEED_ALERT_KMH + " km/h", "Limit: " + ZaxorMapsPrefs.SPEED_ALERT_KMH + " km/h")
+                            : t("Đang tắt — chạm để đặt ngưỡng 40–120 km/h", "Off — tap to set 40–120 km/h ceiling"),
+                    this::showSpeedLimitDialog);
+        }
+        if (ZaxorMapsPrefs.drivingGuardPatched()) {
+            addActionRow(box, t("Nhắc nghỉ giải lao khi lái xe đường dài", "Driving Fatigue Break Guard"),
+                    ZaxorMapsPrefs.DRIVING_BREAK_MIN > 0
+                            ? t("Nhắc sau mỗi " + ZaxorMapsPrefs.DRIVING_BREAK_MIN + " phút lái liên tục", "Remind every " + ZaxorMapsPrefs.DRIVING_BREAK_MIN + " min driving")
+                            : t("Đang tắt — chạm để đặt chu kỳ nghỉ 60–180 phút", "Off — tap to set 60–180 min break reminder"),
+                    this::showDrivingBreakDialog);
+        }
+        if (ZaxorMapsPrefs.gpxRecorderPatched()) {
+            addActionRow(box, t("Ghi hành trình GPX 1.1 Offline", "Offline GPX 1.1 Trip Recorder"),
+                    MapsGpxRecorder.isRecording()
+                            ? t("Đang ghi: " + MapsGpxRecorder.summaryLine(ZaxorMapsPrefs.HUD_IMPERIAL), "Recording: " + MapsGpxRecorder.summaryLine(ZaxorMapsPrefs.HUD_IMPERIAL))
+                            : t("Chạm để bắt đầu/dừng ghi hoặc xuất tệp .gpx (" + MapsGpxRecorder.pointCount() + " điểm)", "Tap to start/stop recording or export .gpx (" + MapsGpxRecorder.pointCount() + " pts)"),
+                    this::showGpxRecorderDialog);
         }
         if (ZaxorMapsPrefs.gpxWaypointImporterPatched()) {
             addActionRow(box, t("Nhập lộ trình / tọa độ GPX Offline", "Offline GPX Waypoint Importer"),
@@ -329,7 +365,11 @@ public final class MapsX0RSettingsActivity extends Activity {
         if (ZaxorMapsPrefs.quickNotesPatched()) {
             addActionRow(box, t("Kho ghi chú điểm dừng Offline", "Offline Quick Waypoint Notes Vault"),
                     t("Ghi chú bãi đỗ, quán ngon, cảnh báo cá nhân 100% trên máy", "100% on-device waypoint notes (" + MapsQuickNotes.count(this) + ")"),
-                    () -> MapsQuickNotes.showVaultDialog(this, null, null));
+                    () -> {
+                        Location loc = MapsLiveHud.resolveBestKnownLocation(this);
+                        double[] coords = loc != null ? new double[] { loc.getLatitude(), loc.getLongitude() } : null;
+                        MapsQuickNotes.showVaultDialog(this, coords, null);
+                    });
         }
         if (ZaxorMapsPrefs.vietMapAlertsPatched()) {
             addActionRow(box, t("Cầu nối cảnh báo VIETMAP LIVE / WYN", "VIETMAP LIVE / WYN Companion Widget Bridge"),
@@ -342,7 +382,7 @@ public final class MapsX0RSettingsActivity extends Activity {
             addActionRow(box, t("Địa điểm đã lưu Offline, Nhà/Cơ quan & Tìm không dấu", "Offline Saved Places, Home/Work & Diacritic Search"),
                     t("Kho địa điểm cục bộ (" + MapsLocalPlacesVault.countPlaces(this) + "), mở nhanh 1 chạm & KML/GPX",
                             "On-device places (" + MapsLocalPlacesVault.countPlaces(this) + "), 1-tap Home/Work & KML/GPX"),
-                    () -> MapsLocalPlacesVault.showVaultDialog(this, null));
+                    () -> MapsLocalPlacesVault.showVaultDialog(this, MapsLiveHud.resolveBestKnownLocation(this)));
             addBoolToggle(box, t("Nhật ký di chuyển cục bộ (Local Timeline)", "On-Device Visit Timeline"),
                     t("Ghi lại lịch sử di chuyển 100% trên máy (tắt mặc định, xuất GPX)", "Record visit breadcrumbs locally (off by default, GPX export)"),
                     ZaxorMapsPrefs.LOCAL_TIMELINE_ENABLED,
@@ -457,17 +497,56 @@ public final class MapsX0RSettingsActivity extends Activity {
                     ZaxorMapsPrefs.NIGHT_DASHBOARD_DIMMER,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_NIGHT_DASHBOARD_DIMMER, on));
         }
+        if (ZaxorMapsPrefs.screenComfortPatched() || ZaxorMapsPrefs.autoNightDimmerPatched() || ZaxorMapsPrefs.cockpitNightVisionPatched()) {
+            addActionRow(box, t("Độ sáng ngoài trời, Phủ đêm tự động & Tông buồng lái", "Outdoor Brightness, Auto Night Dimmer & Cockpit Tint"),
+                    t("Sáng: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Tự động")
+                                    + " • Phủ đêm: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "% • Tự động: "
+                                    + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "Bật" : "Tắt"),
+                            "Boost: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Auto")
+                                    + " • Dim: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "% • Auto: "
+                                    + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "On" : "Off")),
+                    this::showScreenComfortDialog);
+        }
         if (ZaxorMapsPrefs.highContrastTurnCardsPatched()) {
             addBoolToggle(box, t("Thẻ chỉ đường tương phản cao (WCAG AAA)", "High-Contrast Turn Cards (WCAG AAA)"),
                     t("Tăng tương phản chữ chỉ đường dưới nắng gắt", "Boost turn card legibility under direct sunlight"),
                     ZaxorMapsPrefs.HIGH_CONTRAST_TURN_CARDS,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_HIGH_CONTRAST_TURN_CARDS, on));
         }
+        if (ZaxorMapsPrefs.displayControlPatched()) {
+            addActionRow(box, t("Khóa hướng xoay màn hình (Orientation Lock)", "Screen Orientation Lock"),
+                    orientationLabel(ZaxorMapsPrefs.ORIENTATION_MODE),
+                    this::showOrientationDialog);
+            addBoolToggle(box, t("Toàn màn hình ẩn thanh hệ thống (Immersive)", "Immersive Fullscreen Mode"),
+                    t("Ẩn thanh trạng thái & điều hướng khi xem bản đồ", "Hide status and navigation bars while viewing Maps"),
+                    ZaxorMapsPrefs.IMMERSIVE_MODE,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_IMMERSIVE_MODE, on));
+        }
+        if (ZaxorMapsPrefs.fontScalePatched() || ZaxorMapsPrefs.customDensityPatched()) {
+            addActionRow(box, t("Cỡ chữ UI & Mật độ DPI bản đồ riêng", "Custom Map UI Font Scale & DPI Density"),
+                    t("Chữ: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Mặc định")
+                                    + " • DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Mặc định"),
+                            "Font: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Auto")
+                                    + " • DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Auto")),
+                    this::showFontAndDpiDialog);
+        }
         if (ZaxorMapsPrefs.thermalShieldPatched()) {
             addBoolToggle(box, t("Khiên chống quá nhiệt pin khi dẫn đường", "Battery Thermal & Overheat Shield"),
                     t("Tự cảnh báo & hạ sáng nhẹ khi pin vượt ngưỡng " + ZaxorMapsPrefs.THERMAL_THRESHOLD_C + "°C", "Warn and gently dim when battery exceeds " + ZaxorMapsPrefs.THERMAL_THRESHOLD_C + "°C"),
                     ZaxorMapsPrefs.THERMAL_SHIELD_ENABLED,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_THERMAL_SHIELD_ENABLED, on));
+        }
+        if (ZaxorMapsPrefs.navThermalGovernorPatched()) {
+            addBoolToggle(box, t("Bộ điều tốc nhiệt độ khi dẫn đường (Nav Governor)", "Navigation Thermal Frame Governor"),
+                    t("Tự điều tiết tải nền tránh nóng máy khi chạy đường dài", "Throttle background overhead during hot long-distance trips"),
+                    ZaxorMapsPrefs.NAV_THERMAL_GOVERNOR,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_NAV_THERMAL_GOVERNOR, on));
+        }
+        if (ZaxorMapsPrefs.batterySaverGpsNoticePatched()) {
+            addBoolToggle(box, t("Nhắc khi Tiết kiệm pin bóp GPS", "Battery-Saver GPS Throttling Pill"),
+                    t("Hiển thị nhắc gọn khi chế độ Tiết kiệm pin hệ thống làm chậm GPS", "Show compact pill when OS Battery Saver throttles GPS"),
+                    ZaxorMapsPrefs.BATTERY_SAVER_GPS_NOTICE,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_BATTERY_SAVER_GPS_NOTICE, on));
         }
         if (ZaxorMapsPrefs.disableHapticsPatched()) {
             addBoolToggle(box, t("Tắt rung phản hồi (Haptics)", "Disable UI Haptics"),
@@ -481,6 +560,12 @@ public final class MapsX0RSettingsActivity extends Activity {
                     ZaxorMapsPrefs.PIP_ENABLED,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_PIP_ENABLED, on));
         }
+        if (ZaxorMapsPrefs.noLiveUpdatePatched()) {
+            addBoolToggle(box, t("Tắt thông báo Live Update nổi (Android 15/16)", "Suppress Promoted Live-Update Notifications"),
+                    t("Chuyển thông báo dẫn đường nổi về dạng thông báo chuẩn gọn gàng", "Demote promoted Live Update chips back to standard ongoing notifications"),
+                    ZaxorMapsPrefs.NO_LIVE_UPDATE,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_NO_LIVE_UPDATE, on));
+        }
         if (ZaxorMapsPrefs.doubleBackExitPatched()) {
             addBoolToggle(box, t("Bấm Back 2 lần để thoát", "Double-Back to Exit"),
                     t("Tránh bấm nhầm thoát Maps khi đang dẫn đường", "Require pressing Back twice to exit Maps"),
@@ -493,17 +578,38 @@ public final class MapsX0RSettingsActivity extends Activity {
                     ZaxorMapsPrefs.CLEAN_SHARE,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_CLEAN_SHARE, on));
         }
+        if (ZaxorMapsPrefs.navAudioRoutingPatched()) {
+            addActionRow(box, t("Kênh âm thanh dẫn đường (Car Head-Unit / BYD / Alarm)", "Navigation Audio Channel Router"),
+                    audioChannelLabel(ZaxorMapsPrefs.NAV_AUDIO_CHANNEL),
+                    this::showAudioChannelDialog);
+        }
         if (ZaxorMapsPrefs.ttsEnhancePatched()) {
             addBoolToggle(box, t("Ưu tiên bộ đọc giọng nói hệ thống (System TTS)", "Prefer System TTS Engine (Sherpa-ONNX / Samsung)"),
                     t("Dùng TTS mặc định của máy thay vì Google TTS khi khởi động ấm", "Warm up Android default TTS engine instead of Google TTS"),
                     ZaxorMapsPrefs.TTS_SYSTEM_ENGINE,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TTS_SYSTEM_ENGINE, on));
         }
+        if (ZaxorMapsPrefs.virtualLocationPatched()) {
+            addActionRow(box, t("GPS Ảo & Làm nhiễu tọa độ bảo mật (Virtual GPS)", "Virtual GPS Mask & Location Privacy Jitter"),
+                    virtualLocationLabel(),
+                    this::showVirtualLocationDialog);
+        }
         if (ZaxorMapsPrefs.appLockPatched()) {
             addBoolToggle(box, t("Khóa ứng dụng bằng Vân tay / PIN", "Biometric / PIN App Lock"),
                     t("Bảo vệ Maps, lịch sử & địa điểm đã lưu bằng khóa thiết bị", "Protect Maps with device biometric or PIN lock"),
                     ZaxorMapsPrefs.APP_LOCK_ENABLED,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_APP_LOCK_ENABLED, on));
+        }
+        if (ZaxorMapsPrefs.privacyShieldPatched()) {
+            addActionRow(box, t("Khiên che màn hình Đa nhiệm & Chụp ảnh (Privacy Shield)", "Recents & Screenshot Privacy Shield"),
+                    privacyShieldLabel(ZaxorMapsPrefs.PRIVACY_SHIELD_MODE),
+                    this::showPrivacyShieldDialog);
+        }
+        if (ZaxorMapsPrefs.installerSpoofPatched()) {
+            addBoolToggle(box, t("Giả lập nguồn cài đặt Google Play (Installer Spoof)", "Spoof Google Play Installer Source"),
+                    t("Tránh cảnh báo cài đặt ngoài & giữ tương thích Play Integrity cục bộ", "Report Google Play Store as installer package on sideloaded builds"),
+                    ZaxorMapsPrefs.SPOOF_INSTALLER,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_SPOOF_INSTALLER, on));
         }
         if (ZaxorMapsPrefs.navZoomControlsPatched()) {
             addBoolToggle(box, t("Nút phóng to/thu nhỏ (+/-) khi dẫn đường", "Navigation Zoom Controls (+/-)"),
@@ -526,16 +632,17 @@ public final class MapsX0RSettingsActivity extends Activity {
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TRIM_ACCOUNT_MENU, on));
         }
         if (ZaxorMapsPrefs.amoledThemePatched()) {
-            addBoolToggle(box, t("Bản đồ Đen Tuyệt Đối AMOLED + Material 3", "AMOLED Black Map + Material 3 Dynamic Theme"),
+            addActionRow(box, t("Chế độ giao diện bản đồ (AMOLED M3 / Sáng / 2D Đơn sắc)", "Map Theme Mode (AMOLED M3 / Light / 2D Mono)"),
+                    mapThemeModeLabel(ZaxorMapsPrefs.MAP_THEME_MODE),
+                    this::showMapThemeModeDialog);
+            addBoolToggle(box, t("Bật nhanh Đen Tuyệt Đối AMOLED + Material 3", "Quick Toggle: AMOLED Black + Material 3"),
                     t("Biến nền tối Material 3 (geo_sys/gm3) thành đen tuyền #000000 giữ màu nhấn Material You, không làm tối bản đồ OpenGL", "True #000000 AMOLED Material 3 surfaces with Material You dynamic accents and clean map canvas"),
                     MapsThemeAndShapeEngine.MODE_AMOLED_BLACK.equals(ZaxorMapsPrefs.MAP_THEME_MODE),
-                    on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
-                            on ? MapsThemeAndShapeEngine.MODE_AMOLED_BLACK : MapsThemeAndShapeEngine.MODE_SYSTEM));
-            addBoolToggle(box, t("Chế độ Tiết Kiệm Pin Tối Giản (2D Đơn Sắc)", "Minimalist Power-Saving Mode (2D Mono)"),
-                    t("Giảm độ bão hòa về đơn sắc & hạ sáng tối đa như Pixel Power-Saving", "Monochrome high-contrast OLED dim mode for maximum battery life"),
-                    MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING.equals(ZaxorMapsPrefs.MAP_THEME_MODE),
-                    on -> ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
-                            on ? MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING : MapsThemeAndShapeEngine.MODE_SYSTEM));
+                    on -> {
+                        ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE,
+                                on ? MapsThemeAndShapeEngine.MODE_AMOLED_BLACK : MapsThemeAndShapeEngine.MODE_SYSTEM);
+                        recreate();
+                    });
         }
         if (ZaxorMapsPrefs.rectangleShapesPatched()) {
             addBoolToggle(box, t("Thẻ bo góc vuông sắc nét (Rectangle Shapes)", "Crisp Rectangle Card Corners"),
@@ -733,6 +840,361 @@ public final class MapsX0RSettingsActivity extends Activity {
             return sb.toString();
         }
         return "";
+    }
+
+    private void showSingleChoiceDialog(String title, String[] labels, int checkedIdx, java.util.function.IntConsumer onPick) {
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setSingleChoiceItems(labels, checkedIdx, (d, which) -> {
+                    d.dismiss();
+                    onPick.accept(which);
+                })
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
+    }
+
+    private String mapThemeModeLabel(String mode) {
+        String norm = MapsThemeAndShapeEngine.normalizeThemeMode(mode);
+        if (MapsThemeAndShapeEngine.MODE_AMOLED_BLACK.equals(norm)) {
+            return t("Đen tuyệt đối AMOLED + Material 3 (#000000)", "AMOLED Black + Material 3 (#000000)");
+        }
+        if (MapsThemeAndShapeEngine.MODE_LIGHT_MAP.equals(norm)) {
+            return t("Chế độ Sáng (Light Map)", "Forced Light Map");
+        }
+        if (MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING.equals(norm)) {
+            return t("Tiết kiệm pin tối giản (2D Đơn sắc)", "Minimalist Power-Saving (2D Mono)");
+        }
+        return t("Theo hệ thống (System)", "Follow System");
+    }
+
+    private void showMapThemeModeDialog() {
+        String[] values = {
+            MapsThemeAndShapeEngine.MODE_SYSTEM,
+            MapsThemeAndShapeEngine.MODE_AMOLED_BLACK,
+            MapsThemeAndShapeEngine.MODE_LIGHT_MAP,
+            MapsThemeAndShapeEngine.MODE_MIN_POWER_SAVING,
+        };
+        String[] labels = {
+            mapThemeModeLabel(values[0]),
+            mapThemeModeLabel(values[1]),
+            mapThemeModeLabel(values[2]),
+            mapThemeModeLabel(values[3]),
+        };
+        String cur = MapsThemeAndShapeEngine.normalizeThemeMode(ZaxorMapsPrefs.MAP_THEME_MODE);
+        int idx = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i].equals(cur)) { idx = i; break; }
+        }
+        showSingleChoiceDialog(t("Chọn giao diện bản đồ", "Select Map Theme Mode"), labels, idx, w -> {
+            ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_MAP_THEME_MODE, values[w]);
+            recreate();
+        });
+    }
+
+    private void showParkingSpotDialog() {
+        boolean has = MapsParkingSpot.hasSpot(this);
+        java.util.List<String> items = new java.util.ArrayList<>();
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        items.add(t("Lưu vị trí đỗ xe tại đây (Đồng hồ 60 phút)", "Save parked car here (60m meter)"));
+        actions.add(() -> {
+            Location loc = MapsLiveHud.resolveBestKnownLocation(this);
+            if (loc == null) {
+                Toast.makeText(this, t("Chưa có tín hiệu GPS — hãy bật GPS ngoài trời", "No GPS fix available yet"), Toast.LENGTH_LONG).show();
+                return;
+            }
+            MapsParkingSpot.saveSpot(this, loc.getLatitude(), loc.getLongitude(), "", 60);
+            Toast.makeText(this, t("Đã lưu vị trí đỗ xe (60 phút)!", "Parked spot saved (60m timer)!"), Toast.LENGTH_SHORT).show();
+            recreate();
+        });
+        items.add(t("Lưu vị trí đỗ xe (Không hẹn giờ)", "Save parked car here (No timer)"));
+        actions.add(() -> {
+            Location loc = MapsLiveHud.resolveBestKnownLocation(this);
+            if (loc == null) {
+                Toast.makeText(this, t("Chưa có tín hiệu GPS — hãy bật GPS ngoài trời", "No GPS fix available yet"), Toast.LENGTH_LONG).show();
+                return;
+            }
+            MapsParkingSpot.saveSpot(this, loc.getLatitude(), loc.getLongitude(), "", 0);
+            Toast.makeText(this, t("Đã lưu vị trí đỗ xe!", "Parked spot saved!"), Toast.LENGTH_SHORT).show();
+            recreate();
+        });
+        if (has) {
+            items.add(t("Dẫn đường đi bộ quay lại xe", "Walk back to parked car"));
+            actions.add(() -> MapsParkingSpot.navigateBack(this));
+            items.add(t("Xóa vị trí đỗ xe đã lưu", "Clear saved parking spot"));
+            actions.add(() -> {
+                MapsParkingSpot.clearSpot(this);
+                recreate();
+            });
+        }
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(t("Vị trí đỗ xe Offline", "Offline Parked-Car Saver"))
+                .setItems(items.toArray(new String[0]), (d, w) -> actions.get(w).run())
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
+    }
+
+    private void showGpxRecorderDialog() {
+        boolean rec = MapsGpxRecorder.isRecording();
+        java.util.List<String> items = new java.util.ArrayList<>();
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        items.add(rec ? t("Dừng ghi hành trình GPX", "Stop GPX Recording") : t("Bắt đầu ghi hành trình GPX mới", "Start New GPX Recording"));
+        actions.add(() -> {
+            if (rec) MapsGpxRecorder.stopTrip();
+            else MapsGpxRecorder.startNewTrip();
+            recreate();
+        });
+        if (MapsGpxRecorder.pointCount() > 0) {
+            items.add(t("Chia sẻ tệp GPX (" + MapsGpxRecorder.pointCount() + " điểm)", "Share GPX Track (" + MapsGpxRecorder.pointCount() + " pts)"));
+            actions.add(() -> MapsGpxRecorder.shareGpxText(this));
+        }
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(t("Ghi hành trình GPX 1.1", "GPX 1.1 Trip Recorder"))
+                .setItems(items.toArray(new String[0]), (d, w) -> actions.get(w).run())
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
+    }
+
+    private void showSpeedLimitDialog() {
+        int[] vals = { 0, 40, 50, 60, 80, 100, 120 };
+        String[] labels = new String[vals.length];
+        int cur = 0;
+        for (int i = 0; i < vals.length; i++) {
+            labels[i] = vals[i] == 0 ? t("Tắt", "Off") : (vals[i] + " km/h");
+            if (vals[i] == ZaxorMapsPrefs.SPEED_ALERT_KMH) cur = i;
+        }
+        showSingleChoiceDialog(t("Giới hạn tốc độ cá nhân", "Personal Speed Limit Alert"), labels, cur, w -> {
+            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_SPEED_ALERT_KMH, vals[w]);
+            recreate();
+        });
+    }
+
+    private void showDrivingBreakDialog() {
+        int[] vals = { 0, 60, 90, 120, 180 };
+        String[] labels = new String[vals.length];
+        int cur = 0;
+        for (int i = 0; i < vals.length; i++) {
+            labels[i] = vals[i] == 0 ? t("Tắt", "Off") : (vals[i] + " " + t("phút", "min"));
+            if (vals[i] == ZaxorMapsPrefs.DRIVING_BREAK_MIN) cur = i;
+        }
+        showSingleChoiceDialog(t("Chu kỳ nhắc nghỉ lái xe", "Driving Fatigue Break Reminder"), labels, cur, w -> {
+            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_DRIVING_BREAK_MIN, vals[w]);
+            recreate();
+        });
+    }
+
+    private String orientationLabel(int mode) {
+        switch (MapsDisplayControl.clampOrientationMode(mode)) {
+            case MapsDisplayControl.ORIENT_PORTRAIT: return t("Khóa Dọc (Portrait)", "Lock Portrait");
+            case MapsDisplayControl.ORIENT_LANDSCAPE: return t("Khóa Ngang (Landscape)", "Lock Landscape");
+            case MapsDisplayControl.ORIENT_REVERSE_LANDSCAPE: return t("Khóa Ngang Đảo (Reverse Landscape)", "Reverse Landscape");
+            case MapsDisplayControl.ORIENT_FULL_SENSOR: return t("Xoay 360° Cảm biến (Full Sensor)", "Full Sensor 360°");
+            default: return t("Tự động (Auto)", "Auto (System)");
+        }
+    }
+
+    private void showOrientationDialog() {
+        int[] vals = { MapsDisplayControl.ORIENT_AUTO, MapsDisplayControl.ORIENT_PORTRAIT,
+                MapsDisplayControl.ORIENT_LANDSCAPE, MapsDisplayControl.ORIENT_REVERSE_LANDSCAPE,
+                MapsDisplayControl.ORIENT_FULL_SENSOR };
+        String[] labels = { orientationLabel(vals[0]), orientationLabel(vals[1]),
+                orientationLabel(vals[2]), orientationLabel(vals[3]), orientationLabel(vals[4]) };
+        int cur = 0;
+        for (int i = 0; i < vals.length; i++) {
+            if (vals[i] == ZaxorMapsPrefs.ORIENTATION_MODE) cur = i;
+        }
+        showSingleChoiceDialog(t("Khóa hướng màn hình", "Screen Orientation Lock"), labels, cur, w -> {
+            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_ORIENTATION_MODE, vals[w]);
+            recreate();
+        });
+    }
+
+    private void showScreenComfortDialog() {
+        String[] items = {
+            t("Độ sáng ngoài trời: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Tự động"),
+                    "Outdoor Brightness Boost: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Auto")),
+            t("Phủ tối thủ công: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%",
+                    "Manual Night Dimmer: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%"),
+            t("Tông màu buồng lái đêm: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Hổ phách" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Đỏ buồng lái" : "Đen OLED"),
+                    "Cockpit Night Tint: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Amber" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Cockpit Red" : "OLED Black")),
+            t("Tự động làm dịu ban đêm (19h–6h): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "Bật" : "Tắt"),
+                    "Auto Dusk/Dawn Night Dimmer (19:00–06:00): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "On" : "Off")),
+            t("Tự hạ sáng khi vào đường hầm (Cảm biến Lux): " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "Bật" : "Tắt"),
+                    "Tunnel Lux Auto-Dim: " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "On" : "Off")),
+        };
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(t("Cấu hình Dịu mắt & Buồng lái đêm", "Screen Comfort & Cockpit Night-Vision"))
+                .setItems(items, (d, which) -> {
+                    if (which == 0) {
+                        int[] vals = { 0, 75, 90, 100 };
+                        String[] lbls = { t("Tự động", "Auto"), "75%", "90%", "100%" };
+                        int idx = 0;
+                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT) idx = i;
+                        showSingleChoiceDialog(t("Độ sáng ngoài trời", "Outdoor Brightness Boost"), lbls, idx, w -> {
+                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_BRIGHTNESS_BOOST_PCT, vals[w]);
+                            recreate();
+                        });
+                    } else if (which == 1) {
+                        int[] vals = { 0, 20, 35, 50, 65 };
+                        String[] lbls = { t("Tắt (0%)", "Off (0%)"), "20%", "35%", "50%", "65%" };
+                        int idx = 0;
+                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.NIGHT_DIMMER_PCT) idx = i;
+                        showSingleChoiceDialog(t("Độ mờ phủ tối OLED", "Night Dimmer Opacity"), lbls, idx, w -> {
+                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_DIMMER_PCT, vals[w]);
+                            recreate();
+                        });
+                    } else if (which == 2) {
+                        String[] lbls = { t("Đen OLED", "OLED Black"), t("Hổ phách ấm (Amber)", "Warm Amber"), t("Đỏ buồng lái (Cockpit Red)", "Cockpit Red") };
+                        showSingleChoiceDialog(t("Tông buồng lái ban đêm", "Cockpit Night-Vision Tint"), lbls, ZaxorMapsPrefs.NIGHT_TINT_MODE, w -> {
+                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_TINT_MODE, w);
+                            recreate();
+                        });
+                    } else if (which == 3) {
+                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AUTO_NIGHT_DIMMER, !ZaxorMapsPrefs.AUTO_NIGHT_DIMMER);
+                        recreate();
+                    } else if (which == 4) {
+                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TUNNEL_AUTO_DIM, !ZaxorMapsPrefs.TUNNEL_AUTO_DIM);
+                        recreate();
+                    }
+                })
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
+    }
+
+    private void showFontAndDpiDialog() {
+        String[] items = {
+            t("Cỡ chữ UI bản đồ: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Mặc định"),
+                    "Map UI Font Scale: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Auto")),
+            t("Mật độ hiển thị DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Mặc định"),
+                    "Display Density DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Auto")),
+        };
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(t("Cỡ chữ & Mật độ DPI bản đồ", "Custom Font Scale & DPI Density"))
+                .setItems(items, (d, which) -> {
+                    if (which == 0) {
+                        int[] vals = { 0, 85, 100, 115, 130, 145 };
+                        String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "100%", "115%", "130%", "145%" };
+                        int idx = 0;
+                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.FONT_SCALE_PCT) idx = i;
+                        showSingleChoiceDialog(t("Chọn cỡ chữ UI", "Select Font Scale"), lbls, idx, w -> {
+                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_FONT_SCALE_PCT, vals[w]);
+                            recreate();
+                        });
+                    } else {
+                        int[] vals = { 0, 85, 95, 100, 110, 120 };
+                        String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "95%", "100%", "110%", "120%" };
+                        int idx = 0;
+                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.DENSITY_SCALE_PCT) idx = i;
+                        showSingleChoiceDialog(t("Chọn mật độ DPI", "Select Display Density"), lbls, idx, w -> {
+                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_DENSITY_SCALE_PCT, vals[w]);
+                            recreate();
+                        });
+                    }
+                })
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
+    }
+
+    private String audioChannelLabel(int ch) {
+        switch (MapsAudioRouting.clampChannel(ch)) {
+            case MapsAudioRouting.CHANNEL_ALARM: return t("Kênh Báo thức (Alarm Stream)", "Alarm Stream");
+            case MapsAudioRouting.CHANNEL_NOTIFICATION: return t("Kênh Thông báo (Notification)", "Notification Stream");
+            case MapsAudioRouting.CHANNEL_VOICE_CALL: return t("Kênh Đàm thoại / Bluetooth HFP", "Voice Call / Bluetooth HFP");
+            case MapsAudioRouting.CHANNEL_STOCK: return t("Mặc định Google Maps (Stock)", "Google Maps Stock");
+            default: return t("Tự động BYD DiLink / Mặc định", "Auto (BYD DiLink / Stock)");
+        }
+    }
+
+    private void showAudioChannelDialog() {
+        int[] vals = { MapsAudioRouting.CHANNEL_AUTO_BYD, MapsAudioRouting.CHANNEL_ALARM,
+                MapsAudioRouting.CHANNEL_NOTIFICATION, MapsAudioRouting.CHANNEL_VOICE_CALL, MapsAudioRouting.CHANNEL_STOCK };
+        String[] lbls = { audioChannelLabel(vals[0]), audioChannelLabel(vals[1]),
+                audioChannelLabel(vals[2]), audioChannelLabel(vals[3]), audioChannelLabel(vals[4]) };
+        int cur = 0;
+        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.NAV_AUDIO_CHANNEL) cur = i;
+        showSingleChoiceDialog(t("Kênh âm thanh dẫn đường", "Navigation Audio Channel"), lbls, cur, w -> {
+            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NAV_AUDIO_CHANNEL, vals[w]);
+            recreate();
+        });
+    }
+
+    private String virtualLocationLabel() {
+        int m = MapsVirtualLocation.clampMode(ZaxorMapsPrefs.VIRTUAL_LOC_MODE);
+        if (m == MapsVirtualLocation.MODE_PRIVACY_JITTER) {
+            return t("Làm nhiễu tọa độ (±" + ZaxorMapsPrefs.VIRTUAL_LOC_JITTER_M + "m)",
+                    "Privacy Jitter (±" + ZaxorMapsPrefs.VIRTUAL_LOC_JITTER_M + "m)");
+        }
+        if (m == MapsVirtualLocation.MODE_TELEPORT) {
+            return t("Tọa độ ảo cố định (" + ZaxorMapsPrefs.VIRTUAL_LOC_COORDS + ")",
+                    "Teleport Pin (" + ZaxorMapsPrefs.VIRTUAL_LOC_COORDS + ")");
+        }
+        return t("Tắt (Dùng GPS thật)", "Off (Real GPS)");
+    }
+
+    private void showVirtualLocationDialog() {
+        String[] lbls = {
+            t("Tắt (Dùng GPS thật)", "Off (Real GPS)"),
+            t("Làm nhiễu bảo mật (±" + ZaxorMapsPrefs.VIRTUAL_LOC_JITTER_M + "m)", "Privacy Jitter (±" + ZaxorMapsPrefs.VIRTUAL_LOC_JITTER_M + "m)"),
+            t("Ghim tọa độ ảo (Teleport Pin)", "Teleport Pin (Custom Lat, Lng)"),
+        };
+        showSingleChoiceDialog(t("GPS Ảo & Làm nhiễu tọa độ", "Virtual GPS & Privacy Jitter"), lbls,
+                MapsVirtualLocation.clampMode(ZaxorMapsPrefs.VIRTUAL_LOC_MODE), w -> {
+                    if (w == MapsVirtualLocation.MODE_TELEPORT) {
+                        EditText et = new EditText(this);
+                        et.setText(ZaxorMapsPrefs.VIRTUAL_LOC_COORDS);
+                        et.setHint("21.028511, 105.854165");
+                        AlertDialog pinDlg = new AlertDialog.Builder(this)
+                                .setTitle(t("Nhập tọa độ GPS ảo (lat, lng)", "Enter Virtual GPS Pin (lat, lng)"))
+                                .setView(et)
+                                .setPositiveButton(t("Lưu", "Save"), (d2, b2) -> {
+                                    String raw = et.getText().toString().trim();
+                                    if (MapsVirtualLocation.parseCoordinates(raw) == null) {
+                                        Toast.makeText(this, t("Tọa độ không hợp lệ!", "Invalid lat, lng coordinates!"), Toast.LENGTH_SHORT).show();
+                                        return;
+                                    }
+                                    ZaxorMapsPrefs.setString(this, ZaxorMapsPrefs.KEY_VIRTUAL_LOC_COORDS, raw);
+                                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_VIRTUAL_LOC_MODE, MapsVirtualLocation.MODE_TELEPORT);
+                                    recreate();
+                                })
+                                .setNegativeButton(t("Hủy", "Cancel"), null)
+                                .create();
+                        MapsWindowSecurity.secureDialog(this, pinDlg);
+                        pinDlg.show();
+                    } else {
+                        ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_VIRTUAL_LOC_MODE, w);
+                        recreate();
+                    }
+                });
+    }
+
+    private String privacyShieldLabel(int mode) {
+        switch (MapsPrivacyShield.clampMode(mode)) {
+            case MapsPrivacyShield.MODE_RECENTS_ONLY: return t("Che màn hình Đa nhiệm (Recents Only)", "Blank Recents Preview Only");
+            case MapsPrivacyShield.MODE_FULL_SHIELD: return t("Khiên toàn diện (Chặn chụp màn hình + Recents)", "Full Shield (Block Screenshots + Recents)");
+            default: return t("Tắt (Mặc định)", "Off (Stock)");
+        }
+    }
+
+    private void showPrivacyShieldDialog() {
+        String[] lbls = {
+            privacyShieldLabel(MapsPrivacyShield.MODE_OFF),
+            privacyShieldLabel(MapsPrivacyShield.MODE_RECENTS_ONLY),
+            privacyShieldLabel(MapsPrivacyShield.MODE_FULL_SHIELD),
+        };
+        showSingleChoiceDialog(t("Khiên Bảo mật Màn hình", "Recents & Screenshot Privacy Shield"), lbls,
+                MapsPrivacyShield.clampMode(ZaxorMapsPrefs.PRIVACY_SHIELD_MODE), w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_PRIVACY_SHIELD_MODE, w);
+                    recreate();
+                });
     }
 
     private int dp(int v) {

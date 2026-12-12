@@ -464,6 +464,9 @@ public final class MapsX0RRuntime {
             try {
                 ZaxorMapsPrefs.refresh(activity);
                 MapsAndroid18CompatGuard.applySafeEdgeToEdgeCutout(activity.getWindow());
+                if (!(activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity)) {
+                    MapsMapUiTweaks.applyToActivity(activity);
+                }
                 handleDeepLinkIfPresent(activity);
             } catch (Throwable ignored) {}
         }
@@ -478,6 +481,10 @@ public final class MapsX0RRuntime {
                 MapsAppLock.onResume(activity);
                 MapsPrivacyShield.onResume(activity);
                 if (activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+                MapsMapUiTweaks.applyToActivity(activity);
+                if (ZaxorMapsPrefs.ttsEnhancePatched()) {
+                    MapsTtsEnhancement.warmUp(activity);
+                }
                 applyHighRefreshRate(activity);
                 MapsKeepAwake.apply(activity);
                 MapsDisplayControl.onResume(activity);

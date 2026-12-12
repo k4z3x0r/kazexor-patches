@@ -1113,23 +1113,23 @@ internal object MapsPatchKernel {
      */
     private fun resolveGrpcMetadataKeyType(): String? {
         var found: String? = null
-        var keyOwnerType: String? = null
-        var pkgField: FieldReference? = null
-        var certField: FieldReference? = null
+        val registrations = mutableListOf<Triple<String, FieldReference, FieldReference>>()
 
         classDefForEach { cls ->
-            if (found != null || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
             val clinit = cls.methods.firstOrNull { it.name == "<clinit>" } ?: return@classDefForEach
             val insns = clinit.implementation?.instructions?.toList() ?: return@classDefForEach
             val strs = insns.mapNotNull { it.mapsStringRef() }.toSet()
-            if ("X-Android-Package" in strs && "X-Android-Cert" in strs && "X-Goog-Api-Key" in strs) {
+            if ("X-Android-Package" in strs && "X-Android-Cert" in strs) {
+                var pkgField: FieldReference? = null
+                var certField: FieldReference? = null
                 for (i in insns.indices) {
                     val s = insns[i].mapsStringRef()
                     if (s == "X-Android-Package") {
                         for (j in i + 1 until minOf(insns.size, i + 6)) {
                             if (insns[j].opcode == Opcode.SPUT_OBJECT) {
                                 pkgField = insns[j].mapsFieldRef()
-                                found = pkgField?.type
+                                if (found == null) found = pkgField?.type
                                 break
                             }
                         }
@@ -1143,15 +1143,12 @@ internal object MapsPatchKernel {
                     }
                 }
                 if (pkgField != null && certField != null) {
-                    keyOwnerType = cls.type
+                    registrations += Triple(cls.type, pkgField, certField)
                 }
             }
         }
 
-        val owner = keyOwnerType
-        val pf = pkgField
-        val cf = certField
-        if (owner != null && pf != null && cf != null) {
+        for ((owner, pf, cf) in registrations) {
             val mutCls = mutableClassDefBy(owner)
             val clinit = mutCls.methods.firstOrNull { it.name == "<clinit>" }
             val impl = clinit?.implementation

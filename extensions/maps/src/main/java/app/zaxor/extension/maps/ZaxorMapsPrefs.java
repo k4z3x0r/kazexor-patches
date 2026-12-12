@@ -277,32 +277,77 @@ public final class ZaxorMapsPrefs {
 
     private ZaxorMapsPrefs() {}
 
-    /** Returns real {active, total} counts across active runtime Maps X0R features (zero fabrication). */
+    /** Returns real {active, total} counts across actually patched runtime Maps X0R features (zero fabrication). */
     public static int[] countActiveAndPatched() {
-        boolean[] flags = {
-            FLOATING_PILL, HIGH_REFRESH, PIP_ENABLED, NO_LIVE_UPDATE, KEEP_AWAKE,
-            DISABLE_HAPTICS, LIVE_HUD, CLEAN_SHARE, SHORT_LINK_EXPAND, TTS_ENHANCEMENT,
-            TTS_SYSTEM_ENGINE, BLOCK_UPDATES, SPOOF_INSTALLER, APP_LOCK_ENABLED,
-            IMMERSIVE_MODE, DOUBLE_BACK_EXIT, DISABLE_SURVEYS, EXTERNAL_LINKS,
-            AUTO_NIGHT_DIMMER, THERMAL_SHIELD_ENABLED, TUNNEL_AUTO_DIM,
-            NIGHT_DASHBOARD_DIMMER, NAV_THERMAL_GOVERNOR, BATTERY_SAVER_GPS_NOTICE,
-            OFFLINE_TRIP_NOTES, HIGH_CONTRAST_TURN_CARDS, LOCAL_TIMELINE_ENABLED,
-            SPEED_CAM_RADAR_ENABLED, SPEEDING_CHIME_ENABLED, EXTERNAL_ALERT_BRIDGE,
-            FLOATING_MEDIA_STRIP, !MAP_REGION_CODE.isEmpty(),
-            MapsWindshieldHudProjector.isActive(), GFORCE_TELEMETRY_ENABLED, IMPACT_SOS_GUARD,
-            GNSS_MONITOR_ENABLED, TUNNEL_DEAD_RECKONING,
-            NAV_ZOOM_CONTROLS, HIDE_ADS_CLUTTER, HIDE_SIGNIN_PROMPTS, TRIM_ACCOUNT_MENU,
-            !"system".equals(MAP_THEME_MODE), RECTANGLE_SHAPES, BLUE_PIN_RETICLE,
-            AVOID_FLOCK_CAMERAS, BETTER_OFFLINE_MAPS, ANY_ANDROID_AUTO_HOST,
-            THIRD_PARTY_ALERT_BRIDGE, REMOVE_TELEMETRY, !"auto".equals(LOCATION_PROVIDER_MODE),
+        boolean[][] entries = {
+            { floatingPillPatched(), FLOATING_PILL },
+            { highRefreshPatched(), HIGH_REFRESH },
+            { pipPatched(), !PIP_ENABLED },
+            { noLiveUpdatePatched(), NO_LIVE_UPDATE },
+            { keepAwakePatched(), KEEP_AWAKE },
+            { disableHapticsPatched(), DISABLE_HAPTICS },
+            { liveHudPatched(), LIVE_HUD },
+            { cleanSharePatched(), CLEAN_SHARE },
+            { shortLinkExpandPatched(), SHORT_LINK_EXPAND },
+            { navAudioRoutingPatched(), NAV_AUDIO_CHANNEL != MapsAudioRouting.CHANNEL_STOCK && NAV_AUDIO_CHANNEL != MapsAudioRouting.CHANNEL_AUTO_BYD },
+            { ttsEnhancePatched(), TTS_ENHANCEMENT },
+            { ttsEnhancePatched(), TTS_SYSTEM_ENGINE },
+            { updateBypassPatched(), BLOCK_UPDATES },
+            { installerSpoofPatched(), SPOOF_INSTALLER },
+            { virtualLocationPatched(), VIRTUAL_LOC_MODE != MapsVirtualLocation.MODE_OFF },
+            { appLockPatched(), APP_LOCK_ENABLED },
+            { privacyShieldPatched(), PRIVACY_SHIELD_MODE != MapsPrivacyShield.MODE_OFF },
+            { screenComfortPatched(), BRIGHTNESS_BOOST_PCT > 0 || NIGHT_DIMMER_PCT > 0 },
+            { displayControlPatched(), ORIENTATION_MODE != MapsDisplayControl.ORIENT_AUTO || IMMERSIVE_MODE },
+            { fontScalePatched(), FONT_SCALE_PCT > 0 },
+            { customDensityPatched(), DENSITY_SCALE_PCT > 0 },
+            { doubleBackExitPatched(), DOUBLE_BACK_EXIT },
+            { disableSurveysPatched(), DISABLE_SURVEYS },
+            { externalLinksPatched(), EXTERNAL_LINKS },
+            { autoNightDimmerPatched(), AUTO_NIGHT_DIMMER },
+            { speedLimitAlertPatched(), SPEED_ALERT_KMH > 0 },
+            { drivingGuardPatched(), DRIVING_BREAK_MIN > 0 },
+            { thermalShieldPatched(), THERMAL_SHIELD_ENABLED },
+            { cockpitNightVisionPatched(), TUNNEL_AUTO_DIM || NIGHT_TINT_MODE != MapsScreenComfort.TINT_BLACK },
+            { nightDashboardDimmerPatched(), NIGHT_DASHBOARD_DIMMER },
+            { navThermalGovernorPatched(), NAV_THERMAL_GOVERNOR },
+            { batterySaverGpsNoticePatched(), BATTERY_SAVER_GPS_NOTICE },
+            { offlineTripNotesPatched(), OFFLINE_TRIP_NOTES },
+            { highContrastTurnCardsPatched(), HIGH_CONTRAST_TURN_CARDS },
+            { localPlacesVaultPatched(), LOCAL_TIMELINE_ENABLED },
+            { speedCameraRadarPatched(), SPEED_CAM_RADAR_ENABLED },
+            { speedCameraRadarPatched(), SPEEDING_CHIME_ENABLED },
+            { speedCameraRadarPatched(), EXTERNAL_ALERT_BRIDGE },
+            { floatingMediaStripPatched(), FLOATING_MEDIA_STRIP },
+            { regionProxyPatched(), !MAP_REGION_CODE.isEmpty() || !"DIRECT".equals(JAVA_PROXY_TYPE) },
+            { windshieldHudPatched(), MapsWindshieldHudProjector.isActive() },
+            { gForceTelemetryPatched(), GFORCE_TELEMETRY_ENABLED },
+            { gForceTelemetryPatched(), IMPACT_SOS_GUARD },
+            { gnssSkyplotPatched(), GNSS_MONITOR_ENABLED },
+            { gnssSkyplotPatched(), TUNNEL_DEAD_RECKONING },
+            { navZoomControlsPatched(), NAV_ZOOM_CONTROLS },
+            { declutterUiPatched(), HIDE_ADS_CLUTTER },
+            { declutterUiPatched(), HIDE_SIGNIN_PROMPTS },
+            { declutterUiPatched(), TRIM_ACCOUNT_MENU },
+            { amoledThemePatched(), !"system".equals(MAP_THEME_MODE) },
+            { rectangleShapesPatched(), RECTANGLE_SHAPES },
+            { bluePinPatched(), BLUE_PIN_RETICLE },
+            { communityAlertsPatched(), AVOID_FLOCK_CAMERAS },
+            { offlineMapGuardPatched(), BETTER_OFFLINE_MAPS },
+            { carHostEvPatched(), ANY_ANDROID_AUTO_HOST },
+            { thirdPartyAlertPatched(), THIRD_PARTY_ALERT_BRIDGE },
+            { deepTelemetryPatched(), REMOVE_TELEMETRY },
+            { locationProviderPatched(), !"auto".equals(LOCATION_PROVIDER_MODE) },
         };
         int active = 0;
-        if (!MASTER_PAUSED) {
-            for (boolean b : flags) {
-                if (b) active++;
+        int patchedTotal = 0;
+        for (boolean[] e : entries) {
+            if (e[0]) {
+                patchedTotal++;
+                if (!MASTER_PAUSED && e[1]) active++;
             }
         }
-        return new int[] { active, flags.length };
+        return new int[] { active, patchedTotal };
     }
 
     public static void recordHit(String hookName) {
@@ -460,7 +505,7 @@ public final class ZaxorMapsPrefs {
             MASTER_PAUSED = safeBool(p, KEY_MASTER_PAUSE, false);
             FLOATING_PILL = floatingPillPatched() && safeBool(p, KEY_FLOATING_PILL, true);
             HIGH_REFRESH = highRefreshPatched() && safeBool(p, KEY_HIGH_REFRESH, true);
-            PIP_ENABLED = safeBool(p, KEY_PIP_ENABLED, true);
+            PIP_ENABLED = !pipPatched() || safeBool(p, KEY_PIP_ENABLED, true);
             NO_LIVE_UPDATE = noLiveUpdatePatched() && safeBool(p, KEY_NO_LIVE_UPDATE, false);
             KEEP_AWAKE = keepAwakePatched() && safeBool(p, KEY_KEEP_AWAKE, false);
             DISABLE_HAPTICS = disableHapticsPatched() && safeBool(p, KEY_DISABLE_HAPTICS, false);

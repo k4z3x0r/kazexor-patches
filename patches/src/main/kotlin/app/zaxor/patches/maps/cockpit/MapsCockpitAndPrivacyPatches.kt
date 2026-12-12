@@ -451,6 +451,20 @@ val mapsPipLiveUpdateGuardPatch = patch(
                     returnType = "Z",
                     staticBridge = "$RUNTIME_CLASS->interceptEnterPipParams(Landroid/app/Activity;Landroid/app/PictureInPictureParams;)Z",
                 ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/app/NotificationManager;",
+                    methodName = "notify",
+                    parameterTypes = listOf("I", "Landroid/app/Notification;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsLiveUpdateControl;->interceptNotify(Landroid/app/NotificationManager;ILandroid/app/Notification;)V",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/app/NotificationManager;",
+                    methodName = "notify",
+                    parameterTypes = listOf("Ljava/lang/String;", "I", "Landroid/app/Notification;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsLiveUpdateControl;->interceptNotifyTag(Landroid/app/NotificationManager;Ljava/lang/String;ILandroid/app/Notification;)V",
+                ),
             ),
         )
         markMapsPatched("pipPatched", "noLiveUpdatePatched")
@@ -470,6 +484,24 @@ val mapsNavAudioRoutingTtsProPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
+        MapsPatchKernel.redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/media/MediaPlayer;",
+                    methodName = "setAudioStreamType",
+                    parameterTypes = listOf("I"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsAudioRouting;->setAudioStreamType(Landroid/media/MediaPlayer;I)V",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/media/MediaPlayer;",
+                    methodName = "setAudioAttributes",
+                    parameterTypes = listOf("Landroid/media/AudioAttributes;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsAudioRouting;->setAudioAttributes(Landroid/media/MediaPlayer;Landroid/media/AudioAttributes;)V",
+                ),
+            ),
+        )
         markMapsPatched("navAudioRoutingPatched", "ttsEnhancePatched")
     }
 }
@@ -739,30 +771,26 @@ val mapsUpdateSpoofTelemetryHygieneSuitePatch = patch(
             ),
         )
         val strictOffline = mapsPrivacyPermProfileOption.value == "strict_offline"
-        document("AndroidManifest.xml").use { manifest ->
-            val stripPerms = mutableSetOf(
-                "com.google.android.gms.permission.AD_ID",
-                "android.permission.ACCESS_ADSERVICES_AD_ID",
-                "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
-                "android.permission.ACCESS_ADSERVICES_TOPICS",
-            )
-            if (strictOffline) {
-                stripPerms.addAll(
-                    listOf(
-                        "android.permission.ACCESS_BACKGROUND_LOCATION",
-                        "android.permission.ACTIVITY_RECOGNITION",
-                        "com.google.android.gms.permission.ACTIVITY_RECOGNITION",
-                        "android.permission.READ_CONTACTS",
-                        "android.permission.GET_ACCOUNTS",
-                        "com.google.android.c2dm.permission.RECEIVE",
-                    ),
+        if (strictOffline) {
+            document("AndroidManifest.xml").use { manifest ->
+                val stripPerms = setOf(
+                    "com.google.android.gms.permission.AD_ID",
+                    "android.permission.ACCESS_ADSERVICES_AD_ID",
+                    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+                    "android.permission.ACCESS_ADSERVICES_TOPICS",
+                    "android.permission.ACCESS_BACKGROUND_LOCATION",
+                    "android.permission.ACTIVITY_RECOGNITION",
+                    "com.google.android.gms.permission.ACTIVITY_RECOGNITION",
+                    "android.permission.READ_CONTACTS",
+                    "android.permission.GET_ACCOUNTS",
+                    "com.google.android.c2dm.permission.RECEIVE",
                 )
-            }
-            val perms = manifest.getElementsByTagName("uses-permission")
-            for (i in perms.length - 1 downTo 0) {
-                val el = perms.item(i) as? Element ?: continue
-                if (el.getAttribute("android:name") in stripPerms) {
-                    el.parentNode?.removeChild(el)
+                val perms = manifest.getElementsByTagName("uses-permission")
+                for (i in perms.length - 1 downTo 0) {
+                    val el = perms.item(i) as? Element ?: continue
+                    if (el.getAttribute("android:name") in stripPerms) {
+                        el.parentNode?.removeChild(el)
+                    }
                 }
             }
         }
