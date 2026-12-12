@@ -194,4 +194,48 @@ public class MapsNewProFeaturesTest {
         assertEquals(528, MapsMapUiTweaks.scaleDensityDpi(480, 110));
         MapsMapUiTweaks.applyToActivity(null);
     }
+
+    @Test
+    public void mapUiTweaksNeverCompoundsDpiAcrossActivityRecreationsAndRestoresBaseline() {
+        MapsMapUiTweaks.resetBaselineForTest();
+        android.content.res.Resources res = ctx.getResources();
+        int origDpi = res.getConfiguration().densityDpi > 0
+                ? res.getConfiguration().densityDpi
+                : res.getDisplayMetrics().densityDpi;
+        float origFont = res.getConfiguration().fontScale > 0f ? res.getConfiguration().fontScale : 1.0f;
+        int expectedScaledDpi = MapsMapUiTweaks.scaleDensityDpi(origDpi, 110);
+
+        // Apply twice (simulating Activity 1 + rotated Activity 2 sharing the same process Resources)
+        MapsMapUiTweaks.applyToResources(res, 1.25f, 110);
+        assertEquals(expectedScaledDpi, res.getConfiguration().densityDpi);
+        assertEquals(1.25f, res.getConfiguration().fontScale, 0.01f);
+
+        MapsMapUiTweaks.applyToResources(res, 1.25f, 110);
+        assertEquals("DPI must never compound across recreations", expectedScaledDpi, res.getConfiguration().densityDpi);
+
+        // Reset to Auto (0) must restore true original baseline
+        MapsMapUiTweaks.applyToResources(res, 0f, 0);
+        assertEquals(origDpi, res.getConfiguration().densityDpi);
+        assertEquals(origFont, res.getConfiguration().fontScale, 0.01f);
+        MapsMapUiTweaks.resetBaselineForTest();
+    }
+
+    @Test
+    public void apiIdentityBridgeNormalizesMultipleRegisteredGrpcAndCronetKeyTypes() {
+        Object grpcPkgKey = new Object();
+        Object grpcCertKey = new Object();
+        Object cronetPkgKey = new Object();
+        Object cronetCertKey = new Object();
+        MapsApiIdentityBridge.registerGrpcKeys(grpcPkgKey, grpcCertKey);
+        MapsApiIdentityBridge.registerGrpcKeys(cronetPkgKey, cronetCertKey);
+
+        assertEquals(MapsApiIdentityBridge.OFFICIAL_PACKAGE,
+                MapsApiIdentityBridge.normalizeGenericHeaderString(grpcPkgKey, "com.google.android.apps.maps.clone"));
+        assertEquals(MapsApiIdentityBridge.OFFICIAL_PACKAGE,
+                MapsApiIdentityBridge.normalizeGenericHeaderString(cronetPkgKey, "com.google.android.apps.maps.clone"));
+        assertEquals(MapsApiIdentityBridge.OFFICIAL_SHA1_UPPER,
+                MapsApiIdentityBridge.normalizeGenericHeaderString(grpcCertKey, "AABBCCDDEEFF00112233445566778899AABBCCDD"));
+        assertEquals(MapsApiIdentityBridge.OFFICIAL_SHA1_UPPER,
+                MapsApiIdentityBridge.normalizeGenericHeaderString(cronetCertKey, "AABBCCDDEEFF00112233445566778899AABBCCDD"));
+    }
 }

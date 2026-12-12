@@ -12,46 +12,64 @@ import android.app.Activity;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
-import java.util.Collections;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * Clean-room runtime helpers for Google Maps X0R typography, display density (DPI),
  * and survey/feedback hygiene controls.
  */
 public final class MapsMapUiTweaks {
-    private static final Map<Activity, float[]> BASE_METRICS =
-            Collections.synchronizedMap(new WeakHashMap<Activity, float[]>());
+    private static final Object BASE_LOCK = new Object();
+    private static boolean baseCaptured;
+    private static float baseFontScale = 1.0f;
+    private static int baseDensityDpi;
 
     private MapsMapUiTweaks() {}
 
+    static void resetBaselineForTest() {
+        synchronized (BASE_LOCK) {
+            baseCaptured = false;
+            baseFontScale = 1.0f;
+            baseDensityDpi = 0;
+        }
+    }
+
     /**
      * Applies user-configured custom font scale and/or DPI density to an Activity's Resources
-     * and cleanly restores its captured baseline when reset to Auto or Master Paused.
+     * and cleanly restores its process-wide baseline when reset to Auto or Master Paused.
+     *
+     * <p>Baseline metrics are captured once before the first mutation so Activity recreations
+     * (screen rotations, settings return) never compound DPI scaling on top of shared Resources.
      */
     @SuppressWarnings("deprecation")
     public static void applyToActivity(Activity activity) {
         if (activity == null) return;
         if (!ZaxorMapsPrefs.fontScalePatched() && !ZaxorMapsPrefs.customDensityPatched()) return;
+        applyToResources(activity.getResources(), effectiveFontScale(), ZaxorMapsPrefs.customDensityPatched() && !ZaxorMapsPrefs.isMasterPaused() ? ZaxorMapsPrefs.DENSITY_SCALE_PCT : 0);
+    }
+
+    @SuppressWarnings("deprecation")
+    static void applyToResources(Resources res, float targetFont, int densityScalePct) {
+        if (res == null) return;
         try {
-            Resources res = activity.getResources();
-            if (res == null) return;
             Configuration cfg = res.getConfiguration();
             DisplayMetrics dm = res.getDisplayMetrics();
             if (cfg == null || dm == null) return;
 
-            float[] base = BASE_METRICS.get(activity);
-            if (base == null) {
-                base = new float[] { cfg.fontScale, cfg.densityDpi, dm.density, dm.scaledDensity };
-                BASE_METRICS.put(activity, base);
+            final float origFont;
+            final int origDpi;
+            synchronized (BASE_LOCK) {
+                if (!baseCaptured) {
+                    baseFontScale = cfg.fontScale > 0f ? cfg.fontScale : 1.0f;
+                    baseDensityDpi = cfg.densityDpi > 0 ? cfg.densityDpi : dm.densityDpi;
+                    baseCaptured = true;
+                }
+                origFont = baseFontScale;
+                origDpi = baseDensityDpi;
             }
 
-            float targetFont = effectiveFontScale();
-            float desiredFont = targetFont > 0f ? targetFont : base[0];
-            int baseDpi = Math.round(base[1]);
-            int targetDpi = effectiveDensityDpi(baseDpi);
-            int desiredDpi = targetDpi > 0 ? targetDpi : baseDpi;
+            float desiredFont = targetFont > 0f ? targetFont : origFont;
+            int targetDpi = scaleDensityDpi(origDpi, densityScalePct);
+            int desiredDpi = targetDpi > 0 ? targetDpi : origDpi;
 
             boolean changed = Math.abs(cfg.fontScale - desiredFont) > 0.005f
                     || (desiredDpi > 0 && cfg.densityDpi != desiredDpi);

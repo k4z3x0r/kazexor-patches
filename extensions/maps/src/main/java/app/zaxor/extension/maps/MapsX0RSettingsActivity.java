@@ -50,6 +50,7 @@ import app.zaxor.aurora.AuroraTokens;
 public final class MapsX0RSettingsActivity extends Activity {
     private AuroraConfig auroraConfig;
     private AuroraTokens.AuroraPalette aurora;
+    private Runnable refreshHeroRef;
 
     private String t(String vi, String en) {
         return MapsI18n.t(this, vi, en);
@@ -226,13 +227,18 @@ public final class MapsX0RSettingsActivity extends Activity {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(12), dp(10), dp(12), dp(28));
 
-        int[] counts = ZaxorMapsPrefs.countActiveAndPatched();
-        View hero = AuroraHubChrome.buildHeroDashboard(
-                this, brand, auroraConfig, aurora,
-                counts[0], counts[1], isViUi(), this::recreate, this::finish);
+        final android.widget.FrameLayout heroHost = new android.widget.FrameLayout(this);
+        refreshHeroRef = () -> {
+            heroHost.removeAllViews();
+            int[] counts = ZaxorMapsPrefs.countActiveAndPatched();
+            heroHost.addView(AuroraHubChrome.buildHeroDashboard(
+                    this, brand, auroraConfig, aurora,
+                    counts[0], counts[1], isViUi(), this::recreate, this::finish));
+        };
+        refreshHeroRef.run();
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
         hlp.bottomMargin = dp(10);
-        body.addView(hero, hlp);
+        body.addView(heroHost, hlp);
 
         final LinearLayout listContainer = new LinearLayout(this);
         listContainer.setOrientation(LinearLayout.VERTICAL);
@@ -722,10 +728,12 @@ public final class MapsX0RSettingsActivity extends Activity {
                     AuroraConfig.setLanguageMode(this, chosen);
                     recreate();
                 }));
-        int[] supCounts = ZaxorMapsPrefs.countActiveAndPatched();
         addActionRow(box, t("Trung tâm Hỗ trợ & Báo lỗi (Support Center)", "Support Center & Issue Reporting"),
                 t("Kiểm tra bản cập nhật thủ công & xuất báo cáo ẩn danh PII", "Manual Update Radar & PII-redacted diagnostics export"),
-                () -> AuroraSupportCenterDialog.show(this, brand, supCounts[0], supCounts[1], curLang));
+                () -> {
+                    int[] supCounts = ZaxorMapsPrefs.countActiveAndPatched();
+                    AuroraSupportCenterDialog.show(this, brand, supCounts[0], supCounts[1], curLang);
+                });
         addActionRow(box, t("Sao lưu / Khôi phục cài đặt (SAF JSON)", "Export / Import Settings (SAF JSON)"),
                 t("Xuất tệp cấu hình an toàn không cần quyền bộ nhớ", "Zero-permission Android document picker backup"),
                 () -> ZaxorDiagnosticsDialog.launchSafExportSettings(this));
@@ -775,7 +783,10 @@ public final class MapsX0RSettingsActivity extends Activity {
         LinearLayout textCol = makeTextCol(title, subtitle);
         Switch sw = new Switch(this);
         sw.setChecked(checked);
-        sw.setOnCheckedChangeListener((b, isChecked) -> onChange.accept(isChecked));
+        sw.setOnCheckedChangeListener((b, isChecked) -> {
+            onChange.accept(isChecked);
+            if (refreshHeroRef != null) refreshHeroRef.run();
+        });
         row.addView(textCol, new LinearLayout.LayoutParams(0, -2, 1f));
         row.addView(sw);
         row.setOnClickListener(v -> sw.toggle());
@@ -994,6 +1005,7 @@ public final class MapsX0RSettingsActivity extends Activity {
             case MapsDisplayControl.ORIENT_LANDSCAPE: return t("Khóa Ngang (Landscape)", "Lock Landscape");
             case MapsDisplayControl.ORIENT_REVERSE_LANDSCAPE: return t("Khóa Ngang Đảo (Reverse Landscape)", "Reverse Landscape");
             case MapsDisplayControl.ORIENT_FULL_SENSOR: return t("Xoay 360° Cảm biến (Full Sensor)", "Full Sensor 360°");
+            case MapsDisplayControl.ORIENT_SENSOR_LANDSCAPE: return t("Ngang Cảm biến (Sensor Landscape)", "Sensor Landscape");
             default: return t("Tự động (Auto)", "Auto (System)");
         }
     }
@@ -1001,9 +1013,10 @@ public final class MapsX0RSettingsActivity extends Activity {
     private void showOrientationDialog() {
         int[] vals = { MapsDisplayControl.ORIENT_AUTO, MapsDisplayControl.ORIENT_PORTRAIT,
                 MapsDisplayControl.ORIENT_LANDSCAPE, MapsDisplayControl.ORIENT_REVERSE_LANDSCAPE,
-                MapsDisplayControl.ORIENT_FULL_SENSOR };
+                MapsDisplayControl.ORIENT_FULL_SENSOR, MapsDisplayControl.ORIENT_SENSOR_LANDSCAPE };
         String[] labels = { orientationLabel(vals[0]), orientationLabel(vals[1]),
-                orientationLabel(vals[2]), orientationLabel(vals[3]), orientationLabel(vals[4]) };
+                orientationLabel(vals[2]), orientationLabel(vals[3]), orientationLabel(vals[4]),
+                orientationLabel(vals[5]) };
         int cur = 0;
         for (int i = 0; i < vals.length; i++) {
             if (vals[i] == ZaxorMapsPrefs.ORIENTATION_MODE) cur = i;
@@ -1015,53 +1028,63 @@ public final class MapsX0RSettingsActivity extends Activity {
     }
 
     private void showScreenComfortDialog() {
-        String[] items = {
-            t("Độ sáng ngoài trời: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Tự động"),
-                    "Outdoor Brightness Boost: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Auto")),
-            t("Phủ tối thủ công: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%",
-                    "Manual Night Dimmer: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%"),
-            t("Tông màu buồng lái đêm: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Hổ phách" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Đỏ buồng lái" : "Đen OLED"),
-                    "Cockpit Night Tint: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Amber" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Cockpit Red" : "OLED Black")),
-            t("Tự động làm dịu ban đêm (19h–6h): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "Bật" : "Tắt"),
-                    "Auto Dusk/Dawn Night Dimmer (19:00–06:00): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "On" : "Off")),
-            t("Tự hạ sáng khi vào đường hầm (Cảm biến Lux): " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "Bật" : "Tắt"),
-                    "Tunnel Lux Auto-Dim: " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "On" : "Off")),
-        };
+        java.util.List<String> items = new java.util.ArrayList<>();
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        if (ZaxorMapsPrefs.screenComfortPatched()) {
+            items.add(t("Độ sáng ngoài trời: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Tự động"),
+                    "Outdoor Brightness Boost: " + (ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT > 0 ? ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT + "%" : "Auto")));
+            actions.add(() -> {
+                int[] vals = { 0, 75, 90, 100 };
+                String[] lbls = { t("Tự động", "Auto"), "75%", "90%", "100%" };
+                int idx = 0;
+                for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT) idx = i;
+                showSingleChoiceDialog(t("Độ sáng ngoài trời", "Outdoor Brightness Boost"), lbls, idx, w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_BRIGHTNESS_BOOST_PCT, vals[w]);
+                    recreate();
+                });
+            });
+            items.add(t("Phủ tối thủ công: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%",
+                    "Manual Night Dimmer: " + ZaxorMapsPrefs.NIGHT_DIMMER_PCT + "%"));
+            actions.add(() -> {
+                int[] vals = { 0, 20, 35, 50, 65 };
+                String[] lbls = { t("Tắt (0%)", "Off (0%)"), "20%", "35%", "50%", "65%" };
+                int idx = 0;
+                for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.NIGHT_DIMMER_PCT) idx = i;
+                showSingleChoiceDialog(t("Độ mờ phủ tối OLED", "Night Dimmer Opacity"), lbls, idx, w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_DIMMER_PCT, vals[w]);
+                    recreate();
+                });
+            });
+        }
+        if (ZaxorMapsPrefs.cockpitNightVisionPatched()) {
+            items.add(t("Tông màu buồng lái đêm: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Hổ phách" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Đỏ buồng lái" : "Đen OLED"),
+                    "Cockpit Night Tint: " + (ZaxorMapsPrefs.NIGHT_TINT_MODE == 1 ? "Amber" : ZaxorMapsPrefs.NIGHT_TINT_MODE == 2 ? "Cockpit Red" : "OLED Black")));
+            actions.add(() -> {
+                String[] lbls = { t("Đen OLED", "OLED Black"), t("Hổ phách ấm (Amber)", "Warm Amber"), t("Đỏ buồng lái (Cockpit Red)", "Cockpit Red") };
+                showSingleChoiceDialog(t("Tông buồng lái ban đêm", "Cockpit Night-Vision Tint"), lbls, ZaxorMapsPrefs.NIGHT_TINT_MODE, w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_TINT_MODE, w);
+                    recreate();
+                });
+            });
+            items.add(t("Tự hạ sáng khi vào đường hầm (Cảm biến Lux): " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "Bật" : "Tắt"),
+                    "Tunnel Lux Auto-Dim: " + (ZaxorMapsPrefs.TUNNEL_AUTO_DIM ? "On" : "Off")));
+            actions.add(() -> {
+                ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TUNNEL_AUTO_DIM, !ZaxorMapsPrefs.TUNNEL_AUTO_DIM);
+                recreate();
+            });
+        }
+        if (ZaxorMapsPrefs.autoNightDimmerPatched()) {
+            items.add(t("Tự động làm dịu ban đêm (19h–6h): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "Bật" : "Tắt"),
+                    "Auto Dusk/Dawn Night Dimmer (19:00–06:00): " + (ZaxorMapsPrefs.AUTO_NIGHT_DIMMER ? "On" : "Off")));
+            actions.add(() -> {
+                ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AUTO_NIGHT_DIMMER, !ZaxorMapsPrefs.AUTO_NIGHT_DIMMER);
+                recreate();
+            });
+        }
+        if (items.isEmpty()) return;
         AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(t("Cấu hình Dịu mắt & Buồng lái đêm", "Screen Comfort & Cockpit Night-Vision"))
-                .setItems(items, (d, which) -> {
-                    if (which == 0) {
-                        int[] vals = { 0, 75, 90, 100 };
-                        String[] lbls = { t("Tự động", "Auto"), "75%", "90%", "100%" };
-                        int idx = 0;
-                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.BRIGHTNESS_BOOST_PCT) idx = i;
-                        showSingleChoiceDialog(t("Độ sáng ngoài trời", "Outdoor Brightness Boost"), lbls, idx, w -> {
-                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_BRIGHTNESS_BOOST_PCT, vals[w]);
-                            recreate();
-                        });
-                    } else if (which == 1) {
-                        int[] vals = { 0, 20, 35, 50, 65 };
-                        String[] lbls = { t("Tắt (0%)", "Off (0%)"), "20%", "35%", "50%", "65%" };
-                        int idx = 0;
-                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.NIGHT_DIMMER_PCT) idx = i;
-                        showSingleChoiceDialog(t("Độ mờ phủ tối OLED", "Night Dimmer Opacity"), lbls, idx, w -> {
-                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_DIMMER_PCT, vals[w]);
-                            recreate();
-                        });
-                    } else if (which == 2) {
-                        String[] lbls = { t("Đen OLED", "OLED Black"), t("Hổ phách ấm (Amber)", "Warm Amber"), t("Đỏ buồng lái (Cockpit Red)", "Cockpit Red") };
-                        showSingleChoiceDialog(t("Tông buồng lái ban đêm", "Cockpit Night-Vision Tint"), lbls, ZaxorMapsPrefs.NIGHT_TINT_MODE, w -> {
-                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_NIGHT_TINT_MODE, w);
-                            recreate();
-                        });
-                    } else if (which == 3) {
-                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_AUTO_NIGHT_DIMMER, !ZaxorMapsPrefs.AUTO_NIGHT_DIMMER);
-                        recreate();
-                    } else if (which == 4) {
-                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_TUNNEL_AUTO_DIM, !ZaxorMapsPrefs.TUNNEL_AUTO_DIM);
-                        recreate();
-                    }
-                })
+                .setItems(items.toArray(new String[0]), (d, which) -> actions.get(which).run())
                 .setNegativeButton(t("Đóng", "Close"), null)
                 .create();
         MapsWindowSecurity.secureDialog(this, dlg);
@@ -1069,35 +1092,40 @@ public final class MapsX0RSettingsActivity extends Activity {
     }
 
     private void showFontAndDpiDialog() {
-        String[] items = {
-            t("Cỡ chữ UI bản đồ: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Mặc định"),
-                    "Map UI Font Scale: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Auto")),
-            t("Mật độ hiển thị DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Mặc định"),
-                    "Display Density DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Auto")),
-        };
+        java.util.List<String> items = new java.util.ArrayList<>();
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        if (ZaxorMapsPrefs.fontScalePatched()) {
+            items.add(t("Cỡ chữ UI bản đồ: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Mặc định"),
+                    "Map UI Font Scale: " + (ZaxorMapsPrefs.FONT_SCALE_PCT > 0 ? ZaxorMapsPrefs.FONT_SCALE_PCT + "%" : "Auto")));
+            actions.add(() -> {
+                int[] vals = { 0, 85, 100, 115, 130, 145 };
+                String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "100%", "115%", "130%", "145%" };
+                int idx = 0;
+                for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.FONT_SCALE_PCT) idx = i;
+                showSingleChoiceDialog(t("Chọn cỡ chữ UI", "Select Font Scale"), lbls, idx, w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_FONT_SCALE_PCT, vals[w]);
+                    recreate();
+                });
+            });
+        }
+        if (ZaxorMapsPrefs.customDensityPatched()) {
+            items.add(t("Mật độ hiển thị DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Mặc định"),
+                    "Display Density DPI: " + (ZaxorMapsPrefs.DENSITY_SCALE_PCT > 0 ? ZaxorMapsPrefs.DENSITY_SCALE_PCT + "%" : "Auto")));
+            actions.add(() -> {
+                int[] vals = { 0, 85, 95, 100, 110, 120 };
+                String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "95%", "100%", "110%", "120%" };
+                int idx = 0;
+                for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.DENSITY_SCALE_PCT) idx = i;
+                showSingleChoiceDialog(t("Chọn mật độ DPI", "Select Display Density"), lbls, idx, w -> {
+                    ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_DENSITY_SCALE_PCT, vals[w]);
+                    recreate();
+                });
+            });
+        }
+        if (items.isEmpty()) return;
         AlertDialog dlg = new AlertDialog.Builder(this)
                 .setTitle(t("Cỡ chữ & Mật độ DPI bản đồ", "Custom Font Scale & DPI Density"))
-                .setItems(items, (d, which) -> {
-                    if (which == 0) {
-                        int[] vals = { 0, 85, 100, 115, 130, 145 };
-                        String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "100%", "115%", "130%", "145%" };
-                        int idx = 0;
-                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.FONT_SCALE_PCT) idx = i;
-                        showSingleChoiceDialog(t("Chọn cỡ chữ UI", "Select Font Scale"), lbls, idx, w -> {
-                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_FONT_SCALE_PCT, vals[w]);
-                            recreate();
-                        });
-                    } else {
-                        int[] vals = { 0, 85, 95, 100, 110, 120 };
-                        String[] lbls = { t("Mặc định hệ thống", "System Auto"), "85%", "95%", "100%", "110%", "120%" };
-                        int idx = 0;
-                        for (int i = 0; i < vals.length; i++) if (vals[i] == ZaxorMapsPrefs.DENSITY_SCALE_PCT) idx = i;
-                        showSingleChoiceDialog(t("Chọn mật độ DPI", "Select Display Density"), lbls, idx, w -> {
-                            ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_DENSITY_SCALE_PCT, vals[w]);
-                            recreate();
-                        });
-                    }
-                })
+                .setItems(items.toArray(new String[0]), (d, which) -> actions.get(which).run())
                 .setNegativeButton(t("Đóng", "Close"), null)
                 .create();
         MapsWindowSecurity.secureDialog(this, dlg);
