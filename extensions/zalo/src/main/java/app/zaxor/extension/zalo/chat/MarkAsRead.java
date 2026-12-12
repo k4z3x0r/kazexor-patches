@@ -142,6 +142,9 @@ public final class MarkAsRead {
                 && ChatOptions.isMarkAsReadButtonShown(context);
             if (!show) {
                 if (button != null) container.removeView(button);
+                if (app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
+                    app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
+                }
                 return;
             }
 
@@ -150,6 +153,9 @@ public final class MarkAsRead {
             bindButton(button, chatView);
             if (button.getParent() != null) ((ViewGroup) button.getParent()).removeView(button);
             container.addView(button, Math.max(0, container.indexOfChild(drawer)));
+            if (app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
+                app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
+            }
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Unable to attach mark as read button", error);
         }

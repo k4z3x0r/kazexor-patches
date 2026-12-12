@@ -132,12 +132,14 @@ public class ZaloCleanRoom20WaveTest {
     @Test
     public void customIconDisguisePresetsAreClassifiedAccurately() {
         assertFalse(CustomIcon.isDisguisePreset(0));
-        assertFalse(CustomIcon.isDisguisePreset(9));
-        assertTrue(CustomIcon.isDisguisePreset(10)); // Disguise Notes
-        assertTrue(CustomIcon.isDisguisePreset(11)); // Disguise Calculator
-        assertTrue(CustomIcon.isDisguisePreset(12)); // Disguise Calendar
-        assertTrue(CustomIcon.isDisguisePreset(13)); // Disguise Custom
-        assertFalse(CustomIcon.isDisguisePreset(14));
+        assertFalse(CustomIcon.isDisguisePreset(9));  // Black Classic
+        assertFalse(CustomIcon.isDisguisePreset(10)); // Black Inverted
+        assertFalse(CustomIcon.isDisguisePreset(11)); // Custom
+        assertTrue(CustomIcon.isDisguisePreset(12));  // Disguise Notes
+        assertTrue(CustomIcon.isDisguisePreset(13));  // Disguise Calculator
+        assertTrue(CustomIcon.isDisguisePreset(14));  // Disguise Calendar
+        assertTrue(CustomIcon.isDisguisePreset(15));  // Disguise Custom
+        assertFalse(CustomIcon.isDisguisePreset(16));
     }
 
     // #7 Share & Forward Sheet Pinned Chats (preserves negative headers & pin order)

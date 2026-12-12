@@ -29,8 +29,8 @@ import org.w3c.dom.Element
 private const val BLACK = "#ff000000"
 private const val ELEVATED = "#ff121212"
 
-/** Shared by headers and the bottom navigation bar so both match. */
-private const val BAR = ELEVATED
+/** Shared by headers and the bottom navigation bar: true AMOLED black so top bar blends seamlessly. */
+private const val BAR = BLACK
 private const val ELEVATED_2 = "#ff1a1a1a"
 private const val BUBBLE = "#ff1f1f1f"
 private const val PRESSED = "#ff1c1c1c"
@@ -61,7 +61,7 @@ private val legacyDarkColors = mapOf(
     "Dark_bg_feed_link" to ELEVATED,
     // Elevated surfaces.
     "Dark_BottomNav" to BAR,
-    "Dark_ItemBackgroundPinChat" to ELEVATED,
+    "Dark_ItemBackgroundPinChat" to "#ff0a0a0a",
     "Dark_SearchBackgroundColor" to BUBBLE,
     "Dark_PopupBackgroundColor" to ELEVATED_2,
     "Dark_PopupBackgroundShadowColor" to ELEVATED,

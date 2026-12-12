@@ -272,5 +272,11 @@ public class InboxFilterTest {
         assertEquals(122, InboxFilter.computeRequiredListTopPadding(0, 0, 390, 280, 108, false, 12, true));
         // In-place mode stacked cleanly above list (dockBottom=280 <= listTop=280) -> 0 extra padding
         assertEquals(0, InboxFilter.computeRequiredListTopPadding(0, 0, 280, 280, 108, false, 12, true));
+
+        // Full-Bleed in-place tabRow clearance ALWAYS preserves actionBar offset (Issue #109)
+        assertEquals(310, InboxFilter.resolveInPlaceFullBleedPadTop(0, 310));
+        assertEquals(322, InboxFilter.resolveInPlaceFullBleedPadTop(12, 310));
+        assertEquals(12, InboxFilter.resolveInPlaceFullBleedPadTop(12, 0));
+        assertEquals(12, InboxFilter.resolveInPlaceFullBleedPadTop(12, -40));
     }
 }

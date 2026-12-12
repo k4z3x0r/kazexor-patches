@@ -220,6 +220,8 @@ public final class ZaxorPrefs {
     public static final String MESSAGE_SHIELD_CHAT = "message_shield_chat";
     /** Child of {@link #MESSAGE_SHIELD}: show 1-tap floating shield toggle button; default on when shield is enabled. */
     public static final String MESSAGE_SHIELD_FAB = "message_shield_fab";
+    /** Child of {@link #MESSAGE_SHIELD}: place 1-tap privacy blur eye toggle in the chat title bar (Issue #110); default on. */
+    public static final String MESSAGE_SHIELD_CHAT_HEADER = "message_shield_chat_header";
     /** Show exact seconds (HH:mm:ss) on chat message timestamps (opt-in); default off. */
     public static final String EXACT_TIMESTAMPS = "exact_timestamps";
     /** Keep the screen awake while viewing a chat conversation (opt-in); default off. */
