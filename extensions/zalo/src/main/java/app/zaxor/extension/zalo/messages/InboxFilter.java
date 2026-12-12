@@ -1035,6 +1035,10 @@ public final class InboxFilter {
             Context ctx = handle.rootView.getContext();
             if (ctx == null) return;
             boolean enabled = isEnabled(ctx);
+            if (enabled && handle.inPlaceMode && handle.backup != null
+                    && handle.backup.zdsTabBar.getVisibility() != View.INVISIBLE) {
+                applyInPlaceRowState(handle, true);
+            }
             updateFullBleedTopOffset(handle, enabled);
             ensureListClearsDock(handle, enabled);
         };

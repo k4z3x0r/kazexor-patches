@@ -1,3 +1,21 @@
+## [1.117.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0-dev.2...v1.117.0-dev.3) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** restore default crystal glass filter dock and enforce hiding native priority/other bar ([bfa43c6](https://github.com/k4z3x0r/kazexor-patches/commit/bfa43c625757aa3d203237574e87814772678421))
+
+## [1.117.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0-dev.1...v1.117.0-dev.2) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** refine crystal-clear glass dock, sapphire lenses, and clean native inbox default ([9753e00](https://github.com/k4z3x0r/kazexor-patches/commit/9753e0027a15b503b9a07013b40b8f400c80d3ac))
+
+## [1.117.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.116.0...v1.117.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** unify Crystal Prism Glass across all bars, fix search elevation occlusion & polish auto-fit filter dock ([80c5796](https://github.com/k4z3x0r/kazexor-patches/commit/80c5796ac0de7cf792dc2d34f84d21a79230c166))
+
 ## [1.116.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.1...v1.116.0) (2026-12-12)
 
 ### ✨ New Features

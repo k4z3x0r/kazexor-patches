@@ -1065,16 +1065,8 @@ public final class ChatScreenGlass {
                 pieces[i] = piece;
                 addView(piece, new FrameLayout.LayoutParams(0, 0));
                 LiquidGlassNav.registerHeader(piece);
-                LiquidGlassNav.applyThemeEdge(piece, dark);
                 if (!ChatScreenGlass.isSoftBlurEnabled(getContext())) {
-                    int accent = LiquidGlassNav.resolveAccentColor(dark);
-                    GradientDrawable rim = new GradientDrawable(
-                        GradientDrawable.Orientation.TOP_BOTTOM,
-                        dark ? new int[] { LiquidGlassNav.withAlpha(accent, 0x24), 0x05FFFFFF, LiquidGlassNav.withAlpha(accent, 0x14) }
-                             : new int[] { 0x52FFFFFF, LiquidGlassNav.withAlpha(accent, 0x0B), LiquidGlassNav.withAlpha(accent, 0x1B) });
-                    rim.setCornerRadius(dp(20));
-                    rim.setStroke(Math.max(1, dp(1)), LiquidGlassNav.withAlpha(accent, dark ? 0x6A : 0x4E));
-                    piece.setForeground(rim);
+                    piece.setForeground(LiquidGlassNav.createCrystalRimDrawable(dark, i != 1));
                 }
             }
             ViewGroup.LayoutParams lp = parent instanceof RelativeLayout

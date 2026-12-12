@@ -556,8 +556,19 @@ public final class RecordingLibrary {
             if (win != null) {
                 win.setBackgroundDrawable(new ColorDrawable(0x00000000));
                 win.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-                win.setDimAmount(darkMode ? 0.66f : 0.46f);
+                win.setDimAmount(darkMode ? 0.62f : 0.40f);
                 win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, true)) {
+                    try {
+                        win.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+                        WindowManager.LayoutParams lp = win.getAttributes();
+                        if (lp != null) {
+                            lp.setBlurBehindRadius(ZaloUi.px(context, 18));
+                            win.setAttributes(lp);
+                        }
+                    } catch (RuntimeException | LinkageError ignored) { }
+                }
             }
         } else {
             page = ZaloUi.page(context, pageTitle, darkMode);
