@@ -1,3 +1,9 @@
+## [1.116.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.2-dev.1...v1.116.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **locket:** add Native 2.2.3 Compose Theme/Accent/Font/Scale engines, rescue 5 RN-only features, and expose 26 Morphe options ([d186ce6](https://github.com/k4z3x0r/kazexor-patches/commit/d186ce67507c4ef6cc7cd44f028413bab4a8871f))
+
 ## [1.115.2-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.1...v1.115.2-dev.1) (2026-12-12)
 
 ### 🐛 Bug Fixes
