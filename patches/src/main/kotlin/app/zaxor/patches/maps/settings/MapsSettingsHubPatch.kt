@@ -25,6 +25,7 @@ import app.zaxor.patches.maps.shared.MapsPatchKernel.ensureMapsLifecycleHooked
 import app.zaxor.patches.maps.shared.MapsPatchKernel.ensurePlayServicesSelfCheckBypassed
 import app.zaxor.patches.maps.shared.MapsPatchKernel.markMapsPatched
 import app.zaxor.patches.maps.shared.mapsEl
+import app.zaxor.patches.maps.system.MapsDynamiteCertificatesFix
 import org.w3c.dom.Element
 
 private val mapsDefaultLanguageOption = stringOption(
@@ -56,6 +57,8 @@ val mapsAuroraHubSuitePatch = patch(
         ensureMapsLifecycleHooked()
         ensureMapsApiIdentityBridged()
         ensurePlayServicesSelfCheckBypassed()
+        MapsDynamiteCertificatesFix.ensureGoogleCertificatesDynamiteCrashGuarded()
+        app.zaxor.patches.maps.shared.MapsPatchKernel.hookMapsActivityOnNewIntent()
         applyMapsDefault("maps_language", mapsDefaultLanguageOption.value ?: "auto")
         markMapsPatched("auroraHubPatched", "floatingPillPatched", "drivingProfilesPatched")
 

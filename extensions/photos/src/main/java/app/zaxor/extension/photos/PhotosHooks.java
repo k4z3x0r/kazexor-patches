@@ -59,6 +59,26 @@ public final class PhotosHooks {
         }
     };
 
+    /** Dynamic BooleanSupplier enabling hidden Magic Editor (Udon) creative features when AI tools are visible. */
+    public static final BooleanSupplier MAGIC_EDITOR_ON_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean allow = !PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS);
+            if (allow) recordHit("enable_udon_hidden_features");
+            return allow;
+        }
+    };
+
+    /** Dynamic BooleanSupplier for debug.photos.avoid_bitmap_recompress when Pixel/Original profile is active. */
+    public static final BooleanSupplier AVOID_RECOMPRESS_SUPPLIER = new BooleanSupplier() {
+        @Override
+        public boolean getAsBoolean() {
+            boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF);
+            if (active) recordHit("avoid_bitmap_recompress");
+            return active;
+        }
+    };
+
     private static final String[] AI_PROMO_WORDS = {
             "ask_photos", "ellmann", "agent_chat", "gemini", "remix", "bluejay",
             "kefir", "soba", "looks", "mft", "my_fits", "outfit", "magic", "udon",

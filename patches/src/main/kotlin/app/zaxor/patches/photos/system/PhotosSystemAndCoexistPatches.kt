@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.photos.feed.wirePhotosOptionalBooleanSupplier
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_SYSTEM
@@ -213,6 +214,7 @@ val photosDeviceProfileSpoofPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
+        wirePhotosOptionalBooleanSupplier("debug.photos.avoid_bitmap_recompress", "AVOID_RECOMPRESS_SUPPLIER")
 
         // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
         //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).
@@ -392,20 +394,50 @@ val photosDeviceProfileSpoofPatch = patch(
 // ---------------------------------------------------------------------------
 // 2. Unified GmsCore / MicroG-RE Support (+ Built-in Account Persistence Fix)
 // ---------------------------------------------------------------------------
+private val photosMicrogVariantOption = stringOption(
+    key = "microgVariant",
+    default = "microg_re",
+    values = mapOf(
+        "MicroG-RE / ReVanced GmsCore (Non-Root — Recommended)" to "microg_re",
+        "Morphe GmsCore (app.morphe.android.gms)" to "morphe_gms",
+        "Original MicroG ROM (Signature-Spoofing ROMs)" to "original_microg",
+    ),
+    title = "MicroG runtime variant",
+    description = "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+    required = true,
+) { it in setOf("microg_re", "morphe_gms", "original_microg") }
+
 @Suppress("unused")
 val photosGmsCoreSupportPatch = patch(
     name = "GmsCore / MicroG-RE support",
-    description = "[Opt-In] • Routes Google Play Services bindings, permissions, push actions & signature checks through MicroG-RE for non-root installs and preserves active MicroG account across cold restarts",
-    default = false,
+    description = "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_SYSTEM)
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
+    photosMicrogVariantOption()
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.GMSCORE_SUPPORT)
         markPhotosFeatureApplied(PhotosFeatureId.FIX_SELECTED_ACCOUNT)
+
+        val variant = photosMicrogVariantOption.value ?: "microg_re"
+        val originalRomMode = variant == "original_microg"
+        val routeTable = if (originalRomMode) {
+            null
+        } else {
+            val vendor = if (variant == "morphe_gms") {
+                MicroGRouteTable.MORPHE_VENDOR_NAMESPACE
+            } else {
+                MicroGRouteTable.VENDOR_NAMESPACE
+            }
+            MicroGRouteTable(vendor)
+        }
+        currentPhotosState().microgRouteTable = routeTable
+        applyPhotosDefault("photos_microg_pkg", routeTable?.gmsPackage ?: "com.google.android.gms")
+        PhotosPatchKernel.ensurePhotosGoogleCertificatesDynamiteGuarded()
 
         // 2a. Preserve active MicroG account across cold restarts (AccountValidityMonitor + FrictionlessEligibility)
         var monitorHooked = false
@@ -485,37 +517,50 @@ val photosGmsCoreSupportPatch = patch(
             throw PatchException("Photos: AccountValidityMonitor and FrictionlessEligibility hooks not found.")
         }
 
-        // 2b. MicroG-RE manifest permissions, queries & spoof metadata
+        // 2b. MicroG-RE / Morphe GmsCore manifest permissions, queries & spoof metadata
         document("AndroidManifest.xml").use { manifest ->
             val root = manifest.documentElement
             val app = manifest.allElements("application").single()
 
-            for (el in manifest.allElements("*")) {
-                val attrs = when (el.tagName) {
-                    "permission", "uses-permission" -> listOf("android:name")
-                    else -> listOf("android:permission", "android:readPermission", "android:writePermission")
-                }
-                for (attr in attrs) {
-                    val cur = el.getAttribute(attr)
-                    if (el.tagName == "receiver" && attr == "android:permission" &&
-                        cur == "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST"
-                    ) {
-                        el.removeAttribute(attr)
-                        continue
+            if (routeTable != null) {
+                for (el in manifest.allElements("*")) {
+                    val attrs = when (el.tagName) {
+                        "permission", "uses-permission", "uses-permission-sdk-23" -> listOf("android:name")
+                        else -> listOf("android:permission", "android:readPermission", "android:writePermission")
                     }
-                    val routed = MicroGRouteTable.PERMISSION_MAP[cur] ?: continue
-                    el.setAttribute(attr, routed)
+                    for (attr in attrs) {
+                        val cur = el.getAttribute(attr)
+                        if (el.tagName == "receiver" && attr == "android:permission" &&
+                            cur == "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST"
+                        ) {
+                            el.removeAttribute(attr)
+                            continue
+                        }
+                        val routed = routeTable.permissionMap[cur] ?: continue
+                        el.setAttribute(attr, routed)
+                    }
                 }
-            }
-            for (act in manifest.allElements("action")) {
-                val routed = MicroGRouteTable.ACTION_MAP[act.getAttribute("android:name")] ?: continue
-                act.setAttribute("android:name", routed)
+                for (act in manifest.allElements("action")) {
+                    val routed = routeTable.actionMap[act.getAttribute("android:name")] ?: continue
+                    act.setAttribute("android:name", routed)
+                }
             }
 
             val queries = manifest.allElements("queries").firstOrNull { it.parentNode == root }
                 ?: manifest.createElement("queries").also { root.insertBefore(it, root.firstChild) }
-            queries.appendChild(manifest.photosEl("package", "android:name" to MicroGRouteTable.GMS_PACKAGE))
-            queries.appendChild(manifest.photosEl("package", "android:name" to MicroGRouteTable.MORPHE_GMS_PACKAGE))
+            val existingQueries = queries.directChildren("package")
+                .map { it.getAttribute("android:name") }
+                .toMutableSet()
+            val queryTargets = if (originalRomMode) {
+                listOf("com.google.android.gms")
+            } else {
+                listOf(MicroGRouteTable.GMS_PACKAGE, MicroGRouteTable.MORPHE_GMS_PACKAGE)
+            }
+            for (pkg in queryTargets) {
+                if (existingQueries.add(pkg)) {
+                    queries.appendChild(manifest.photosEl("package", "android:name" to pkg))
+                }
+            }
 
             fun upsertMeta(key: String, value: String) {
                 val existing = manifest.allElements("meta-data").firstOrNull { it.getAttribute("android:name") == key }
@@ -525,10 +570,14 @@ val photosGmsCoreSupportPatch = patch(
                     app.appendChild(manifest.photosEl("meta-data", "android:name" to key, "android:value" to value))
                 }
             }
-            upsertMeta("${MicroGRouteTable.GMS_PACKAGE}.SPOOFED_PACKAGE_NAME", PACKAGE_NAME)
-            upsertMeta("${MicroGRouteTable.GMS_PACKAGE}.SPOOFED_PACKAGE_SIGNATURE", GOOGLE_PHOTOS_LEGACY_SHA1)
-            upsertMeta("${MicroGRouteTable.VENDOR_NAMESPACE}.MICROG_PACKAGE_NAME", MicroGRouteTable.GMS_PACKAGE)
-            upsertMeta("${MicroGRouteTable.GMS_PACKAGE}.MICROG_PACKAGE_NAME", MicroGRouteTable.GMS_PACKAGE)
+            if (routeTable != null) {
+                upsertMeta("${routeTable.gmsPackage}.SPOOFED_PACKAGE_NAME", PACKAGE_NAME)
+                upsertMeta("${routeTable.gmsPackage}.SPOOFED_PACKAGE_SIGNATURE", GOOGLE_PHOTOS_LEGACY_SHA1)
+                upsertMeta("${routeTable.vendorNamespace}.MICROG_PACKAGE_NAME", routeTable.gmsPackage)
+                upsertMeta("${routeTable.gmsPackage}.MICROG_PACKAGE_NAME", routeTable.gmsPackage)
+            } else {
+                upsertMeta("org.microg.gms.SPOOF_SIGNATURE", "true")
+            }
         }
 
         val index = photosMethodsUsing(setOf("Unable to obtain package certificate history.", "com.google.android.gms.version"))
@@ -723,7 +772,8 @@ val photosGmsCoreSupportPatch = patch(
     }
 
     finalize {
-        val rewritten = PhotosPatchKernel.rewriteDexStringLiterals(mapper = MicroGRouteTable::mapDexString)
+        val routeTable = currentPhotosState().microgRouteTable ?: return@finalize
+        val rewritten = PhotosPatchKernel.rewriteDexStringLiterals(mapper = routeTable::mapDexString)
         if (rewritten < 30) {
             throw PatchException("Photos: MicroG-RE DEX router rewrote only $rewritten literals (expected >= 30).")
         }
@@ -744,12 +794,12 @@ private val photosClonePackageOption = stringOption(
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
     name = "Install beside stock Photos (Clone)",
-    description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install",
+    description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
+    dependsOn(photosSettingsMenuPatch, photosGmsCoreSupportPatch)
     extendWith(EXTENSION_FILE)
     photosClonePackageOption()
 
