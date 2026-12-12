@@ -13,6 +13,9 @@ package app.zaxor.extension.locket;
 
 import android.animation.ValueAnimator;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -206,7 +209,89 @@ public final class LocketNative223ConfigBridge {
                 return MAX_FRIENDS_PATTERN.matcher(stockValue).replaceAll("$1999");
             }
         }
+        if ("android_v2_camera_config".equals(key)) {
+            boolean hq = gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA);
+            boolean silent = gate.isActive(LocketPatchFeature.FORCE_SILENT_SHUTTER);
+            if (hq || silent) {
+                return patchCameraV2Config(stockValue, hq, silent);
+            }
+        }
         return stockValue;
+    }
+
+    private static String patchCameraV2Config(String stockValue, boolean hq, boolean silent) {
+        try {
+            JSONObject root = (stockValue != null && !stockValue.trim().isEmpty())
+                    ? new JSONObject(stockValue)
+                    : new JSONObject();
+            JSONObject defaultCfg = root.optJSONObject("default");
+            if (defaultCfg != null) {
+                applyCameraV2NodeUpgrade(defaultCfg, hq, silent);
+            } else {
+                applyCameraV2NodeUpgrade(root, hq, silent);
+            }
+            JSONArray overrides = root.optJSONArray("overrides");
+            if (overrides != null) {
+                for (int i = 0; i < overrides.length(); i++) {
+                    JSONObject entry = overrides.optJSONObject(i);
+                    if (entry != null) {
+                        JSONObject cfg = entry.optJSONObject("config");
+                        if (cfg != null) {
+                            applyCameraV2NodeUpgrade(cfg, hq, silent);
+                        }
+                    }
+                }
+            }
+            return root.toString();
+        } catch (Throwable ignored) {
+            return stockValue;
+        }
+    }
+
+    private static void applyCameraV2NodeUpgrade(JSONObject node, boolean hq, boolean silent) {
+        if (node == null) {
+            return;
+        }
+        if (hq) {
+            JSONObject photo = node.optJSONObject("photo");
+            if (photo == null) {
+                photo = new JSONObject();
+                try {
+                    node.put("photo", photo);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                photo.put("resolution", "FHD_16_9");
+                photo.put("quality_prioritization", "QUALITY");
+            } catch (Throwable ignored) {
+            }
+
+            JSONObject video = node.optJSONObject("video");
+            if (video == null) {
+                video = new JSONObject();
+                try {
+                    node.put("video", video);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                video.put("resolution", "HD_16_9");
+                if (video.optInt("bitrate_kbps", 0) < 6000) {
+                    video.put("bitrate_kbps", 6000);
+                }
+                if (video.optInt("output_size", 0) < 1080) {
+                    video.put("output_size", 1080);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (silent) {
+            try {
+                node.put("shutter_sound", "OFF");
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public static Map<String, String> getObservedValues() {

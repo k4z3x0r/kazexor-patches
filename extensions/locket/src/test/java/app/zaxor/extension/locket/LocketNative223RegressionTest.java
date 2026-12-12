@@ -134,4 +134,25 @@ public class LocketNative223RegressionTest {
             LocketNative223ConfigBridge.resetLocalGoldBadgeForTest();
         }
     }
+
+    @Test
+    public void cameraV2ConfigUpgradesResolutionQualityBitrateAndSilentShutter() {
+        String stock = "{\"photo\":{\"resolution\":\"VGA_4_3\",\"quality_prioritization\":\"SPEED\"},"
+                + "\"video\":{\"resolution\":\"VGA_16_9\",\"bitrate_kbps\":1500,\"output_size\":480},"
+                + "\"shutter_sound\":\"ON\","
+                + "\"overrides\":[{\"label\":\"low_end\",\"config\":{\"photo\":{\"resolution\":\"VGA_16_9\"},\"shutter_sound\":\"REGIONAL\"}}]}";
+        String patched = LocketNative223ConfigBridge.resolveOverrideWithGate(
+                "android_v2_camera_config",
+                stock,
+                feature -> feature == LocketPatchFeature.HIGH_QUALITY_MEDIA || feature == LocketPatchFeature.FORCE_SILENT_SHUTTER
+        );
+        assertTrue(patched.contains("\"FHD_16_9\""));
+        assertTrue(patched.contains("\"QUALITY\""));
+        assertTrue(patched.contains("\"HD_16_9\""));
+        assertTrue(patched.contains("6000"));
+        assertTrue(patched.contains("1080"));
+        assertTrue(patched.contains("\"OFF\""));
+        assertTrue(!patched.contains("\"VGA_4_3\""));
+        assertTrue(!patched.contains("\"REGIONAL\""));
+    }
 }
