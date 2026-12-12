@@ -1,3 +1,13 @@
+## [1.115.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.1-dev.1...v1.115.1-dev.2) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **locket:** align isOptionModified with Native 2.2.3+ 10s cap and outline API 30 display lookup ([114a0db](https://github.com/k4z3x0r/kazexor-patches/commit/114a0db7beb45ace058cff942033857793224555))
+* **maps:** sync MapsI18n with AuroraConfig 248-locale picker and refresh live state on Quick Sheet Master Pause ([36820b0](https://github.com/k4z3x0r/kazexor-patches/commit/36820b0d2f1d587cac8662087b79f516906f6bef))
+* **netflix:** track FLAG_KEEP_SCREEN_ON ownership to preserve stock playback awake state and sync preferredRefreshRate ([f7b714e](https://github.com/k4z3x0r/kazexor-patches/commit/f7b714ed8349069e5ae9f37e964502e0db3f5c5e))
+* **photos:** clear owned 120Hz display mode on live toggle OFF/Master Pause and outline API 30 display lookup ([807cde2](https://github.com/k4z3x0r/kazexor-patches/commit/807cde216963d5dee16753c04c97706cd0b5f91a))
+* **zalo:** preserve stock false in PopoverConfig slide-to-select hook ([#102](https://github.com/k4z3x0r/kazexor-patches/issues/102)) ([4a0502e](https://github.com/k4z3x0r/kazexor-patches/commit/4a0502e379bed9f12260fb7294fddc830cdecfc1))
+
 ## [1.115.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.0...v1.115.1-dev.1) (2026-12-12)
 
 ### 🔧 Improvements
