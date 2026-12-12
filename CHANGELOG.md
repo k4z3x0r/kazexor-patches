@@ -1,3 +1,23 @@
+## [1.115.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.0...v1.115.1-dev.1) (2026-12-12)
+
+### 🔧 Improvements
+
+* **netflix:** avoid rebuilding Aurora Hero dashboard on search keystrokes and filter taps ([d2b7841](https://github.com/k4z3x0r/kazexor-patches/commit/d2b78413cb133cb68e68b7c4d819171782c7858c))
+
+### 🐛 Bug Fixes
+
+* **locket:** live-gate 2.2.3 GoldAccess.d, hook leaf RemoteViews pre-wrap, clamp video & feature_gates ([b7dee2f](https://github.com/k4z3x0r/kazexor-patches/commit/b7dee2fca3238c5c80fc91d7cdf36bd3ccd8cd64))
+* **locket:** restore dual-arch 1.247.3/2.2.3 entrypoints and align 10s video duration UI clamp ([86dba65](https://github.com/k4z3x0r/kazexor-patches/commit/86dba65054d6f33fcd1468f295aa57140d3fdfcc))
+* **locket:** stop GoldAccess.equals StateFlow corruption, fix 2.2.3 widget hook/IDs & nested video RC schema ([#83](https://github.com/k4z3x0r/kazexor-patches/issues/83)) ([68bdbe5](https://github.com/k4z3x0r/kazexor-patches/commit/68bdbe56deaaeb687f4defe2f3cfee3b569acfea))
+* **maps:** enforce 120Hz lock/clear, fix zaxor-maps://settings target & fallback SOS location ([ce66ebb](https://github.com/k4z3x0r/kazexor-patches/commit/ce66ebb33d44cbceb46b1c1c43dac5fab7da415e))
+* **maps:** hook secondary gRPC header keys, restore AD_ID strip, fix DPI baseline & Hub gating ([37cd561](https://github.com/k4z3x0r/kazexor-patches/commit/37cd5618e9e76eaf16425658ef42957fba01327f))
+* **maps:** resolve live GPS in SOS/Compass, unify 4-mode M3 theme, wire runtime engines & stop idle GPS polling ([#84](https://github.com/k4z3x0r/kazexor-patches/issues/84), [#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)) ([8465736](https://github.com/k4z3x0r/kazexor-patches/commit/8465736e6e0c744d8fee31a76a2e6ab8ba59634d))
+* **netflix:** live-refresh Hero counter on pause/toggle, fix non-VI Aurora locale leak & RTL Quick Action margins ([0b45786](https://github.com/k4z3x0r/kazexor-patches/commit/0b45786e192be1c557d7402d15b89fc78774fef4))
+* **photos:** gate Viewer Quick Studio for Swipe Gestures and expose Ultra HDR SDR toggle ([caa7907](https://github.com/k4z3x0r/kazexor-patches/commit/caa79079785bb3fe09a2bafcd0a9b484beb32ad3))
+* **zalo:** disable PopoverView slide-to-select when expanded chat menu scrolls ([#102](https://github.com/k4z3x0r/kazexor-patches/issues/102)) ([f173883](https://github.com/k4z3x0r/kazexor-patches/commit/f1738830d2aac94310d32c9d68b518ef2739ee94))
+* **zalo:** guard API 28+ Typeface weight=0 crash, fix hidden switch Hero count & live filter chip race ([6cc788a](https://github.com/k4z3x0r/kazexor-patches/commit/6cc788ac1b7147ed9f116ed0d5755818a3dc386b))
+* **zalo:** sync Hero counter live with SettingsSearch without collapsing during search filter ([4f93162](https://github.com/k4z3x0r/kazexor-patches/commit/4f93162be58e307019f19b1415348f36e9fedac5))
+
 ## [1.115.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.114.0...v1.115.0) (2026-12-12)
 
 ### ✨ New Features
