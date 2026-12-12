@@ -1,3 +1,9 @@
+## [1.118.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0...v1.118.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **locket:** scope 2.2.3 X0R hub pill to Settings dialog and add floating toggle (refs [#116](https://github.com/k4z3x0r/kazexor-patches/issues/116)) ([04b4993](https://github.com/k4z3x0r/kazexor-patches/commit/04b4993a713a2d4edda77273ec2085b227761191))
+
 ## [1.118.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0...v1.118.1-dev.1) (2026-12-12)
 
 ### 🐛 Bug Fixes
