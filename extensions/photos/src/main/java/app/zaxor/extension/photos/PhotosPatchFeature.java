@@ -491,7 +491,7 @@ public enum PhotosPatchFeature {
             "Định tuyến dịch vụ Google Play và đăng nhập qua MicroG-RE cho máy không root.",
             "Routes Play Services calls to standard system Google Play Services (requires root/matching signature).",
             "Dùng trực tiếp Google Play Services mặc định của hệ thống thay vì định tuyến sang MicroG-RE.",
-            false,
+            true,
             Section.SYSTEM_COEXIST,
             false
     ),

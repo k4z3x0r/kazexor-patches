@@ -64,9 +64,12 @@ public final class MapsViewDeclutterAndZoomEngine {
         } else {
             removeZoomOverlay(activity);
         }
-        if (ZaxorMapsPrefs.declutterUiPatched()
+        boolean declutterNeeded = (ZaxorMapsPrefs.declutterUiPatched()
                 && (ZaxorMapsPrefs.HIDE_ADS_CLUTTER || ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS
-                        || ZaxorMapsPrefs.TRIM_ACCOUNT_MENU || MapsMapUiTweaks.shouldDisableSurveys())) {
+                        || ZaxorMapsPrefs.TRIM_ACCOUNT_MENU))
+                || MapsMapUiTweaks.shouldDisableSurveys()
+                || MapsUpdateGuard.shouldBlockUpdates();
+        if (declutterNeeded) {
             installLayoutDeclutter(activity);
             runDeclutterPass(activity);
         }
@@ -115,7 +118,11 @@ public final class MapsViewDeclutterAndZoomEngine {
      */
     public static int runDeclutterPass(Activity activity) {
         if (activity == null || ZaxorMapsPrefs.isMasterPaused()) return 0;
-        if (!ZaxorMapsPrefs.declutterUiPatched()) return 0;
+        if (!ZaxorMapsPrefs.declutterUiPatched()
+                && !ZaxorMapsPrefs.disableSurveysPatched()
+                && !ZaxorMapsPrefs.updateBypassPatched()) {
+            return 0;
+        }
         View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
         if (decor == null) return 0;
         int hidden = scanAndDeclutter(decor, 0);
@@ -156,14 +163,14 @@ public final class MapsViewDeclutterAndZoomEngine {
 
     static boolean shouldHideSemanticText(String lower) {
         if (lower == null || lower.isEmpty()) return false;
-        if (ZaxorMapsPrefs.HIDE_ADS_CLUTTER) {
+        if (ZaxorMapsPrefs.declutterUiPatched() && ZaxorMapsPrefs.HIDE_ADS_CLUTTER) {
             if ("sponsored".equals(lower) || "ad".equals(lower) || "quảng cáo".equals(lower)
                     || "được tài trợ".equals(lower) || lower.contains("ask maps")
                     || lower.contains("try ask maps")) {
                 return true;
             }
         }
-        if (ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS) {
+        if (ZaxorMapsPrefs.declutterUiPatched() && ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS) {
             if (lower.equals("sign in") || lower.equals("đăng nhập")
                     || lower.contains("sign in to google")
                     || lower.contains("đăng nhập vào google")
@@ -172,7 +179,7 @@ public final class MapsViewDeclutterAndZoomEngine {
                 return true;
             }
         }
-        if (ZaxorMapsPrefs.TRIM_ACCOUNT_MENU) {
+        if (ZaxorMapsPrefs.declutterUiPatched() && ZaxorMapsPrefs.TRIM_ACCOUNT_MENU) {
             if (lower.contains("manage your google account")
                     || lower.contains("quản lý tài khoản google")
                     || lower.contains("your data in maps")
@@ -186,6 +193,14 @@ public final class MapsViewDeclutterAndZoomEngine {
                     || lower.contains("shake to send feedback")
                     || lower.contains("đánh giá chuyến đi")
                     || lower.contains("lắc để gửi phản hồi")) {
+                return true;
+            }
+        }
+        if (MapsUpdateGuard.shouldBlockUpdates()) {
+            if (lower.contains("update google maps")
+                    || lower.contains("new version of google maps")
+                    || lower.contains("cập nhật google maps")
+                    || lower.contains("phiên bản mới của maps")) {
                 return true;
             }
         }

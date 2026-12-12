@@ -62,7 +62,7 @@ internal object MapsConstants {
             AppTarget(
                 version = MAPS_LATEST_VERSION,
                 versionCodes = SupportedAbi.entries.associateWith { MAPS_LATEST_VERSION_CODE },
-                minSdk = 32,
+                minSdk = 29,
             ),
             AppTarget(
                 version = null,

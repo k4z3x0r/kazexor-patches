@@ -184,16 +184,90 @@ public final class MapsX0RRuntime {
         return MapsPictureInPicture.autoEnter(true);
     }
 
+    /** Bridges Activity.onNewIntent(Intent) on MapsActivity before Maps consumes warm deep links. */
+    public static void interceptNewIntent(Activity activity, Intent intent) {
+        if (activity == null || intent == null) return;
+        try {
+            ZaxorMapsPrefs.refresh(activity);
+            if (!(activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity)) {
+                MapsExternalLinks.rewriteNewIntent(activity, intent);
+                MapsShortLinkExpander.maybeExpandNewIntent(activity, intent);
+                if (AuroraHubRecovery.consumeOpenHubTrigger(intent, DEEP_LINK_SCHEME, DEEP_LINK_HOST)) {
+                    if (!MapsAppLock.isLockedOrUnauthenticated(activity)) {
+                        openSettingsHub(activity);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+    }
+
     /** Bridges Activity.onBackPressed() for Double-Back-to-Exit on MapsActivity. */
     public static boolean shouldConsumeBackPress(Activity activity) {
         if (activity == null) return false;
         return MapsDoubleBackExit.shouldBlockExit(activity);
     }
 
-    /** Bridges LocationManager.getLastKnownLocation(String) for Virtual GPS Shield. */
+    /** Bridges LocationManager.getLastKnownLocation(String) for Virtual GPS Shield & Provider Switcher. */
     public static Location interceptLastKnownLocation(LocationManager lm, String provider) {
         String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
         return MapsVirtualLocation.getLastKnownLocation(lm, resolved);
+    }
+
+    /** Bridges LocationManager.requestLocationUpdates(String, long, float, LocationListener). */
+    public static void interceptRequestLocationUpdates(
+            LocationManager lm, String provider, long minTimeMs, float minDistanceM,
+            android.location.LocationListener listener) {
+        if (lm == null || listener == null) return;
+        String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
+        android.location.LocationListener effective = MapsVirtualLocation.wrapListener(listener);
+        try {
+            lm.requestLocationUpdates(resolved, minTimeMs, minDistanceM, effective);
+        } catch (IllegalArgumentException | SecurityException fallbackErr) {
+            if (provider != null && !provider.equals(resolved)) {
+                lm.requestLocationUpdates(provider, minTimeMs, minDistanceM, effective);
+            } else {
+                throw fallbackErr;
+            }
+        }
+    }
+
+    /** Bridges LocationManager.requestLocationUpdates(String, long, float, LocationListener, Looper). */
+    public static void interceptRequestLocationUpdatesLooper(
+            LocationManager lm, String provider, long minTimeMs, float minDistanceM,
+            android.location.LocationListener listener, android.os.Looper looper) {
+        if (lm == null || listener == null) return;
+        String resolved = MapsDeepPrivacyAndLocationEngine.resolveLocationProvider(provider);
+        android.location.LocationListener effective = MapsVirtualLocation.wrapListener(listener);
+        try {
+            lm.requestLocationUpdates(resolved, minTimeMs, minDistanceM, effective, looper);
+        } catch (IllegalArgumentException | SecurityException fallbackErr) {
+            if (provider != null && !provider.equals(resolved)) {
+                lm.requestLocationUpdates(provider, minTimeMs, minDistanceM, effective, looper);
+            } else {
+                throw fallbackErr;
+            }
+        }
+    }
+
+    /** Bridges LocationManager.removeUpdates(LocationListener) so wrapped listeners detach cleanly. */
+    public static void interceptRemoveUpdates(LocationManager lm, android.location.LocationListener listener) {
+        if (lm == null || listener == null) return;
+        android.location.LocationListener target = MapsVirtualLocation.unwrapListener(listener);
+        lm.removeUpdates(target);
+        if (target != listener) {
+            try {
+                lm.removeUpdates(listener);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    /** Bridges LocationManager.isProviderEnabled(String) for Hardware GPS-Only / Network-Only mode. */
+    public static boolean interceptIsProviderEnabled(LocationManager lm, String provider) {
+        if (lm == null || provider == null) return false;
+        if (!MapsDeepPrivacyAndLocationEngine.isProviderAllowed(provider)) {
+            return false;
+        }
+        return lm.isProviderEnabled(provider);
     }
 
     /** Bridges Intent.putExtra(String, CharSequence/String) to sanitize shared Maps URLs. */
@@ -248,6 +322,17 @@ public final class MapsX0RRuntime {
     public static Intent interceptIntentPutExtraString(Intent intent, String key, String value) {
         if (intent == null) return null;
         return intent.putExtra(key, interceptSharedText(key, value));
+    }
+
+    /** Bridges Intent.putExtra(String, CharSequence) to sanitize shared Maps URLs safely. */
+    public static Intent interceptIntentPutExtraCharSequence(Intent intent, String key, CharSequence value) {
+        if (intent == null) return null;
+        if (value == null || !Intent.EXTRA_TEXT.equals(key)) {
+            return intent.putExtra(key, value);
+        }
+        String raw = value.toString();
+        String cleaned = interceptSharedText(key, raw);
+        return raw.equals(cleaned) ? intent.putExtra(key, value) : intent.putExtra(key, (CharSequence) cleaned);
     }
 
     /** Bridges PackageManager.getInstallerPackageName(String) for Play Store installer spoof. */
@@ -578,6 +663,7 @@ public final class MapsX0RRuntime {
                 if (!(activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity)) {
                     MapsMapUiTweaks.applyToActivity(activity);
                     MapsExternalLinks.rewriteActivityIntent(activity);
+                    MapsShortLinkExpander.maybeExpandActivityIntent(activity);
                     MapsDoubleBackExit.syncPredictiveBack(activity);
                 }
                 handleDeepLinkIfPresent(activity);
@@ -595,6 +681,7 @@ public final class MapsX0RRuntime {
                 MapsPrivacyShield.onResume(activity);
                 if (activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
                 MapsExternalLinks.rewriteActivityIntent(activity);
+                MapsShortLinkExpander.maybeExpandActivityIntent(activity);
                 handleDeepLinkIfPresent(activity);
                 MapsMapUiTweaks.applyToActivity(activity);
                 if (ZaxorMapsPrefs.ttsEnhancePatched()) {

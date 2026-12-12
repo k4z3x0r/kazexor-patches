@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.maps.settings.mapsAuroraHubSuitePatch
 import app.zaxor.patches.maps.shared.MapsConstants.CATEGORY_COCKPIT
@@ -692,6 +693,13 @@ val mapsCleanShareLinksExpanderPatch = patch(
                     returnType = "Landroid/content/Intent;",
                     staticBridge = "$RUNTIME_CLASS->interceptIntentPutExtraString(Landroid/content/Intent;Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
                 ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Intent;",
+                    methodName = "putExtra",
+                    parameterTypes = listOf("Ljava/lang/String;", "Ljava/lang/CharSequence;"),
+                    returnType = "Landroid/content/Intent;",
+                    staticBridge = "$RUNTIME_CLASS->interceptIntentPutExtraCharSequence(Landroid/content/Intent;Ljava/lang/String;Ljava/lang/CharSequence;)Landroid/content/Intent;",
+                ),
             ),
         )
         document("AndroidManifest.xml").use { doc ->
@@ -769,17 +777,7 @@ val mapsVirtualGpsShieldSuitePatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
-        MapsPatchKernel.redirectVirtualCalls(
-            listOf(
-                VirtualCallRedirect(
-                    ownerClass = "Landroid/location/LocationManager;",
-                    methodName = "getLastKnownLocation",
-                    parameterTypes = listOf("Ljava/lang/String;"),
-                    returnType = "Landroid/location/Location;",
-                    staticBridge = "$RUNTIME_CLASS->interceptLastKnownLocation(Landroid/location/LocationManager;Ljava/lang/String;)Landroid/location/Location;",
-                ),
-            ),
-        )
+        MapsPatchKernel.ensureMapsLocationManagerHooked()
         markMapsPatched("virtualLocationPatched")
     }
 }
@@ -1011,11 +1009,21 @@ val mapsAnyCarHostAndEvTelemetryPatch = patch(
                     }
                 }
                 if (!hasCarApp) {
+                    val autoDesc = resourceFile("res/xml/zaxor_automotive_app_desc.xml")
+                    autoDesc.parentFile?.mkdirs()
+                    autoDesc.writeText(
+                        """
+                        <?xml version="1.0" encoding="utf-8"?>
+                        <automotiveApp>
+                            <uses name="navigation" />
+                        </automotiveApp>
+                        """.trimIndent() + "\n",
+                    )
                     app.appendChild(
                         manifest.mapsEl(
                             "meta-data",
                             "android:name" to "com.google.android.gms.car.application",
-                            "android:resource" to "@xml/automotive_app_desc",
+                            "android:resource" to "@xml/zaxor_automotive_app_desc",
                         ),
                     )
                 }
@@ -1073,6 +1081,7 @@ val mapsLocationProviderSwitcherPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
+        MapsPatchKernel.ensureMapsLocationManagerHooked()
         markMapsPatched("locationProviderPatched")
     }
 }
