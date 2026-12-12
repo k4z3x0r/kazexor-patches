@@ -172,7 +172,7 @@ public final class InboxFilter {
     private static volatile boolean pinStoreLookupFailed;
 
     public static boolean isEnabled(Context context) {
-        return ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_CHIPS, true);
+        return ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_CHIPS, false);
     }
 
     public static boolean isShowCountsEnabled(Context context) {

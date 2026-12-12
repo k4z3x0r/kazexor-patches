@@ -53,8 +53,8 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
     static final float LIFT_TAU_MS = 60f;
     static final float GROW_DP = 5f;
     static final float COMPACT_PAD_X_DP = 6f;
-    static final float COMPACT_PAD_Y_DP = 7f;
-    static final float MAX_COMPACT_DROP_WIDTH_DP = 56f;
+    static final float COMPACT_PAD_Y_DP = 5f;
+    static final float MAX_COMPACT_DROP_WIDTH_DP = 52f;
     static final float MAX_PAD_Y_RATIO = 0.14f;
     static final float SELECTED_ICON_SCALE = 1.15f;
     static final int UNREAD_COLOR = 0xFFFF3B47;

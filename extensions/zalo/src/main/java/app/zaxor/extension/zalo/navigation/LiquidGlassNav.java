@@ -85,7 +85,7 @@ public final class LiquidGlassNav {
     /** Wider floating dock width fraction for opt-in Full-Bleed iOS 26 Floating Glass mode. */
     static final float DOCK_WIDTH_FRACTION_FULL_BLEED = 0.84f;
     /** Below maintab_tip_container's 8dp, so tips and showcases still draw over the pill. */
-    private static final int LIGHT_ELEVATION_DP = 4;
+    private static final int LIGHT_ELEVATION_DP = 5;
     /** Z-lift for floating full-bleed top ActionBar & bottom dock (still below 8dp tip container). */
     private static final float FULL_BLEED_Z_DP = 5f;
     /**
@@ -107,7 +107,7 @@ public final class LiquidGlassNav {
     static final String TAG_BLUE_DOCK = "zaxor_blue_dock";
     static final String TAG_HEADER_AVATAR = "zaxor_header_avatar";
     static final String TAG_DOCK_X0R_BTN = "zaxor_dock_x0r_btn";
-    static final int LIGHT_GLASS_BASE_COLOR = 0xFFF4F7FC;
+    static final int LIGHT_GLASS_BASE_COLOR = 0xFFF2F7FF;
     static final int DARK_GLASS_BASE_COLOR = 0xFF172030;
     static final int LIGHT_HEADER_INK = 0xFF0E1B30;
     static final int LIGHT_HEADER_HINT = 0xFF4A607D;
@@ -207,11 +207,11 @@ public final class LiquidGlassNav {
 
     /**
      * Pure crystal-clear blur radius (dp) for the floating bottom navigation dock so scrolling
-     * avatars and messages stay recognizably crisp and luminous beneath the glass instead of turning muddy.
+     * avatars and messages stay recognizably crisp and refractive beneath the glass like real crystal.
      */
     public static float resolveDockBlurDp(int configuredBlurDp) {
         if (configuredBlurDp <= 0) return 0f;
-        return Math.min(2.4f, configuredBlurDp * 0.28f);
+        return Math.min(1.8f, configuredBlurDp * 0.20f);
     }
 
     /**
@@ -234,7 +234,7 @@ public final class LiquidGlassNav {
 
     /**
      * Pure crystal-clear tint ARGB for the floating bottom navigation dock: ultra-transparent smoked
-     * obsidian crystal on dark/AMOLED (~8.6% alpha) and crystal-clear ice glass on light (~13.7% alpha).
+     * obsidian crystal on dark/AMOLED (~8% alpha) and crystal-clear see-through glass on light (~10–16% alpha).
      */
     public static int resolveDockTintArgb(boolean dark, int configuredAlpha) {
         int clamped = Math.max(0, Math.min(255, configuredAlpha));
@@ -242,7 +242,7 @@ public final class LiquidGlassNav {
             int alpha = Math.max(0x0C, Math.min(0x20, Math.round(clamped * 0.30f)));
             return (alpha << 24) | 0x00090D14;
         }
-        int alpha = Math.max(0x16, Math.min(0x34, Math.round(clamped * 0.36f)));
+        int alpha = Math.max(0x14, Math.min(0x2A, Math.round(clamped * 0.26f)));
         return (alpha << 24) | 0x00FFFFFF;
     }
 
@@ -386,8 +386,8 @@ public final class LiquidGlassNav {
                 lightEdgePaint.setShader(new LinearGradient(
                     bounds.left, bounds.top, bounds.right, bounds.bottom,
                     droplet
-                        ? new int[] { 0x3012243D, 0x1612243D, 0x3412243D }
-                        : new int[] { 0x3612243D, 0x1A12243D, 0x3A12243D },
+                        ? new int[] { 0x8C3B8BFF, 0x5664A8FF, 0x922979FF }
+                        : new int[] { 0x20184688, 0x10184688, 0x24184688 },
                     new float[] { 0f, 0.50f, 1f },
                     Shader.TileMode.CLAMP));
             } else {
@@ -396,11 +396,11 @@ public final class LiquidGlassNav {
 
             int[] rimColors = dark
                 ? (droplet
-                    ? new int[] { 0xE8FFFFFF, 0x5AD6EEFF, 0x20FFFFFF, 0x4CCCE4FF, 0xA6FFFFFF }
+                    ? new int[] { 0xE8FFFFFF, 0x6AD4ECFF, 0x24FFFFFF, 0x58B8DCFF, 0xB2FFFFFF }
                     : new int[] { 0xF2FFFFFF, 0x6AD4ECFF, 0x22FFFFFF, 0x52CBE4FF, 0xB8FFFFFF })
                 : (droplet
-                    ? new int[] { 0xF6FFFFFF, 0x7CE0F0FF, 0x3098B8DC, 0x6CE4F2FF, 0xDCFFFFFF }
-                    : new int[] { 0xFAFFFFFF, 0x84DDEEFF, 0x3496B6DA, 0x72E4F2FF, 0xE6FFFFFF });
+                    ? new int[] { 0xFAFFFFFF, 0x9AD8ECFF, 0x5674B4FF, 0x8CE0F2FF, 0xF0FFFFFF }
+                    : new int[] { 0xFCFFFFFF, 0x90DCEEFF, 0x2E8EB8E6, 0x80E0F0FF, 0xEEFFFFFF });
             outerStrokePaint.setShader(new LinearGradient(
                 bounds.left, bounds.top, bounds.right, bounds.bottom,
                 rimColors,
@@ -410,14 +410,14 @@ public final class LiquidGlassNav {
             innerStrokePaint.setShader(new LinearGradient(
                 bounds.left, bounds.top, bounds.left, bounds.bottom,
                 dark ? new int[] { 0x30FFFFFF, 0x05FFFFFF, 0x1CFFFFFF }
-                     : new int[] { 0x52FFFFFF, 0x0CFFFFFF, 0x24FFFFFF },
+                     : new int[] { 0x66FFFFFF, 0x10FFFFFF, 0x2EFFFFFF },
                 new float[] { 0f, 0.50f, 1f },
                 Shader.TileMode.CLAMP));
 
             if (!dark && droplet) {
                 dropletFillPaint.setShader(new LinearGradient(
                     bounds.left, bounds.top, bounds.right, bounds.bottom,
-                    new int[] { 0x160068FF, 0x0A007AFF, 0x120068FF },
+                    new int[] { 0x180070FF, 0x0A3898FF, 0x160068FF },
                     new float[] { 0f, 0.50f, 1f },
                     Shader.TileMode.CLAMP));
             } else {
@@ -822,24 +822,24 @@ public final class LiquidGlassNav {
         // Crystal-clear optical mist + refined sapphire edge bend (no neon smear, zero milky wash).
         view.setBlurRadius(dpf(view, resolveDockBlurDp(config.blurDp)));
         view.setLens(
-            dpf(view, 13.5f),
+            dpf(view, 15.5f),
             dpf(view, resolveDockRefractDp(config.refractDp)),
-            1.95f,
+            1.65f,
             resolveDockDispersion(config.dispersionValue())
         );
-        view.setSaturation(148f);
-        view.setSpecular(1.18f);
+        view.setSaturation(152f);
+        view.setSpecular(1.22f);
         int crystalGlass = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             ? resolveDockTintArgb(dark, config.tintAlpha(dark))
             : ((FLAT_TINT_ALPHA << 24) | (dark ? 0x0010141C : 0x00FFFFFF));
         int flatFallback = (FLAT_TINT_ALPHA << 24) | (dark ? 0x0010141C : 0x00FFFFFF);
-        view.setTints(crystalGlass, flatFallback, dark ? 0x7AFFFFFF : 0x3312243D);
+        view.setTints(crystalGlass, flatFallback, dark ? 0x7AFFFFFF : 0x24184688);
         view.setLensHairline(false);
         view.setForeground(createCrystalRimDrawable(dark, false));
         view.setElevation(dp(view, LIGHT_ELEVATION_DP));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            view.setOutlineAmbientShadowColor(dark ? 0x55000000 : 0x18102038);
-            view.setOutlineSpotShadowColor(dark ? 0x78000000 : 0x30102038);
+            view.setOutlineAmbientShadowColor(dark ? 0x55000000 : 0x160C2854);
+            view.setOutlineSpotShadowColor(dark ? 0x78000000 : 0x2C0C2854);
         }
     }
 

@@ -163,10 +163,10 @@ public class GlassConfigTest {
 
     @Test
     public void crystalDockOpticsPreserveClearSeeThroughBlurAndLowAlphaTint() {
-        // Default 8dp slider maps to silky-clear 2.24dp optical mist (<=2.4dp cap, 0 stays 0)
+        // Default 8dp slider maps to ultra-clear 1.60dp optical mist (<=1.8dp cap, 0 stays 0)
         assertEquals(0f, LiquidGlassNav.resolveDockBlurDp(0), 0.001f);
-        assertEquals(2.24f, LiquidGlassNav.resolveDockBlurDp(8), 0.01f);
-        assertEquals(2.4f, LiquidGlassNav.resolveDockBlurDp(16), 0.001f);
+        assertEquals(1.60f, LiquidGlassNav.resolveDockBlurDp(8), 0.01f);
+        assertEquals(1.8f, LiquidGlassNav.resolveDockBlurDp(16), 0.001f);
 
         // Edge refraction bends light gracefully along outer sapphire bevel without erasing text
         assertEquals(0f, LiquidGlassNav.resolveDockRefractDp(0), 0.001f);
@@ -185,11 +185,11 @@ public class GlassConfigTest {
             darkAlpha >= 0x0C && darkAlpha <= 0x20);
         assertEquals(0x00090D14, darkTint & 0x00FFFFFF);
 
-        // Light mode stays crystal-clear ice glass (alpha <= 0x34 = ~20%)
+        // Light mode stays ultra-clear see-through crystal glass (alpha <= 0x2A = ~16%)
         int lightTint = LiquidGlassNav.resolveDockTintArgb(false, 0x60);
         int lightAlpha = (lightTint >>> 24) & 0xFF;
-        assertTrue("Light dock tint must stay crystal-clear ice (<= 0x34), got " + lightAlpha,
-            lightAlpha >= 0x16 && lightAlpha <= 0x34);
+        assertTrue("Light dock tint must stay ultra-clear glass (<= 0x2A), got " + lightAlpha,
+            lightAlpha >= 0x14 && lightAlpha <= 0x2A);
         assertEquals(0x00FFFFFF, lightTint & 0x00FFFFFF);
     }
 

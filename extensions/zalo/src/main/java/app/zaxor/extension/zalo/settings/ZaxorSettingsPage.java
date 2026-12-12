@@ -2140,7 +2140,7 @@ public final class ZaxorSettingsPage {
             String chipNote = vietnamese
                 ? "Thanh tab kính lỏng nổi thay thế Ưu tiên/Khác: Tất cả · Tab màu tùy chỉnh · Ưu tiên · Khác · Chưa đọc · Nhóm · Người lạ · OA, bấm + thêm tab ngay & nhấn giữ sửa trực tiếp bên trên"
                 : "Floating Liquid Glass tab dock replacing Priority/Other: All · Custom colored tabs · Priority · Other · Unread · Groups · Strangers · OA, 1-tap + quick add & direct inline top editor";
-            boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true);
+            boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, false);
             boolean tagsOn = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, true);
             View[] chipChildren = new View[8];
             View chipRow = ZaloUi.toggleRow(chipGroup, context, chipLabel, "grid_view",
