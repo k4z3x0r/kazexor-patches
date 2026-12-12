@@ -228,10 +228,11 @@ class ZaloExtensionSyncTest {
         val videoPatch = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo/EnhanceVideoCallsPatch.kt").readText()
         assertTrue(
             videoPatch.contains("Lorg/webrtc/GlShader;") &&
-                videoPatch.contains("->rewriteFragmentShader(Ljava/lang/String;)Ljava/lang/String;") &&
+                videoPatch.contains("->rewriteFragmentShader(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;") &&
+                videoPatch.contains("->beginUseProgram(Ljava/lang/Object;)V") &&
                 videoPatch.contains("->onUseProgram(I)V") &&
-                videoPatch.contains("->onDeleteProgram(I)V"),
-            "EnhanceVideoCallsPatch must wire all three clean-room GlShader beauty hooks",
+                videoPatch.contains("->onReleaseShader(Ljava/lang/Object;)V"),
+            "EnhanceVideoCallsPatch must wire per-GlShader EGLContext-safe beauty hooks (#104/#105)",
         )
     }
 

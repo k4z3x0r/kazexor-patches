@@ -1765,6 +1765,7 @@ public final class ZaxorSettingsPage {
                 if (prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true) == checked) return;
                 prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, checked).apply();
                 liquidGlassChanged[0] = true;
+                ChatScreenGlass.refreshAll(context);
             });
             customizeItem[0] = addLiquidGlassCustomizeRow(glassGroup, context, darkMode, vietnamese, () -> {
                 View softRow = screenGlassChildren[1];

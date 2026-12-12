@@ -202,4 +202,27 @@ public class CallRecordingIndexTest {
         assertFalse(item.group);
         assertTrue("Parsed call timestamp should supersede fallback dateAddedMs", item.effectiveTimestampMs() > 1000L);
     }
+
+    @Test
+    public void formatsNaturalChatTimelineDurationsAndDeterministicWaveform() {
+        assertEquals("0 phút 08 giây", RecordingLibrary.formatNaturalDuration(8_000L, true));
+        assertEquals("1 phút 05 giây", RecordingLibrary.formatNaturalDuration(65_000L, true));
+        assertEquals("1 giờ 01 phút 05 giây", RecordingLibrary.formatNaturalDuration(3_665_000L, true));
+        assertEquals("0m 08s", RecordingLibrary.formatNaturalDuration(8_000L, false));
+        assertEquals("1m 05s", RecordingLibrary.formatNaturalDuration(65_000L, false));
+        assertEquals("1h 01m 05s", RecordingLibrary.formatNaturalDuration(3_665_000L, false));
+
+        float[] waveA1 = CallWaveformView.computeEnvelope("rec_a_001.m4a", CallWaveformView.DEFAULT_BAR_COUNT);
+        float[] waveA2 = CallWaveformView.computeEnvelope("rec_a_001.m4a", CallWaveformView.DEFAULT_BAR_COUNT);
+        float[] waveB = CallWaveformView.computeEnvelope("rec_b_002.m4a", CallWaveformView.DEFAULT_BAR_COUNT);
+        assertEquals(28, waveA1.length);
+        assertEquals(28, waveB.length);
+        boolean anyDiff = false;
+        for (int i = 0; i < 28; i++) {
+            assertEquals("Same seed must produce identical waveform bars", waveA1[i], waveA2[i], 0.0001f);
+            assertTrue("Amplitude must stay within [0.15, 1.0]", waveA1[i] >= 0.15f && waveA1[i] <= 1.0f);
+            if (Math.abs(waveA1[i] - waveB[i]) > 0.01f) anyDiff = true;
+        }
+        assertTrue("Distinct recordings should produce distinct waveform profiles", anyDiff);
+    }
 }
