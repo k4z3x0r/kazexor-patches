@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.photos.feed.wirePhotosOptionalBooleanSupplier
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_SYSTEM
@@ -213,6 +214,7 @@ val photosDeviceProfileSpoofPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
+        wirePhotosOptionalBooleanSupplier("debug.photos.avoid_bitmap_recompress", "AVOID_RECOMPRESS_SUPPLIER")
 
         // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
         //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).

@@ -80,6 +80,7 @@ public final class LocketNative223ConfigBridge {
         // Gold, Feature Gates & Celebrity
         rules.put("android_gold_subscription_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
         rules.put("gold_badge_enabled", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
+        rules.put("max_friends_count", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "999"));
         // Boolean flag: when true, Native 2.2.3 ignores feature_gates and marks longer_video DISABLED; keep false so feature_gates takes effect.
         rules.put("android_feature_gates_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "false"));
         rules.put("feature_gates", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, ALL_ENABLED_FEATURE_GATES_JSON));
@@ -94,6 +95,8 @@ public final class LocketNative223ConfigBridge {
         rules.put("android_hide_settings_regular_invite_banner", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "true"));
         rules.put("android_qr_code_discovery_tooltips_enabled", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "false"));
         rules.put("caption_interaction_tips_enabled", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "false"));
+        rules.put("rewarded_referrals_popup_config", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "{}"));
+        rules.put("feature_discovery_popup_config", new StaticRule(LocketPatchFeature.HIDE_UPSELLS, "{}"));
         rules.put("android_rollcall_banner_config", new StaticRule(LocketPatchFeature.HIDE_ROLLCALL_BANNERS, "{}"));
         rules.put("android_history_share_config", new StaticRule(LocketPatchFeature.REMOVE_WATERMARKS, "{}"));
 
@@ -117,6 +120,7 @@ public final class LocketNative223ConfigBridge {
         // Native 2.2.3 Rescues: QR Code Profile+Scanner, Email-First Auth & Store Review Bypass
         rules.put("android_qr_code_config",
                 new StaticRule(LocketPatchFeature.UNLOCK_QR_CODE, "{\"profile_enabled\":true,\"scanning_enabled\":true}"));
+        rules.put("groups_feature_mode", new StaticRule(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL, "enabled"));
         rules.put("android_auth_config",
                 new StaticRule(
                         LocketPatchFeature.SHOW_EMAIL_LOGIN,
@@ -131,6 +135,7 @@ public final class LocketNative223ConfigBridge {
         rules.put("android_v2_readops_logging_sample_rate", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "0.0"));
         rules.put("android_network_failures_reporting", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
         rules.put("android_history_ads_reporting_enabled", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
+        rules.put("sentry_session_tracking", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "false"));
         rules.put("remotely_enabled_amplitude_events", new StaticRule(LocketPatchFeature.DISABLE_TRACKING, "[]"));
 
         // High-Clarity Media & Video CDN

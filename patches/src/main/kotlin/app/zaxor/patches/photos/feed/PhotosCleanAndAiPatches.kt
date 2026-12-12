@@ -59,6 +59,36 @@ private const val ANCHOR_UDON_FLAG = "debug.photos.disable_udon"
 private const val ANCHOR_FALLBACK_SECTION_TOOLS = "fallback_section_tools"
 private const val DESC_BOOL_SUPPLIER = "Ljava/util/function/BooleanSupplier;"
 
+private val UDON_HIDDEN_ENABLE_FLAGS = listOf(
+    "debug.photos.udon_enable_reimagine_add",
+    "debug.photos.udon_enable_recomposer_preset",
+    "debug.photos.udon_enable_background_replacement_preset",
+    "debug.photos.udon_enable_showing_experimental_presets",
+    "debug.photos.udon_enable_showing_unclip_preset",
+    "debug.photos.udon_enable_reimagine_all_languages",
+    "debug.photos.udon_expansion_unlimited",
+    "debug.photos.udon_prompt_based_features",
+)
+
+internal fun wirePhotosOptionalBooleanSupplier(flagKey: String, supplierField: String): Boolean {
+    val hit = photosMethodsUsing(setOf(flagKey))[flagKey]?.singleOrNull() ?: return false
+    val mut = photosMutable(hit)
+    val insns = mut.implementation?.instructions?.toList() ?: return false
+    val keyIdx = insns.indexOfFirst { it.photosStringRef() == flagKey }
+    if (keyIdx < 0) return false
+    val bindIdx = (keyIdx + 1 until insns.size).firstOrNull { idx ->
+        val ref = insns[idx].photosMethodRef()
+        insns[idx].opcode == Opcode.INVOKE_VIRTUAL &&
+            ref?.parameterTypes?.map(CharSequence::toString) == listOf(DESC_BOOL_SUPPLIER)
+    }?.takeIf { it - keyIdx < 12 } ?: return false
+    val supplierReg = (insns[bindIdx] as? FiveRegisterInstruction)?.registerD ?: return false
+    mut.addInstruction(
+        bindIdx,
+        "sget-object v$supplierReg, $HOOKS_CLASS->$supplierField:$DESC_BOOL_SUPPLIER",
+    )
+    return true
+}
+
 private val CREATE_SHORTCUT_KEYS = setOf("outfit_try_on", "image_to_video", "poptart")
 private val CREATE_AI_TITLE_RESOURCES = listOf(
     "photos_editor_bluejay_phototovideo_soba_create_title",
@@ -304,6 +334,11 @@ val photosHideAiToolsPatch = patch(
             bindIdx,
             "sget-object v$supplierReg, $HOOKS_CLASS->MAGIC_EDITOR_OFF_SUPPLIER:$DESC_BOOL_SUPPLIER",
         )
+
+        // 1f. Wire hidden Magic Editor (Udon) experimental & expansion flags when AI tools are enabled
+        UDON_HIDDEN_ENABLE_FLAGS.forEach { flagKey ->
+            wirePhotosOptionalBooleanSupplier(flagKey, "MAGIC_EDITOR_ON_SUPPLIER")
+        }
     }
 }
 
