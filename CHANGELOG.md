@@ -1,3 +1,9 @@
+## [1.117.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0-dev.1...v1.117.0-dev.2) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** refine crystal-clear glass dock, sapphire lenses, and clean native inbox default ([9753e00](https://github.com/k4z3x0r/kazexor-patches/commit/9753e0027a15b503b9a07013b40b8f400c80d3ac))
+
 ## [1.117.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.116.0...v1.117.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
