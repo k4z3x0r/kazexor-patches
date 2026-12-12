@@ -335,10 +335,23 @@ public final class LocketPatchesSettings {
         LocketGridDrawable.refreshAll();
     }
 
-    /** Controls whether the draggable X0R hub pill floats on all screens (OFF by default for clean screenshots). */
+    /**
+     * Live visibility preference for the floating "X0R" corner pill (#116):
+     * defaults to {@code false} whenever the native in-Settings entry row is installed (keeping
+     * screenshots clean), while automatically falling back to {@code true} only if native
+     * Settings row injection was unavailable.
+     */
     public static boolean isFloatingHubPillVisible() {
+        boolean defaultVisible = defaultFloatingHubPillVisible(LocketPatchesEntry.isNativeSettingsEntryInstalled());
         SharedPreferences prefs = preferences();
-        return prefs != null && prefs.getBoolean(KEY_FLOATING_HUB_PILL, false);
+        if (prefs == null || !prefs.contains(KEY_FLOATING_HUB_PILL)) {
+            return defaultVisible;
+        }
+        return prefs.getBoolean(KEY_FLOATING_HUB_PILL, defaultVisible);
+    }
+
+    static boolean defaultFloatingHubPillVisible(boolean nativeSettingsEntryInstalled) {
+        return !nativeSettingsEntryInstalled;
     }
 
     public static void setFloatingHubPillVisible(Context context, boolean visible) {

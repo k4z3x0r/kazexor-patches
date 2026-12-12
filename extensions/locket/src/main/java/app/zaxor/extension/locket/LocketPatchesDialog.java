@@ -393,23 +393,22 @@ final class LocketPatchesDialog extends Dialog {
             pauseAffectedRows.add(vfRow);
             registerSearchEntry(vfRow, null, "master chung bieu tuong khung ngam viewfinder icons overlay buttons camera grid timer mic live", "");
         }
-        View floatingHubRow = ui.addToggleRow(
+        View pillRow = ui.addToggleRow(
                 masterCard,
-                "ic_tune",
+                "ic_settings",
                 theme.aurora.textPrimary,
                 AuroraTokens.withAlpha(theme.aurora.textPrimary, theme.aurora.dark ? 22 : 16),
-                LocketI18n.tr("Nút X0R nổi trên mọi màn hình", "Floating X0R Hub button"),
+                LocketI18n.tr("N\u00fat n\u1ed5i X0R tr\u00ean m\u00e0n h\u00ecnh", "Floating X0R button"),
                 LocketI18n.tr(
-                        "Tắt mặc định để chụp ảnh màn hình không bị dính nút X0R (vẫn mở được trong Cài đặt Locket)",
-                        "Off by default to keep screenshots clean (still accessible inside Locket Settings)"
+                        "T\u1eaft m\u1eb7c \u0111\u1ecbnh \u0111\u1ec3 ch\u1ee5p m\u00e0n h\u00ecnh kh\u00f4ng b\u1ecb d\u00ednh (lu\u00f4n m\u1edf \u0111\u01b0\u1ee3c trong C\u00e0i \u0111\u1eb7t Locket \u2192 H\u1ed7 tr\u1ee3)",
+                        "Off by default to keep screenshots clean (always available in Locket Settings \u2192 Support)"
                 ),
                 LocketPatchFeature.ToggleMode.LIVE,
                 LocketPatchesSettings.isFloatingHubPillVisible(),
                 checked -> LocketPatchesSettings.setFloatingHubPillVisible(hostActivity, checked),
                 null
         );
-        pauseAffectedRows.add(floatingHubRow);
-        registerSearchEntry(floatingHubRow, null, "master chung nut x0r noi floating hub pill button screenshot cai dat settings", "");
+        registerSearchEntry(pillRow, null, "master chung nut noi x0r floating button pill screenshot chup man hinh settings cai dat live", "");
         registerSearchSection(ui.addSection(content, LocketI18n.tr("CHUNG", "MASTER"), masterCard), masterCard);
 
         // 2. Data-driven feature sections from LocketPatchFeature registry

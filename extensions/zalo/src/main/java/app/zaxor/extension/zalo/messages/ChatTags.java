@@ -817,10 +817,18 @@ public final class ChatTags {
 
     // ==================== Glass UI dialogs ====================
 
+    private static java.lang.ref.WeakReference<Dialog> activeAssignDialogRef = new java.lang.ref.WeakReference<>(null);
+
     /** Opens a Liquid-Glass multi-select tag picker for a single conversation. */
     public static void showAssignDialog(Context context, String convId) {
         Activity activity = ZaloEnv.activityOf(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        Dialog previous = activeAssignDialogRef.get();
+        if (previous != null && previous.isShowing()) {
+            try {
+                previous.dismiss();
+            } catch (RuntimeException ignored) { }
+        }
         boolean vi = ZaloEnv.isVietnamese(Patch.INBOX_FILTER_CHIPS, activity);
         boolean dark = ZaloUi.isDarkMode(activity);
         List<Tag> tags = getTags(activity);
@@ -829,6 +837,12 @@ public final class ChatTags {
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCanceledOnTouchOutside(true);
+        dialog.setOnDismissListener(d -> {
+            if (activeAssignDialogRef.get() == dialog) {
+                activeAssignDialogRef.clear();
+            }
+        });
+        activeAssignDialogRef = new java.lang.ref.WeakReference<>(dialog);
 
         LinearLayout box = buildGlassDialogShell(dialog, activity, dark,
             vi ? "Chuy\u1ec3n sang tab / G\u1eafn tem" : "Move to tab / Chat tags");

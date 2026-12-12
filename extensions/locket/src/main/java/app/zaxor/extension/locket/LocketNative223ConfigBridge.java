@@ -13,6 +13,9 @@ package app.zaxor.extension.locket;
 
 import android.animation.ValueAnimator;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -55,6 +58,8 @@ public final class LocketNative223ConfigBridge {
 
     private static final Map<String, String> OBSERVED_VALUES = new ConcurrentHashMap<>();
     private static volatile boolean observedLiveLookup;
+    private static final String KEY_LOCAL_GOLD_BADGE = "lp_local_gold_badge_state";
+    private static volatile Boolean cachedLocalGoldBadge;
     private static final Map<String, StaticRule> STATIC_RULES = buildStaticRules();
     private static final Pattern MAX_DURATION_PATTERN = Pattern.compile("(\"maximum_duration\"\\s*:\\s*)\\d+");
     private static final Pattern MAX_FRIENDS_PATTERN = Pattern.compile("(\"max_friends_count\"\\s*:\\s*)\\d+");
@@ -204,7 +209,89 @@ public final class LocketNative223ConfigBridge {
                 return MAX_FRIENDS_PATTERN.matcher(stockValue).replaceAll("$1999");
             }
         }
+        if ("android_v2_camera_config".equals(key)) {
+            boolean hq = gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA);
+            boolean silent = gate.isActive(LocketPatchFeature.FORCE_SILENT_SHUTTER);
+            if (hq || silent) {
+                return patchCameraV2Config(stockValue, hq, silent);
+            }
+        }
         return stockValue;
+    }
+
+    private static String patchCameraV2Config(String stockValue, boolean hq, boolean silent) {
+        try {
+            JSONObject root = (stockValue != null && !stockValue.trim().isEmpty())
+                    ? new JSONObject(stockValue)
+                    : new JSONObject();
+            JSONObject defaultCfg = root.optJSONObject("default");
+            if (defaultCfg != null) {
+                applyCameraV2NodeUpgrade(defaultCfg, hq, silent);
+            } else {
+                applyCameraV2NodeUpgrade(root, hq, silent);
+            }
+            JSONArray overrides = root.optJSONArray("overrides");
+            if (overrides != null) {
+                for (int i = 0; i < overrides.length(); i++) {
+                    JSONObject entry = overrides.optJSONObject(i);
+                    if (entry != null) {
+                        JSONObject cfg = entry.optJSONObject("config");
+                        if (cfg != null) {
+                            applyCameraV2NodeUpgrade(cfg, hq, silent);
+                        }
+                    }
+                }
+            }
+            return root.toString();
+        } catch (Throwable ignored) {
+            return stockValue;
+        }
+    }
+
+    private static void applyCameraV2NodeUpgrade(JSONObject node, boolean hq, boolean silent) {
+        if (node == null) {
+            return;
+        }
+        if (hq) {
+            JSONObject photo = node.optJSONObject("photo");
+            if (photo == null) {
+                photo = new JSONObject();
+                try {
+                    node.put("photo", photo);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                photo.put("resolution", "FHD_16_9");
+                photo.put("quality_prioritization", "QUALITY");
+            } catch (Throwable ignored) {
+            }
+
+            JSONObject video = node.optJSONObject("video");
+            if (video == null) {
+                video = new JSONObject();
+                try {
+                    node.put("video", video);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                video.put("resolution", "HD_16_9");
+                if (video.optInt("bitrate_kbps", 0) < 6000) {
+                    video.put("bitrate_kbps", 6000);
+                }
+                if (video.optInt("output_size", 0) < 1080) {
+                    video.put("output_size", 1080);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (silent) {
+            try {
+                node.put("shutter_sound", "OFF");
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     public static Map<String, String> getObservedValues() {
@@ -222,6 +309,69 @@ public final class LocketNative223ConfigBridge {
         gold.put("android_feature_gates_override", "false");
         gold.put("feature_gates", ALL_ENABLED_FEATURE_GATES_JSON);
         return gold;
+    }
+
+    /**
+     * Intercepts Locket 2.2.3+ Native Gold Badge switch toggle requests ({@code GoldBadgeRequest})
+     * when {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is active so non-subscribed accounts persist
+     * the chosen badge state locally instead of snapping back OFF after the 3s server rejection (#116).
+     *
+     * @return {@link Boolean#TRUE} when handled locally, or {@code null} to let stock Locket run.
+     */
+    public static Boolean interceptGoldBadgeToggle(boolean enabled) {
+        return interceptGoldBadgeToggleWithGate(enabled, LIVE_GATE);
+    }
+
+    static Boolean interceptGoldBadgeToggleWithGate(boolean enabled, FeatureGate gate) {
+        if (!gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+            return null;
+        }
+        cachedLocalGoldBadge = enabled;
+        LocketPatchesSettings.setExtraString(
+                LocketPatchesSettings.getAppContext(),
+                KEY_LOCAL_GOLD_BADGE,
+                enabled ? "1" : "0"
+        );
+        LocketPatchesLogger.info("Gold", "Persisted local Gold Badge toggle = " + enabled);
+        return Boolean.TRUE;
+    }
+
+    /**
+     * Resolves {@code AccountMenuProfile.goldBadgeEnabled} on Native 2.2.3+ from the persisted local
+     * Gold Badge toggle when {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is active (#116).
+     */
+    public static boolean resolveLocalGoldBadgeEnabled(boolean stockValue) {
+        return resolveLocalGoldBadgeEnabledWithGate(stockValue, LIVE_GATE);
+    }
+
+    static boolean resolveLocalGoldBadgeEnabledWithGate(boolean stockValue, FeatureGate gate) {
+        if (!gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+            return stockValue;
+        }
+        Boolean local = readLocalGoldBadgeState();
+        return local != null ? local : stockValue;
+    }
+
+    private static Boolean readLocalGoldBadgeState() {
+        Boolean cached = cachedLocalGoldBadge;
+        if (cached != null) {
+            return cached;
+        }
+        String stored = LocketPatchesSettings.getExtraString(KEY_LOCAL_GOLD_BADGE, "");
+        if ("1".equals(stored)) {
+            cachedLocalGoldBadge = Boolean.TRUE;
+            return Boolean.TRUE;
+        }
+        if ("0".equals(stored)) {
+            cachedLocalGoldBadge = Boolean.FALSE;
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    static void resetLocalGoldBadgeForTest() {
+        cachedLocalGoldBadge = null;
+        LocketPatchesSettings.setExtraString(LocketPatchesSettings.getAppContext(), KEY_LOCAL_GOLD_BADGE, "");
     }
 
     /**

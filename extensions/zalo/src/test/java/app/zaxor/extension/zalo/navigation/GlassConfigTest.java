@@ -230,4 +230,24 @@ public class GlassConfigTest {
             < LiquidGlassNav.resolveCrystalRimStrokeFactor(false, false));
         assertTrue(LiquidGlassNav.resolveCrystalRimPeakAlpha(true) <= 0x90);
     }
+
+    @Test
+    public void messagesListPaddingTopGuardPreservesFullBleedAndInboxDockAcrossTabSwitches() {
+        // Standard mode (no Full-Bleed, no InboxFilter dock): preserve exact stock paddingTop.
+        assertEquals(126, LiquidGlassNav.computeMessagesListPaddingTop(126, 0, false, 126));
+        assertEquals(0, LiquidGlassNav.computeMessagesListPaddingTop(0, 0, false, 126));
+
+        // Full-Bleed ON with native Ưu tiên | Khác visible (InboxFilter OFF, Issue #115):
+        // J7() passes headerHeight (126) -> must include actionBar topOverlap (260) = 386.
+        assertEquals(386, LiquidGlassNav.computeMessagesListPaddingTop(126, 260, false, 386));
+        // E7() passes 0 -> must still keep actionBar topOverlap (260) so Khác never slides under Tìm kiếm.
+        assertEquals(260, LiquidGlassNav.computeMessagesListPaddingTop(0, 260, false, 386));
+        // Negative stock input is safely clamped to 0 before adding topOverlap.
+        assertEquals(260, LiquidGlassNav.computeMessagesListPaddingTop(-10, 260, false, 0));
+
+        // InboxFilter dock visible: never let J7/E7 wipe out dock clearance already applied to RecyclerView.
+        assertEquals(420, LiquidGlassNav.computeMessagesListPaddingTop(126, 260, true, 420));
+        assertEquals(420, LiquidGlassNav.computeMessagesListPaddingTop(0, 260, true, 420));
+        assertEquals(150, LiquidGlassNav.computeMessagesListPaddingTop(150, 0, true, 120));
+    }
 }

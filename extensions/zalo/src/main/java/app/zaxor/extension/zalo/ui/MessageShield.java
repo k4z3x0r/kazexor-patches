@@ -568,6 +568,105 @@ public final class MessageShield {
         }
     }
 
+    /**
+     * Synchronously ensures the Chat title-bar eye toggle is present (or removed) inside the
+     * given action-bar container immediately after Zalo's {@code ChatView} drawer/action-bar
+     * refresh runs. Keeps an already-mounted button in place with zero remove/add churn so the
+     * header never flickers, while immediately restoring the button whenever Zalo rebuilds the
+     * action bar in 1:1 or group chats (Issue #115).
+     */
+    public static void ensureChatHeaderSynced(ViewGroup container) {
+        if (container == null) return;
+        try {
+            Context context = container.getContext();
+            if (context == null) return;
+            boolean master = isEnabled(context);
+            boolean chatScope = ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_SHIELD_CHAT, true);
+            boolean wantHeader = shouldShowChatHeaderToggle(master, chatScope,
+                ZaxorPrefs.bool(context, ZaxorPrefs.MESSAGE_SHIELD_CHAT_HEADER, true));
+            View existing = findDirectChildByTag(container, CHAT_HEADER_TAG);
+            if (!wantHeader) {
+                if (existing != null) {
+                    container.removeView(existing);
+                }
+                syncMatchingChatHosts(container, null, false);
+                return;
+            }
+            View button = existing;
+            boolean newlyMounted = false;
+            if (button == null) {
+                button = createChatHeaderButton(context);
+                if (button == null) return;
+                bindChatHeaderButton(button, context);
+                int insertAt = resolveChatHeaderInsertIndex(container);
+                container.addView(button, insertAt);
+                newlyMounted = true;
+            } else if (!Boolean.valueOf(shieldActive).equals(button.getTag(HEADER_STATE_TAG_KEY))) {
+                bindChatHeaderButton(button, context);
+            }
+            if (newlyMounted) {
+                syncMatchingChatHosts(container, button, true);
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.MESSAGE_SHIELD, TAG, "ensureChatHeaderSynced failed", failure);
+        }
+    }
+
+    private static final int HEADER_STATE_TAG_KEY = 0x5A584D53;
+
+    private static View findDirectChildByTag(ViewGroup container, Object tag) {
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (tag.equals(child.getTag())) return child;
+        }
+        return null;
+    }
+
+    private static void syncMatchingChatHosts(ViewGroup container, View button, boolean mounted) {
+        List<ShieldHost> snapshot;
+        synchronized (LOCK) {
+            pruneClearedLocked();
+            snapshot = new ArrayList<>(HOSTS.values());
+        }
+        for (ShieldHost host : snapshot) {
+            if (host.scope != SCOPE_CHAT) continue;
+            View root = host.root();
+            if (root == null || !isDescendantOf(container, root)) continue;
+            host.setHeaderButton(mounted ? button : null);
+            TextView fab = host.fab();
+            if (fab != null && mounted) {
+                fab.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    private static boolean isDescendantOf(View view, View ancestor) {
+        for (View cur = view; cur != null; ) {
+            if (cur == ancestor) return true;
+            android.view.ViewParent parent = cur.getParent();
+            cur = parent instanceof View ? (View) parent : null;
+        }
+        return false;
+    }
+
+    private static void bindChatHeaderButton(View button, Context context) {
+        updateChatHeaderButtonVisual(button, context, shieldActive);
+        button.setTag(HEADER_STATE_TAG_KEY, shieldActive);
+        button.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            toggleActive();
+            Context ctx = v.getContext();
+            if (ctx != null) {
+                boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_SHIELD, ctx);
+                Toast.makeText(ctx,
+                    shieldActive
+                        ? (vi ? "\uD83D\uDEE1 Đã BẬT che mờ tin nhắn" : "\uD83D\uDEE1 Message blur shield: ON")
+                        : (vi ? "\uD83D\uDC41 Đã HIỆN nội dung tin nhắn" : "\uD83D\uDC41 Message blur shield: OFF"),
+                    Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private static boolean syncChatHeaderToggle(ShieldHost host, View root, Context context, boolean wantHeader) {
         try {
             View existing = host.headerButton();
@@ -597,20 +696,7 @@ public final class MessageShield {
             }
             if (button == null) return false;
 
-            updateChatHeaderButtonVisual(button, context, shieldActive);
-            button.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                toggleActive();
-                Context ctx = v.getContext();
-                if (ctx != null) {
-                    boolean vi = ZaloEnv.isVietnamese(Patch.MESSAGE_SHIELD, ctx);
-                    Toast.makeText(ctx,
-                        shieldActive
-                            ? (vi ? "\uD83D\uDEE1 Đã BẬT che mờ tin nhắn" : "\uD83D\uDEE1 Message blur shield: ON")
-                            : (vi ? "\uD83D\uDC41 Đã HIỆN nội dung tin nhắn" : "\uD83D\uDC41 Message blur shield: OFF"),
-                        Toast.LENGTH_SHORT).show();
-                }
-            });
+            bindChatHeaderButton(button, context);
 
             if (button.getParent() != container) {
                 if (button.getParent() instanceof ViewGroup) {
