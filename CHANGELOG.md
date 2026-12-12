@@ -1,3 +1,9 @@
+## [1.118.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0-dev.1...v1.118.0-dev.2) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **zalo,maps:** resolve Maps Dynamite crash, Zalo dark dialog contrast, monogram UID bug, flicker, and glass/AMOLED polish (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107), [#112](https://github.com/k4z3x0r/kazexor-patches/issues/112), [#113](https://github.com/k4z3x0r/kazexor-patches/issues/113), [#114](https://github.com/k4z3x0r/kazexor-patches/issues/114), [#115](https://github.com/k4z3x0r/kazexor-patches/issues/115)) ([a230291](https://github.com/k4z3x0r/kazexor-patches/commit/a230291035a20a25af39eba701d4a370a00ead44))
+
 ## [1.118.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0...v1.118.0-dev.1) (2026-12-12)
 
 ### ✨ New Features
