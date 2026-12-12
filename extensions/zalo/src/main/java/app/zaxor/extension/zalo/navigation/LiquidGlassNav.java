@@ -204,18 +204,101 @@ public final class LiquidGlassNav {
     }
 
     /**
+     * Pure top-padding resolver for {@code MessagesView}'s conversation {@code RecyclerView}
+     * ({@code J7}/{@code E7}): prevents Zalo's native tab-header show/hide helpers from wiping
+     * Full-Bleed {@code zalo_action_bar} clearance or {@link InboxFilter} dock clearance during
+     * {@code Ưu tiên / Khác} tab switches and {@code ChatView} exits (Issue #115).
+     */
+    public static int computeMessagesListPaddingTop(
+            int stockPadTop, int topOverlap, boolean hasVisibleInboxDock, int currentPadTop) {
+        int safeStock = Math.max(0, stockPadTop);
+        if (hasVisibleInboxDock) {
+            return Math.max(safeStock, Math.max(0, currentPadTop));
+        }
+        if (topOverlap > 0) {
+            return safeStock + topOverlap;
+        }
+        return safeStock;
+    }
+
+    /**
+     * Hooked synchronously into {@code MessagesView}'s native {@code setPadding} paths
+     * ({@code J7}/{@code E7}) so the Inbox conversation list never flashes upward behind
+     * {@code Tìm kiếm} or stays stuck shifted under {@code Ưu tiên | Khác} (Issue #115).
+     */
+    public static int resolveMessagesListPaddingTop(View listView, int stockPadTop) {
+        if (listView == null) return stockPadTop;
+        try {
+            Screen screen = findScreenFor(listView);
+            if (screen == null) return stockPadTop;
+            boolean dockVisible = screen.hasVisibleInboxDock(listView);
+            int topOverlap = screen.fullBleed ? screen.actionBarHeight() : 0;
+            int prevPadTop = listView.getPaddingTop();
+            int wanted = computeMessagesListPaddingTop(stockPadTop, topOverlap, dockVisible, prevPadTop);
+            if (!dockVisible && topOverlap > 0) {
+                if (listView instanceof ViewGroup) {
+                    ((ViewGroup) listView).setClipToPadding(false);
+                }
+                screen.topPaddedViews.put(listView, new int[] { Math.max(0, stockPadTop), wanted });
+                // Keep sibling native Ưu tiên / Khác header shifted down synchronously before draw.
+                screen.ensureSiblingTabRowShifted(listView, topOverlap);
+                if (wanted > prevPadTop) {
+                    preserveTopAnchorIfAtTop(listView, wanted);
+                }
+            }
+            return wanted;
+        } catch (RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "resolveMessagesListPaddingTop failed", failure);
+            return stockPadTop;
+        }
+    }
+
+    private static Screen findScreenFor(View anchor) {
+        if (anchor == null) return null;
+        for (ViewParent p = anchor.getParent(); p instanceof View; p = p.getParent()) {
+            Screen screen = SCREENS.get((View) p);
+            if (screen != null) return screen;
+        }
+        return null;
+    }
+
+    /**
+     * When {@code paddingTop} grows on a {@code clipToPadding=false} {@code RecyclerView} that is
+     * currently pinned at the very top, {@code LinearLayoutManager} can leave item 0 stranded at the
+     * older, higher top offset (tucked under {@code Tìm kiếm} / {@code Ưu tiên | Khác}). Preserve
+     * the top-pinned position cleanly on the next layout tick without disturbing scrolled lists (#115).
+     */
+    private static void preserveTopAnchorIfAtTop(View view, int wantedPadTop) {
+        if (!(view instanceof ViewGroup)) return;
+        ViewGroup vg = (ViewGroup) view;
+        if (vg.getChildCount() == 0 || view.canScrollVertically(-1)) return;
+        view.post(() -> {
+            if (!view.isAttachedToWindow() || view.getPaddingTop() != wantedPadTop) return;
+            if (vg.getChildCount() == 0) return;
+            View first = vg.getChildAt(0);
+            if (first != null && first.getTop() < wantedPadTop - 2) {
+                // Only pull down when item 0 is still near the top (never when user scrolled away).
+                int delta = first.getTop() - wantedPadTop;
+                if (Math.abs(delta) <= wantedPadTop + 8) {
+                    try {
+                        view.scrollBy(0, delta);
+                    } catch (RuntimeException ignored) {
+                        try {
+                            view.getClass().getMethod("scrollToPosition", int.class).invoke(view, 0);
+                        } catch (ReflectiveOperationException | RuntimeException ignored2) { }
+                    }
+                }
+            }
+        });
+    }
+
+    /**
      * Returns the measured height (px) of the floating top {@code zalo_action_bar} when {@code anchor}
      * lives inside an active Full-Bleed Floating Liquid Glass screen, or {@code 0} in standard mode.
      */
     public static int topOverlapFor(View anchor) {
-        if (anchor == null) return 0;
-        for (ViewParent p = anchor.getParent(); p instanceof View; p = p.getParent()) {
-            Screen screen = SCREENS.get((View) p);
-            if (screen != null) {
-                return screen.fullBleed ? screen.actionBarHeight() : 0;
-            }
-        }
-        return 0;
+        Screen screen = findScreenFor(anchor);
+        return screen != null && screen.fullBleed ? screen.actionBarHeight() : 0;
     }
 
     /** Pure luminous silver-white rim stroke colour for Full-Bleed floating capsules (exposed for unit tests). */
@@ -1912,15 +1995,34 @@ public final class LiquidGlassNav {
             return false;
         }
 
+        private void ensureSiblingTabRowShifted(View listView, int topOverlap) {
+            if (topOverlap <= 0 || listView == null) return;
+            ViewParent p = listView.getParent();
+            if (!(p instanceof ViewGroup)) return;
+            ViewGroup parent = (ViewGroup) p;
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View sibling = parent.getChildAt(i);
+                if (sibling == listView || sibling instanceof ViewStub || sibling.getVisibility() == View.GONE) continue;
+                if (isNativeTabBarRow(sibling) && sibling.findViewWithTag(TAG_INBOX_FILTER_BAR) == null) {
+                    shiftTopDown(sibling, topOverlap);
+                }
+            }
+        }
+
         private void padTop(View view, int topOverlap) {
             int current = view.getPaddingTop();
             int[] state = topPaddedViews.get(view);
             int original = state != null && current == state[1] ? state[0] : current;
             int wanted = original + topOverlap;
             if (state != null && current == wanted) return;
+            boolean wasAtTop = view instanceof ViewGroup && ((ViewGroup) view).getChildCount() > 0
+                && !view.canScrollVertically(-1);
             topPaddedViews.put(view, new int[] { original, wanted });
             view.setPadding(view.getPaddingLeft(), wanted, view.getPaddingRight(), view.getPaddingBottom());
             if (view instanceof ViewGroup) ((ViewGroup) view).setClipToPadding(false);
+            if (wasAtTop && wanted > current) {
+                preserveTopAnchorIfAtTop(view, wanted);
+            }
         }
 
         private boolean isOverlay(int viewId) {

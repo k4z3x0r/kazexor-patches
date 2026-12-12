@@ -122,11 +122,9 @@ public final class MarkAsRead {
 
             // 1. Optional 1-tap Quick "Hide Seen" stealth toggle button in Chat Header toolbar.
             boolean showQuickSeen = normalChat && ChatOptions.isQuickSeenToggleShown(context);
-            boolean headerChanged = false;
             if (!showQuickSeen) {
                 if (quickSeenBtn != null) {
                     container.removeView(quickSeenBtn);
-                    headerChanged = true;
                 }
             } else {
                 if (quickSeenBtn == null) quickSeenBtn = createQuickSeenButton(context);
@@ -141,13 +139,11 @@ public final class MarkAsRead {
                             ((ViewGroup) quickSeenBtn.getParent()).removeView(quickSeenBtn);
                         }
                         container.addView(quickSeenBtn, Math.max(0, drawerIdx));
-                        headerChanged = true;
                     } else {
                         int curIdx = container.indexOfChild(quickSeenBtn);
                         if (drawerIdx >= 0 && curIdx > drawerIdx) {
                             container.removeView(quickSeenBtn);
                             container.addView(quickSeenBtn, Math.max(0, container.indexOfChild(drawer)));
-                            headerChanged = true;
                         }
                     }
                 }
@@ -160,34 +156,31 @@ public final class MarkAsRead {
             if (!show) {
                 if (button != null) {
                     container.removeView(button);
-                    headerChanged = true;
                 }
-                if (headerChanged && app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
-                    app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
-                }
-                return;
-            }
-
-            if (button == null) button = createButton(context);
-            if (button == null) return;
-            bindButton(button, chatView);
-            int drawerIdx = container.indexOfChild(drawer);
-            if (button.getParent() != container) {
-                if (button.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) button.getParent()).removeView(button);
-                }
-                container.addView(button, Math.max(0, drawerIdx));
-                headerChanged = true;
             } else {
-                int curIdx = container.indexOfChild(button);
-                if (drawerIdx >= 0 && curIdx > drawerIdx) {
-                    container.removeView(button);
-                    container.addView(button, Math.max(0, container.indexOfChild(drawer)));
-                    headerChanged = true;
+                if (button == null) button = createButton(context);
+                if (button != null) {
+                    bindButton(button, chatView);
+                    int drawerIdx = container.indexOfChild(drawer);
+                    if (button.getParent() != container) {
+                        if (button.getParent() instanceof ViewGroup) {
+                            ((ViewGroup) button.getParent()).removeView(button);
+                        }
+                        container.addView(button, Math.max(0, drawerIdx));
+                    } else {
+                        int curIdx = container.indexOfChild(button);
+                        if (drawerIdx >= 0 && curIdx > drawerIdx) {
+                            container.removeView(button);
+                            container.addView(button, Math.max(0, container.indexOfChild(drawer)));
+                        }
+                    }
                 }
             }
-            if (headerChanged && app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
-                app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
+            // Always verify the Message Shield header eye button synchronously right after
+            // Zalo's drawer/action-bar refresh (even when QuickSeen/MarkAsRead are OFF and
+            // across 1:1, group, and My Documents chats) with zero flicker if already mounted (#115).
+            if (drawer.getVisibility() == View.VISIBLE) {
+                app.zaxor.extension.zalo.ui.MessageShield.ensureChatHeaderSynced(container);
             }
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Unable to attach mark as read button", error);

@@ -55,6 +55,8 @@ public final class LocketNative223ConfigBridge {
 
     private static final Map<String, String> OBSERVED_VALUES = new ConcurrentHashMap<>();
     private static volatile boolean observedLiveLookup;
+    private static final String KEY_LOCAL_GOLD_BADGE = "lp_local_gold_badge_state";
+    private static volatile Boolean cachedLocalGoldBadge;
     private static final Map<String, StaticRule> STATIC_RULES = buildStaticRules();
     private static final Pattern MAX_DURATION_PATTERN = Pattern.compile("(\"maximum_duration\"\\s*:\\s*)\\d+");
     private static final Pattern MAX_FRIENDS_PATTERN = Pattern.compile("(\"max_friends_count\"\\s*:\\s*)\\d+");
@@ -222,6 +224,69 @@ public final class LocketNative223ConfigBridge {
         gold.put("android_feature_gates_override", "false");
         gold.put("feature_gates", ALL_ENABLED_FEATURE_GATES_JSON);
         return gold;
+    }
+
+    /**
+     * Intercepts Locket 2.2.3+ Native Gold Badge switch toggle requests ({@code GoldBadgeRequest})
+     * when {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is active so non-subscribed accounts persist
+     * the chosen badge state locally instead of snapping back OFF after the 3s server rejection (#116).
+     *
+     * @return {@link Boolean#TRUE} when handled locally, or {@code null} to let stock Locket run.
+     */
+    public static Boolean interceptGoldBadgeToggle(boolean enabled) {
+        return interceptGoldBadgeToggleWithGate(enabled, LIVE_GATE);
+    }
+
+    static Boolean interceptGoldBadgeToggleWithGate(boolean enabled, FeatureGate gate) {
+        if (!gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+            return null;
+        }
+        cachedLocalGoldBadge = enabled;
+        LocketPatchesSettings.setExtraString(
+                LocketPatchesSettings.getAppContext(),
+                KEY_LOCAL_GOLD_BADGE,
+                enabled ? "1" : "0"
+        );
+        LocketPatchesLogger.info("Gold", "Persisted local Gold Badge toggle = " + enabled);
+        return Boolean.TRUE;
+    }
+
+    /**
+     * Resolves {@code AccountMenuProfile.goldBadgeEnabled} on Native 2.2.3+ from the persisted local
+     * Gold Badge toggle when {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is active (#116).
+     */
+    public static boolean resolveLocalGoldBadgeEnabled(boolean stockValue) {
+        return resolveLocalGoldBadgeEnabledWithGate(stockValue, LIVE_GATE);
+    }
+
+    static boolean resolveLocalGoldBadgeEnabledWithGate(boolean stockValue, FeatureGate gate) {
+        if (!gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+            return stockValue;
+        }
+        Boolean local = readLocalGoldBadgeState();
+        return local != null ? local : stockValue;
+    }
+
+    private static Boolean readLocalGoldBadgeState() {
+        Boolean cached = cachedLocalGoldBadge;
+        if (cached != null) {
+            return cached;
+        }
+        String stored = LocketPatchesSettings.getExtraString(KEY_LOCAL_GOLD_BADGE, "");
+        if ("1".equals(stored)) {
+            cachedLocalGoldBadge = Boolean.TRUE;
+            return Boolean.TRUE;
+        }
+        if ("0".equals(stored)) {
+            cachedLocalGoldBadge = Boolean.FALSE;
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    static void resetLocalGoldBadgeForTest() {
+        cachedLocalGoldBadge = null;
+        LocketPatchesSettings.setExtraString(LocketPatchesSettings.getAppContext(), KEY_LOCAL_GOLD_BADGE, "");
     }
 
     /**

@@ -5,6 +5,8 @@
 package app.zaxor.extension.locket;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -101,6 +103,35 @@ public class LocketNative223RegressionTest {
         } finally {
             LocketLifecycle.setHostMainActivityClassNameForTest(prevHost);
             LocketNative223ConfigBridge.resetObservedCallsForTest();
+        }
+    }
+
+    @Test
+    public void goldBadgeTogglePersistsLocallyWhenGoldActiveAndPassesThroughWhenOff() {
+        LocketNative223ConfigBridge.FeatureGate goldOff = f -> false;
+        LocketNative223ConfigBridge.FeatureGate goldOn = f -> f == LocketPatchFeature.UNLOCK_LOCKET_GOLD;
+        LocketNative223ConfigBridge.resetLocalGoldBadgeForTest();
+        try {
+            // When UNLOCK_LOCKET_GOLD is OFF, toggle returns null (stock network path) and profile keeps stock value.
+            assertNull(LocketNative223ConfigBridge.interceptGoldBadgeToggleWithGate(true, goldOff));
+            assertFalse(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(false, goldOff));
+            assertTrue(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(true, goldOff));
+
+            // Before any local toggle, untouched stock value is preserved.
+            assertFalse(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(false, goldOn));
+
+            // Turning Gold Badge ON persists locally and returns Boolean.TRUE so switch never snaps back OFF (#116).
+            assertEquals(Boolean.TRUE, LocketNative223ConfigBridge.interceptGoldBadgeToggleWithGate(true, goldOn));
+            assertTrue(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(false, goldOn));
+
+            // Disabling UNLOCK_LOCKET_GOLD falls back cleanly to stock value.
+            assertFalse(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(false, goldOff));
+
+            // Turning Gold Badge OFF explicitly persists false even if stock were true.
+            assertEquals(Boolean.TRUE, LocketNative223ConfigBridge.interceptGoldBadgeToggleWithGate(false, goldOn));
+            assertFalse(LocketNative223ConfigBridge.resolveLocalGoldBadgeEnabledWithGate(true, goldOn));
+        } finally {
+            LocketNative223ConfigBridge.resetLocalGoldBadgeForTest();
         }
     }
 }
