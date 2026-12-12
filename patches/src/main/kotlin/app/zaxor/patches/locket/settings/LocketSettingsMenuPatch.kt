@@ -27,6 +27,9 @@ import app.zaxor.patches.shared.isParamIntact
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SETTINGS
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_BRIDGE_DISPATCHER_CLASS
@@ -267,6 +270,85 @@ internal val locketSettingsMenuPatch = patch {
                     }
                 }
             }
+        }
+
+        // Native 2.2.3+ Compose Profile/Settings screen hook: notify LocketPatchesEntry when Settings is composed
+        // so the X0R pill appears cleanly inside Settings instead of floating over camera/history screenshots.
+        val goldSwitchStateType = Fingerprint(
+            strings = listOf("GoldBadgeSwitchState(server="),
+        ).classDefOrNull?.type
+        if (goldSwitchStateType != null) {
+            val nativeSettingsScreenRef = Fingerprint(
+                name = "invoke",
+                parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+                returnType = "Ljava/lang/Object;",
+                custom = { method, _ ->
+                    val insns = method.implementation?.instructions ?: return@Fingerprint false
+                    var refsGoldState = false
+                    var callsBigScreen = false
+                    for (ins in insns) {
+                        val ref = (ins as? ReferenceInstruction)?.reference
+                        if (ref is TypeReference && ref.type == goldSwitchStateType) {
+                            refsGoldState = true
+                        } else if (ref is MethodReference && ref.parameterTypes.size >= 30 && ref.returnType == "V") {
+                            callsBigScreen = true
+                        }
+                    }
+                    refsGoldState && callsBigScreen
+                },
+            ).methodOrNull?.instructions?.firstNotNullOfOrNull { ins ->
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference
+                if (ref != null && ref.parameterTypes.size >= 30 && ref.returnType == "V") ref else null
+            }
+            if (nativeSettingsScreenRef != null) {
+                val settingsScreenClass = mutableClassDefBy(nativeSettingsScreenRef.definingClass)
+                val settingsScreenMethod = settingsScreenClass.methods.firstOrNull { m ->
+                    m.name == nativeSettingsScreenRef.name &&
+                        m.parameterTypes.map { it.toString() } == nativeSettingsScreenRef.parameterTypes.map { it.toString() } &&
+                        m.returnType == nativeSettingsScreenRef.returnType
+                }
+                settingsScreenMethod?.let { screenMethod ->
+                    screenMethod.addInstructions(
+                        0,
+                        """
+                            invoke-static {}, $LOCKET_PATCHES_ENTRY_CLASS->notifyNativeSettingsVisible()V
+                            invoke-static/range { p3 .. p3 }, $LOCKET_PATCHES_ENTRY_CLASS->wrapNativeSettingsOnBack(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                            move-result-object p3
+                        """.trimIndent(),
+                    )
+                }
+            }
+            Fingerprint(
+                strings = listOf("Calling onBackPressed via onBackPressed callback"),
+            ).methodOrNull?.addInstructions(
+                0,
+                "invoke-static {}, $LOCKET_PATCHES_ENTRY_CLASS->notifyNativeSettingsClosed()V",
+            )
+            val componentDialogClassDef = Fingerprint(
+                name = "setContentView",
+                parameters = listOf("Landroid/view/View;", "Landroid/view/ViewGroup\$LayoutParams;"),
+                returnType = "V",
+                custom = { method, classDef ->
+                    classDef.superclass == "Landroid/app/Dialog;" &&
+                        method.implementation?.instructions?.any { ins ->
+                            ins.opcode == Opcode.INVOKE_SUPER &&
+                                ((ins as? ReferenceInstruction)?.reference as? MethodReference)?.definingClass == "Landroid/app/Dialog;"
+                        } == true
+                },
+            ).classDefOrNull?.let { mutableClassDefBy(it.type) }
+            componentDialogClassDef?.methods?.firstOrNull {
+                it.name == "onStart" && it.parameterTypes.isEmpty() && it.returnType == "V"
+            }?.addInstructions(
+                0,
+                "invoke-static { p0 }, $LOCKET_PATCHES_ENTRY_CLASS->onComponentDialogContentView(Landroid/app/Dialog;)V",
+            )
+            componentDialogClassDef?.methods?.firstOrNull {
+                it.name == "setContentView" &&
+                    it.parameterTypes.map { p -> p.toString() } == listOf("Landroid/view/View;", "Landroid/view/ViewGroup\$LayoutParams;")
+            }?.addInstructions(
+                0,
+                "invoke-static { p0 }, $LOCKET_PATCHES_ENTRY_CLASS->onComponentDialogContentView(Landroid/app/Dialog;)V",
+            )
         }
 
         // Passive MainActivity.dispatchTouchEvent observer for avatar long-press + grid quick toggle.

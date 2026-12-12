@@ -393,6 +393,23 @@ final class LocketPatchesDialog extends Dialog {
             pauseAffectedRows.add(vfRow);
             registerSearchEntry(vfRow, null, "master chung bieu tuong khung ngam viewfinder icons overlay buttons camera grid timer mic live", "");
         }
+        View floatingHubRow = ui.addToggleRow(
+                masterCard,
+                "ic_tune",
+                theme.aurora.textPrimary,
+                AuroraTokens.withAlpha(theme.aurora.textPrimary, theme.aurora.dark ? 22 : 16),
+                LocketI18n.tr("Nút X0R nổi trên mọi màn hình", "Floating X0R Hub button"),
+                LocketI18n.tr(
+                        "Tắt mặc định để chụp ảnh màn hình không bị dính nút X0R (vẫn mở được trong Cài đặt Locket)",
+                        "Off by default to keep screenshots clean (still accessible inside Locket Settings)"
+                ),
+                LocketPatchFeature.ToggleMode.LIVE,
+                LocketPatchesSettings.isFloatingHubPillVisible(),
+                checked -> LocketPatchesSettings.setFloatingHubPillVisible(hostActivity, checked),
+                null
+        );
+        pauseAffectedRows.add(floatingHubRow);
+        registerSearchEntry(floatingHubRow, null, "master chung nut x0r noi floating hub pill button screenshot cai dat settings", "");
         registerSearchSection(ui.addSection(content, LocketI18n.tr("CHUNG", "MASTER"), masterCard), masterCard);
 
         // 2. Data-driven feature sections from LocketPatchFeature registry
