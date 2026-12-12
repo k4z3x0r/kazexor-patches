@@ -1,27 +1,29 @@
 {
-  "generatedAt": "2026-12-12T01:55:00Z",
-  "finalBundleMppSha256": "78dbe01b68467628b9eaa8c666cc1636395c55c7011792461e6b0fb6f4e22b51",
+  "generatedAt": "2026-12-12T02:50:00Z",
+  "headCodeCommit": "ce66ebb3",
+  "finalBundleMppSha256": "ccb2816742e8fe4ca75af5465887ad95a4758dc0c92ba24751bfc7cbab29d82a",
   "gradleFullSuite": {
-    "command": ".\\gradlew.bat :extensions:maps:testDebugUnitTest :extensions:photos:testDebugUnitTest :extensions:zalo:testDebugUnitTest :extensions:locket:testDebugUnitTest :extensions:netflix:testDebugUnitTest :patches:test :patches:checkAndroidApi :patches:generatePatchesList :patches:buildAndroid --console=plain",
+    "command": ".\\gradlew.bat :extensions:maps:testDebugUnitTest :extensions:locket:testDebugUnitTest :extensions:zalo:testDebugUnitTest :extensions:photos:testDebugUnitTest :extensions:netflix:testDebugUnitTest :patches:test :patches:checkAndroidApi :patches:generatePatchesList :patches:buildAndroid --console=plain",
     "result": "PASS (BUILD SUCCESSFUL)"
   },
   "ciGates": {
-    "provenance_attribution_gate": "PASS (sources=980, modified_by=0, patches=280, errors=0, warnings=0)",
-    "bytecode_safety_gate": "PASS (files=421, return_param_hooks=12, HIGH=0, MEDIUM=0, LOW=0, GUARDED=12)",
-    "feature_gap_gate": "PASS (apps=5, live_patches=280, blockers=0, warnings=0)",
-    "portfolio_quality_gate": "PASS (prod_files=985, secret_files=1576, so_16kb=1/1, blockers=0, warnings=0)",
-    "localization_quality_gate": "PASS (248 offline locales x 204 keys = 50,592 strings, errors=0, warnings=0)",
-    "verify_return_hooks_audit": "PASS (0 unguarded HIGH-risk, 14 guarded SAFE)",
-    "support_center_gate": "PASS (5/5 apps, errors=0, warnings=0)",
+    "portfolio_quality_gate": "PASS (prod_files=985, secret_files=1577, so_16kb=1/1, blockers=0, warnings=0)",
+    "localization_quality_gate": "PASS (248 offline locales x 204 keys = 50,592 strings, 17 RTL, errors=0, warnings=0)",
     "translation_review_gate": "PASS (invalid_records=0)",
-    "python_script_unittests": "PASS (40/40 tests)",
-    "js_syntax_check": "PASS (upstream_version_watch.mjs)"
+    "provenance_attribution_gate": "PASS (sources=980, modified_by=0, patches=280, errors=0, warnings=0)",
+    "support_center_gate": "PASS (5/5 apps, errors=0, warnings=0)",
+    "feature_gap_gate": "PASS (apps=5, live_patches=280, candidates=244, blockers=0, warnings=0)",
+    "verify_return_hooks_audit": "PASS (0 unguarded HIGH-risk, all guarded SAFE)",
+    "bytecode_safety_gate": "PASS (files=421, return_param_hooks=12, HIGH=0, MEDIUM=0, LOW=0, GUARDED=12)",
+    "aurora_performance_gate": "PASS (generatedJava=1096457/1572864B, packs=248, releaseArtifact=14107944/83886080B)",
+    "js_syntax_check": "PASS (upstream_version_watch.mjs)",
+    "python_script_unittests": "PASS (40/40 tests across 8 test modules)"
   },
   "morpheCliAndDeviceSmoke": {
-    "Google Maps 26.49.00": "PASS (45/45 --validate 0 errors, dexdump 13/13, 6 Lbquk; header hooks, 0 AD_ID/ADSERVICES perms, ART PASS 1930ms, live Hero 13/58->14/58->13/58 & Master Pause 0/58, Sensor Landscape + Font/DPI dialogs PASS, 0 crashes)",
-    "Google Photos 8.4.0 / 8.3.0": "PASS (32/32 --validate 0 errors on 8.3.0 corpus + dexdump 11/11; 34/34 + ART PASS + live Hub/Viewer Studio/RTL PASS on 8.4.0; PhotosExtensionLogicTest cleaned & PASS)",
-    "Zalo 26.12.01": "PASS (56/56 --validate 0 errors on .titanqa & .clone, dexdump 8/8, ART PASS 1829ms/1836ms, cold 977ms, live clone Hero 71/130->72/130->71/130 synced across search filter & switch toggle, 0 crashes)",
-    "Locket Widget 2.2.3": "BLOCKED_FOR_CLEAN_STOCK_REPATCH (stock 2.2.3 APK missing in local corpus; live installed 2.2.3 UI/Hub/Video switcher PASS with 0 crashes; 7 root-cause fixes unit-tested & bundled)",
-    "Netflix 9.95.0": "PASS (69/69 --validate 0 errors, dexdump 8/8, libkxguard.so loaded, ART PASS 1537ms, live Hub search '4k' + Master Pause 19/68->0/68->19/68 PASS, 0 crashes)"
+    "Google Maps 26.49.00": "PASS (45/45 --validate 0 errors, dexdump 13/13, ART PASS 1985ms, live 120Hz ON=120.00001Hz/mode=2 vs OFF=60.0Hz, KEEP_SCREEN_ON ON/OFF, FLAG_SECURE ON/OFF, non-root zaxor-maps://settings deep-link + Arabic RTL Light theme + 10x Hub soak 0 errors)",
+    "Google Photos 8.4.0 & 8.3.0": "PASS (34/34 --validate 0 errors on BOTH 8.4.0 & 8.3.0, dexdump 12/12 & 11/11, ART PASS 2373ms/2236ms, live 120Hz ON=120.00001Hz/mode=2 vs OFF=cleared, FLAG_SECURE ON, non-root zaxor-photos://settings deep-link + Arabic RTL Light theme + rotation/bg-fg 0 crashes)",
+    "Zalo 26.12.01": "PASS (56/56 --validate 0 errors on .clone & .titanqa, dexdump 8/8, shouldEnableSlideToSelect verified in classes7.dex, ART PASS 1832ms/1849ms, live Issue #102 550ms hold + 750px drag + 1200ms slow swipe scrolled rv_popover_options 600px with PopoverView open & 0 accidental clicks, rotation/bg-fg 0 crashes)",
+    "Locket Widget 1.247.3 (RN) & 2.2.3 (Native)": "PASS_ON_1_247_3_BLOCKED_ON_2_2_3 (63/63 --validate 0 errors on locket.apks 1.247.3, dexdump 7/7 OK, v3 signed; 2.2.3 clean-stock repatch/device-retest BLOCKED pending stock 2.2.3 APK; all 9 fixes unit-tested & bundled)",
+    "Netflix 9.95.0": "PASS (69/69 --validate 0 errors, dexdump 8/8, libkxguard.so actively blocking android15.logs.netflix.com DNS telemetry, ART PASS 1515ms, live 120Hz ON preferredDisplayMode=2 on both o.mMB & o.oTi vs OFF cleared, rotation/bg-fg 0 crashes)"
   }
 }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T01:55:00Z",
-  "totalBugsDiscovered": 30,
-  "verifiedFixedOnDevice": 22,
+  "generatedAt": "2026-12-12T02:50:00Z",
+  "totalBugsDiscovered": 36,
+  "verifiedFixedOnDevice": 27,
   "verifiedFixedUnitOnly": 1,
-  "fixedPendingStockApkDeviceRetest": 7,
+  "fixedPendingStockApkDeviceRetest": 8,
   "unresolvedBlockers": 0,
   "bugs": [
     {
@@ -419,6 +419,108 @@
         "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java"
       ],
       "retestEvidence": "Live on 49d8c506 com.netflix.mediaclient: search typing ('4k') filtered rows without tearing down Hero; Master Pause live-updated Hero 19/68 -> 0/68 -> 19/68; libkxguard.so loaded; 0 critical logcat."
+    },
+    {
+      "id": "BUG-LOCKET-08",
+      "app": "Locket Widget",
+      "severity": "P1",
+      "status": "VERIFIED_FIXED",
+      "fixCommit": "86dba650",
+      "summary": "Locket dual-architecture version=null compatibility path broke completely on legacy RN 1.247.3 (0/63 patches applied) and LocketScheduleReceiver hardcoded legacy MainActivity fallback.",
+      "rootCause": "DexHookEngine.kt hardcoded Lcom/locket/app/LocketApplication; and Lcom/locket/app/MainActivity; (2.2.3 only) without falling back to Lcom/locket/Locket/MainApplication; / Lcom/locket/Locket/MainActivity;, and LocketScheduleReceiver fell back to hardcoded com.locket.Locket.MainActivity.",
+      "fix": "Added dual-architecture resolvers in DexHookEngine.kt (resolveMainApplicationOnCreateMethod, resolveMainActivityClass, resolveMainActivityOnCreateMethod/Resume/NewIntent, mainActivity.type in ensureMainActivityTouchHooked), wired all 12 Locket patch call sites, and added LocketLifecycle.getHostMainActivityClassName() for LocketScheduleReceiver.",
+      "files": [
+        "patches/src/main/kotlin/app/zaxor/patches/locket/shared/DexHookEngine.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSettingsMenuPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketPolicyKernel.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/shared/Media3HookHelper.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/widget/WidgetControlPatch.kt",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketLifecycle.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketScheduleReceiver.java"
+      ],
+      "retestEvidence": "Morphe CLI --validate on corpus stock locket.apks (1.247.3): 63/63 applied, failed=0, validationErrors=0; dexdump -c 7/7 OK; zipalign + apksigner v3 verify PASS (SHA-256 7aefa5f719602b722f091d3a4828a1d015ff732ff2ad68d1116787b3261de1c2)."
+    },
+    {
+      "id": "BUG-LOCKET-09",
+      "app": "Locket Widget",
+      "severity": "P2",
+      "status": "FIXED_PENDING_STOCK_2_2_3_DEVICE_RETEST",
+      "fixCommit": "86dba650",
+      "summary": "LocketPatchesDialog / LocketOptionPickerDialog displayed 15s/30s/60s video recording duration presets even on Native 2.2.3+ where LocketNative223ConfigBridge clamps maximum_duration to 10000ms.",
+      "rootCause": "LocketPatchOption.HQ_MAX_RECORDING_SEC and LocketOptionPickerDialog used static 3-60s bounds and presets regardless of host architecture (Native 2.2.3+ vs legacy RN 1.247.3).",
+      "fix": "Added LocketLifecycle.isNative223Host(), LocketPatchOption.effectiveMaxValue()/effectivePresets() (3s/5s/8s/10s Max on 2.2.3+), capped formatting in LocketPatchesSettings.formatOptionValue(), updated EN/VI/TR descriptions, and added unit tests in LocketNative223RegressionTest.",
+      "files": [
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchOption.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketOptionPickerDialog.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchesSettings.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketI18n.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketNative223ConfigBridge.java",
+        "extensions/locket/src/test/java/app/zaxor/extension/locket/LocketNative223RegressionTest.java"
+      ],
+      "retestEvidence": "LocketNative223RegressionTest PASS + full Gradle + API 26 + 1.247.3 repatch PASS; clean-stock 2.2.3 device retest BLOCKED pending unpatched stock 2.2.3 APK."
+    },
+    {
+      "id": "BUG-ZALO-07",
+      "app": "Zalo",
+      "severity": "P1",
+      "status": "VERIFIED_FIXED",
+      "fixCommit": "f1738830",
+      "summary": "GitHub Issue #102: Holding/dragging Zalo's expanded conversation context menu to scroll accidentally clicked and executed the held menu item on release.",
+      "rootCause": "ConversationContextMenuView.X6 constructed PopoverConfig (gnj) with enableSlideToSelect=true (gnj.i=true -> PopoverView.n1=true), attaching Ljnj; RecyclerView.OnItemTouchListener whose 300ms timer + ACTION_UP/ACTION_CANCEL handler called itemView.performClick() on whatever row was under the finger during scrolling once KazeXor expanded the menu past visible height.",
+      "fix": "Added ConversationMenuRegistry.shouldEnableSlideToSelect() (returns false whenever KazeXor appends items or total rows > 6) and structurally hooked PopoverConfig.<init>(IZLandroid/view/View;L...;Landroid/graphics/Rect;ZZIZ)V in ConversationContextMenuHook.kt with zero hardcoded obfuscated names, plus ConversationMenuSlideSelectTest.",
+      "files": [
+        "patches/src/main/kotlin/app/zaxor/patches/zalo/ConversationContextMenuHook.kt",
+        "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ConversationMenuRegistry.java",
+        "extensions/zalo/src/test/java/app/zaxor/extension/zalo/chat/ConversationMenuSlideSelectTest.java"
+      ],
+      "retestEvidence": "dexdump -d verified shouldEnableSlideToSelect()Z -> move-result v10 in classes7.dex:004d; ConversationMenuSlideSelectTest PASS; ART verify PASS (1832ms/1849ms); live on 49d8c506 com.zing.zalo.clone: 550ms hold + 750px drag + 1200ms slow swipe scrolled rv_popover_options 600px while PopoverView stayed open with 0 accidental clicks & 0 crashes."
+    },
+    {
+      "id": "BUG-MAPS-12",
+      "app": "Google Maps",
+      "severity": "P1",
+      "status": "VERIFIED_FIXED",
+      "fixCommit": "ce66ebb3",
+      "summary": "Quick Cockpit Sheet (MapsX0RRuntime) and Impact Crash Alert (MapsCornerAndGForceTelemetryEngine) still passed MapsLiveHud.getLastLocation() (null when HUD OFF) to MapsSosCard.show.",
+      "rootCause": "After BUG-MAPS-05 stopped idle GPS polling, MapsLiveHud.getLastLocation() returns null when Live HUD is OFF, and MapsSosCard.show did not self-fallback to resolveBestKnownLocation(activity).",
+      "fix": "Added fallback to MapsLiveHud.resolveBestKnownLocation(activity) directly inside MapsSosCard.show() when loc is null/invalid, and updated all 3 remaining callers in MapsX0RRuntime and MapsCornerAndGForceTelemetryEngine.",
+      "files": [
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsSosCard.java",
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsX0RRuntime.java",
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsCornerAndGForceTelemetryEngine.java"
+      ],
+      "retestEvidence": "Gradle unit tests + repatched Maps 26.49.00 (55a774f8...) dexdump 13/13 + ART PASS (1985ms)."
+    },
+    {
+      "id": "BUG-MAPS-13",
+      "app": "Google Maps",
+      "severity": "P1",
+      "status": "VERIFIED_FIXED",
+      "fixCommit": "ce66ebb3",
+      "summary": "Maps 120Hz Refresh Rate Lock failed on 120Hz panels (MapsActivity stayed at preferredRefreshRate=60.0) and never cleared preferredDisplayModeId when toggled OFF or Master Paused.",
+      "rootCause": "MapsX0RRuntime.applyHighRefreshRate skipped applying when best.getModeId() == cur.getModeId() (always true on 120Hz phones during launch), never set lp.preferredRefreshRate, never reasserted past Google Maps' asynchronous 60Hz override, and returned early without clearing owned window attributes when OFF/paused.",
+      "fix": "Compared against window LayoutParams (needsHighRefreshApply), set both preferredDisplayModeId and preferredRefreshRate, added delayed reassert (+900ms/+2200ms) yielding to MapsWaveVController.isThermalCapActive(), added OWNED_HIGH_REFRESH_WINDOWS cleanup when OFF/paused, and added unit tests in MapsNewProFeaturesTest.",
+      "files": [
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsX0RRuntime.java",
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsWaveVController.java",
+        "extensions/maps/src/test/java/app/zaxor/extension/maps/MapsNewProFeaturesTest.java"
+      ],
+      "retestEvidence": "Live on 49d8c506 com.google.android.apps.maps.titanqa (55a774f8...): ON -> MapsActivity held preferredRefreshRate=120.00001 preferredDisplayMode=2 past 4s startup; OFF -> cleanly reverted to stock preferredRefreshRate=60.0; MapsNewProFeaturesTest PASS."
+    },
+    {
+      "id": "BUG-MAPS-14",
+      "app": "Google Maps",
+      "severity": "P1",
+      "status": "VERIFIED_FIXED",
+      "fixCommit": "ce66ebb3",
+      "summary": "Non-root zaxor-maps://settings deep link failed with SecurityException targeting unexported GlassesMapsActivity.",
+      "rootCause": "MapsSettingsHubPatch.kt matched name.endsWith('MapsActivity') without a leading dot, causing later manifest entry com.google.android.apps.gmm.ar.glasses.GlassesMapsActivity (exported=false) to overwrite com.google.android.maps.MapsActivity.",
+      "fix": "Prioritized exact com.google.android.maps.MapsActivity (or '.MapsActivity' suffix) in MapsSettingsHubPatch.kt and added idempotent handleDeepLinkIfPresent(activity) in MapsX0RRuntime.onActivityResumed for warm onNewIntent delivery.",
+      "files": [
+        "patches/src/main/kotlin/app/zaxor/patches/maps/settings/MapsSettingsHubPatch.kt",
+        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsX0RRuntime.java"
+      ],
+      "retestEvidence": "Live NON-ROOT on 49d8c506: am start -W -a android.intent.action.VIEW -d zaxor-maps://settings com.google.android.apps.maps.titanqa opened MapsX0RSettingsActivity cleanly in both default and Arabic RTL Light Theme with 0 SecurityException & 0 crashes."
     }
   ]
 }

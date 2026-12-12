@@ -2,22 +2,31 @@
   "campaign": "KAZEXOR TITAN — ABSOLUTE RUNTIME QA",
   "branch": "dev",
   "baseCommit": "684a0870",
-  "updatedAt": "2026-12-12T01:55:00Z",
+  "headCodeCommit": "ce66ebb3",
+  "bundleMppSha256": "ccb2816742e8fe4ca75af5465887ad95a4758dc0c92ba24751bfc7cbab29d82a",
+  "updatedAt": "2026-12-12T02:50:00Z",
   "completedApps": [
     "Google Maps",
     "Google Photos",
     "Zalo",
     "Netflix"
   ],
-  "blockedApps": [
-    "Locket Widget (repatch/device-retest of 7 fixes blocked by missing stock unpatched 2.2.3 APK)"
+  "partiallyVerifiedApps": [
+    "Locket Widget (1.247.3 dual-arch 63/63 Morphe --validate + dexdump + v3 signed PASS; 2.2.3 clean-stock repatch/device-retest BLOCKED by missing stock 2.2.3 APK)"
   ],
-  "totalBugsFound": 30,
-  "totalBugsFixedInCode": 30,
-  "totalBugsVerifiedOnDevice": 22,
+  "totalDistributedPatches": 280,
+  "totalIndividualFeatures": 534,
+  "featureDispositions": {
+    "MANUAL_TEST_REQUIRED": 356,
+    "PASS": 55,
+    "BLOCKED": 123
+  },
+  "totalBugsFound": 36,
+  "totalBugsFixedInCode": 36,
+  "totalBugsVerifiedOnDeviceOrBinary": 27,
   "totalBugsVerifiedUnitOnly": 1,
-  "totalBugsPendingStockApkRetest": 7,
+  "totalBugsPendingStock223ApkRetest": 8,
   "allCiGatesPass": true,
   "stablePromotionEligible": false,
-  "stablePromotionBlocker": "Locket 2.2.3 clean-stock APK repatch/device-retest pending + Morphe 24-48h dev validation period not yet elapsed."
+  "stablePromotionBlocker": "Locket 2.2.3 clean-stock APK repatch/device-retest pending (BLOCKER-01) + Morphe 24-48h dev validation period not yet elapsed (BLOCKER-04)."
 }
