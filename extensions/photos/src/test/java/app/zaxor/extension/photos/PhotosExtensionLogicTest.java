@@ -637,6 +637,15 @@ public class PhotosExtensionLogicTest {
         assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
     }
 
+    @Test
+    public void testHighRefreshNeedsApplyChecksBothModeIdAndRefreshRate() {
+        assertTrue(PhotosWindowController.needsHighRefreshApply(0, 60.0f, 2, 120.0f));
+        assertTrue(PhotosWindowController.needsHighRefreshApply(2, 60.0f, 2, 120.0f));
+        assertTrue(PhotosWindowController.needsHighRefreshApply(0, 120.0f, 2, 120.0f));
+        assertFalse(PhotosWindowController.needsHighRefreshApply(2, 120.0f, 2, 120.0f));
+        assertFalse(PhotosWindowController.needsHighRefreshApply(0, 0f, 0, 120.0f));
+    }
+
     private static void putAscii(byte[] buf, int off, String s) {
         byte[] b = s.getBytes(StandardCharsets.ISO_8859_1);
         System.arraycopy(b, 0, buf, off, b.length);
