@@ -181,6 +181,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.MESSAGE_SHIELD_INBOX,
             ZaxorPrefs.MESSAGE_SHIELD_CHAT,
             ZaxorPrefs.MESSAGE_SHIELD_FAB,
+            ZaxorPrefs.MESSAGE_SHIELD_CHAT_HEADER,
             ZaxorPrefs.EXACT_TIMESTAMPS,
             ZaxorPrefs.KEEP_SCREEN_ON_IN_CHAT,
             ZaxorPrefs.CONFIRM_STICKER_SEND,

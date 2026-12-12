@@ -1469,11 +1469,11 @@ public final class ZaxorSettingsPage {
         if ((features & FEATURE_MESSAGE_SHIELD) != 0) {
             LinearLayout shieldGroup = ZaloUi.linkedRows(list, context, darkMode);
             boolean shieldOn = prefs.getBoolean(ZaxorPrefs.MESSAGE_SHIELD, false);
-            View[] shieldChildren = new View[5];
+            View[] shieldChildren = new View[6];
             String shieldLabel = vietnamese ? "Khiên che tin nhắn chống nhìn trộm" : "Message shield (privacy blur)";
             String shieldNote = vietnamese
-                ? "Làm mờ danh sách tin nhắn và nội dung trò chuyện, tùy chỉnh độ mờ & tự che lại khi mở app"
-                : "Blurs inbox previews and chat bubbles with customizable blur intensity and auto-resume shield";
+                ? "Làm mờ danh sách tin nhắn và nội dung trò chuyện, thêm nút mắt ngay thanh tiêu đề chat, tùy chỉnh độ mờ & tự che lại khi mở app"
+                : "Blurs inbox previews and chat bubbles with a 1-tap chat title-bar eye button, blur intensity & auto-resume shield";
             View shieldMaster = ZaloUi.toggleRow(shieldGroup, context, shieldLabel, "shield", shieldOn, darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_SHIELD, checked).apply();
@@ -1483,7 +1483,7 @@ public final class ZaxorSettingsPage {
                     MessageShield.refreshAll();
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(shieldMaster), shieldLabel, shieldNote, darkMode);
-            SettingsSearch.tagKeywords(shieldMaster, "blur shield anti snooping privacy che mo nhin trom");
+            SettingsSearch.tagKeywords(shieldMaster, "blur shield anti snooping privacy che mo nhin trom mat tieu de");
 
             shieldChildren[0] = ZaloUi.toggleRow(shieldGroup, context,
                 vietnamese ? "Che danh sách Tin nhắn" : "Shield Messages list", "chat",
@@ -1499,14 +1499,26 @@ public final class ZaxorSettingsPage {
                     prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_SHIELD_CHAT, checked).apply();
                     MessageShield.refreshAll();
                 });
-            shieldChildren[2] = ZaloUi.toggleRow(shieldGroup, context,
-                vietnamese ? "Hiện nút nhanh bật/tắt khiên" : "Show quick shield toggle button", "full_view",
+            String headerEyeLabel = vietnamese ? "Nút mắt che mờ trên thanh tiêu đề chat" : "Chat header blur eye button";
+            String headerEyeNote = vietnamese
+                ? "Đặt nút mắt bật/tắt nhanh ngay thanh tiêu đề đoạn chat giống nút Ẩn Đã xem (tự ẩn nút nổi góc dưới trong chat)"
+                : "Places a 1-tap eye toggle in the chat title bar like Hide Seen (replaces floating pill inside chats)";
+            shieldChildren[2] = ZaloUi.toggleRow(shieldGroup, context, headerEyeLabel, "unhide",
+                prefs.getBoolean(ZaxorPrefs.MESSAGE_SHIELD_CHAT_HEADER, true), darkMode,
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_SHIELD_CHAT_HEADER, checked).apply();
+                    MessageShield.refreshAll();
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(shieldChildren[2]), headerEyeLabel, headerEyeNote, darkMode);
+            SettingsSearch.tagKeywords(shieldChildren[2], "eye header toolbar chat blur shield mat che mo tieu de");
+            shieldChildren[3] = ZaloUi.toggleRow(shieldGroup, context,
+                vietnamese ? "Hiện nút nổi bật/tắt khiên" : "Show floating shield pill", "full_view",
                 prefs.getBoolean(ZaxorPrefs.MESSAGE_SHIELD_FAB, true), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_SHIELD_FAB, checked).apply();
                     MessageShield.refreshAll();
                 });
-            shieldChildren[3] = ZaloUi.toggleRow(shieldGroup, context,
+            shieldChildren[4] = ZaloUi.toggleRow(shieldGroup, context,
                 vietnamese ? "Tự bật che mờ khi mở lại Zalo" : "Auto-blur whenever returning to Zalo", "lock",
                 prefs.getBoolean(ZaxorPrefs.MESSAGE_SHIELD_AUTO_RESUME, false), darkMode,
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.MESSAGE_SHIELD_AUTO_RESUME, checked).apply());
@@ -1532,7 +1544,7 @@ public final class ZaxorSettingsPage {
                 MessageShield.refreshAll();
             });
             shieldGroup.addView(blurRow);
-            shieldChildren[4] = blurRow;
+            shieldChildren[5] = blurRow;
             for (View child : shieldChildren) child.setVisibility(shieldOn ? View.VISIBLE : View.GONE);
         }
         if ((features & FEATURE_EXACT_TIMESTAMPS) != 0) {

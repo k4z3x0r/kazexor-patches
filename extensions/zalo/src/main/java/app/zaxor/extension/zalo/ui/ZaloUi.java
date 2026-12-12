@@ -42,7 +42,9 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.PathInterpolator;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -1255,6 +1257,52 @@ public final class ZaloUi {
     public static TextView button(Context context, String value, boolean primary, boolean darkMode) {
         return primary ? pill(context, value, accentColor(darkMode), onAccentColor(darkMode), darkMode)
             : pill(context, value, darkMode ? 0xFF34363A : 0xFFEAEDF0, textColor(context, darkMode), darkMode);
+    }
+
+    /** Theme resource for platform {@link android.app.AlertDialog.Builder} matching Zalo's Light/Dark mode. */
+    public static int dialogTheme(boolean darkMode) {
+        return darkMode
+            ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+            : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+    }
+
+    /**
+     * Styles a {@link CheckBox} placed inside a dark/light {@link android.app.AlertDialog} so its
+     * label and checkbox outline remain high-contrast even when Zalo's Activity theme resolves light
+     * text attributes onto a dark alert card (Issue #113).
+     */
+    public static void styleDialogCheckBox(CheckBox cb, Context context, boolean darkMode) {
+        if (cb == null || context == null) return;
+        cb.setTextColor(primaryText(context, darkMode));
+        cb.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        int padV = px(context, 7);
+        cb.setPaddingRelative(px(context, 6), padV, px(context, 4), padV);
+        int unchecked = darkMode ? 0xFFB8C4D4 : 0xFF5A687A;
+        int accent = accentColor(darkMode);
+        int[][] states = new int[][] {
+            new int[] { android.R.attr.state_checked },
+            new int[] { }
+        };
+        cb.setButtonTintList(new ColorStateList(states, new int[] { accent, unchecked }));
+    }
+
+    /**
+     * Styles an {@link EditText} placed inside a dark/light {@link android.app.AlertDialog} with
+     * readable text, readable hint color, and a subtle rounded border box (Issue #113).
+     */
+    public static void styleDialogEditText(EditText edit, Context context, boolean darkMode) {
+        if (edit == null || context == null) return;
+        edit.setTextColor(primaryText(context, darkMode));
+        edit.setHintTextColor(secondaryText(darkMode));
+        edit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(px(context, 10));
+        bg.setColor(darkMode ? 0xFF20252E : 0xFFF3F6FA);
+        bg.setStroke(Math.max(1, px(context, 1)), darkMode ? 0xFF3A4352 : 0xFFD0D9E6);
+        edit.setBackground(bg);
+        int ph = px(context, 12);
+        int pv = px(context, 10);
+        edit.setPaddingRelative(ph, pv, ph, pv);
     }
 
     /** Background of {@link #confirm}'s box. */

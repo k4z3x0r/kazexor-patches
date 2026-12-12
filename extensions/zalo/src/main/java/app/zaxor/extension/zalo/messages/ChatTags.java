@@ -1522,7 +1522,7 @@ public final class ChatTags {
 
         deleteBtn.setOnClickListener(v -> {
             if (checkedIds.isEmpty()) return;
-            new AlertDialog.Builder(activity)
+            new AlertDialog.Builder(activity, ZaloUi.dialogTheme(dark))
                 .setTitle(vi ? "X\u00f3a c\u00e1c tab \u0111\u00e3 ch\u1ecdn?" : "Delete selected tabs?")
                 .setMessage(vi ? "H\u1ed9i tho\u1ea1i v\u1eabn hi\u1ec7n trong T\u1ea5t c\u1ea3."
                                : "Conversations will still appear in All.")

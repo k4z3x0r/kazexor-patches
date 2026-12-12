@@ -196,30 +196,38 @@ public class GlassConfigTest {
     @Test
     public void unifiedCrystalSurfaceOpticsMatchDockClarityWhilePreservingTextContrast() {
         assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(0), 0.001f);
-        assertEquals(3.36f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(8), 0.01f);
-        assertEquals(3.4f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(16), 0.001f);
+        assertEquals(2.40f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(8), 0.01f);
+        assertEquals(2.4f, LiquidGlassNav.resolveSurfaceCrystalBlurDp(16), 0.001f);
 
         assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(0), 0.001f);
         assertEquals(12.96f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(24), 0.01f);
         assertEquals(14.5f, LiquidGlassNav.resolveSurfaceCrystalRefractDp(40), 0.001f);
 
+        // Dispersion stays strictly <= 0.08f to prevent rainbow border artifacts on circular QR/+ buttons (#107)
         assertEquals(0f, LiquidGlassNav.resolveSurfaceCrystalDispersion(0f), 0.001f);
-        assertEquals(0.15f, LiquidGlassNav.resolveSurfaceCrystalDispersion(0.5f), 0.001f);
-        assertEquals(0.16f, LiquidGlassNav.resolveSurfaceCrystalDispersion(1.0f), 0.001f);
+        assertEquals(0.08f, LiquidGlassNav.resolveSurfaceCrystalDispersion(0.5f), 0.001f);
+        assertEquals(0.08f, LiquidGlassNav.resolveSurfaceCrystalDispersion(1.0f), 0.001f);
 
         int darkSurface = LiquidGlassNav.resolveSurfaceCrystalTintArgb(true, 0x48, false);
         int darkSurfaceA = (darkSurface >>> 24) & 0xFF;
-        assertTrue("Dark crystal bar tint stays translucent [0x1C..0x36], got " + darkSurfaceA,
-            darkSurfaceA >= 0x1C && darkSurfaceA <= 0x36);
+        assertTrue("Dark crystal bar tint stays obsidian-harmonized [0x18..0x30], got " + darkSurfaceA,
+            darkSurfaceA >= 0x18 && darkSurfaceA <= 0x30);
         int lightSurface = LiquidGlassNav.resolveSurfaceCrystalTintArgb(false, 0x60, false);
         int lightSurfaceA = (lightSurface >>> 24) & 0xFF;
         assertTrue("Light crystal bar tint stays legible ice [0x32..0x54], got " + lightSurfaceA,
             lightSurfaceA >= 0x32 && lightSurfaceA <= 0x54);
 
-        // Long-press popup overlay carries slightly stronger frosted opacity for dense menu rows
+        // Long-press popup overlay stays genuinely translucent while slightly richer than bars (#107)
         int darkOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(true, 0x48, true) >>> 24) & 0xFF;
         int lightOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(false, 0x60, true) >>> 24) & 0xFF;
-        assertTrue(darkOverlayA > darkSurfaceA && darkOverlayA <= 0x58);
-        assertTrue(lightOverlayA > lightSurfaceA && lightOverlayA <= 0x78);
+        assertTrue(darkOverlayA > darkSurfaceA && darkOverlayA <= 0x46);
+        assertTrue(lightOverlayA > lightSurfaceA && lightOverlayA <= 0x6A);
+
+        // Dark mode crystal bevel rim stays razor-sleek and translucent (Issue #107 follow-up)
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, false) <= 0.85f);
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, true) <= 0.80f);
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, false)
+            < LiquidGlassNav.resolveCrystalRimStrokeFactor(false, false));
+        assertTrue(LiquidGlassNav.resolveCrystalRimPeakAlpha(true) <= 0x90);
     }
 }

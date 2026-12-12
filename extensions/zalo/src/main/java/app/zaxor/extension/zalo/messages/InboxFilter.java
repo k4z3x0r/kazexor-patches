@@ -1055,30 +1055,81 @@ public final class InboxFilter {
     }
 
     /**
+     * Pure top-padding calculator for in-place {@code tabRow} under Full-Bleed Floating Glass:
+     * keeps the row (whether showing {@link InboxTabDock} OR native {@code Ưu tiên / Khác})
+     * strictly below {@code zalo_action_bar} so it never collides with the status bar (Issue #109).
+     */
+    public static int resolveInPlaceFullBleedPadTop(int origPadTop, int fullBleedTopOverlap) {
+        return origPadTop + Math.max(0, fullBleedTopOverlap);
+    }
+
+    /**
+     * Re-applies Full-Bleed top offsets across all mounted Inbox bars once {@code zalo_action_bar}
+     * finishes measuring (called from {@link LiquidGlassNav}).
+     */
+    public static void refreshFullBleedOffsets() {
+        List<BarHandle> snapshot;
+        synchronized (LOCK) {
+            snapshot = new ArrayList<>();
+            for (WeakReference<BarHandle> ref : BARS.values()) {
+                BarHandle h = ref == null ? null : ref.get();
+                if (h != null && h.rootView != null) snapshot.add(h);
+            }
+        }
+        if (snapshot.isEmpty()) return;
+        Handler main = new Handler(Looper.getMainLooper());
+        main.post(() -> {
+            for (BarHandle handle : snapshot) {
+                Context ctx = handle.rootView.getContext();
+                if (ctx != null) {
+                    boolean enabled = isEnabled(ctx);
+                    updateFullBleedTopOffset(handle, enabled);
+                    ensureListClearsDock(handle, enabled);
+                }
+            }
+        });
+    }
+
+    /**
      * When opt-in Full-Bleed Floating Liquid Glass is enabled, {@code pager} starts at y = 0 behind
-     * the floating top {@code zalo_action_bar}. Offset the floating {@link InboxTabDock} cleanly below
-     * the top capsule so both glass bars float over scrolling conversations with a crisp 4dp gap.
+     * the floating top {@code zalo_action_bar}. Offset the floating {@link InboxTabDock} (and native
+     * {@code Ưu tiên / Khác} row when {@link InboxFilter} is disabled) cleanly below the top capsule
+     * so nothing overlaps the status bar and the Search bar always sits on top (Issue #109).
      */
     static void updateFullBleedTopOffset(BarHandle handle, boolean visible) {
         if (handle == null || handle.rootView == null) return;
         Context ctx = handle.rootView.getContext();
         if (ctx == null) return;
-        int topOverlap = visible ? LiquidGlassNav.topOverlapFor(handle.rootView) : 0;
-        int targetMargin = topOverlap > 0 ? topOverlap + ZaloUi.px(ctx, 4) : 0;
+        int fullBleedTop = LiquidGlassNav.topOverlapFor(handle.rootView);
         if (handle.inPlaceMode && handle.backup != null) {
-            int desiredPadTop = handle.backup.origPadTop + topOverlap;
-            if (handle.backup.tabRow.getPaddingTop() != desiredPadTop) {
-                handle.backup.tabRow.setPaddingRelative(
-                    handle.backup.tabRow.getPaddingStart(),
-                    desiredPadTop,
-                    handle.backup.tabRow.getPaddingEnd(),
-                    handle.backup.tabRow.getPaddingBottom());
+            ViewGroup.LayoutParams rlp = handle.backup.tabRow.getLayoutParams();
+            if (rlp instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) rlp;
+                int desiredTopMargin = resolveInPlaceFullBleedPadTop(handle.backup.origTopMargin, fullBleedTop);
+                if (mlp.topMargin != desiredTopMargin) {
+                    mlp.topMargin = desiredTopMargin;
+                    handle.backup.tabRow.setLayoutParams(mlp);
+                }
+            } else {
+                int desiredPadTop = resolveInPlaceFullBleedPadTop(handle.backup.origPadTop, fullBleedTop);
+                if (fullBleedTop > 0) {
+                    handle.backup.tabRow.setBackground(null);
+                }
+                if (handle.backup.tabRow.getPaddingTop() != desiredPadTop) {
+                    handle.backup.tabRow.setPaddingRelative(
+                        handle.backup.tabRow.getPaddingStart(),
+                        desiredPadTop,
+                        handle.backup.tabRow.getPaddingEnd(),
+                        handle.backup.tabRow.getPaddingBottom());
+                }
             }
-            if (topOverlap > 0) {
+            if (visible && fullBleedTop > 0) {
                 handle.dock.setConversationBackdrop(handle.listView, true);
             }
             return;
         }
+        int topOverlap = visible ? fullBleedTop : 0;
+        int targetMargin = topOverlap > 0 ? topOverlap + ZaloUi.px(ctx, 4) : 0;
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
         if (lp instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
@@ -1096,6 +1147,10 @@ public final class InboxFilter {
         if (handle == null || handle.rootView == null || handle.listView == null || handle.adjustingPadding) return;
         View listView = handle.listView;
         View dockView = handle.rootView;
+        // Skip no-op work when hidden and no extra padding was ever applied, and preserve existing
+        // padding across transient zero-height transition frames (e.g. returning from Chat, #115).
+        if (!visible && handle.appliedExtraTop == 0) return;
+        if (visible && (!dockView.isShown() || dockView.getHeight() <= 0 || listView.getHeight() <= 0)) return;
         int dockBottom = 0;
         int listTop = 0;
         if (dockView.getHeight() > 0 && listView.getHeight() > 0) {
@@ -1386,8 +1441,25 @@ public final class InboxFilter {
                 handle.dock.setNativeFilterFloated(false);
             }
         } else {
+            int fullBleedTop = LiquidGlassNav.topOverlapFor(handle.rootView);
             b.tabRow.setBackground(b.origRowBg);
-            b.tabRow.setPaddingRelative(b.origPadStart, b.origPadTop, b.origPadEnd, b.origPadBottom);
+            ViewGroup.LayoutParams rlp = b.tabRow.getLayoutParams();
+            if (rlp instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) rlp;
+                int desiredTopMargin = resolveInPlaceFullBleedPadTop(b.origTopMargin, fullBleedTop);
+                if (mlp.topMargin != desiredTopMargin) {
+                    mlp.topMargin = desiredTopMargin;
+                    b.tabRow.setLayoutParams(mlp);
+                }
+                b.tabRow.setPaddingRelative(b.origPadStart, b.origPadTop, b.origPadEnd, b.origPadBottom);
+            } else {
+                if (fullBleedTop > 0) b.tabRow.setBackground(null);
+                b.tabRow.setPaddingRelative(
+                    b.origPadStart,
+                    resolveInPlaceFullBleedPadTop(b.origPadTop, fullBleedTop),
+                    b.origPadEnd,
+                    b.origPadBottom);
+            }
             slotLp.width = b.origSlotWidth;
             slotLp.weight = b.origSlotWeight;
             slotLp.setMarginStart(b.origSlotMarginStart);
@@ -1586,6 +1658,7 @@ public final class InboxFilter {
         final int origPadTop;
         final int origPadEnd;
         final int origPadBottom;
+        final int origTopMargin;
         final int origSlotWidth;
         final float origSlotWeight;
         final int origSlotMarginStart;
@@ -1608,6 +1681,9 @@ public final class InboxFilter {
             this.origPadTop = origPadTop;
             this.origPadEnd = origPadEnd;
             this.origPadBottom = origPadBottom;
+            ViewGroup.LayoutParams rlp = tabRow != null ? tabRow.getLayoutParams() : null;
+            this.origTopMargin = rlp instanceof ViewGroup.MarginLayoutParams
+                ? ((ViewGroup.MarginLayoutParams) rlp).topMargin : 0;
             this.origSlotWidth = origSlotWidth;
             this.origSlotWeight = origSlotWeight;
             this.origSlotMarginStart = origSlotMarginStart;

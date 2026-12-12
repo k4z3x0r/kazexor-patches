@@ -162,6 +162,7 @@ public final class NotificationRulesPage {
             EditText input = new EditText(context);
             input.setSingleLine(true);
             input.setHint(vietnamese ? "Nhập từ khóa hoặc tên..." : "Enter keyword or sender name...");
+            ZaloUi.styleDialogEditText(input, context, darkMode);
             int p = ZaloUi.px(context, 18);
             LinearLayout wrap = new LinearLayout(context);
             wrap.setPadding(p, ZaloUi.px(context, 8), p, 0);
