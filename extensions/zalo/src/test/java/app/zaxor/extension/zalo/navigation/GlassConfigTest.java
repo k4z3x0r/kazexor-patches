@@ -217,10 +217,17 @@ public class GlassConfigTest {
         assertTrue("Light crystal bar tint stays legible ice [0x32..0x54], got " + lightSurfaceA,
             lightSurfaceA >= 0x32 && lightSurfaceA <= 0x54);
 
-        // Long-press popup overlay carries slightly stronger frosted opacity for dense menu rows
+        // Long-press popup overlay stays genuinely translucent while slightly richer than bars (#107)
         int darkOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(true, 0x48, true) >>> 24) & 0xFF;
         int lightOverlayA = (LiquidGlassNav.resolveSurfaceCrystalTintArgb(false, 0x60, true) >>> 24) & 0xFF;
-        assertTrue(darkOverlayA > darkSurfaceA && darkOverlayA <= 0x54);
-        assertTrue(lightOverlayA > lightSurfaceA && lightOverlayA <= 0x78);
+        assertTrue(darkOverlayA > darkSurfaceA && darkOverlayA <= 0x46);
+        assertTrue(lightOverlayA > lightSurfaceA && lightOverlayA <= 0x6A);
+
+        // Dark mode crystal bevel rim stays razor-sleek and translucent (Issue #107 follow-up)
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, false) <= 0.85f);
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, true) <= 0.80f);
+        assertTrue(LiquidGlassNav.resolveCrystalRimStrokeFactor(true, false)
+            < LiquidGlassNav.resolveCrystalRimStrokeFactor(false, false));
+        assertTrue(LiquidGlassNav.resolveCrystalRimPeakAlpha(true) <= 0x90);
     }
 }

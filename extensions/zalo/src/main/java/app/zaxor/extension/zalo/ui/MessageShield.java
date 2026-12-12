@@ -221,6 +221,12 @@ public final class MessageShield {
             snapshot = new ArrayList<>(HOSTS.values());
         }
         if (snapshot.isEmpty()) return;
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            for (ShieldHost host : snapshot) {
+                applyHost(host);
+            }
+            return;
+        }
         Handler main = new Handler(Looper.getMainLooper());
         main.post(() -> {
             for (ShieldHost host : snapshot) {
@@ -242,6 +248,24 @@ public final class MessageShield {
     private static void attach(View root, int scope) {
         if (root == null) return;
         try {
+            // Mount synchronously on the main thread when the hierarchy is ready so the Chat header
+            // eye toggle is present on Frame 0 instead of popping in 1 frame late (Issue #115).
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                attachOnMain(root, scope);
+                if (scope == SCOPE_CHAT) {
+                    ShieldHost host;
+                    synchronized (LOCK) {
+                        host = HOSTS.get(root);
+                    }
+                    if (host != null && host.headerButton() != null) {
+                        return;
+                    }
+                } else {
+                    synchronized (LOCK) {
+                        if (HOSTS.containsKey(root)) return;
+                    }
+                }
+            }
             root.post(() -> attachOnMain(root, scope));
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.MESSAGE_SHIELD, TAG, "attach post failed", failure);

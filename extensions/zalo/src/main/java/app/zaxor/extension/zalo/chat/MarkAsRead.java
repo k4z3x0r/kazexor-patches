@@ -122,17 +122,34 @@ public final class MarkAsRead {
 
             // 1. Optional 1-tap Quick "Hide Seen" stealth toggle button in Chat Header toolbar.
             boolean showQuickSeen = normalChat && ChatOptions.isQuickSeenToggleShown(context);
+            boolean headerChanged = false;
             if (!showQuickSeen) {
-                if (quickSeenBtn != null) container.removeView(quickSeenBtn);
+                if (quickSeenBtn != null) {
+                    container.removeView(quickSeenBtn);
+                    headerChanged = true;
+                }
             } else {
                 if (quickSeenBtn == null) quickSeenBtn = createQuickSeenButton(context);
                 if (quickSeenBtn != null) {
                     updateQuickSeenVisual(quickSeenBtn, context);
                     quickSeenBtn.setOnClickListener(view -> onQuickSeenToggleClick(view.getContext(), chatView));
-                    if (quickSeenBtn.getParent() != null) {
-                        ((ViewGroup) quickSeenBtn.getParent()).removeView(quickSeenBtn);
+                    // Avoid unconditional removeView/addView when already mounted ahead of drawer
+                    // so header action icons never collapse & jump horizontally for 1 frame (Issue #115).
+                    int drawerIdx = container.indexOfChild(drawer);
+                    if (quickSeenBtn.getParent() != container) {
+                        if (quickSeenBtn.getParent() instanceof ViewGroup) {
+                            ((ViewGroup) quickSeenBtn.getParent()).removeView(quickSeenBtn);
+                        }
+                        container.addView(quickSeenBtn, Math.max(0, drawerIdx));
+                        headerChanged = true;
+                    } else {
+                        int curIdx = container.indexOfChild(quickSeenBtn);
+                        if (drawerIdx >= 0 && curIdx > drawerIdx) {
+                            container.removeView(quickSeenBtn);
+                            container.addView(quickSeenBtn, Math.max(0, container.indexOfChild(drawer)));
+                            headerChanged = true;
+                        }
                     }
-                    container.addView(quickSeenBtn, Math.max(0, container.indexOfChild(drawer)));
                 }
             }
 
@@ -141,8 +158,11 @@ public final class MarkAsRead {
                 && ChatOptions.isReadReceiptsHidden(context)
                 && ChatOptions.isMarkAsReadButtonShown(context);
             if (!show) {
-                if (button != null) container.removeView(button);
-                if (app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
+                if (button != null) {
+                    container.removeView(button);
+                    headerChanged = true;
+                }
+                if (headerChanged && app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
                     app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
                 }
                 return;
@@ -151,9 +171,22 @@ public final class MarkAsRead {
             if (button == null) button = createButton(context);
             if (button == null) return;
             bindButton(button, chatView);
-            if (button.getParent() != null) ((ViewGroup) button.getParent()).removeView(button);
-            container.addView(button, Math.max(0, container.indexOfChild(drawer)));
-            if (app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
+            int drawerIdx = container.indexOfChild(drawer);
+            if (button.getParent() != container) {
+                if (button.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) button.getParent()).removeView(button);
+                }
+                container.addView(button, Math.max(0, drawerIdx));
+                headerChanged = true;
+            } else {
+                int curIdx = container.indexOfChild(button);
+                if (drawerIdx >= 0 && curIdx > drawerIdx) {
+                    container.removeView(button);
+                    container.addView(button, Math.max(0, container.indexOfChild(drawer)));
+                    headerChanged = true;
+                }
+            }
+            if (headerChanged && app.zaxor.extension.zalo.ui.MessageShield.isEnabled(context)) {
                 app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
             }
         } catch (Exception | LinkageError error) {

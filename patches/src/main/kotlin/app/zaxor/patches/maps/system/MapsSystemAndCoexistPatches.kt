@@ -85,6 +85,7 @@ val mapsCleanRoomClonePackagePatch = patch(
         ensureMapsLifecycleHooked()
         ensureMapsApiIdentityBridged()
         ensurePlayServicesSelfCheckBypassed()
+        MapsDynamiteCertificatesFix.ensureGoogleCertificatesDynamiteCrashGuarded()
         val newPkg = clonePackageOption.value?.trim().orEmpty().ifEmpty { DEFAULT_CLONE_PKG }
         if (!PKG_REGEX.matches(newPkg) || newPkg == PACKAGE_NAME) {
             throw PatchException("Maps X0R Clone: invalid package name '$newPkg'")
@@ -239,6 +240,7 @@ val mapsCleanRoomMicrogBridgePatch = patch(
         ensureMapsLifecycleHooked()
         ensureMapsApiIdentityBridged()
         ensurePlayServicesSelfCheckBypassed()
+        MapsDynamiteCertificatesFix.ensureGoogleCertificatesDynamiteCrashGuarded()
 
         val variant = microgVariantOption.value ?: "microg_re"
         val originalRomMode = variant == "original_microg"

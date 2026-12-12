@@ -13,6 +13,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -53,6 +54,7 @@ import app.zaxor.extension.zalo.messages.CompactInboxLayout;
 import app.zaxor.extension.zalo.messages.OfficialAccounts;
 import app.zaxor.extension.zalo.navigation.LiquidGlassNav;
 import app.zaxor.extension.zalo.settings.EncryptedFullBackup;
+import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.sound.NotificationSoundGuard;
 import app.zaxor.extension.zalo.ui.DualPaneFoldableLayout;
 
@@ -256,14 +258,23 @@ public class ZaloCleanRoom20WaveTest {
         assertTrue(MessageReminders.parseTemplates("{broken json").isEmpty());
     }
 
-    // #13 Header Avatar Monogram Extraction
+    // #13 Header Avatar Monogram Extraction & Profile Display Name JSON Parsing (Issue #114)
     @Test
     public void liquidGlassHeaderAvatarMonogramResolution() {
+        assertEquals("S", LiquidGlassNav.resolveMonogram("SevenK"));
         assertEquals("T", LiquidGlassNav.resolveMonogram("Tú Kaze"));
         assertEquals("A", LiquidGlassNav.resolveMonogram("   anh_tu "));
-        assertEquals("9", LiquidGlassNav.resolveMonogram("987654321"));
+        assertEquals("S", LiquidGlassNav.resolveMonogram("123 SevenK"));
+        // Pure numeric UIDs must never leak digits like "4" onto the avatar monogram badge (#114).
+        assertEquals("Z", LiquidGlassNav.resolveMonogram("987654321"));
+        assertEquals("Z", LiquidGlassNav.resolveMonogram("460900200"));
         assertEquals("Z", LiquidGlassNav.resolveMonogram(""));
         assertEquals("Z", LiquidGlassNav.resolveMonogram(null));
+
+        assertEquals("SevenK", ZaloEnv.extractDisplayNameFromProfileJson("{\"uid\":\"460900200\",\"dpn\":\"SevenK\"}"));
+        assertEquals("Nguyễn Anh Tú", ZaloEnv.extractDisplayNameFromProfileJson("{\"displayName\":\"Nguy\\u1ec5n Anh T\\u00fa\"}"));
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("{\"uid\":\"460900200\"}"));
+        assertNull(ZaloEnv.extractDisplayNameFromProfileJson("not json"));
     }
 
     // #14 Adaptive Dual-Pane Foldable Layout Width & Host Math

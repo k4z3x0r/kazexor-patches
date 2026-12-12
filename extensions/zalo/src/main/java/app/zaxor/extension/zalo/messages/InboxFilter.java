@@ -1147,6 +1147,10 @@ public final class InboxFilter {
         if (handle == null || handle.rootView == null || handle.listView == null || handle.adjustingPadding) return;
         View listView = handle.listView;
         View dockView = handle.rootView;
+        // Skip no-op work when hidden and no extra padding was ever applied, and preserve existing
+        // padding across transient zero-height transition frames (e.g. returning from Chat, #115).
+        if (!visible && handle.appliedExtraTop == 0) return;
+        if (visible && (!dockView.isShown() || dockView.getHeight() <= 0 || listView.getHeight() <= 0)) return;
         int dockBottom = 0;
         int listTop = 0;
         if (dockView.getHeight() > 0 && listView.getHeight() > 0) {
