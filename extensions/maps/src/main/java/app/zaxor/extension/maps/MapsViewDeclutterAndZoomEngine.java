@@ -65,7 +65,8 @@ public final class MapsViewDeclutterAndZoomEngine {
             removeZoomOverlay(activity);
         }
         if (ZaxorMapsPrefs.declutterUiPatched()
-                && (ZaxorMapsPrefs.HIDE_ADS_CLUTTER || ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS || ZaxorMapsPrefs.TRIM_ACCOUNT_MENU)) {
+                && (ZaxorMapsPrefs.HIDE_ADS_CLUTTER || ZaxorMapsPrefs.HIDE_SIGNIN_PROMPTS
+                        || ZaxorMapsPrefs.TRIM_ACCOUNT_MENU || MapsMapUiTweaks.shouldDisableSurveys())) {
             installLayoutDeclutter(activity);
             runDeclutterPass(activity);
         }
@@ -175,8 +176,16 @@ public final class MapsViewDeclutterAndZoomEngine {
             if (lower.contains("manage your google account")
                     || lower.contains("quản lý tài khoản google")
                     || lower.contains("your data in maps")
-                    || lower.contains("dữ liệu của bạn trong maps")
-                    || lower.contains("turn on incognito") && false) {
+                    || lower.contains("dữ liệu của bạn trong maps")) {
+                return true;
+            }
+        }
+        if (MapsMapUiTweaks.shouldDisableSurveys()) {
+            if (lower.contains("how was your trip")
+                    || lower.contains("rate your experience")
+                    || lower.contains("shake to send feedback")
+                    || lower.contains("đánh giá chuyến đi")
+                    || lower.contains("lắc để gửi phản hồi")) {
                 return true;
             }
         }
@@ -228,11 +237,16 @@ public final class MapsViewDeclutterAndZoomEngine {
                 }
             });
 
+            LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
+                    dp(activity, 44), dp(activity, 44));
+            btnLp.gravity = Gravity.CENTER_HORIZONTAL;
+
             View divider = new View(activity);
             divider.setBackgroundColor(0x33FFFFFF);
             LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 1));
-            divLp.setMargins(dp(activity, 6), dp(activity, 2), dp(activity, 6), dp(activity, 2));
+                    dp(activity, 28), dp(activity, 1));
+            divLp.gravity = Gravity.CENTER_HORIZONTAL;
+            divLp.setMargins(dp(activity, 4), dp(activity, 2), dp(activity, 4), dp(activity, 2));
 
             TextView minus = makeZoomButton(activity, "−");
             minus.setOnClickListener(new View.OnClickListener() {
@@ -242,9 +256,9 @@ public final class MapsViewDeclutterAndZoomEngine {
                 }
             });
 
-            cluster.addView(plus);
+            cluster.addView(plus, btnLp);
             cluster.addView(divider, divLp);
-            cluster.addView(minus);
+            cluster.addView(minus, btnLp);
 
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -362,11 +376,9 @@ public final class MapsViewDeclutterAndZoomEngine {
             } finally {
                 fos.close();
             }
-            Toast.makeText(ctx, "Exported: " + out.getName(), Toast.LENGTH_SHORT).show();
-            Intent share = new Intent(Intent.ACTION_SEND);
-            share.setType("text/plain");
-            share.putExtra(Intent.EXTRA_TEXT, report);
-            share.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Toast.makeText(ctx,
+                    MapsI18n.t(ctx, "Đã xuất nhật ký: ", "Exported diagnostic log: ") + out.getName(),
+                    Toast.LENGTH_SHORT).show();
             ZaxorMapsPrefs.recordHit("debug.export");
             return out;
         } catch (Throwable ignored) {

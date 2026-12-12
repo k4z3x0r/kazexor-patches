@@ -152,7 +152,11 @@ internal val enhanceVideoCallsPatch = patch {
         check(WebRtcGlShaderReleaseFingerprint.matchAll(1..1).size == 1)
 
         val shaderInit = WebRtcGlShaderInitFingerprint.method
-        val initInsns = shaderInit.implementation!!.instructions.toList()
+        val shaderInitImpl = checkNotNull(shaderInit.implementation)
+        check(shaderInitImpl.registerCount <= 16) {
+            "org.webrtc.GlShader.<init> registerCount out of 4-bit range: ${shaderInitImpl.registerCount}"
+        }
+        val initInsns = shaderInitImpl.instructions.toList()
         val superIdx = initInsns.indexOfFirst { ins ->
             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference
             ins.opcode == Opcode.INVOKE_DIRECT && ref?.name == "<init>"
@@ -161,35 +165,43 @@ internal val enhanceVideoCallsPatch = patch {
         shaderInit.addInstructions(
             superIdx + 1,
             """
-                invoke-static {p2}, $VIDEO_CALL_BEAUTY->rewriteFragmentShader(Ljava/lang/String;)Ljava/lang/String;
+                invoke-static {p0, p2}, $VIDEO_CALL_BEAUTY->rewriteFragmentShader(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
                 move-result-object p2
             """.trimIndent(),
         )
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, shaderInit)
 
         val useMethod = WebRtcGlShaderUseProgramFingerprint.method
+        val useImpl = checkNotNull(useMethod.implementation)
+        check(useImpl.registerCount <= 16) {
+            "org.webrtc.GlShader.useProgram registerCount out of 4-bit range: ${useImpl.registerCount}"
+        }
         val useIdx = WebRtcGlShaderUseProgramFingerprint.instructionMatches.single().index
-        val useInsn = useMethod.implementation!!.instructions[useIdx]
+        val useInsn = useImpl.instructions[useIdx]
         val useProgramReg = (useInsn as? FiveRegisterInstruction)?.registerC
             ?: (useInsn as? RegisterRangeInstruction)?.startRegister
             ?: error("Unexpected glUseProgram instruction format")
         check(useProgramReg in 0..15) { "glUseProgram register out of 4-bit range: $useProgramReg" }
+        // Insert bottom-up: capture `this` (p0) at entry BEFORE D8 reuses p0 for `iget program`,
+        // then upload uniforms right after glUseProgram so per-GlShader EGLContext isolation holds.
         useMethod.addInstruction(
             useIdx + 1,
             "invoke-static {v$useProgramReg}, $VIDEO_CALL_BEAUTY->onUseProgram(I)V",
         )
+        useMethod.addInstruction(
+            0,
+            "invoke-static {p0}, $VIDEO_CALL_BEAUTY->beginUseProgram(Ljava/lang/Object;)V",
+        )
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, useMethod)
 
         val relMethod = WebRtcGlShaderReleaseFingerprint.method
-        val delIdx = WebRtcGlShaderReleaseFingerprint.instructionMatches.single().index
-        val delInsn = relMethod.implementation!!.instructions[delIdx]
-        val delProgramReg = (delInsn as? FiveRegisterInstruction)?.registerC
-            ?: (delInsn as? RegisterRangeInstruction)?.startRegister
-            ?: error("Unexpected glDeleteProgram instruction format")
-        check(delProgramReg in 0..15) { "glDeleteProgram register out of 4-bit range: $delProgramReg" }
+        val relImpl = checkNotNull(relMethod.implementation)
+        check(relImpl.registerCount <= 16) {
+            "org.webrtc.GlShader.release registerCount out of 4-bit range: ${relImpl.registerCount}"
+        }
         relMethod.addInstruction(
-            delIdx,
-            "invoke-static {v$delProgramReg}, $VIDEO_CALL_BEAUTY->onDeleteProgram(I)V",
+            0,
+            "invoke-static {p0}, $VIDEO_CALL_BEAUTY->onReleaseShader(Ljava/lang/Object;)V",
         )
         registerTouched(PatchId.ENHANCE_VIDEO_CALLS, relMethod)
 

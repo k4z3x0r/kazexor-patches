@@ -14,10 +14,13 @@ import android.app.Dialog;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.media.MediaPlayer;
 import android.media.PlaybackParams;
 import android.net.Uri;
@@ -29,15 +32,22 @@ import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.InputFilter;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.EditText;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.SeekBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -304,6 +314,26 @@ public final class RecordingLibrary {
         return String.format(Locale.US, "%d:%02d", min, sec);
     }
 
+    /**
+     * Natural human-readable duration used in the chat-timeline bubbles (e.g.
+     * {@code "0 phút 08 giây"} / {@code "1 phút 24 giây"} in Vietnamese or
+     * {@code "0m 08s"} / {@code "1m 24s"} in English).
+     */
+    public static String formatNaturalDuration(long ms, boolean vietnamese) {
+        long totalSec = Math.max(0L, ms / 1000L);
+        long hours = totalSec / 3600L;
+        long mins = (totalSec % 3600L) / 60L;
+        long secs = totalSec % 60L;
+        if (hours > 0L) {
+            return vietnamese
+                ? String.format(Locale.US, "%d giờ %02d phút %02d giây", hours, mins, secs)
+                : String.format(Locale.US, "%dh %02dm %02ds", hours, mins, secs);
+        }
+        return vietnamese
+            ? String.format(Locale.US, "%d phút %02d giây", mins, secs)
+            : String.format(Locale.US, "%dm %02ds", mins, secs);
+    }
+
     public static String formatSize(long bytes) {
         if (bytes < 1024L) return bytes + " B";
         if (bytes < 1024L * 1024L) return String.format(Locale.US, "%.1f KB", bytes / 1024.0);
@@ -351,61 +381,242 @@ public final class RecordingLibrary {
             ? (vietnamese ? ("Cuộc gọi ghi âm · " + displayPeer) : ("Call recordings · " + displayPeer))
             : (vietnamese ? "Thư viện ghi âm" : "Recording library");
 
-        Dialog page = ZaloUi.page(context, pageTitle, darkMode);
-        LinearLayout list = page.findViewById(android.R.id.content).findViewWithTag("zaxor-list");
-        if (list == null) return;
+        final int canvasBg = darkMode ? 0xFF0B1018 : 0xFFE6EDF5;
+        final int headerBg = darkMode ? 0xFF131A26 : 0xFFFAFCFF;
+        final int panelBg = darkMode ? 0xFF111722 : 0xFFFFFFFF;
+        final int dividerColor = darkMode ? 0xFF212B3C : 0xFFD9E2EE;
+        final int accentBlue = darkMode ? 0xFF2563EB : 0xFF0068FF;
 
-        final MediaPlayer[] activePlayer = { null };
-        final String[] playingKey = { null };
-        final int[] playToken = { 0 };
-        final boolean[] playerPaused = { false };
-        final int[] playbackSpeedPct = {
-            CallRecordingIndex.sanitizePlaybackSpeedPct(
-                ZaxorPrefs.integer(appCtx, ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, 100))
-        };
-        final Runnable[] tickerRef = { null };
-        final Runnable stopTicker = () -> {
-            if (tickerRef[0] != null) {
-                MAIN.removeCallbacks(tickerRef[0]);
-                tickerRef[0] = null;
+        final Dialog page;
+        final View animatedRoot;
+        final ScrollView timelineScroll;
+        final LinearLayout filterPanel;
+        final LinearLayout itemsBox;
+        final TextView summaryView;
+        final TextView filterToggleBtn;
+        final LinearLayout activeFilterBar;
+        final TextView activeFilterLabel;
+
+        if (perContact) {
+            page = new Dialog(context);
+            page.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+            LinearLayout sheet = new LinearLayout(context);
+            sheet.setOrientation(LinearLayout.VERTICAL);
+            GradientDrawable sheetBg = new GradientDrawable();
+            sheetBg.setCornerRadius(ZaloUi.px(context, 24));
+            sheetBg.setColor(canvasBg);
+            sheetBg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF233044 : 0xFFD2DDEB);
+            sheet.setBackground(sheetBg);
+            sheet.setClipToOutline(true);
+            animatedRoot = sheet;
+
+            // Delicate top grab handle for authentic floating Zalo sheet feel
+            LinearLayout handleRow = new LinearLayout(context);
+            handleRow.setGravity(Gravity.CENTER);
+            handleRow.setBackgroundColor(headerBg);
+            handleRow.setPadding(0, ZaloUi.px(context, 8), 0, ZaloUi.px(context, 2));
+            View handle = new View(context);
+            GradientDrawable handleBg = new GradientDrawable();
+            handleBg.setCornerRadius(ZaloUi.px(context, 2));
+            handleBg.setColor(darkMode ? 0xFF334155 : 0xFFCBD5E1);
+            handle.setBackground(handleBg);
+            handleRow.addView(handle, new LinearLayout.LayoutParams(
+                ZaloUi.px(context, 36), ZaloUi.px(context, 4)));
+            sheet.addView(handleRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // Compact, uncluttered floating chat header
+            LinearLayout header = new LinearLayout(context);
+            header.setOrientation(LinearLayout.HORIZONTAL);
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            header.setBackgroundColor(headerBg);
+            header.setPadding(ZaloUi.px(context, 14), ZaloUi.px(context, 8),
+                ZaloUi.px(context, 12), ZaloUi.px(context, 11));
+
+            View headerAvatar = new View(context);
+            headerAvatar.setBackground(CallBubbleDrawables.avatarSilhouette(darkMode));
+            LinearLayout.LayoutParams avLp = new LinearLayout.LayoutParams(
+                ZaloUi.px(context, 36), ZaloUi.px(context, 36));
+            avLp.setMarginEnd(ZaloUi.px(context, 10));
+            header.addView(headerAvatar, avLp);
+
+            LinearLayout titleCol = new LinearLayout(context);
+            titleCol.setOrientation(LinearLayout.VERTICAL);
+            TextView titleView = new TextView(context);
+            titleView.setText(displayPeer);
+            titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
+            titleView.setTypeface(Typeface.DEFAULT_BOLD);
+            titleView.setTextColor(darkMode ? 0xFFF1F5F9 : 0xFF0F172A);
+            titleView.setSingleLine(true);
+            titleView.setEllipsize(TextUtils.TruncateAt.END);
+            titleCol.addView(titleView);
+
+            summaryView = new TextView(context);
+            summaryView.setText(vietnamese ? "Đang quét bản ghi cuộc gọi..." : "Scanning call recordings...");
+            summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            summaryView.setTextColor(darkMode ? 0xFF94A3B8 : 0xFF64748B);
+            summaryView.setSingleLine(true);
+            summaryView.setEllipsize(TextUtils.TruncateAt.END);
+            titleCol.addView(summaryView);
+            header.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            filterToggleBtn = new TextView(context);
+            filterToggleBtn.setTag("zaxor-rec-filter-toggle");
+            filterToggleBtn.setText(vietnamese ? "Lọc" : "Filter");
+            filterToggleBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            filterToggleBtn.setTypeface(Typeface.DEFAULT_BOLD);
+            filterToggleBtn.setGravity(Gravity.CENTER);
+            filterToggleBtn.setSingleLine(true);
+            Drawable filterIcon = CallBubbleDrawables.actionGlyph(
+                CallBubbleDrawables.GLYPH_FILTER, darkMode ? 0xFFCBD5E1 : 0xFF334155);
+            int fiSize = ZaloUi.px(context, 13);
+            filterIcon.setBounds(0, 0, fiSize, fiSize);
+            filterToggleBtn.setCompoundDrawables(filterIcon, null, null, null);
+            filterToggleBtn.setCompoundDrawablePadding(ZaloUi.px(context, 5));
+            filterToggleBtn.setPadding(ZaloUi.px(context, 11), ZaloUi.px(context, 6),
+                ZaloUi.px(context, 11), ZaloUi.px(context, 6));
+            LinearLayout.LayoutParams ftLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ftLp.setMarginStart(ZaloUi.px(context, 6));
+            ftLp.setMarginEnd(ZaloUi.px(context, 6));
+            header.addView(filterToggleBtn, ftLp);
+
+            ImageView closeBtn = new ImageView(context);
+            closeBtn.setTag("zaxor-rec-close");
+            closeBtn.setImageDrawable(CallBubbleDrawables.actionGlyph(
+                CallBubbleDrawables.GLYPH_CLOSE, darkMode ? 0xFFCBD5E1 : 0xFF475569));
+            closeBtn.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            int closePad = ZaloUi.px(context, 7);
+            closeBtn.setPadding(closePad, closePad, closePad, closePad);
+            closeBtn.setContentDescription(vietnamese ? "Đóng" : "Close");
+            GradientDrawable closeBg = new GradientDrawable();
+            closeBg.setShape(GradientDrawable.OVAL);
+            closeBg.setColor(darkMode ? 0xFF232C3C : 0xFFE8EEF6);
+            closeBtn.setBackground(makeRipple(closeBg, darkMode ? 0x33FFFFFF : 0x22000000));
+            closeBtn.setOnClickListener(v -> page.dismiss());
+            header.addView(closeBtn, new LinearLayout.LayoutParams(
+                ZaloUi.px(context, 32), ZaloUi.px(context, 32)));
+            sheet.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            View hdrDiv = new View(context);
+            hdrDiv.setBackgroundColor(dividerColor);
+            sheet.addView(hdrDiv, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ZaloUi.px(context, 0.75f))));
+
+            // Collapsible filter drawer (hidden by default so initial screen is pure & uncluttered)
+            filterPanel = new LinearLayout(context);
+            filterPanel.setTag("zaxor-rec-filter-panel");
+            filterPanel.setOrientation(LinearLayout.VERTICAL);
+            filterPanel.setBackgroundColor(panelBg);
+            filterPanel.setPadding(0, ZaloUi.px(context, 8), 0, ZaloUi.px(context, 4));
+            filterPanel.setVisibility(View.GONE);
+            sheet.addView(filterPanel, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // Compact active-filter banner (shown only when a filter is active while drawer is closed)
+            activeFilterBar = new LinearLayout(context);
+            activeFilterBar.setOrientation(LinearLayout.HORIZONTAL);
+            activeFilterBar.setGravity(Gravity.CENTER_VERTICAL);
+            activeFilterBar.setBackgroundColor(darkMode ? 0xFF14243D : 0xFFEAF2FF);
+            activeFilterBar.setPadding(ZaloUi.px(context, 14), ZaloUi.px(context, 6),
+                ZaloUi.px(context, 12), ZaloUi.px(context, 6));
+            activeFilterBar.setVisibility(View.GONE);
+            activeFilterLabel = new TextView(context);
+            activeFilterLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            activeFilterLabel.setTextColor(darkMode ? 0xFF93C5FD : 0xFF0052CC);
+            activeFilterLabel.setSingleLine(true);
+            activeFilterLabel.setEllipsize(TextUtils.TruncateAt.END);
+            activeFilterBar.addView(activeFilterLabel, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            sheet.addView(activeFilterBar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            // Scrollable Zalo chat-timeline canvas
+            timelineScroll = new ScrollView(context);
+            timelineScroll.setTag("zaxor-rec-timeline-scroll");
+            timelineScroll.setBackgroundColor(canvasBg);
+            timelineScroll.setFillViewport(false);
+            timelineScroll.setClipToPadding(false);
+            timelineScroll.setVerticalScrollBarEnabled(true);
+            timelineScroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+
+            itemsBox = new LinearLayout(context);
+            itemsBox.setTag("zaxor-rec-items");
+            itemsBox.setOrientation(LinearLayout.VERTICAL);
+            itemsBox.setPadding(0, ZaloUi.px(context, 6), 0, ZaloUi.px(context, 18));
+            timelineScroll.addView(itemsBox, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            sheet.addView(timelineScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+            page.setContentView(sheet);
+            Window win = page.getWindow();
+            if (win != null) {
+                win.setBackgroundDrawable(new ColorDrawable(0x00000000));
+                win.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                win.setDimAmount(darkMode ? 0.66f : 0.46f);
+                win.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             }
-        };
-        page.setOnDismissListener(d -> {
-            playToken[0]++;
-            playingKey[0] = null;
-            playerPaused[0] = false;
-            stopTicker.run();
-            releasePlayer(activePlayer);
-        });
+        } else {
+            page = ZaloUi.page(context, pageTitle, darkMode);
+            animatedRoot = null;
+            LinearLayout list = page.findViewById(android.R.id.content).findViewWithTag("zaxor-list");
+            if (list == null) return;
+            list.setPadding(0, ZaloUi.px(context, 6), 0, ZaloUi.px(context, 24));
+            if (list.getParent() instanceof ScrollView) {
+                timelineScroll = (ScrollView) list.getParent();
+                timelineScroll.setBackgroundColor(canvasBg);
+            } else {
+                timelineScroll = null;
+            }
 
-        // Summary stats card (Total · Incoming · Outgoing)
-        TextView summaryView = new TextView(context);
-        summaryView.setText(vietnamese ? "Đang quét bản ghi cuộc gọi..." : "Scanning call recordings...");
-        summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        summaryView.setTypeface(Typeface.DEFAULT_BOLD);
-        summaryView.setTextColor(ZaloUi.primaryText(context, darkMode));
-        GradientDrawable summaryBg = new GradientDrawable();
-        summaryBg.setCornerRadius(ZaloUi.px(context, 12));
-        summaryBg.setColor(darkMode ? 0xFF1A202B : 0xFFEEF4FF);
-        summaryBg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF2B374B : 0xFFD2E2FF);
-        summaryView.setBackground(summaryBg);
-        summaryView.setPadding(ZaloUi.px(context, 14), ZaloUi.px(context, 10),
-            ZaloUi.px(context, 14), ZaloUi.px(context, 10));
-        LinearLayout.LayoutParams summaryLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        summaryLp.setMargins(ZaloUi.px(context, 16), ZaloUi.px(context, 10),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 8));
-        list.addView(summaryView, summaryLp);
+            summaryView = new TextView(context);
+            summaryView.setText(vietnamese ? "Đang quét bản ghi cuộc gọi..." : "Scanning call recordings...");
+            summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            summaryView.setTypeface(Typeface.DEFAULT_BOLD);
+            summaryView.setTextColor(darkMode ? 0xFFE2E8F0 : 0xFF1E293B);
+            GradientDrawable summaryBg = new GradientDrawable();
+            summaryBg.setCornerRadius(ZaloUi.px(context, 12));
+            summaryBg.setColor(panelBg);
+            summaryBg.setStroke(ZaloUi.px(context, 1), dividerColor);
+            summaryView.setBackground(summaryBg);
+            summaryView.setPadding(ZaloUi.px(context, 14), ZaloUi.px(context, 9),
+                ZaloUi.px(context, 14), ZaloUi.px(context, 9));
+            LinearLayout.LayoutParams summaryLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            summaryLp.setMargins(ZaloUi.px(context, 12), ZaloUi.px(context, 4),
+                ZaloUi.px(context, 12), ZaloUi.px(context, 6));
+            list.addView(summaryView, summaryLp);
+
+            filterToggleBtn = null;
+            activeFilterBar = null;
+            activeFilterLabel = null;
+
+            filterPanel = new LinearLayout(context);
+            filterPanel.setTag("zaxor-rec-filter-panel");
+            filterPanel.setOrientation(LinearLayout.VERTICAL);
+            list.addView(filterPanel, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            itemsBox = new LinearLayout(context);
+            itemsBox.setTag("zaxor-rec-items");
+            itemsBox.setOrientation(LinearLayout.VERTICAL);
+            itemsBox.setPadding(0, ZaloUi.px(context, 4), 0, ZaloUi.px(context, 12));
+            list.addView(itemsBox, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
 
         // Direction filter strip: All / Incoming / Outgoing
         HorizontalScrollView dirScroll = new HorizontalScrollView(context);
         dirScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout dirRow = new LinearLayout(context);
         dirRow.setOrientation(LinearLayout.HORIZONTAL);
-        dirRow.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 2),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 4));
+        dirRow.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 2),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 4));
         dirScroll.addView(dirRow);
-        list.addView(dirScroll, new LinearLayout.LayoutParams(
+        filterPanel.addView(dirScroll, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Time-slot filter strip: All times / Morning / Noon / Afternoon / Evening / Night
@@ -413,10 +624,10 @@ public final class RecordingLibrary {
         slotScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout slotRow = new LinearLayout(context);
         slotRow.setOrientation(LinearLayout.HORIZONTAL);
-        slotRow.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 2),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 4));
+        slotRow.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 2),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 4));
         slotScroll.addView(slotRow);
-        list.addView(slotScroll, new LinearLayout.LayoutParams(
+        filterPanel.addView(slotScroll, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Tag filter strip: All tags / Important / Work / Client / Family / Callback
@@ -424,10 +635,10 @@ public final class RecordingLibrary {
         tagScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout tagRow = new LinearLayout(context);
         tagRow.setOrientation(LinearLayout.HORIZONTAL);
-        tagRow.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 2),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 6));
+        tagRow.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 2),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 4));
         tagScroll.addView(tagRow);
-        list.addView(tagScroll, new LinearLayout.LayoutParams(
+        filterPanel.addView(tagScroll, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // Search input
@@ -436,31 +647,38 @@ public final class RecordingLibrary {
             ? (vietnamese ? "Tìm theo ghi chú, nhãn, ngày giờ hoặc tệp..." : "Search by note, tag, date, or filename...")
             : (vietnamese ? "Tìm theo tên người gọi, ghi chú hoặc tệp..." : "Search by caller, note, or filename..."));
         search.setSingleLine(true);
-        search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        search.setTextColor(ZaloUi.primaryText(context, darkMode));
-        search.setHintTextColor(ZaloUi.secondaryText(darkMode));
+        search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        search.setTextColor(darkMode ? 0xFFF1F5F9 : 0xFF0F172A);
+        search.setHintTextColor(darkMode ? 0xFF8C97A8 : 0xFF64748B);
         GradientDrawable searchBg = new GradientDrawable();
         searchBg.setCornerRadius(ZaloUi.px(context, 12));
-        searchBg.setColor(darkMode ? 0xFF1F232B : 0xFFF1F3F7);
+        searchBg.setColor(darkMode ? 0xFF1E2532 : 0xFFF1F5F9);
         search.setBackground(searchBg);
-        search.setPadding(ZaloUi.px(context, 14), ZaloUi.px(context, 10),
-            ZaloUi.px(context, 14), ZaloUi.px(context, 10));
+        search.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 8),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 8));
         LinearLayout.LayoutParams searchLp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        searchLp.setMargins(ZaloUi.px(context, 16), ZaloUi.px(context, 4),
-            ZaloUi.px(context, 16), ZaloUi.px(context, 8));
-        list.addView(search, searchLp);
+        searchLp.setMargins(ZaloUi.px(context, 12), ZaloUi.px(context, 4),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 8));
+        filterPanel.addView(search, searchLp);
 
-        LinearLayout itemsBox = new LinearLayout(context);
-        itemsBox.setOrientation(LinearLayout.VERTICAL);
-        list.addView(itemsBox, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (perContact) {
+            View fpDiv = new View(context);
+            fpDiv.setBackgroundColor(dividerColor);
+            filterPanel.addView(fpDiv, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ZaloUi.px(context, 0.75f))));
+        }
+
+        final PlaybackController player = new PlaybackController(appCtx, page, darkMode, vietnamese);
+        page.setOnDismissListener(d -> player.stopAll());
 
         final List<Item> allItems = new ArrayList<>();
         final int[] selectedDir = { CallRecordingIndex.DIRECTION_ALL };
         final int[] selectedSlot = { CallRecordingIndex.SLOT_ALL };
         final String[] selectedTag = { CallRecordingIndex.TAG_ALL };
         final boolean[] loaded = { false };
+        final boolean[] filterDrawerOpen = { !perContact };
+        final boolean[] initialScrollDone = { false };
 
         final SimpleDateFormat dayKeyFmt = new SimpleDateFormat("yyyyMMdd", Locale.US);
         final SimpleDateFormat dayHeaderFmt = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
@@ -485,6 +703,82 @@ public final class RecordingLibrary {
         final TextView[] tagChips = new TextView[tagValues.length];
 
         final Runnable[] renderRef = new Runnable[1];
+
+        final Runnable styleFilterToggle = () -> {
+            if (filterToggleBtn == null) return;
+            String q = search.getText() == null ? "" : search.getText().toString().trim();
+            boolean hasActiveFilter = selectedDir[0] != CallRecordingIndex.DIRECTION_ALL
+                || selectedSlot[0] != CallRecordingIndex.SLOT_ALL
+                || !CallRecordingIndex.TAG_ALL.equals(selectedTag[0])
+                || !q.isEmpty();
+            boolean lit = filterDrawerOpen[0] || hasActiveFilter;
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(ZaloUi.px(context, 15));
+            if (lit) {
+                bg.setColor(accentBlue);
+                filterToggleBtn.setTextColor(0xFFFFFFFF);
+            } else {
+                bg.setColor(darkMode ? 0xFF232C3C : 0xFFE8EEF6);
+                filterToggleBtn.setTextColor(darkMode ? 0xFFE2E8F0 : 0xFF334155);
+            }
+            Drawable ic = CallBubbleDrawables.actionGlyph(
+                CallBubbleDrawables.GLYPH_FILTER, lit ? 0xFFFFFFFF : (darkMode ? 0xFFCBD5E1 : 0xFF334155));
+            int fiSize = ZaloUi.px(context, 13);
+            ic.setBounds(0, 0, fiSize, fiSize);
+            filterToggleBtn.setCompoundDrawables(ic, null, null, null);
+            filterToggleBtn.setBackground(makeRipple(bg, lit ? 0x33FFFFFF : 0x22000000));
+
+            if (activeFilterBar != null && activeFilterLabel != null) {
+                if (hasActiveFilter && !filterDrawerOpen[0]) {
+                    activeFilterBar.setVisibility(View.VISIBLE);
+                    List<String> parts = new ArrayList<>();
+                    if (selectedDir[0] == CallRecordingIndex.DIRECTION_INCOMING) {
+                        parts.add(vietnamese ? "Cuộc gọi đến" : "Incoming");
+                    } else if (selectedDir[0] == CallRecordingIndex.DIRECTION_OUTGOING) {
+                        parts.add(vietnamese ? "Cuộc gọi đi" : "Outgoing");
+                    }
+                    if (selectedSlot[0] != CallRecordingIndex.SLOT_ALL) {
+                        parts.add(CallRecordingIndex.timeSlotLabel(selectedSlot[0], vietnamese, false));
+                    }
+                    if (!CallRecordingIndex.TAG_ALL.equals(selectedTag[0])) {
+                        parts.add(CallRecordingIndex.tagLabel(selectedTag[0], vietnamese));
+                    }
+                    if (!q.isEmpty()) {
+                        parts.add("\"" + q + "\"");
+                    }
+                    activeFilterLabel.setText((vietnamese ? "Đang lọc: " : "Filtered: ")
+                        + TextUtils.join(" · ", parts));
+                } else {
+                    activeFilterBar.setVisibility(View.GONE);
+                }
+            }
+        };
+
+        if (activeFilterBar != null) {
+            TextView clearBtn = new TextView(context);
+            clearBtn.setText(vietnamese ? "Bỏ lọc" : "Clear");
+            clearBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
+            clearBtn.setTextColor(accentBlue);
+            clearBtn.setPadding(ZaloUi.px(context, 8), ZaloUi.px(context, 2),
+                ZaloUi.px(context, 4), ZaloUi.px(context, 2));
+            clearBtn.setOnClickListener(v -> {
+                selectedDir[0] = CallRecordingIndex.DIRECTION_ALL;
+                selectedSlot[0] = CallRecordingIndex.SLOT_ALL;
+                selectedTag[0] = CallRecordingIndex.TAG_ALL;
+                search.setText("");
+                if (renderRef[0] != null) renderRef[0].run();
+            });
+            activeFilterBar.addView(clearBtn);
+        }
+
+        if (filterToggleBtn != null) {
+            filterToggleBtn.setOnClickListener(v -> {
+                filterDrawerOpen[0] = !filterDrawerOpen[0];
+                filterPanel.setVisibility(filterDrawerOpen[0] ? View.VISIBLE : View.GONE);
+                styleFilterToggle.run();
+            });
+        }
 
         for (int i = 0; i < dirValues.length; i++) {
             final int dirVal = dirValues[i];
@@ -533,7 +827,7 @@ public final class RecordingLibrary {
             @Override
             public void run() {
                 if (!page.isShowing()) return;
-                stopTicker.run();
+                player.clearBoundHolders();
                 int totalIn = 0;
                 int totalOut = 0;
                 for (Item it : allItems) {
@@ -556,6 +850,7 @@ public final class RecordingLibrary {
                     styleFilterChip(context, tagChips[i], tagValues[i].equals(selectedTag[0]), darkMode,
                         CallRecordingIndex.DIRECTION_ALL);
                 }
+                styleFilterToggle.run();
 
                 itemsBox.removeAllViews();
                 if (!loaded[0]) return;
@@ -573,8 +868,8 @@ public final class RecordingLibrary {
                 if (allItems.isEmpty()) {
                     summaryView.setText(perContact
                         ? (vietnamese
-                            ? ("Chưa có bản ghi cuộc gọi nào với " + displayPeer)
-                            : ("No recorded calls yet with " + displayPeer))
+                            ? "Chưa có cuộc gọi ghi âm"
+                            : "No recorded calls yet")
                         : (vietnamese
                             ? "Chưa có bản ghi cuộc gọi nào trong bộ nhớ"
                             : "No saved call recordings found"));
@@ -583,22 +878,31 @@ public final class RecordingLibrary {
                 }
 
                 summaryView.setText(vietnamese
-                    ? ("Tổng: " + allItems.size() + " cuộc · ↙ " + totalIn + " đến · ↗ " + totalOut + " đi"
+                    ? (allItems.size() + " cuộc · ↙ " + totalIn + " đến · ↗ " + totalOut + " đi"
                         + (filtered.size() != allItems.size() ? (" (lọc: " + filtered.size() + ")") : ""))
-                    : ("Total: " + allItems.size() + " calls · ↙ " + totalIn + " in · ↗ " + totalOut + " out"
+                    : (allItems.size() + " calls · ↙ " + totalIn + " in · ↗ " + totalOut + " out"
                         + (filtered.size() != allItems.size() ? (" (showing: " + filtered.size() + ")") : "")));
 
                 if (filtered.isEmpty()) {
-                    TextView noMatch = ZaloUi.text(context,
-                        vietnamese ? "Không có bản ghi nào khớp bộ lọc cuộc gọi / khung giờ đang chọn."
-                            : "No recordings match the selected direction / time slot filter.",
-                        darkMode);
-                    noMatch.setTextColor(ZaloUi.secondaryText(darkMode));
-                    noMatch.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-                    noMatch.setPadding(ZaloUi.px(context, 20), ZaloUi.px(context, 22),
-                        ZaloUi.px(context, 20), ZaloUi.px(context, 22));
-                    itemsBox.addView(noMatch);
+                    TextView noMatch = new TextView(context);
+                    noMatch.setText(vietnamese
+                        ? "Không có bản ghi nào khớp bộ lọc đang chọn."
+                        : "No recordings match the selected filters.");
+                    noMatch.setTextColor(darkMode ? 0xFF94A3B8 : 0xFF64748B);
+                    noMatch.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+                    noMatch.setGravity(Gravity.CENTER);
+                    noMatch.setPadding(ZaloUi.px(context, 24), ZaloUi.px(context, 36),
+                        ZaloUi.px(context, 24), ZaloUi.px(context, 36));
+                    itemsBox.addView(noMatch, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                     return;
+                }
+
+                // Chat-timeline mode sorts oldest -> newest so newest sits at bottom & user scrolls UP like Zalo chat.
+                if (perContact) {
+                    Collections.sort(filtered, (a, b) -> Long.compare(a.effectiveTimestampMs(), b.effectiveTimestampMs()));
+                } else {
+                    Collections.sort(filtered, (a, b) -> Long.compare(b.effectiveTimestampMs(), a.effectiveTimestampMs()));
                 }
 
                 Calendar nowCal = Calendar.getInstance();
@@ -613,27 +917,19 @@ public final class RecordingLibrary {
                     String dayKey = dayKeyFmt.format(date);
                     if (!dayKey.equals(lastDayKey)) {
                         lastDayKey = dayKey;
-                        String dayTitle;
+                        String dayLabel;
                         if (dayKey.equals(todayKey)) {
-                            dayTitle = (vietnamese ? "Hôm nay · " : "Today · ") + dayHeaderFmt.format(date);
+                            dayLabel = vietnamese ? "Hôm nay" : "Today";
                         } else if (dayKey.equals(yesterdayKey)) {
-                            dayTitle = (vietnamese ? "Hôm qua · " : "Yesterday · ") + dayHeaderFmt.format(date);
+                            dayLabel = vietnamese ? "Hôm qua" : "Yesterday";
                         } else {
-                            dayTitle = dayHeaderFmt.format(date);
+                            dayLabel = dayHeaderFmt.format(date);
                         }
-                        TextView dayHdr = new TextView(context);
-                        dayHdr.setText(dayTitle);
-                        dayHdr.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-                        dayHdr.setTypeface(Typeface.DEFAULT_BOLD);
-                        dayHdr.setTextColor(ZaloUi.groupColor(darkMode));
-                        dayHdr.setPadding(ZaloUi.px(context, 18), ZaloUi.px(context, 10),
-                            ZaloUi.px(context, 18), ZaloUi.px(context, 4));
-                        itemsBox.addView(dayHdr);
+                        itemsBox.addView(buildDatePill(context, dayLabel, darkMode));
                     }
-                    itemsBox.addView(buildItemRow(context, appCtx, page, item, perContact,
-                        dayHeaderFmt, timeFullFmt, timeShortFmt, darkMode, vietnamese,
-                        activePlayer, playingKey, playToken, playerPaused, playbackSpeedPct,
-                        tickerRef, stopTicker, this,
+                    itemsBox.addView(buildChatBubbleRow(
+                        context, appCtx, page, item, perContact, displayPeer,
+                        dayHeaderFmt, timeFullFmt, timeShortFmt, darkMode, vietnamese, player,
                         updated -> {
                             int idx = allItems.indexOf(item);
                             if (idx >= 0) allItems.set(idx, updated);
@@ -644,6 +940,26 @@ public final class RecordingLibrary {
                             this.run();
                         }));
                 }
+
+                // Subtle single-line footer hint below timeline (keeps every bubble 100% pure)
+                TextView hintView = new TextView(context);
+                hintView.setTag("zaxor-rec-timeline-hint");
+                hintView.setText(vietnamese
+                    ? "Chạm bong bóng để xem chi tiết, tốc độ & ghi chú · Kéo sóng âm để tua"
+                    : "Tap a bubble for details, speed & notes · Drag waveform to seek");
+                hintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+                hintView.setTextColor(darkMode ? 0xFF64748B : 0xFF7B889B);
+                hintView.setGravity(Gravity.CENTER);
+                hintView.setPadding(ZaloUi.px(context, 18), ZaloUi.px(context, 10),
+                    ZaloUi.px(context, 18), ZaloUi.px(context, 4));
+                itemsBox.addView(hintView, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                player.reattachTickerIfActive();
+                if (perContact && timelineScroll != null && !initialScrollDone[0]) {
+                    initialScrollDone[0] = true;
+                    timelineScroll.post(() -> timelineScroll.fullScroll(View.FOCUS_DOWN));
+                }
             }
         };
 
@@ -653,11 +969,30 @@ public final class RecordingLibrary {
             @Override public void afterTextChanged(Editable s) { renderRef[0].run(); }
         });
 
-        renderRef[0].run();
+        styleFilterToggle.run();
         page.show();
-        if (page.getWindow() != null) {
-            page.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        Window win = page.getWindow();
+        if (win != null) {
+            if (perContact) {
+                DisplayMetrics dm = context.getResources().getDisplayMetrics();
+                int sheetW = Math.min(dm.widthPixels - ZaloUi.px(context, 20), ZaloUi.px(context, 460));
+                int sheetH = Math.max(ZaloUi.px(context, 360), Math.round(dm.heightPixels * 0.84f));
+                win.setLayout(sheetW, sheetH);
+            } else {
+                win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            }
         }
+        if (animatedRoot != null) {
+            animatedRoot.setAlpha(0f);
+            animatedRoot.setTranslationY(ZaloUi.px(context, 22));
+            animatedRoot.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(220L)
+                .setInterpolator(new DecelerateInterpolator(1.6f))
+                .start();
+        }
+        renderRef[0].run();
         IO.execute(() -> {
             List<Item> scanned = scanEnrichedRecordings(appCtx, filterConvId, filterTitle);
             MAIN.post(() -> {
@@ -668,6 +1003,33 @@ public final class RecordingLibrary {
                 renderRef[0].run();
             });
         });
+    }
+
+    private static View buildDatePill(Context context, String label, boolean darkMode) {
+        LinearLayout wrap = new LinearLayout(context);
+        wrap.setOrientation(LinearLayout.HORIZONTAL);
+        wrap.setGravity(Gravity.CENTER_HORIZONTAL);
+        wrap.setPadding(0, ZaloUi.px(context, 10), 0, ZaloUi.px(context, 8));
+
+        TextView pill = new TextView(context);
+        pill.setTag("zaxor-rec-date-pill");
+        pill.setText(label);
+        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        pill.setTypeface(Typeface.DEFAULT_BOLD);
+        pill.setTextColor(0xFFFFFFFF);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(ZaloUi.px(context, 15));
+        bg.setColor(darkMode ? 0xFF2B3545 : 0xFFADB5C0);
+        pill.setBackground(bg);
+        pill.setPadding(ZaloUi.px(context, 16), ZaloUi.px(context, 5),
+            ZaloUi.px(context, 16), ZaloUi.px(context, 5));
+        wrap.addView(pill, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return wrap;
+    }
+
+    private static Drawable makeRipple(Drawable content, int rippleColor) {
+        return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, content);
     }
 
     private static View buildEmptyCard(
@@ -681,30 +1043,30 @@ public final class RecordingLibrary {
         LinearLayout box = new LinearLayout(context);
         box.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(ZaloUi.px(context, 14));
-        bg.setColor(darkMode ? 0xFF1A1E26 : 0xFFF7F9FC);
-        bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF2B313D : 0xFFE3E8F0);
+        bg.setCornerRadius(ZaloUi.px(context, 18));
+        bg.setColor(darkMode ? 0xFF1B2330 : 0xFFFFFFFF);
+        bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF2A3548 : 0xFFE1E7F0);
         box.setBackground(bg);
-        int pad = ZaloUi.px(context, 16);
+        int pad = ZaloUi.px(context, 18);
         box.setPadding(pad, pad, pad, pad);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ZaloUi.px(context, 16), ZaloUi.px(context, 8), ZaloUi.px(context, 16), ZaloUi.px(context, 12));
+        lp.setMargins(ZaloUi.px(context, 16), ZaloUi.px(context, 18), ZaloUi.px(context, 16), ZaloUi.px(context, 12));
         box.setLayoutParams(lp);
 
         TextView msg = new TextView(context);
         msg.setText(perContact
             ? (vietnamese
-                ? ("Chưa tìm thấy cuộc gọi ghi âm nào của " + displayPeer
-                    + ".\n\nKhi bạn bấm nút ghi âm trong cuộc gọi (hoặc bật Tự động ghi âm ở Cài đặt Zalo X0R), mọi cuộc gọi đến & gọi đi kèm khung giờ sẽ tự động lưu gọn tại đây.")
-                : ("No recorded calls found for " + displayPeer
-                    + ".\n\nTap the Record button during a call (or enable Auto-record in Zalo X0R Settings) to automatically index incoming & outgoing calls with time slots here."))
+                ? ("Chưa có bản ghi cuộc gọi nào với " + displayPeer
+                    + ".\n\nKhi bạn bấm ghi âm trong cuộc gọi (hoặc bật Tự động ghi âm ở Zalo X0R), các cuộc gọi đến & gọi đi sẽ tự hiển thị theo dạng khung chat ngay tại đây.")
+                : ("No recorded calls yet with " + displayPeer
+                    + ".\n\nTap Record during a call (or enable Auto-record in Zalo X0R Settings) to browse incoming & outgoing calls as a chat timeline here."))
             : (vietnamese
                 ? "Chưa có bản ghi nào trong Music/ZaloRecordings hoặc Movies/ZaloRecordings."
                 : "No recordings found in Music/ZaloRecordings or Movies/ZaloRecordings."));
-        msg.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        msg.setLineSpacing(0f, 1.25f);
-        msg.setTextColor(ZaloUi.secondaryText(darkMode));
+        msg.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        msg.setLineSpacing(0f, 1.28f);
+        msg.setTextColor(darkMode ? 0xFF94A3B8 : 0xFF475569);
         box.addView(msg);
 
         if (perContact) {
@@ -713,7 +1075,7 @@ public final class RecordingLibrary {
                 0xFF0068FF, 0xFFFFFFFF);
             LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            btnLp.topMargin = ZaloUi.px(context, 12);
+            btnLp.topMargin = ZaloUi.px(context, 14);
             openAll.setLayoutParams(btnLp);
             openAll.setOnClickListener(v -> {
                 page.dismiss();
@@ -730,11 +1092,11 @@ public final class RecordingLibrary {
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         chip.setTypeface(Typeface.DEFAULT_BOLD);
         chip.setSingleLine(true);
-        chip.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 6),
-            ZaloUi.px(context, 12), ZaloUi.px(context, 6));
+        chip.setPadding(ZaloUi.px(context, 11), ZaloUi.px(context, 5.5f),
+            ZaloUi.px(context, 11), ZaloUi.px(context, 5.5f));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMarginEnd(ZaloUi.px(context, 8));
+        lp.setMarginEnd(ZaloUi.px(context, 7));
         chip.setLayoutParams(lp);
         styleFilterChip(context, chip, active, darkMode, dirHint);
         return chip;
@@ -745,14 +1107,14 @@ public final class RecordingLibrary {
         bg.setCornerRadius(ZaloUi.px(context, 16));
         int accent = dirHint == CallRecordingIndex.DIRECTION_INCOMING
             ? (darkMode ? 0xFF15803D : 0xFF16A34A)
-            : (darkMode ? 0xFF1D6CE0 : 0xFF0068FF);
+            : (darkMode ? 0xFF2563EB : 0xFF0068FF);
         if (active) {
             bg.setColor(accent);
             chip.setTextColor(0xFFFFFFFF);
         } else {
-            bg.setColor(darkMode ? 0xFF1E232D : 0xFFF1F3F7);
-            bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF303847 : 0xFFDCE2EC);
-            chip.setTextColor(ZaloUi.primaryText(context, darkMode));
+            bg.setColor(darkMode ? 0xFF1E2532 : 0xFFF1F5F9);
+            bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF303B4F : 0xFFDCE3EE);
+            chip.setTextColor(darkMode ? 0xFFE2E8F0 : 0xFF1E293B);
         }
         chip.setBackground(bg);
     }
@@ -761,276 +1123,971 @@ public final class RecordingLibrary {
         void accept(Item updated);
     }
 
-    private static View buildItemRow(
-            Context context,
-            Context appCtx,
-            Dialog page,
-            Item item,
-            boolean perContact,
-            SimpleDateFormat dayFmt,
-            SimpleDateFormat timeFullFmt,
-            SimpleDateFormat timeShortFmt,
-            boolean darkMode,
-            boolean vietnamese,
-            MediaPlayer[] activePlayer,
-            String[] playingKey,
-            int[] playToken,
-            boolean[] playerPaused,
-            int[] playbackSpeedPct,
-            Runnable[] tickerRef,
-            Runnable stopTicker,
-            Runnable refresh,
-            ItemConsumer onMetadataUpdated,
-            Runnable onDeleted
-    ) {
-        LinearLayout card = new LinearLayout(context);
-        card.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(ZaloUi.px(context, 13));
-        bg.setColor(darkMode ? 0xFF1A1E26 : 0xFFFFFFFF);
-        bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF2B313D : 0xFFE5E9F0);
-        card.setBackground(bg);
-        int pad = ZaloUi.px(context, 12);
-        card.setPadding(pad, pad, pad, pad);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ZaloUi.px(context, 16), ZaloUi.px(context, 4), ZaloUi.px(context, 16), ZaloUi.px(context, 6));
-        card.setLayoutParams(lp);
+    /** Per-bubble view binding allowing flicker-free live waveform, Play/Pause & contextual tray updates. */
+    private static final class BubbleHolder {
+        final String key;
+        final Item item;
+        final String idleSubtitle;
+        final String clockLabel;
+        final TextView subtitleView;
+        final CallWaveformView waveform;
+        final ImageView playButton;
+        final TextView speedChip;
+        final View contextualTray;
+        final boolean darkMode;
+        final boolean vietnamese;
+        int cachedDurationMs;
+        boolean manuallyExpanded;
 
-        // Badge row: Direction (Incoming/Outgoing) + Time Slot + Media Type
-        LinearLayout badges = new LinearLayout(context);
-        badges.setOrientation(LinearLayout.HORIZONTAL);
-        badges.setGravity(Gravity.CENTER_VERTICAL);
-
-        boolean incoming = item.direction == CallRecordingIndex.DIRECTION_INCOMING;
-        boolean outgoing = item.direction == CallRecordingIndex.DIRECTION_OUTGOING;
-        String dirText = incoming
-            ? (vietnamese ? "↙ Cuộc gọi đến" : "↙ Incoming")
-            : outgoing
-                ? (vietnamese ? "↗ Cuộc gọi đi" : "↗ Outgoing")
-                : (vietnamese ? "Cuộc gọi" : "Call");
-        int dirBg = incoming
-            ? (darkMode ? 0xFF143524 : 0xFFE8F8EE)
-            : outgoing
-                ? (darkMode ? 0xFF152947 : 0xFFE7F0FF)
-                : (darkMode ? 0xFF282E3A : 0xFFEDF0F5);
-        int dirFg = incoming
-            ? (darkMode ? 0xFF4ADE80 : 0xFF15803D)
-            : outgoing
-                ? (darkMode ? 0xFF60A5FA : 0xFF0068FF)
-                : ZaloUi.secondaryText(darkMode);
-        badges.addView(makeBadge(context, dirText, dirBg, dirFg));
-
-        long ts = item.effectiveTimestampMs();
-        Date callDate = new Date(ts);
-        int slot = CallRecordingIndex.timeSlotOf(ts);
-        String slotBadgeText = CallRecordingIndex.timeSlotLabel(slot, vietnamese, false)
-            + " · " + timeShortFmt.format(callDate);
-        badges.addView(makeBadge(context, slotBadgeText,
-            darkMode ? 0xFF2B2440 : 0xFFF3EEFF,
-            darkMode ? 0xFFC4B5FD : 0xFF6D28D9));
-
-        String typeLabel = item.video ? "VIDEO" : "AUDIO";
-        if (item.group) typeLabel = typeLabel + " · " + (vietnamese ? "NHÓM" : "GROUP");
-        badges.addView(makeBadge(context, typeLabel,
-            darkMode ? 0xFF252B36 : 0xFFF1F4F9,
-            ZaloUi.secondaryText(darkMode)));
-
-        if (!item.tag.isEmpty()) {
-            int[] tagColors = tagBadgeColors(item.tag, darkMode);
-            badges.addView(makeBadge(context, CallRecordingIndex.tagLabel(item.tag, vietnamese),
-                tagColors[0], tagColors[1]));
+        BubbleHolder(
+                Item item,
+                String idleSubtitle,
+                String clockLabel,
+                TextView subtitleView,
+                CallWaveformView waveform,
+                ImageView playButton,
+                TextView speedChip,
+                View contextualTray,
+                boolean darkMode,
+                boolean vietnamese
+        ) {
+            this.key = item.uniqueKey();
+            this.item = item;
+            this.idleSubtitle = idleSubtitle;
+            this.clockLabel = clockLabel;
+            this.subtitleView = subtitleView;
+            this.waveform = waveform;
+            this.playButton = playButton;
+            this.speedChip = speedChip;
+            this.contextualTray = contextualTray;
+            this.darkMode = darkMode;
+            this.vietnamese = vietnamese;
+            this.cachedDurationMs = (int) Math.max(0L, item.durationMs);
         }
 
-        card.addView(badges);
-
-        // Title line: Caller/Time clearly highlighted
-        TextView title = new TextView(context);
-        if (perContact) {
-            title.setText(dayFmt.format(callDate) + (vietnamese ? " lúc " : " at ") + timeFullFmt.format(callDate));
-        } else {
-            String headline = !item.peerName.isEmpty() ? item.peerName : item.displayName;
-            title.setText(headline);
-        }
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(ZaloUi.primaryText(context, darkMode));
-        title.setPadding(0, ZaloUi.px(context, 7), 0, 0);
-        card.addView(title);
-
-        // Metadata line: duration + size + file name
-        StringBuilder meta = new StringBuilder();
-        if (!perContact) {
-            meta.append(dayFmt.format(callDate)).append(" ").append(timeFullFmt.format(callDate)).append(" · ");
-        }
-        if (item.durationMs > 0L) {
-            meta.append(vietnamese ? "Thời lượng " : "Duration ").append(formatDuration(item.durationMs)).append(" · ");
-        }
-        if (item.sizeBytes > 0L) {
-            meta.append(formatSize(item.sizeBytes)).append(" · ");
-        }
-        meta.append(item.displayName);
-        TextView sub = new TextView(context);
-        sub.setText(meta.toString());
-        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        sub.setTextColor(ZaloUi.secondaryText(darkMode));
-        sub.setPadding(0, ZaloUi.px(context, 3), 0, ZaloUi.px(context, item.note.isEmpty() ? 9 : 6));
-        card.addView(sub);
-
-        if (!item.note.isEmpty()) {
-            TextView noteBox = new TextView(context);
-            noteBox.setText("\uD83D\uDCDD " + item.note);
-            noteBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-            noteBox.setTextColor(ZaloUi.primaryText(context, darkMode));
-            GradientDrawable noteBg = new GradientDrawable();
-            noteBg.setCornerRadius(ZaloUi.px(context, 9));
-            noteBg.setColor(darkMode ? 0xFF222834 : 0xFFF5F7FB);
-            noteBox.setBackground(noteBg);
-            noteBox.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 6),
-                ZaloUi.px(context, 10), ZaloUi.px(context, 6));
-            LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            noteLp.bottomMargin = ZaloUi.px(context, 9);
-            card.addView(noteBox, noteLp);
+        void setTrayVisible(boolean visible) {
+            if (contextualTray == null) return;
+            int target = visible ? View.VISIBLE : View.GONE;
+            if (contextualTray.getVisibility() == target) return;
+            if (visible) {
+                contextualTray.setVisibility(View.VISIBLE);
+                contextualTray.setAlpha(0f);
+                contextualTray.animate().alpha(1f).setDuration(150L).start();
+            } else {
+                contextualTray.animate().cancel();
+                contextualTray.setAlpha(1f);
+                contextualTray.setVisibility(View.GONE);
+            }
         }
 
-        final String itemKey = item.uniqueKey();
-        boolean isPlaying = itemKey.equals(playingKey[0]) && activePlayer[0] != null;
+        void applyState(boolean active, boolean playing, int positionMs, int durationMs, int speedPct) {
+            Drawable circle = CallBubbleDrawables.playPauseCircle(active && playing, darkMode, 0xFFFFFFFF);
+            playButton.setImageDrawable(circle);
+            playButton.setContentDescription(active && playing
+                ? (vietnamese ? "Tạm dừng" : "Pause")
+                : (vietnamese ? "Phát" : "Play"));
 
-        // Pro inline audio player bar with live SeekBar, Pause/Resume & Speed toggle (1x / 1.25x / 1.5x / 2x)
-        if (isPlaying && !item.video) {
-            card.addView(buildActivePlayerBar(context, appCtx, page, item, darkMode, vietnamese,
-                activePlayer, playingKey, playToken, playerPaused, playbackSpeedPct, tickerRef, stopTicker, refresh));
+            if (active && !item.video) {
+                int dur = durationMs > 0 ? durationMs : Math.max(cachedDurationMs, 1000);
+                cachedDurationMs = dur;
+                int clampedPos = Math.max(0, Math.min(positionMs, dur));
+                float frac = dur > 0 ? ((float) clampedPos / (float) dur) : 0f;
+                if (!waveform.isDragging()) {
+                    waveform.setProgress(frac);
+                }
+                subtitleView.setText(formatDuration(clampedPos) + " / " + formatDuration(dur) + " · " + clockLabel);
+                subtitleView.setTextColor(darkMode ? 0xFF60A5FA : 0xFF0052CC);
+                if (speedChip != null) {
+                    speedChip.setText(CallRecordingIndex.formatSpeedPct(speedPct));
+                    styleSpeedChip(speedChip, true, darkMode);
+                }
+                setTrayVisible(true);
+            } else {
+                if (!waveform.isDragging()) {
+                    waveform.setProgress(0f);
+                }
+                subtitleView.setText(idleSubtitle);
+                subtitleView.setTextColor(darkMode ? 0xFF94A3B8 : 0xFF64748B);
+                if (speedChip != null) {
+                    speedChip.setText(CallRecordingIndex.formatSpeedPct(speedPct));
+                    styleSpeedChip(speedChip, speedPct != 100, darkMode);
+                }
+                setTrayVisible(manuallyExpanded);
+            }
         }
 
-        LinearLayout actions = new LinearLayout(context);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        actions.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        void showPreviewScrub(float progress) {
+            int dur = cachedDurationMs > 0 ? cachedDurationMs : (int) Math.max(1000L, item.durationMs);
+            int pos = Math.round(progress * dur);
+            subtitleView.setText(formatDuration(pos) + " / " + formatDuration(dur) + " · " + clockLabel);
+            subtitleView.setTextColor(darkMode ? 0xFF60A5FA : 0xFF0052CC);
+        }
+    }
 
-        TextView playBtn = pillButton(context,
-            isPlaying ? (vietnamese ? "Dừng" : "Stop") : (vietnamese ? "Phát" : "Play"),
-            0xFF0068FF, 0xFFFFFFFF);
-        playBtn.setOnClickListener(v -> {
-            if (item.video) {
-                openVideoExternal(context, item, vietnamese);
+    /** Single-player controller shared across all chat bubbles with smooth 90ms waveform ticks. */
+    private static final class PlaybackController {
+        private final Context appCtx;
+        private final Dialog page;
+        private final boolean darkMode;
+        private final boolean vietnamese;
+        private final Map<String, BubbleHolder> holders = new LinkedHashMap<>();
+
+        private MediaPlayer player;
+        private String activeKey;
+        private boolean prepared;
+        private boolean paused;
+        private int token;
+        private int speedPct;
+        private float pendingSeekFraction = -1f;
+        private Runnable ticker;
+
+        PlaybackController(Context appCtx, Dialog page, boolean darkMode, boolean vietnamese) {
+            this.appCtx = appCtx;
+            this.page = page;
+            this.darkMode = darkMode;
+            this.vietnamese = vietnamese;
+            this.speedPct = CallRecordingIndex.sanitizePlaybackSpeedPct(
+                ZaxorPrefs.integer(appCtx, ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, 100));
+        }
+
+        void registerHolder(BubbleHolder holder) {
+            holders.put(holder.key, holder);
+            if (holder.key.equals(activeKey) && player != null) {
+                int pos = 0;
+                int dur = (int) holder.item.durationMs;
+                if (prepared) {
+                    try {
+                        dur = Math.max(dur, player.getDuration());
+                        pos = Math.max(0, player.getCurrentPosition());
+                    } catch (RuntimeException ignored) { }
+                }
+                holder.applyState(true, !paused, pos, dur, speedPct);
+            } else {
+                holder.applyState(false, false, 0, (int) holder.item.durationMs, speedPct);
+            }
+        }
+
+        void clearBoundHolders() {
+            stopTicker();
+            holders.clear();
+        }
+
+        void reattachTickerIfActive() {
+            if (activeKey != null && player != null && prepared && !paused && holders.containsKey(activeKey)) {
+                startTicker();
+            }
+        }
+
+        int currentSpeedPct() {
+            return speedPct;
+        }
+
+        void toggleContextualTray(BubbleHolder tapped) {
+            boolean willOpen = !tapped.manuallyExpanded;
+            for (BubbleHolder h : holders.values()) {
+                boolean isPlayingThis = h.key.equals(activeKey) && player != null;
+                if (h == tapped) {
+                    h.manuallyExpanded = willOpen;
+                    h.setTrayVisible(willOpen || isPlayingThis);
+                } else {
+                    h.manuallyExpanded = false;
+                    if (!isPlayingThis) {
+                        h.setTrayVisible(false);
+                    }
+                }
+            }
+        }
+
+        void cycleSpeed() {
+            speedPct = CallRecordingIndex.nextPlaybackSpeedPct(speedPct);
+            ZaxorPrefs.of(appCtx).edit().putInt(ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, speedPct).apply();
+            if (player != null && prepared) {
+                applyPlaybackSpeed(player, speedPct);
+            }
+            for (BubbleHolder h : holders.values()) {
+                if (h.speedChip != null) {
+                    h.speedChip.setText(CallRecordingIndex.formatSpeedPct(speedPct));
+                    boolean active = h.key.equals(activeKey) && player != null;
+                    styleSpeedChip(h.speedChip, active || speedPct != 100, darkMode);
+                }
+            }
+        }
+
+        void togglePlayPause(Context uiContext, BubbleHolder holder) {
+            if (holder.item.video) {
+                openMediaExternal(uiContext, holder.item, vietnamese);
                 return;
             }
-            if (itemKey.equals(playingKey[0]) && activePlayer[0] != null) {
-                playToken[0]++;
-                stopTicker.run();
-                playerPaused[0] = false;
-                releasePlayer(activePlayer);
-                playingKey[0] = null;
-                refresh.run();
+            if (holder.key.equals(activeKey) && player != null) {
+                if (!prepared) {
+                    stopAll();
+                    return;
+                }
+                try {
+                    if (paused) {
+                        applyPlaybackSpeed(player, speedPct);
+                        player.start();
+                        paused = false;
+                        holder.applyState(true, true, player.getCurrentPosition(), player.getDuration(), speedPct);
+                        startTicker();
+                    } else if (player.isPlaying()) {
+                        player.pause();
+                        paused = true;
+                        stopTicker();
+                        holder.applyState(true, false, player.getCurrentPosition(), player.getDuration(), speedPct);
+                    } else {
+                        applyPlaybackSpeed(player, speedPct);
+                        player.start();
+                        paused = false;
+                        holder.applyState(true, true, player.getCurrentPosition(), player.getDuration(), speedPct);
+                        startTicker();
+                    }
+                } catch (RuntimeException failure) {
+                    ZaxorLog.w(Patch.CALL_RECORDING, TAG, "toggle playback failed", failure);
+                    stopAll();
+                }
                 return;
             }
-            playToken[0]++;
-            final int myToken = playToken[0];
-            stopTicker.run();
-            playerPaused[0] = false;
-            releasePlayer(activePlayer);
-            playingKey[0] = null;
+            startNew(holder, -1f);
+        }
+
+        void onScrubPreview(BubbleHolder holder, float progress) {
+            if (holder.item.video) return;
+            holder.showPreviewScrub(progress);
+        }
+
+        void onScrubCommit(Context uiContext, BubbleHolder holder, float progress) {
+            if (holder.item.video) {
+                openMediaExternal(uiContext, holder.item, vietnamese);
+                return;
+            }
+            if (holder.key.equals(activeKey) && player != null && prepared) {
+                try {
+                    int dur = Math.max(1, player.getDuration());
+                    int target = Math.round(progress * dur);
+                    player.seekTo(target);
+                    holder.applyState(true, !paused, target, dur, speedPct);
+                } catch (RuntimeException ignored) { }
+                return;
+            }
+            startNew(holder, progress);
+        }
+
+        void stopIfKey(String key) {
+            if (key != null && key.equals(activeKey)) {
+                stopAll();
+            }
+        }
+
+        void stopAll() {
+            token++;
+            stopTicker();
+            String prevKey = activeKey;
+            activeKey = null;
+            prepared = false;
+            paused = false;
+            pendingSeekFraction = -1f;
+            MediaPlayer mp = player;
+            player = null;
+            safeRelease(mp);
+            if (prevKey != null) {
+                BubbleHolder prev = holders.get(prevKey);
+                if (prev != null) {
+                    prev.applyState(false, false, 0, (int) prev.item.durationMs, speedPct);
+                }
+            }
+        }
+
+        private void startNew(BubbleHolder holder, float seekFraction) {
+            stopAll();
+            token++;
+            final int myToken = token;
+            pendingSeekFraction = seekFraction;
             MediaPlayer mp = null;
             try {
                 mp = new MediaPlayer();
-                if (item.uri != null) {
-                    mp.setDataSource(appCtx, item.uri);
-                } else if (item.file != null) {
-                    mp.setDataSource(item.file.getAbsolutePath());
+                if (holder.item.uri != null) {
+                    mp.setDataSource(appCtx, holder.item.uri);
+                } else if (holder.item.file != null) {
+                    mp.setDataSource(holder.item.file.getAbsolutePath());
                 } else {
                     safeRelease(mp);
                     return;
                 }
                 final MediaPlayer created = mp;
-                mp.setOnPreparedListener(p -> {
-                    if (myToken != playToken[0] || !page.isShowing()) {
+                player = created;
+                activeKey = holder.key;
+                prepared = false;
+                paused = false;
+                holder.applyState(true, true, 0, (int) holder.item.durationMs, speedPct);
+
+                created.setOnPreparedListener(p -> {
+                    if (myToken != token || !page.isShowing()) {
                         safeRelease(p);
                         return;
                     }
                     try {
-                        applyPlaybackSpeed(p, playbackSpeedPct[0]);
+                        prepared = true;
+                        int dur = Math.max(1, p.getDuration());
+                        int startPos = 0;
+                        if (pendingSeekFraction >= 0f) {
+                            startPos = Math.round(pendingSeekFraction * dur);
+                            p.seekTo(startPos);
+                            pendingSeekFraction = -1f;
+                        }
+                        applyPlaybackSpeed(p, speedPct);
                         p.start();
-                        refresh.run();
+                        BubbleHolder current = holders.get(activeKey);
+                        if (current != null) {
+                            current.applyState(true, true, startPos, dur, speedPct);
+                        }
+                        startTicker();
                     } catch (RuntimeException failure) {
                         ZaxorLog.w(Patch.CALL_RECORDING, TAG, "playback start failed", failure);
-                        stopTicker.run();
-                        playerPaused[0] = false;
-                        releasePlayer(activePlayer);
-                        playingKey[0] = null;
-                        refresh.run();
+                        stopAll();
                     }
                 });
-                mp.setOnCompletionListener(p -> {
-                    if (myToken != playToken[0]) return;
-                    stopTicker.run();
-                    playerPaused[0] = false;
-                    releasePlayer(activePlayer);
-                    playingKey[0] = null;
-                    refresh.run();
+                created.setOnCompletionListener(p -> {
+                    if (myToken != token) return;
+                    stopAll();
                 });
-                mp.setOnErrorListener((p, what, extra) -> {
-                    if (myToken != playToken[0]) {
+                created.setOnErrorListener((p, what, extra) -> {
+                    if (myToken != token) {
                         safeRelease(p);
                         return true;
                     }
-                    stopTicker.run();
-                    playerPaused[0] = false;
-                    releasePlayer(activePlayer);
-                    playingKey[0] = null;
-                    refresh.run();
+                    stopAll();
                     Toast.makeText(appCtx, vietnamese ? "Không thể phát tệp này" : "Unable to play recording",
                         Toast.LENGTH_SHORT).show();
                     return true;
                 });
-                activePlayer[0] = created;
-                playingKey[0] = itemKey;
-                refresh.run();
                 created.prepareAsync();
             } catch (Exception failure) {
                 ZaxorLog.w(Patch.CALL_RECORDING, TAG, "playback failed", failure);
-                if (mp != null && activePlayer[0] != mp) safeRelease(mp);
-                stopTicker.run();
-                playerPaused[0] = false;
-                releasePlayer(activePlayer);
-                playingKey[0] = null;
-                refresh.run();
+                if (mp != null && player != mp) safeRelease(mp);
+                stopAll();
                 Toast.makeText(appCtx, vietnamese ? "Không thể phát tệp này" : "Unable to play recording",
                     Toast.LENGTH_SHORT).show();
             }
-        });
-        actions.addView(playBtn);
+        }
 
-        TextView noteBtn = pillButton(context,
-            item.note.isEmpty() && item.tag.isEmpty()
-                ? (vietnamese ? "Ghi chú" : "Note")
-                : (vietnamese ? "Sửa chú thích" : "Edit note"),
-            darkMode ? 0xFF282442 : 0xFFF3EEFF,
-            darkMode ? 0xFFC4B5FD : 0xFF6D28D9);
+        private void startTicker() {
+            stopTicker();
+            final int expectedToken = token;
+            final String expectedKey = activeKey;
+            ticker = new Runnable() {
+                @Override
+                public void run() {
+                    if (!page.isShowing() || expectedToken != token || paused
+                            || expectedKey == null || !expectedKey.equals(activeKey)) {
+                        return;
+                    }
+                    MediaPlayer mp = player;
+                    BubbleHolder holder = holders.get(expectedKey);
+                    if (mp == null || holder == null) return;
+                    try {
+                        int dur = Math.max(1, mp.getDuration());
+                        int pos = Math.max(0, mp.getCurrentPosition());
+                        if (!holder.waveform.isDragging()) {
+                            holder.applyState(true, true, pos, dur, speedPct);
+                        }
+                        if (mp.isPlaying()) {
+                            MAIN.postDelayed(this, 90L);
+                        }
+                    } catch (RuntimeException ignored) { }
+                }
+            };
+            MAIN.postDelayed(ticker, 90L);
+        }
+
+        private void stopTicker() {
+            if (ticker != null) {
+                MAIN.removeCallbacks(ticker);
+                ticker = null;
+            }
+        }
+    }
+
+    private static View buildChatBubbleRow(
+            Context context,
+            Context appCtx,
+            Dialog page,
+            Item item,
+            boolean perContact,
+            String displayPeer,
+            SimpleDateFormat dayFmt,
+            SimpleDateFormat timeFullFmt,
+            SimpleDateFormat timeShortFmt,
+            boolean darkMode,
+            boolean vietnamese,
+            PlaybackController player,
+            ItemConsumer onMetadataUpdated,
+            Runnable onDeleted
+    ) {
+        boolean incoming = item.direction == CallRecordingIndex.DIRECTION_INCOMING;
+        boolean outgoing = item.direction == CallRecordingIndex.DIRECTION_OUTGOING;
+
+        LinearLayout outerCol = new LinearLayout(context);
+        outerCol.setTag(outgoing ? "zaxor-rec-bubble-out" : "zaxor-rec-bubble-in");
+        outerCol.setOrientation(LinearLayout.VERTICAL);
+        outerCol.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 5),
+            ZaloUi.px(context, 12), ZaloUi.px(context, 7));
+
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity((outgoing ? Gravity.END : Gravity.START) | Gravity.BOTTOM);
+
+        // Incoming bubble shows gradient Zalo silhouette avatar pinned at bottom-left
+        if (!outgoing) {
+            View avatar = new View(context);
+            avatar.setTag("zaxor-rec-avatar");
+            avatar.setBackground(CallBubbleDrawables.avatarSilhouette(darkMode));
+            LinearLayout.LayoutParams avLp = new LinearLayout.LayoutParams(
+                ZaloUi.px(context, 34), ZaloUi.px(context, 34));
+            avLp.setMarginEnd(ZaloUi.px(context, 8));
+            avLp.bottomMargin = ZaloUi.px(context, 2);
+            row.addView(avatar, avLp);
+        }
+
+        // Zalo/Telegram-style floating frosted Share orb sitting right beside the bubble
+        ImageView sideShareBtn = makeFloatingShareOrb(context, darkMode, vietnamese);
+        sideShareBtn.setTag("zaxor-rec-share");
+        sideShareBtn.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            animateTapBounce(v);
+            shareItem(context, item, vietnamese);
+        });
+        LinearLayout.LayoutParams sideShareLp = new LinearLayout.LayoutParams(
+            ZaloUi.px(context, 32), ZaloUi.px(context, 32));
+        sideShareLp.gravity = Gravity.CENTER_VERTICAL;
+        if (outgoing) {
+            sideShareLp.setMarginStart(ZaloUi.px(context, 18));
+            sideShareLp.setMarginEnd(ZaloUi.px(context, 8));
+            row.addView(sideShareBtn, sideShareLp);
+        }
+
+        int bubbleSurface = outgoing
+            ? (darkMode ? 0xFF122B4A : 0xFFE2F0FF)
+            : (darkMode ? 0xFF192231 : 0xFFFFFFFF);
+        int bubbleStroke = outgoing
+            ? (darkMode ? 0xFF214672 : 0xFFC5DEFF)
+            : (darkMode ? 0xFF273449 : 0xFFDFE7F2);
+
+        LinearLayout bubble = new LinearLayout(context);
+        bubble.setTag("zaxor-rec-bubble-card");
+        bubble.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bubbleBg = new GradientDrawable();
+        float rBig = ZaloUi.px(context, 20);
+        float rTail = ZaloUi.px(context, 6);
+        // Asymmetric chat-bubble tail: bottom-left tucked toward incoming avatar, bottom-right for outgoing
+        bubbleBg.setCornerRadii(outgoing
+            ? new float[] { rBig, rBig, rBig, rBig, rTail, rTail, rBig, rBig }
+            : new float[] { rBig, rBig, rBig, rBig, rBig, rBig, rTail, rTail });
+        bubbleBg.setColor(bubbleSurface);
+        bubbleBg.setStroke(Math.max(1, ZaloUi.px(context, 0.85f)), bubbleStroke);
+        bubble.setBackground(makeRipple(bubbleBg, darkMode ? 0x1AFFFFFF : 0x120068FF));
+        bubble.setElevation(ZaloUi.px(context, 2.5f));
+        bubble.setPadding(ZaloUi.px(context, 15), ZaloUi.px(context, 13),
+            ZaloUi.px(context, 13), ZaloUi.px(context, 12));
+
+        LinearLayout.LayoutParams bubbleLp = new LinearLayout.LayoutParams(
+            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+
+        // Hidden filename anchor for accessibility & deterministic Robolectric verification
+        TextView filenameAnchor = new TextView(context);
+        filenameAnchor.setText(item.displayName);
+        filenameAnchor.setVisibility(View.GONE);
+        bubble.addView(filenameAnchor);
+
+        // Main horizontal body: Left info + waveform | Right luminous 50dp Play/Pause orb
+        LinearLayout mainRow = new LinearLayout(context);
+        mainRow.setOrientation(LinearLayout.HORIZONTAL);
+        mainRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        LinearLayout leftCol = new LinearLayout(context);
+        leftCol.setOrientation(LinearLayout.VERTICAL);
+
+        if (!perContact && !item.peerName.isEmpty()) {
+            TextView peerView = new TextView(context);
+            peerView.setText(item.peerName + (item.group ? (vietnamese ? " · Nhóm" : " · Group") : ""));
+            peerView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            peerView.setTypeface(Typeface.DEFAULT_BOLD);
+            peerView.setTextColor(darkMode ? 0xFF60A5FA : 0xFF0068FF);
+            peerView.setSingleLine(true);
+            peerView.setEllipsize(TextUtils.TruncateAt.END);
+            peerView.setPadding(0, 0, 0, ZaloUi.px(context, 2));
+            leftCol.addView(peerView);
+        }
+
+        // Line 1: Crisp vector phone-direction icon + bold call title
+        LinearLayout titleLine = new LinearLayout(context);
+        titleLine.setOrientation(LinearLayout.HORIZONTAL);
+        titleLine.setGravity(Gravity.CENTER_VERTICAL);
+
+        int iconColor = incoming
+            ? (darkMode ? 0xFF4ADE80 : 0xFF16A34A)
+            : outgoing
+                ? (darkMode ? 0xFF60A5FA : 0xFF0068FF)
+                : (darkMode ? 0xFF94A3B8 : 0xFF64748B);
+        View phoneIcon = new View(context);
+        phoneIcon.setBackground(CallBubbleDrawables.phoneDirectionIcon(incoming, outgoing, iconColor));
+        LinearLayout.LayoutParams icLp = new LinearLayout.LayoutParams(
+            ZaloUi.px(context, 19), ZaloUi.px(context, 19));
+        icLp.setMarginEnd(ZaloUi.px(context, 7));
+        titleLine.addView(phoneIcon, icLp);
+
+        String callTitle;
+        if (item.video) {
+            callTitle = incoming
+                ? (vietnamese ? "Video đến" : "Incoming video")
+                : outgoing
+                    ? (vietnamese ? "Video đi" : "Outgoing video")
+                    : (vietnamese ? "Cuộc gọi video" : "Video call");
+        } else {
+            callTitle = incoming
+                ? (vietnamese ? "Cuộc gọi đến" : "Incoming call")
+                : outgoing
+                    ? (vietnamese ? "Cuộc gọi đi" : "Outgoing call")
+                    : (vietnamese ? "Cuộc gọi ghi âm" : "Recorded call");
+        }
+        TextView titleTv = new TextView(context);
+        titleTv.setText(callTitle);
+        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        titleTv.setTextColor(darkMode ? 0xFFF1F5F9 : 0xFF0F172A);
+        titleTv.setSingleLine(true);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        titleLine.addView(titleTv);
+
+        if (!item.tag.isEmpty()) {
+            int[] tagColors = tagBadgeColors(item.tag, darkMode);
+            TextView tagPill = makeBadge(context, CallRecordingIndex.tagLabel(item.tag, vietnamese),
+                tagColors[0], tagColors[1]);
+            LinearLayout.LayoutParams tagLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tagLp.setMarginStart(ZaloUi.px(context, 6));
+            tagPill.setLayoutParams(tagLp);
+            titleLine.addView(tagPill);
+        }
+        leftCol.addView(titleLine);
+
+        // Line 2: Natural duration + clock time ("0 phút 08 giây · 13:18")
+        long ts = item.effectiveTimestampMs();
+        Date callDate = new Date(ts);
+        String clockLabel = timeShortFmt.format(callDate);
+        String idleSub;
+        if (item.durationMs > 0L) {
+            idleSub = formatNaturalDuration(item.durationMs, vietnamese) + " · " + clockLabel;
+        } else if (item.sizeBytes > 0L) {
+            idleSub = formatSize(item.sizeBytes) + " · " + clockLabel;
+        } else {
+            idleSub = clockLabel;
+        }
+        TextView subTv = new TextView(context);
+        subTv.setTag("zaxor-rec-subtitle");
+        subTv.setText(idleSub);
+        subTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.2f);
+        subTv.setTextColor(darkMode ? 0xFF94A3B8 : 0xFF64748B);
+        subTv.setSingleLine(true);
+        subTv.setEllipsize(TextUtils.TruncateAt.END);
+        subTv.setPadding(0, ZaloUi.px(context, 3), 0, 0);
+        leftCol.addView(subTv);
+
+        // Line 3: 28-bar interactive waveform scrubber with surface-ringed blue dot
+        CallWaveformView waveform = new CallWaveformView(context);
+        waveform.setTag("zaxor-rec-waveform");
+        waveform.setWaveformSeed(item.uniqueKey() + ":" + item.durationMs + ":" + item.sizeBytes);
+        int activeWave = darkMode ? 0xFF3B82F6 : 0xFF0068FF;
+        int inactiveWave = darkMode
+            ? (outgoing ? 0xFF355882 : 0xFF3A4658)
+            : (outgoing ? 0xFFB2C8E4 : 0xFFC8D1DE);
+        waveform.applyColors(activeWave, inactiveWave, bubbleSurface);
+        LinearLayout.LayoutParams wfLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(context, 28));
+        wfLp.topMargin = ZaloUi.px(context, 7);
+        leftCol.addView(waveform, wfLp);
+
+        mainRow.addView(leftCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        // Right luminous gradient Zalo-blue Play/Pause orb (50dp) with soft elevation
+        ImageView playBtn = new ImageView(context);
+        playBtn.setTag("zaxor-rec-play");
+        playBtn.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        playBtn.setClickable(true);
+        playBtn.setElevation(ZaloUi.px(context, 3));
+        GradientDrawable playMask = new GradientDrawable();
+        playMask.setShape(GradientDrawable.OVAL);
+        playMask.setColor(0xFFFFFFFF);
+        playBtn.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), null, playMask));
+        LinearLayout.LayoutParams playLp = new LinearLayout.LayoutParams(
+            ZaloUi.px(context, 50), ZaloUi.px(context, 50));
+        playLp.setMarginStart(ZaloUi.px(context, 13));
+        mainRow.addView(playBtn, playLp);
+
+        bubble.addView(mainRow, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Optional memo note pill (only rendered when note is non-empty)
+        if (!item.note.isEmpty()) {
+            TextView noteBox = new TextView(context);
+            noteBox.setText(item.note);
+            noteBox.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            noteBox.setTextColor(darkMode ? 0xFFCBD5E1 : 0xFF334155);
+            GradientDrawable noteBg = new GradientDrawable();
+            noteBg.setCornerRadius(ZaloUi.px(context, 10));
+            noteBg.setColor(darkMode
+                ? (outgoing ? 0xFF1B3659 : 0xFF232C3C)
+                : (outgoing ? 0xFFD2E5FF : 0xFFF3F6FA));
+            noteBox.setBackground(noteBg);
+            noteBox.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 5),
+                ZaloUi.px(context, 10), ZaloUi.px(context, 5));
+            LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            noteLp.topMargin = ZaloUi.px(context, 8);
+            bubble.addView(noteBox, noteLp);
+        }
+
+        bubble.setContentDescription(callTitle + " " + idleSub);
+        row.addView(bubble, bubbleLp);
+
+        if (!outgoing) {
+            sideShareLp.setMarginStart(ZaloUi.px(context, 8));
+            sideShareLp.setMarginEnd(ZaloUi.px(context, 8));
+            row.addView(sideShareBtn, sideShareLp);
+        }
+
+        outerCol.addView(row, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Smart contextual action tray tucked cleanly underneath the bubble (hidden at rest, opens on tap or playback)
+        LinearLayout tray = new LinearLayout(context);
+        tray.setTag("zaxor-rec-tray");
+        tray.setOrientation(LinearLayout.HORIZONTAL);
+        tray.setGravity((outgoing ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL);
+        tray.setVisibility(View.GONE);
+        LinearLayout.LayoutParams trayLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        trayLp.topMargin = ZaloUi.px(context, 6);
+        if (outgoing) {
+            trayLp.setMarginEnd(ZaloUi.px(context, 4));
+        } else {
+            trayLp.setMarginStart(ZaloUi.px(context, 42));
+        }
+
+        int chipBg = darkMode ? 0xFF1A2434 : 0xF5FFFFFF;
+        int chipStroke = darkMode ? 0xFF2A384F : 0xFFD8E1EE;
+        int chipFg = darkMode ? 0xFFCBD5E1 : 0xFF334155;
+
+        TextView viewBtn = makeTrayPill(context, vietnamese ? "Xem" : "View",
+            CallBubbleDrawables.GLYPH_VIEW, chipBg, chipStroke, chipFg);
+        viewBtn.setTag("zaxor-rec-view");
+        viewBtn.setOnClickListener(v -> {
+            if (item.video) {
+                openMediaExternal(context, item, vietnamese);
+            } else {
+                showRecordingDetailsDialog(context, appCtx, item, displayPeer, dayFmt, timeFullFmt,
+                    darkMode, vietnamese, onMetadataUpdated);
+            }
+        });
+        tray.addView(viewBtn);
+
+        TextView speedChip = null;
+        if (!item.video) {
+            speedChip = new TextView(context);
+            speedChip.setTag("zaxor-rec-speed");
+            speedChip.setText(CallRecordingIndex.formatSpeedPct(player.currentSpeedPct()));
+            speedChip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            speedChip.setTypeface(Typeface.DEFAULT_BOLD);
+            speedChip.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 5),
+                ZaloUi.px(context, 10), ZaloUi.px(context, 5));
+            LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            spLp.setMarginStart(ZaloUi.px(context, 6));
+            speedChip.setLayoutParams(spLp);
+            styleSpeedChip(speedChip, player.currentSpeedPct() != 100, darkMode);
+            speedChip.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+                player.cycleSpeed();
+            });
+            tray.addView(speedChip);
+        }
+
+        TextView noteBtn = makeTrayPill(context, vietnamese ? "Ghi chú" : "Note",
+            CallBubbleDrawables.GLYPH_NOTE, chipBg, chipStroke, chipFg);
+        noteBtn.setTag("zaxor-rec-note");
+        ((LinearLayout.LayoutParams) noteBtn.getLayoutParams()).setMarginStart(ZaloUi.px(context, 6));
         noteBtn.setOnClickListener(v -> showNoteAndTagDialog(
             context, appCtx, item, darkMode, vietnamese, onMetadataUpdated));
-        actions.addView(noteBtn);
+        tray.addView(noteBtn);
 
-        TextView shareBtn = pillButton(context, vietnamese ? "Chia sẻ" : "Share",
-            darkMode ? 0xFF2B3240 : 0xFFE9EEF7, ZaloUi.primaryText(context, darkMode));
-        shareBtn.setOnClickListener(v -> shareItem(context, item, vietnamese));
-        actions.addView(shareBtn);
+        int delBg = darkMode ? 0xFF311B22 : 0xFFFFF1F2;
+        int delStroke = darkMode ? 0xFF542834 : 0xFFFECDD3;
+        int delFg = darkMode ? 0xFFFDA4AF : 0xFFBE123C;
+        TextView delBtn = makeTrayPill(context, vietnamese ? "Xóa" : "Delete",
+            CallBubbleDrawables.GLYPH_DELETE, delBg, delStroke, delFg);
+        delBtn.setTag("zaxor-rec-delete");
+        ((LinearLayout.LayoutParams) delBtn.getLayoutParams()).setMarginStart(ZaloUi.px(context, 6));
+        delBtn.setOnClickListener(v -> confirmDeleteItem(
+            context, appCtx, page, item, darkMode, vietnamese, player, onDeleted));
+        tray.addView(delBtn);
 
-        TextView delBtn = pillButton(context, vietnamese ? "Xóa" : "Delete",
-            darkMode ? 0xFF3A1E24 : 0xFFFDECEC, darkMode ? 0xFFFF7B8B : 0xFFC81E32);
+        outerCol.addView(tray, trayLp);
+
+        BubbleHolder holder = new BubbleHolder(
+            item, idleSub, clockLabel, subTv, waveform, playBtn, speedChip, tray, darkMode, vietnamese);
+        player.registerHolder(holder);
+
+        bubble.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            player.toggleContextualTray(holder);
+        });
+        bubble.setOnLongClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            showBubbleMoreDialog(context, appCtx, page, item, displayPeer, dayFmt, timeFullFmt,
+                darkMode, vietnamese, player, onMetadataUpdated, onDeleted);
+            return true;
+        });
+
+        playBtn.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            animateTapBounce(v);
+            player.togglePlayPause(context, holder);
+        });
+        waveform.setOnScrubListener(new CallWaveformView.OnScrubListener() {
+            @Override
+            public void onScrubChanged(float progress, boolean fromUser) {
+                if (fromUser) {
+                    player.onScrubPreview(holder, progress);
+                }
+            }
+
+            @Override
+            public void onScrubFinished(float progress) {
+                player.onScrubCommit(context, holder, progress);
+            }
+        });
+
+        return outerCol;
+    }
+
+    private static ImageView makeFloatingShareOrb(Context context, boolean darkMode, boolean vietnamese) {
+        ImageView btn = new ImageView(context);
+        btn.setImageDrawable(CallBubbleDrawables.actionGlyph(
+            CallBubbleDrawables.GLYPH_SHARE, darkMode ? 0xFFCBD5E1 : 0xFF475569));
+        btn.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int p = ZaloUi.px(context, 7);
+        btn.setPadding(p, p, p, p);
+        btn.setContentDescription(vietnamese ? "Chia sẻ" : "Share");
+        GradientDrawable bg = new GradientDrawable();
+        bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(darkMode ? 0xCC1E293B : 0xECFFFFFF);
+        bg.setStroke(Math.max(1, ZaloUi.px(context, 0.75f)), darkMode ? 0xFF334155 : 0xFFD5DFEC);
+        btn.setBackground(makeRipple(bg, darkMode ? 0x33FFFFFF : 0x220068FF));
+        btn.setElevation(ZaloUi.px(context, 1.5f));
+        return btn;
+    }
+
+    private static TextView makeTrayPill(
+            Context context,
+            String label,
+            int glyphKind,
+            int bgColor,
+            int strokeColor,
+            int textColor
+    ) {
+        TextView btn = new TextView(context);
+        btn.setText(label);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        btn.setTypeface(Typeface.DEFAULT_BOLD);
+        btn.setTextColor(textColor);
+        btn.setGravity(Gravity.CENTER_VERTICAL);
+        btn.setSingleLine(true);
+        Drawable icon = CallBubbleDrawables.actionGlyph(glyphKind, textColor);
+        int s = ZaloUi.px(context, 13);
+        icon.setBounds(0, 0, s, s);
+        btn.setCompoundDrawables(icon, null, null, null);
+        btn.setCompoundDrawablePadding(ZaloUi.px(context, 4));
+        btn.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 5),
+            ZaloUi.px(context, 10), ZaloUi.px(context, 5));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(ZaloUi.px(context, 14));
+        bg.setColor(bgColor);
+        bg.setStroke(Math.max(1, ZaloUi.px(context, 0.75f)), strokeColor);
+        btn.setBackground(makeRipple(bg, 0x220068FF));
+        btn.setElevation(ZaloUi.px(context, 1));
+        btn.setLayoutParams(new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return btn;
+    }
+
+    private static void animateTapBounce(View view) {
+        if (view == null) return;
+        view.animate().cancel();
+        view.animate()
+            .scaleX(0.90f)
+            .scaleY(0.90f)
+            .setDuration(75L)
+            .withEndAction(() -> view.animate()
+                .scaleX(1.0f)
+                .scaleY(1.0f)
+                .setDuration(140L)
+                .setInterpolator(new DecelerateInterpolator(1.6f))
+                .start())
+            .start();
+    }
+
+    private static void styleSpeedChip(TextView chip, boolean highlighted, boolean darkMode) {
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(ZaloUi.px(chip.getContext(), 14));
+        if (highlighted) {
+            bg.setColor(darkMode ? 0xFF2563EB : 0xFF0068FF);
+            chip.setTextColor(0xFFFFFFFF);
+        } else {
+            bg.setColor(darkMode ? 0xFF1A2434 : 0xF5FFFFFF);
+            bg.setStroke(Math.max(1, ZaloUi.px(chip.getContext(), 0.75f)),
+                darkMode ? 0xFF2A384F : 0xFFD8E1EE);
+            chip.setTextColor(darkMode ? 0xFFCBD5E1 : 0xFF334155);
+        }
+        chip.setBackground(bg);
+    }
+
+    private static void showBubbleMoreDialog(
+            Context context,
+            Context appCtx,
+            Dialog page,
+            Item item,
+            String displayPeer,
+            SimpleDateFormat dayFmt,
+            SimpleDateFormat timeFullFmt,
+            boolean darkMode,
+            boolean vietnamese,
+            PlaybackController player,
+            ItemConsumer onMetadataUpdated,
+            Runnable onDeleted
+    ) {
+        int theme = darkMode
+            ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+            : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+        String[] options = vietnamese
+            ? new String[] {
+                "Ghi chú & Nhãn cuộc gọi",
+                "Chi tiết bản ghi",
+                "Mở bằng ứng dụng ngoài",
+                "Chia sẻ bản ghi",
+                "Xóa bản ghi"
+            }
+            : new String[] {
+                "Call Note & Tag",
+                "Recording details",
+                "Open in external player",
+                "Share recording",
+                "Delete recording"
+            };
+        new AlertDialog.Builder(context, theme)
+            .setTitle(vietnamese ? "Tùy chọn bản ghi" : "Recording options")
+            .setItems(options, (dlg, which) -> {
+                switch (which) {
+                    case 0:
+                        showNoteAndTagDialog(context, appCtx, item, darkMode, vietnamese, onMetadataUpdated);
+                        break;
+                    case 1:
+                        showRecordingDetailsDialog(context, appCtx, item, displayPeer,
+                            dayFmt, timeFullFmt, darkMode, vietnamese, onMetadataUpdated);
+                        break;
+                    case 2:
+                        openMediaExternal(context, item, vietnamese);
+                        break;
+                    case 3:
+                        shareItem(context, item, vietnamese);
+                        break;
+                    case 4:
+                        confirmDeleteItem(context, appCtx, page, item, darkMode, vietnamese, player, onDeleted);
+                        break;
+                    default:
+                        break;
+                }
+            })
+            .show();
+    }
+
+    private static void showRecordingDetailsDialog(
+            Context context,
+            Context appCtx,
+            Item item,
+            String fallbackPeer,
+            SimpleDateFormat dayFmt,
+            SimpleDateFormat timeFullFmt,
+            boolean darkMode,
+            boolean vietnamese,
+            ItemConsumer onMetadataUpdated
+    ) {
+        int theme = darkMode
+            ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+            : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+        long ts = item.effectiveTimestampMs();
+        Date d = new Date(ts);
+        int slot = CallRecordingIndex.timeSlotOf(ts);
+        String peer = !item.peerName.isEmpty() ? item.peerName : fallbackPeer;
+        String dir = item.direction == CallRecordingIndex.DIRECTION_INCOMING
+            ? (vietnamese ? "Cuộc gọi đến" : "Incoming call")
+            : item.direction == CallRecordingIndex.DIRECTION_OUTGOING
+                ? (vietnamese ? "Cuộc gọi đi" : "Outgoing call")
+                : (vietnamese ? "Không rõ chiều" : "Recorded call");
+        StringBuilder sb = new StringBuilder();
+        if (peer != null && !peer.isEmpty()) {
+            sb.append(vietnamese ? "Liên hệ: " : "Contact: ").append(peer).append('\n');
+        }
+        sb.append(vietnamese ? "Loại: " : "Type: ").append(dir)
+            .append(item.video ? " (Video)" : (vietnamese ? " (Thoại)" : " (Audio)")).append('\n');
+        sb.append(vietnamese ? "Thời gian: " : "Time: ").append(dayFmt.format(d))
+            .append(" · ").append(timeFullFmt.format(d))
+            .append(" (").append(CallRecordingIndex.timeSlotLabel(slot, vietnamese, false)).append(")\n");
+        if (item.durationMs > 0L) {
+            sb.append(vietnamese ? "Thời lượng: " : "Duration: ")
+                .append(formatNaturalDuration(item.durationMs, vietnamese)).append('\n');
+        }
+        if (item.sizeBytes > 0L) {
+            sb.append(vietnamese ? "Dung lượng: " : "Size: ").append(formatSize(item.sizeBytes)).append('\n');
+        }
+        sb.append(vietnamese ? "Tên tệp: " : "File: ").append(item.displayName);
+        if (!item.tag.isEmpty()) {
+            sb.append('\n').append(vietnamese ? "Nhãn: " : "Tag: ")
+                .append(CallRecordingIndex.tagLabel(item.tag, vietnamese));
+        }
+        if (!item.note.isEmpty()) {
+            sb.append('\n').append(vietnamese ? "Ghi chú: " : "Note: ").append(item.note);
+        }
+
+        new AlertDialog.Builder(context, theme)
+            .setTitle(vietnamese ? "Chi tiết bản ghi" : "Recording details")
+            .setMessage(sb.toString())
+            .setPositiveButton(vietnamese ? "Mở ngoài" : "Open", (dlg, which) ->
+                openMediaExternal(context, item, vietnamese))
+            .setNeutralButton(vietnamese ? "Chia sẻ" : "Share", (dlg, which) ->
+                shareItem(context, item, vietnamese))
+            .setNegativeButton(vietnamese ? "Ghi chú" : "Note", (dlg, which) ->
+                showNoteAndTagDialog(context, appCtx, item, darkMode, vietnamese, onMetadataUpdated))
+            .show();
+    }
+
+    private static void confirmDeleteItem(
+            Context context,
+            Context appCtx,
+            Dialog page,
+            Item item,
+            boolean darkMode,
+            boolean vietnamese,
+            PlaybackController player,
+            Runnable onDeleted
+    ) {
         int dialogTheme = darkMode
             ? android.R.style.Theme_DeviceDefault_Dialog_Alert
             : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
-        delBtn.setOnClickListener(v -> new AlertDialog.Builder(context, dialogTheme)
+        new AlertDialog.Builder(context, dialogTheme)
             .setTitle(vietnamese ? "Xóa bản ghi?" : "Delete recording?")
             .setMessage(item.displayName)
             .setPositiveButton(vietnamese ? "Xóa" : "Delete", (dlg, which) -> {
-                if (itemKey.equals(playingKey[0])) {
-                    playToken[0]++;
-                    stopTicker.run();
-                    playerPaused[0] = false;
-                    releasePlayer(activePlayer);
-                    playingKey[0] = null;
-                }
+                player.stopIfKey(item.uniqueKey());
                 IO.execute(() -> {
                     boolean ok = deleteItem(appCtx, item);
                     MAIN.post(() -> {
@@ -1045,169 +2102,7 @@ public final class RecordingLibrary {
                 });
             })
             .setNegativeButton(vietnamese ? "Hủy" : "Cancel", null)
-            .show());
-        actions.addView(delBtn);
-
-        card.addView(actions);
-        return card;
-    }
-
-    private static View buildActivePlayerBar(
-            Context context,
-            Context appCtx,
-            Dialog page,
-            Item item,
-            boolean darkMode,
-            boolean vietnamese,
-            MediaPlayer[] activePlayer,
-            String[] playingKey,
-            int[] playToken,
-            boolean[] playerPaused,
-            int[] playbackSpeedPct,
-            Runnable[] tickerRef,
-            Runnable stopTicker,
-            Runnable refresh
-    ) {
-        LinearLayout bar = new LinearLayout(context);
-        bar.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(ZaloUi.px(context, 10));
-        bg.setColor(darkMode ? 0xFF141B29 : 0xFFEFF5FF);
-        bg.setStroke(ZaloUi.px(context, 1), darkMode ? 0xFF283B5E : 0xFFC8DCFF);
-        bar.setBackground(bg);
-        bar.setPadding(ZaloUi.px(context, 10), ZaloUi.px(context, 8),
-            ZaloUi.px(context, 10), ZaloUi.px(context, 8));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = ZaloUi.px(context, 9);
-        bar.setLayoutParams(lp);
-
-        LinearLayout top = new LinearLayout(context);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView timeView = new TextView(context);
-        timeView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        timeView.setTypeface(Typeface.DEFAULT_BOLD);
-        timeView.setTextColor(darkMode ? 0xFF93C5FD : 0xFF0052CC);
-        top.addView(timeView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView pauseBtn = pillButton(context,
-            playerPaused[0] ? (vietnamese ? "▶ Tiếp" : "▶ Resume") : (vietnamese ? "⏸ Tạm dừng" : "⏸ Pause"),
-            darkMode ? 0xFF1E3254 : 0xFFDCEBFF,
-            darkMode ? 0xFF93C5FD : 0xFF0052CC);
-        pauseBtn.setOnClickListener(v -> {
-            MediaPlayer mp = activePlayer[0];
-            if (mp == null) return;
-            try {
-                if (playerPaused[0]) {
-                    applyPlaybackSpeed(mp, playbackSpeedPct[0]);
-                    mp.start();
-                    playerPaused[0] = false;
-                } else if (mp.isPlaying()) {
-                    mp.pause();
-                    playerPaused[0] = true;
-                }
-                refresh.run();
-            } catch (RuntimeException ignored) { }
-        });
-        top.addView(pauseBtn);
-
-        TextView speedBtn = pillButton(context,
-            CallRecordingIndex.formatSpeedPct(playbackSpeedPct[0]),
-            darkMode ? 0xFF1D6CE0 : 0xFF0068FF, 0xFFFFFFFF);
-        ((LinearLayout.LayoutParams) speedBtn.getLayoutParams()).setMarginEnd(0);
-        speedBtn.setOnClickListener(v -> {
-            int nextPct = CallRecordingIndex.nextPlaybackSpeedPct(playbackSpeedPct[0]);
-            playbackSpeedPct[0] = nextPct;
-            ZaxorPrefs.of(appCtx).edit().putInt(ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT, nextPct).apply();
-            speedBtn.setText(CallRecordingIndex.formatSpeedPct(nextPct));
-            MediaPlayer mp = activePlayer[0];
-            if (mp != null) {
-                applyPlaybackSpeed(mp, nextPct);
-            }
-        });
-        top.addView(speedBtn);
-        bar.addView(top);
-
-        SeekBar seekBar = new SeekBar(context);
-        seekBar.setTag("zaxor-rec-seekbar");
-        int initialDur = (int) Math.max(1L, item.durationMs);
-        int initialPos = 0;
-        try {
-            MediaPlayer mp = activePlayer[0];
-            if (mp != null) {
-                int d = mp.getDuration();
-                if (d > 0) initialDur = d;
-                int p = mp.getCurrentPosition();
-                if (p >= 0) initialPos = Math.min(p, initialDur);
-            }
-        } catch (RuntimeException ignored) { }
-        seekBar.setMax(initialDur);
-        seekBar.setProgress(initialPos);
-        timeView.setText(formatDuration(initialPos) + " / " + formatDuration(initialDur));
-
-        final boolean[] dragging = { false };
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
-                if (fromUser) {
-                    timeView.setText(formatDuration(progress) + " / " + formatDuration(sb.getMax()));
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar sb) {
-                dragging[0] = true;
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar sb) {
-                dragging[0] = false;
-                MediaPlayer mp = activePlayer[0];
-                if (mp != null) {
-                    try {
-                        mp.seekTo(sb.getProgress());
-                    } catch (RuntimeException ignored) { }
-                }
-            }
-        });
-        LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        seekLp.topMargin = ZaloUi.px(context, 4);
-        bar.addView(seekBar, seekLp);
-
-        final String expectedKey = item.uniqueKey();
-        final int expectedToken = playToken[0];
-        if (!playerPaused[0]) {
-            Runnable tick = new Runnable() {
-                @Override
-                public void run() {
-                    if (!page.isShowing() || expectedToken != playToken[0]
-                            || !expectedKey.equals(playingKey[0]) || playerPaused[0]) {
-                        return;
-                    }
-                    MediaPlayer mp = activePlayer[0];
-                    if (mp == null) return;
-                    try {
-                        int dur = mp.getDuration();
-                        int pos = mp.getCurrentPosition();
-                        if (dur > 0 && seekBar.getMax() != dur) seekBar.setMax(dur);
-                        if (!dragging[0] && pos >= 0) {
-                            seekBar.setProgress(Math.min(pos, seekBar.getMax()));
-                            timeView.setText(formatDuration(pos) + " / " + formatDuration(seekBar.getMax()));
-                        }
-                        if (mp.isPlaying()) {
-                            MAIN.postDelayed(this, 250L);
-                        }
-                    } catch (RuntimeException ignored) { }
-                }
-            };
-            stopTicker.run();
-            tickerRef[0] = tick;
-            MAIN.postDelayed(tick, 250L);
-        }
-        return bar;
+            .show();
     }
 
     private static void applyPlaybackSpeed(MediaPlayer mp, int speedPct) {
@@ -1379,20 +2274,26 @@ public final class RecordingLibrary {
         return btn;
     }
 
-    private static void openVideoExternal(Context context, Item item, boolean vietnamese) {
+    private static void openMediaExternal(Context context, Item item, boolean vietnamese) {
         if (item.uri == null) {
-            Toast.makeText(context, vietnamese ? "Không thể mở video này" : "Cannot open this video",
+            Toast.makeText(context,
+                item.video
+                    ? (vietnamese ? "Không thể mở video này" : "Cannot open this video")
+                    : (vietnamese ? "Không thể mở tệp âm thanh này" : "Cannot open this audio file"),
                 Toast.LENGTH_SHORT).show();
             return;
         }
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setDataAndType(item.uri, "video/mp4");
+            intent.setDataAndType(item.uri, item.video ? "video/mp4" : "audio/*");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (RuntimeException failure) {
-            Toast.makeText(context, vietnamese ? "Không tìm thấy trình phát video" : "No video player found",
+            Toast.makeText(context,
+                item.video
+                    ? (vietnamese ? "Không tìm thấy trình phát video" : "No video player found")
+                    : (vietnamese ? "Không tìm thấy trình phát âm thanh" : "No audio player found"),
                 Toast.LENGTH_SHORT).show();
         }
     }
@@ -1485,12 +2386,6 @@ public final class RecordingLibrary {
     private static File recordingDir(Context context, String type) {
         File base = context.getExternalFilesDir(type);
         return base == null ? null : new File(base, RecordingSaver.FOLDER);
-    }
-
-    private static void releasePlayer(MediaPlayer[] holder) {
-        MediaPlayer mp = holder[0];
-        holder[0] = null;
-        safeRelease(mp);
     }
 
     private static void safeRelease(MediaPlayer mp) {

@@ -115,7 +115,9 @@ public final class LocketLifecycle implements Application.ActivityLifecycleCallb
         LocketLutEngine.init(activity);
         LocketDraftsManager.init(activity);
         LocketFavoritesStore.init(activity);
+        LocketCustomFontManager.init(activity);
         LocketWaveVEngines.init(activity);
+        LocketComposeThemeEngine.applyToActivityWindow(activity);
         if (LocketPatchesSettings.isApplied(LocketPatchFeature.VIDEO_PLAYBACK_CONTROL)) {
             LocketNetworkMonitor.init(activity);
         }

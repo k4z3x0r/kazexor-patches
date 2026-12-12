@@ -1728,14 +1728,14 @@ public enum LocketPatchFeature {
             "unlock_locket_gold",
             "unlock_locket_gold",
             "lp_unlock_locket_gold",
-            null,
+            "android_gold_subscription_override",
             false,
             Section.GOLD_APPEARANCE,
             ToggleMode.RESTART,
             "ic_gold_crown",
             false,
             "Unlock Locket Gold entitlement",
-            "Treats your account as a Locket Gold subscriber locally and hides Gold paywall gates"
+            "Treats your account as a Locket Gold subscriber locally (video recording, custom widget frames, icon picker & camera themes) across both Locket 1.247.3 and 2.2.3+"
     ),
     KEEP_DELETED_LOCKETS(
             "keep_deleted_lockets",

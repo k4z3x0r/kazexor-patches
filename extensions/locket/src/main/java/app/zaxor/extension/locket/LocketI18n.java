@@ -1182,6 +1182,10 @@ public final class LocketI18n {
                 return "Chuyển nút Flash thành nút chọn ảnh thư viện";
             case GALLERY_UPLOAD_AUTO_SHUTTER:
                 return "Tự mở màn hình xem trước sau khi chọn ảnh";
+            case BACKDROP_SURFACE_STYLE:
+                return "Phong cách thẻ, bảng & bong bóng chat";
+            case CUSTOM_FONT_SCALE_PCT:
+                return "Tỷ lệ cỡ chữ giao diện";
             default:
                 return option.title;
         }
@@ -1524,6 +1528,10 @@ public final class LocketI18n {
                 return "Đổi biểu tượng và thao tác chạm nút Flash trên Camera thành nút chọn ảnh thư viện (cần khởi động lại 1 lần; nhấn giữ nút vẫn bật/tắt đèn pin liên tục)";
             case GALLERY_UPLOAD_AUTO_SHUTTER:
                 return "Tự động mở màn hình xem trước & nhập chú thích ngay khi chọn xong ảnh từ thư viện (tắt đi để tự bấm nút chụp thủ công)";
+            case BACKDROP_SURFACE_STYLE:
+                return "Tùy chỉnh độ nổi và sắc ánh của thẻ, bảng điều hướng và bong bóng chat trên nền tối Compose 2.2.3+";
+            case CUSTOM_FONT_SCALE_PCT:
+                return "Phóng to hoặc thu gọn cỡ chữ toàn giao diện Locket Compose (85% gọn nhẹ đến 125% to rõ)";
             default:
                 return option.subtitle;
         }
@@ -1784,6 +1792,17 @@ public final class LocketI18n {
                 if ("emerald_night".equals(v)) return "Ngọc lục bảo tối (#07140E)";
                 if ("warm_espresso".equals(v)) return "Nâu Espresso ấm (#160F0A)";
                 if ("royal_indigo".equals(v)) return "Tím chàm Royal Indigo (#0E0A1D)";
+                if ("cyber_violet".equals(v)) return "Tím Cyber Violet (#120822)";
+                if ("cherry_velvet".equals(v)) return "Nhung đỏ Cherry Velvet (#1A080D)";
+                if ("deep_teal".equals(v)) return "Xanh biển sâu Deep Teal (#061518)";
+                if ("custom_hex".equals(v)) return "Mã màu tùy chỉnh (#RRGGBB)";
+                return preset.label;
+            case BACKDROP_SURFACE_STYLE:
+                if ("auto".equals(v)) return "Tự động hài hòa (Mặc định)";
+                if ("flat_oled".equals(v)) return "Phẳng đen sâu OLED";
+                if ("accent_tinted".equals(v)) return "Ánh màu điểm nhấn (Accent Tint)";
+                if ("frosted_glass".equals(v)) return "Kính mờ tối (Frosted Glass)";
+                if ("high_contrast".equals(v)) return "Tương phản cao dễ đọc";
                 return preset.label;
             case SPOOF_WEATHER_TEMP_C:
                 if ("-5".equals(v)) return "-5 °C (Tuyết rơi đóng băng)";
@@ -1904,7 +1923,18 @@ public final class LocketI18n {
                 if ("sans_condensed".equals(v)) return "Chữ thanh mảnh gọn (Condensed)";
                 if ("casual".equals(v)) return "Chữ bo tròn thân thiện (Casual)";
                 if ("sans_thin".equals(v)) return "Chữ mảnh tạp chí (Editorial)";
+                if ("cursive".equals(v)) return "Chữ viết tay mềm mại (Cursive)";
+                if ("sans_light".equals(v)) return "Chữ hiện đại nhẹ (Modern Light)";
+                if ("sans_black".equals(v)) return "Chữ tiêu đề đậm nét (Display)";
                 if ("custom_file".equals(v)) return "File phông .TTF/.OTF tự nạp";
+                return preset.label;
+            case CUSTOM_FONT_SCALE_PCT:
+                if ("85".equals(v)) return "85% (Gọn nhỏ)";
+                if ("92".equals(v)) return "92% (Hơi nhỏ)";
+                if ("100".equals(v)) return "100% (Mặc định)";
+                if ("108".equals(v)) return "108% (Thoải mái)";
+                if ("115".equals(v)) return "115% (To rõ)";
+                if ("125".equals(v)) return "125% (Cực to dễ đọc)";
                 return preset.label;
             case GOLD_ACCENT_COLOR:
                 if ("#FFD871".equals(v)) return "Vàng Locket chuẩn (#FFD871)";
@@ -1915,6 +1945,10 @@ public final class LocketI18n {
                 if ("#FFB800".equals(v)) return "Vàng Hổ Phách (#FFB800)";
                 if ("#FFFFFF".equals(v)) return "Trắng Ngọc (#FFFFFF)";
                 if ("#000000".equals(v)) return "Đen Obsidian (#000000)";
+                if ("#FF7EB6".equals(v)) return "Hồng Sakura (#FF7EB6)";
+                if ("#A855F7".equals(v)) return "Tím Điện Quang (#A855F7)";
+                if ("#34D399".equals(v)) return "Bạc Hà Aurora (#34D399)";
+                if ("#FF6B4A".equals(v)) return "San Hô Hoàng Hôn (#FF6B4A)";
                 return preset.label;
             case DUAL_CAM_CORNER:
                 if ("top_left".equals(v)) return "Góc trên bên trái (Mặc định)";

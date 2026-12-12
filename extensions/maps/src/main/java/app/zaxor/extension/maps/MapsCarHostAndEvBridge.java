@@ -60,11 +60,7 @@ public final class MapsCarHostAndEvBridge {
                 }
             };
             IntentFilter filter = new IntentFilter(ACTION_THIRD_PARTY_ALERT);
-            if (Build.VERSION.SDK_INT >= 33) {
-                appCtx.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED);
-            } else {
-                appCtx.registerReceiver(receiver, filter);
-            }
+            MapsAndroid18CompatGuard.safeRegisterReceiver(appCtx, receiver, filter, true);
         } catch (Throwable ignored) {}
     }
 

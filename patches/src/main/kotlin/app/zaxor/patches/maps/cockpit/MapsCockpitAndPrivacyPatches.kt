@@ -694,6 +694,64 @@ val mapsCleanShareLinksExpanderPatch = patch(
                 ),
             ),
         )
+        document("AndroidManifest.xml").use { doc ->
+            val activities = doc.getElementsByTagName("activity")
+            var mapsAct: Element? = null
+            for (i in 0 until activities.length) {
+                val el = activities.item(i) as? Element ?: continue
+                val n = el.getAttribute("android:name")
+                if (n == "com.google.android.maps.MapsActivity" || n.endsWith(".MapsActivity")) {
+                    mapsAct = el
+                    break
+                }
+            }
+            if (mapsAct != null) {
+                val externalHosts = listOf(
+                    "maps.apple.com",
+                    "beta.maps.apple.com",
+                    "openstreetmap.org",
+                    "www.openstreetmap.org",
+                    "m.openstreetmap.org",
+                    "waze.com",
+                    "www.waze.com",
+                    "ul.waze.com",
+                    "plus.codes",
+                    "www.plus.codes",
+                )
+                val existingXml = mapsAct.textContent ?: ""
+                val existingHosts = mutableSetOf<String>()
+                val dataNodes = mapsAct.getElementsByTagName("data")
+                for (i in 0 until dataNodes.length) {
+                    val h = (dataNodes.item(i) as? Element)?.getAttribute("android:host")
+                    if (!h.isNullOrBlank()) existingHosts += h.lowercase()
+                }
+                val missing = externalHosts.filter { it !in existingHosts }
+                if (missing.isNotEmpty() && !existingXml.contains("maps.apple.com")) {
+                    val filter = doc.createElement("intent-filter")
+                    filter.appendChild(doc.createElement("action").apply {
+                        setAttribute("android:name", "android.intent.action.VIEW")
+                    })
+                    filter.appendChild(doc.createElement("category").apply {
+                        setAttribute("android:name", "android.intent.category.DEFAULT")
+                    })
+                    filter.appendChild(doc.createElement("category").apply {
+                        setAttribute("android:name", "android.intent.category.BROWSABLE")
+                    })
+                    filter.appendChild(doc.createElement("data").apply {
+                        setAttribute("android:scheme", "https")
+                    })
+                    filter.appendChild(doc.createElement("data").apply {
+                        setAttribute("android:scheme", "http")
+                    })
+                    for (host in missing) {
+                        filter.appendChild(doc.createElement("data").apply {
+                            setAttribute("android:host", host)
+                        })
+                    }
+                    mapsAct.appendChild(filter)
+                }
+            }
+        }
         markMapsPatched("cleanSharePatched", "shortLinkExpandPatched", "externalLinksPatched")
     }
 }
@@ -912,7 +970,7 @@ val mapsWazeLiveAlertsAndFlockDetourPatch = patch(
 @Suppress("unused")
 val mapsOfflineMapCacheGuardPatch = patch(
     name = "Offline Map Cache Expiry Guard",
-    description = "Better Offline Maps: recursively refreshes local offline tile/database caches and extends OfflineManifest SQLite expiration timestamps (+10 years) so downloaded areas never expire prematurely.",
+    description = "Better Offline Maps: lifts max selectable offline download area (12x larger region box, up to ~1.5M km²), recursively refreshes local offline tile/database caches, and extends OfflineManifest SQLite expiration timestamps (+10 years).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -922,6 +980,7 @@ val mapsOfflineMapCacheGuardPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
+        MapsPatchKernel.ensureMapsOfflineLimitsUnlocked()
         markMapsPatched("offlineMapGuardPatched")
     }
 }

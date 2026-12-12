@@ -17,8 +17,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.os.Environment;
 import android.os.Looper;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import org.junit.After;
@@ -226,6 +228,118 @@ public class RecordingLibraryUiRobolectricTest {
         assertTrue(containsText(root, fTagged.getName()));
         assertFalse("Untagged call must be hidden when Important tag chip is active",
             containsText(root, fPlain.getName()));
+
+        dialog.dismiss();
+    }
+
+    @Test
+    public void chatTimelineRendersMockupBubblesChronologicallyWithWaveformViewAndShare() throws Exception {
+        Calendar now = Calendar.getInstance();
+        now.set(Calendar.HOUR_OF_DAY, 13);
+        now.set(Calendar.MINUTE, 18);
+        now.set(Calendar.SECOND, 0);
+        long earlierTodayTs = now.getTimeInMillis();
+        long laterTodayTs = earlierTodayTs + 600_000L; // 13:28
+
+        File fIn = writeDummyRecording("Bui_Mai_in_20261212_131800.m4a");
+        File fOut = writeDummyRecording("Bui_Mai_out_20261212_132800.m4a");
+        CallRecordingIndex.recordSaved(activity, "777888", "Bùi Mai", fIn.getName(), null, fIn,
+            false, false, false, earlierTodayTs, 8_000L, 64L);
+        CallRecordingIndex.recordSaved(activity, "777888", "Bùi Mai", fOut.getName(), null, fOut,
+            true, false, false, laterTodayTs, 75_000L, 64L);
+
+        RecordingLibrary.showForConversation(activity, "777888", "Bùi Mai");
+        Thread.sleep(250);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        assertNotNull("Floating per-contact chat timeline dialog must be shown", dialog);
+        assertTrue(dialog.isShowing());
+
+        View root = dialog.findViewById(android.R.id.content);
+
+        // Filter panel starts collapsed for uncluttered mockup presentation and toggles cleanly
+        View filterPanel = root.findViewWithTag("zaxor-rec-filter-panel");
+        View filterToggle = root.findViewWithTag("zaxor-rec-filter-toggle");
+        assertNotNull(filterPanel);
+        assertNotNull(filterToggle);
+        assertEquals("Filter drawer must start collapsed so chat canvas stays clean",
+            View.GONE, filterPanel.getVisibility());
+        filterToggle.performClick();
+        assertEquals("Tapping Filter toggle must expand drawer", View.VISIBLE, filterPanel.getVisibility());
+        filterToggle.performClick();
+        assertEquals("Tapping Filter toggle again must collapse drawer", View.GONE, filterPanel.getVisibility());
+
+        // Verify centered Today date pill + chronological oldest-to-newest bubble ordering + subtle hint
+        View itemsView = root.findViewWithTag("zaxor-rec-items");
+        assertTrue(itemsView instanceof LinearLayout);
+        LinearLayout itemsBox = (LinearLayout) itemsView;
+        assertEquals("Expect 1 Today date pill + 2 chronological bubbles + 1 hint line", 4, itemsBox.getChildCount());
+
+        View datePill = itemsBox.getChildAt(0).findViewWithTag("zaxor-rec-date-pill");
+        assertTrue(datePill instanceof TextView);
+        String pillText = ((TextView) datePill).getText().toString();
+        assertTrue("Date pill should show Today/Hôm nay, got: " + pillText,
+            "Hôm nay".equals(pillText) || "Today".equals(pillText));
+
+        // First bubble (older, 13:18) = Incoming with avatar + natural duration + waveform + Play + side Share orb
+        View firstRow = itemsBox.getChildAt(1);
+        assertEquals("zaxor-rec-bubble-in", firstRow.getTag());
+        assertNotNull("Incoming bubble must display contact silhouette avatar",
+            firstRow.findViewWithTag("zaxor-rec-avatar"));
+        View firstSub = firstRow.findViewWithTag("zaxor-rec-subtitle");
+        assertTrue(firstSub instanceof TextView);
+        String firstSubText = ((TextView) firstSub).getText().toString();
+        assertTrue("Subtitle must render natural duration + clock, got: " + firstSubText,
+            (firstSubText.contains("0 phút 08 giây") || firstSubText.contains("0m 08s"))
+                && firstSubText.contains("13:18"));
+        View firstWave = firstRow.findViewWithTag("zaxor-rec-waveform");
+        assertTrue(firstWave instanceof CallWaveformView);
+        assertEquals(CallWaveformView.DEFAULT_BAR_COUNT, ((CallWaveformView) firstWave).getBarCount());
+        assertNotNull(firstRow.findViewWithTag("zaxor-rec-play"));
+        View firstShare = firstRow.findViewWithTag("zaxor-rec-share");
+        assertNotNull(firstShare);
+        assertEquals("Floating Share orb must stay immediately visible beside bubble",
+            View.VISIBLE, firstShare.getVisibility());
+
+        // Contextual action tray stays hidden at rest for pure mockup aesthetics, expands cleanly on bubble tap
+        View firstTray = firstRow.findViewWithTag("zaxor-rec-tray");
+        View firstCard = firstRow.findViewWithTag("zaxor-rec-bubble-card");
+        assertNotNull(firstTray);
+        assertNotNull(firstCard);
+        assertEquals("Contextual tray must be hidden at rest", View.GONE, firstTray.getVisibility());
+        assertNotNull(firstTray.findViewWithTag("zaxor-rec-view"));
+        firstCard.performClick();
+        assertEquals("Tapping bubble must reveal contextual tray", View.VISIBLE, firstTray.getVisibility());
+
+        // Second bubble (newer, 13:28) = Outgoing right-aligned without left avatar; tapping switches active tray
+        View secondRow = itemsBox.getChildAt(2);
+        assertEquals("zaxor-rec-bubble-out", secondRow.getTag());
+        assertEquals(null, secondRow.findViewWithTag("zaxor-rec-avatar"));
+        View secondTray = secondRow.findViewWithTag("zaxor-rec-tray");
+        View secondCard = secondRow.findViewWithTag("zaxor-rec-bubble-card");
+        assertNotNull(secondTray);
+        assertNotNull(secondCard);
+        assertEquals(View.GONE, secondTray.getVisibility());
+        secondCard.performClick();
+        assertEquals("Tapping second bubble opens its tray", View.VISIBLE, secondTray.getVisibility());
+        assertEquals("Tapping second bubble collapses first bubble's tray", View.GONE, firstTray.getVisibility());
+
+        // Interactive waveform touch scrub updates progress cleanly in [0, 1]
+        CallWaveformView wf = (CallWaveformView) firstWave;
+        wf.layout(0, 0, 200, 40);
+        final float[] lastScrub = { -1f };
+        wf.setOnScrubListener(new CallWaveformView.OnScrubListener() {
+            @Override public void onScrubChanged(float progress, boolean fromUser) { lastScrub[0] = progress; }
+            @Override public void onScrubFinished(float progress) { lastScrub[0] = progress; }
+        });
+        MotionEvent down = MotionEvent.obtain(0, 0, MotionEvent.ACTION_DOWN, 100f, 20f, 0);
+        MotionEvent up = MotionEvent.obtain(0, 10, MotionEvent.ACTION_UP, 150f, 20f, 0);
+        assertTrue(wf.onTouchEvent(down));
+        assertTrue(wf.onTouchEvent(up));
+        down.recycle();
+        up.recycle();
+        assertTrue("Scrubbing right of center should advance progress > 0.5", lastScrub[0] > 0.5f && lastScrub[0] <= 1.0f);
 
         dialog.dismiss();
     }

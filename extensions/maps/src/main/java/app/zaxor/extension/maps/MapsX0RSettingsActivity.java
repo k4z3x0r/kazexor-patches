@@ -204,6 +204,7 @@ public final class MapsX0RSettingsActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(aurora.bgMid);
         AuroraI18n.applyLayoutDirection(root, activeLang);
+        AuroraMotion.applySafeSystemBarInsets(root, 0, 0, 0, 720);
 
         // Top Bar
         LinearLayout header = new LinearLayout(this);
@@ -308,6 +309,10 @@ public final class MapsX0RSettingsActivity extends Activity {
                     t("Hiển thị tốc độ GPS, hướng đi, độ cao & % độ dốc trực tiếp trên bản đồ", "Real-time speed, bearing, elevation & grade % overlay"),
                     ZaxorMapsPrefs.LIVE_HUD,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_LIVE_HUD, on));
+            addBoolToggle(box, t("Đơn vị đo tốc độ hệ Anh (mph / ft)", "Use Imperial HUD Units (mph / ft)"),
+                    t("Chuyển hiển thị HUD & độ cao giữa km/h-m và mph-ft", "Switch HUD speed & altitude readouts between metric (km/h, m) and imperial (mph, ft)"),
+                    ZaxorMapsPrefs.HUD_IMPERIAL,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_HUD_IMPERIAL, on));
             addActionRow(box, t("Độ cao, Độ dốc đèo núi & Leo dốc GPS", "GPS Altitude, Road Grade % & Mountain Slope"),
                     MapsElevationAndSlopeHud.hasData()
                             ? MapsElevationAndSlopeHud.hudSegment(ZaxorMapsPrefs.HUD_IMPERIAL)
@@ -387,9 +392,29 @@ public final class MapsX0RSettingsActivity extends Activity {
         if (ZaxorMapsPrefs.vietMapAlertsPatched()) {
             addActionRow(box, t("Cầu nối cảnh báo VIETMAP LIVE / WYN", "VIETMAP LIVE / WYN Companion Widget Bridge"),
                     MapsVietmapWidget.isWidgetBound(this)
-                            ? t("Đã kết nối widget VIETMAP LIVE (Non-Root)", "VIETMAP LIVE widget connected (Non-Root)")
+                            ? t("Đã kết nối widget VIETMAP LIVE (Non-Root) — chạm để quản lý", "VIETMAP LIVE widget connected (Non-Root) — tap to manage")
                             : t("Nhấn để gắn widget cảnh báo tốc độ không cần Root", "Tap to bind non-root VIETMAP LIVE alert widget"),
-                    () -> MapsVietmapWidget.requestWidgetBind(this));
+                    () -> {
+                        if (MapsVietmapWidget.isWidgetBound(this)) {
+                            AlertDialog dlg = new AlertDialog.Builder(this)
+                                    .setTitle(t("Cầu nối Widget VIETMAP LIVE", "VIETMAP LIVE Widget Bridge"))
+                                    .setMessage(t("Widget cảnh báo tốc độ đang kết nối. Bạn muốn ngắt kết nối?",
+                                            "VIETMAP LIVE alert widget is connected. Unbind it?"))
+                                    .setPositiveButton(t("Ngắt kết nối", "Unbind"), (d, w) -> {
+                                        MapsVietmapWidget.unbindWidget(this);
+                                        recreate();
+                                    })
+                                    .setNegativeButton(t("Đóng", "Close"), null)
+                                    .create();
+                            MapsWindowSecurity.secureDialog(this, dlg);
+                            dlg.show();
+                        } else if (!MapsVietmapWidget.requestWidgetBind(this)) {
+                            Toast.makeText(this,
+                                    t("Chưa tìm thấy app VIETMAP LIVE trên máy (hoặc chưa bật widget)",
+                                            "VIETMAP LIVE app / alert widget not installed on this device"),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
         }
         if (ZaxorMapsPrefs.localPlacesVaultPatched()) {
             addActionRow(box, t("Địa điểm đã lưu Offline, Nhà/Cơ quan & Tìm không dấu", "Offline Saved Places, Home/Work & Diacritic Search"),
@@ -591,6 +616,18 @@ public final class MapsX0RSettingsActivity extends Activity {
                     ZaxorMapsPrefs.CLEAN_SHARE,
                     on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_CLEAN_SHARE, on));
         }
+        if (ZaxorMapsPrefs.externalLinksPatched()) {
+            addBoolToggle(box, t("Chuyển đổi link Apple Maps / OSM / Waze / Bing / Plus Codes", "Open Apple Maps / OSM / Waze / Bing / Plus Codes"),
+                    t("Tự chuyển đổi link bản đồ ngoài thành tọa độ geo: ngoại tuyến khi mở bằng Maps X0R", "Offline URI converter rewriting external map links into geo: intents"),
+                    ZaxorMapsPrefs.EXTERNAL_LINKS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_EXTERNAL_LINKS, on));
+        }
+        if (ZaxorMapsPrefs.disableSurveysPatched()) {
+            addBoolToggle(box, t("Ẩn khảo sát trải nghiệm & góp ý lắc máy", "Disable Surveys & Shake-to-Feedback"),
+                    t("Chặn biểu ngữ khảo sát đánh giá chuyến đi và cảm biến lắc gửi phản hồi", "Suppress trip survey banners and shake-to-send-feedback prompts"),
+                    ZaxorMapsPrefs.DISABLE_SURVEYS,
+                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_DISABLE_SURVEYS, on));
+        }
         if (ZaxorMapsPrefs.navAudioRoutingPatched()) {
             addActionRow(box, t("Kênh âm thanh dẫn đường (Car Head-Unit / BYD / Alarm)", "Navigation Audio Channel Router"),
                     audioChannelLabel(ZaxorMapsPrefs.NAV_AUDIO_CHANNEL),
@@ -705,7 +742,10 @@ public final class MapsX0RSettingsActivity extends Activity {
             addBoolToggle(box, t("Nhận cảnh báo từ app thứ 3 (Broadcast)", "Receive 3rd-Party Alert Broadcasts"),
                     t("Hiển thị cảnh báo tốc độ/camera gửi từ app dẫn đường ngoài", "Listen for external speed/camera alert intents"),
                     ZaxorMapsPrefs.THIRD_PARTY_ALERT_BRIDGE,
-                    on -> ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_THIRD_PARTY_ALERT_BRIDGE, on));
+                    on -> {
+                        ZaxorMapsPrefs.setBool(this, ZaxorMapsPrefs.KEY_THIRD_PARTY_ALERT_BRIDGE, on);
+                        if (on) MapsCarHostAndEvBridge.initialize(this);
+                    });
         }
         if (ZaxorMapsPrefs.deepTelemetryPatched()) {
             addBoolToggle(box, t("Chặn mạng Telemetry & Analytics tận gốc", "Deep Telemetry Network Blocker"),
@@ -742,8 +782,8 @@ public final class MapsX0RSettingsActivity extends Activity {
                     AuroraSupportCenterDialog.show(this, brand, supCounts[0], supCounts[1], curLang);
                 });
         addActionRow(box, t("Sao lưu / Khôi phục cài đặt (SAF JSON)", "Export / Import Settings (SAF JSON)"),
-                t("Xuất tệp cấu hình an toàn không cần quyền bộ nhớ", "Zero-permission Android document picker backup"),
-                () -> ZaxorDiagnosticsDialog.launchSafExportSettings(this));
+                t("Xuất / Nhập tệp .json qua SAF, sao chép Clipboard hoặc Đặt lại mặc định", "SAF JSON export/import, clipboard backup, or safe reset to defaults"),
+                this::showBackupAndResetDialog);
         addActionRow(box, t("Chẩn đoán Runtime & Giáp Android 18", "Diagnostics & Android 18 Guard Inspector"),
                 MapsAndroid18CompatGuard.androidRuntimeSummary(),
                 () -> ZaxorDiagnosticsDialog.showDiagnostics(this));
@@ -1230,6 +1270,29 @@ public final class MapsX0RSettingsActivity extends Activity {
                     ZaxorMapsPrefs.setInt(this, ZaxorMapsPrefs.KEY_PRIVACY_SHIELD_MODE, w);
                     recreate();
                 });
+    }
+
+    private void showBackupAndResetDialog() {
+        String[] labels = {
+            t("Xuất tệp cài đặt ra SAF JSON (.json)", "Export Settings to SAF JSON (.json)"),
+            t("Khôi phục cài đặt từ tệp SAF JSON", "Import Settings from SAF JSON File"),
+            t("Sao chép JSON cài đặt vào Clipboard", "Copy Settings JSON to Clipboard"),
+            t("Dán JSON khôi phục từ Clipboard", "Paste / Import Settings JSON"),
+            t("Đặt lại tất cả về mặc định an toàn", "Reset All Settings to Safe Defaults"),
+        };
+        AlertDialog dlg = new AlertDialog.Builder(this)
+                .setTitle(t("Sao lưu & Khôi phục Maps X0R", "Maps X0R Backup & Restore"))
+                .setItems(labels, (d, which) -> {
+                    if (which == 0) ZaxorDiagnosticsDialog.launchSafExportSettings(this);
+                    else if (which == 1) ZaxorDiagnosticsDialog.launchSafImportSettings(this);
+                    else if (which == 2) ZaxorDiagnosticsDialog.exportSettings(this);
+                    else if (which == 3) ZaxorDiagnosticsDialog.showImportDialog(this, this::recreate);
+                    else if (which == 4) ZaxorDiagnosticsDialog.confirmReset(this, this::recreate);
+                })
+                .setNegativeButton(t("Đóng", "Close"), null)
+                .create();
+        MapsWindowSecurity.secureDialog(this, dlg);
+        dlg.show();
     }
 
     private int dp(int v) {

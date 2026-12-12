@@ -34,7 +34,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -193,9 +193,93 @@ public final class VideoCallBeautyFilter {
         }
     }
 
-    private static final ConcurrentHashMap<Integer, UniformSlots> UNIFORM_CACHE = new ConcurrentHashMap<>();
+    private static final UniformSlots UNRESOLVED_SLOTS = new UniformSlots(Integer.MIN_VALUE, Integer.MIN_VALUE);
+
+    interface ShaderCompiler {
+        boolean compiles(String fragmentSource);
+    }
+
+    interface UniformUploader {
+        int getUniformLocation(int program, String name);
+        void uniform4f(int loc, float x, float y, float z, float w);
+        int getError();
+    }
+
+    private static final UniformUploader GLES_UNIFORM_UPLOADER = new UniformUploader() {
+        @Override public int getUniformLocation(int program, String name) {
+            return GLES20.glGetUniformLocation(program, name);
+        }
+
+        @Override public void uniform4f(int loc, float x, float y, float z, float w) {
+            GLES20.glUniform4f(loc, x, y, z, w);
+        }
+
+        @Override public int getError() {
+            return GLES20.glGetError();
+        }
+    };
+
+    private static final ShaderCompiler GLES_SHADER_COMPILER = fragmentSource -> {
+        int shader = GLES20.glCreateShader(GLES20.GL_FRAGMENT_SHADER);
+        if (shader == 0) {
+            drainGlErrors(GLES_UNIFORM_UPLOADER);
+            return false;
+        }
+        try {
+            GLES20.glShaderSource(shader, fragmentSource);
+            GLES20.glCompileShader(shader);
+            int[] status = new int[] { 0 };
+            GLES20.glGetShaderiv(shader, GLES20.GL_COMPILE_STATUS, status, 0);
+            return status[0] == GLES20.GL_TRUE;
+        } finally {
+            GLES20.glDeleteShader(shader);
+            drainGlErrors(GLES_UNIFORM_UPLOADER);
+        }
+    };
+
+    /**
+     * Per-{@code GlShader} instance uniform cache (NEVER keyed by raw {@code int program}!).
+     * WebRTC spawns separate {@code EGLContext} threads for camera capture, local preview, and
+     * remote video, each assigning program IDs starting at {@code 1}. Keying strictly by the
+     * rewritten {@code GlShader} object guarantees unpatched remote YUV/RGB/BLACK shaders make
+     * zero GL calls and never suffer cross-context {@code GL_INVALID_OPERATION} (#104 / #105).
+     */
+    private static final Object SHADER_LOCK = new Object();
+    private static final WeakHashMap<Object, UniformSlots> REWRITTEN_SHADERS = new WeakHashMap<>();
+    private static final ThreadLocal<Object> PENDING_USE_SHADER = new ThreadLocal<>();
+    private static volatile ShaderCompiler shaderCompiler = GLES_SHADER_COMPILER;
+    private static volatile UniformUploader uniformUploader = GLES_UNIFORM_UPLOADER;
     private static volatile Config cachedConfig;
     private static volatile long cachedAtMs;
+
+    static void setShaderCompilerForTest(ShaderCompiler compiler) {
+        shaderCompiler = compiler != null ? compiler : GLES_SHADER_COMPILER;
+    }
+
+    static void setUniformUploaderForTest(UniformUploader uploader) {
+        uniformUploader = uploader != null ? uploader : GLES_UNIFORM_UPLOADER;
+    }
+
+    static void setConfigForTest(Config config) {
+        cachedConfig = config;
+        cachedAtMs = config != null ? Long.MAX_VALUE / 2 : 0L;
+    }
+
+    static void resetRuntimeStateForTest() {
+        synchronized (SHADER_LOCK) {
+            REWRITTEN_SHADERS.clear();
+        }
+        PENDING_USE_SHADER.remove();
+        shaderCompiler = GLES_SHADER_COMPILER;
+        uniformUploader = GLES_UNIFORM_UPLOADER;
+        invalidateCache();
+    }
+
+    private static void drainGlErrors(UniformUploader uploader) {
+        for (int i = 0; i < 16; i++) {
+            if (uploader.getError() == GLES20.GL_NO_ERROR) return;
+        }
+    }
 
     public static int clampPct(int value) {
         return Math.max(0, Math.min(100, value));
@@ -236,11 +320,47 @@ public final class VideoCallBeautyFilter {
     // ==================== WebRTC GlShader bytecode hooks ====================
 
     /**
-     * Hooked in {@code org.webrtc.GlShader.<init>(String, String)} right after {@code Object.<init>()}.
-     * Rewrites local camera {@code samplerExternalOES} fragment shaders cleanly while preserving
-     * every required uniform, corner mask, and circle mask. Non-camera shaders pass through untouched.
+     * Pure string-rewrite entry point preserved for JVM tests. Runtime hooks invoke
+     * {@link #rewriteFragmentShader(Object, String)} to bind per-shader state and pre-verify
+     * live GPU compilation before returning the rewritten source.
      */
     public static String rewriteFragmentShader(String source) {
+        return rewriteFragmentShaderInternal(source);
+    }
+
+    /**
+     * Hooked in {@code org.webrtc.GlShader.<init>(String, String)} right after {@code Object.<init>()}.
+     * Rewrites local camera {@code samplerExternalOES} fragment shaders cleanly while preserving
+     * every required uniform, varying, corner mask, and circle mask. Pre-compiles the rewritten
+     * fragment shader in the active EGL context and falls back verbatim to {@code source} if any
+     * GPU/ANGLE driver rejects compilation, guaranteeing zero video/camera crashes (#104 / #105).
+     */
+    public static String rewriteFragmentShader(Object shader, String source) {
+        String candidate = rewriteFragmentShaderInternal(source);
+        if (candidate == null || candidate.equals(source)) {
+            return source;
+        }
+        if (shader == null) {
+            return candidate;
+        }
+        try {
+            if (!shaderCompiler.compiles(candidate)) {
+                ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG,
+                    "GPU shader pre-check failed; keeping stock fragment shader", null);
+                return source;
+            }
+            synchronized (SHADER_LOCK) {
+                REWRITTEN_SHADERS.put(shader, UNRESOLVED_SLOTS);
+            }
+            return candidate;
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG,
+                "GPU shader pre-check threw; keeping stock fragment shader", failure);
+            return source;
+        }
+    }
+
+    private static String rewriteFragmentShaderInternal(String source) {
         if (source == null || source.isEmpty() || source.contains(KX_MARKER)) {
             return source;
         }
@@ -257,7 +377,8 @@ public final class VideoCallBeautyFilter {
                 boolean isNativeBlur = source.contains("uniform float exposureValue;");
                 boolean isCornerRect = source.contains("isOutsideCorners()");
                 boolean isCircle = !isCornerRect && source.contains("r2 > 0.25");
-                return buildGlRectDrawerOesShader(isNativeBlur, isCircle, isCornerRect);
+                boolean needsRealCoord = isCircle || isCornerRect || isNativeBlur || source.contains("real_coord");
+                return buildGlRectDrawerOesShader(isNativeBlur, isCircle, isCornerRect, needsRealCoord);
             }
             // 2. ZRGBConverter OES shader (Zalo FilterV2 camera pipeline)
             if (source.contains("uniform samplerExternalOES oesTex;")) {
@@ -276,24 +397,50 @@ public final class VideoCallBeautyFilter {
     }
 
     /**
+     * Hooked at entry of {@code org.webrtc.GlShader.useProgram()} before {@code p0} is reused for
+     * {@code this.program}. Binds the active {@code GlShader} object on this GL thread so
+     * {@link #onUseProgram(int)} only touches uniforms on verified rewritten shaders.
+     */
+    public static void beginUseProgram(Object shader) {
+        if (shader == null) {
+            PENDING_USE_SHADER.remove();
+        } else {
+            PENDING_USE_SHADER.set(shader);
+        }
+    }
+
+    /**
      * Hooked in {@code org.webrtc.GlShader.useProgram()} right after {@code GLES20.glUseProgram(program)}.
-     * Uploads live beauty uniforms in O(1) via cached uniform locations (zero GL errors).
+     * Returns immediately with zero GL calls on all unpatched remote YUV/RGB/BLACK shaders, and
+     * uploads live beauty uniforms strictly for rewritten local camera {@code GlShader} instances.
      */
     public static void onUseProgram(int program) {
-        if (program <= 0) return;
+        Object shader = PENDING_USE_SHADER.get();
+        PENDING_USE_SHADER.remove();
+        if (program <= 0 || shader == null) return;
+        UniformSlots slots;
+        synchronized (SHADER_LOCK) {
+            slots = REWRITTEN_SHADERS.get(shader);
+        }
+        if (slots == null) return;
+        UniformUploader gl = uniformUploader;
         try {
-            UniformSlots slots = UNIFORM_CACHE.get(program);
-            if (slots == null) {
-                int locA = GLES20.glGetUniformLocation(program, UNIFORM_A);
-                int locB = GLES20.glGetUniformLocation(program, UNIFORM_B);
+            if (slots == UNRESOLVED_SLOTS) {
+                int locA = gl.getUniformLocation(program, UNIFORM_A);
+                int locB = gl.getUniformLocation(program, UNIFORM_B);
+                drainGlErrors(gl);
                 slots = new UniformSlots(locA, locB);
-                UNIFORM_CACHE.put(program, slots);
+                synchronized (SHADER_LOCK) {
+                    if (REWRITTEN_SHADERS.containsKey(shader)) {
+                        REWRITTEN_SHADERS.put(shader, slots);
+                    }
+                }
             }
             if (slots.locA < 0 && slots.locB < 0) return;
 
             Config cfg = readCachedConfig();
             if (slots.locA >= 0) {
-                GLES20.glUniform4f(
+                gl.uniform4f(
                     slots.locA,
                     cfg.smoothNorm(),
                     cfg.brightNorm(),
@@ -301,31 +448,42 @@ public final class VideoCallBeautyFilter {
                     cfg.warmthSigned());
             }
             if (slots.locB >= 0) {
-                GLES20.glUniform4f(
+                gl.uniform4f(
                     slots.locB,
                     cfg.clarityNorm(),
                     cfg.upgradeNative ? 1.0f : 0.0f,
                     cfg.enabled ? 1.0f : 0.0f,
                     0.0f);
             }
+            drainGlErrors(gl);
         } catch (RuntimeException | LinkageError failure) {
+            try { drainGlErrors(gl); } catch (Throwable ignored) { }
             ZaxorLog.swallowedOnce(Patch.ENHANCE_VIDEO_CALLS, TAG, "uniform upload skipped", failure);
         }
     }
 
     /**
-     * Hooked in {@code org.webrtc.GlShader.release()} right before {@code GLES20.glDeleteProgram(program)}.
-     * Evicts recycled OpenGL program IDs so uniform locations are always fresh across calls.
+     * Hooked at entry of {@code org.webrtc.GlShader.release()}.
+     * Evicts the released {@code GlShader} instance immediately from the per-shader cache.
      */
-    public static void onDeleteProgram(int program) {
-        if (program > 0) {
-            UNIFORM_CACHE.remove(program);
+    public static void onReleaseShader(Object shader) {
+        if (shader == null) return;
+        synchronized (SHADER_LOCK) {
+            REWRITTEN_SHADERS.remove(shader);
         }
     }
 
+    /** Legacy overload retained for source compatibility; release eviction is handled per shader. */
+    public static void onDeleteProgram(int program) {
+        // Per-GlShader identity tracking supersedes global program-ID eviction.
+    }
+
     private static Config readCachedConfig() {
-        long now = SystemClock.uptimeMillis();
         Config cur = cachedConfig;
+        if (cur != null && cachedAtMs == Long.MAX_VALUE / 2) {
+            return cur;
+        }
+        long now = SystemClock.uptimeMillis();
         if (cur != null && now - cachedAtMs < CACHE_TTL_MS) {
             return cur;
         }
@@ -338,66 +496,75 @@ public final class VideoCallBeautyFilter {
 
     // ==================== Clean-Room GLSL ES 1.00 Shaders ====================
 
-    private static final String STUDIO_BEAUTY_FUNCTIONS =
-        "uniform vec4 " + UNIFORM_A + ";\n"
-        + "uniform vec4 " + UNIFORM_B + ";\n"
-        + "float kxSkinMask(vec3 c) {\n"
-        + "  float y = dot(c, vec3(0.299, 0.587, 0.114));\n"
-        + "  float cb = 0.5 - 0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b;\n"
-        + "  float cr = 0.5 + 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b;\n"
-        + "  float dCb = (cb - 0.42) / 0.115;\n"
-        + "  float dCr = (cr - 0.585) / 0.095;\n"
-        + "  float ellipse = dCb * dCb + dCr * dCr;\n"
-        + "  float chroma = 1.0 - smoothstep(0.62, 1.55, ellipse);\n"
-        + "  float lum = smoothstep(0.10, 0.24, y) * (1.0 - smoothstep(0.86, 0.98, y));\n"
-        + "  float warmBias = smoothstep(-0.02, 0.055, c.r - c.b);\n"
-        + "  return clamp(chroma * lum * warmBias, 0.0, 1.0);\n"
-        + "}\n"
-        + "vec3 kxApplyStudioBeauty(samplerExternalOES texSampler, vec2 uv, vec3 central, float nativeMode) {\n"
-        + "  float studioOn = " + UNIFORM_B + ".z;\n"
-        + "  float nativeUp = " + UNIFORM_B + ".y;\n"
-        + "  float active = max(studioOn, nativeMode * nativeUp);\n"
-        + "  if (active < 0.005) {\n"
-        + "    return central;\n"
-        + "  }\n"
-        + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.56);\n"
-        + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.22);\n"
-        + "  float rosyAmt = studioOn > 0.5 ? " + UNIFORM_A + ".z : max(" + UNIFORM_A + ".z, 0.16);\n"
-        + "  float warmthAmt = studioOn > 0.5 ? " + UNIFORM_A + ".w : " + UNIFORM_A + ".w * 0.5;\n"
-        + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.34);\n"
-        + "  float skin = kxSkinMask(central);\n"
-        + "  vec2 s1 = vec2(0.00145, 0.00205) * (0.72 + 0.58 * smoothAmt);\n"
-        + "  vec2 s2 = s1 * 1.92;\n"
-        + "  float invRange = 1.0 / (0.011 + 0.018 * smoothAmt);\n"
-        + "  vec3 sum = central * 1.65;\n"
-        + "  float wSum = 1.65;\n"
-        + "  vec3 t; vec3 d; float w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  t = texture2D(texSampler, uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
-        + "  vec3 smoothCol = sum / wSum;\n"
-        + "  float skinBlend = clamp(smoothAmt * (0.14 + 0.78 * skin), 0.0, 0.88);\n"
-        + "  vec3 outCol = mix(central, smoothCol, skinBlend);\n"
-        + "  float luma = dot(outCol, vec3(0.299, 0.587, 0.114));\n"
-        + "  float midtone = clamp(4.0 * luma * (1.0 - luma), 0.0, 1.0);\n"
-        + "  vec3 lift = (outCol * (1.0 - outCol) * 2.2 + 0.06 * (1.0 - outCol));\n"
-        + "  outCol += lift * brightAmt * (0.11 + 0.14 * skin);\n"
-        + "  outCol += vec3(0.068, -0.012, 0.008) * rosyAmt * skin * midtone;\n"
-        + "  outCol += vec3(0.055, 0.010, -0.055) * warmthAmt * (0.45 + 0.55 * midtone);\n"
-        + "  vec3 detail = central - smoothCol;\n"
-        + "  float sharpMask = (1.0 - skin * 0.72) * clarityAmt * 0.65;\n"
-        + "  outCol += detail * sharpMask;\n"
-        + "  return clamp(outCol, 0.0, 1.0);\n"
-        + "}\n";
+    /**
+     * Generates spec-compliant GLSL ES 1.00 studio beauty functions referencing the global
+     * {@code samplerExternalOES} uniform directly by name (never passed as a function parameter,
+     * which strict GLSL ES 1.00 / Android 16–17 ANGLE Vulkan compilers reject).
+     */
+    private static String buildStudioBeautyFunctions(String samplerName) {
+        return "uniform vec4 " + UNIFORM_A + ";\n"
+            + "uniform vec4 " + UNIFORM_B + ";\n"
+            + "float kxSkinMask(vec3 c) {\n"
+            + "  float y = dot(c, vec3(0.299, 0.587, 0.114));\n"
+            + "  float cb = 0.5 - 0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b;\n"
+            + "  float cr = 0.5 + 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b;\n"
+            + "  float dCb = (cb - 0.42) / 0.115;\n"
+            + "  float dCr = (cr - 0.585) / 0.095;\n"
+            + "  float ellipse = dCb * dCb + dCr * dCr;\n"
+            + "  float chroma = 1.0 - smoothstep(0.62, 1.55, ellipse);\n"
+            + "  float lum = smoothstep(0.10, 0.24, y) * (1.0 - smoothstep(0.86, 0.98, y));\n"
+            + "  float warmBias = smoothstep(-0.02, 0.055, c.r - c.b);\n"
+            + "  return clamp(chroma * lum * warmBias, 0.0, 1.0);\n"
+            + "}\n"
+            + "vec3 kxApplyStudioBeauty(vec2 uv, vec3 central, float nativeMode) {\n"
+            + "  float studioOn = " + UNIFORM_B + ".z;\n"
+            + "  float nativeUp = " + UNIFORM_B + ".y;\n"
+            + "  float active = max(studioOn, nativeMode * nativeUp);\n"
+            + "  if (active < 0.005) {\n"
+            + "    return central;\n"
+            + "  }\n"
+            + "  float smoothAmt = studioOn > 0.5 ? " + UNIFORM_A + ".x : max(" + UNIFORM_A + ".x, 0.56);\n"
+            + "  float brightAmt = studioOn > 0.5 ? " + UNIFORM_A + ".y : max(" + UNIFORM_A + ".y, 0.22);\n"
+            + "  float rosyAmt = studioOn > 0.5 ? " + UNIFORM_A + ".z : max(" + UNIFORM_A + ".z, 0.16);\n"
+            + "  float warmthAmt = studioOn > 0.5 ? " + UNIFORM_A + ".w : " + UNIFORM_A + ".w * 0.5;\n"
+            + "  float clarityAmt = studioOn > 0.5 ? " + UNIFORM_B + ".x : max(" + UNIFORM_B + ".x, 0.34);\n"
+            + "  float skin = kxSkinMask(central);\n"
+            + "  vec2 s1 = vec2(0.00145, 0.00205) * (0.72 + 0.58 * smoothAmt);\n"
+            + "  vec2 s2 = s1 * 1.92;\n"
+            + "  float invRange = 1.0 / (0.011 + 0.018 * smoothAmt);\n"
+            + "  vec3 sum = central * 1.65;\n"
+            + "  float wSum = 1.65;\n"
+            + "  vec3 t; vec3 d; float w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-1.000,  0.000)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500,  0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2( 0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s1 * vec2(-0.500, -0.866)).rgb; d = t - central; w = 0.90 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866,  0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2(-0.866, -0.500)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000,  1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  t = texture2D(" + samplerName + ", uv + s2 * vec2( 0.000, -1.000)).rgb; d = t - central; w = 0.55 * exp(-dot(d, d) * invRange); sum += t * w; wSum += w;\n"
+            + "  vec3 smoothCol = sum / wSum;\n"
+            + "  float skinBlend = clamp(smoothAmt * (0.14 + 0.78 * skin), 0.0, 0.88);\n"
+            + "  vec3 outCol = mix(central, smoothCol, skinBlend);\n"
+            + "  float luma = dot(outCol, vec3(0.299, 0.587, 0.114));\n"
+            + "  float midtone = clamp(4.0 * luma * (1.0 - luma), 0.0, 1.0);\n"
+            + "  vec3 lift = (outCol * (1.0 - outCol) * 2.2 + 0.06 * (1.0 - outCol));\n"
+            + "  outCol += lift * brightAmt * (0.11 + 0.14 * skin);\n"
+            + "  outCol += vec3(0.068, -0.012, 0.008) * rosyAmt * skin * midtone;\n"
+            + "  outCol += vec3(0.055, 0.010, -0.055) * warmthAmt * (0.45 + 0.55 * midtone);\n"
+            + "  vec3 detail = central - smoothCol;\n"
+            + "  float sharpMask = (1.0 - skin * 0.72) * clarityAmt * 0.65;\n"
+            + "  outCol += detail * sharpMask;\n"
+            + "  return clamp(outCol, 0.0, 1.0);\n"
+            + "}\n";
+    }
+
+    private static final String STUDIO_BEAUTY_OES_TEX = buildStudioBeautyFunctions("oes_tex");
+    private static final String STUDIO_BEAUTY_ZRGB_TEX = buildStudioBeautyFunctions("oesTex");
 
     private static final String CORNER_CLIP_HELPERS =
         "uniform float viewWidth;\n"
@@ -411,13 +578,14 @@ public final class VideoCallBeautyFilter {
         + "  return bl || br || tl || tr;\n"
         + "}\n";
 
-    static String buildGlRectDrawerOesShader(boolean isNativeBlur, boolean isCircle, boolean isCornerRect) {
+    static String buildGlRectDrawerOesShader(
+            boolean isNativeBlur, boolean isCircle, boolean isCornerRect, boolean needsRealCoord) {
         StringBuilder sb = new StringBuilder(2600);
         sb.append("#extension GL_OES_EGL_image_external : require\n");
         sb.append(KX_MARKER).append('\n');
         sb.append("precision mediump float;\n");
         sb.append("varying vec2 interp_tc;\n");
-        if (isCircle || isCornerRect || isNativeBlur) {
+        if (needsRealCoord) {
             sb.append("varying vec2 real_coord;\n");
         }
         sb.append("uniform samplerExternalOES oes_tex;\n");
@@ -427,7 +595,7 @@ public final class VideoCallBeautyFilter {
         if (isCornerRect) {
             sb.append(CORNER_CLIP_HELPERS);
         }
-        sb.append(STUDIO_BEAUTY_FUNCTIONS);
+        sb.append(STUDIO_BEAUTY_OES_TEX);
         sb.append("void main() {\n");
         if (isCornerRect) {
             sb.append("  if (isOutsideCorners()) { gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0); return; }\n");
@@ -436,7 +604,7 @@ public final class VideoCallBeautyFilter {
             sb.append("  if (dot(d, d) > 0.25) { gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0); return; }\n");
         }
         sb.append("  vec4 src = texture2D(oes_tex, interp_tc);\n");
-        sb.append("  vec3 col = kxApplyStudioBeauty(oes_tex, interp_tc, src.rgb, ")
+        sb.append("  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, ")
             .append(isNativeBlur ? "1.0" : "0.0").append(");\n");
         if (isNativeBlur) {
             // Keep exposureValue actively referenced so GlShader.getUniformLocation never fails,
@@ -457,10 +625,10 @@ public final class VideoCallBeautyFilter {
             + "precision mediump float;\n"
             + "varying vec2 interp_tc;\n"
             + "uniform samplerExternalOES oesTex;\n"
-            + STUDIO_BEAUTY_FUNCTIONS
+            + STUDIO_BEAUTY_ZRGB_TEX
             + "void main() {\n"
             + "  vec4 src = texture2D(oesTex, interp_tc);\n"
-            + "  vec3 col = kxApplyStudioBeauty(oesTex, interp_tc, src.rgb, 0.0);\n"
+            + "  vec3 col = kxApplyStudioBeauty(interp_tc, src.rgb, 0.0);\n"
             + "  gl_FragColor = vec4(col, src.a);\n"
             + "}\n";
     }

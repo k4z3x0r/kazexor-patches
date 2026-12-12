@@ -9,6 +9,9 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Collections;
+import java.util.Map;
+
 public class LocketNative223RegressionTest {
 
     @Test
@@ -48,6 +51,21 @@ public class LocketNative223RegressionTest {
         assertTrue(gates.contains("\"custom_widget_frames\":\"enabled\""));
         assertTrue(gates.contains("\"app_icon_picker\":\"enabled\""));
         assertTrue(gates.contains("\"camera_theme\":\"enabled\""));
+
+        // Issue #83: React Native 1.247.3 RNFB RemoteConfigStore must inherit Gold feature gates cleanly.
+        assertEquals("android_gold_subscription_override", LocketPatchFeature.UNLOCK_LOCKET_GOLD.runtimeConfigKey);
+        assertTrue(LocketRemoteConfigStore.resolveEffectiveOverrides(Collections.emptyMap(), false, false).isEmpty());
+        Map<String, String> rnGoldOnly = LocketRemoteConfigStore.resolveEffectiveOverrides(Collections.emptyMap(), false, true);
+        assertEquals("true", rnGoldOnly.get("android_gold_subscription_override"));
+        assertEquals("false", rnGoldOnly.get("android_feature_gates_override"));
+        assertTrue(rnGoldOnly.get("feature_gates").contains("\"video\":\"enabled\""));
+        assertTrue(rnGoldOnly.get("feature_gates").contains("\"custom_widget_frames\":\"enabled\""));
+        assertTrue(rnGoldOnly.get("feature_gates").contains("\"app_icon_picker\":\"enabled\""));
+        // Explicit manual override in Remote Config Explorer takes precedence over Gold defaults.
+        Map<String, String> manualWins = LocketRemoteConfigStore.resolveEffectiveOverrides(
+                Collections.singletonMap("gold_badge_enabled", "false"), true, true);
+        assertEquals("false", manualWins.get("gold_badge_enabled"));
+        assertEquals("true", manualWins.get("android_gold_subscription_override"));
     }
 
     @Test

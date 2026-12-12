@@ -31,6 +31,7 @@ public final class MapsApiIdentityBridgeTest {
         MapsApiIdentityBridge.setSelfCertsForTest();
         MapsApiIdentityBridge.clearSuppressedFinishForTest();
         MapsApiIdentityBridge.resetLocationRouterForTest(null);
+        MapsApiIdentityBridge.resetAuthCompatForTest();
         ZaxorMapsPrefs.MASTER_PAUSED = false;
     }
 
@@ -217,5 +218,59 @@ public final class MapsApiIdentityBridgeTest {
         } finally {
             MapsApiIdentityBridge.clearSuppressedFinishForTest();
         }
+    }
+
+    @Test
+    public void autoHealsMicrogProjectMismatchBySwappingPoisonedAuthToCachedMapsApiKey() {
+        Object initStream = new Object();
+        Object searchStream = new Object();
+        Object surveyStream = new Object();
+        Object gellerStream = new Object();
+
+        String mapsUrl = "https://mobilemaps-pa-gz.googleapis.com:443/google.internal.mothership.maps.mobilemaps.search.v1.MobileMapsSearchService/Search";
+        String surveyUrl = "https://feedback-pa.googleapis.com:443/google.internal.feedback.v1.SurveyService/Trigger";
+        String gellerUrl = "https://geller-pa.googleapis.com:443/geller.oneplatform.GellerService/BatchSync";
+
+        MapsApiIdentityBridge.registerCronetStreamBuilder(initStream, mapsUrl);
+        MapsApiIdentityBridge.registerCronetStreamBuilder(searchStream, mapsUrl);
+        MapsApiIdentityBridge.registerCronetStreamBuilder(surveyStream, surveyUrl);
+        MapsApiIdentityBridge.registerCronetStreamBuilder(gellerStream, gellerUrl);
+
+        // 1. Before any MicroG project-mismatch rejection, Authorization passes through untouched (normal GmsCore).
+        assertFalse(MapsApiIdentityBridge.isMobileMapsOAuthFallbackActiveForTest());
+        assertEquals("Bearer good_token",
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(searchStream, "authorization", "Bearer good_token"));
+        assertEquals("authorization",
+                MapsApiIdentityBridge.rewriteCronetHeaderName(searchStream, "authorization"));
+
+        // 2. ClientParameters teaches Maps' official API key dynamically.
+        String fakeMapsKey = "AIzaSyTestMapsOfficialKey0123456789";
+        assertEquals(fakeMapsKey,
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(initStream, "x-goog-api-key", fakeMapsKey));
+
+        // 3. Observing MicroG-RE v7.5.0 project-745476177629 rejection arms auto-healing fallback.
+        MapsApiIdentityBridge.observeGrpcStatusDescription(
+                "Mobile Maps Private API has not been used in project 745476177629 before or it is disabled.");
+        assertTrue(MapsApiIdentityBridge.isMobileMapsOAuthFallbackActiveForTest());
+
+        // 4. Subsequent mobilemaps-pa Search stream swaps poisoned Authorization -> x-goog-api-key.
+        assertEquals(fakeMapsKey,
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(searchStream, "authorization", "Bearer poisoned_745476177629"));
+        assertEquals("x-goog-api-key",
+                MapsApiIdentityBridge.rewriteCronetHeaderName(searchStream, "authorization"));
+
+        // 5. Survey stream that already sent x-goog-api-key neutralizes poisoned Authorization without duplicate key.
+        assertEquals(fakeMapsKey,
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(surveyStream, "x-goog-api-key", fakeMapsKey));
+        assertEquals("1",
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(surveyStream, "authorization", "Bearer poisoned_745476177629"));
+        assertEquals("x-goog-maps-compat",
+                MapsApiIdentityBridge.rewriteCronetHeaderName(surveyStream, "authorization"));
+
+        // 6. Unrelated Google services (geller-pa) keep their OAuth Bearer token untouched.
+        assertEquals("Bearer geller_token",
+                MapsApiIdentityBridge.rewriteCronetHeaderValue(gellerStream, "authorization", "Bearer geller_token"));
+        assertEquals("authorization",
+                MapsApiIdentityBridge.rewriteCronetHeaderName(gellerStream, "authorization"));
     }
 }

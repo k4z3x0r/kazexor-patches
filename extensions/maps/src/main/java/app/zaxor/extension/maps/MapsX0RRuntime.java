@@ -414,7 +414,8 @@ public final class MapsX0RRuntime {
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.TOP | Gravity.END);
-            lp.topMargin = Math.round(132 * d);
+            // Position cleanly below Google Maps' Map Layers button (both Home & Search layouts).
+            lp.topMargin = Math.round(205 * d);
             lp.rightMargin = Math.round(12 * d);
 
             final float[] dragState = new float[4]; // downX, downY, startTx, startTy
@@ -557,7 +558,13 @@ public final class MapsX0RRuntime {
             MapsScreenComfort.apply(activity);
             MapsLiveHud.onResume(activity);
             MapsWaveVController.onActivityResume(activity);
+            MapsSpeedCameraRadar.onForegroundResume(activity);
+            MapsFloatingMediaStrip.onForegroundResume(activity);
+            MapsWindshieldHudProjector.syncOverlay(activity, MapsLiveHud.getLastLocation());
+            MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
             MapsThemeAndShapeEngine.apply(activity);
+            MapsDoubleBackExit.syncPredictiveBack(activity);
+            MapsCarHostAndEvBridge.initialize(activity);
             attachFloatingPill(activity);
         } catch (Throwable ignored) {}
     }
@@ -570,6 +577,8 @@ public final class MapsX0RRuntime {
                 MapsAndroid18CompatGuard.applySafeEdgeToEdgeCutout(activity.getWindow());
                 if (!(activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity)) {
                     MapsMapUiTweaks.applyToActivity(activity);
+                    MapsExternalLinks.rewriteActivityIntent(activity);
+                    MapsDoubleBackExit.syncPredictiveBack(activity);
                 }
                 handleDeepLinkIfPresent(activity);
             } catch (Throwable ignored) {}
@@ -585,6 +594,7 @@ public final class MapsX0RRuntime {
                 MapsAppLock.onResume(activity);
                 MapsPrivacyShield.onResume(activity);
                 if (activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+                MapsExternalLinks.rewriteActivityIntent(activity);
                 handleDeepLinkIfPresent(activity);
                 MapsMapUiTweaks.applyToActivity(activity);
                 if (ZaxorMapsPrefs.ttsEnhancePatched()) {
@@ -609,6 +619,7 @@ public final class MapsX0RRuntime {
                 MapsGnssSatelliteAndTunnelDeadReckoningEngine.onActivityResume(activity);
                 MapsViewDeclutterAndZoomEngine.onActivityResume(activity);
                 MapsThemeAndShapeEngine.apply(activity);
+                MapsDoubleBackExit.syncPredictiveBack(activity);
                 MapsApiIdentityBridge.maybeRequestMicroGLocationFromForeground(activity);
                 attachFloatingPill(activity);
             } catch (Throwable ignored) {}
@@ -662,6 +673,7 @@ public final class MapsX0RRuntime {
                     MapsKeepAwake.cancelPending(activity);
                 }
                 MapsAppLock.onActivityDestroyed(activity);
+                MapsDoubleBackExit.unregisterPredictiveBack(activity);
                 MapsWaveVController.onActivityDestroyed(activity);
             } catch (Throwable ignored) {}
         }

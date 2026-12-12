@@ -1,3 +1,17 @@
+## [1.116.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.2-dev.1...v1.116.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **locket:** add Native 2.2.3 Compose Theme/Accent/Font/Scale engines, rescue 5 RN-only features, and expose 26 Morphe options ([d186ce6](https://github.com/k4z3x0r/kazexor-patches/commit/d186ce67507c4ef6cc7cd44f028413bab4a8871f))
+
+## [1.115.2-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.1...v1.115.2-dev.1) (2026-12-12)
+
+### 🐛 Bug Fixes
+
+* **locket:** complete dual-arch Unlock Locket Gold for React Native 1.247.3 & Native 2.2.3 ([#83](https://github.com/k4z3x0r/kazexor-patches/issues/83)) ([aa050a7](https://github.com/k4z3x0r/kazexor-patches/commit/aa050a7d1785f9077c61d9682aff8ef8b766ce43))
+* **maps:** complete Compose M3/GM3 AMOLED Black, 4-corner offline picker, MicroG-RE OAuth auto-heal & live UX fixes ([#85](https://github.com/k4z3x0r/kazexor-patches/issues/85), [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84)) ([2a6a754](https://github.com/k4z3x0r/kazexor-patches/commit/2a6a754c0639983de8ecc87ddc082da6e8c02aff))
+* **zalo:** isolate GlShader beauty filter with ES 1.00 fallback, fix Bubble Glass attach/blur & upgrade Recording Library ([#104](https://github.com/k4z3x0r/kazexor-patches/issues/104), [#105](https://github.com/k4z3x0r/kazexor-patches/issues/105), [#78](https://github.com/k4z3x0r/kazexor-patches/issues/78)) ([4b47cef](https://github.com/k4z3x0r/kazexor-patches/commit/4b47cefc5149412cbda4dbf004e23aaea3510f3f))
+
 ## [1.115.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.0...v1.115.1) (2026-12-12)
 
 ### 🔧 Improvements
