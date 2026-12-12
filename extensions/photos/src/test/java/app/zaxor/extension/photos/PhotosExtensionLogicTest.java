@@ -622,7 +622,6 @@ public class PhotosExtensionLogicTest {
         putU16LE(buf, off + 2, type);
         putU32LE(buf, off + 4, count);
         putU32LE(buf, off + 8, valOrOff);
-        assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
     }
 
     @Test
@@ -630,6 +629,11 @@ public class PhotosExtensionLogicTest {
         PhotosSettings.resetForTesting(new InMemoryPrefs());
         assertFalse(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
         PhotosSettings.markApplied(PhotosPatchFeature.VIEWER_SWIPE_GESTURES.id);
+        assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
+
+        PhotosSettings.resetForTesting(new InMemoryPrefs());
+        assertFalse(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
+        PhotosSettings.markApplied(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST.id);
         assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
     }
 
