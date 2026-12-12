@@ -76,8 +76,9 @@ public final class NetflixLifecycleController implements Application.ActivityLif
                 Window w = activity.getWindow();
                 if (w != null) {
                     WindowManager.LayoutParams lp = w.getAttributes();
-                    if (lp.preferredDisplayModeId != 0) {
+                    if (lp != null && (lp.preferredDisplayModeId != 0 || lp.preferredRefreshRate != 0f)) {
                         lp.preferredDisplayModeId = 0;
+                        lp.preferredRefreshRate = 0f;
                         w.setAttributes(lp);
                     }
                 }
@@ -139,8 +140,10 @@ public final class NetflixLifecycleController implements Application.ActivityLif
             }
             if (best != null) {
                 WindowManager.LayoutParams lp = w.getAttributes();
-                if (lp.preferredDisplayModeId != best.getModeId()) {
+                if (lp != null && (lp.preferredDisplayModeId != best.getModeId()
+                        || Math.abs(lp.preferredRefreshRate - best.getRefreshRate()) > 0.5f)) {
                     lp.preferredDisplayModeId = best.getModeId();
+                    lp.preferredRefreshRate = best.getRefreshRate();
                     w.setAttributes(lp);
                     String sig = mode + ":" + Math.round(best.getRefreshRate()) + "Hz:" + isPlayer;
                     if (!sig.equals(lastRefreshLog)) {

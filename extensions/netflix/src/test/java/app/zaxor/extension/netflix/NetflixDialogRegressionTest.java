@@ -38,4 +38,14 @@ public class NetflixDialogRegressionTest {
             Locale.setDefault(prevLocale);
         }
     }
+
+    @Test
+    public void keepScreenAwakeOnlyClearsFlagWhenOwnedByZaxor() {
+        assertFalse("Stock PlayerActivity FLAG_KEEP_SCREEN_ON must never be cleared when not owned",
+                NetflixRuntime.shouldClearKeepScreenOn(false, false));
+        assertTrue("Owned FLAG_KEEP_SCREEN_ON must be cleared when feature turns OFF or Master Paused",
+                NetflixRuntime.shouldClearKeepScreenOn(false, true));
+        assertFalse(NetflixRuntime.shouldClearKeepScreenOn(true, true));
+        assertFalse(NetflixRuntime.shouldClearKeepScreenOn(true, false));
+    }
 }
