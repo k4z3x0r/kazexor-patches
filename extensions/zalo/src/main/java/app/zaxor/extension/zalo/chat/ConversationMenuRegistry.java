@@ -82,11 +82,16 @@ public final class ConversationMenuRegistry {
 
     /**
      * Controls PopoverView's press-and-slide item selection listener ({@code PopoverConfig.i}).
-     * Disabled whenever Zaxor appends menu rows or total items exceed {@value #SLIDE_TO_SELECT_MAX_ITEMS}
-     * so holding/dragging to scroll the conversation menu never accidentally clicks the held row (Issue #102).
+     * Preserves stock {@code false} and disables slide-to-select whenever Zaxor appends menu rows
+     * or total items exceed {@value #SLIDE_TO_SELECT_MAX_ITEMS} so holding/dragging to scroll the
+     * conversation menu never accidentally clicks the held row (Issue #102).
      */
+    public static boolean shouldEnableSlideToSelect(boolean stockEnabled) {
+        return stockEnabled && lastSlideToSelectAllowed;
+    }
+
     public static boolean shouldEnableSlideToSelect() {
-        return lastSlideToSelectAllowed;
+        return shouldEnableSlideToSelect(true);
     }
 
     static boolean computeSlideToSelectAllowed(int beforeSize, int afterSize) {

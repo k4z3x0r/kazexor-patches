@@ -32,13 +32,17 @@ public final class ConversationMenuSlideSelectTest {
     public void appendAllUpdatesSlideToSelectFlagEvenOnEarlyReturn() {
         List<Object> shortList = new ArrayList<>(Arrays.asList("a", "b", "c", "d"));
         ConversationMenuRegistry.appendAll(shortList, null, null);
-        assertTrue(ConversationMenuRegistry.shouldEnableSlideToSelect());
+        assertTrue(ConversationMenuRegistry.shouldEnableSlideToSelect(true));
+        assertFalse("Stock false must never be flipped to true",
+                ConversationMenuRegistry.shouldEnableSlideToSelect(false));
 
         List<Object> longList = new ArrayList<>(Arrays.asList("1", "2", "3", "4", "5", "6", "7"));
         ConversationMenuRegistry.appendAll(longList, null, null);
-        assertFalse(ConversationMenuRegistry.shouldEnableSlideToSelect());
+        assertFalse(ConversationMenuRegistry.shouldEnableSlideToSelect(true));
+        assertFalse(ConversationMenuRegistry.shouldEnableSlideToSelect(false));
 
         ConversationMenuRegistry.appendAll(null, null, null);
-        assertTrue(ConversationMenuRegistry.shouldEnableSlideToSelect());
+        assertTrue(ConversationMenuRegistry.shouldEnableSlideToSelect(true));
+        assertFalse(ConversationMenuRegistry.shouldEnableSlideToSelect(false));
     }
 }
