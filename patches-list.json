@@ -7952,7 +7952,7 @@
     },
     {
       "name": "Offline Map Cache Expiry Guard",
-      "description": "Better Offline Maps: recursively refreshes local offline tile/database caches and extends OfflineManifest SQLite expiration timestamps (+10 years) so downloaded areas never expire prematurely.",
+      "description": "Better Offline Maps: lifts max selectable offline download area (12x larger region box, up to ~1.5M km²), recursively refreshes local offline tile/database caches, and extends OfflineManifest SQLite expiration timestamps (+10 years).",
       "default": true,
       "category": "Cockpit HUD & Road-Trip",
       "compatiblePackages": [
