@@ -291,6 +291,7 @@ public final class NetflixSettingsDialog {
             final android.widget.FrameLayout chipStripHost = new android.widget.FrameLayout(ctx);
 
             final Runnable[] rebuildListRef = new Runnable[1];
+            final Runnable[] rebuildListOnlyRef = new Runnable[1];
             final Runnable[] rebuildChipsRef = new Runnable[1];
 
             final String effUiLang = app.zaxor.aurora.AuroraI18n.resolveForAurora(ctx, NetflixI18n.isVietnamese());
@@ -301,7 +302,7 @@ public final class NetflixSettingsDialog {
                         @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                         @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                             queryRef[0] = s == null ? "" : s.toString();
-                            if (rebuildListRef[0] != null) rebuildListRef[0].run();
+                            if (rebuildListOnlyRef[0] != null) rebuildListOnlyRef[0].run();
                         }
                         @Override public void afterTextChanged(Editable s) {}
                     });
@@ -353,7 +354,7 @@ public final class NetflixSettingsDialog {
                         if (!key.equals(activeFilterRef[0])) {
                             activeFilterRef[0] = key;
                             rebuildChipsRef[0].run();
-                            rebuildListRef[0].run();
+                            if (rebuildListOnlyRef[0] != null) rebuildListOnlyRef[0].run();
                         }
                     });
                     LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
@@ -366,6 +367,7 @@ public final class NetflixSettingsDialog {
             };
 
             final Runnable rebuildListOnly = () -> buildBody(activity, p, listContainer, queryRef[0], activeFilterRef, rebuildListRef[0]);
+            rebuildListOnlyRef[0] = rebuildListOnly;
             rebuildListRef[0] = () -> {
                 rebuildHero.run();
                 rebuildListOnly.run();
