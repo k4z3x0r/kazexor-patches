@@ -15,6 +15,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.zaxor.patches.locket.misc.remoteConfigExplorerPatch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_GOLD_APPEARANCE
@@ -23,7 +24,10 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.guardBooleanReturnEarly
 import app.zaxor.patches.locket.shared.guardObjectReturnStaticOrEmptyList
+import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
+import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.localRegisterCount
+import app.zaxor.patches.locket.shared.queueBundleMutations
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -43,17 +47,38 @@ private val hitFriendLimitFingerprint = Fingerprint(
 )
 
 /**
- * Registers the `UNLOCK_LOCKET_GOLD` runtime policy in `MainApplication` so Locket treats the
- * session as Gold-entitled locally and hides paywall gates when enabled in Aurora X0R Settings.
+ * Dual-architecture Locket Gold entitlement policy (fixes #83):
+ * - React Native 1.247.3 (Hermes HBC v96): guards `androidGoldSubscriptionOverride` and
+ *   `GoldSubscriptionWatcher` behind `RNFBConfigModule` and merges Gold `feature_gates`
+ *   (`video`, `longer_video`, `custom_widget_frames`, `app_icon_picker`, `camera_theme`) via
+ *   `LocketRemoteConfigStore` (`UniversalFirebaseConfigModule` + `FirebaseRemoteConfig`).
+ * - Native Kotlin 2.2.3+: guards `GoldAccess` status checks, `hit_friend_limit`, and
+ *   `LocketNative223ConfigBridge`.
  */
 internal val unlockLocketGoldPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 
-    dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
+    dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch, remoteConfigExplorerPatch)
 
     execute {
         LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.UNLOCK_LOCKET_GOLD)
+
+        // React Native 1.247.3 (Hermes HBC v96) Gold subscription override & watcher guard.
+        // Automatically no-ops on Native Kotlin 2.2.3+ builds where assets/index.android.bundle is absent.
+        queueBundleMutations(
+            "Unlock Locket Gold",
+            HermesMutation.GuardWithRNFBConfig(
+                functionName = "androidGoldSubscriptionOverride",
+                configKey = "android_gold_subscription_override",
+                stubReturnOpcode = HbcOpcodes.OP_LOAD_CONST_TRUE,
+            ),
+            HermesMutation.GuardWithRNFBConfig(
+                functionName = "GoldSubscriptionWatcher",
+                configKey = "android_gold_subscription_override",
+                stubReturnOpcode = HbcOpcodes.OP_LOAD_CONST_NULL,
+            ),
+        )
 
         // Native 2.2.3+ GoldAccess entitlement check hook (resolved structurally via GoldAccess.toString()).
         // Exclude Object.equals(Object)Z so Kotlin StateFlow<GoldAccess> equality diffing is never corrupted.

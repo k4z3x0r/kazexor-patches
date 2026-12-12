@@ -200,6 +200,19 @@ public final class LocketNative223ConfigBridge {
         return Collections.unmodifiableMap(OBSERVED_VALUES);
     }
 
+    /**
+     * Returns the 4 Gold Remote Config feature-gate overrides shared across Locket 1.247.3 (RNFB)
+     * and Native 2.2.3+ whenever {@link LocketPatchFeature#UNLOCK_LOCKET_GOLD} is enabled (#83).
+     */
+    static Map<String, String> buildGoldFeatureGateOverrides() {
+        Map<String, String> gold = new HashMap<>(4);
+        gold.put("android_gold_subscription_override", "true");
+        gold.put("gold_badge_enabled", "true");
+        gold.put("android_feature_gates_override", "false");
+        gold.put("feature_gates", ALL_ENABLED_FEATURE_GATES_JSON);
+        return gold;
+    }
+
     private static boolean isActive(LocketPatchFeature feature) {
         return LocketPatchesSettings.isApplied(feature) && LocketPatchesSettings.isActive(feature);
     }
