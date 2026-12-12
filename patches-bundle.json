@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T23:58:00",
-  "description": "## [1.114.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.113.0...v1.114.0) (2026-12-11)\n\n### ✨ New Features\n\n* **locket:** hook Native 2.2.3 DailyReminderWorker.doWork in StreakNudgeSilencerPatch ([087672e](https://github.com/k4z3x0r/kazexor-patches/commit/087672e89f6ed992aa496dbdee222b510f98f48f))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.114.0/patches-1.114.0.mpp",
+  "created_at": "2026-12-12T00:09:00",
+  "description": "## [1.115.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.115.0-dev.1...v1.115.0-dev.2) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **maps,shared-ui:** eliminate gRPC VerifyError, BOOT_COMPLETED ANR, overridePins & harden Aurora ([86198cc](https://github.com/k4z3x0r/kazexor-patches/commit/86198ccde644fd8ea21eb077c40796e475885543)), closes [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.115.0-dev.2/patches-1.115.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.114.0"
+  "version": "1.115.0-dev.2"
 }

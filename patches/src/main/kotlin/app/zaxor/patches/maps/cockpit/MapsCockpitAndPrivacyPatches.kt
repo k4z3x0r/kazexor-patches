@@ -811,7 +811,7 @@ val mapsDeclutterUiAndDebugExportPatch = patch(
 @Suppress("unused")
 val mapsAmoledAndMonoPowerThemePatch = patch(
     name = "AMOLED Black, Light Map & Mono Power-Saving Filter",
-    description = "Applies true-black #000000 AMOLED window contrast, forced light map day mode, or monochrome 2D power-saving OLED dim filter.",
+    description = "True-black #000000 AMOLED with live Material 3 dynamic surface remapping (geo_sys/gm3/m3 tokens + OLED system bars), forced light map day mode, or monochrome 2D power-saving OLED dim filter.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
@@ -821,6 +821,7 @@ val mapsAmoledAndMonoPowerThemePatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
+        MapsPatchKernel.ensureMapsMaterial3ThemeBridged()
         markMapsPatched("amoledThemePatched")
     }
 }
@@ -879,7 +880,7 @@ val mapsWazeLiveAlertsAndFlockDetourPatch = patch(
 @Suppress("unused")
 val mapsOfflineMapCacheGuardPatch = patch(
     name = "Offline Map Cache Expiry Guard",
-    description = "Refreshes local offline tile cache timestamps on launch to protect downloaded regions against premature expiry.",
+    description = "Better Offline Maps: recursively refreshes local offline tile/database caches and extends OfflineManifest SQLite expiration timestamps (+10 years) so downloaded areas never expire prematurely.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)

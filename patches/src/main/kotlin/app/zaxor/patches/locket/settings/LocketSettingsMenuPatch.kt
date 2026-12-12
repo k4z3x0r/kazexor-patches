@@ -249,11 +249,13 @@ internal val locketSettingsMenuPatch = patch {
                     m.parameterTypes[0].toString() == "Ljava/lang/String;" &&
                     m.implementation != null
             }
-            if (rcStringGetter != null && rcStringGetter.isParamIntact(1)) {
+            if (rcStringGetter != null && !app.zaxor.patches.shared.isParamRegisterClobbered(rcStringGetter, 1)) {
+                val impl = rcStringGetter.implementation
                 val retIdx = rcStringGetter.instructions.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
-                if (retIdx >= 0) {
+                if (impl != null && retIdx >= 0) {
                     val retReg = (rcStringGetter.instructions[retIdx] as? OneRegisterInstruction)?.registerA
-                    if (retReg != null) {
+                    val p1Reg = impl.registerCount - 1
+                    if (retReg != null && retReg < 16 && p1Reg < 16) {
                         val retRegName = rcStringGetter.smaliRegisterName(retReg)
                         rcStringGetter.addInstructions(
                             retIdx,

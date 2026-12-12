@@ -849,6 +849,9 @@ public final class ZaxorMapsPrefs {
         sb.append("Zaxor Google Maps Diagnostics\n");
         sb.append("Runtime: ").append(MapsAndroid18CompatGuard.androidRuntimeSummary()).append('\n');
         sb.append("Package: ").append(ctx != null ? ctx.getPackageName() : "?").append('\n');
+        sb.append("Location Router: ").append(MapsApiIdentityBridge.locationRouterSummary()).append('\n');
+        sb.append("AMOLED Theme Mode: ").append(MAP_THEME_MODE).append('\n');
+        sb.append("Offline Maps Guard: ").append(MapsCommunityAlertsAndOfflineEngine.offlineGuardSummary(false)).append('\n');
         sb.append("Master Pause: ").append(MASTER_PAUSED ? "ON (Paused)" : "OFF (Active)").append('\n');
         sb.append("UI Language: ").append(MapsI18n.getLanguageMode(ctx)).append('\n');
         sb.append("\n[Active Clean-Room Patch Modules]\n");

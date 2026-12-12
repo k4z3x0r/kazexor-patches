@@ -28,6 +28,7 @@ import app.zaxor.patches.maps.shared.MapsConstants.EXTENSION_PREFIX
 import app.zaxor.patches.maps.shared.MapsConstants.PACKAGE_NAME
 import app.zaxor.patches.maps.shared.MapsConstants.PREFS_CLASS
 import app.zaxor.patches.maps.shared.MapsConstants.RUNTIME_CLASS
+import app.zaxor.patches.maps.shared.MapsConstants.THEME_ENGINE_CLASS
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -50,6 +51,8 @@ import java.util.WeakHashMap
 internal class MapsRunState {
     var lifecycleHooked = false
     var apiIdentityHooked = false
+    var locationRouterHooked = false
+    var material3ThemeHooked = false
     var playServicesBypassed = false
     var deviceCertificationBypassed = false
     var phenotypeFlagRelaxed = false
@@ -508,6 +511,88 @@ internal object MapsPatchKernel {
     }
 
     /**
+     * Installs KazeXor's clean-room GMS Location Service Router (fixes #84):
+     * redirects `Context.bindService` calls so FusedLocationProvider binds to stock
+     * `com.google.android.gms` whenever real Google Play Services is installed (avoiding
+     * Android 14–17 BAL blocks on MicroG-RE's `AskPermissionActivity`), while transparently
+     * falling back to MicroG-RE + foreground permission prompt on de-Googled ROMs.
+     */
+    fun ensureGmsLocationServiceRouterInstalled(): Int {
+        val state = currentMapsState()
+        if (state.locationRouterHooked) return 0
+        ensureMapsLifecycleHooked()
+        val hooked = redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "bindService",
+                    parameterTypes = listOf(
+                        "Landroid/content/Intent;",
+                        "Landroid/content/ServiceConnection;",
+                        "I",
+                    ),
+                    returnType = "Z",
+                    staticBridge = "$API_IDENTITY_BRIDGE_CLASS->interceptBindService(Landroid/content/Context;Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "bindService",
+                    parameterTypes = listOf(
+                        "Landroid/content/Intent;",
+                        "I",
+                        "Ljava/util/concurrent/Executor;",
+                        "Landroid/content/ServiceConnection;",
+                    ),
+                    returnType = "Z",
+                    staticBridge = "$API_IDENTITY_BRIDGE_CLASS->interceptBindServiceExecutor(Landroid/content/Context;Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z",
+                ),
+            ),
+        )
+        state.locationRouterHooked = true
+        return hooked
+    }
+
+    /**
+     * Installs KazeXor's zero-hardcoded-ID Material 3 AMOLED runtime color bridge (fixes #85):
+     * redirects `Resources.getColor` & `Context.getColor` so Material 3 dark charcoal surfaces
+     * (`geo_sys_color_surface*`, `gm3_sys_color_dark_*`, `m3_sys_color_dark_*`) live-toggle
+     * cleanly to pure `#000000` AMOLED + Material You dynamic tonal containers without breaking
+     * OpenGL map rendering.
+     */
+    fun ensureMapsMaterial3ThemeBridged(): Int {
+        val state = currentMapsState()
+        if (state.material3ThemeHooked) return 0
+        ensureMapsLifecycleHooked()
+        val hooked = redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/res/Resources;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptGetColor(Landroid/content/res/Resources;I)I",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/res/Resources;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I", "Landroid/content/res/Resources\$Theme;"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptGetColorTheme(Landroid/content/res/Resources;ILandroid/content/res/Resources\$Theme;)I",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/content/Context;",
+                    methodName = "getColor",
+                    parameterTypes = listOf("I"),
+                    returnType = "I",
+                    staticBridge = "$THEME_ENGINE_CLASS->interceptContextGetColor(Landroid/content/Context;I)I",
+                ),
+            ),
+        )
+        state.material3ThemeHooked = true
+        return hooked
+    }
+
+    /**
      * In methods that reference both {@code X-Android-Package} and {@code X-Android-Cert},
      * normalizes the 0-arg {@code ()Ljava/lang/String;} supplier results immediately after
      * {@code move-result-object} so gRPC/Cronet/obfuscated header builders always receive the
@@ -639,10 +724,12 @@ internal object MapsPatchKernel {
             }
         }
 
-        if (sigVerifierCls != null && sigVerifierMethod != null) {
-            val mutCls = mutableClassDefBy(sigVerifierCls!!)
+        val resolvedSigCls = sigVerifierCls
+        val resolvedSigMethod = sigVerifierMethod
+        if (resolvedSigCls != null && resolvedSigMethod != null) {
+            val mutCls = mutableClassDefBy(resolvedSigCls)
             val mut = mutCls.methods.firstOrNull {
-                it.name == sigVerifierMethod && it.returnType == "Z" &&
+                it.name == resolvedSigMethod && it.returnType == "Z" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/pm/PackageInfo;", "Z")
             }
             if (mut != null) {
@@ -651,10 +738,12 @@ internal object MapsPatchKernel {
             }
         }
 
-        if (gmsAvailCls != null && gmsAvailMethod != null) {
-            val mutCls = mutableClassDefBy(gmsAvailCls!!)
+        val resolvedGmsCls = gmsAvailCls
+        val resolvedGmsMethod = gmsAvailMethod
+        if (resolvedGmsCls != null && resolvedGmsMethod != null) {
+            val mutCls = mutableClassDefBy(resolvedGmsCls)
             val mut = mutCls.methods.firstOrNull {
-                it.name == gmsAvailMethod && it.returnType == "I" &&
+                it.name == resolvedGmsMethod && it.returnType == "I" &&
                     it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I")
             }
             if (mut != null) {
@@ -950,17 +1039,13 @@ internal object MapsPatchKernel {
                             (hasAndroidHeaderConst && isGenericHeaderWriterInvoke(insn))
                         )
                     if (!isStrHeader && !isGenericHeader) continue
-                    val bridgeCall = if (isStrHeader) {
-                        "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
-                    } else {
-                        "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
-                    }
                     when (insn) {
                         is FiveRegisterInstruction -> {
                             if (insn.registerCount != 3) continue
                             val keyReg = insn.registerD
                             val valReg = insn.registerE
                             if (keyReg == valReg || !isSafeStringRegisterForRewrite(insns, i, valReg)) continue
+                            val bridgeCall = resolveHeaderBridgeCall(insns, i, isStrHeader, keyReg, valReg) ?: continue
                             mutMethod.addInstructions(
                                 i,
                                 """
@@ -975,6 +1060,7 @@ internal object MapsPatchKernel {
                             val keyReg = insn.startRegister + 1
                             val valReg = insn.startRegister + 2
                             if (valReg >= 256 || !isSafeStringRegisterForRewrite(insns, i, valReg)) continue
+                            val bridgeCall = resolveHeaderBridgeCall(insns, i, isStrHeader, keyReg, valReg) ?: continue
                             mutMethod.addInstructions(
                                 i,
                                 """
@@ -989,6 +1075,35 @@ internal object MapsPatchKernel {
             }
         }
         return instrumented
+    }
+
+    /**
+     * Chooses the ART-verifier-safe static bridge signature for a header write at [callIdx]:
+     * - String header writers use `normalizeHeaderValue(String, String)String`.
+     * - Generic/gRPC header writers where `valReg` is provably a `String` use
+     *   `normalizeGenericHeaderString(Object, String)String` (preserving exact `String` type so
+     *   subsequent `String` uses never trigger `VerifyError`).
+     * - Generic/gRPC header writers where `valReg` is an arbitrary `Object` use
+     *   `normalizeGenericHeaderValue(Object, Object)Object` ONLY if `valReg` is never read again
+     *   after [callIdx] before being overwritten or returning.
+     */
+    private fun resolveHeaderBridgeCall(
+        insns: List<Instruction>,
+        callIdx: Int,
+        isStrHeader: Boolean,
+        keyReg: Int,
+        valReg: Int,
+    ): String? {
+        if (isStrHeader) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+        }
+        if (isDefinitelyStringAt(insns, callIdx, valReg) || isKnownStringHeaderKey(insns, callIdx, keyReg)) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;"
+        }
+        if (isRegisterSafeToWidenAfter(insns, callIdx, valReg)) {
+            return "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        }
+        return null
     }
 
     /**
@@ -1157,6 +1272,105 @@ internal object MapsPatchKernel {
             insn.opcode == Opcode.CONST || insn.opcode == Opcode.CONST_HIGH16) &&
             (insn as? OneRegisterInstruction)?.registerA == reg &&
             insn.mapsIntLiteral() == 0
+    }
+
+    private fun isKnownStringHeaderKey(insns: List<Instruction>, callIdx: Int, keyReg: Int): Boolean {
+        val floor = maxOf(0, callIdx - 8)
+        for (j in (callIdx - 1) downTo floor) {
+            val prev = insns[j]
+            val op = prev.opcode
+            if (prev is OffsetInstruction) return false
+            if ((op == Opcode.CONST_STRING || op == Opcode.CONST_STRING_JUMBO) &&
+                (prev as? OneRegisterInstruction)?.registerA == keyReg
+            ) {
+                val s = prev.mapsStringRef() ?: return false
+                return s.equals("X-Android-Package", ignoreCase = true) ||
+                    s.equals("X-Android-Cert", ignoreCase = true) ||
+                    s.equals("X-Goog-Spatula", ignoreCase = true)
+            }
+            if ((prev as? OneRegisterInstruction)?.registerA == keyReg && op in OBJECT_PRODUCING_OPCODES) {
+                return false
+            }
+        }
+        return false
+    }
+
+    private fun isDefinitelyStringAt(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
+        val floor = maxOf(0, callIdx - 16)
+        for (j in (callIdx - 1) downTo floor) {
+            val prev = insns[j]
+            val op = prev.opcode
+            if (prev is OffsetInstruction || op == Opcode.RETURN_VOID || op == Opcode.RETURN ||
+                op == Opcode.RETURN_WIDE || op == Opcode.RETURN_OBJECT || op == Opcode.THROW
+            ) {
+                return false
+            }
+            val dest = (prev as? OneRegisterInstruction)?.registerA
+            if (dest != reg) continue
+            return when (op) {
+                Opcode.CONST_STRING, Opcode.CONST_STRING_JUMBO -> true
+                Opcode.CHECK_CAST -> prev.mapsTypeRef() == "Ljava/lang/String;"
+                Opcode.IGET_OBJECT, Opcode.SGET_OBJECT -> prev.mapsFieldRef()?.type == "Ljava/lang/String;"
+                Opcode.MOVE_RESULT_OBJECT -> j > 0 && insns[j - 1].mapsMethodRef()?.returnType == "Ljava/lang/String;"
+                else -> false
+            }
+        }
+        return false
+    }
+
+    /**
+     * Conservative forward scan ensuring widening [reg] to `Ljava/lang/Object;` at [callIdx]
+     * cannot cause an ART `VerifyError`: only returns true if the basic block terminates cleanly
+     * or unconditionally overwrites [reg] before any read or branch.
+     */
+    private fun isRegisterSafeToWidenAfter(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
+        val limit = minOf(insns.size, callIdx + 24)
+        for (j in (callIdx + 1) until limit) {
+            val next = insns[j]
+            val op = next.opcode
+            if (op == Opcode.RETURN_VOID) return true
+            if (op == Opcode.RETURN_OBJECT) {
+                return (next as? OneRegisterInstruction)?.registerA != reg
+            }
+            if (op == Opcode.RETURN || op == Opcode.RETURN_WIDE || op == Opcode.THROW) {
+                return (next as? OneRegisterInstruction)?.registerA != reg
+            }
+            if (next is OffsetInstruction) return false
+            if (next is FiveRegisterInstruction) {
+                val count = next.registerCount
+                if ((count >= 1 && next.registerC == reg) ||
+                    (count >= 2 && next.registerD == reg) ||
+                    (count >= 3 && next.registerE == reg) ||
+                    (count >= 4 && next.registerF == reg) ||
+                    (count >= 5 && next.registerG == reg)
+                ) {
+                    return false
+                }
+            } else if (next is RegisterRangeInstruction) {
+                val start = next.startRegister
+                if (reg in start until (start + next.registerCount)) return false
+            } else if (next is TwoRegisterInstruction) {
+                if (next.registerB == reg) return false
+                if (op == Opcode.IPUT_OBJECT || op == Opcode.IPUT || op == Opcode.IPUT_WIDE ||
+                    op == Opcode.IPUT_BOOLEAN || op == Opcode.IPUT_BYTE || op == Opcode.IPUT_CHAR ||
+                    op == Opcode.IPUT_SHORT
+                ) {
+                    if (next.registerA == reg) return false
+                } else if (next.registerA == reg) {
+                    return true
+                }
+            } else if (next is OneRegisterInstruction && next.registerA == reg) {
+                if (op == Opcode.CONST_STRING || op == Opcode.CONST_STRING_JUMBO ||
+                    op == Opcode.CONST_4 || op == Opcode.CONST_16 || op == Opcode.CONST ||
+                    op == Opcode.CONST_HIGH16 || op == Opcode.MOVE_RESULT_OBJECT ||
+                    op == Opcode.SGET_OBJECT || op == Opcode.NEW_INSTANCE
+                ) {
+                    return true
+                }
+                return false
+            }
+        }
+        return false
     }
 
     private fun isSafeStringRegisterForRewrite(insns: List<Instruction>, callIdx: Int, reg: Int): Boolean {
