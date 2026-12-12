@@ -1,3 +1,9 @@
+## [1.117.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0-dev.2...v1.117.0-dev.3) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** restore default crystal glass filter dock and enforce hiding native priority/other bar ([bfa43c6](https://github.com/k4z3x0r/kazexor-patches/commit/bfa43c625757aa3d203237574e87814772678421))
+
 ## [1.117.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0-dev.1...v1.117.0-dev.2) (2026-12-12)
 
 ### ✨ New Features
