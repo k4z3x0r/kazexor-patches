@@ -40,15 +40,29 @@ public final class LocketNative223ConfigBridge {
             this.overrideValue = overrideValue;
         }
 
-        boolean isEnabled() {
-            return isActive(primary) || (secondary != null && isActive(secondary));
+        boolean isEnabled(FeatureGate gate) {
+            return gate.isActive(primary) || (secondary != null && gate.isActive(secondary));
         }
     }
 
+    interface FeatureGate {
+        boolean isActive(LocketPatchFeature feature);
+    }
+
+    private static final FeatureGate LIVE_GATE = LocketNative223ConfigBridge::isActive;
+
     private static final Map<String, String> OBSERVED_VALUES = new ConcurrentHashMap<>();
+    private static volatile boolean observedLiveLookup;
     private static final Map<String, StaticRule> STATIC_RULES = buildStaticRules();
     private static final Pattern MAX_DURATION_PATTERN = Pattern.compile("(\"maximum_duration\"\\s*:\\s*)\\d+");
     private static final Pattern MAX_FRIENDS_PATTERN = Pattern.compile("(\"max_friends_count\"\\s*:\\s*)\\d+");
+    // Locket Native 2.2.3 video-config parser enforces 500 <= maximum_duration < 10001 ms (values > 10000 are rejected back to 2500ms).
+    static final long MAX_NATIVE_223_VIDEO_DURATION_MS = 10_000L;
+    private static final String ALL_ENABLED_FEATURE_GATES_JSON =
+            "{\"app_icon_picker\":\"enabled\",\"camera_roll\":\"enabled\",\"camera_theme\":\"enabled\","
+                    + "\"custom_widget_frames\":\"enabled\",\"locket_views\":\"enabled\",\"long_captions\":\"enabled\","
+                    + "\"longer_video\":\"enabled\",\"profile_badge\":\"enabled\",\"remove_ads\":\"enabled\","
+                    + "\"unlimited_friends\":\"enabled\",\"video\":\"enabled\"}";
 
     private LocketNative223ConfigBridge() {
     }
@@ -59,7 +73,9 @@ public final class LocketNative223ConfigBridge {
         // Gold, Feature Gates & Celebrity
         rules.put("android_gold_subscription_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
         rules.put("gold_badge_enabled", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "true"));
-        rules.put("android_feature_gates_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "{\"gold\":true,\"subscriber\":true}"));
+        // Boolean flag: when true, Native 2.2.3 ignores feature_gates and marks longer_video DISABLED; keep false so feature_gates takes effect.
+        rules.put("android_feature_gates_override", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, "false"));
+        rules.put("feature_gates", new StaticRule(LocketPatchFeature.UNLOCK_LOCKET_GOLD, ALL_ENABLED_FEATURE_GATES_JSON));
         rules.put("celebrity_waitlist_bypass", new StaticRule(LocketPatchFeature.CELEBRITY_STAR_BADGE, "true"));
         rules.put("android_unsend_message_enabled",
                 new StaticRule(LocketPatchFeature.UNSEND_DELETE, LocketPatchFeature.UNSEND_ANY_MESSAGE, "true"));
@@ -126,6 +142,19 @@ public final class LocketNative223ConfigBridge {
     }
 
     public static String resolveOverride(String key, String stockValue) {
+        observedLiveLookup = true;
+        return resolveOverrideWithGate(key, stockValue, LIVE_GATE);
+    }
+
+    static boolean hasObservedCalls() {
+        return observedLiveLookup;
+    }
+
+    static void resetObservedCallsForTest() {
+        observedLiveLookup = false;
+    }
+
+    static String resolveOverrideWithGate(String key, String stockValue, FeatureGate gate) {
         if (key == null) {
             return stockValue;
         }
@@ -134,27 +163,32 @@ public final class LocketNative223ConfigBridge {
         }
 
         StaticRule rule = STATIC_RULES.get(key);
-        if (rule != null && rule.isEnabled()) {
+        if (rule != null && rule.isEnabled(gate)) {
             return rule.overrideValue;
         }
 
         if ("android_rollcall_enabled".equals(key)) {
-            if (isActive(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL)) {
+            if (gate.isActive(LocketPatchFeature.UNLOCK_GROUPS_ROLLCALL)) {
                 return "true";
             }
-            if (isActive(LocketPatchFeature.HIDE_ROLLCALL_BANNERS)) {
+            if (gate.isActive(LocketPatchFeature.HIDE_ROLLCALL_BANNERS)) {
                 return "false";
             }
             return stockValue;
         }
         if ("android_camera_video_recording".equals(key)
-                && (isActive(LocketPatchFeature.VIDEO_PASSTHROUGH) || isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA))) {
-            if (stockValue != null && stockValue.contains("\"maximum_duration\"")) {
-                return MAX_DURATION_PATTERN.matcher(stockValue).replaceAll("$160000");
+                && (gate.isActive(LocketPatchFeature.VIDEO_PASSTHROUGH) || gate.isActive(LocketPatchFeature.HIGH_QUALITY_MEDIA))) {
+            int maxSec = LocketPatchesSettings.getOptionInt(LocketPatchOption.HQ_MAX_RECORDING_SEC);
+            if (maxSec < 3 || maxSec > 60) {
+                maxSec = 10;
             }
-            return "{\"maximum_duration\":60000}";
+            long maxMs = Math.min(maxSec * 1000L, MAX_NATIVE_223_VIDEO_DURATION_MS);
+            if (stockValue != null && stockValue.contains("\"maximum_duration\"")) {
+                return MAX_DURATION_PATTERN.matcher(stockValue).replaceAll("$1" + maxMs);
+            }
+            return "{\"default\":{\"maximum_duration\":" + maxMs + "},\"gold\":{\"maximum_duration\":" + maxMs + "}}";
         }
-        if ("android_fof_config".equals(key) && isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
+        if ("android_fof_config".equals(key) && gate.isActive(LocketPatchFeature.UNLOCK_LOCKET_GOLD)) {
             if (stockValue != null && stockValue.contains("\"max_friends_count\"")) {
                 return MAX_FRIENDS_PATTERN.matcher(stockValue).replaceAll("$1999");
             }

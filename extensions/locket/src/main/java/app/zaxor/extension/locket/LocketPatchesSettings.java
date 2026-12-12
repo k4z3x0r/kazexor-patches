@@ -640,6 +640,13 @@ public final class LocketPatchesSettings {
             if (option == LocketPatchOption.HQ_VIDEO_BITRATE_KBPS && val == 0) {
                 return LocketI18n.tr("Tự động", "Auto");
             }
+            if (option == LocketPatchOption.HQ_MAX_RECORDING_SEC && LocketLifecycle.isNative223Host()) {
+                int nativeCap = option.effectiveMaxValue(true);
+                if (val > nativeCap) {
+                    return nativeCap + " " + LocketI18n.unitLabel(option.unit)
+                            + LocketI18n.tr(" (tối đa 2.2.3+)", " (2.2.3+ cap)");
+                }
+            }
             if (option == LocketPatchOption.CAMERA_SELF_TIMER_SEC) {
                 return val <= 0 ? LocketI18n.tr("Tắt", "Off") : (val + " " + LocketI18n.tr("giây", "s"));
             }
@@ -859,8 +866,10 @@ public final class LocketPatchesSettings {
             return false;
         }
         if (option.isNumeric()) {
-            int defVal = option.clampInt(parseIntOrDefault(effectiveDefault(option), option.minValue));
-            return getOptionInt(option) != defVal;
+            int effectiveMax = option.effectiveMaxValue(LocketLifecycle.isNative223Host());
+            int defVal = Math.min(option.clampInt(parseIntOrDefault(effectiveDefault(option), option.minValue)), effectiveMax);
+            int curVal = Math.min(getOptionInt(option), effectiveMax);
+            return curVal != defVal;
         }
         if (option.type == LocketPatchOption.Type.BOOL) {
             boolean defVal = "true".equalsIgnoreCase(effectiveDefault(option));

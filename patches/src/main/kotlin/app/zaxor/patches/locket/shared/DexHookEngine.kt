@@ -101,6 +101,10 @@ internal const val PREVIEW_VIEW_MANAGER_CLASS =
     "Lcom/margelo/nitro/camera/views/HybridPreviewViewManager;"
 internal const val MAIN_ACTIVITY_CLASS =
     "Lcom/locket/app/MainActivity;"
+internal const val LEGACY_MAIN_ACTIVITY_CLASS =
+    "Lcom/locket/Locket/MainActivity;"
+internal const val LEGACY_MAIN_APPLICATION_CLASS =
+    "Lcom/locket/Locket/MainApplication;"
 internal const val RN_INTENT_MODULE_CLASS =
     "Lcom/facebook/react/modules/intent/IntentModule;"
 
@@ -422,8 +426,22 @@ internal val mainApplicationOnCreateFingerprint = Fingerprint(
     returnType = "V",
 )
 
+internal val legacyMainApplicationOnCreateFingerprint = Fingerprint(
+    definingClass = LEGACY_MAIN_APPLICATION_CLASS,
+    name = "onCreate",
+    parameters = emptyList(),
+    returnType = "V",
+)
+
 internal val mainActivityOnCreateFingerprint = Fingerprint(
     definingClass = MAIN_ACTIVITY_CLASS,
+    name = "onCreate",
+    parameters = listOf("Landroid/os/Bundle;"),
+    returnType = "V",
+)
+
+internal val legacyMainActivityOnCreateFingerprint = Fingerprint(
+    definingClass = LEGACY_MAIN_ACTIVITY_CLASS,
     name = "onCreate",
     parameters = listOf("Landroid/os/Bundle;"),
     returnType = "V",
@@ -436,12 +454,51 @@ internal val mainActivityOnResumeFingerprint = Fingerprint(
     returnType = "V",
 )
 
+internal val legacyMainActivityOnResumeFingerprint = Fingerprint(
+    definingClass = LEGACY_MAIN_ACTIVITY_CLASS,
+    name = "onResume",
+    parameters = emptyList(),
+    returnType = "V",
+)
+
 internal val mainActivityOnNewIntentFingerprint = Fingerprint(
     definingClass = MAIN_ACTIVITY_CLASS,
     name = "onNewIntent",
     parameters = listOf("Landroid/content/Intent;"),
     returnType = "V",
 )
+
+internal val legacyMainActivityOnNewIntentFingerprint = Fingerprint(
+    definingClass = LEGACY_MAIN_ACTIVITY_CLASS,
+    name = "onNewIntent",
+    parameters = listOf("Landroid/content/Intent;"),
+    returnType = "V",
+)
+
+/** Resolves `Application.onCreate()` across Native 2.2.3+ (`LocketApplication`) and legacy RN (`MainApplication`). */
+internal fun resolveMainApplicationOnCreateMethod(): MutableMethod =
+    mainApplicationOnCreateFingerprint.methodOrNull
+        ?: legacyMainApplicationOnCreateFingerprint.method
+
+/** Resolves host `MainActivity` across Native 2.2.3+ (`com.locket.app.MainActivity`) and legacy RN (`com.locket.Locket.MainActivity`). */
+internal fun resolveMainActivityClass(): MutableClass =
+    runCatching { mutableClassDefBy(MAIN_ACTIVITY_CLASS) }.getOrNull()
+        ?: mutableClassDefBy(LEGACY_MAIN_ACTIVITY_CLASS)
+
+/** Resolves `MainActivity.onCreate(Bundle)` across Native 2.2.3+ and legacy RN builds. */
+internal fun resolveMainActivityOnCreateMethod(): MutableMethod =
+    mainActivityOnCreateFingerprint.methodOrNull
+        ?: legacyMainActivityOnCreateFingerprint.method
+
+/** Resolves `MainActivity.onResume()` across Native 2.2.3+ and legacy RN builds. */
+internal fun resolveMainActivityOnResumeMethod(): MutableMethod =
+    mainActivityOnResumeFingerprint.methodOrNull
+        ?: legacyMainActivityOnResumeFingerprint.method
+
+/** Resolves `MainActivity.onNewIntent(Intent)` when declared on Native 2.2.3+ or legacy RN builds. */
+internal fun resolveMainActivityOnNewIntentMethodOrNull(): MutableMethod? =
+    mainActivityOnNewIntentFingerprint.methodOrNull
+        ?: legacyMainActivityOnNewIntentFingerprint.methodOrNull
 
 internal val rnfbConfigGetConstantsFingerprint = Fingerprint(
     definingClass = "Lio/invertase/firebase/config/ReactNativeFirebaseConfigModule;",
@@ -523,7 +580,7 @@ internal fun markFeatureAppliedInMainApplication(featureId: String) {
     if (featureId in RN_ONLY_FEATURES_REQUIRING_BUNDLE && !LocketBundleSession.hasBundle()) {
         return
     }
-    val method = mainApplicationOnCreateFingerprint.method
+    val method = resolveMainApplicationOnCreateMethod()
     if (method.localRegisterCount() < 1) {
         throw PatchException("MainApplication.onCreate has no spare local register for markApplied(\"$featureId\").")
     }
@@ -541,7 +598,7 @@ internal fun markFeatureAppliedInMainApplication(featureId: String) {
  * `LocketPatchesSettings.applyPatchDefault("optionId=value")`, reusing `v0`.
  */
 internal fun applyPatchDefaultInMainApplication(optionId: String, value: String) {
-    val method = mainApplicationOnCreateFingerprint.method
+    val method = resolveMainApplicationOnCreateMethod()
     if (method.localRegisterCount() < 1) {
         throw PatchException("MainApplication.onCreate has no spare local register for applyPatchDefault(\"$optionId\").")
     }
@@ -558,7 +615,7 @@ internal fun applyPatchDefaultInMainApplication(optionId: String, value: String)
 /** Records user-configured Morphe custom Vietnamese caption cards into `LocketCaptionPresets`. */
 internal fun setPatchCustomPresetsInMainApplication(spec: String) {
     if (spec.isBlank()) return
-    val method = mainApplicationOnCreateFingerprint.method
+    val method = resolveMainApplicationOnCreateMethod()
     if (method.localRegisterCount() < 1) {
         throw PatchException("MainApplication.onCreate has no spare local register for setPatchCustomPresets.")
     }
@@ -864,7 +921,7 @@ internal fun ensureMainActivityTouchHooked(mainActivity: MutableClass) {
         }
         if (alreadyHooked) return
         if (existing.localRegisterCount() < 1) {
-            throw PatchException("$MAIN_ACTIVITY_CLASS->dispatchTouchEvent needs >= 1 local register.")
+            throw PatchException("${mainActivity.type}->dispatchTouchEvent needs >= 1 local register.")
         }
         existing.addInstructions(
             0,
@@ -883,7 +940,7 @@ internal fun ensureMainActivityTouchHooked(mainActivity: MutableClass) {
 
     val superClass = mainActivity.superclass ?: "Landroid/app/Activity;"
     val overrideDispatch = ImmutableMethod(
-        MAIN_ACTIVITY_CLASS,
+        mainActivity.type,
         "dispatchTouchEvent",
         listOf(ImmutableMethodParameter(motionEventType, null, null)),
         "Z",

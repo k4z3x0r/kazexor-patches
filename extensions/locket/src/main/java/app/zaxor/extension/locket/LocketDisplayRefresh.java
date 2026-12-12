@@ -290,10 +290,16 @@ public final class LocketDisplayRefresh {
         }
     }
 
+    private static final class Api30Display {
+        static Display getDisplay(Activity activity) {
+            return activity.getDisplay();
+        }
+    }
+
     @SuppressWarnings("deprecation")
     private static Display resolveDisplay(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Display d = activity.getDisplay();
+            Display d = Api30Display.getDisplay(activity);
             if (d != null) {
                 return d;
             }

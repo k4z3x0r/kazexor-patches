@@ -38,7 +38,9 @@ public final class ConversationMenuRegistry {
         boolean handleClick(int itemId, Object menuView, Context context, String convId, Object conversationRow);
     }
 
+    private static final int SLIDE_TO_SELECT_MAX_ITEMS = 6;
     private static final CopyOnWriteArrayList<Contributor> CONTRIBUTORS = new CopyOnWriteArrayList<>();
+    private static volatile boolean lastSlideToSelectAllowed = true;
 
     private ConversationMenuRegistry() { }
 
@@ -51,7 +53,13 @@ public final class ConversationMenuRegistry {
     /** Hooked once after {@code ConversationContextMenuView.Z6(Lxeq;)} builds the native item list. */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static void appendAll(List items, Object menuView, Object conversationRow) {
-        if (items == null || menuView == null || conversationRow == null) return;
+        if (items == null) {
+            lastSlideToSelectAllowed = true;
+            return;
+        }
+        int beforeSize = items.size();
+        lastSlideToSelectAllowed = beforeSize <= SLIDE_TO_SELECT_MAX_ITEMS;
+        if (menuView == null || conversationRow == null) return;
         try {
             ensureDefaultsRegistered();
             Context context = extractContext(menuView);
@@ -67,7 +75,27 @@ public final class ConversationMenuRegistry {
             }
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CORE, TAG, "appendAll failed", failure);
+        } finally {
+            lastSlideToSelectAllowed = computeSlideToSelectAllowed(beforeSize, items.size());
         }
+    }
+
+    /**
+     * Controls PopoverView's press-and-slide item selection listener ({@code PopoverConfig.i}).
+     * Preserves stock {@code false} and disables slide-to-select whenever Zaxor appends menu rows
+     * or total items exceed {@value #SLIDE_TO_SELECT_MAX_ITEMS} so holding/dragging to scroll the
+     * conversation menu never accidentally clicks the held row (Issue #102).
+     */
+    public static boolean shouldEnableSlideToSelect(boolean stockEnabled) {
+        return stockEnabled && lastSlideToSelectAllowed;
+    }
+
+    public static boolean shouldEnableSlideToSelect() {
+        return shouldEnableSlideToSelect(true);
+    }
+
+    static boolean computeSlideToSelectAllowed(int beforeSize, int afterSize) {
+        return afterSize <= beforeSize && afterSize <= SLIDE_TO_SELECT_MAX_ITEMS;
     }
 
     /** Hooked once at the start of {@code ConversationContextMenuView.Y6()}. Returns true if handled. */

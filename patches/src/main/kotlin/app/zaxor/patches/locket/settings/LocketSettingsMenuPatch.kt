@@ -35,7 +35,6 @@ import app.zaxor.patches.locket.shared.LOCKET_PATCHES_RUNTIME_CLASS
 import app.zaxor.patches.locket.shared.LOCKET_PATCHES_SETTINGS_CLASS
 import app.zaxor.patches.locket.shared.LOCKET_RESULT_ACTIVITY_NAME
 import app.zaxor.patches.locket.shared.LocketBundleSession
-import app.zaxor.patches.locket.shared.MAIN_ACTIVITY_CLASS
 import app.zaxor.patches.locket.shared.RN_INTENT_MODULE_CLASS
 import app.zaxor.patches.locket.shared.VOLUME_BUTTON_MODULE_CLASS
 import app.zaxor.patches.locket.shared.ensureActivity
@@ -44,10 +43,11 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.indexAfterSuperCall
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.mainActivityOnCreateFingerprint
-import app.zaxor.patches.locket.shared.mainActivityOnNewIntentFingerprint
-import app.zaxor.patches.locket.shared.mainActivityOnResumeFingerprint
-import app.zaxor.patches.locket.shared.mainApplicationOnCreateFingerprint
+import app.zaxor.patches.locket.shared.resolveMainActivityClass
+import app.zaxor.patches.locket.shared.resolveMainActivityOnCreateMethod
+import app.zaxor.patches.locket.shared.resolveMainActivityOnNewIntentMethodOrNull
+import app.zaxor.patches.locket.shared.resolveMainActivityOnResumeMethod
+import app.zaxor.patches.locket.shared.resolveMainApplicationOnCreateMethod
 import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.shared.rnfbConfigGetConstantsFingerprint
 import app.zaxor.patches.locket.shared.smaliRegisterName
@@ -94,7 +94,7 @@ internal val locketSettingsMenuPatch = patch {
             throw PatchException("defaultLogMode must be one of off, standard, detailed (got '$logMode').")
         }
 
-        val onCreateMethod = mainApplicationOnCreateFingerprint.method
+        val onCreateMethod = resolveMainApplicationOnCreateMethod()
         if (onCreateMethod.localRegisterCount() < 1) {
             throw PatchException("MainApplication.onCreate has no spare local register for setDefaultLogMode.")
         }
@@ -107,7 +107,7 @@ internal val locketSettingsMenuPatch = patch {
             """.trimIndent(),
         )
 
-        val onCreateActivityMethod = mainActivityOnCreateFingerprint.method
+        val onCreateActivityMethod = resolveMainActivityOnCreateMethod()
         onCreateActivityMethod.addInstructions(
             onCreateActivityMethod.indexAfterSuperCall("onCreate"),
             "invoke-static {p0, p1}, $LOCKET_PATCHES_SETTINGS_CLASS->recordLaunchIntent(Landroid/app/Activity;Landroid/os/Bundle;)V",
@@ -119,13 +119,13 @@ internal val locketSettingsMenuPatch = patch {
             "invoke-static {p0}, $LOCKET_PATCHES_ENTRY_CLASS->preHandleLaunchIntent(Landroid/app/Activity;)V",
         )
 
-        val onResumeMethod = mainActivityOnResumeFingerprint.method
+        val onResumeMethod = resolveMainActivityOnResumeMethod()
         onResumeMethod.addInstructions(
             onResumeMethod.indexAfterSuperCall("onResume"),
             "invoke-static {p0}, $LOCKET_PATCHES_ENTRY_CLASS->install(Landroid/app/Activity;)V",
         )
 
-        mainActivityOnNewIntentFingerprint.methodOrNull?.addInstructions(
+        resolveMainActivityOnNewIntentMethodOrNull()?.addInstructions(
             0,
             "invoke-static {p0, p1}, $LOCKET_PATCHES_ENTRY_CLASS->handleIntent(Landroid/app/Activity;Landroid/content/Intent;)V",
         )
@@ -270,7 +270,7 @@ internal val locketSettingsMenuPatch = patch {
         }
 
         // Passive MainActivity.dispatchTouchEvent observer for avatar long-press + grid quick toggle.
-        ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
+        ensureMainActivityTouchHooked(resolveMainActivityClass())
 
         // Register transparent proxy activity for SAF backup/restore & API 26-28 credential confirm.
         resourceXml("AndroidManifest.xml").use { manifest ->

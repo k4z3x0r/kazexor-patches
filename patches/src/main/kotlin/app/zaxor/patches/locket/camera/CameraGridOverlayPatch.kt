@@ -20,7 +20,7 @@ import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
-import app.zaxor.patches.locket.shared.MAIN_ACTIVITY_CLASS
+import app.zaxor.patches.locket.shared.resolveMainActivityClass
 import app.zaxor.patches.locket.shared.PREVIEW_VIEW_MANAGER_CLASS
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
@@ -92,6 +92,6 @@ internal val cameraGridOverlayPatch = patch {
             ?.let { ensurePreviewGridDrawableHooked(it) }
 
         // 2. Intercept viewfinder quick-toggle button touches in MainActivity.dispatchTouchEvent (idempotent).
-        ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
+        ensureMainActivityTouchHooked(resolveMainActivityClass())
     }
 }

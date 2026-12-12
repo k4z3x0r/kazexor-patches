@@ -130,7 +130,7 @@ internal object LocketPolicyKernel {
                 ?.let { ensurePreviewGridDrawableHooked(it) }
         }
         if (hookMainActivityTouch) {
-            ensureMainActivityTouchHooked(mutableClassDefBy(MAIN_ACTIVITY_CLASS))
+            ensureMainActivityTouchHooked(resolveMainActivityClass())
         }
     }
 

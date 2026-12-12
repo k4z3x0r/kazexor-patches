@@ -133,6 +133,7 @@ final class LocketPatchesDialog extends Dialog {
     private EditText searchInput;
     private View searchClearBtn;
     private FrameLayout smartFilterHost;
+    private Runnable refreshHeroRef;
     private String smartFilter = AuroraHubChrome.FILTER_ALL;
     private View emptySearchView;
     private TextView legendView;
@@ -1006,7 +1007,7 @@ final class LocketPatchesDialog extends Dialog {
                     registerSearchEntry(
                             vwRow,
                             null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " vip widget slideshow khung vien gold glow neon cyber polaroid man hinh chinh",
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " vip widget customize widget tuy chinh tien ich slideshow khung vien gold glow neon cyber polaroid man hinh chinh",
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.VIP_WIDGET_STUDIO)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.VIP_WIDGET_STUDIO)
@@ -1516,7 +1517,7 @@ final class LocketPatchesDialog extends Dialog {
                     registerSearchEntry(
                             vaRow,
                             null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " voice fx chipmunk deep bass bgm mp3 m4a mixer video audio studio",
+                            LocketI18n.sectionHeader(section) + " " + featTitle + " voice fx chipmunk deep bass bgm mp3 m4a mixer video quay video audio studio",
                             "",
                             () -> LocketPatchesSettings.isApplied(LocketPatchFeature.VIDEO_BGM_VOICE_FX)
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.VIDEO_BGM_VOICE_FX)
@@ -1963,6 +1964,16 @@ final class LocketPatchesDialog extends Dialog {
         return active;
     }
 
+    private int countAppliedFeatures() {
+        int applied = 0;
+        for (LocketPatchFeature f : LocketPatchFeature.values()) {
+            if (LocketPatchesSettings.isApplied(f)) {
+                applied++;
+            }
+        }
+        return applied;
+    }
+
     private void refreshSmartFilterStrip() {
         if (smartFilterHost == null) return;
         int total = 0;
@@ -1979,6 +1990,9 @@ final class LocketPatchesDialog extends Dialog {
             if (entry.featureId != null && recents.contains(entry.featureId)) recentsCount++;
         }
         smartFilterHost.removeAllViews();
+        if (refreshHeroRef != null) {
+            refreshHeroRef.run();
+        }
         smartFilterHost.addView(AuroraHubChrome.buildSmartFilterStrip(
                 hostActivity, theme.aurora, smartFilter, total, active, favsCount, recentsCount,
                 LocketI18n.isVietnamese(), fid -> {
@@ -2404,7 +2418,7 @@ final class LocketPatchesDialog extends Dialog {
                     public String getNonSensitiveFlagsSummary() {
                         return "paused=" + LocketPatchesSettings.isPaused()
                                 + ", active=" + countActiveFeatures()
-                                + "/" + LocketPatchesSettings.getAppliedPatchCount()
+                                + "/" + countAppliedFeatures()
                                 + ", logMode=" + LocketPatchesLogger.getMode().id
                                 + ", vfIcons=" + LocketPatchesSettings.isViewfinderIconsVisible();
                     }
@@ -2415,21 +2429,26 @@ final class LocketPatchesDialog extends Dialog {
                     }
                 });
 
-        View hero = AuroraHubChrome.buildHeroDashboard(
-                hostActivity,
-                brand,
-                theme.auroraConfig,
-                theme.aurora,
-                countActiveFeatures(),
-                LocketPatchesSettings.getAppliedPatchCount(),
-                LocketI18n.isVietnamese(),
-                () -> {
-                    dismiss();
-                    LocketPatchesEntry.show(hostActivity);
-                },
-                this::dismiss
-        );
-        wrap.addView(hero);
+        final FrameLayout heroHost = new FrameLayout(hostActivity);
+        refreshHeroRef = () -> {
+            heroHost.removeAllViews();
+            heroHost.addView(AuroraHubChrome.buildHeroDashboard(
+                    hostActivity,
+                    brand,
+                    theme.auroraConfig,
+                    theme.aurora,
+                    countActiveFeatures(),
+                    countAppliedFeatures(),
+                    LocketI18n.isVietnamese(),
+                    () -> {
+                        dismiss();
+                        LocketPatchesEntry.show(hostActivity);
+                    },
+                    this::dismiss
+            ));
+        };
+        refreshHeroRef.run();
+        wrap.addView(heroHost);
 
         headerPausedPill = ui.buildPill(
                 LocketI18n.tr("ĐANG TẠM DỪNG TẤT CẢ BẢN VÁ", "ALL PATCHES PAUSED"),

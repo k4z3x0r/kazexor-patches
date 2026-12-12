@@ -451,6 +451,20 @@ val mapsPipLiveUpdateGuardPatch = patch(
                     returnType = "Z",
                     staticBridge = "$RUNTIME_CLASS->interceptEnterPipParams(Landroid/app/Activity;Landroid/app/PictureInPictureParams;)Z",
                 ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/app/NotificationManager;",
+                    methodName = "notify",
+                    parameterTypes = listOf("I", "Landroid/app/Notification;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsLiveUpdateControl;->interceptNotify(Landroid/app/NotificationManager;ILandroid/app/Notification;)V",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/app/NotificationManager;",
+                    methodName = "notify",
+                    parameterTypes = listOf("Ljava/lang/String;", "I", "Landroid/app/Notification;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsLiveUpdateControl;->interceptNotifyTag(Landroid/app/NotificationManager;Ljava/lang/String;ILandroid/app/Notification;)V",
+                ),
             ),
         )
         markMapsPatched("pipPatched", "noLiveUpdatePatched")
@@ -470,6 +484,24 @@ val mapsNavAudioRoutingTtsProPatch = patch(
 
     execute {
         ensureMapsLifecycleHooked()
+        MapsPatchKernel.redirectVirtualCalls(
+            listOf(
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/media/MediaPlayer;",
+                    methodName = "setAudioStreamType",
+                    parameterTypes = listOf("I"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsAudioRouting;->setAudioStreamType(Landroid/media/MediaPlayer;I)V",
+                ),
+                VirtualCallRedirect(
+                    ownerClass = "Landroid/media/MediaPlayer;",
+                    methodName = "setAudioAttributes",
+                    parameterTypes = listOf("Landroid/media/AudioAttributes;"),
+                    returnType = "V",
+                    staticBridge = "Lapp/zaxor/extension/maps/MapsAudioRouting;->setAudioAttributes(Landroid/media/MediaPlayer;Landroid/media/AudioAttributes;)V",
+                ),
+            ),
+        )
         markMapsPatched("navAudioRoutingPatched", "ttsEnhancePatched")
     }
 }

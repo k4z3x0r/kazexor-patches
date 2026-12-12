@@ -117,10 +117,7 @@ public final class NetflixSettingsDialog {
     }
 
     static boolean isViUi() {
-        String l = NetflixSettings.getLanguage();
-        if (NetflixI18n.LANG_VI.equals(l)) return true;
-        if (NetflixI18n.LANG_EN.equals(l)) return false;
-        return Locale.getDefault().getLanguage().startsWith("vi");
+        return NetflixI18n.isVietnamese();
     }
 
     public static void show(final Activity activity, final Runnable onDismissCallback) {
@@ -266,14 +263,19 @@ public final class NetflixSettingsDialog {
                     });
 
             // 1. Living Aurora Hero Control Dashboard (unified Bento Dock: Theme, Language, Support)
-            View hero = AuroraHubChrome.buildHeroDashboard(
-                    activity, brand, cfg, p,
-                    NetflixSettings.getActiveFeatureCount(),
-                    NetflixSettings.getAppliedCount(),
-                    isViUi(),
-                    () -> renderAllRef[0].run(),
-                    dialog::dismiss);
-            root.addView(hero);
+            final android.widget.FrameLayout heroHost = new android.widget.FrameLayout(ctx);
+            final Runnable rebuildHero = () -> {
+                heroHost.removeAllViews();
+                heroHost.addView(AuroraHubChrome.buildHeroDashboard(
+                        activity, brand, cfg, p,
+                        NetflixSettings.getActiveFeatureCount(),
+                        NetflixSettings.getAppliedCount(),
+                        isViUi(),
+                        () -> renderAllRef[0].run(),
+                        dialog::dismiss));
+            };
+            rebuildHero.run();
+            root.addView(heroHost);
 
             // 2. Pinned Frosted Aurora Search Row (full width; unified Language tile lives in Hero Dock)
             LinearLayout searchRow = new LinearLayout(ctx);
@@ -289,6 +291,7 @@ public final class NetflixSettingsDialog {
             final android.widget.FrameLayout chipStripHost = new android.widget.FrameLayout(ctx);
 
             final Runnable[] rebuildListRef = new Runnable[1];
+            final Runnable[] rebuildListOnlyRef = new Runnable[1];
             final Runnable[] rebuildChipsRef = new Runnable[1];
 
             final String effUiLang = app.zaxor.aurora.AuroraI18n.resolveForAurora(ctx, NetflixI18n.isVietnamese());
@@ -299,7 +302,7 @@ public final class NetflixSettingsDialog {
                         @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                         @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                             queryRef[0] = s == null ? "" : s.toString();
-                            if (rebuildListRef[0] != null) rebuildListRef[0].run();
+                            if (rebuildListOnlyRef[0] != null) rebuildListOnlyRef[0].run();
                         }
                         @Override public void afterTextChanged(Editable s) {}
                     });
@@ -351,7 +354,7 @@ public final class NetflixSettingsDialog {
                         if (!key.equals(activeFilterRef[0])) {
                             activeFilterRef[0] = key;
                             rebuildChipsRef[0].run();
-                            rebuildListRef[0].run();
+                            if (rebuildListOnlyRef[0] != null) rebuildListOnlyRef[0].run();
                         }
                     });
                     LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
@@ -363,10 +366,15 @@ public final class NetflixSettingsDialog {
                 chipStripHost.addView(hsv);
             };
 
-            rebuildListRef[0] = () -> buildBody(activity, p, listContainer, queryRef[0], activeFilterRef, rebuildListRef[0]);
+            final Runnable rebuildListOnly = () -> buildBody(activity, p, listContainer, queryRef[0], activeFilterRef, rebuildListRef[0]);
+            rebuildListOnlyRef[0] = rebuildListOnly;
+            rebuildListRef[0] = () -> {
+                rebuildHero.run();
+                rebuildListOnly.run();
+            };
 
             rebuildChipsRef[0].run();
-            rebuildListRef[0].run();
+            rebuildListOnly.run();
             hostFrame.addView(root, new android.widget.FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         };
@@ -2081,7 +2089,7 @@ public final class NetflixSettingsDialog {
         if (NetflixSettings.isApplied(NetflixPatchFeature.PER_DEVICE_AUDIO_PROFILES)) {
             Button profBtn = makeChipButton(activity, NetflixI18n.t("Hồ sơ Âm thanh", "Device Audio"));
             if (!first) {
-                ((LinearLayout.LayoutParams) profBtn.getLayoutParams()).leftMargin = dp(activity, 8);
+                ((LinearLayout.LayoutParams) profBtn.getLayoutParams()).setMarginStart(dp(activity, 8));
             }
             first = false;
             profBtn.setOnClickListener(new View.OnClickListener() {
@@ -2097,7 +2105,7 @@ public final class NetflixSettingsDialog {
             Button notesBtn = makeChipButton(activity, NetflixI18n.t("Sổ tay phim", "Watchlist Notes")
                     + " (" + NetflixWatchlistNotes.list().size() + ")");
             if (!first) {
-                ((LinearLayout.LayoutParams) notesBtn.getLayoutParams()).leftMargin = dp(activity, 8);
+                ((LinearLayout.LayoutParams) notesBtn.getLayoutParams()).setMarginStart(dp(activity, 8));
             }
             first = false;
             notesBtn.setOnClickListener(new View.OnClickListener() {
@@ -2110,7 +2118,7 @@ public final class NetflixSettingsDialog {
 
             Button tcNotesBtn = makeChipButton(activity, NetflixI18n.t("Ghi chú Timecode", "Timecode Notes")
                     + " (" + NetflixWaveVController.loadWatchNotes().size() + ")");
-            ((LinearLayout.LayoutParams) tcNotesBtn.getLayoutParams()).leftMargin = dp(activity, 8);
+            ((LinearLayout.LayoutParams) tcNotesBtn.getLayoutParams()).setMarginStart(dp(activity, 8));
             tcNotesBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -2124,7 +2132,7 @@ public final class NetflixSettingsDialog {
             Button studyBtn = makeChipButton(activity, NetflixI18n.t("Kho câu thoại Anki", "Quote Study Lab")
                     + " (" + NetflixQuoteStudyLab.loadAll(activity).size() + ")");
             if (!first) {
-                ((LinearLayout.LayoutParams) studyBtn.getLayoutParams()).leftMargin = dp(activity, 8);
+                ((LinearLayout.LayoutParams) studyBtn.getLayoutParams()).setMarginStart(dp(activity, 8));
             }
             first = false;
             studyBtn.setOnClickListener(new View.OnClickListener() {
@@ -2137,7 +2145,7 @@ public final class NetflixSettingsDialog {
 
             Button showProfBtn = makeChipButton(activity, NetflixI18n.t("Cấu hình từng phim", "Per-Title Memory")
                     + " (" + NetflixPerTitleMemory.loadAll(activity).size() + ")");
-            ((LinearLayout.LayoutParams) showProfBtn.getLayoutParams()).leftMargin = dp(activity, 8);
+            ((LinearLayout.LayoutParams) showProfBtn.getLayoutParams()).setMarginStart(dp(activity, 8));
             showProfBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -2150,7 +2158,7 @@ public final class NetflixSettingsDialog {
         if (NetflixSettings.isApplied(NetflixPatchFeature.UNLOCK_CATALOG_LANGUAGES)) {
             Button profLang = makeChipButton(activity, NetflixI18n.t("Ngôn ngữ Profile", "Profile Languages"));
             if (!first) {
-                ((LinearLayout.LayoutParams) profLang.getLayoutParams()).leftMargin = dp(activity, 8);
+                ((LinearLayout.LayoutParams) profLang.getLayoutParams()).setMarginStart(dp(activity, 8));
             }
             profLang.setOnClickListener(new View.OnClickListener() {
                 @Override

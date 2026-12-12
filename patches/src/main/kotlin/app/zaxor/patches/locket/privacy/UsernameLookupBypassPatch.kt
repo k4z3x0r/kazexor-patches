@@ -26,7 +26,7 @@ import app.zaxor.patches.locket.shared.LOCKET_USERNAME_LOOKUP_CLASS
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.indexAfterSuperCall
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.mainApplicationOnCreateFingerprint
+import app.zaxor.patches.locket.shared.resolveMainApplicationOnCreateMethod
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -192,7 +192,7 @@ internal val usernameLookupBypassPatch = patch {
         )
         val resultJavaName = CallableContextInspector.resolveCallableResultJavaClassName()
 
-        val appOnCreate = mainApplicationOnCreateFingerprint.method
+        val appOnCreate = resolveMainApplicationOnCreateMethod()
         appOnCreate.addInstructions(
             appOnCreate.indexAfterSuperCall("onCreate"),
             """

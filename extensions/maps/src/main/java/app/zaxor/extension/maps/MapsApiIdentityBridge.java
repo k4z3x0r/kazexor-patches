@@ -79,8 +79,10 @@ public final class MapsApiIdentityBridge {
 
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
     private static volatile byte[][] selfCertDerList = new byte[0][];
-    private static volatile Object grpcPkgKey;
-    private static volatile Object grpcCertKey;
+    private static final java.util.Set<Object> GRPC_PKG_KEYS =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Object, Boolean>());
+    private static final java.util.Set<Object> GRPC_CERT_KEYS =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Object, Boolean>());
     private static volatile String runtimePackageName;
 
     private static final Map<MessageDigest, Integer> DIGEST_STATES =
@@ -198,8 +200,8 @@ public final class MapsApiIdentityBridge {
     }
 
     public static void registerGrpcKeys(Object pkgKey, Object certKey) {
-        if (pkgKey != null) grpcPkgKey = pkgKey;
-        if (certKey != null) grpcCertKey = certKey;
+        if (pkgKey != null) GRPC_PKG_KEYS.add(pkgKey);
+        if (certKey != null) GRPC_CERT_KEYS.add(certKey);
         ZaxorMapsPrefs.recordHit("api_identity.grpc_keys_reg");
     }
 
@@ -219,11 +221,11 @@ public final class MapsApiIdentityBridge {
      */
     public static String normalizeGenericHeaderString(Object key, String value) {
         if (key == null) return value;
-        if (key == grpcPkgKey) {
+        if (GRPC_PKG_KEYS.contains(key)) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_pkg");
             return OFFICIAL_PACKAGE;
         }
-        if (key == grpcCertKey) {
+        if (GRPC_CERT_KEYS.contains(key)) {
             ZaxorMapsPrefs.recordHit("api_identity.grpc_cert");
             return formatCertHeaderLike(value);
         }

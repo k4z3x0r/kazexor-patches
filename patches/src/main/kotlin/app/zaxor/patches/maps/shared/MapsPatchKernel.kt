@@ -1011,7 +1011,7 @@ internal object MapsPatchKernel {
     }
 
     private fun instrumentHttpHeaderWriters(): Int {
-        val grpcKeyType = resolveGrpcMetadataKeyType()
+        val grpcKeyTypes = resolveGrpcMetadataKeyTypes()
         val candidateTypes = mutableListOf<Pair<String, Boolean>>()
         classDefForEach { cls ->
             if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
@@ -1020,7 +1020,7 @@ internal object MapsPatchKernel {
             val hit = cls.methods.any { m ->
                 m.implementation?.instructions?.any { insn ->
                     isHeaderWriterInvoke(insn, hasAndroidHeaderConst) ||
-                        isGrpcMetadataPutInvoke(insn, grpcKeyType)
+                        isGrpcMetadataPutInvoke(insn, grpcKeyTypes)
                 } == true
             }
             if (hit) candidateTypes += (cls.type to hasAndroidHeaderConst)
@@ -1035,7 +1035,7 @@ internal object MapsPatchKernel {
                     val insn = insns[i]
                     val isStrHeader = isHeaderWriterInvoke(insn, hasAndroidHeaderConst)
                     val isGenericHeader = !isStrHeader && (
-                        isGrpcMetadataPutInvoke(insn, grpcKeyType) ||
+                        isGrpcMetadataPutInvoke(insn, grpcKeyTypes) ||
                             (hasAndroidHeaderConst && isGenericHeaderWriterInvoke(insn))
                         )
                     if (!isStrHeader && !isGenericHeader) continue
@@ -1097,7 +1097,8 @@ internal object MapsPatchKernel {
         if (isStrHeader) {
             return "$API_IDENTITY_BRIDGE_CLASS->normalizeHeaderValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
         }
-        if (isDefinitelyStringAt(insns, callIdx, valReg) || isKnownStringHeaderKey(insns, callIdx, keyReg)) {
+        val secondParamIsString = insns[callIdx].mapsMethodRef()?.parameterTypes?.getOrNull(1)?.toString() == "Ljava/lang/String;"
+        if (secondParamIsString || isDefinitelyStringAt(insns, callIdx, valReg) || isKnownStringHeaderKey(insns, callIdx, keyReg)) {
             return "$API_IDENTITY_BRIDGE_CLASS->normalizeGenericHeaderString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;"
         }
         if (isRegisterSafeToWidenAfter(insns, callIdx, valReg)) {
@@ -1107,51 +1108,55 @@ internal object MapsPatchKernel {
     }
 
     /**
-     * Structurally locates the R8-obfuscated gRPC {@code Metadata$Key} descriptor type from the
-     * {@code <clinit>} that declares {@code X-Android-Package}, {@code X-Android-Cert}, and
-     * {@code X-Goog-Api-Key} (zero hardcoded obfuscated class names).
+     * Structurally locates all R8-obfuscated gRPC/Cronet header-key descriptor types (e.g.,
+     * {@code Metadata$Key} and secondary typed header-key holders) from every {@code <clinit>}
+     * declaring both {@code X-Android-Package} and {@code X-Android-Cert} (zero hardcoded names).
      */
-    private fun resolveGrpcMetadataKeyType(): String? {
-        var found: String? = null
-        var keyOwnerType: String? = null
-        var pkgField: FieldReference? = null
-        var certField: FieldReference? = null
+    private fun resolveGrpcMetadataKeyTypes(): Set<String> {
+        val foundTypes = linkedSetOf<String>()
+        val registrations = mutableListOf<Triple<String, FieldReference, FieldReference>>()
 
         classDefForEach { cls ->
-            if (found != null || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
             val clinit = cls.methods.firstOrNull { it.name == "<clinit>" } ?: return@classDefForEach
             val insns = clinit.implementation?.instructions?.toList() ?: return@classDefForEach
             val strs = insns.mapNotNull { it.mapsStringRef() }.toSet()
-            if ("X-Android-Package" in strs && "X-Android-Cert" in strs && "X-Goog-Api-Key" in strs) {
+            if ("X-Android-Package" in strs && "X-Android-Cert" in strs) {
+                var pkgField: FieldReference? = null
+                var certField: FieldReference? = null
                 for (i in insns.indices) {
                     val s = insns[i].mapsStringRef()
                     if (s == "X-Android-Package") {
                         for (j in i + 1 until minOf(insns.size, i + 6)) {
                             if (insns[j].opcode == Opcode.SPUT_OBJECT) {
-                                pkgField = insns[j].mapsFieldRef()
-                                found = pkgField?.type
+                                val cand = insns[j].mapsFieldRef()
+                                if (cand != null && cand.type != "Ljava/lang/String;") {
+                                    pkgField = cand
+                                }
                                 break
                             }
                         }
                     } else if (s == "X-Android-Cert") {
                         for (j in i + 1 until minOf(insns.size, i + 6)) {
                             if (insns[j].opcode == Opcode.SPUT_OBJECT) {
-                                certField = insns[j].mapsFieldRef()
+                                val cand = insns[j].mapsFieldRef()
+                                if (cand != null && cand.type != "Ljava/lang/String;") {
+                                    certField = cand
+                                }
                                 break
                             }
                         }
                     }
                 }
                 if (pkgField != null && certField != null) {
-                    keyOwnerType = cls.type
+                    foundTypes += pkgField.type
+                    foundTypes += certField.type
+                    registrations += Triple(cls.type, pkgField, certField)
                 }
             }
         }
 
-        val owner = keyOwnerType
-        val pf = pkgField
-        val cf = certField
-        if (owner != null && pf != null && cf != null) {
+        for ((owner, pf, cf) in registrations) {
             val mutCls = mutableClassDefBy(owner)
             val clinit = mutCls.methods.firstOrNull { it.name == "<clinit>" }
             val impl = clinit?.implementation
@@ -1169,18 +1174,20 @@ internal object MapsPatchKernel {
                 }
             }
         }
-        return found
+        return foundTypes
     }
 
-    private fun isGrpcMetadataPutInvoke(insn: Instruction, grpcKeyType: String?): Boolean {
+    private fun isGrpcMetadataPutInvoke(insn: Instruction, grpcKeyTypes: Set<String>): Boolean {
         val op = insn.opcode
         if (op != Opcode.INVOKE_VIRTUAL && op != Opcode.INVOKE_VIRTUAL_RANGE) return false
         val ref = insn.mapsMethodRef() ?: return false
-        if (ref.parameterTypes.size != 2 || ref.parameterTypes[1].toString() != "Ljava/lang/Object;") {
+        if (ref.parameterTypes.size != 2) return false
+        val p1 = ref.parameterTypes[1].toString()
+        if (p1 != "Ljava/lang/Object;" && p1 != "Ljava/lang/String;") {
             return false
         }
         val p0 = ref.parameterTypes[0].toString()
-        if (grpcKeyType != null && p0 == grpcKeyType && ref.returnType == "V") return true
+        if (p0 in grpcKeyTypes && ref.returnType == "V") return true
         return ref.definingClass == "Lio/grpc/Metadata;" && p0.contains("Metadata")
     }
 

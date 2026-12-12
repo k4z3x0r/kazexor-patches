@@ -110,6 +110,8 @@ public final class NetflixRuntime {
     private static volatile long allowExitUntilElapsedMs;
     private static final Set<String> REGISTERED_BROWSE_ACTIVITIES =
             Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+    private static final Set<Window> OWNED_KEEP_SCREEN_ON_WINDOWS =
+            Collections.newSetFromMap(new java.util.WeakHashMap<Window, Boolean>());
     private static final ConcurrentHashMap<Class<?>, Method> SUPPORT_FM_METHOD_CACHE = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<Class<?>, Method> BACK_DISPATCHER_METHOD_CACHE = new ConcurrentHashMap<>();
     private static volatile String activeProfileGuid;
@@ -674,7 +676,22 @@ public final class NetflixRuntime {
         if (ref != null && ref.get() == activity) {
             activePlayerRef = null;
         }
+        if (activity != null) {
+            try {
+                Window w = activity.getWindow();
+                if (w != null) {
+                    synchronized (OWNED_KEEP_SCREEN_ON_WINDOWS) {
+                        OWNED_KEEP_SCREEN_ON_WINDOWS.remove(w);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
         releaseAudioVolumeBoost();
+    }
+
+    static boolean shouldClearKeepScreenOn(boolean featureActive, boolean ownedByZaxor) {
+        return !featureActive && ownedByZaxor;
     }
 
     public static void applyPlayerKeepScreenAwake(Activity activity) {
@@ -683,10 +700,25 @@ public final class NetflixRuntime {
         }
         try {
             Window w = activity.getWindow();
-            if (w != null) {
-                if (NetflixSettings.isActive(NetflixPatchFeature.KEEP_SCREEN_AWAKE)) {
+            if (w == null) {
+                return;
+            }
+            boolean want = NetflixSettings.isActive(NetflixPatchFeature.KEEP_SCREEN_AWAKE);
+            if (want) {
+                WindowManager.LayoutParams lp = w.getAttributes();
+                int flags = lp != null ? lp.flags : 0;
+                if ((flags & WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) == 0) {
+                    synchronized (OWNED_KEEP_SCREEN_ON_WINDOWS) {
+                        OWNED_KEEP_SCREEN_ON_WINDOWS.add(w);
+                    }
                     w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-                } else {
+                }
+            } else {
+                boolean owned;
+                synchronized (OWNED_KEEP_SCREEN_ON_WINDOWS) {
+                    owned = OWNED_KEEP_SCREEN_ON_WINDOWS.remove(w);
+                }
+                if (shouldClearKeepScreenOn(false, owned)) {
                     w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
