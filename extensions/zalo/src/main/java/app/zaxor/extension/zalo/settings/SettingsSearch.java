@@ -108,6 +108,15 @@ public final class SettingsSearch {
      * Favorites / Recents) directly above {@code list}'s {@link ScrollView} inside {@link ZaloUi#page}.
      */
     public static void attach(Dialog page, LinearLayout list, Context context, boolean darkMode, boolean vietnamese) {
+        attach(page, list, context, darkMode, vietnamese, null);
+    }
+
+    /**
+     * Overload accepting an optional {@code onMetricsChanged} callback fired whenever switch toggles
+     * or favorites/recents change so the Aurora Hero dashboard stays live-synced with the filter strip.
+     */
+    public static void attach(Dialog page, LinearLayout list, Context context, boolean darkMode, boolean vietnamese,
+            Runnable onMetricsChanged) {
         if (page == null || list == null || context == null) return;
         if (!(list.getParent() instanceof ScrollView)) return;
         ScrollView scroll = (ScrollView) list.getParent();
@@ -222,6 +231,7 @@ public final class SettingsSearch {
                 });
             chipHost.addView(strip);
             applyFilter(context, list, prelude, sections, emptyView, currentQuery[0], selectedFilter[0]);
+            if (onMetricsChanged != null) onMetricsChanged.run();
         };
 
         refreshRef[0].run();
@@ -500,6 +510,15 @@ public final class SettingsSearch {
 
     private static boolean isNaturallyHidden(View view) {
         return view.getVisibility() == View.GONE && !Boolean.TRUE.equals(view.getTag(SEARCH_HIDDEN_KEY));
+    }
+
+    /**
+     * True iff {@code view} is visible OR only temporarily hidden by an active search/smart-filter query
+     * (i.e. NOT a naturally-hidden {@code View.GONE} sub-container of an inactive parent toggle).
+     */
+    public static boolean isNaturallyVisible(View view) {
+        if (view == null) return false;
+        return view.getVisibility() == View.VISIBLE || Boolean.TRUE.equals(view.getTag(SEARCH_HIDDEN_KEY));
     }
 
     private static void hideForSearch(View view) {

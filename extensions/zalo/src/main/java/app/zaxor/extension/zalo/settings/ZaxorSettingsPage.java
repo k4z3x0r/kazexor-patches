@@ -2826,6 +2826,7 @@ public final class ZaxorSettingsPage {
             addBugLogRows(list, context, prefs, features, features2, darkMode, vietnamese);
         }
         ZaloUi.trimGroupDividers(list);
+        final Runnable[] refreshHeroRef = new Runnable[1];
         try {
             int appliedCount = Long.bitCount(features) + Long.bitCount(features2) + Long.bitCount(features3);
             int activeCount = countActiveSwitches(list);
@@ -2834,8 +2835,7 @@ public final class ZaxorSettingsPage {
                 AuroraConfig auroraCfg = AuroraConfig.load(context);
                 AuroraTokens.BrandSpec brand = ZaloUi.brandSpec(context);
                 AuroraTokens.AuroraPalette pal = ZaloUi.auroraPalette(context, darkMode);
-                final int finalActiveCount = activeCount;
-                final int finalAppliedCount = Math.max(appliedCount, activeCount);
+                final int baseAppliedCount = appliedCount;
                 final long finalF1 = features;
                 final long finalF2 = features2;
                 final long finalF3 = features3;
@@ -2915,8 +2915,10 @@ public final class ZaxorSettingsPage {
                         public String getNonSensitiveFlagsSummary() {
                             String bugLogMode = !ZaxorLog.isAvailable() ? "unpatched"
                                 : (ZaxorLog.isOff() ? "off" : (ZaxorLog.isDetailed() ? "detailed" : "standard"));
+                            int liveActive = countActiveSwitches(list);
+                            int liveApplied = Math.max(baseAppliedCount, liveActive);
                             return "paused=" + ZaxorPrefs.isMasterPaused(appCtx)
-                                + ", active=" + finalActiveCount + "/" + finalAppliedCount
+                                + ", active=" + liveActive + "/" + liveApplied
                                 + ", masks=0x" + Long.toHexString(finalF1)
                                 + "/0x" + Long.toHexString(finalF2)
                                 + "/0x" + Long.toHexString(finalF3)
@@ -2933,9 +2935,16 @@ public final class ZaxorSettingsPage {
                     page.dismiss();
                     show(context, darkMode, state, restartSnapshot, navigationTabsChanged, liquidGlassChanged, restartPrompted);
                 };
-                View hero = AuroraHubChrome.buildHeroDashboard(hostAct, brand, auroraCfg, pal,
-                    activeCount, finalAppliedCount, vietnamese, reopenHub, null);
-                auroraHeroSlot.addView(hero);
+                final android.widget.FrameLayout heroHost = new android.widget.FrameLayout(context);
+                refreshHeroRef[0] = () -> {
+                    int liveActive = countActiveSwitches(list);
+                    int liveApplied = Math.max(baseAppliedCount, liveActive);
+                    heroHost.removeAllViews();
+                    heroHost.addView(AuroraHubChrome.buildHeroDashboard(hostAct, brand, auroraCfg, pal,
+                        liveActive, liveApplied, vietnamese, reopenHub, null));
+                };
+                refreshHeroRef[0].run();
+                auroraHeroSlot.addView(heroHost);
                 View studiosDeck = ZaloCommandStudiosDeck.build(
                     hostAct, pal, darkMode, vietnamese, finalF1, finalF2, finalF3, reopenHub);
                 auroraHeroSlot.addView(studiosDeck);
@@ -2946,7 +2955,7 @@ public final class ZaxorSettingsPage {
             ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "aurora hero attach failed", failure);
         }
         try {
-            SettingsSearch.attach(page, list, context, darkMode, vietnamese);
+            SettingsSearch.attach(page, list, context, darkMode, vietnamese, refreshHeroRef[0]);
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "settings search attach failed", failure);
         }
@@ -2954,8 +2963,8 @@ public final class ZaxorSettingsPage {
         page.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
     }
 
-    private static int countActiveSwitches(View root) {
-        if (root == null || root.getVisibility() != View.VISIBLE) return 0;
+    static int countActiveSwitches(View root) {
+        if (!SettingsSearch.isNaturallyVisible(root)) return 0;
         if (root instanceof CompoundButton) return ((CompoundButton) root).isChecked() ? 1 : 0;
         if (!(root instanceof ViewGroup)) return 0;
         ViewGroup vg = (ViewGroup) root;
