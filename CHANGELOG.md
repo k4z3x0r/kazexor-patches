@@ -1,3 +1,9 @@
+## [1.119.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.1...v1.119.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **locket:** exploit android_v2_camera_config (FHD_16_9 photo, QUALITY mode, HD video 6Mbps, native shutter_sound OFF) ([ca327a1](https://github.com/k4z3x0r/kazexor-patches/commit/ca327a130f92735fe99a9f29984901e4d5509b25))
+
 ## [1.118.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0...v1.118.1) (2026-12-12)
 
 ### 🐛 Bug Fixes
