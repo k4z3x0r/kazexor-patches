@@ -248,4 +248,34 @@ public class MapsNewProFeaturesTest {
         assertFalse(MapsX0RRuntime.needsHighRefreshApply(2, 120.0f, 2, 120.0f));
         assertFalse(MapsX0RRuntime.needsHighRefreshApply(0, 0f, 0, 120.0f));
     }
+
+    @Test
+    public void mapsI18nObeysAuroraHeroLanguagePickerWithoutVietnameseLeak() {
+        java.util.Locale prevLocale = java.util.Locale.getDefault();
+        try {
+            java.util.Locale.setDefault(new java.util.Locale("vi", "VN"));
+            // Simulate first launch setting legacy ui_language="auto", then user picking Arabic in Aurora Hero picker.
+            MapsI18n.setLanguageMode(ctx, MapsI18n.LANG_AUTO);
+            app.zaxor.aurora.AuroraConfig.setLanguageMode(ctx, "ar");
+
+            assertEquals("ar", MapsI18n.getLanguageMode(ctx));
+            assertFalse("Explicit Arabic in AuroraConfig must not leak Vietnamese", MapsI18n.isVietnamese(ctx));
+            assertEquals("Maps X0R Control Hub", MapsI18n.t(ctx, "Trung tâm điều khiển Maps X0R", "Maps X0R Control Hub"));
+
+            app.zaxor.aurora.AuroraConfig.setLanguageMode(ctx, "ja");
+            assertFalse("Explicit Japanese must not leak Vietnamese", MapsI18n.isVietnamese(ctx));
+            assertEquals("Search", MapsI18n.t(ctx, "Tìm kiếm", "Search"));
+
+            app.zaxor.aurora.AuroraConfig.setLanguageMode(ctx, "tr");
+            assertFalse(MapsI18n.isVietnamese(ctx));
+            assertTrue(MapsI18n.isTurkish(ctx));
+
+            app.zaxor.aurora.AuroraConfig.setLanguageMode(ctx, "vi");
+            assertTrue(MapsI18n.isVietnamese(ctx));
+            assertEquals("Tìm kiếm", MapsI18n.t(ctx, "Tìm kiếm", "Search"));
+        } finally {
+            MapsI18n.setLanguageMode(ctx, MapsI18n.LANG_AUTO);
+            java.util.Locale.setDefault(prevLocale);
+        }
+    }
 }

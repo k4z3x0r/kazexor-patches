@@ -57,7 +57,7 @@ public final class MapsX0RSettingsActivity extends Activity {
     }
 
     private boolean isViUi() {
-        return "vi".equalsIgnoreCase(MapsI18n.t(this, "vi", "en"));
+        return MapsI18n.isVietnamese(this);
     }
 
     private AuroraTokens.BrandSpec mapsBrandSpec() {
@@ -173,9 +173,16 @@ public final class MapsX0RSettingsActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ZaxorMapsPrefs.refresh(this);
-        String activeLang = AuroraConfig.hasLanguageModeStored(this)
-                ? AuroraConfig.getLanguageMode(this)
-                : MapsI18n.getLanguageMode(this);
+        String activeLang;
+        if (AuroraConfig.hasLanguageModeStored(this)) {
+            activeLang = AuroraConfig.getLanguageMode(this);
+            MapsI18n.setLanguageMode(this, activeLang);
+        } else {
+            activeLang = MapsI18n.getLanguageMode(this);
+            if (!MapsI18n.LANG_AUTO.equals(activeLang)) {
+                AuroraConfig.setLanguageMode(this, activeLang);
+            }
+        }
         AuroraI18n.syncActiveLanguageMode(activeLang);
 
         boolean systemNight = (getResources().getConfiguration().uiMode
@@ -213,12 +220,12 @@ public final class MapsX0RSettingsActivity extends Activity {
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
 
         View themeBtn = AuroraComponents.makeIconButton(this, aurora, AuroraGraphics.Icon.PALETTE,
-                aurora.accentInk, "Theme Studio",
+                aurora.accentInk, t("Giao diện Aurora", "Theme Studio"),
                 v -> AuroraThemeStudioDialog.show(this, brand, isViUi(), this::recreate));
         header.addView(themeBtn, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         View closeBtn = AuroraComponents.makeIconButton(this, aurora, AuroraGraphics.Icon.CLOSE,
-                aurora.textSecondary, "Close", v -> finish());
+                aurora.textSecondary, t("Đóng", "Close"), v -> finish());
         header.addView(closeBtn, new LinearLayout.LayoutParams(dp(42), dp(42)));
         root.addView(header);
 

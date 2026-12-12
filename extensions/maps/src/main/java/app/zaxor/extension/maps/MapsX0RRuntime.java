@@ -525,7 +525,10 @@ public final class MapsX0RRuntime {
             labels.add(ZaxorMapsPrefs.isMasterPaused()
                     ? (vi ? "Tiếp tục Maps X0R (Bỏ Master Pause)" : "Resume Maps X0R (Exit Master Pause)")
                     : (vi ? "Tạm dừng toàn bộ (Master Pause)" : "Master Pause (Stock Behavior)"));
-            actions.add(() -> ZaxorMapsPrefs.setMasterPaused(activity, !ZaxorMapsPrefs.isMasterPaused()));
+            actions.add(() -> {
+                ZaxorMapsPrefs.setMasterPaused(activity, !ZaxorMapsPrefs.isMasterPaused());
+                syncActivityRuntimeOnStateChange(activity);
+            });
 
             android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(activity)
                     .setTitle(vi ? "Bảng Điều Khiển Nhanh Maps X0R" : "Maps X0R Quick Cockpit Sheet")
@@ -537,6 +540,25 @@ public final class MapsX0RRuntime {
             MapsWindowSecurity.secureDialog(activity, dlg);
             dlg.show();
             ZaxorMapsPrefs.recordHit("cockpit.quick_sheet");
+        } catch (Throwable ignored) {}
+    }
+
+    /** Immediately synchronizes active window/HUD/theme controllers after a live in-place state toggle (e.g. Quick Sheet Master Pause). */
+    static void syncActivityRuntimeOnStateChange(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        try {
+            ZaxorMapsPrefs.refresh(activity);
+            MapsPrivacyShield.onResume(activity);
+            if (activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+            MapsMapUiTweaks.applyToActivity(activity);
+            applyHighRefreshRate(activity);
+            MapsKeepAwake.apply(activity);
+            MapsDisplayControl.onResume(activity);
+            MapsScreenComfort.apply(activity);
+            MapsLiveHud.onResume(activity);
+            MapsWaveVController.onActivityResume(activity);
+            MapsThemeAndShapeEngine.apply(activity);
+            attachFloatingPill(activity);
         } catch (Throwable ignored) {}
     }
 
@@ -598,6 +620,9 @@ public final class MapsX0RRuntime {
                 MapsAppLock.onPause(activity);
                 MapsPrivacyShield.onPause(activity);
                 if (activity instanceof MapsX0RSettingsActivity || activity instanceof MapsOledPowerSaverActivity) return;
+                Window w = activity.getWindow();
+                if (w != null) cancelPendingRefreshReassert(w);
+                MapsKeepAwake.cancelPending(activity);
                 MapsScreenComfort.onPause(activity);
                 MapsLiveHud.onPause(activity);
                 MapsGpxRecorder.onActivityPause(activity);
@@ -628,6 +653,14 @@ public final class MapsX0RRuntime {
         @Override
         public void onActivityDestroyed(Activity activity) {
             try {
+                if (activity != null) {
+                    Window w = activity.getWindow();
+                    if (w != null) {
+                        cancelPendingRefreshReassert(w);
+                        OWNED_HIGH_REFRESH_WINDOWS.remove(w);
+                    }
+                    MapsKeepAwake.cancelPending(activity);
+                }
                 MapsAppLock.onActivityDestroyed(activity);
                 MapsWaveVController.onActivityDestroyed(activity);
             } catch (Throwable ignored) {}
