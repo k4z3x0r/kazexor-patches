@@ -263,10 +263,11 @@ public final class SettingsSearch {
             content.addView(star, insertIdx, slp);
 
             // Track recents + live chip count refresh on content & switch touches (without consuming events).
+            // Double-post so refresh runs strictly AFTER View.onTouchEvent(ACTION_UP)'s queued mPerformClick toggles the Switch.
             View.OnTouchListener recentTracker = (v, ev) -> {
                 if (ev.getActionMasked() == android.view.MotionEvent.ACTION_UP) {
                     AuroraConfig.recordRecent(ctx, fid);
-                    if (onStarToggled != null) v.post(onStarToggled);
+                    if (onStarToggled != null) v.post(() -> v.post(onStarToggled));
                 }
                 return false;
             };

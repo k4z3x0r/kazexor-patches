@@ -2955,7 +2955,7 @@ public final class ZaxorSettingsPage {
     }
 
     private static int countActiveSwitches(View root) {
-        if (root == null) return 0;
+        if (root == null || root.getVisibility() != View.VISIBLE) return 0;
         if (root instanceof CompoundButton) return ((CompoundButton) root).isChecked() ? 1 : 0;
         if (!(root instanceof ViewGroup)) return 0;
         ViewGroup vg = (ViewGroup) root;
