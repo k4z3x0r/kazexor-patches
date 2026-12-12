@@ -44,6 +44,7 @@ public final class LocketPatchesSettings {
     static final String KEY_LANGUAGE = "lp_language";
     static final String KEY_CUSTOM_CAPTIONS_SPEC = "lp_custom_captions_spec";
     static final String KEY_VIEWFINDER_ICONS_VISIBLE = "lp_viewfinder_icons_visible";
+    static final String KEY_FLOATING_HUB_PILL = "lp_floating_hub_pill";
     static final String KEY_LAST_CUSTOM_TIMER_SEC = "lp_last_custom_timer_sec";
 
     private static final EnumSet<LocketPatchFeature> APPLIED =
@@ -332,6 +333,17 @@ public final class LocketPatchesSettings {
     public static void setViewfinderIconsVisible(Context context, boolean visible) {
         setBoolean(context, KEY_VIEWFINDER_ICONS_VISIBLE, visible);
         LocketGridDrawable.refreshAll();
+    }
+
+    /** Controls whether the draggable X0R hub pill floats on all screens (OFF by default for clean screenshots). */
+    public static boolean isFloatingHubPillVisible() {
+        SharedPreferences prefs = preferences();
+        return prefs != null && prefs.getBoolean(KEY_FLOATING_HUB_PILL, false);
+    }
+
+    public static void setFloatingHubPillVisible(Context context, boolean visible) {
+        setBoolean(context, KEY_FLOATING_HUB_PILL, visible);
+        LocketPatchesEntry.refreshFloatingHubPill(context);
     }
 
     public static Context getAppContext() {
