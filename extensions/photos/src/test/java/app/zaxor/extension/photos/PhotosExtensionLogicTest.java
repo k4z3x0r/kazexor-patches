@@ -622,6 +622,15 @@ public class PhotosExtensionLogicTest {
         putU16LE(buf, off + 2, type);
         putU32LE(buf, off + 4, count);
         putU32LE(buf, off + 8, valOrOff);
+        assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
+    }
+
+    @Test
+    public void testViewerQuickStudioVisibleForSwipeGesturesAlone() {
+        PhotosSettings.resetForTesting(new InMemoryPrefs());
+        assertFalse(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
+        PhotosSettings.markApplied(PhotosPatchFeature.VIEWER_SWIPE_GESTURES.id);
+        assertTrue(PhotosSettingsDialog.isQuickStudioVisible("viewer"));
     }
 
     private static void putAscii(byte[] buf, int off, String s) {

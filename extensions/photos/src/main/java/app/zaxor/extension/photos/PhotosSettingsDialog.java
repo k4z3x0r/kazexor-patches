@@ -442,6 +442,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 return PhotosSettings.isApplied(PhotosPatchFeature.VIEWER_MAX_BRIGHTNESS)
                         || PhotosSettings.isApplied(PhotosPatchFeature.OLED_NIGHT_DIMMER)
                         || PhotosSettings.isApplied(PhotosPatchFeature.VIDEO_PLAYBACK_CONTROLS)
+                        || PhotosSettings.isApplied(PhotosPatchFeature.VIEWER_SWIPE_GESTURES)
                         || PhotosSettings.isApplied(PhotosPatchFeature.HIDE_CONFIRM_CAST_BUTTON)
                         || PhotosSettings.isApplied(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST);
             case "bottom_nav":
@@ -1418,6 +1419,23 @@ public final class PhotosSettingsDialog extends Dialog {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             clp.topMargin = dp(8);
             box.addView(castModeBtn, clp);
+        }
+
+        if (PhotosSettings.isApplied(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST)) {
+            boolean sdrOn = PhotosSettings.isFeatureToggledOn(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST);
+            TextView sdrBtn = AuroraComponents.makeButton(host, aurora,
+                    PhotosI18n.t("Anti-Glare Ultra HDR SDR Lock: " + (sdrOn ? "ON" : "OFF"),
+                            "Chống chói Ultra HDR ban đêm (SDR): " + (sdrOn ? "BẬT" : "TẮT")),
+                    1, v -> {
+                        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST, !sdrOn);
+                        if (modalRef[0] != null) modalRef[0].dismiss();
+                        rebuildUi();
+                        PhotosRuntime.refreshActiveWindow();
+                    });
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            slp.topMargin = dp(8);
+            box.addView(sdrBtn, slp);
         }
 
         Dialog dlg = PhotosAuroraModal.showCustomView(host,
