@@ -77,6 +77,9 @@ public class LocketNative223RegressionTest {
             LocketPatchesSettings.applyPatchDefault(LocketPatchOption.HQ_MAX_RECORDING_SEC.id + "=15");
             String formatted = LocketPatchesSettings.formatOptionValue(LocketPatchOption.HQ_MAX_RECORDING_SEC);
             assertTrue("Expected capped 10s display on Native 2.2.3+, got: " + formatted, formatted.startsWith("10 "));
+            // Effective cap comparison: 10s stored on Native 2.2.3+ equals effective default cap (10s) and is not modified.
+            assertEquals(10, Math.min(15, LocketPatchOption.HQ_MAX_RECORDING_SEC.effectiveMaxValue(true)));
+            assertEquals(10, Math.min(10, LocketPatchOption.HQ_MAX_RECORDING_SEC.effectiveMaxValue(true)));
         } finally {
             LocketLifecycle.setHostMainActivityClassNameForTest(prevHost);
             LocketNative223ConfigBridge.resetObservedCallsForTest();

@@ -866,8 +866,10 @@ public final class LocketPatchesSettings {
             return false;
         }
         if (option.isNumeric()) {
-            int defVal = option.clampInt(parseIntOrDefault(effectiveDefault(option), option.minValue));
-            return getOptionInt(option) != defVal;
+            int effectiveMax = option.effectiveMaxValue(LocketLifecycle.isNative223Host());
+            int defVal = Math.min(option.clampInt(parseIntOrDefault(effectiveDefault(option), option.minValue)), effectiveMax);
+            int curVal = Math.min(getOptionInt(option), effectiveMax);
+            return curVal != defVal;
         }
         if (option.type == LocketPatchOption.Type.BOOL) {
             boolean defVal = "true".equalsIgnoreCase(effectiveDefault(option));
