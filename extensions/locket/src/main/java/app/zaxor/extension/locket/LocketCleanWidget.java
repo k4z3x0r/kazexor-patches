@@ -74,17 +74,26 @@ public final class LocketCleanWidget {
     }
 
     /**
-     * Static bridge invoked in place of {@code AppWidgetManager.updateAppWidget(int, RemoteViews)}
-     * on Native 2.2.3+ builds so both minimalist widget masks and VIP Widget Studio frames apply
-     * before the widget bitmap reaches the launcher.
+     * Hooked right before leaf {@code RemoteViews} returns in Native 2.2.3+'s widget renderer
+     * (prior to API 31+ wrapping leaves in {@code new RemoteViews(Map<SizeF, RemoteViews>)}),
+     * avoiding {@link UnsupportedOperationException} on Android 12–17 sized RemoteViews.
+     */
+    public static void applyLeafRemoteViews(RemoteViews views) {
+        if (views == null) {
+            return;
+        }
+        Context ctx = LocketPatchesSettings.getAppContext();
+        if (ctx != null) {
+            apply(ctx, views);
+        }
+    }
+
+    /**
+     * Fallback static bridge invoked in place of {@code AppWidgetManager.updateAppWidget(int, RemoteViews)}
+     * when the leaf renderer fingerprint is absent.
      */
     public static void updateAppWidget(AppWidgetManager manager, int appWidgetId, RemoteViews views) {
-        if (views != null) {
-            Context ctx = LocketPatchesSettings.getAppContext();
-            if (ctx != null) {
-                apply(ctx, views);
-            }
-        }
+        applyLeafRemoteViews(views);
         if (manager != null) {
             manager.updateAppWidget(appWidgetId, views);
         }

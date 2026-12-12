@@ -60,6 +60,22 @@ private val widgetUpdateApplyFingerprint = Fingerprint(
     ),
 )
 
+// Native 2.2.3+ leaf RemoteViews renderer (runs BEFORE API 31+ wraps leaves in RemoteViews(Map<SizeF, RemoteViews>),
+// avoiding UnsupportedOperationException when mutating widget RemoteViews on Android 12–17).
+private val widgetLeafRenderFingerprint = Fingerprint(
+    returnType = REMOTE_VIEWS_TYPE,
+    filters = listOf(
+        methodCall(
+            definingClass = REMOTE_VIEWS_TYPE,
+            name = "setImageViewBitmap",
+        ),
+        methodCall(
+            definingClass = REMOTE_VIEWS_TYPE,
+            name = "setOnClickPendingIntent",
+        ),
+    ),
+)
+
 /**
  * Attachment: Dynamically locates Locket's widget update method that invokes
  * its renderer (`->(?, RemoteViews, I, I)V`) immediately before `AppWidgetManager.updateAppWidget(I, RemoteViews)V`.
@@ -116,10 +132,31 @@ internal val cleanMinimalWidgetPatch = patch {
         )
 
         // Dynamically locate the Locket widget update helper calling renderer->render(..., RemoteViews, I, I)V
-        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V (RN 1.247.x), or redirect all
-        // AppWidgetManager.updateAppWidget(I, RemoteViews)V call sites structurally on Native 2.2.3+ builds.
+        // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V (RN 1.247.x), or hook the
+        // Native 2.2.3+ leaf RemoteViews renderer BEFORE API 31+ packs leaves into RemoteViews(Map<SizeF, RemoteViews>).
         val mutableMethod = widgetUpdateApplyFingerprint.methodOrNull
         if (mutableMethod == null) {
+            val leafMethod = widgetLeafRenderFingerprint.methodOrNull
+            if (leafMethod != null) {
+                val leafInsns = leafMethod.instructions.toList()
+                var hookedReturns = 0
+                for (i in leafInsns.indices.reversed()) {
+                    val insn = leafInsns[i]
+                    if (insn.opcode != Opcode.RETURN_OBJECT) continue
+                    val retReg = (insn as? OneRegisterInstruction)?.registerA ?: continue
+                    val retName = leafMethod.smaliRegisterName(retReg)
+                    val call = if (retReg < 16) {
+                        "invoke-static {$retName}, $LOCKET_CLEAN_WIDGET_CLASS->applyLeafRemoteViews($REMOTE_VIEWS_TYPE)V"
+                    } else {
+                        "invoke-static/range {$retName .. $retName}, $LOCKET_CLEAN_WIDGET_CLASS->applyLeafRemoteViews($REMOTE_VIEWS_TYPE)V"
+                    }
+                    leafMethod.addInstructions(i, call)
+                    hookedReturns++
+                }
+                if (hookedReturns > 0) {
+                    return@execute
+                }
+            }
             val candidateTypes = mutableListOf<String>()
             classDefForEach { cls ->
                 if (cls.type.startsWith("Lapp/zaxor/extension/")) return@classDefForEach

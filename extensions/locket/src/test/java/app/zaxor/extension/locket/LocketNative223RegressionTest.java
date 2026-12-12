@@ -12,21 +12,47 @@ import org.junit.Test;
 public class LocketNative223RegressionTest {
 
     @Test
-    public void videoRecordingConfigUsesNestedSchemaAndConfiguredDuration() {
+    public void videoRecordingConfigUsesNestedSchemaAndClampsToNative223ParserBounds() {
         LocketPatchesSettings.markApplied(LocketPatchFeature.HIGH_QUALITY_MEDIA.id);
-        LocketPatchesSettings.applyPatchDefault(LocketPatchOption.HQ_MAX_RECORDING_SEC.id + "=25");
+        LocketPatchesSettings.applyPatchDefault(LocketPatchOption.HQ_MAX_RECORDING_SEC.id + "=8");
 
-        String fallback = LocketNative223ConfigBridge.resolveOverride("android_camera_video_recording", null);
-        assertEquals("{\"default\":{\"maximum_duration\":25000},\"gold\":{\"maximum_duration\":25000}}", fallback);
+        String eightSec = LocketNative223ConfigBridge.resolveOverride("android_camera_video_recording", null);
+        assertEquals("{\"default\":{\"maximum_duration\":8000},\"gold\":{\"maximum_duration\":8000}}", eightSec);
+
+        // Values > 10s must clamp to 10000ms so Locket 2.2.3's strict (500..10000) validator accepts them instead of reverting to 2500ms.
+        LocketPatchesSettings.applyPatchDefault(LocketPatchOption.HQ_MAX_RECORDING_SEC.id + "=25");
+        String clampedFallback = LocketNative223ConfigBridge.resolveOverride("android_camera_video_recording", null);
+        assertEquals("{\"default\":{\"maximum_duration\":10000},\"gold\":{\"maximum_duration\":10000}}", clampedFallback);
 
         String stockNested = "{\"default\":{\"maximum_duration\":2500},\"gold\":{\"maximum_duration\":10000}}";
         String patched = LocketNative223ConfigBridge.resolveOverride("android_camera_video_recording", stockNested);
-        assertTrue(patched.contains("\"default\":{\"maximum_duration\":25000}"));
-        assertTrue(patched.contains("\"gold\":{\"maximum_duration\":25000}"));
+        assertTrue(patched.contains("\"default\":{\"maximum_duration\":10000}"));
+        assertTrue(patched.contains("\"gold\":{\"maximum_duration\":10000}"));
+    }
+
+    @Test
+    public void goldFeatureGatesAndOverrideMatchNative223Schema() {
+        // When UNLOCK_LOCKET_GOLD is OFF (default), stock values must pass through untouched
+        LocketNative223ConfigBridge.FeatureGate goldOff = f -> false;
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_feature_gates_override", "true", goldOff));
+        assertEquals("{}", LocketNative223ConfigBridge.resolveOverrideWithGate("feature_gates", "{}", goldOff));
+
+        // When UNLOCK_LOCKET_GOLD is ON, android_feature_gates_override=false and feature_gates enables all 11 features
+        LocketNative223ConfigBridge.FeatureGate goldOn = f -> f == LocketPatchFeature.UNLOCK_LOCKET_GOLD;
+        assertEquals("false", LocketNative223ConfigBridge.resolveOverrideWithGate("android_feature_gates_override", "true", goldOn));
+        assertEquals("true", LocketNative223ConfigBridge.resolveOverrideWithGate("android_gold_subscription_override", "false", goldOn));
+
+        String gates = LocketNative223ConfigBridge.resolveOverrideWithGate("feature_gates", "{}", goldOn);
+        assertTrue(gates.contains("\"video\":\"enabled\""));
+        assertTrue(gates.contains("\"longer_video\":\"enabled\""));
+        assertTrue(gates.contains("\"custom_widget_frames\":\"enabled\""));
+        assertTrue(gates.contains("\"app_icon_picker\":\"enabled\""));
+        assertTrue(gates.contains("\"camera_theme\":\"enabled\""));
     }
 
     @Test
     public void cleanWidgetBridgeAndWidgetImageFallbackAreNullSafe() {
+        LocketCleanWidget.applyLeafRemoteViews(null);
         LocketCleanWidget.updateAppWidget(null, 1, null);
         assertEquals(0, LocketVipWidgetEngine.resolveWidgetImageId(null, "com.locket.Locket"));
         assertEquals(0, LocketVipWidgetEngine.resolveWidgetImageId(null, ""));

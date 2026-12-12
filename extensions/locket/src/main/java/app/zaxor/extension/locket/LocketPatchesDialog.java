@@ -133,6 +133,7 @@ final class LocketPatchesDialog extends Dialog {
     private EditText searchInput;
     private View searchClearBtn;
     private FrameLayout smartFilterHost;
+    private Runnable refreshHeroRef;
     private String smartFilter = AuroraHubChrome.FILTER_ALL;
     private View emptySearchView;
     private TextView legendView;
@@ -1989,6 +1990,9 @@ final class LocketPatchesDialog extends Dialog {
             if (entry.featureId != null && recents.contains(entry.featureId)) recentsCount++;
         }
         smartFilterHost.removeAllViews();
+        if (refreshHeroRef != null) {
+            refreshHeroRef.run();
+        }
         smartFilterHost.addView(AuroraHubChrome.buildSmartFilterStrip(
                 hostActivity, theme.aurora, smartFilter, total, active, favsCount, recentsCount,
                 LocketI18n.isVietnamese(), fid -> {
@@ -2425,21 +2429,26 @@ final class LocketPatchesDialog extends Dialog {
                     }
                 });
 
-        View hero = AuroraHubChrome.buildHeroDashboard(
-                hostActivity,
-                brand,
-                theme.auroraConfig,
-                theme.aurora,
-                countActiveFeatures(),
-                countAppliedFeatures(),
-                LocketI18n.isVietnamese(),
-                () -> {
-                    dismiss();
-                    LocketPatchesEntry.show(hostActivity);
-                },
-                this::dismiss
-        );
-        wrap.addView(hero);
+        final FrameLayout heroHost = new FrameLayout(hostActivity);
+        refreshHeroRef = () -> {
+            heroHost.removeAllViews();
+            heroHost.addView(AuroraHubChrome.buildHeroDashboard(
+                    hostActivity,
+                    brand,
+                    theme.auroraConfig,
+                    theme.aurora,
+                    countActiveFeatures(),
+                    countAppliedFeatures(),
+                    LocketI18n.isVietnamese(),
+                    () -> {
+                        dismiss();
+                        LocketPatchesEntry.show(hostActivity);
+                    },
+                    this::dismiss
+            ));
+        };
+        refreshHeroRef.run();
+        wrap.addView(heroHost);
 
         headerPausedPill = ui.buildPill(
                 LocketI18n.tr("ĐANG TẠM DỪNG TẤT CẢ BẢN VÁ", "ALL PATCHES PAUSED"),
