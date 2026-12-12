@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-12T01:15:16Z",
+  "signingKeyIdentity": {
+    "alias": "kazexor-local-test",
+    "certSha256": "8bb99386fa22c88b796f90b9e0d035c2af015ea62df4e1e596ba208fb01e17d0",
+    "scheme": "APK Signature Scheme v3 (zipalign -p 4 + apksigner verify PASS)",
+    "note": "Private keystore stored strictly outside Git under ~/.kazexor/signing/."
+  },
+  "artifacts": {
+    "patches-1.115.0.mpp": "d88064938b23de3ad2a53a74133e06fba6194672b6f30d9820574ed4a3d44de1",
+    "maps_26.49.00_signed_titanqa": "d891ae3f8778866b6008b48b5116e520ece4e3b1d12c1136c21702f52da12738",
+    "photos_8.4.0_signed_titanqa": "829261df855231a65eefc965f889c19294843fa3ca4e68bcfeaa790bbe6d629f",
+    "zalo_26.12.01_signed_clone": "f3983f1864331f83aed5339a1aff22bebcf0539dbe77c4c26c636d4cf06dc2c2",
+    "netflix_9.95.0_signed": "5fafa9059a8604ac7001561695bb2017e1dfa72fe4a66694ce6437ff2590d4e0"
+  },
+  "githubIssuesTriaged": [
+    {
+      "issue": 90,
+      "app": "Portfolio",
+      "status": "MONITORED",
+      "note": "Automated Downstream Watch bot report (HIGH=0, MEDIUM=1, LOW=1)."
+    },
+    {
+      "issue": 88,
+      "app": "Locket Widget",
+      "status": "AWAITING_USER_CONFIRMATION",
+      "note": "1.247.3 Chat Ghost Mode DM badge fix shipped in v1.106.2."
+    },
+    {
+      "issue": 85,
+      "app": "Google Maps",
+      "status": "FIXED_AND_VERIFIED_ON_DEVICE",
+      "note": "AMOLED Black + Material 3 unified 4-mode theme selector (BUG-MAPS-03) and Offline Guard verified live on 49d8c506."
+    },
+    {
+      "issue": 84,
+      "app": "Google Maps",
+      "status": "FIXED_AND_VERIFIED_ON_DEVICE",
+      "note": "Smart GMS Location Router + multi-class gRPC Metadata.Key hook (BUG-MAPS-06) + live GPS SOS/Compass/MicroG sign-in verified on 49d8c506."
+    },
+    {
+      "issue": 83,
+      "app": "Locket Widget",
+      "status": "ROOT_CAUSE_FIXED_REPATCH_BLOCKED_BY_MISSING_STOCK_2_2_3_APK",
+      "note": "Found 4 real 2.2.3 defects explaining user's 2026-12-12 report: GoldAccess.equals() StateFlow corruption (BUG-LOCKET-01), dead CleanMinimalWidget/VipWidget hooks + widget_image ID mismatch on 2.2.3 (BUG-LOCKET-02), Hero 137 vs 136 off-by-one + missing search keywords (BUG-LOCKET-03), and flat JSON fallback schema in android_camera_video_recording (BUG-LOCKET-04). Requires stock 2.2.3 APK repatch + Samsung Android 17 physical confirmation."
+    },
+    {
+      "issue": 82,
+      "app": "Zalo",
+      "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
+      "note": "Custom Unicode Emoji Reaction switch & description verified live in com.zing.zalo.clone v1.115.0."
+    },
+    {
+      "issue": 78,
+      "app": "Zalo",
+      "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
+      "note": "Bubble Glass AMOLED-safe toggle verified live in com.zing.zalo.clone v1.115.0 (incl. BUG-ZALO-05 instant toggle counter fix)."
+    },
+    {
+      "issue": 77,
+      "app": "Zalo",
+      "status": "VERIFIED_LIVE_IN_HUB_AWAITING_USER",
+      "note": "Legacy Mini Chat Bubbles toggle verified live in com.zing.zalo.clone v1.115.0."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-12T01:15:16Z",
+  "finalBundleMppSha256": "d88064938b23de3ad2a53a74133e06fba6194672b6f30d9820574ed4a3d44de1",
+  "gradleFullSuite": {
+    "command": ".\\gradlew.bat :extensions:maps:testDebugUnitTest :extensions:photos:testDebugUnitTest :extensions:zalo:testDebugUnitTest :extensions:locket:testDebugUnitTest :extensions:netflix:testDebugUnitTest :patches:test :patches:checkAndroidApi :patches:generatePatchesList :patches:buildAndroid --console=plain",
+    "result": "PASS (BUILD SUCCESSFUL in 16s)"
+  },
+  "ciGates": {
+    "provenance_attribution_gate": "PASS (sources=980, modified_by=0, patches=280, errors=0, warnings=0)",
+    "bytecode_safety_gate": "PASS (files=421, return_param_hooks=12, HIGH=0, MEDIUM=0, LOW=0, GUARDED=12)",
+    "feature_gap_gate": "PASS (apps=5, live_patches=280, blockers=0, warnings=0)",
+    "portfolio_quality_gate": "PASS (prod_files=985, so_16kb=1/1, blockers=0, warnings=0)",
+    "localization_quality_gate": "PASS (248 offline locales x 204 keys = 50,592 strings, errors=0, warnings=0)",
+    "verify_return_hooks_audit": "PASS (0 unguarded HIGH-risk)",
+    "support_center_gate": "PASS (5/5 apps, errors=0, warnings=0)",
+    "translation_review_gate": "PASS (invalid_records=0)",
+    "python_script_unittests": "PASS (40/40 tests)",
+    "js_syntax_check": "PASS (upstream_version_watch.mjs)"
+  },
+  "morpheCliAndDeviceSmoke": {
+    "Google Maps 26.49.00": "PASS (45/45, dexdump 13/13, ART PASS, live UI/SOS/Compass/Themes/Overlays PASS, 0 crashes)",
+    "Google Photos 8.4.0": "PASS (34/34, dexdump 12/12, ART PASS, live Hub/Viewer Studio/RTL PASS, 0 crashes)",
+    "Zalo 26.12.01": "PASS (56/56 & 60/60, dexdump 8/8, ART PASS, live clone ZaxorSettingsPage/BUG-ZALO-04/05 PASS, 0 crashes)",
+    "Locket Widget 2.2.3": "BLOCKED_FOR_CLEAN_STOCK_REPATCH (stock 2.2.3 APK missing in local corpus; live installed 2.2.3 UI/Hub/Video switcher PASS with 0 crashes; 4 root-cause fixes unit-tested & bundled)",
+    "Netflix 9.95.0": "PASS (69/69 & 71/71, dexdump 8/8, libkxguard.so loaded, ART PASS, live Hub/SRT/HiddenCats/SleepTimer/MasterPause/Arabic RTL PASS, 0 crashes)"
+  }
+}
