@@ -34,3 +34,14 @@
   - `portfolio_quality_gate.py --strict-warnings`: `PASS` (`blockers=0 warnings=0`)
   - Morphe CLI `--validate` (56/56 patches) + `zipalign -p 4` + `apksigner verify`: `PASS` (signed clone APK SHA-256 `8A02E61DFABFE987A09ED33E776B1D921DB3CB9F368BB75DDDEAA3312E52124E`, cert SHA-256 `8bb99386fa22c88b796f90b9e0d035c2af015ea62df4e1e596ba208fb01e17d0`)
   - Physical Device (`49d8c506`, Xiaomi `22081212G`, Android 15, `com.zing.zalo.clone`, PID `28382`, `CRASH_LOG_LEN=0`): `PASS` — verified both Inbox (`zalo_v4_reference_match.png`) and Timeline refractive backdrop (`zalo_v4_timeline_refract.png`).
+
+## Follow-up v5 Polish — Default Crystal Glass Filter Bar Restored & Native Priority/Other Guarded Hidden
+- **Changes:**
+  1. Restored `InboxFilter.isEnabled(Context)` and `ZaxorSettingsPage` default to `true` per owner preference so the Crystal Prism `InboxTabDock` (`Tất cả · Quan trọng · Công việc · Gia đình · +`) replaces Zalo's native `Ưu tiên | Khác` row automatically out of the box (still live-toggleable in Zalo X0R Settings).
+  2. Added layout-guard enforcement in `InboxFilter.bindListClearanceGuard` to re-hide `ZdsTabBar` whenever Zalo dynamically attempts to re-show it while `InboxFilter` is active.
+- **v5 Verification Ledger:**
+  - `:extensions:zalo:testDebugUnitTest`, `:patches:test`, `:patches:checkAndroidApi`, `:patches:buildAndroid`: `PASS` (`patches-1.117.0-dev.1.mpp` local build SHA-256 `1173620036FF3408469A0C5E2C84F746E32D97D4062604CE5E88B37FC823D941`)
+  - `provenance_attribution_gate.py --strict`: `PASS` (`errors=0 warnings=0`)
+  - `portfolio_quality_gate.py --strict-warnings`: `PASS` (`blockers=0 warnings=0`)
+  - Morphe CLI `--validate` (56/56 patches) + `zipalign -p 4` + `apksigner verify`: `PASS` (signed clone APK SHA-256 `11ED5ADDFD7EE6602E40FC98F2807B585252C51898519B0673AA78A3C47C5197`)
+  - Physical Device (`49d8c506`, Xiaomi `22081212G`, Android 15, `com.zing.zalo.clone`, PID `31355`, `CRASH_LOG_LEN=0`): `PASS` (`zalo_v5_filter_bar_restored.png`).
