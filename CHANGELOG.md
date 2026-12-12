@@ -1,3 +1,9 @@
+## [1.118.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0...v1.118.0-dev.1) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** fix AMOLED top bar & Full-Bleed tab overlap, add 2 Black icons & chat header blur eye (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107), [#109](https://github.com/k4z3x0r/kazexor-patches/issues/109), [#110](https://github.com/k4z3x0r/kazexor-patches/issues/110)) ([01e6d6b](https://github.com/k4z3x0r/kazexor-patches/commit/01e6d6bfe8ec43f85e76fc818bf10cc34b5f32f0))
+
 ## [1.117.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.116.0...v1.117.0) (2026-12-12)
 
 ### ✨ New Features
