@@ -1,3 +1,14 @@
+## [1.118.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.117.0...v1.118.0) (2026-12-12)
+
+### ✨ New Features
+
+* **zalo:** fix AMOLED top bar & Full-Bleed tab overlap, add 2 Black icons & chat header blur eye (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107), [#109](https://github.com/k4z3x0r/kazexor-patches/issues/109), [#110](https://github.com/k4z3x0r/kazexor-patches/issues/110)) ([01e6d6b](https://github.com/k4z3x0r/kazexor-patches/commit/01e6d6bfe8ec43f85e76fc818bf10cc34b5f32f0))
+
+### 🐛 Bug Fixes
+
+* **locket:** fix 2.2.3 Coil3 disk cache, fetch_users batch cap, OkHttp concurrency & inlined AppCheck stall ([2da722f](https://github.com/k4z3x0r/kazexor-patches/commit/2da722f96d33c1b64cfc80a6235e84323b14acca))
+* **zalo,maps:** resolve Maps Dynamite crash, Zalo dark dialog contrast, monogram UID bug, flicker, and glass/AMOLED polish (Refs [#107](https://github.com/k4z3x0r/kazexor-patches/issues/107), [#112](https://github.com/k4z3x0r/kazexor-patches/issues/112), [#113](https://github.com/k4z3x0r/kazexor-patches/issues/113), [#114](https://github.com/k4z3x0r/kazexor-patches/issues/114), [#115](https://github.com/k4z3x0r/kazexor-patches/issues/115)) ([a230291](https://github.com/k4z3x0r/kazexor-patches/commit/a230291035a20a25af39eba701d4a370a00ead44))
+
 ## [1.118.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0-dev.2...v1.118.0-dev.3) (2026-12-12)
 
 ### 🐛 Bug Fixes
