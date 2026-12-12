@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T17:17:37",
-  "description": "## [1.118.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0...v1.118.1-dev.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **locket:** scope 2.2.3 X0R hub pill to Settings dialog and add floating toggle (refs [#116](https://github.com/k4z3x0r/kazexor-patches/issues/116)) ([04b4993](https://github.com/k4z3x0r/kazexor-patches/commit/04b4993a713a2d4edda77273ec2085b227761191))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.118.1-dev.1/patches-1.118.1-dev.1.mpp",
+  "created_at": "2026-12-12T17:21:13",
+  "description": "## [1.118.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.118.0...v1.118.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **locket:** scope 2.2.3 X0R hub pill to Settings dialog and add floating toggle (refs [#116](https://github.com/k4z3x0r/kazexor-patches/issues/116)) ([04b4993](https://github.com/k4z3x0r/kazexor-patches/commit/04b4993a713a2d4edda77273ec2085b227761191))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.118.1/patches-1.118.1.mpp",
   "signature_download_url": "",
-  "version": "1.118.1-dev.1"
+  "version": "1.118.1"
 }
