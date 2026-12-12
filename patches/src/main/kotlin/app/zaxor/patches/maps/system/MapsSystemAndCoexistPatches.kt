@@ -164,6 +164,17 @@ val mapsCleanRoomClonePackagePatch = patch(
                     el.setAttribute("android:targetActivity", qualifyClass(target, oldPkg))
                 }
             }
+
+            // Disable Geofencing RestartDetectionBroadcastReceiver on cloned packages so
+            // BOOT_COMPLETED / MY_PACKAGE_REPLACED goAsync() never triggers a 10s background ANR.
+            for (receiver in manifest.allElements("receiver")) {
+                val rName = receiver.getAttribute("android:name")
+                if (rName == "com.google.android.apps.gmm.geofence.RestartDetectionBroadcastReceiver" ||
+                    rName.endsWith(".geofence.RestartDetectionBroadcastReceiver")
+                ) {
+                    receiver.setAttribute("android:enabled", "false")
+                }
+            }
         }
 
         markMapsPatched("clonePackagePatched")

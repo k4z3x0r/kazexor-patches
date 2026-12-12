@@ -205,9 +205,53 @@ public final class MapsCommunityAlertsAndOfflineEngine {
     }
 
     private static final long TEN_YEARS_MS = 3650L * 24L * 60L * 60L * 1000L;
+    /** Expanded offline region download cap (~1.5M km², ~12.7x stock 117,649 km² limit; #85). */
+    public static final long EXPANDED_OFFLINE_MAX_AREA_KM2 = 1_500_000L;
     private static final int MAX_OFFLINE_TOUCH_NODES = 500;
     private static volatile int lastProtectedFilesCount = 0;
     private static volatile int lastExtendedDbRowsCount = 0;
+
+    /**
+     * DEX hook for Google Maps' {@code OfflineMapsParameters.maxAreaKm2} field reads (#85).
+     * Expands the offline region selector area limit when Better Offline Maps is enabled, and
+     * passes through Google Maps' stock limit verbatim when disabled or paused.
+     */
+    public static long overrideMaxOfflineAreaKm2(long originalKm2) {
+        boolean active = ZaxorMapsPrefs.offlineMapGuardPatched()
+                && ZaxorMapsPrefs.BETTER_OFFLINE_MAPS
+                && !ZaxorMapsPrefs.isMasterPaused();
+        long resolved = resolveMaxOfflineAreaKm2(originalKm2, active);
+        if (active && resolved > originalKm2) {
+            ZaxorMapsPrefs.recordHit("offline.area_limit_lifted");
+        }
+        return resolved;
+    }
+
+    /** Pure-Java helper for JVM unit tests and runtime offline area limit expansion (#85). */
+    public static long resolveMaxOfflineAreaKm2(long originalKm2, boolean enabled) {
+        if (!enabled) return originalKm2;
+        return Math.max(originalKm2, EXPANDED_OFFLINE_MAX_AREA_KM2);
+    }
+
+    /**
+     * DEX hook for Google Maps' built-in resizable 4-corner-handle multi-map offline area selector
+     * feature flag on {@code OfflineMapsParameters} (#85).
+     */
+    public static boolean overrideResizableOfflinePicker(boolean original) {
+        boolean active = ZaxorMapsPrefs.offlineMapGuardPatched()
+                && ZaxorMapsPrefs.BETTER_OFFLINE_MAPS
+                && !ZaxorMapsPrefs.isMasterPaused();
+        boolean resolved = resolveResizableOfflinePicker(original, active);
+        if (active && resolved) {
+            ZaxorMapsPrefs.recordHit("offline.resizable_picker");
+        }
+        return resolved;
+    }
+
+    /** Pure-Java helper for resizable multi-map offline picker toggle verification (#85). */
+    public static boolean resolveResizableOfflinePicker(boolean original, boolean enabled) {
+        return enabled || original;
+    }
 
     /**
      * Recursively refreshes local offline map tile/database timestamps (up to depth 4, bounded to
@@ -237,10 +281,10 @@ public final class MapsCommunityAlertsAndOfflineEngine {
 
     public static String offlineGuardSummary(boolean vi) {
         if (vi) {
-            return "Đã bảo vệ " + lastProtectedFilesCount + " tệp offline · gia hạn "
+            return "Khung tải tối đa 1.5M km² · Bảo vệ " + lastProtectedFilesCount + " tệp offline · Gia hạn "
                     + lastExtendedDbRowsCount + " bản ghi DB (+10 năm)";
         }
-        return "Protected " + lastProtectedFilesCount + " offline files · extended "
+        return "Max area 1.5M km² · Protected " + lastProtectedFilesCount + " offline files · Extended "
                 + lastExtendedDbRowsCount + " DB records (+10 years)";
     }
 

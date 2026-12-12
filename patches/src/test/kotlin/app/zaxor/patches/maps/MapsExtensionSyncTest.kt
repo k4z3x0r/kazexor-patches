@@ -129,8 +129,37 @@ class MapsExtensionSyncTest {
             "MapsGnssSatelliteAndTunnelDeadReckoningEngine.java" to listOf("projectPolar(", "evaluateIntegrity(", "projectDeadReckoning(", "showDialog("),
             "MapsGeoFenceAndDestinationWakeAlarmEngine.java" to listOf("evaluateAlarms(", "generateWakeSirenPcm(", "showDialog("),
             "MapsViewDeclutterAndZoomEngine.java" to listOf("onActivityResume(", "runDeclutterPass(", "performSyntheticPinch(", "exportDebugSnapshot("),
-            "MapsThemeAndShapeEngine.java" to listOf("apply(", "normalizeThemeMode(", "MODE_MIN_POWER_SAVING", "interceptGetColor(", "interceptGetColorTheme(", "interceptContextGetColor(", "classifyMaterial3ColorToken("),
-            "MapsCommunityAlertsAndOfflineEngine.java" to listOf("parseAlertsJson(", "fetchLiveWazeAlertsAsync(", "computeAvoidanceDetour(", "refreshOfflineCacheTimestamps(", "runOfflineGuardNow(", "extendOfflineManifestExpiry("),
+            "MapsThemeAndShapeEngine.java" to listOf(
+                "apply(",
+                "normalizeThemeMode(",
+                "MODE_MIN_POWER_SAVING",
+                "interceptGetColor(",
+                "interceptGetColorTheme(",
+                "interceptContextGetColor(",
+                "interceptGetColorStateList(",
+                "interceptGetColorStateListTheme(",
+                "interceptContextGetColorStateList(",
+                "interceptTypedArrayGetColor(",
+                "interceptTypedArrayGetColorStateList(",
+                "interceptDialogShow(",
+                "remapComposeSurfacePureBlack(",
+                "remapComposeSurfaceContainer(",
+                "remapComposeSurfaceContainerHigh(",
+                "resolveComposeDarkSurfaceColor(",
+                "classifyMaterial3ColorToken(",
+            ),
+            "MapsCommunityAlertsAndOfflineEngine.java" to listOf(
+                "parseAlertsJson(",
+                "fetchLiveWazeAlertsAsync(",
+                "computeAvoidanceDetour(",
+                "refreshOfflineCacheTimestamps(",
+                "runOfflineGuardNow(",
+                "extendOfflineManifestExpiry(",
+                "overrideMaxOfflineAreaKm2(",
+                "resolveMaxOfflineAreaKm2(",
+                "overrideResizableOfflinePicker(",
+                "resolveResizableOfflinePicker(",
+            ),
             "MapsCarHostAndEvBridge.java" to listOf("initialize(", "formatExternalAlert(", "readEvOrDeviceBatterySummary(", "readCarVehiclePropertyEvSummary(", "isAnyCarHostAllowed("),
             "MapsX0RCarAppService.java" to listOf("onBind("),
             "MapsDeepPrivacyAndLocationEngine.java" to listOf("isBlockedTelemetryUrl(", "resolveLocationProvider(", "normalizeProviderMode("),
@@ -254,6 +283,7 @@ class MapsExtensionSyncTest {
         assertTrue(kernelKt.contains("ensureDeviceCertificationGuardInstalled"))
         assertTrue(kernelKt.contains("ensureGmsLocationServiceRouterInstalled"))
         assertTrue(kernelKt.contains("ensureMapsMaterial3ThemeBridged"))
+        assertTrue(kernelKt.contains("ensureMapsOfflineLimitsUnlocked"))
         assertTrue(kernelKt.contains("/UncertifiedDeviceActivity;"))
         assertTrue(kernelKt.contains("DO_NOT_ENFORCE"))
         assertTrue(kernelKt.contains("guardedStartActivity"))

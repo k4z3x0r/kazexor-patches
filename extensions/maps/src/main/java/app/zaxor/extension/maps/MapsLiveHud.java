@@ -184,7 +184,7 @@ public final class MapsLiveHud {
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         Gravity.TOP | Gravity.END);
-                lp.topMargin = dp(activity, 176);
+                lp.topMargin = dp(activity, 248);
                 lp.rightMargin = dp(activity, 12);
                 decor.addView(pill, lp);
                 ZaxorMapsPrefs.recordHit("hud.attached");

@@ -103,22 +103,90 @@ public final class MapsApiIdentityBridge {
     private static volatile String activeMicroGLocationFallbackPkg = null;
     private static final AtomicBoolean MICROG_PERM_PROMPTED = new AtomicBoolean(false);
 
+    private static final String PREFS_AUTH_COMPAT = "zaxor_maps_auth_compat";
+    private static final String KEY_CACHED_MAPS_API_KEY = "maps_pa_api_key";
+    private static final String KEY_FALLBACK_ACTIVE = "microg_pa_fallback_active";
+    private static final String KEY_FALLBACK_MICROG_FP = "microg_pa_fallback_fp";
+    private static final int REWRITE_MODE_TO_API_KEY = 1;
+    private static final int REWRITE_MODE_NEUTRALIZE_AUTH = 2;
+
+    private static volatile Context appContext = null;
+    private static volatile String cachedMicrogFingerprint = null;
+    private static volatile String cachedMobileMapsApiKey = null;
+    private static volatile boolean mobileMapsOAuthFallbackActive = false;
+    private static final Map<Object, String> CRONET_BUILDER_URLS =
+            Collections.synchronizedMap(new WeakHashMap<Object, String>());
+    private static final Map<Object, Boolean> CRONET_BUILDER_HAS_API_KEY =
+            Collections.synchronizedMap(new WeakHashMap<Object, Boolean>());
+    private static final Map<Object, Integer> CRONET_BUILDER_AUTH_REWRITE =
+            Collections.synchronizedMap(new WeakHashMap<Object, Integer>());
+
     private MapsApiIdentityBridge() {}
 
     /** Captures this APK's own signing certificate DER bytes once on Application.onCreate(). */
     public static void initialize(Context ctx) {
         if (ctx == null || !INITIALIZED.compareAndSet(false, true)) return;
         try {
-            PackageManager pm = ctx.getPackageManager();
-            String pkg = ctx.getPackageName();
+            Context appCtx = ctx.getApplicationContext();
+            appContext = appCtx != null ? appCtx : ctx;
+            PackageManager pm = appContext.getPackageManager();
+            String pkg = appContext.getPackageName();
             if (pkg != null && !pkg.isEmpty()) runtimePackageName = pkg;
-            if (pm == null || pkg == null || pkg.isEmpty()) return;
-            List<byte[]> certs = collectSelfCertDerBytes(pm, pkg);
-            if (!certs.isEmpty()) {
-                selfCertDerList = certs.toArray(new byte[0][]);
-                ZaxorMapsPrefs.recordHit("api_identity.init");
+            if (pm != null && pkg != null && !pkg.isEmpty()) {
+                List<byte[]> certs = collectSelfCertDerBytes(pm, pkg);
+                if (!certs.isEmpty()) {
+                    selfCertDerList = certs.toArray(new byte[0][]);
+                    ZaxorMapsPrefs.recordHit("api_identity.init");
+                }
+            }
+            restoreAuthCompatState(appContext);
+        } catch (Throwable ignored) {}
+    }
+
+    private static void restoreAuthCompatState(Context ctx) {
+        if (ctx == null) return;
+        try {
+            String fp = resolveInstalledMicrogFingerprint(ctx);
+            cachedMicrogFingerprint = fp;
+            android.content.SharedPreferences sp =
+                    ctx.getSharedPreferences(PREFS_AUTH_COMPAT, Context.MODE_PRIVATE);
+            String savedKey = sp.getString(KEY_CACHED_MAPS_API_KEY, null);
+            if (savedKey != null && savedKey.startsWith("AIza")) {
+                cachedMobileMapsApiKey = savedKey;
+            }
+            if (fp != null && !fp.isEmpty()
+                    && sp.getBoolean(KEY_FALLBACK_ACTIVE, false)
+                    && fp.equals(sp.getString(KEY_FALLBACK_MICROG_FP, null))) {
+                mobileMapsOAuthFallbackActive = true;
+                ZaxorMapsPrefs.recordHit("api_identity.microg_fallback_restored");
             }
         } catch (Throwable ignored) {}
+    }
+
+    private static String resolveInstalledMicrogFingerprint(Context ctx) {
+        if (ctx == null) return null;
+        try {
+            PackageManager pm = ctx.getPackageManager();
+            if (pm == null) return null;
+            String[] candidates = {"app.revanced.android.gms", "app.morphe.android.gms"};
+            for (String gmsPkg : candidates) {
+                try {
+                    PackageInfo pi = pm.getPackageInfo(gmsPkg, 0);
+                    if (pi != null) {
+                        long vc = (Build.VERSION.SDK_INT >= 28)
+                                ? SigningInfoApi28.getLongVersionCode(pi)
+                                : getLegacyVersionCode(pi);
+                        return gmsPkg + ":" + vc;
+                    }
+                } catch (Throwable ignored) {}
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static long getLegacyVersionCode(PackageInfo pi) {
+        return pi != null ? pi.versionCode : 0L;
     }
 
     private static List<byte[]> collectSelfCertDerBytes(PackageManager pm, String pkg) {
@@ -174,6 +242,9 @@ public final class MapsApiIdentityBridge {
                 return getLegacySignatures(pm, pkg);
             }
         }
+        static long getLongVersionCode(PackageInfo pi) {
+            return pi != null ? pi.getLongVersionCode() : 0L;
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -197,6 +268,146 @@ public final class MapsApiIdentityBridge {
             return formatCertHeaderLike(value);
         }
         return value;
+    }
+
+    /** Returns true when a Cronet URL targets Google Maps' private RPC / survey backends affected by MicroG project mismatch. */
+    public static boolean isMobileMapsPrivateApiUrl(String url) {
+        if (url == null || url.isEmpty()) return false;
+        String lo = url.toLowerCase(Locale.ROOT);
+        return lo.contains("mobilemaps-pa")
+                || lo.contains("geonavtiles.")
+                || lo.contains("feedback-pa.googleapis.com");
+    }
+
+    private static boolean isMobileMapsPrimaryApiUrl(String url) {
+        if (url == null || url.isEmpty()) return false;
+        String lo = url.toLowerCase(Locale.ROOT);
+        return lo.contains("mobilemaps-pa") || lo.contains("geonavtiles.");
+    }
+
+    /** Returns true when a gRPC error description indicates a MicroG-RE OAuth project-mismatch rejection. */
+    public static boolean isMicrogProjectMismatchError(String description) {
+        if (description == null || description.isEmpty()) return false;
+        return description.contains("Mobile Maps Private API has not been used")
+                || description.contains("The API Key and the authentication credential are from different projects")
+                || description.contains("mobilemaps-pa.googleapis.com/overview?project=");
+    }
+
+    /** Tracks Cronet BidirectionalStream / UrlRequest builders targeting Maps private APIs. */
+    public static void registerCronetStreamBuilder(Object builder, String url) {
+        if (builder == null || url == null) return;
+        if (isMobileMapsPrivateApiUrl(url)) {
+            CRONET_BUILDER_URLS.put(builder, url);
+        }
+    }
+
+    /**
+     * Observes gRPC Status descriptions to auto-detect MicroG-RE OAuth project-mismatch tokens
+     * (e.g. MicroG-RE v7.5.0 AuthRequest.app() hijacking legacy 38918a45... to com.google.android.gms
+     * project 745476177629) and seamlessly engage API-key fallback for Maps private RPCs.
+     */
+    public static void observeGrpcStatusDescription(String description) {
+        if (!isMicrogProjectMismatchError(description)) return;
+        boolean newlyActivated = !mobileMapsOAuthFallbackActive;
+        mobileMapsOAuthFallbackActive = true;
+        if (newlyActivated) {
+            ZaxorMapsPrefs.recordHit("api_identity.microg_project_fallback");
+            persistFallbackActive();
+        }
+    }
+
+    private static void persistFallbackActive() {
+        Context ctx = appContext;
+        String fp = cachedMicrogFingerprint;
+        if (ctx == null || fp == null || fp.isEmpty()) return;
+        try {
+            ctx.getSharedPreferences(PREFS_AUTH_COMPAT, Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(KEY_FALLBACK_ACTIVE, true)
+                    .putString(KEY_FALLBACK_MICROG_FP, fp)
+                    .apply();
+        } catch (Throwable ignored) {}
+    }
+
+    private static void persistMobileMapsApiKey(String apiKey) {
+        Context ctx = appContext;
+        if (ctx == null || apiKey == null || !apiKey.startsWith("AIza")) return;
+        try {
+            ctx.getSharedPreferences(PREFS_AUTH_COMPAT, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(KEY_CACHED_MAPS_API_KEY, apiKey)
+                    .apply();
+        } catch (Throwable ignored) {}
+    }
+
+    /**
+     * Normalizes Cronet header values and, when MicroG-RE project-mismatch fallback is active on
+     * a Maps private RPC stream, transparently replaces poisoned {@code Authorization: Bearer}
+     * headers with Google Maps' dynamically observed official {@code x-goog-api-key}.
+     */
+    public static String rewriteCronetHeaderValue(Object builder, String headerName, String value) {
+        String normalized = normalizeHeaderValue(headerName, value);
+        if (builder == null || headerName == null) return normalized;
+        String url = CRONET_BUILDER_URLS.get(builder);
+        if (url == null) return normalized;
+
+        int len = headerName.length();
+        if (len == 14 && "x-goog-api-key".equalsIgnoreCase(headerName)) {
+            CRONET_BUILDER_HAS_API_KEY.put(builder, Boolean.TRUE);
+            if (normalized != null && normalized.startsWith("AIza") && isMobileMapsPrimaryApiUrl(url)) {
+                if (!normalized.equals(cachedMobileMapsApiKey)) {
+                    cachedMobileMapsApiKey = normalized;
+                    persistMobileMapsApiKey(normalized);
+                }
+            }
+            return normalized;
+        }
+        if (len == 13 && "authorization".equalsIgnoreCase(headerName) && mobileMapsOAuthFallbackActive) {
+            if (Boolean.TRUE.equals(CRONET_BUILDER_HAS_API_KEY.get(builder))) {
+                CRONET_BUILDER_AUTH_REWRITE.put(builder, REWRITE_MODE_NEUTRALIZE_AUTH);
+                ZaxorMapsPrefs.recordHit("api_identity.cronet_auth_neutralized");
+                return "1";
+            }
+            String apiKey = cachedMobileMapsApiKey;
+            if (apiKey != null && !apiKey.isEmpty()) {
+                CRONET_BUILDER_HAS_API_KEY.put(builder, Boolean.TRUE);
+                CRONET_BUILDER_AUTH_REWRITE.put(builder, REWRITE_MODE_TO_API_KEY);
+                ZaxorMapsPrefs.recordHit("api_identity.cronet_auth_to_apikey");
+                return apiKey;
+            }
+        }
+        return normalized;
+    }
+
+    /** Paired header-name bridge for {@link #rewriteCronetHeaderValue(Object, String, String)}. */
+    public static String rewriteCronetHeaderName(Object builder, String headerName) {
+        if (builder == null || headerName == null) return headerName;
+        if (headerName.length() == 13 && "authorization".equalsIgnoreCase(headerName)) {
+            Integer mode = CRONET_BUILDER_AUTH_REWRITE.remove(builder);
+            if (mode != null) {
+                if (mode == REWRITE_MODE_TO_API_KEY) {
+                    return "x-goog-api-key";
+                }
+                if (mode == REWRITE_MODE_NEUTRALIZE_AUTH) {
+                    return "x-goog-maps-compat";
+                }
+            }
+        }
+        return headerName;
+    }
+
+    static boolean isMobileMapsOAuthFallbackActiveForTest() {
+        return mobileMapsOAuthFallbackActive;
+    }
+
+    static void resetAuthCompatForTest() {
+        appContext = null;
+        cachedMicrogFingerprint = null;
+        cachedMobileMapsApiKey = null;
+        mobileMapsOAuthFallbackActive = false;
+        CRONET_BUILDER_URLS.clear();
+        CRONET_BUILDER_HAS_API_KEY.clear();
+        CRONET_BUILDER_AUTH_REWRITE.clear();
     }
 
     public static void registerGrpcKeys(Object pkgKey, Object certKey) {
