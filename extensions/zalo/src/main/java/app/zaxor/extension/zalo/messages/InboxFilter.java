@@ -79,6 +79,7 @@ public final class InboxFilter {
     private static final String TAG = "InboxFilter";
     private static final String BAR_TAG = "zaxor-inbox-filter-bar";
     private static final String ZDS_TAB_BAR_CLASS = "com.zing.zalo.zdesign.component.tab.ZdsTabBar";
+    private static final int TAG_HIDDEN_NATIVE_LABEL_ROW = 0x5A584E4C;
     private static final String MY_CLOUD_UID = "204278670";
     private static final String ZALO_SYSTEM_UID = "68386082";
     public static final String DEFAULT_VISIBLE_MODES = "PRIORITY,OTHER";
@@ -1232,7 +1233,12 @@ public final class InboxFilter {
         }
         int topOverlap = visible ? fullBleedTop : 0;
         int nativeTabOffset = visible ? findVisibleNativeTabBarHeight(handle.rootView) : 0;
-        handle.nativeTabBar = nativeTabOffset > 0 ? tabBarBesideStrip(handle) : null;
+        if (nativeTabOffset > 0 || handle.nativeTabBar == null || handle.nativeTabBar.get() == null) {
+            WeakReference<View> beside = tabBarBesideStrip(handle);
+            if (beside != null) {
+                handle.nativeTabBar = beside;
+            }
+        }
         int targetMargin = resolveOverlayDockTopMargin(
             visible, topOverlap, nativeTabOffset, ZaloUi.px(ctx, 4), ZaloUi.px(ctx, 2));
         ViewGroup.LayoutParams lp = handle.rootView.getLayoutParams();
@@ -1273,12 +1279,21 @@ public final class InboxFilter {
         for (int up = 0; up < 4 && cur.getParent() instanceof View; up++) {
             cur = (View) cur.getParent();
             View zds = findViewByClassName(cur, ZDS_TAB_BAR_CLASS);
-            if (zds != null && zds.getVisibility() == View.VISIBLE) {
+            if (zds != null && isSelfAndAncestorsVisible(zds, cur)) {
                 int h = zds.getHeight() > 0 ? zds.getHeight() : zds.getMeasuredHeight();
                 if (h > 0) return h;
             }
         }
         return 0;
+    }
+
+    private static boolean isSelfAndAncestorsVisible(View view, View stopAt) {
+        for (View v = view; v != null; ) {
+            if (v.getVisibility() != View.VISIBLE) return false;
+            if (v == stopAt || !(v.getParent() instanceof View)) break;
+            v = (View) v.getParent();
+        }
+        return true;
     }
 
     static void ensureListClearsDock(BarHandle handle, boolean visible) {
@@ -1505,12 +1520,63 @@ public final class InboxFilter {
     private static void pinLabelRow(BarHandle handle) {
         View strip = handle.rootView;
         if (strip.getVisibility() != View.VISIBLE || !(strip.getParent() instanceof ViewGroup)) return;
+        if (syncNativeLabelRowVisibility(handle, true)) {
+            updateFullBleedTopOffset(handle, true);
+            ensureListClearsDock(handle, true);
+            return;
+        }
         View bar = handle.nativeTabBar == null ? null : handle.nativeTabBar.get();
         if (bar == null) return;
         View row = childHolding(bar, (ViewGroup) strip.getParent());
         if (row != null && row.getVisibility() == View.VISIBLE && row.getTranslationY() != 0f) {
             row.setTranslationY(0f);
         }
+    }
+
+    /**
+     * Hides Zalo's native {@code Ưu tiên | Khác} row in overlay mode when the user has turned off
+     * both {@link Mode#PRIORITY} and {@link Mode#OTHER} in {@link #showVisibleTabsDialog}, and
+     * restores it if either mode is re-enabled or the glass dock is turned off.
+     */
+    private static boolean syncNativeLabelRowVisibility(BarHandle handle, boolean barVisible) {
+        if (handle == null || handle.inPlaceMode || handle.rootView == null) return false;
+        if (!(handle.rootView.getParent() instanceof ViewGroup)) return false;
+        Context ctx = handle.rootView.getContext();
+        if (ctx == null) return false;
+
+        View bar = handle.nativeTabBar == null ? null : handle.nativeTabBar.get();
+        if (bar == null) {
+            WeakReference<View> ref = tabBarBesideStrip(handle);
+            if (ref != null) {
+                handle.nativeTabBar = ref;
+                bar = ref.get();
+            }
+        }
+        if (bar == null) return false;
+
+        View row = childHolding(bar, (ViewGroup) handle.rootView.getParent());
+        if (row == null) return false;
+
+        Set<Mode> modes = getVisibleModes(ctx);
+        boolean hideNativePriorityOther = barVisible
+            && !modes.contains(Mode.PRIORITY)
+            && !modes.contains(Mode.OTHER);
+        if (hideNativePriorityOther) {
+            if (row.getVisibility() != View.GONE) {
+                row.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, Boolean.TRUE);
+                row.setVisibility(View.GONE);
+                return true;
+            }
+            return false;
+        }
+        if (Boolean.TRUE.equals(row.getTag(TAG_HIDDEN_NATIVE_LABEL_ROW))) {
+            row.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, null);
+            if (row.getVisibility() == View.GONE) {
+                row.setVisibility(View.VISIBLE);
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The child of {@code parent} that holds {@code view}, or null when {@code view} is not inside it. */
@@ -1628,6 +1694,8 @@ public final class InboxFilter {
             handle.rootView.setVisibility(visible ? View.VISIBLE : View.GONE);
             if (handle.inPlaceMode && handle.backup != null) {
                 applyInPlaceRowState(handle, visible);
+            } else {
+                syncNativeLabelRowVisibility(handle, visible);
             }
             updateFullBleedTopOffset(handle, visible);
             ensureListClearsDock(handle, visible);
