@@ -442,6 +442,14 @@ public class InboxLabelRowPinRobolectricTest {
         InboxFilter.refreshAllBars(false);
         frame();
         assertEquals(View.VISIBLE, row.getVisibility());
+
+        InboxFilter.setHideNativeTabsEnabled(context, true);
+        frame();
+        assertEquals(View.GONE, row.getVisibility());
+
+        InboxFilter.setHideNativeTabsEnabled(context, false);
+        frame();
+        assertEquals(View.VISIBLE, row.getVisibility());
     }
 
     /** One measure and layout of the window, and its pre-draw, with no posted work run. */

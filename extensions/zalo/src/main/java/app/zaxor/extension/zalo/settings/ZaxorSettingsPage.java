@@ -2633,7 +2633,7 @@ public final class ZaxorSettingsPage {
                 : "Floating Liquid Glass tab dock replacing Priority/Other: All · Custom colored tabs · Priority · Other · Unread · Groups · Strangers · OA, 1-tap + quick add & direct inline top editor";
             boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true);
             boolean tagsOn = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, true);
-            View[] chipChildren = new View[8];
+            View[] chipChildren = new View[9];
             View chipRow = ZaloUi.toggleRow(chipGroup, context, chipLabel, "grid_view",
                 chipMasterOn, darkMode,
                 (button, checked) -> {
@@ -2642,7 +2642,7 @@ public final class ZaxorSettingsPage {
                     for (int idx = 0; idx < chipChildren.length; idx++) {
                         View child = chipChildren[idx];
                         if (child == null) continue;
-                        boolean show = checked && (idx < 6 || curTags);
+                        boolean show = checked && (idx < 7 || curTags);
                         ZaloUi.setChildRowVisible(list, child, show, true);
                     }
                 });
@@ -2667,59 +2667,71 @@ public final class ZaxorSettingsPage {
             chipGroup.addView(visibleTabsRow);
             chipChildren[1] = visibleTabsRow;
 
+            String hideNativeTabsLabel = vietnamese
+                ? "Ẩn thanh \"Ưu tiên | Khác\" gốc của Zalo"
+                : "Hide native \"Priority | Other\" bar";
+            String hideNativeTabsNote = vietnamese
+                ? "Ẩn hoàn toàn hàng tab Ưu tiên / Khác mặc định của Zalo phía trên thanh lọc kính lỏng"
+                : "Completely hides Zalo's default Priority / Other row above the Liquid Glass filter bar";
+            chipChildren[2] = ZaloUi.toggleRow(chipGroup, context, hideNativeTabsLabel, "eye_off",
+                prefs.getBoolean(ZaxorPrefs.HIDE_NATIVE_INBOX_TABS, false), darkMode,
+                (button, checked) -> InboxFilter.setHideNativeTabsEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[2]), hideNativeTabsLabel, hideNativeTabsNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[2], "an thanh uu tien khac goc zalo hide native priority other tab bar");
+
             String countLabel = vietnamese ? "Đếm số tin chưa đọc trên từng tab" : "Show unread counts on filter tabs";
             String countNote = vietnamese
                 ? "Hiển thị số lượng hội thoại chưa đọc ngay cạnh tên tab và tem chat (VD: Nhóm · 3)"
                 : "Displays live unread conversation counts next to each tab and chat tag (e.g. Groups · 3)";
-            chipChildren[2] = ZaloUi.toggleRow(chipGroup, context, countLabel, "notif",
+            chipChildren[3] = ZaloUi.toggleRow(chipGroup, context, countLabel, "notif",
                 prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_SHOW_COUNTS, true), darkMode,
                 (button, checked) -> InboxFilter.setShowCountsEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[2]), countLabel, countNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[2], "inbox filter count unread badge dem so chua doc tab");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[3]), countLabel, countNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[3], "inbox filter count unread badge dem so chua doc tab");
 
             String filterGlassLabel = vietnamese ? "Kính lỏng cho thanh lọc tin nhắn" : "Liquid Glass inbox filter bar";
             String filterGlassNote = vietnamese
                 ? "Phủ kính lỏng khúc xạ trực tiếp khi cuộn danh sách hội thoại phía sau thanh tab phân loại"
                 : "Renders live refractive Liquid Glass behind the filter bar as conversations scroll beneath it";
-            chipChildren[3] = ZaloUi.toggleRow(chipGroup, context, filterGlassLabel, "magic_stick",
+            chipChildren[4] = ZaloUi.toggleRow(chipGroup, context, filterGlassLabel, "magic_stick",
                 prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, true), darkMode,
                 (button, checked) -> InboxFilter.setGlassBarEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[3]), filterGlassLabel, filterGlassNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[3], "liquid glass inbox filter bar kinh long thanh loc");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), filterGlassLabel, filterGlassNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[4], "liquid glass inbox filter bar kinh long thanh loc");
 
             String swipeTabsLabel = vietnamese ? "Vuốt trái/phải để chuyển tab lọc" : "Swipe left/right to switch filter tabs";
             String swipeTabsNote = vietnamese
                 ? "Vuốt ngang trên danh sách hội thoại để chuyển giữa các tab phân loại chat thay vì chuyển thanh dock bên dưới"
                 : "Swipe horizontally on the chat list to switch inbox filter tabs instead of switching bottom dock tabs";
-            chipChildren[4] = ZaloUi.toggleRow(chipGroup, context, swipeTabsLabel, "chat",
+            chipChildren[5] = ZaloUi.toggleRow(chipGroup, context, swipeTabsLabel, "chat",
                 prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_SWIPE_TABS, true), darkMode,
                 (button, checked) -> InboxFilter.setSwipeTabsEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), swipeTabsLabel, swipeTabsNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[4], "swipe vuot trai phai chuyen tab phan loai chat dock luot ngang");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[5]), swipeTabsLabel, swipeTabsNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[5], "swipe vuot trai phai chuyen tab phan loai chat dock luot ngang");
 
             String tagLabel = vietnamese ? "Tem chat tùy chỉnh (Chạy 100% nội bộ)" : "Local custom Chat Tags";
             String tagNote = vietnamese
                 ? "Tự tạo tem màu (VIP, Công việc, Khách hàng...) gắn khi nhấn giữ hội thoại & lọc ngay trên thanh tab — không cần Zalo Business"
                 : "Create custom colored tags, assign on chat long-press, and filter on the tab bar — works offline on any account";
-            chipChildren[5] = ZaloUi.toggleRow(chipGroup, context, tagLabel, "grid_view",
+            chipChildren[6] = ZaloUi.toggleRow(chipGroup, context, tagLabel, "grid_view",
                 tagsOn, darkMode,
                 (button, checked) -> {
                     ChatTags.setEnabled(context, checked);
-                    if (chipChildren[6] != null) ZaloUi.setChildRowVisible(list, chipChildren[6], checked, true);
                     if (chipChildren[7] != null) ZaloUi.setChildRowVisible(list, chipChildren[7], checked, true);
+                    if (chipChildren[8] != null) ZaloUi.setChildRowVisible(list, chipChildren[8], checked, true);
                 });
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[5]), tagLabel, tagNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[5], "chat tag tem chat phan loai nhan mau custom local business");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[6]), tagLabel, tagNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[6], "chat tag tem chat phan loai nhan mau custom local business");
 
             String badgeLabel = vietnamese ? "Hiện tem màu ngay trên dòng hội thoại" : "Show colored tag pills on chat rows";
             String badgeNote = vietnamese
                 ? "Gắn viên thuốc tem màu nhỏ gọn đầu dòng xem trước tin nhắn trong danh sách hội thoại"
                 : "Displays compact colored tag pills at the start of each tagged conversation preview row";
-            chipChildren[6] = ZaloUi.toggleRow(chipGroup, context, badgeLabel, "chat",
+            chipChildren[7] = ZaloUi.toggleRow(chipGroup, context, badgeLabel, "chat",
                 prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_SHOW_ROW_BADGE, true), darkMode,
                 (button, checked) -> ChatTags.setRowBadgeEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[6]), badgeLabel, badgeNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[6], "tem chat badge pill row preview nhan mau dong chat");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[7]), badgeLabel, badgeNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[7], "tem chat badge pill row preview nhan mau dong chat");
 
             String manageTitle = vietnamese ? "Quản lý tab phân loại (Sửa tên / Kéo sắp xếp / Đổi màu)" : "Manage custom tabs (Rename / Reorder / Color)";
             View manageRow = ZaloUi.row(context, manageTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
@@ -2738,10 +2750,10 @@ public final class ZaxorSettingsPage {
             }));
             SettingsSearch.tagKeywords(manageRow, "manage chat tags tem chat tao sua xoa mau phan loai");
             chipGroup.addView(manageRow);
-            chipChildren[7] = manageRow;
+            chipChildren[8] = manageRow;
 
             for (int idx = 0; idx < chipChildren.length; idx++) {
-                boolean show = chipMasterOn && (idx < 6 || tagsOn);
+                boolean show = chipMasterOn && (idx < 7 || tagsOn);
                 chipChildren[idx].setVisibility(show ? View.VISIBLE : View.GONE);
             }
         }

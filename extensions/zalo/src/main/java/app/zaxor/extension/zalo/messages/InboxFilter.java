@@ -207,6 +207,16 @@ public final class InboxFilter {
         ZaxorPrefs.of(context).edit().putBoolean(ZaxorPrefs.INBOX_FILTER_SWIPE_TABS, enabled).apply();
     }
 
+    public static boolean isHideNativeTabsEnabled(Context context) {
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.HIDE_NATIVE_INBOX_TABS, false);
+    }
+
+    public static void setHideNativeTabsEnabled(Context context, boolean enabled) {
+        if (context == null) return;
+        ZaxorPrefs.of(context).edit().putBoolean(ZaxorPrefs.HIDE_NATIVE_INBOX_TABS, enabled).apply();
+        refreshAllBars(false);
+    }
+
     /** Immutable entry describing one tab position on the floating InboxTabDock (left to right). */
     public static final class TabSlot {
         public final Mode mode;
@@ -1558,24 +1568,38 @@ public final class InboxFilter {
 
         Set<Mode> modes = getVisibleModes(ctx);
         boolean hideNativePriorityOther = barVisible
-            && !modes.contains(Mode.PRIORITY)
-            && !modes.contains(Mode.OTHER);
+            && (isHideNativeTabsEnabled(ctx)
+                || (!modes.contains(Mode.PRIORITY) && !modes.contains(Mode.OTHER)));
         if (hideNativePriorityOther) {
+            boolean changed = false;
             if (row.getVisibility() != View.GONE) {
                 row.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, Boolean.TRUE);
                 row.setVisibility(View.GONE);
-                return true;
+                changed = true;
             }
-            return false;
+            if (bar != row && bar.getVisibility() != View.GONE) {
+                bar.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, Boolean.TRUE);
+                bar.setVisibility(View.GONE);
+                changed = true;
+            }
+            return changed;
         }
+        boolean restored = false;
         if (Boolean.TRUE.equals(row.getTag(TAG_HIDDEN_NATIVE_LABEL_ROW))) {
             row.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, null);
             if (row.getVisibility() == View.GONE) {
                 row.setVisibility(View.VISIBLE);
-                return true;
+                restored = true;
             }
         }
-        return false;
+        if (bar != row && Boolean.TRUE.equals(bar.getTag(TAG_HIDDEN_NATIVE_LABEL_ROW))) {
+            bar.setTag(TAG_HIDDEN_NATIVE_LABEL_ROW, null);
+            if (bar.getVisibility() == View.GONE) {
+                bar.setVisibility(View.VISIBLE);
+                restored = true;
+            }
+        }
+        return restored;
     }
 
     /** The child of {@code parent} that holds {@code view}, or null when {@code view} is not inside it. */

@@ -189,6 +189,8 @@ public final class ZaxorPrefs {
     public static final String INBOX_FILTER_SWIPE_TABS = "inbox_filter_swipe_tabs";
     /** Comma-separated visible built-in Inbox filter modes (or "NONE"); default "PRIORITY,OTHER". */
     public static final String INBOX_FILTER_VISIBLE_MODES = "inbox_filter_visible_modes";
+    /** Hide Zalo's native "Ưu tiên | Khác" ZdsTabBar row when the glass filter bar is active; default off. */
+    public static final String HIDE_NATIVE_INBOX_TABS = "hide_native_inbox_tabs";
     /** Enable local custom Chat Tags ("Tem chat") in filter tabs, long-press menu, and chat list; default on. */
     public static final String CHAT_TAGS_ENABLED = "chat_tags_enabled";
     /** Show colored Tem chat pill badges directly on conversation rows in Messages list; default on. */
