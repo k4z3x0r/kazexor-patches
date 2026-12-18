@@ -1540,7 +1540,6 @@ public final class InboxFilter {
      */
     private static boolean syncNativeLabelRowVisibility(BarHandle handle, boolean barVisible) {
         if (handle == null || handle.inPlaceMode || handle.rootView == null) return false;
-        if (!(handle.rootView.getParent() instanceof ViewGroup)) return false;
         Context ctx = handle.rootView.getContext();
         if (ctx == null) return false;
 
@@ -1554,7 +1553,7 @@ public final class InboxFilter {
         }
         if (bar == null) return false;
 
-        View row = childHolding(bar, (ViewGroup) handle.rootView.getParent());
+        View row = resolveNativeLabelRowRoot(bar, handle);
         if (row == null) return false;
 
         Set<Mode> modes = getVisibleModes(ctx);
@@ -1595,15 +1594,47 @@ public final class InboxFilter {
      * reads only that reference before each frame. The conversation list is not searched.
      */
     private static WeakReference<View> tabBarBesideStrip(BarHandle handle) {
-        if (!(handle.rootView.getParent() instanceof ViewGroup)) return null;
-        ViewGroup parent = (ViewGroup) handle.rootView.getParent();
-        for (int i = 0; i < parent.getChildCount(); i++) {
-            View child = parent.getChildAt(i);
-            if (child == handle.rootView || child == handle.listView) continue;
-            View hit = findViewByClassName(child, ZDS_TAB_BAR_CLASS);
-            if (hit != null) return new WeakReference<>(hit);
+        if (handle == null || handle.rootView == null) return null;
+        View cur = handle.rootView;
+        for (int up = 0; up < 5 && cur.getParent() instanceof ViewGroup; up++) {
+            ViewGroup parent = (ViewGroup) cur.getParent();
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View child = parent.getChildAt(i);
+                if (child == cur || child == handle.rootView || child == handle.listView) continue;
+                View hit = findViewByClassName(child, ZDS_TAB_BAR_CLASS);
+                if (hit != null) return new WeakReference<>(hit);
+            }
+            cur = parent;
         }
         return null;
+    }
+
+    /**
+     * Returns the highest ancestor of {@code bar} that does not contain {@code rootView} or
+     * {@code listView}, so hiding it collapses the entire native {@code Ưu tiên | Khác} row
+     * regardless of how many wrapper containers Zalo places around {@code ZdsTabBar}.
+     */
+    private static View resolveNativeLabelRowRoot(View bar, BarHandle handle) {
+        if (bar == null || handle == null) return null;
+        View candidate = bar;
+        for (View v = bar; v.getParent() instanceof ViewGroup; ) {
+            ViewGroup parent = (ViewGroup) v.getParent();
+            if (containsDescendant(parent, handle.rootView) || containsDescendant(parent, handle.listView)) {
+                return candidate;
+            }
+            candidate = parent;
+            v = parent;
+        }
+        return candidate;
+    }
+
+    private static boolean containsDescendant(ViewGroup ancestor, View target) {
+        if (ancestor == null || target == null) return false;
+        if (ancestor == target) return true;
+        for (ViewParent p = target.getParent(); p != null; p = p.getParent()) {
+            if (p == ancestor) return true;
+        }
+        return false;
     }
 
     private static InboxTabDock createDock(Context context, View listView, boolean alwaysSample) {
