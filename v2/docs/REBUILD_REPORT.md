@@ -16,7 +16,7 @@
 | Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
 | Dựng trên Linux | PASS | [Hai lần dựng](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50438377644/job/155628419059) sau sửa Zalo khớp SHA-256 trên Windows. Các đợt trước có lần phải thử lại do HTTP 429 |
 | Bước chuẩn bị | PASS | [Chạy hàm prepare trên kho tạm](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50438377644/job/155628419131), ký thử bằng khóa tạm, không công bố |
-| Nghiệm thu | FAIL | [CI commit 453a7cc7](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50451207048) dựng ứng viên, so sánh, lịch sử, liên kết và chuẩn bị đều PASS; bước nghiệm thu chặn vì `zalo.api34=FAIL`, `zalo.api35_control=FAIL`, `zalo.launch=FAIL`, `zalo.feature=BLOCKED`, `locket.feature=MANUAL_TEST_REQUIRED` |
+| Nghiệm thu | FAIL | [CI commit 08fc710a](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50452746195) dựng ứng viên/so sánh, lịch sử, liên kết và chuẩn bị đều PASS; nghiệm thu chặn vì `zalo.api34=FAIL`, `zalo.api35_control=FAIL`, `zalo.launch=FAIL`, `zalo.feature=BLOCKED`, `locket.feature=MANUAL_TEST_REQUIRED`. Bằng chứng paired trên API 35 xác nhận stock PASS và bản ký lại FAIL trên cùng AVD |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | DEX trong MPP | PASS | [Android dexdump](../scripts/verify_dex.py) kiểm tra tổng kiểm, 14 lớp, hai đường gọi sửa XML và từ chối bản thử bị đổi một byte |
