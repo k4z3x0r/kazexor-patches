@@ -24,3 +24,11 @@ SHA-256 chứng thư ứng dụng `1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517
 3. Nếu có lỗi, thu hẹp thay đổi vào đúng biến thể bài bị ảnh hưởng sau khi xác nhận cấu trúc thực tế. Yêu cầu hướng dẫn đọc được đến cuối, nút tiếp tục và vùng trả lời đều dùng được, tiêu điểm và thao tác nhấn giữ nguyên. Từ chối cấu trúc thiếu, trùng hoặc dùng chung không tách được. Kiểm thử cả bố cục không liên quan, hướng phải sang trái và TalkBack. Không thay quyền, hành vi tài khoản, nội dung bài, nhận thưởng hoặc gói dịch vụ.
 
 **NOT_APPLICABLE** cho thử bản vá và Morphe validate ở mốc này vì chưa có phép biến đổi đáp ứng tiêu chí. Không dùng mã 1.x làm hướng dẫn.
+
+## Khởi động gốc ngày 19/12/2026
+
+**PASS** cho một lần mở mới đến màn hình chào. [Biên bản đã lọc](APP-14-stock-api35.json) ghi đúng ba phần gốc sau cài. AVD Pixel 6 mới chạy ẩn với Google Play Android 15 API 35, ABI x86_64 hỗ trợ dịch ARM64, hai lõi, 2.560 MiB RAM, tắt hai camera, không nạp snapshot. Đã kiểm tra riêng tên AVD, phiên bản hệ thống, quyền shell thông thường, ro.debuggable bằng 0 và không có dữ liệu gói trước khi cài. ADB tạm thời ngoại tuyến lúc khởi động AVD, đã xác nhận lại đúng máy trước khi thao tác.
+
+Cài bằng `adb install-multiple --no-incremental`. Kiểm tra SHA-256 của từng tệp đã cài bằng `pm path` và `sha256sum`. Không có bản ghi thoát trước khi mở. Hệ thống phân giải MAIN/LAUNCHER đến `.app.LoginActivity`. Tính từ khi `am start -W` trả về thành công, tiến trình chính và hoạt động ở tiền cảnh đều hiện diện tại 3, 7, 15 và 65 giây. Sau mẫu cuối, không có bản ghi thoát của gói. Đối chiếu cây giao diện trong bộ nhớ với danh sách nhãn cho phép thấy “Get started” và “I already have an account”. Không lưu ảnh, cây giao diện hay nhật ký gốc. Đối chiếu lại mã băm, gỡ gói thử, xác nhận gói vắng mặt và tắt AVD.
+
+**MANUAL_TEST_REQUIRED** cho lộ trình và bài học. Màn hình chào có lựa chọn bắt đầu và đăng nhập nên lượt thử không dừng ở màn tải đầu tiên. Không nhấn chọn, không đăng nhập, không vào lộ trình. Một lượt trên API 35 chưa xác nhận lỗi của gói đã vá trên Android 17 trong #296. Vẫn cần đối chứng ký lại, các lượt lặp và thử cỡ chữ trên máy riêng trước khi quyết định triển khai.
