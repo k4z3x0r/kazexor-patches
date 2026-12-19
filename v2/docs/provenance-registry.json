@@ -61,7 +61,7 @@
     },
     {
       "path": "gradle/verification-metadata.xml",
-      "sha256": "e7486cb6002c78ad5b4f317040125d37de6cf9529dc33bdf045b449ab2c82525",
+      "sha256": "d2a1d2595d9bf15953f437deb2dc977c4021e82e54e527d1cb80735a08fabd48",
       "author": "Gradle",
       "origin": "GENERATED",
       "license": "GPL-3.0-only",

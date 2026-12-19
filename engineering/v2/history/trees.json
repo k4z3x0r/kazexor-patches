@@ -1,0 +1,1234 @@
+[
+  {
+    "repo": "Akash-Sriram/morphe-google-photos",
+    "status": "PASS",
+    "commit": "6fe105e9e8990ca8a7db4d84d59e7c7437dab9f1",
+    "licenseHint": null,
+    "entries": 539,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/shared/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      }
+    ]
+  },
+  {
+    "repo": "Allvoid/arsound",
+    "status": "PASS",
+    "commit": "b0375f25d1560883da370650998c37755f29d5b9",
+    "licenseHint": "GPL-3.0",
+    "entries": 2337,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/arsound-shared/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/arsound/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/arsound/stub/src/main/AndroidManifest.xml"
+      }
+    ]
+  },
+  {
+    "repo": "MorpheApp/morphe-patches",
+    "status": "PASS",
+    "commit": "38d767448dfaec76a5d4d8ef1a007f958bdcb8d9",
+    "licenseHint": "GPL-3.0",
+    "entries": 5534,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/assistant/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/reddit/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/shared/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "patches/src/main/resources/license/MORPHE_LICENSE.TXT"
+      }
+    ]
+  },
+  {
+    "repo": "MorpheApp/morphe-patches-template",
+    "status": "PASS",
+    "commit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+    "licenseHint": "GPL-3.0",
+    "entries": 68,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "11046c14163a095dcb1635d5a66e7fde105fa22a",
+        "path": ".github/scripts/issue-triage/triage.js"
+      },
+      {
+        "blob": "36981b7950b1869013d0b32ba8786d802eeb08c5",
+        "path": ".github/workflows/issue_triage.yml"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "70ed4ae05c7516b9deaf1a2adb8265223357095e",
+        "path": "extensions/proguard-rules.pro"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "Nezumi-2711/morphe-patches",
+    "status": "PASS",
+    "commit": "8b5a37aa6c43b665c11714dd3f717542e7c5755a",
+    "licenseHint": "GPL-3.0",
+    "entries": 559,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "70ed4ae05c7516b9deaf1a2adb8265223357095e",
+        "path": "extensions/proguard-rules.pro"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "2f9728a9015804ecf172fdefa84311c398f51617",
+        "path": "gradle/wrapper/gradle-wrapper.properties"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      },
+      {
+        "blob": "709180fe03914811179b2a3ed78cd3fd0b65d71b",
+        "path": "patches/src/main/resources/zalo/icon/glitch/background.png"
+      },
+      {
+        "blob": "08b03661b1906cf441ed6aa20a1ef97385830657",
+        "path": "patches/src/main/resources/zalo/icon/glitch/foreground.png"
+      },
+      {
+        "blob": "8ba8beeea4d3f6d31bc623d75d41de005dc0c042",
+        "path": "patches/src/main/resources/zalo/icon/glitch/legacy.png"
+      },
+      {
+        "blob": "79b1817bcfbd9569a1e671481e72194ea03c8dcb",
+        "path": "patches/src/main/resources/zalo/icon/glitch/monochrome.png"
+      },
+      {
+        "blob": "15634d91425b590c22b6f7dab5fa9ac59660e201",
+        "path": "patches/src/main/resources/zalo/icon/glitch/notification.png"
+      },
+      {
+        "blob": "b7eb3a57450316448c0768b0d607016246b38d49",
+        "path": "patches/src/main/resources/zalo/icon/nature/background.png"
+      },
+      {
+        "blob": "08b03661b1906cf441ed6aa20a1ef97385830657",
+        "path": "patches/src/main/resources/zalo/icon/nature/foreground.png"
+      },
+      {
+        "blob": "b117f0d09c5d400c2f3509c68df9d177f986f99b",
+        "path": "patches/src/main/resources/zalo/icon/nature/legacy.png"
+      },
+      {
+        "blob": "79b1817bcfbd9569a1e671481e72194ea03c8dcb",
+        "path": "patches/src/main/resources/zalo/icon/nature/monochrome.png"
+      },
+      {
+        "blob": "15634d91425b590c22b6f7dab5fa9ac59660e201",
+        "path": "patches/src/main/resources/zalo/icon/nature/notification.png"
+      },
+      {
+        "blob": "0e251dfaa8624fa737d3014d6a0bd8decb474027",
+        "path": "patches/src/main/resources/zalo/icon/pixel/background.png"
+      },
+      {
+        "blob": "08b03661b1906cf441ed6aa20a1ef97385830657",
+        "path": "patches/src/main/resources/zalo/icon/pixel/foreground.png"
+      },
+      {
+        "blob": "cd4bfdcfb139220495e834ff3503242091603bf1",
+        "path": "patches/src/main/resources/zalo/icon/pixel/legacy.png"
+      },
+      {
+        "blob": "89d9eea7353f569968f5f2b193049c288e81b33c",
+        "path": "patches/src/main/resources/zalo/icon/pixel/monochrome.png"
+      },
+      {
+        "blob": "09f76e4acf7c42364aad7cb9ad1c985c70e55301",
+        "path": "patches/src/main/resources/zalo/icon/pixel/notification.png"
+      }
+    ]
+  },
+  {
+    "repo": "QWEA0/Liquid-Glass-Android",
+    "status": "PASS",
+    "commit": "09006632f03cd07eb5341a27b16175eee0fcd1ab",
+    "licenseHint": "MIT",
+    "entries": 219,
+    "matches": [
+      {
+        "blob": "8072ee00dbf16d9161b7464ef3d2194a7d659bcc",
+        "path": "liquidglass/src/main/AndroidManifest.xml"
+      }
+    ]
+  },
+  {
+    "repo": "RookieEnough/De-Vanced",
+    "status": "PASS",
+    "commit": "2ed98b3ee43265ce12a31e4d25b1c888e6dba956",
+    "licenseHint": "GPL-3.0",
+    "entries": 605,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/messenger/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/shared-gmscore/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/shared/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      }
+    ]
+  },
+  {
+    "repo": "RyuuseiAkira/locket-patches",
+    "status": "PASS",
+    "commit": "e06358319609defb765e98fba2b85e7d6976c00c",
+    "licenseHint": "GPL-3.0",
+    "entries": 439,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "11046c14163a095dcb1635d5a66e7fde105fa22a",
+        "path": ".github/scripts/issue-triage/triage.js"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "8072ee00dbf16d9161b7464ef3d2194a7d659bcc",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "2f9728a9015804ecf172fdefa84311c398f51617",
+        "path": "gradle/wrapper/gradle-wrapper.properties"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "ShindouAris/morphe-patches",
+    "status": "PASS",
+    "commit": "5ab61386b33a44549366c943c4bc80b4acdaf5f7",
+    "licenseHint": "GPL-3.0",
+    "entries": 954,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/waze/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/wyn/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "SysAdminDoc/HushFacebook",
+    "status": "PASS",
+    "commit": "934d6ae85e58fa363b7bd49b17fc48259e321556",
+    "licenseHint": "GPL-3.0",
+    "entries": 3069,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/facebooklite/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/shared/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "SysAdminDoc/HushMessenger",
+    "status": "PASS",
+    "commit": "d1f7fe851dbaabfdfe3e08d916f8d83f2dd60d4e",
+    "licenseHint": "GPL-3.0",
+    "entries": 949,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "andrewliang25/morphe-patches",
+    "status": "PASS",
+    "commit": "7b7115fceca9246668cfd6309e17a36e1fa0dd15",
+    "licenseHint": "GPL-3.0",
+    "entries": 245,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      }
+    ]
+  },
+  {
+    "repo": "bearinmindcat/morphe-patches",
+    "status": "PASS",
+    "commit": "fe4a6a149b0f111d32079b4ab32953995b4efbb5",
+    "licenseHint": "GPL-3.0",
+    "entries": 9916,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/alltrails/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/asuslauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/coloroscalculator/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/coloroscamera/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosclock/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/coloroscompass/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/coloroscontacts/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosdocuments/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosgallery/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/coloroslauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosmyfiles/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosnotes/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosscreenrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/colorosweather/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/gmail/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorcalculator/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorcalendar/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorclock/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorcompass/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorfiles/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorhome/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honornotes/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorscreenrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorvideoplayer/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/honorweather/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/kayak/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/lggallery/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/lgquickmemo/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/motolauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/nothinglauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/nothingrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/nothingscreenshot/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/onepluslauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/photos/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/pixellauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/redmagicgamespace/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungcalculator/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungcalendar/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungcapture/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungclock/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungclone/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungcontacts/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungeditorlite/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungemail/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungfinder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunggallery/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunggoodlock/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunghealthmonitor/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunghomeup/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunginternet/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungkeyboard/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsunglauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungmessages/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungmusic/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungmyfiles/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungnotes/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungonehand/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungphone/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungphotoeditor/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungreminder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungroutines/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungscreenrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungsoundassistant/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungvideolibrary/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungvideoplayer/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungvoicerecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungweather/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/samsungwonderland/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/sonylauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/waze/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomicalendar/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomicompass/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomigallery/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomigalleryeditor/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomilauncher/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaominotes/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomirecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomiscanner/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomiscreenrecorder/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/xiaomiweather/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/yelp/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      }
+    ]
+  },
+  {
+    "repo": "hmy0901/GPhotos-MediaScanner",
+    "status": "PASS",
+    "commit": "c9f55703968215392cdecc3d7f0db23ab73c8c8c",
+    "licenseHint": "GPL-3.0",
+    "entries": 136,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "b325684076bba981f61919447e03338bb5751271",
+        "path": ".github/assets/blank-app-icon.svg"
+      },
+      {
+        "blob": "4f9ac0de2cfcc26897856168199d4ae7a0cc456c",
+        "path": ".github/assets/universal-icon.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "lokesh-sparrow/loki-patches",
+    "status": "PASS",
+    "commit": "9a75565a2977549d8b18c7292dbbc8016b58999e",
+    "licenseHint": "GPL-3.0",
+    "entries": 438,
+    "matches": [
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "longthree1/morphe-patches",
+    "status": "PASS",
+    "commit": "e9eb959c1a233a0a07f7198166aad5cacf02ae90",
+    "licenseHint": "GPL-3.0",
+    "entries": 81,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "8072ee00dbf16d9161b7464ef3d2194a7d659bcc",
+        "path": "extensions/soundcloud/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "mnhqngl/quang-patches",
+    "status": "PASS",
+    "commit": "596c0b30ec08223b4d445ecedfc8e18e080c95a2",
+    "licenseHint": "GPL-3.0",
+    "entries": 64,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "pablobaro/pablobaro-morphe-patches",
+    "status": "PASS",
+    "commit": "7c67ff8d15a1d41ad040026aed96149115690721",
+    "licenseHint": "GPL-3.0",
+    "entries": 119,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/pablobaro/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "rushiforai/morphe-patches",
+    "status": "PASS",
+    "commit": "1aa52934593635cde03763d0c11b97d8eeae4751",
+    "licenseHint": "GPL-3.0",
+    "entries": 1010,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      }
+    ]
+  },
+  {
+    "repo": "semicoloncolonel/mobile-morphe-patches",
+    "status": "PASS",
+    "commit": "518bd7ff5904049cdbdfa7b1b8a26a24f313057c",
+    "licenseHint": "GPL-3.0",
+    "entries": 1535,
+    "matches": [
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "2f9728a9015804ecf172fdefa84311c398f51617",
+        "path": "gradle/wrapper/gradle-wrapper.properties"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "sircoderin/morphe-patches",
+    "status": "PASS",
+    "commit": "4e35f79c227dcd589f64de4fe5eb2a6d00a92f5a",
+    "licenseHint": "GPL-3.0",
+    "entries": 86,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "0fa396f701884691df3e8b6cc6ed100cc20a346e",
+        "path": ".github/assets/add-to-morphe.svg"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "spicetify/morphe-patches",
+    "status": "PASS",
+    "commit": "a4741a4f71a01f35c1b99d6a29db5ed12269d05e",
+    "licenseHint": "GPL-3.0",
+    "entries": 546,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "097f9f98d9eec50af4ab357b4913aa9bf5a12b0e",
+        "path": ".gitattributes"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      }
+    ]
+  },
+  {
+    "repo": "toidicakhia/morphe-app-patches",
+    "status": "PASS",
+    "commit": "d7bef8e20202db7e930a3a9f2de481f7b140a549",
+    "licenseHint": "GPL-3.0",
+    "entries": 604,
+    "matches": [
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "51cbd2a6f8121b2ce12daf979b128058fb9672ee",
+        "path": "gradle/wrapper/gradle-wrapper.jar"
+      },
+      {
+        "blob": "2f9728a9015804ecf172fdefa84311c398f51617",
+        "path": "gradle/wrapper/gradle-wrapper.properties"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  },
+  {
+    "repo": "zeldrisho/morphe-patches",
+    "status": "PASS",
+    "commit": "7503e6fe0ae1147cbefa50466392f2f57f3c4a87",
+    "licenseHint": "GPL-3.0",
+    "entries": 181,
+    "matches": [
+      {
+        "blob": "2d6d258f47baddb6432e9c5e59a7997b18f6a78d",
+        "path": ".editorconfig"
+      },
+      {
+        "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "path": "LICENSE"
+      },
+      {
+        "blob": "9b65eb06cff68464b3002060558a2ffb482f343c",
+        "path": "extensions/extension/src/main/AndroidManifest.xml"
+      },
+      {
+        "blob": "249efbb032ce46a80c687c0723eb172e85f6a136",
+        "path": "gradlew"
+      },
+      {
+        "blob": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+        "path": "gradlew.bat"
+      }
+    ]
+  }
+]
