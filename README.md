@@ -1,153 +1,38 @@
-<a id="kazexor-patches"></a>
+![KazeXor Patches v2 · Chưa phát hành](.github/assets/kazexor-banner-v2.svg)
 
-<div align="center">
-
-![KazeXor Patches](.github/brand/banner.png)
-
-<details>
-<summary>Aurora X0R</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/kazexor-banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/kazexor-banner-light.svg">
-  <img alt="KazeXor Patches — Non-Root Android Patch Suite" src=".github/assets/kazexor-banner-dark.svg" width="100%">
-</picture>
-
-</details>
-
-<br/>
-
-[![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
-[![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
-![115 patches · 2 apps](https://img.shields.io/badge/115_patches-2_apps-10B981?style=for-the-badge)
-
-**Non-root Android patch suite compatible with Morphe · Single-target APK baseline · Transparent GPL-3.0 provenance**
-
-[Tiếng Việt](#tieng-viet) · [English](#english) · [Patch Catalog](PATCHES.md) · [Research KB](research/INDEX.md) · [Discussions](https://github.com/k4z3x0r/kazexor-patches/discussions)
-
-</div>
-
----
-
-<a id="tieng-viet"></a>
-
-## Tiếng Việt
-
-[Tra cứu bản vá](https://k4z3x0r.github.io/#android) · [Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs)
-
-**KazeXor Patches** là bộ bản vá Android không cần root tương thích Morphe, kết hợp các tính năng phát triển riêng của KazeXor với các bản vá phái sinh GPL-3.0/MIT từ cộng đồng được ghi công đầy đủ, đi kèm trung tâm cấu hình **Aurora X0R** tích hợp ngay trong cài đặt từng ứng dụng.
-
-### Chọn bản phát hành
-
-- **Dùng hằng ngày** · Chọn [bản ổn định mới nhất](https://github.com/k4z3x0r/kazexor-patches/releases/latest).
-- **Thử thay đổi mới** · Xem các bản có nhãn `Pre-release` trong [danh sách phát hành](https://github.com/k4z3x0r/kazexor-patches/releases).
-
-Đối chiếu tên gói và phiên bản APK trong [bảng tương thích](#ung-dung-ho-tro), sau đó [kiểm tra tệp tải về](docs/PATCHES.md). Chỉ những dòng ghi **Đã kiểm thử** mới xác nhận đã thử trên thiết bị thật.
-
-- **Một phiên bản mục tiêu / ứng dụng:** Toàn bộ bảng phiên bản, `patches-list.json`, `PATCHES.md` và metadata kiểm thử được đồng bộ tự động từ một nguồn sự thật duy nhất ([`docs/compatibility/app-baseline.json`](docs/compatibility/app-baseline.json)).
-- **Minh bạch trạng thái kiểm thử:** Cột **Trạng thái** tách biệt rõ **Phiên bản mục tiêu (`Mục tiêu · REA`)** đã xác minh APK gốc & chỉ mục tĩnh với **Phiên bản đã kiểm thử thiết bị thực (`Đã kiểm thử`)**.
-- **Kho tri thức nghiên cứu lâu dài:** Tài liệu kiến trúc, lịch sử phiên bản và báo cáo tương thích được lưu trữ tích lũy tại [`research/INDEX.md`](research/INDEX.md).
-
-<a id="huong-dan-cai-dat"></a>
-
-### Cài đặt nhanh
-
-1. [Thêm nguồn vào Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) (hoặc **Sources → + → Remote** → `https://github.com/k4z3x0r/kazexor-patches`).
-2. Chuẩn bị APK gốc khớp chính xác **tên gói** và **phiên bản mục tiêu** trong bảng dưới.
-3. Chọn các bản vá **Recommended**, bấm **Patch** và cài đặt.
-
-[Danh mục chi tiết](PATCHES.md) · [Xác minh gói tải về](docs/PATCHES.md) · [Báo lỗi](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose)
-
-<a id="ung-dung-ho-tro"></a>
-
-### Danh sách ứng dụng
-
-Toàn bộ danh mục đã loại bỏ các bản đăng ký thử nghiệm chưa có mã xử lý và các ứng dụng chưa xác minh APK mục tiêu. Xem báo cáo nguồn gốc chi tiết tại [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md).
-
-<!-- PATCHES_START_VI -->
-> **[v1.159.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 bản vá** trên **2 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
-
-| # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
-|---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.0` | `Mục tiêu · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Mục tiêu · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
-<!-- PATCHES_END_VI -->
-
-> **Ghi chú trạng thái:** `Mục tiêu · REA` = APK gốc đã xác minh SHA-256 & lập chỉ mục tĩnh REA; kiểm thử runtime trên thiết bị Android thực được ghi nhận riêng theo từng đợt phát hành tại [`research/apps/`](research/INDEX.md).
-
----
-
-<a id="english"></a>
-
-## English
-
-**KazeXor Patches** is a non-root Android patch suite compatible with Morphe, combining original KazeXor engineering with transparently attributed GPL-3.0 and MIT community-derived patches, featuring the **Aurora X0R** in-app settings hub.
-
-- **Single Target Baseline:** Every app maintains one active target APK version, automatically synchronized from a single source of truth ([`docs/compatibility/app-baseline.json`](docs/compatibility/app-baseline.json)) into `patches-list.json`, `PATCHES.md`, and this README.
-- **Honest Compatibility Status:** Target versions verified via stock APK + static REA (`Target · REA`) are explicitly distinguished from physical-device verified builds (`Verified`).
-- **Cumulative Research Archive:** Cross-version architecture maps, historical version records, and compatibility audits live permanently in [`research/INDEX.md`](research/INDEX.md).
-
-### Choose a release
-
-For everyday use, start with the [latest stable release](https://github.com/k4z3x0r/kazexor-patches/releases/latest). To try upcoming changes, look for the `Pre-release` label under [all releases](https://github.com/k4z3x0r/kazexor-patches/releases).
-
-Check the package and APK version in the [compatibility table](#supported-applications) and [verify your download](docs/PATCHES.md). Only rows marked **Verified** indicate physical-device testing.
-
-<a id="installation"></a>
-
-### Quick Start
-
-1. [Add source to Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) (or paste `https://github.com/k4z3x0r/kazexor-patches` in **Sources → + → Remote**).
-2. Match your stock APK **package name** and **target version** to the table below.
-3. Select **Recommended** patches, tap **Patch**, and install.
-
-[Full Patch Catalog](PATCHES.md) · [Verify Downloads](docs/PATCHES.md) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md)
-
-<a id="supported-applications"></a>
-
-### Supported Applications
-
-All unimplemented stub registrations and unverified-target applications have been removed from the distributable bundle. See [`docs/PROVENANCE_AUDIT.md`](docs/PROVENANCE_AUDIT.md) and [`docs/PATCH_INVENTORY.md`](docs/PATCH_INVENTORY.md) for the full patch-by-patch classification ledger.
+**Chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher nhưng [đăng nhập thất bại trên bản ký thử](engineering/43-locket-auth.md). Zalo tự thoát sau khi ký thử. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
 
 <!-- PATCHES_START -->
-> **[v1.159.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**115 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+**2.0.0-dev.1** · **2 bản vá** cho **2 ứng dụng** · [Chi tiết và giới hạn](PATCHES.md)
 
-| # | App | Patches | Target Version | Status | Package |
-|---:|---|---:|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 50 | `2.6.0` | `Target · REA` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 2 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 65 | `26.12.02` | `Target · REA` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| Ứng dụng | Phiên bản thử | Khởi động | Nghiệm thu tính năng |
+|---|---|---|---|
+| [**Locket**](PATCHES.md#locket-comlocketlocket) | 2.6.0 | `PASS` | `BLOCKED` |
+| [**Zalo**](PATCHES.md#zalo-comzingzalo) | 26.12.02 | `FAIL` | `BLOCKED` |
 <!-- PATCHES_END -->
 
-> **Status legend:** `Target · REA` = stock APK SHA-256 & static REA baseline verified; physical non-root Android device verification is tracked independently per release in [`research/INDEX.md`](research/INDEX.md).
+[Danh mục](PATCHES.md) · [Kết quả kiểm tra](docs/REBUILD_REPORT.md) · [Nguồn gốc](docs/PROVENANCE.md) · [Ghi nhận lịch sử](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history)
 
----
+KazeXor là dự án độc lập tương thích với [Morphe](https://morphe.software/). Dùng [mẫu dựng chính thức](https://github.com/MorpheApp/morphe-patches-template) và [Morphe Patcher](https://github.com/MorpheApp/morphe-patcher). Không có xác nhận bảo trợ hay phê duyệt từ Morphe.
 
-<a id="license"></a>
+## Kiểm tra cục bộ
 
-## License, Attribution & Acknowledgements
+Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. Cấu hình Gradle tự đặt múi giờ UTC và chuẩn hóa line ending của giấy phép nhúng để MPP có cùng byte trên Windows và Linux. Không cần đặt biến môi trường riêng.
 
-Copyright © 2026 [k4z3x0r](https://github.com/k4z3x0r/kazexor-patches) and respective upstream contributors. Licensed under [GNU GPL-3.0-or-later](LICENSE) (preserving Morphe's §7(c) Project Name Restriction in [NOTICE](NOTICE); no KazeXor-specific §7(b)/(c) additional terms are imposed). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [docs/PROVENANCE_AUDIT.md](docs/PROVENANCE_AUDIT.md), [docs/LICENSE_COMPLIANCE.md](docs/LICENSE_COMPLIANCE.md), [docs/REMEDIATION_REPORT.md](docs/REMEDIATION_REPORT.md), and [docs/UPSTREAM.md](docs/UPSTREAM.md).
+```sh
+./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
+python .github/scripts/generate_patches_readme.py --check
+python scripts/provenance_attribution_gate.py --strict
+python scripts/verify_dex.py "$ANDROID_HOME/build-tools/36.0.0/dexdump"
+python scripts/test_gate.py
+```
 
-### Community Acknowledgements & Feature Inspiration
+Trên Windows, chạy `gradlew.bat` với cùng tham số.
 
-Thank you to the **Morphe Admins & Maintainers** and the open-source Android community authors below for ecosystem guidance and high-level feature inspiration. See [contributing](.github/CONTRIBUTING.md).
+Khi có đúng bộ APK gốc, chạy `python scripts/validate_stock.py THU_MUC_APK BUILD_TOOLS MORPHE_CLI_JAR KET_QUA_JSON --workspace THU_MUC_THU`. [Thư mục thử](engineering/09-zalo-case.md) phải phân biệt chữ hoa và chữ thường. Thư mục đầu vào chứa hai thư mục con `zalo` và `locket`. Xem [dấu vân tay](docs/compatibility/stock.json). Không đưa APK, khóa ký hoặc dữ liệu tài khoản vào Git.
 
-<details>
-<summary>Community projects · Các dự án cộng đồng</summary>
+[Kiểm tra widget trên Pixel Launcher](engineering/02-widget-launcher.md) · [Hỗ trợ](SUPPORT.md) · [Bảo mật](SECURITY.md) · [Thư viện](docs/DEPENDENCIES.md) · [Giấy phép](LICENSE) · [Thông báo](NOTICE)
 
-- [**@SysAdminDoc**](https://github.com/SysAdminDoc/HushMessenger) · [**HushFacebook**](https://github.com/SysAdminDoc/HushFacebook) · [**HushGram**](https://github.com/SysAdminDoc/HushGram)
-- [**@anhtuan1402**](https://github.com/anhtuan1402/aqua-patches) · [**@RookieEnough**](https://github.com/RookieEnough/De-Vanced) · [**@Just-a-lurker**](https://github.com/Just-a-lurker/messenger-morphe-patches) · [**@rushiforai**](https://github.com/rushiforai/morphe-patches)
-- [**@Prophet1218**](https://github.com/Prophet1218/Facebook-patches) · [**@mnhqngl**](https://github.com/mnhqngl/quang-patches) · [**@andrewliang25**](https://github.com/andrewliang25/morphe-patches) · [**@meridianfresco**](https://github.com/meridianfresco/morphe-meta-patches)
-- [**@crimera**](https://github.com/crimera/piko) · [**@aic0d3r**](https://github.com/aic0d3r/oxbow) · [**@Sayan201**](https://github.com/Sayan201/jellyfinsta-morphe) · [**@brosssh**](https://github.com/brosssh/morphe-patches)
-- [**@southstar21dev**](https://github.com/southstar21dev/southstar21-patches) · [**@ineednotitle**](https://github.com/ineednotitle/Proteus-Patches) · [**@xboyrex**](https://github.com/xboyrex/rex-ig-lite) · [**@hemk651**](https://github.com/hemk651/meta-patches)
-- [**@iAmGodKiller**](https://github.com/iAmGodKiller/M3-Redesign) · [**@FoxxoOwO**](https://github.com/FoxxoOwO/foxxo-patches) · [**@WaggBR**](https://github.com/WaggBR/Wagg13Patch_Morphe) · [**@SoCuul**](https://github.com/SoCuul/SCInsta)
-- [**@bearinmindcat**](https://github.com/bearinmindcat/morphe-patches) · [**@fangkampanat**](https://github.com/fangkampanat/google-maps-automotive-patches) · [**@ShindouAris**](https://github.com/ShindouAris/morphe-patches) · [**@v1rtu0s**](https://github.com/v1rtu0s/morphe-googlemaps-blitzer)
-- [**@svenit**](https://github.com/svenit/duoauto-patches) · [**@kennyric**](https://github.com/kennyric/byd-maps-patches) · [**@thititongumpun**](https://github.com/thititongumpun/c5-patches) · [**@Dan1elTheMan1el**](https://github.com/Dan1elTheMan1el/Morphe-Patches)
-- [**@shuili1013**](https://github.com/shuili1013/Maps-AA-AnyMode-Morphe) · [**@Johnnycyan**](https://github.com/Johnnycyan/waze-morphe-patches) · [**@selim-durmus**](https://github.com/selim-durmus/ungoogled-maps-local-enhancements) · [**@darkfakinaway69**](https://github.com/darkfakinaway69/byd-app-morphe-patches)
-- [**@bartlomiejfornalczyk**](https://github.com/bartlomiejfornalczyk/morphe-patches) · [**@richomeless**](https://github.com/richomeless/x-swipe-patch) · [**@rhubarbshoelaces**](https://github.com/rhubarbshoelaces/morphe-patches) · [**@hyperstown**](https://github.com/hyperstown/maps-patches)
-- [**@Akash-Sriram**](https://github.com/Akash-Sriram/morphe-google-photos) · [**@lokesh-sparrow**](https://github.com/lokesh-sparrow/loki-patches) · [**@kasimeka**](https://github.com/kasimeka/morphe-patches) · [**@mjyoke1111**](https://github.com/mjyoke1111/gphotos-ultimate)
-- [**@hmy0901**](https://github.com/hmy0901/GPhotos-MediaScanner) · [**@Nezumi-2711**](https://github.com/Nezumi-2711/morphe-patches) · [**@MrZen287**](https://github.com/MrZen287/zensetting-patches) · [**@zeldrisho**](https://github.com/zeldrisho/morphe-patches)
-- [**@ElectroHeavenVN**](https://github.com/ElectroHeavenVN/morphe-patches) · [**@rustybrozen**](https://github.com/rustybrozen/anhpan-patches) · [**@segfawlt**](https://github.com/segfawlt/morphe-patches-zalo) · [**@amarinne**](https://github.com/amarinne/zalo-patch)
-- [**@longkrichamp-sketch**](https://github.com/longkrichamp-sketch/ZaloX) · [**@ncdai**](https://github.com/ncdai/zadark)
+[So sánh APK đối chứng](engineering/05-apk-comparison.md) · [Số đo Locket](engineering/04-locket-samples.md) · [Kiểm tra phát hành](engineering/03-release-review.md)
 
-</details>
+Ghi nhận lịch sử 1.x gồm [Nezumi-2711, zeldrisho, toidicakhia và QWEA0/pandadog](https://github.com/k4z3x0r/kazexor-patches/tree/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2). Đã bổ sung nguồn cho 25 tệp kiểm thử, một tệp triển khai và [15 biểu tượng Zalo](docs/PROVENANCE_AUDIT.md). Những tệp này nằm ngoài gói thử v2.

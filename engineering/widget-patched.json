@@ -1,0 +1,26 @@
+{
+  "mode": "patched",
+  "avd": "kazexor-widget-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": [
+    "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"
+  ],
+  "initial": [
+    452,
+    588
+  ],
+  "horizontal": [
+    205,
+    588
+  ],
+  "both": [
+    205,
+    273
+  ],
+  "tap": "com.locket.Locket/.MainActivity",
+  "restored": [
+    452,
+    588
+  ],
+  "status": "PASS"
+}

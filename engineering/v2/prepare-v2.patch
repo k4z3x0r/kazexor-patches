@@ -1,0 +1,29 @@
+--- a/scripts/release-bundle.mjs
++++ b/scripts/release-bundle.mjs
+@@ -26,2 +26,7 @@
+ export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
++  verifyReleaseHead({ cwd, env, branch });
++  if (!['main', 'dev'].includes(branch.name) || !/^\d+\.\d+\.\d+(?:-dev\.\d+)?$/.test(version)
++      || version.includes('-dev.') !== (branch.name === 'dev')) {
++    throw new Error('Invalid release version or branch');
++  }
+   const propertiesPath = join(cwd, 'gradle.properties');
+@@ -34,9 +39,13 @@
+   const opts = { cwd, env, stdio: 'inherit' };
+-  execFileSync('./gradlew', ['generatePatchesList'], opts);
++  const build = ['clean', 'buildAndroid', ':patches:generatePatchesList', '--dependency-verification',
++    'strict', '--no-daemon', '--no-build-cache'];
++  if (process.platform === 'win32') execFileSync('sh', ['./gradlew', ...build], opts);
++  else execFileSync('./gradlew', build, opts);
+   const file = join(cwd, 'patches-list.json');
+   const catalog = JSON.parse(readFileSync(file, 'utf8'));
+-  catalog.version = version;
+-  writeFileSync(file, JSON.stringify(catalog, null, 2) + '\n');
+-  execFileSync('python3', ['.github/scripts/generate_patches_readme.py', env.GITHUB_REPOSITORY, branch.name], opts);
+-  execFileSync('python3', ['scripts/check_docs.py'], opts);
++  if (catalog.version !== version) throw new Error('Generated catalog version differs from the requested version');
++  const python = process.platform === 'win32' ? 'python' : 'python3';
++  execFileSync(python, ['.github/scripts/generate_patches_readme.py', env.GITHUB_REPOSITORY, branch.name], opts);
++  execFileSync(python, ['scripts/check_docs.py'], opts);
++  execFileSync(python, ['scripts/provenance_attribution_gate.py', '--strict'], opts);
+   const bundle = statSync(join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp'));

@@ -1,0 +1,61 @@
+{
+  "source": "efd9bc6e0025eb58407cbca632d465f7dfe7283b",
+  "startedUtc": "2026-12-19T15:47:21+00:00",
+  "package": "com.reddit.frontpage",
+  "versionCode": 2650080,
+  "versionName": "2026.50.0",
+  "parts": {
+    "base.apk": "d604207047ffb72a8ffbc1080c90fd55ddd1ba311380bb54d8731b1e7d935ed4",
+    "split_config.arm64_v8a.apk": "754822a8deb8e588e205eca093ee646f17e1b8129487ebd950d0f14b34a2dcb5",
+    "split_config.vi.apk": "1527ca52c4fbcbb946d0d705fb9195791d5aa226cec7f63ed39aad207f9fee03",
+    "split_config.xxhdpi.apk": "25b9ad51f7616910e7d4e2cdbd0e55af95b609a90e5943285be42f22b99ba539"
+  },
+  "stockSigner": "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f",
+  "device": "Pixel 6 AVD Google Play",
+  "api": 35,
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "abi": "x86_64,arm64-v8a",
+  "cpu": "0-1",
+  "requestedMemoryMiB": 2560,
+  "physical": false,
+  "cameras": false,
+  "accountUsed": false,
+  "variant": "stock",
+  "installMode": "adb install-multiple --no-incremental",
+  "absentBefore": true,
+  "samples": [
+    {
+      "seconds": 3.001,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 7.0,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 15.0,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 65.0,
+      "foreground": true,
+      "running": true
+    }
+  ],
+  "installation": "PASS",
+  "installedHashesMatch": true,
+  "firstLaunchCommandAccepted": false,
+  "explicitAttemptUtc": "2026-12-19T15:48:28+00:00",
+  "component": "com.reddit.frontpage/launcher.default",
+  "priorExits": 0,
+  "launchAccepted": true,
+  "exitRecords": 0,
+  "status": "PASS",
+  "absentAfter": true,
+  "firstLaunchCommandExitCode": 1,
+  "statusScope": "explicitComponentLaunch",
+  "emulatorStopped": true
+}

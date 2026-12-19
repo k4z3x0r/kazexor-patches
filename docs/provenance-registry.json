@@ -1,1736 +1,1089 @@
 {
-  "schemaVersion": 1,
-  "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "license": "GPL-3.0-or-later",
-  "kazexorSection7AdditionalTerms": false,
-  "morpheSection7cPreserved": true,
-  "summary": {
-    "totalApplications": 2,
-    "totalPatches": 115,
-    "upstreamDerivedSourceFiles": 198,
-    "removedApplications": [
-      "com.alphainventor.filemanager",
-      "com.amazon.mp3",
-      "com.booking",
-      "com.cloudflare.onedotonedotonedotone",
-      "com.duolingo",
-      "com.facebook.katana",
-      "com.facebook.lite",
-      "com.facebook.orca",
-      "com.google.android.apps.maps",
-      "com.google.android.apps.photos",
-      "com.instagram.android",
-      "com.instagram.barcelona",
-      "com.netflix.mediaclient",
-      "com.reddit.frontpage",
-      "com.soundcloud.android",
-      "com.spotify.music",
-      "com.tinder",
-      "com.waze"
-    ],
-    "removedNoOpStubPatches": 144
-  },
-  "applications": [
+  "version": "2.0.0-dev.1",
+  "files": [
     {
-      "slug": "locket",
-      "appName": "Locket Widget",
-      "packageName": "com.locket.Locket",
-      "targetVersion": "2.6.0",
-      "patchCount": 50,
-      "classification": "VERIFIED_INDEPENDENT",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [],
-      "evidence": "Independent KazeXor Native 2.6.0 implementation built from scratch for com.locket.Locket (versionCode 684): pure Kotlin/Compose/CameraX/OkHttp3/Firebase DEX hooks, Aurora v6.0 Control Hub, lossless JPEG EXIF scrubber, Nimbus/AppsFlyer/Sentry blockers, and 55+ offline localization. All legacy Hermes HBC v96 and upstream-derived Locket files were completely removed."
+      "path": ".editorconfig",
+      "sha256": "d55845a878a39a411bfad360dd6c5034178c24f7a652a7e6e95883b0139ab8cf",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.editorconfig",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "d55845a878a39a411bfad360dd6c5034178c24f7a652a7e6e95883b0139ab8cf"
     },
     {
-      "slug": "zalo",
-      "appName": "Zalo",
-      "packageName": "com.zing.zalo",
-      "targetVersion": "26.12.02",
-      "patchCount": 65,
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches",
-        "https://github.com/zeldrisho/morphe-patches",
-        "https://github.com/QWEA0/Liquid-Glass-Android",
-        "https://github.com/PATCoder97/morphe-zalo-tp75",
-        "https://github.com/segfawlt/morphe-patches-zalo",
-        "https://github.com/MrZen287/zensetting-patches",
-        "https://github.com/rustybrozen/anhpan-patches",
-        "https://github.com/mnhqngl/quang-patches",
-        "https://github.com/ElectroHeavenVN/morphe-patches"
+      "path": ".github/assets/add-to-morphe.svg",
+      "sha256": "558852f7336c08151ff9c3e1b44c4c3859048e9b8cde386f4c5730d9e3917d7b",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/add-to-morphe.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
       ],
-      "evidence": "Core Zalo foundation and MicroG/Drive/LiquidGlass components derived from GPL-3.0/MIT community repositories (commit efc20d2c, ef7fd346) combined with original KazeXor Vietnamese studios (VietQR, Bill Splitter, Local AES-256-GCM .kxv Vault, Privacy Mosaic, Pure-Java Call Recorder, Aurora Hub)."
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "558852f7336c08151ff9c3e1b44c4c3859048e9b8cde386f4c5730d9e3917d7b"
+    },
+    {
+      "path": ".github/assets/blank-app-icon.svg",
+      "sha256": "bbe6d34722758173c0021242b8665363757c0cce828c5fd4fb1fc9a95b868442",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/blank-app-icon.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "bbe6d34722758173c0021242b8665363757c0cce828c5fd4fb1fc9a95b868442"
+    },
+    {
+      "path": ".github/assets/universal-icon.svg",
+      "sha256": "8c68f48d24c372f5e700b5829aca03f9af13ed79d00d599dbfde9662d8a2bfa5",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/universal-icon.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "8c68f48d24c372f5e700b5829aca03f9af13ed79d00d599dbfde9662d8a2bfa5"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "d245da419907aa4371d18b3827e869586c198d3b0b5b269f32cede0c67a423f0",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/dependabot.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "c7c4b3baec6bdbe3ce33cb67cde3b951670c3c03c48b07453c5a24b3576795e2"
+    },
+    {
+      "path": ".github/scripts/generate_patches_readme.py",
+      "sha256": "9eff29920ec858f443f97499db9d9585534c78b77ad4433cd6f86627698c70d3",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "catalog-docs",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/.github/scripts/generate_patches_readme.py",
+      "history": "2026-12-19 · bản thử dùng trạng thái từ biên bản, tạo tài liệu ngoại tuyến và kiểm tra đồng bộ Phân biệt mở biểu mẫu với xác thực thất bại trên điện thoại.",
+      "dependencies": [
+        "Python 3.12+",
+        "patches-list.json",
+        "docs/compatibility/stock.json",
+        "engineering/runtime.json",
+        "engineering/apk-comparison.json"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python .github/scripts/generate_patches_readme.py --check",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2"
+    },
+    {
+      "path": ".github/workflows/open_pull_request.yml",
+      "sha256": "1db7ac5b1d8c775549307ece03aa2932f71a9fa0ce48c341a614203172164b83",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/workflows/open_pull_request.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "e54ad80656f1f2460bec4d94ebe95a5efdc50813d02fa2f1dbb9f9588b64269a"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "b2838343ebec539dc7c645efaa0ebd8fb3798789c7b4e0027e56deaf4a3389d8",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/workflows/release.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "913e6d7d761e9756201a8fe5e4156303a8887a271ee12278e98ae450918a1a5f"
+    },
+    {
+      "path": ".releaserc",
+      "sha256": "6a24329e649467793d2492136812f2aa2b37d1f5019abce43b72750935c620b4",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "a8951c905731079ffa456b522fc50a6061f70599de0d4cba3dfa90ac7d303ed0"
+    },
+    {
+      "path": "device/AndroidManifest.xml",
+      "sha256": "49e81493acbdd397a71b46854e4699e425e12c1aacc7ac7c527f27c476a18feb",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "device-test",
+      "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
+      "dependencies": [
+        "Android API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/probe.txt"
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
+    },
+    {
+      "path": "device/ResourceProbe.java",
+      "sha256": "0f3ac68201bb660294ec4ce1209eecf900fe0e867bda7862fcce7b9c3a30f6f1",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "device-test",
+      "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
+      "dependencies": [
+        "Android API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/probe.txt"
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/gradle/libs.versions.toml",
+      "history": "Giữ nguyên",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5"
+    },
+    {
+      "path": "gradle/verification-metadata.xml",
+      "sha256": "d2a1d2595d9bf15953f437deb2dc977c4021e82e54e527d1cb80735a08fabd48",
+      "author": "Gradle",
+      "origin": "GENERATED",
+      "license": "GPL-3.0-only",
+      "component": "generated",
+      "research": "docs/DEPENDENCIES.md",
+      "history": "2026-12-19 · tạo từ bản dựng",
+      "dependencies": [
+        "Gradle 9.9.3"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "generatePatchesList",
+        "--dependency-verification strict"
+      ]
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "e0e1ce118e9872fe4222e76770a810bddb951a3eb40631ba09e78c4a3dc95447",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradlew",
+      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "31ec098bd961c460b62875950c3eff5c8213bcb0bbde38d769b88512877fd21f",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "patches-list.json",
+      "sha256": "59475915b6dab856862307018b416ed17ed5398f72f5e937546c3b72e5934e57",
+      "author": "Morphe generator",
+      "origin": "GENERATED",
+      "license": "GPL-3.0-only",
+      "component": "generated",
+      "research": "docs/DEPENDENCIES.md",
+      "history": "2026-12-19 · tạo từ bản dựng",
+      "dependencies": [
+        "Gradle 9.9.3"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "generatePatchesList",
+        "--dependency-verification strict"
+      ]
+    },
+    {
+      "path": "patches/build.gradle.kts",
+      "sha256": "f8a9c1366d366796a04940b18d91e09208e30a38e425f87a7647183e396886a4",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/patches/build.gradle.kts",
+      "history": "2026-12-19 · nhận diện KazeXor, cấu hình gói không mở rộng và kiểm thử",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878"
+    },
+    {
+      "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
+      "sha256": "19ba0cdfec9cd753229885cff40b9183bc9e0329daa21ef7b66a7c45e1caeaa3",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "resource.zalo",
+      "research": [
+        "https://zalo.me/.well-known/assetlinks.json",
+        "docs/compatibility/stock.json",
+        "engineering/01-requirements.md"
+      ],
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "W3C DOM"
+      ],
+      "verification": "FAIL",
+      "tests": [
+        "onlyDeletesConversationDeclaration",
+        "rejectsChangedOrAmbiguousSharing",
+        "rejectsFoldedOrMissingResourceNames",
+        "engineering/validation.json",
+        "engineering/runtime.json"
+      ],
+      "implementation": "res/xml/sharing_shortcut.xml -> removeConversationTarget",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
+    },
+    {
+      "path": "patches/src/main/kotlin/io/kazexor/Widget.kt",
+      "sha256": "490c7990fb282d1dd5cffa762150ccb8c35015195ca47b3c12ef68d818316143",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "resource.locket",
+      "research": [
+        "https://locket.camera/.well-known/assetlinks.json",
+        "docs/compatibility/stock.json",
+        "engineering/01-requirements.md"
+      ],
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "W3C DOM"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "preservesInitialGridAndUpdates",
+        "failsBeforeChangingEitherDimension",
+        "engineering/validation.json",
+        "engineering/runtime.json"
+      ],
+      "implementation": "res/xml/locket_widget_info.xml -> lowerResizeFloor",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
+    },
+    {
+      "path": "patches/src/main/kotlin/util/PatchListGenerator.kt",
+      "sha256": "2806f36e7f5d57ab9059655222268cda82fa382e49a6762ca2a706ab8e5aff9b",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "catalog",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/patches/src/main/kotlin/util/PatchListGenerator.kt",
+      "history": "Giữ nguyên",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "2806f36e7f5d57ab9059655222268cda82fa382e49a6762ca2a706ab8e5aff9b"
+    },
+    {
+      "path": "patches/src/test/kotlin/io/kazexor/ResourceTest.kt",
+      "sha256": "f282eac051a422635bef6e5165259abf44e5e33081171d936773f499435d56b8",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "unit-test",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
+      "dependencies": [
+        "Kotlin Test",
+        "JUnit 4.13.2"
+      ],
+      "verification": "PASS",
+      "tests": [
+        ":patches:test"
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
+    },
+    {
+      "path": "scripts/VerifySigned.java",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "engineering/v2/BundleSigningTest.java",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py. Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "Java 21",
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python engineering/v2/prepare_test.py"
+      ],
+      "sha256": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e",
+      "sourceCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "review": "engineering/reviews/tools-origin.json"
+    },
+    {
+      "path": "scripts/check_docs.py",
+      "sha256": "1f8f3a0c734c174d828289f84014b1f47012a64100184e96264b3b6d32f7d864",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án; adjusted for root v2 integration and to keep archive audits separate from active product scans; verified active documentation scope while preserving archive records Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+      "review": "engineering/reviews/tools-origin.json"
+    },
+    {
+      "path": "scripts/compare_apks.py",
+      "sha256": "13727b5ffd57323cb5306bdfbbf889899c980977eb5ef2cd81af2d393a3a477a",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/apk-comparison.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
+    },
+    {
+      "path": "scripts/dependency_evidence.py",
+      "sha256": "1016de9f8b4d1eeeef5d07cd3355a864cb30841cee5ada5c1fabc5bd7378e1ce",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "7ee89031d31535134793a565a40395eff8d7e19d",
+      "review": "engineering/reviews/tools-origin.json"
+    },
+    {
+      "path": "scripts/isolate_zalo_xml.py",
+      "sha256": "c6642c5d55d7e264cd476a2ae0f84ba4dafa10707b2cc40e585e404ff999225c",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-split.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "0f7a78ec03ea616022623459845bfc37e389d515",
+      "review": "engineering/reviews/lab-origin.json"
+    },
+    {
+      "path": "scripts/measure_locket.py",
+      "sha256": "445eedfcf83e79d80e0418bc619dc2d2191a339dae39f71896b2aea204d1c6a3",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/perf-stock.json",
+        "engineering/perf-patched.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+      "review": "engineering/reviews/locket-exits.json"
+    },
+    {
+      "path": "scripts/npm_security_gate.py",
+      "sha256": "6bdb010e43955ff1c5dce1c274423ef0cc44b641df5b08fd69d26e7804e43031",
+      "author": "KazeXor maintainers",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-security-gate",
+      "research": "First-party Git history; no upstream implementation identified",
+      "history": "First-party source in cabf1ef494f4cffa68b72be158b052825b7bcf4d; reintroduced into the v2 root so the existing release controls remain operative.",
+      "dependencies": [
+        "Python standard library"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/test_npm_security_gate.py"
+      ],
+      "sourceCommit": "cabf1ef494f4cffa68b72be158b052825b7bcf4d",
+      "review": "engineering/reviews/release-automation.json"
+    },
+    {
+      "path": "scripts/observe_zalo.py",
+      "sha256": "13a9ec080b3946c347816ede72fe77b310aabaf9bcf9639ec936989cc1020bbc",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 14 API 34",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-api34.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
+    },
+    {
+      "path": "scripts/observe_zalo_isolated.py",
+      "sha256": "bfe57604343599a09fc0df68965bef948160ace925947f1f5f7ebc8a7552a131",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc Ghép đúng PID với tiến trình trong từng bản ghi Android và nhận dạng System.exit. Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 14 API 34",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-api34.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
+    },
+    {
+      "path": "scripts/paired_locket.py",
+      "sha256": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/paired.json",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
+    },
+    {
+      "path": "scripts/provenance_attribution_gate.py",
+      "sha256": "3ba8544a64527df965a63248a03be649eb8c2ee0b8f21b9cba87b1d5fbefa308",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/test_gate.py",
+        "engineering/zalo-api34.json",
+        "engineering/locket-login-entry.json",
+        "engineering/portfolio/verified-inputs.json"
+      ],
+      "review": "engineering/reviews/device-measurements.json",
+      "sourceCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7"
+    },
+    {
+      "path": "scripts/release-bundle.mjs",
+      "sha256": "e953e0df8a11beb0524b6e3c3bafb1f93e1084b9df53d4c51612f3bb56035131",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc",
+      "history": "Thứ tự thao tác và thông điệp từ successCmd của mẫu Morphe. Tệp Node lần đầu ở e78ff1a34b8fb4e7f9643ca76fc03c536bd225e4. Các mốc ea5a7428 và d3c0e08f mở rộng xác minh trạng thái, gói và danh mục. Ghi nhận này thay kết luận hẹp trong release-automation.json.",
+      "dependencies": [
+        "Node.js and package-lock.json"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "node --test --test-isolation=none scripts/release.test.mjs"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "a8951c905731079ffa456b522fc50a6061f70599de0d4cba3dfa90ac7d303ed0"
+    },
+    {
+      "path": "scripts/release.mjs",
+      "sha256": "dee1e6bd8d7fc89e331283d3547dbc6be5a9a61cd50a5ab708f6a2230e634891",
+      "author": "KazeXor maintainers",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "First-party Git history; no upstream implementation identified",
+      "history": "First-party source in 596291105a3ef8aecbbfff572e380bafabb5d1d8; reintroduced into the v2 root so the existing release controls remain operative.",
+      "dependencies": [
+        "Node.js and package-lock.json"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "node --test --test-isolation=none scripts/release.test.mjs"
+      ],
+      "sourceCommit": "596291105a3ef8aecbbfff572e380bafabb5d1d8",
+      "review": "engineering/reviews/release-automation.json"
+    },
+    {
+      "path": "scripts/release.test.mjs",
+      "sha256": "7d1bb6aa5933bab1672f3fe6f156b5bc4bf176a99660a9e4c398eadfbb90bf7e",
+      "author": "KazeXor maintainers",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "First-party Git history; no upstream implementation identified",
+      "history": "First-party source in ea5a74283b02c7e8b906429b738901ae2ac8f39d; reintroduced into the v2 root so the existing release controls remain operative.",
+      "dependencies": [
+        "Node.js and package-lock.json"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "node --test --test-isolation=none scripts/release.test.mjs"
+      ],
+      "sourceCommit": "ea5a74283b02c7e8b906429b738901ae2ac8f39d",
+      "review": "engineering/reviews/release-automation.json"
+    },
+    {
+      "path": "scripts/soak_locket.py",
+      "sha256": "fa0088125faa7b9fc45c494a57e1f55e674cfe76005d3434581594663e69a883",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/soak-patched.json",
+        "scripts/test_gate.py",
+        "engineering/soak-long.json"
+      ],
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+      "review": "engineering/reviews/locket-exits.json"
+    },
+    {
+      "path": "scripts/test_gate.py",
+      "sha256": "7d2fb9f38d54af8b174ec360427dfc5485b9235122a5a631fb96b9287f23c41f",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-api34.json",
+        "scripts/test_gate.py",
+        "engineering/locket-login-entry.json",
+        "engineering/portfolio/verified-inputs.json"
+      ],
+      "review": "engineering/reviews/device-measurements.json",
+      "sourceCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7"
+    },
+    {
+      "path": "scripts/test_npm_security_gate.py",
+      "sha256": "20a4bcc788f82d1f4691bad714b111132ca1c7440f47e425cd5837c774c4c8e6",
+      "author": "KazeXor maintainers",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-security-gate",
+      "research": "First-party Git history; no upstream implementation identified",
+      "history": "First-party source in cabf1ef494f4cffa68b72be158b052825b7bcf4d; reintroduced into the v2 root so the existing release controls remain operative.",
+      "dependencies": [
+        "Python standard library"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/test_npm_security_gate.py"
+      ],
+      "sourceCommit": "cabf1ef494f4cffa68b72be158b052825b7bcf4d",
+      "review": "engineering/reviews/release-automation.json"
+    },
+    {
+      "path": "scripts/test_widget_launcher.py",
+      "sha256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Pixel Launcher API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/widget-stock.json",
+        "engineering/widget-patched.json"
+      ],
+      "sourceCommit": "da413d236735f8645e0aba5d7d60b34b5f2f7158",
+      "review": "engineering/reviews/lab-origin.json"
+    },
+    {
+      "path": "scripts/test_zalo_exit.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/19-zalo-api35-clean-reproduction.md",
+      "history": "Kiểm thử ghép PID trong từng ApplicationExitInfo, commit 2cbf1b70. Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/test_zalo_exit.py"
+      ],
+      "sha256": "f6133bbd7093127951b43eb042c45c1b1f20d23964d0e879e1e1f006dd056d5b",
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
+    },
+    {
+      "path": "scripts/validate_stock.py",
+      "sha256": "6b6e913bba3d7a67c0942e446f2f691c05f2ec13828f1fe9ff8fbf840e76889a",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0",
+        "Morphe Desktop 2.7.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/validation.json",
+        "engineering/locket-login-entry.json"
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/locket-login.json"
+    },
+    {
+      "path": "scripts/verify_dex.py",
+      "sha256": "4a42ec6c0f2881e3fddbe2b09ba31138cc4ad13d4a63eebb75b0e8a2514aca11",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/verify_dex.py",
+        "engineering/validation.json"
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/tools-origin.json"
+    },
+    {
+      "path": "scripts/verify_signed.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "engineering/v2/BundleSigningTest.java",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py. Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "Java 21",
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python engineering/v2/prepare_test.py"
+      ],
+      "sha256": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a",
+      "sourceCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "review": "engineering/reviews/tools-origin.json"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "9965fd9ffa01825240fa4651dd2bb2aca559a108dc56debc9c00860ffa5f5a61",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/settings.gradle.kts",
+      "history": "2026-12-19 · nhận diện KazeXor, cấu hình gói không mở rộng và kiểm thử",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc"
+    },
+    {
+      "path": "scripts/verify_portfolio_apks.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/portfolio/README.md",
+      "history": "2026-12-19 · Tạo công cụ đối chiếu bộ APK từ số đo Android Build Tools. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/test_gate.py",
+        "engineering/portfolio/verified-inputs.json"
+      ],
+      "sourceCommit": "6d425eb84f3449d24137d087bad7827827a12b60",
+      "review": "engineering/reviews/signing-lineage.json",
+      "sha256": "58a5b80aefcec770f71acaac61f8b7ebc23d29fc63dbb1d7abf88c48bb07d428"
     }
   ],
-  "removedComponents": [
+  "patches": [
     {
-      "packageName": "com.amazon.mp3",
-      "appName": "Amazon Music",
-      "classification": "UNVERIFIED",
-      "patchCountBefore": 6,
-      "reason": "No verified target APK version (targets=[null]), absent from app-baseline.json, minimal generic hook surface, zero device or REA verification."
+      "app": "zalo",
+      "name": "Hide conversation shortcuts in Android sharing",
+      "component": "resource.zalo",
+      "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
+      "resource": "res/xml/sharing_shortcut.xml",
+      "entry": "removeConversationTarget",
+      "mutation": "root.removeChild(target)",
+      "tests": [
+        "onlyDeletesConversationDeclaration",
+        "rejectsChangedOrAmbiguousSharing",
+        "rejectsFoldedOrMissingResourceNames"
+      ],
+      "implementation": "engineering/validation.json",
+      "runtime": "engineering/runtime.json"
     },
     {
-      "packageName": "com.alphainventor.filemanager",
-      "appName": "File Manager Plus",
-      "classification": "UNVERIFIED",
-      "patchCountBefore": 4,
-      "reason": "No verified target APK version (targets=[null]), absent from app-baseline.json, Application.onCreate-only hook surface, zero device or REA verification."
-    },
-    {
-      "packageName": "com.instagram.android",
-      "component": "134 DEFERRED_REGISTRATION stub patches",
-      "classification": "REDUNDANT",
-      "patchCountBefore": 134,
-      "reason": "No-op experimental registrations ('Experimental registration only. No runtime behavior or in-app switch is available in this build.')."
-    },
-    {
-      "packageName": "com.locket.Locket",
-      "component": "10 DEFERRED_REGISTRATION Wave 14 stub patches",
-      "classification": "REDUNDANT",
-      "patchCountBefore": 10,
-      "reason": "No-op experimental registrations with zero runtime behavior."
-    },
-    {
-      "date": "2026-12-19",
-      "reason": "Owner directive: remove all non-Zalo, non-Locket upstream-derived source files pending independent rebuild.",
-      "filesRemoved": 23,
-      "paths": [
-        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidget.java",
-        "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidgetReader.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerMediaHelpers.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerSignature.java",
-        "extensions/messenger/src/main/java/app/zaxor/extension/messenger/liquidglass/MessengerLiquidGlassView.java",
-        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
-        "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRotationLock.java",
-        "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosTimelineSqlRewriter.java",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/ads/RemoveMetaAiPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/media/FixPhotosPickerPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/messenger/setup/RestoreTrustPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/appearance/HiddenCategoriesPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/BackgroundPlaybackPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisablePauseTimeoutPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/EnablePictureInPicturePatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/KeepBrightnessPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/BypassTamperProtectionPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosCleanAndAiPatches.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "reason": "Owner directive: narrow repository strictly to Zalo and Locket; remove all other 16 applications and non-Zalo/non-Locket third-party sources.",
-      "applicationsRemoved": [
-        "com.booking",
-        "com.cloudflare.onedotonedotonedotone",
-        "com.duolingo",
-        "com.facebook.katana",
-        "com.facebook.lite",
-        "com.facebook.orca",
-        "com.google.android.apps.maps",
-        "com.google.android.apps.photos",
-        "com.instagram.android",
-        "com.instagram.barcelona",
-        "com.netflix.mediaclient",
-        "com.reddit.frontpage",
-        "com.soundcloud.android",
-        "com.spotify.music",
-        "com.tinder",
-        "com.waze"
-      ]
+      "app": "locket",
+      "name": "Allow a narrower home screen widget",
+      "component": "resource.locket",
+      "path": "patches/src/main/kotlin/io/kazexor/Widget.kt",
+      "resource": "res/xml/locket_widget_info.xml",
+      "entry": "lowerResizeFloor",
+      "mutation": "value = \"48dp\"",
+      "tests": [
+        "preservesInitialGridAndUpdates",
+        "failsBeforeChangingEitherDimension"
+      ],
+      "implementation": "engineering/validation.json",
+      "runtime": "engineering/runtime.json"
     }
   ],
-  "upstreamDerivedFiles": [
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/AmoledThemePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BrowserQueriesPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogRegistry.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BypassDriveContactsPermissionPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CallRecordingPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChangePhotosPickerPackagePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatAvatarCometPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatHeadsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatInfoRowsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ClonePackagePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConfigurableBackupIntervalPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConfirmBeforeCallPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConversationGlassMenuPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomAccentColorPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomAppIconPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomFontPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomizeNavigationTabsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomSoundsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DisableSponsoredAdsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DisableTelemetryPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/zeldrisho/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/EnableStrangerNotificationsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ExtensionClasses.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FilterPromoNotificationsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FixVideoCallVolumePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ForceHighestVideoQualityPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/GoogleMapsMicroGPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideBusinessBoxPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideCallEndedToastPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideDeliveryReceiptsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideFeedAdsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideMediaBoxPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideMessageAdsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideOfficialAccountsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideReadReceiptsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideStoryViewsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideTextTypingPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideUpdatePromptsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZaloVideoAdsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZStyleBusinessPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/InboxFilterChipsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/KeepExpiredMediaPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/LiquidGlassNavigationBarPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MessageInputLinesPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MuteAllNotificationsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NativeSignaturePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationMarkAsReadPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/OpenLinksExternallyPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/PasscodeRelockGracePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadOnlyChatsPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/RemoveBackupMediaLimitPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/RichTextFormattingPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SaveMediaPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SearchRecentContactsGridPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SendPhotoAsFilePatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/UnlimitedQuickMessagesPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ViewOnlineStatusPrivatelyPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaxorSettingsCore.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentArsc.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentColor.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentColorPage.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentPalette.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AmoledTheme.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AppIconPage.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/CustomFont.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/CustomIcon.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/NativeFontObserver.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/DriveTokenRecovery.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/MapsLocationSource.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/MapsMicroG.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/zeldrisho/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Attribution.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/BugLogExport.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/CrashCapture.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ExitReasons.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ExportSummary.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/FeedbackDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/FeedbackReporter.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Hits.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogLine.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogRedactor.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogStore.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Patch.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/RingBuffer.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ZaxorLog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallConfirmation.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallRecorder.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallRecordingUi.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallScreen.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallVideoCapture.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CodecSupport.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupAudioMixer.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupCallRecorder.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupVideoScene.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/PauseTimeline.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordIconDrawable.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingCodecs.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingFolder.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingProgress.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingProgressUi.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingSaver.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingSender.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/VideoCallAudioFix.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatInfoBridge.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatInfoRows.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatOptions.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ExternalLinks.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MarkAsRead.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MessageInputLines.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MuteMentionAll.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/NotificationMarkAsRead.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/OnlineStatus.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ReadOnlyChats.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/MentionRemap.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextClipboard.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextConfig.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextEditor.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextIcons.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextLog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextParser.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRanges.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRecompose.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRun.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRuns.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSend.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSerializer.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSpans.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextStyle.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextToolbar.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/SvgPath.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/UrlCleaner.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaxorExtras.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/feed/FeedAds.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/HlsDownloader.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/MediaStoreWriter.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/PostPhotoSave.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/PostVideoSave.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/SaveMedia.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/ZaloVideoSave.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/InboxFilter.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/MessagesTab.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/OfficialAccounts.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/ConversationGlass.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/GlassTabIndicator.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/LiquidGlassView.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "MIT",
-      "upstreamRepos": [
-        "https://github.com/QWEA0/Liquid-Glass-Android"
-      ],
-      "requiredCopyright": "Copyright (c) 2025-2026 pandadog"
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/LiquidGlassDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/LiquidGlassNav.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/NavigationTabs.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/NavigationTabsPage.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/SearchRecentContactsGrid.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/PasscodeBridge.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/PasscodeTimeout.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/quickmessage/LocalQuickMessages.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/AudioFormatDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/CodecChoice.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/RestartPrompt.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsBackup.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsLabel.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsLabelDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/VideoQualityDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorAvatar.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorBuildInfo.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorPrefs.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettings.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettingsPage.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/Browser.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/SimpleJson.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/ZaloEnv.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/sound/CustomSounds.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/sound/SoundProvider.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ChatAvatarComet.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/LineIcon.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloForm.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloToggle.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloUi.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/Changelog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/UpdateChecker.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/UpdateDialog.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/Version.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/Argon2id.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/Blake2b.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/StreamingAead.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/S3Client.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultChatRow.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultConfig.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultKeys.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultNotifier.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultRestore.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultServices.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultStore.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultWorker.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVault.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultBridge.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultJobService.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultSettings.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/video/VideoAds.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/Nezumi-2711/morphe-patches"
-      ]
-    }
-  ]
+  "pinned": {
+    "engineering/soak-long.json": "ab9b10fde98df6be9ae46d37b17c1adda0e079775f2c027c400482797519621f",
+    "engineering/zalo-api34.json": "26bb14f6425dc523938f574c9ed781804b8fc91ee565a1569774d330997f6070",
+    "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
+    "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
+    "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
+    "engineering/soak-patched.json": "54171bd574cd2389df5dc49b15d89ca24a70b4defd6a8d39e48df8a6c496f873",
+    "engineering/apk-comparison.json": "823bed06b4958213e8a04b887e513d107de29f1e3c3da810a7053bbf92c0be8f",
+    "engineering/perf-stock.json": "ab98b375cd95c5b2eec18706da720ec78cee508020f7ab4d1ceb1b08b5b1f988",
+    "engineering/perf-patched.json": "268edda726b36290abfce96cd4998bc7679eb4b1e37107e375b369417d54859f",
+    "docs/dependency-evidence.json": "2260c9fff6ad760a39cbdde72725e601207aee19e5f5320ab789079b9aa8b108",
+    "NOTICE": "135c709eda06e2626fcb644e39143109ae5db4389b98d8b305654e8e152907b2",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
+    "engineering/validation.json": "eb20ce6505f6f88f7161f0400f907b361ea17db7e7a9fd5ef8abc0f2afba67ad",
+    "engineering/runtime.json": "d816f52ae47b12e1ffa157eb2f70c14d0f591ae856bb15130a205b1f770f946d",
+    "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
+    "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
+    "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
+    "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321",
+    "engineering/zalo-api35-control-retest.json": "74def3c3eb3863a7e0f6ce3d7b0a42583af421a137654bb31afc0fb4111803bd",
+    "engineering/zalo-api35-paired-retest.json": "1641df32713e00b71ac186ccfb42a8745cfeae2c3f280ba81f678e7a1aef6c76",
+    "engineering/reviews/release-automation.json": "49c2a8c5a5d115c14f09c21aff29524657ede8484644190aede2c8386b7a1bfe",
+    "engineering/zalo-api35-four-arms.json": "c60fe6ba8759f736b48da241c17c83be0abfb0ffe3d4477d14b2eb714e67f1d3",
+    "engineering/locket-api35-widget-retest.json": "152fef3191cf539d9c8f901182f80ff0141e2eb3898445c7407b58821ea8141b",
+    "engineering/portfolio/inventory.json": "f0675a020f31cbe9048040e6ca4f99e898f0f6b360d785003711cb68a9ea6fc0",
+    "engineering/portfolio/local-inputs.json": "5a41eb2f2a947e0285aeebd53bb4feb18e4b167d4ebd7249cedeb89835109f66",
+    "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
+    "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
+    "package.json": "d0dc5a9ae191d85b69153c182297ad55e1607551f6cef7a57ad0143e021a92f2",
+    "package-lock.json": "cee7404c5bbcb51c12b0a0491b6b5dc46bfda903d33141887014b02c3953ba20",
+    "engineering/zalo-api35-reverse.json": "9a6a475100adb0b9d4b8ec679958bb8c795d570d3fc485f10d82f980c33ee301",
+    "engineering/portfolio/public-sources.md": "2c0799e16c7af56e1f148004ee00a7de08098406e37df11da4639c76bd9bc73d",
+    "engineering/reviews/product-origin.json": "bd46c586298967d5c721be23c83bf26d1a947c1151d8258695326937ecc304b2",
+    "engineering/reviews/lab-origin.json": "2b1267bfdd8952149f717fc4e326d2b421dc3865f008cbc8a2f68af7eb064a1b",
+    "engineering/reviews/tools-origin.json": "0103d6a912d51775788c7f47daa4b45d2879c6bc540cd6226e4880deb7d6744f",
+    "engineering/reviews/tools-followup.json": "76a6ee203e3d543a561c12feb375183f3fdab73c366bf9838dc3188e321cc9ed",
+    "engineering/historical-mit.tsv": "b33fc4e9569072872fc468503e21f914f1dd48d31ca6c2b6b85d087eacae6943",
+    "engineering/v2/mit_history.py": "bef612af1a80fe0611597d892de0de0192e8f81878a72660d0106661aabd6f3d",
+    "engineering/v2/history/pandadog-MIT.txt": "b7b41578ce6b8d42fd7ebbb89d7c85d0e7085cdeabf8920d8e1b68b77d60f682",
+    "engineering/reviews/widget-test.json": "025f16b1482f2a485eb9fd1c8f4c713289ac49465152ba443bb5378e9d718aac",
+    "engineering/reviews/locket-login.json": "2122faa091133bed655c4be477ce3de9ba8e3fb42636e803956903857a5ff63c",
+    "engineering/locket-login-entry.json": "61a093ef48a367af853ea0b7cb34d014e40a9bb95371032d56c57c419cd249f0",
+    "engineering/reviews/portfolio-checks.json": "f758f45e24210f2de9786db17894ebc94ade71c1731ffb7ed12416dbbb7b7f68",
+    "engineering/portfolio/verified-inputs.json": "5bbf9280de4f06a4514c11cc480158356dde06994eb7f7fda7beab7db008ce1a",
+    "engineering/portfolio/APP-14-stock-api35.json": "fd5a9b1f2a3d6379f46ff55b67258d43b7b0b9b55b056facd16b02d3dc4242b3",
+    "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",
+    "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743",
+    "engineering/reviews/timed-observations.json": "f8ad0846c93e8237c4e076242d928a8afc3e989e1383db4724813b2a710905a2",
+    "engineering/zalo-api34-timed.json": "15fe470044edd337034acba7b6416224965b13b81f2300f55f70a6f016ca71d0",
+    "engineering/reviews/preserved-control.json": "5f85f936e28d6b27fe59f3274e97cedbca731c914739cf67a3e1a42fb1afeb75",
+    "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df",
+    "engineering/locket-api35-phone-entry.json": "8e47b3c615b58cbf1e66d64f312ede5d495b169760cbf77c68f2fa3aeadc910b",
+    "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e",
+    "engineering/locket-auth-service.json": "f3835c686393b3ebac84bf0825104d2579278dcd884308c2d404346cdb559614",
+    "engineering/reviews/phone-auth.json": "728f0d60b582a3f91e55f08dc71e8576720e722c2adf5e764db9644027b0b54d",
+    "engineering/44-binary-mit.md": "907ac4dfee7d09a6eff0c1c5834b5e1ad3b252235f0f74d610cb0e9221414ef3",
+    "engineering/binary-mit.tsv": "7e8d2be143290ceaea32dd65c01eb1e29070616abbdd73dce98158aee919a7a7",
+    "engineering/v2/binary_mit.py": "e9ed51b2b00378235f5010f1122185b2ef443e62504bbee81fcfbac1c78c1a45",
+    "engineering/v2/car_notices.py": "5027a7f5abbe91a8a3ca4b5c685e75484fdb4018b9a36a142b72d966527003ec",
+    "engineering/v2/test_car_notices.py": "39f98501e506e65f04e42534fd94a306c184daab88b64be73a0c7f14260542f1",
+    "engineering/v2/dev_followup.py": "437e65bcd2f7d815b9a5fbfe1d13a8f3b86ebc6d5902c268fcc142fef03723a5",
+    "engineering/v2/history/car-notices.tsv": "4790b1a77668c392a96564ff3e1e47786d5e3d9453949eda46cb42486c8439ac",
+    "engineering/locket-widget-xiaomi.json": "69ead3da15ee58968b52fca5dd270337c83600d53a1df4e3bc1aa4bd39f9d526",
+    "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4",
+    "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3",
+    "engineering/reviews/publisher-links.json": "409089d7e979c0718b81466a252b947ca972f2666a5fc03f160c6ef7aaa747d1",
+    "engineering/portfolio/publisher-links.json": "ca9efe7cdbc130094d7faad7b04858b6156aeb331232ec593d3dfb913568a043",
+    "engineering/reviews/signing-lineage.json": "2798bce1793255c6d8472c867f3eb60a9a0790fc1167f1ec1f12d7ba8f01ddb3",
+    "engineering/reviews/device-measurements.json": "b7a56b7cb95e0286663346c1ba2a93c23e6f54052bc1a852cad58cc7f21a5358"
+  }
 }

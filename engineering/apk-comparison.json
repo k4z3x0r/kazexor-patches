@@ -1,0 +1,46 @@
+{
+  "locket": {
+    "control": {
+      "signed": "7376b97e1245a52099d10603b6e060d2d32fe79914b8c15a1050d769824c5803",
+      "table": "8d5ff0654c9d0ea1ececb6be7e397ff149cd57c585e32a773623760007f24f71",
+      "xml": "4d2499adc25f6d1df295a26be03c02866418316312b0b0188fb187983c0e82cf",
+      "manifest": "b92178952f166c56666790a1f5fae407168c55cabede52f4fc5b8bbff0099619"
+    },
+    "patched": {
+      "signed": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+      "table": "8d5ff0654c9d0ea1ececb6be7e397ff149cd57c585e32a773623760007f24f71",
+      "xml": "02ad800b5d3d5a3190c01ec61ba264194b18b5d54bac322ba49d331696a864e7",
+      "manifest": "b92178952f166c56666790a1f5fae407168c55cabede52f4fc5b8bbff0099619"
+    },
+    "changedEntries": [
+      "res/xml/locket_widget_info.xml"
+    ],
+    "archiveEntries": 2228,
+    "dexUnchanged": 3,
+    "resourceIds": 3281,
+    "renamedResources": 0,
+    "tableUnchanged": true
+  },
+  "zalo": {
+    "control": {
+      "signed": "705f29fa0806d530703e3ca3a9aed9d86f56f95fc0ca047dacc956c96f700c2d",
+      "table": "ccff70b022b5e8ca17d3759405683574a4686a6be530cb31f34cb148f699da6f",
+      "xml": "c05dccc59f32e0c812dd8b9d7c3ab1589f0fded760dfeedb9e4ee5deb1c08ae3",
+      "manifest": "e053fee4459fcbf99a8087bea7467547a1b9f58fa758ce592546bb3a0747da7b"
+    },
+    "patched": {
+      "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",
+      "table": "ccff70b022b5e8ca17d3759405683574a4686a6be530cb31f34cb148f699da6f",
+      "xml": "b3ce9f9106b5d04cbfd6d1ff62643a38442e0529cae9af2027ccdb382457744c",
+      "manifest": "e053fee4459fcbf99a8087bea7467547a1b9f58fa758ce592546bb3a0747da7b"
+    },
+    "changedEntries": [
+      "res/xml/sharing_shortcut.xml"
+    ],
+    "archiveEntries": 10971,
+    "dexUnchanged": 7,
+    "resourceIds": 39643,
+    "renamedResources": 0,
+    "tableUnchanged": true
+  }
+}

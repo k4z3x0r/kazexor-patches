@@ -1,0 +1,113 @@
+{
+  "source": "0406957023435906b2b784dd7e3f8ac04de3bd97",
+  "dateUtc": "2026-12-19",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "api": 35,
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "order": [
+    "patched",
+    "control",
+    "lab3",
+    "stock",
+    "lab2",
+    "lab4",
+    "lab5",
+    "lab6",
+    "lab7"
+  ],
+  "runs": {
+    "patched": {
+      "package": "com.locket.Locket",
+      "installedSha256": [
+        "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"
+      ],
+      "entry": "PASS",
+      "screen": "emailForm",
+      "authentication": "MANUAL_TEST_REQUIRED",
+      "manifest": "b92178952f166c56666790a1f5fae407168c55cabede52f4fc5b8bbff0099619"
+    },
+    "control": {
+      "package": "com.locket.Locket",
+      "installedSha256": [
+        "7376b97e1245a52099d10603b6e060d2d32fe79914b8c15a1050d769824c5803"
+      ],
+      "entry": "PASS",
+      "screen": "emailForm",
+      "authentication": "MANUAL_TEST_REQUIRED",
+      "manifest": "b92178952f166c56666790a1f5fae407168c55cabede52f4fc5b8bbff0099619"
+    },
+    "lab3": {
+      "package": "io.kaze.LocketLab",
+      "installedSha256": [
+        "e921b856ee8eea15e7fa41ba11c88beb8f56d119cdd84955994776b921e29f9f"
+      ],
+      "entry": "FAIL",
+      "screen": "unavailableAfterRetry",
+      "authentication": "BLOCKED",
+      "manifest": "15155e5cbaaa07003b6a0a5e377eedd0879b9d052a6e5d571f3c3ac818b18765"
+    },
+    "stock": {
+      "package": "com.locket.Locket",
+      "installedSha256": [
+        "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+        "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec",
+        "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+        "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e"
+      ],
+      "entry": "PASS",
+      "screen": "emailForm",
+      "authentication": "MANUAL_TEST_REQUIRED"
+    },
+    "lab2": {
+      "package": "io.kaze.LocketLab",
+      "installedSha256": [
+        "6b04d146fd5c91a8c1879f7a78179a2d14572fb0b583f850d344a02cf25f6b45"
+      ],
+      "entry": "FAIL",
+      "screen": "unavailableAfterRetry",
+      "authentication": "BLOCKED",
+      "manifest": "04f59f8dc13e4ba58591a82d801d1cf951433f810469fce493ad1a0386471bfc"
+    },
+    "lab4": {
+      "package": "io.kaze.LocketLab",
+      "installedSha256": [
+        "ef86fa94a6111eb63838b450b148fda975b1032ea0586a7207b6b0998854e746"
+      ],
+      "entry": "FAIL",
+      "screen": "unavailableAfterRetry",
+      "authentication": "BLOCKED",
+      "manifest": "15155e5cbaaa07003b6a0a5e377eedd0879b9d052a6e5d571f3c3ac818b18765"
+    },
+    "lab5": {
+      "package": "io.kaze.LocketLab",
+      "installedSha256": [
+        "500a411ef4cb4156c5289e3ec0d6d476bbec91a90b584ea942ce2408a418a603"
+      ],
+      "entry": "FAIL",
+      "screen": "unavailableAfterRetry",
+      "authentication": "BLOCKED",
+      "manifest": "233b9d45794a33a541a70385494b04ca18bbb33d283e6c1b560654de0545d660"
+    },
+    "lab6": {
+      "package": "com.locket.Locket",
+      "installedSha256": [
+        "9eaec8067be6dd786e0815b3882e27ec965b6745e9162824e7b7bc4538ee46b3"
+      ],
+      "entry": "PASS",
+      "screen": "emailForm",
+      "authentication": "MANUAL_TEST_REQUIRED",
+      "manifest": "6657439b55bc9fb4b679104934917fecd5828ebfb6a3342a62f5272f40b25ba7"
+    },
+    "lab7": {
+      "package": "io.kaze.LocketLab",
+      "installedSha256": [
+        "e0e1ad331dca3c2b342407c22cb3be1b80606bbfbf6574ac5616c4557cf419b4"
+      ],
+      "entry": "FAIL",
+      "screen": "unavailableAfterRetry",
+      "authentication": "BLOCKED",
+      "manifest": "8ca23eff20fbbf25dad9e7166c079103552c17f084b5975127aea9b2ee243fa0"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "testedUtc": "2026-12-19",
+  "avd": "xor-api35-zalo-clean-repro",
+  "serial": "emulator-5556",
+  "build": "Google Play Android 15 user build",
+  "api": 35,
+  "abi": "x86_64 with ARM64 native translation",
+  "roDebuggable": 0,
+  "package": "com.zing.zalo",
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "settleAfterInstallSeconds": 30,
+  "stock": {
+    "status": "PASS",
+    "artifacts": [
+      {
+        "name": "base.apk",
+        "sha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96"
+      },
+      {
+        "name": "split_config.arm64_v8a.apk",
+        "sha256": "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d"
+      },
+      {
+        "name": "split_config.xxhdpi.apk",
+        "sha256": "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      }
+    ],
+    "samples": [
+      { "afterStartSeconds": 3, "running": true, "foreground": true },
+      { "afterStartSeconds": 7, "running": true, "foreground": true },
+      { "afterStartSeconds": 15, "running": true, "foreground": true }
+    ],
+    "exitRecords": []
+  },
+  "resignedUnmodifiedControl": {
+    "status": "FAIL",
+    "artifacts": [
+      {
+        "name": "control.apk",
+        "sha256": "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "signerCertificateSha256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7"
+      },
+      {
+        "name": "split_config.arm64_v8a.apk",
+        "sha256": "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+      },
+      {
+        "name": "split_config.xxhdpi.apk",
+        "sha256": "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"
+      }
+    ],
+    "stockContentComparison": {
+      "payloadEntriesChanged": 0,
+      "signatureMetadataAdded": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/V2-LOCAL.RSA",
+        "META-INF/V2-LOCAL.SF"
+      ],
+      "signatureMetadataRemoved": ["stamp-cert-sha256"]
+    },
+    "samples": [
+      { "afterStartSeconds": 3, "running": false, "foreground": false },
+      { "afterStartSeconds": 7, "running": false, "foreground": false },
+      { "afterStartSeconds": 15, "running": false, "foreground": false }
+    ],
+    "exitRecord": {
+      "reason": "EXIT_SELF",
+      "subreason": "UNKNOWN",
+      "status": 0
+    },
+    "processLogSummary": [
+      "System.exit called, status: 0",
+      "No Java FATAL EXCEPTION or app-process stack trace observed",
+      "Two Entry not found warnings immediately after absent split .dm metadata probes; root-cause status unknown"
+    ],
+    "rawLogsStored": false
+  },
+  "xmlPatchedVariantIdentity": {
+    "name": "base.apk",
+    "sha256": "9775ca215ab1430bd4fc2fe1324517a75f6c888942e1b42dad49bcbc05fdaac5",
+    "changedPayloadEntriesAgainstStock": ["res/xml/sharing_shortcut.xml"]
+  },
+  "limitations": [
+    "This confirms a repeatable stock-versus-re-signed startup difference on this AVD, but does not identify the application mechanism that calls System.exit.",
+    "No Zalo account was signed in and no application data from a personal device was used.",
+    "The existing primary phone and emulator-5554 were not modified or used for this run."
+  ]
+}

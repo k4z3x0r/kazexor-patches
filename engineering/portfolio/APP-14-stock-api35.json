@@ -1,0 +1,62 @@
+{
+  "source": "109060000ffadeb9bab8d61691d707e1060ec2ee",
+  "startedUtc": "2026-12-19T15:42:19+00:00",
+  "package": "com.duolingo",
+  "versionCode": 2520,
+  "versionName": "6.109.5",
+  "parts": {
+    "base.apk": "ec74bcd8ed7904126dda03c9e8760db5b74302401e169d090a97b8dfc810b08d",
+    "split_config.arm64_v8a.apk": "73505d46d3e671514b351b3808c35849324819b88d709f71b72e0517bbaafb76",
+    "split_config.xxhdpi.apk": "0564b2444d38434b56dc4d62027c37efba465bb10b56f8195f9a2e8861e172b7"
+  },
+  "stockSigner": "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+  "device": "Pixel 6 AVD Google Play",
+  "api": 35,
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "abi": "x86_64,arm64-v8a",
+  "cpu": 2,
+  "memoryMiB": 2560,
+  "physical": false,
+  "cameras": false,
+  "accountUsed": false,
+  "variant": "stock",
+  "installation": "PASS",
+  "component": "com.duolingo/.app.LoginActivity",
+  "priorExits": 0,
+  "samples": [
+    {
+      "seconds": 3.0,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 7.0,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 15.0,
+      "foreground": true,
+      "running": true
+    },
+    {
+      "seconds": 65.0,
+      "foreground": true,
+      "running": true
+    }
+  ],
+  "launchAccepted": true,
+  "exitCount": 0,
+  "visibleKnownLabels": [
+    "get started",
+    "i already have an account"
+  ],
+  "appNodeCount": 19,
+  "installMode": "install-multiple --no-incremental",
+  "installedHashesMatched": true,
+  "firstLaunchToWelcome": "PASS",
+  "learningPath": "MANUAL_TEST_REQUIRED",
+  "lessonPrompt": "MANUAL_TEST_REQUIRED",
+  "packageAbsentAfterTest": true,
+  "avdStopped": true
+}

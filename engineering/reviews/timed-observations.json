@@ -1,0 +1,20 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator · 19/12/2026 UTC",
+  "rationale": "Đối chiếu thay đổi từ 76a02aa3 với các biên bản lab-origin và portfolio-checks. Tái hiện bằng nhật ký tổng hợp hai lỗi gán nhầm tiến trình và đếm thiếu dòng lặp. Kiểm tra đồng hồ đơn điệu bằng độ trễ ADB giả lập. Rà mối liên hệ giữa mẫu đo, trạng thái và hồ sơ thoát. Đối chiếu cặp khai báo Locket với báo cáo chín lượt. Kiểm tra hồ sơ từng gói và liên kết nội bộ ngoại tuyến dựa trên sổ 58 tác vụ. Không dùng mã bản vá cũ hoặc mã APK làm mẫu triển khai.",
+  "files": {
+    "scripts/observe_zalo.py": "13a9ec080b3946c347816ede72fe77b310aabaf9bcf9639ec936989cc1020bbc",
+    "scripts/observe_zalo_isolated.py": "bfe57604343599a09fc0df68965bef948160ace925947f1f5f7ebc8a7552a131",
+    "scripts/provenance_attribution_gate.py": "3048226dfd921df1ed81e14a15888be588dc7483432462bf893bf9656678ff33",
+    "scripts/test_gate.py": "6177292bbb462ba2af6001d07fc30d1f0f0b62b432299863dac92984fdf97664",
+    "scripts/test_zalo_exit.py": "f6133bbd7093127951b43eb042c45c1b1f20d23964d0e879e1e1f006dd056d5b"
+  },
+  "commits": {
+    "scripts/observe_zalo.py": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+    "scripts/observe_zalo_isolated.py": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+    "scripts/provenance_attribution_gate.py": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e",
+    "scripts/test_gate.py": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e",
+    "scripts/test_zalo_exit.py": "64209bb09e519ce3de21a34c6709234b8b55b24e"
+  },
+  "reviewedCommit": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e"
+}

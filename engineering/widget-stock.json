@@ -1,0 +1,29 @@
+{
+  "mode": "stock",
+  "avd": "kazexor-widget-control-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": [
+    "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+    "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec",
+    "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+    "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e"
+  ],
+  "initial": [
+    452,
+    588
+  ],
+  "horizontal": [
+    452,
+    588
+  ],
+  "both": [
+    452,
+    588
+  ],
+  "tap": "com.locket.Locket/.MainActivity",
+  "restored": [
+    452,
+    588
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,34 @@
+{
+  "testedUtc": "2026-12-19",
+  "api": 35,
+  "physical": true,
+  "rooted": true,
+  "package": "com.locket.Locket",
+  "versionCode": 684,
+  "patched": {
+    "installed": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+    "emailForm": true,
+    "authentication": "FAIL",
+    "signInWithPasswordPermissionDeniedMessages": 6,
+    "installationsHttpStatus": 403,
+    "installationsReason": "ACCESS_DENIED",
+    "appCheckPermissionDenied": true,
+    "invalidPasswordCodeObserved": false
+  },
+  "stock": {
+    "installed": [
+      "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+      "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec",
+      "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+      "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e"
+    ],
+    "signer": "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16",
+    "emailForm": true,
+    "authentication": "PASS",
+    "confirmedByTester": true,
+    "authStateNotification": true,
+    "idTokenNotification": true,
+    "appAttestationFailureMessages": 2,
+    "exitRecordsAtCheck": 0
+  }
+}

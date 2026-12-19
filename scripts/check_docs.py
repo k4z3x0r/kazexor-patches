@@ -1,64 +1,131 @@
-"""Check repository-relative links and anchors in project Markdown without network access."""
-from functools import lru_cache
-from pathlib import Path
+"""Đối chiếu chỉ mục từ MPP, liên kết cục bộ và đích trong tài liệu Markdown của bản thử."""
+import argparse
+import http.client
 import re
+import subprocess
 import sys
-from urllib.parse import unquote, urlsplit
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK = re.compile(r"""\]\(\s*<?([^>\s)]+)|(?:href|src|srcset)=["']([^"']+)["']""")
-FENCE = re.compile(r"^\s*(?:\x60{3,}|~{3,})")
+PUBLIC_HOSTS = {"github.com", "developer.android.com", "morphe.software", "morphe-patches.software",
+                "services.gradle.org", "downloads.gradle.org", "www.antlr2.org", "www.contributor-covenant.org"}
 
 
-def prose(path):
-    in_code = False
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if FENCE.match(line):
-            in_code = not in_code
-        elif not in_code:
-            yield number, line
+def destination(url):
+    endpoint = urlsplit(url)
+    if (endpoint.scheme != "https" or endpoint.netloc not in PUBLIC_HOSTS
+            or endpoint.query or endpoint.fragment or not url.isascii()
+            or re.search(r"[\s\\\x00-\x1f\x7f]", url)):
+        raise ValueError(f"Unreviewed external URL: {url!r}")
+    return endpoint
 
 
-@lru_cache(maxsize=None)
-def anchors(path):
-    ids = set()
-    for _, line in prose(path):
-        ids.update(re.findall(r"""<a\s+(?:id|name)=["']([^"']+)""", line))
-        header = re.match(r"^#{1,6}\s+(.+)", line)
-        if header:
-            title = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", header[1])
-            base = re.sub(r"[^\w\- ]", "", title.strip().lower()).replace(" ", "-")
-            slug, i = base, 0
-            while slug in ids:
-                i += 1
-                slug = f"{base}-{i}"
-            ids.add(slug)
-    return ids
+def request(url):
+    endpoint = destination(url)
+    connection = http.client.HTTPSConnection(endpoint.netloc, timeout=15)
+    try:
+        connection.request("HEAD", endpoint.path or "/", headers={"User-Agent": "KazeXor-docs-check/2"})
+        response = connection.getresponse()
+        return response.status, response.getheader("Location")
+    finally:
+        connection.close()
 
 
-def problems(path, root=ROOT):
-    for number, line in prose(path):
-        for match in LINK.finditer(line):
-            link = match[1] or match[2]
-            url = urlsplit(link)
-            if url.scheme or url.netloc:
-                continue
-            rel = unquote(url.path)
-            target = path if not rel else (
-                root / rel.lstrip("/") if rel.startswith("/") else path.parent / rel
-            ).resolve()
-            if not target.is_relative_to(root) or not target.exists():
-                yield f"{path.relative_to(root)}:{number}: missing target {link}"
-            elif url.fragment and target.suffix.lower() == ".md" and target.is_file():
-                if unquote(url.fragment) not in anchors(target):
-                    yield f"{path.relative_to(root)}:{number}: missing anchor {link}"
+def resolve(url, fetch=request):
+    seen = set()
+    for _ in range(5):
+        destination(url)
+        if url in seen:
+            raise ValueError(f"Redirect cycle: {url}")
+        seen.add(url)
+        for attempt in range(3):
+            try:
+                status, location = fetch(url)
+            except (OSError, http.client.HTTPException) as exc:
+                if attempt == 2:
+                    raise ValueError(f"HTTPS failed: {url} ({exc})") from exc
+            else:
+                if status == 200:
+                    return url
+                if status in {301, 302, 303, 307, 308} and location:
+                    url = urljoin(url, location)
+                    break
+                if status not in {429, 500, 502, 503, 504} or attempt == 2:
+                    raise ValueError(f"HTTP {status}: {url}")
+            time.sleep(2 ** (attempt + 1))
+    raise ValueError(f"Too many redirects: {url}")
+
+
+def anchors(document):
+    values = set()
+    for title in re.findall(r"^#{1,6}[ \t]+(.+)$", document, re.M):
+        base = re.sub(r"[^\w\- ]", "", title.strip().lower()).replace(" ", "-")
+        value, counter = base, 0
+        while value in values:
+            counter += 1
+            value = f"{base}-{counter}"
+        values.add(value)
+    return values
+
+
+def check_link(root, path, target):
+    if target.startswith("https://"):
+        if not re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[^\s<>]*)?", target):
+            raise ValueError(f"Malformed HTTPS link: {path} -> {target}")
+        return
+    name, _, fragment = target.partition("#")
+    file = root / path
+    local = (file.parent / name if name else file).resolve()
+    if not local.is_relative_to(root.resolve()) or not local.is_file():
+        raise ValueError(f"Broken link: {path} -> {target}")
+    if fragment and (local.suffix != ".md" or fragment not in anchors(local.read_text(encoding="utf8"))):
+        raise ValueError(f"Broken anchor: {path} -> {target}")
+
+
+def markdown_paths(root=ROOT):
+    required = {"README.md", "PATCHES.md", "CHANGELOG.md", "ROADMAP.md", "SECURITY.md", "SUPPORT.md",
+                ".github/CODE_OF_CONDUCT.md", ".github/CONTRIBUTING.md", ".github/PULL_REQUEST_TEMPLATE.md"}
+    paths = []
+    for path in root.rglob("*.md"):
+        rel = path.relative_to(root).as_posix()
+        if rel in required or rel.startswith("docs/") or (
+                path.parent == root / "engineering" and re.match(r"^\d{2}-.*\.md$", path.name)):
+            paths.append(rel)
+    return paths
+
+
+def verify(root, files):
+    urls = set()
+    for path in files:
+        if not path.endswith(".md"):
+            continue
+        text = (root / path).read_text(encoding="utf8")
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+            check_link(root, path, target)
+            if target.startswith("https://"):
+                destination(target)
+                urls.add(target)
+    docs = subprocess.run([sys.executable, "-I", "-X", "utf8", ".github/scripts/generate_patches_readme.py", "--check"],
+                          cwd=root, capture_output=True, timeout=20)
+    if docs.returncode:
+        raise ValueError("Catalog documentation: " + docs.stderr.decode("utf8", "replace")[-500:])
+    return sorted(urls)
 
 
 if __name__ == "__main__":
-    files = sorted(ROOT.glob("*.md"))
-    for folder in (".github", "docs", "engineering"):
-        files.extend(sorted((ROOT / folder).rglob("*.md")))
-    errors = [problem for path in files for problem in problems(path)]
-    print(f"Checked {len(files)} Markdown files, {len(errors)} broken local links")
-    if errors:
-        sys.exit("\n".join(errors))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--online", action="store_true", help="Kiểm tra từng đích HTTPS công khai")
+    args = parser.parse_args()
+    paths = markdown_paths(ROOT)
+    urls = verify(ROOT, paths)
+    print(f"PASS: {len(paths)} Markdown files and generated catalog")
+    if args.online:
+        if not 0 < len(urls) <= 150:
+            sys.exit("Unexpected external URL count")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for start, end in zip(urls, pool.map(resolve, urls)):
+                print(f"200 {start}" + (f" -> {end}" if start != end else ""))
+        print(f"PASS: {len(urls)} external HTTPS destinations")

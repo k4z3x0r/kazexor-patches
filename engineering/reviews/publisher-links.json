@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a",
+  "rationale": "Đối chiếu từng mã gói với khai báo Digital Asset Links công khai. Kiểm tra ghi nhận cả hai khoảng API, dấu vân tay của nguồn khác, tên miền dùng chung và bằng chứng khớp một phần. Không tái sử dụng mã ứng dụng hay mã vá cũ.",
+  "files": {
+    "scripts/test_gate.py": "32463d21bd980d5598107a39fb73010542f3904433b2ed29fdd85153105e6ca6",
+    "scripts/verify_portfolio_apks.py": "6f195a19dde42069ade738b7edac9bbd1b700652e7e5132d2d9c5d8480c474a7"
+  },
+  "commits": {
+    "scripts/test_gate.py": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a",
+    "scripts/verify_portfolio_apks.py": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a"
+  }
+}

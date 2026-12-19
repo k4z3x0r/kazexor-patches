@@ -1,0 +1,32 @@
+{
+  "testedUtc": "2026-12-19T17:06:33Z",
+  "model": "22081212G",
+  "api": 35,
+  "abi": "arm64-v8a",
+  "launcher": "com.miui.home",
+  "physical": true,
+  "rooted": true,
+  "shellUid": 2000,
+  "suUid": 0,
+  "versionName": "2.6.0",
+  "versionCode": 684,
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
+  "testCertificateSHA256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "before": {
+    "package": "io.kaze.LocketLab",
+    "sha256": "6b04d146fd5c91a8c1879f7a78179a2d14572fb0b583f850d344a02cf25f6b45",
+    "screen": "unavailableAfterRetry",
+    "removed": true
+  },
+  "after": {
+    "package": "com.locket.Locket",
+    "sha256": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+    "startOk": true,
+    "startTotalMs": 1861,
+    "screen": "emailForm",
+    "phoneOptionVisible": true,
+    "exitRecords": 0,
+    "widgetProviderRegistered": true,
+    "authentication": "MANUAL_TEST_REQUIRED"
+  }
+}

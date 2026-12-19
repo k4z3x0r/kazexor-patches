@@ -1,0 +1,496 @@
+{
+  "testedUtc": "2026-12-19",
+  "collector": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+  "avds": {
+    "control": "kazexor-zalo-api34-control",
+    "stock": "kazexor-zalo-api34-stock",
+    "patched": "kazexor-zalo-api34-patched"
+  },
+  "order": [
+    "control",
+    "stock",
+    "patched"
+  ],
+  "runs": {
+    "control": {
+      "avd": "kazexor-zalo-api34-control",
+      "variant": "control",
+      "sdk": 34,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a",
+        "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": true,
+          "foreground": true
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "filteredRuntimeCategories": {
+        "system_exit_call": 17
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
+    },
+    "stock": {
+      "avd": "kazexor-zalo-api34-stock",
+      "variant": "stock",
+      "sdk": 34,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15001,
+          "running": true,
+          "foreground": true
+        }
+      ],
+      "exits": [],
+      "filteredRuntimeCategories": {},
+      "filteredExceptionTypes": [],
+      "status": "PASS"
+    },
+    "patched": {
+      "avd": "kazexor-zalo-api34-patched",
+      "variant": "patched",
+      "sdk": 34,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": true,
+          "foreground": false
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": true,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "filteredRuntimeCategories": {
+        "system_exit_call": 16
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
+    }
+  },
+  "sdk": 34,
+  "abi": [
+    "x86_64",
+    "arm64-v8a"
+  ],
+  "build": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys",
+  "waitSeconds": [
+    3,
+    7,
+    15
+  ],
+  "settleSeconds": 30
+}

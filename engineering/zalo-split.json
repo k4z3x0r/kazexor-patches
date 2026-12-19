@@ -1,0 +1,104 @@
+{
+  "avd": "kazexor-split-zalo-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "waitSeconds": [
+    3,
+    7,
+    15
+  ],
+  "comparison": {
+    "entries": 10300,
+    "changed": [
+      "res/xml/sharing_shortcut.xml"
+    ],
+    "table": "003750674a78b339549331ed9c1c9ce89d8df203f51916f8c7fd5bedbbbddae3",
+    "manifest": "63f02a6418a6dddf3a72bb5c1ac9505e5081e931f6637076458ce63a7950a4fd",
+    "xml": "b3ce9f9106b5d04cbfd6d1ff62643a38442e0529cae9af2027ccdb382457744c",
+    "unsigned": "66d1f08619d235502057eb8ea2d21b9612bf241c1e89ac88663076b84757baa3"
+  },
+  "signingMetadataDelta": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/V2-LOCAL.RSA",
+    "META-INF/V2-LOCAL.SF",
+    "stamp-cert-sha256"
+  ],
+  "runs": {
+    "stock": {
+      "variant": "stock",
+      "installed": [
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ],
+      "startOk": true,
+      "samples": [
+        {
+          "running": true,
+          "foreground": true
+        },
+        {
+          "running": true,
+          "foreground": true
+        },
+        {
+          "running": true,
+          "foreground": true
+        }
+      ],
+      "exits": []
+    },
+    "base": {
+      "variant": "base",
+      "installed": [
+        "9775ca215ab1430bd4fc2fe1324517a75f6c888942e1b42dad49bcbc05fdaac5",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da",
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"
+      ],
+      "startOk": true,
+      "samples": [
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        "process=com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0"
+      ]
+    },
+    "control": {
+      "variant": "control",
+      "installed": [
+        "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da",
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"
+      ],
+      "startOk": true,
+      "samples": [
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        "process=com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0"
+      ]
+    }
+  }
+}

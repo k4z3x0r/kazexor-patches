@@ -1,0 +1,4516 @@
+{
+  "source": "10a2e2032c0407a5118af7db40b1a570fe12828f",
+  "imported": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+  "treeHash": "ecdd24a999f6dd4aa85207dd39ebd94d32800cd14b5b24ec6e3d29cb982018df",
+  "sourceFiles": 172,
+  "files": [
+    {
+      "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java",
+      "imported": "d8d127a9344645c13cb605d969e0152b245bdb93",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 109,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "ca843218303684e2593fc2e77e7ce9dd58a75f8d",
+          "lines": 192,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "ca843218303684e2593fc2e77e7ce9dd58a75f8d",
+          "lines": 192,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentArsc.java",
+      "imported": "96da9056b4e41534baffeda7b6c9b89abab4f851",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 73,
+      "upstreamLines": 73,
+      "shared": 71,
+      "heads": {
+        "dev": {
+          "blob": "db7a22b0a7c70ae7d3d7dc10c2d0e6ba14a7d859",
+          "lines": 73,
+          "threeWay": 71
+        },
+        "main": {
+          "blob": "db7a22b0a7c70ae7d3d7dc10c2d0e6ba14a7d859",
+          "lines": 73,
+          "threeWay": 71
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentColor.java",
+      "imported": "7bdef1040908eac67cef84ee9633c123ab70d491",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentColor.java",
+      "upstreamBlob": "716325b331c6b1c50e189c7dd8136a97e2d28695",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 338,
+      "upstreamLines": 338,
+      "shared": 325,
+      "heads": {
+        "dev": {
+          "blob": "b37dca235178e0090acc052467a01d9874a37b82",
+          "lines": 338,
+          "threeWay": 325
+        },
+        "main": {
+          "blob": "b37dca235178e0090acc052467a01d9874a37b82",
+          "lines": 338,
+          "threeWay": 325
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentColorPage.java",
+      "imported": "3a12376e040443b135cd32a887898dafb8812441",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentColorPage.java",
+      "upstreamBlob": "242a4a1b327f92e2a8321cc6f31293947103cc95",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 235,
+      "upstreamLines": 235,
+      "shared": 224,
+      "heads": {
+        "dev": {
+          "blob": "edcec9add9e14f9cda8e32489a3143944f1409a0",
+          "lines": 239,
+          "threeWay": 224
+        },
+        "main": {
+          "blob": "edcec9add9e14f9cda8e32489a3143944f1409a0",
+          "lines": 239,
+          "threeWay": 224
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AccentPalette.java",
+      "imported": "d61db1c5c7c5faa7a77f31ca49c1404968678760",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentPalette.java",
+      "upstreamBlob": "65da0b135cb18506f57449144be134d192d0af09",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 67,
+      "upstreamLines": 67,
+      "shared": 67,
+      "heads": {
+        "dev": {
+          "blob": "9074abffbeae2a7c28588a5d0b27544d93105d84",
+          "lines": 67,
+          "threeWay": 67
+        },
+        "main": {
+          "blob": "9074abffbeae2a7c28588a5d0b27544d93105d84",
+          "lines": 67,
+          "threeWay": 67
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AmoledTheme.java",
+      "imported": "1d26c8361e5f55001a818990d8bfd23492aa001e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AmoledTheme.java",
+      "upstreamBlob": "1af2dd6bb89fd4623a20e96656d94d712fd54897",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 18,
+      "upstreamLines": 18,
+      "shared": 16,
+      "heads": {
+        "dev": {
+          "blob": "23afbf96d10920596a9f7d861427ea29ba4cfe84",
+          "lines": 19,
+          "threeWay": 15
+        },
+        "main": {
+          "blob": "23afbf96d10920596a9f7d861427ea29ba4cfe84",
+          "lines": 19,
+          "threeWay": 15
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/AppIconPage.java",
+      "imported": "ccdd282e4e1d3bf2cb51e2b2211a3fb9675760b2",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AppIconPage.java",
+      "upstreamBlob": "4aab9bd691cdc5a35e1b36186b82453583d04c36",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 67,
+      "upstreamLines": 67,
+      "shared": 58,
+      "heads": {
+        "dev": {
+          "blob": "4072dda78525b69cf659fdf8081bfbc538f2c6df",
+          "lines": 70,
+          "threeWay": 56
+        },
+        "main": {
+          "blob": "4072dda78525b69cf659fdf8081bfbc538f2c6df",
+          "lines": 70,
+          "threeWay": 56
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/CustomFont.java",
+      "imported": "4149b406c37b803e00ce54cd577b4b1496cfbba2",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/CustomFont.java",
+      "upstreamBlob": "b0f0f25e71704ae9394cdacb4d288dbefcb2fd4c",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 101,
+      "upstreamLines": 100,
+      "shared": 88,
+      "heads": {
+        "dev": {
+          "blob": "cfc6a0faff76c2a7e411f6303b5f0b908ac7da08",
+          "lines": 105,
+          "threeWay": 86
+        },
+        "main": {
+          "blob": "cfc6a0faff76c2a7e411f6303b5f0b908ac7da08",
+          "lines": 105,
+          "threeWay": 86
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/CustomIcon.java",
+      "imported": "9862299a43261bccc0507e1f36dfadfaa485c2fc",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/CustomIcon.java",
+      "upstreamBlob": "609a06b2ff4e13f33e18103856c8e7d9f8d86e21",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 84,
+      "upstreamLines": 80,
+      "shared": 71,
+      "heads": {
+        "dev": {
+          "blob": "dcff6dd5242886640876de5fe686ecdf331cdae9",
+          "lines": 118,
+          "threeWay": 67
+        },
+        "main": {
+          "blob": "dcff6dd5242886640876de5fe686ecdf331cdae9",
+          "lines": 118,
+          "threeWay": 67
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/appearance/NativeFontObserver.java",
+      "imported": "2a0b6644bc4dfb6642d4dce68f46541932a3e84f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/NativeFontObserver.java",
+      "upstreamBlob": "8ec089b2e45b44ccd37f51603802df7f0eaa6668",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 42,
+      "upstreamLines": 42,
+      "shared": 42,
+      "heads": {
+        "dev": {
+          "blob": "7a57c7f3a8820a771d3d8d1a2e56d6264f4a82ef",
+          "lines": 42,
+          "threeWay": 41
+        },
+        "main": {
+          "blob": "7a57c7f3a8820a771d3d8d1a2e56d6264f4a82ef",
+          "lines": 42,
+          "threeWay": 41
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/DriveTokenRecovery.java",
+      "imported": "987d8f35aa598f74c41d0a099330482b517601ba",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/backup/DriveTokenRecovery.java",
+      "upstreamBlob": "cd31f9c358024d39b8315eb1222a2a0b5ec04617",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 241,
+      "upstreamLines": 241,
+      "shared": 212,
+      "heads": {
+        "dev": {
+          "blob": "568a87ad5386d1bc1cb7e09a43f07920c8f92201",
+          "lines": 309,
+          "threeWay": 196
+        },
+        "main": {
+          "blob": "568a87ad5386d1bc1cb7e09a43f07920c8f92201",
+          "lines": 309,
+          "threeWay": 196
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+      "imported": "fa1ca246d303875549dd3e06add9b1f4f4ce0af4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/backup/ZaloMicroGSupport.java",
+      "upstreamBlob": "65342d177109bb5a784c5a4fccdeb44b33da1b48",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 31,
+      "upstreamLines": 26,
+      "shared": 18,
+      "heads": {
+        "dev": {
+          "blob": "5bd3174b90a78ec3a07f2af9c327571e13108ec4",
+          "lines": 205,
+          "threeWay": 6
+        },
+        "main": {
+          "blob": "5bd3174b90a78ec3a07f2af9c327571e13108ec4",
+          "lines": 205,
+          "threeWay": 6
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Attribution.java",
+      "imported": "16de57d4f4a32bcfdb1720720bcb6646dfcd9cf1",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/Attribution.java",
+      "upstreamBlob": "48b93a312844b8bb563bde74f40ba7cffb4be99b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 57,
+      "upstreamLines": 57,
+      "shared": 54,
+      "heads": {
+        "dev": {
+          "blob": "817f38b9cead466f7229d34da4d7bde0f747d256",
+          "lines": 57,
+          "threeWay": 54
+        },
+        "main": {
+          "blob": "817f38b9cead466f7229d34da4d7bde0f747d256",
+          "lines": 57,
+          "threeWay": 54
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/BugLogExport.java",
+      "imported": "5d9150ce269b7b38af245f03dd12339ae5baf2cd",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/BugLogExport.java",
+      "upstreamBlob": "3a26572ff87cd445a935ae8be6f4f9c89eaa8ce5",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 108,
+      "upstreamLines": 75,
+      "shared": 65,
+      "heads": {
+        "dev": {
+          "blob": "4b81d2cfea4bf09e0bc6e93af7d61ae4919e9b81",
+          "lines": 108,
+          "threeWay": 65
+        },
+        "main": {
+          "blob": "4b81d2cfea4bf09e0bc6e93af7d61ae4919e9b81",
+          "lines": 108,
+          "threeWay": 65
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/CrashCapture.java",
+      "imported": "851e6f170bf6cdef3507bc8b60aa1d863978dcc5",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/CrashCapture.java",
+      "upstreamBlob": "4c21b35a273cc975ed40c4ae2299a048e97b29b1",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 12,
+      "upstreamLines": 12,
+      "shared": 10,
+      "heads": {
+        "dev": {
+          "blob": "3e46492bec3414b8eb8da179320843bc7574ad9d",
+          "lines": 20,
+          "threeWay": 10
+        },
+        "main": {
+          "blob": "3e46492bec3414b8eb8da179320843bc7574ad9d",
+          "lines": 20,
+          "threeWay": 10
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ExitReasons.java",
+      "imported": "75fb293bdba8875ab1d4c8e8b14e788ebfbf5a42",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/ExitReasons.java",
+      "upstreamBlob": "3dc49a549ce013ed5ec6f396dbe7570c7e2edcd9",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 68,
+      "upstreamLines": 68,
+      "shared": 61,
+      "heads": {
+        "dev": {
+          "blob": "610af1a7e1ae039d3273cc87b0678b874dcf2939",
+          "lines": 68,
+          "threeWay": 61
+        },
+        "main": {
+          "blob": "610af1a7e1ae039d3273cc87b0678b874dcf2939",
+          "lines": 68,
+          "threeWay": 61
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ExportSummary.java",
+      "imported": "9e9e21b3adffe04f5e3951200fd748393b2eb522",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/ExportSummary.java",
+      "upstreamBlob": "15a3be816af63682c211e22db0fd9ed575d2a8b8",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 82,
+      "upstreamLines": 82,
+      "shared": 78,
+      "heads": {
+        "dev": {
+          "blob": "207fd509de9fac25e19230f351e3bc3b565a361c",
+          "lines": 82,
+          "threeWay": 78
+        },
+        "main": {
+          "blob": "207fd509de9fac25e19230f351e3bc3b565a361c",
+          "lines": 82,
+          "threeWay": 78
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/FeedbackDialog.java",
+      "imported": "cdc00746fb4e5579a0d73c08dcab0cfc731a7427",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/LiquidGlassDialog.java",
+      "upstreamBlob": "f7c767bfaf1e9665051caf0b1a8f726703bc042d",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 160,
+      "upstreamLines": 451,
+      "shared": 8,
+      "heads": {
+        "dev": {
+          "blob": "bdfa078d9760cc0677cd5a84b8f0a7d90cda9bdd",
+          "lines": 262,
+          "threeWay": 8
+        },
+        "main": {
+          "blob": "bdfa078d9760cc0677cd5a84b8f0a7d90cda9bdd",
+          "lines": 262,
+          "threeWay": 8
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/FeedbackReporter.java",
+      "imported": "3b3482ce76db28ed96d77fbb7eb917483f4867b3",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/update/UpdateChecker.java",
+      "upstreamBlob": "6717ce52130c4ab58cfdb56e60c111595bb4a579",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 127,
+      "upstreamLines": 150,
+      "shared": 6,
+      "heads": {
+        "dev": {
+          "blob": "b3dca15080c33ce1082beacb3a7a6b2c1c3a6867",
+          "lines": 176,
+          "threeWay": 6
+        },
+        "main": {
+          "blob": "b3dca15080c33ce1082beacb3a7a6b2c1c3a6867",
+          "lines": 176,
+          "threeWay": 6
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Hits.java",
+      "imported": "924f5630b93def2e8139db8cc353cadfb1352a03",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/Hits.java",
+      "upstreamBlob": "303839959dc3e83423e0bd6c47846ca6f82b7f6f",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 111,
+      "upstreamLines": 72,
+      "shared": 36,
+      "heads": {
+        "dev": {
+          "blob": "5c84d32cd0d11ca78cfb517b83243e4057dbf235",
+          "lines": 308,
+          "threeWay": 33
+        },
+        "main": {
+          "blob": "5c84d32cd0d11ca78cfb517b83243e4057dbf235",
+          "lines": 308,
+          "threeWay": 33
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogLine.java",
+      "imported": "40aa8025c976e238c5118fdfc247be9b3da98d3d",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/LogLine.java",
+      "upstreamBlob": "51ba93b1c454d6200e8ed9bb2024f69f6d49ea4a",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 23,
+      "upstreamLines": 23,
+      "shared": 23,
+      "heads": {
+        "dev": {
+          "blob": "95d3a8fb1c07cc23f37d0b625936086a395ab472",
+          "lines": 23,
+          "threeWay": 23
+        },
+        "main": {
+          "blob": "95d3a8fb1c07cc23f37d0b625936086a395ab472",
+          "lines": 23,
+          "threeWay": 23
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogRedactor.java",
+      "imported": "a60d8435926fb95e1a5ea8208a71ffce59a5012c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/LogRedactor.java",
+      "upstreamBlob": "4c7aa30b8e1c86e71b180d5a519de753c6d852d7",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 23,
+      "upstreamLines": 23,
+      "shared": 23,
+      "heads": {
+        "dev": {
+          "blob": "7b2fcb1affb3381dce214376efa374dddfe60b07",
+          "lines": 23,
+          "threeWay": 22
+        },
+        "main": {
+          "blob": "7b2fcb1affb3381dce214376efa374dddfe60b07",
+          "lines": 23,
+          "threeWay": 22
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/LogStore.java",
+      "imported": "7a75c6b4937d1d38e560151a3abdbb9dceeba96c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/LogStore.java",
+      "upstreamBlob": "46be2c79308967b281795796c567fbe40cc153af",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 45,
+      "shared": 42,
+      "heads": {
+        "dev": {
+          "blob": "3503bececb96224c7ba6a1a55acac35eccc9dcf6",
+          "lines": 45,
+          "threeWay": 42
+        },
+        "main": {
+          "blob": "3503bececb96224c7ba6a1a55acac35eccc9dcf6",
+          "lines": 45,
+          "threeWay": 42
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Patch.java",
+      "imported": "faa66c36d9e14f8729440d839e725267dfc175c3",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/Patch.java",
+      "upstreamBlob": "7ba99f974bff8ecd0216c4c4779db75556c213f3",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 80,
+      "upstreamLines": 55,
+      "shared": 51,
+      "heads": {
+        "dev": {
+          "blob": "a2319cae23e0f00fcf32c5af45a552df4f89d883",
+          "lines": 312,
+          "threeWay": 44
+        },
+        "main": {
+          "blob": "a2319cae23e0f00fcf32c5af45a552df4f89d883",
+          "lines": 312,
+          "threeWay": 44
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/RingBuffer.java",
+      "imported": "8e247d37fc26ff34eb8428aedbad5f70828433fc",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/RingBuffer.java",
+      "upstreamBlob": "0283fff3dc5d97b1c1a44d6c0fe7de4c58c7f74e",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 25,
+      "upstreamLines": 25,
+      "shared": 25,
+      "heads": {
+        "dev": {
+          "blob": "eaceba6793682d8c79097521d9f0aab4fa705f01",
+          "lines": 27,
+          "threeWay": 25
+        },
+        "main": {
+          "blob": "eaceba6793682d8c79097521d9f0aab4fa705f01",
+          "lines": 27,
+          "threeWay": 25
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/ZaxorLog.java",
+      "imported": "d127c760cc17072b108b5098b4d802295d4b2dee",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/NezumiLog.java",
+      "upstreamBlob": "2a40e5550e1ee997eedbafa69fee7c9ef3426f64",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 151,
+      "upstreamLines": 151,
+      "shared": 135,
+      "heads": {
+        "dev": {
+          "blob": "9933ef7900dff0e2dc1b4d54b628eebe51180282",
+          "lines": 163,
+          "threeWay": 126
+        },
+        "main": {
+          "blob": "9933ef7900dff0e2dc1b4d54b628eebe51180282",
+          "lines": 163,
+          "threeWay": 126
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallConfirmation.java",
+      "imported": "927492d9ff4cd5447bc1df80fd1721b27ade53e4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/backup/DriveTokenRecovery.java",
+      "upstreamBlob": "cd31f9c358024d39b8315eb1222a2a0b5ec04617",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 69,
+      "upstreamLines": 241,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "3171a89cc6d5eed9b521da0495d269c21e73b29b",
+          "lines": 145,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "3171a89cc6d5eed9b521da0495d269c21e73b29b",
+          "lines": 145,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallRecorder.java",
+      "imported": "11d27b21cbb0ec49681881913de07fe549f943d3",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CallRecorder.java",
+      "upstreamBlob": "8a6bc6a5c77fdc5560e0e4f01872e54de8901587",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 183,
+      "upstreamLines": 179,
+      "shared": 143,
+      "heads": {
+        "dev": {
+          "blob": "3d0f1f9b2cc324eeca7fb3318602a002f8a53ef2",
+          "lines": 192,
+          "threeWay": 126
+        },
+        "main": {
+          "blob": "3d0f1f9b2cc324eeca7fb3318602a002f8a53ef2",
+          "lines": 192,
+          "threeWay": 126
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallRecordingUi.java",
+      "imported": "7ab120a6e6c6ba640af79dae464ff931de2f51d6",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CallRecordingUi.java",
+      "upstreamBlob": "71d20e47cec209f76c0fb771d98287908a0cdb28",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 184,
+      "upstreamLines": 181,
+      "shared": 171,
+      "heads": {
+        "dev": {
+          "blob": "07ab6b386c374a0cd82d1a3d7f3762a56198c603",
+          "lines": 184,
+          "threeWay": 171
+        },
+        "main": {
+          "blob": "07ab6b386c374a0cd82d1a3d7f3762a56198c603",
+          "lines": 184,
+          "threeWay": 171
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallScreen.java",
+      "imported": "4afb93d3dfad8c0956f314c24d0c6783846d5de3",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CallScreen.java",
+      "upstreamBlob": "0440613a093e2be2a00152990bc47e6e5ce512cf",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 36,
+      "upstreamLines": 36,
+      "shared": 34,
+      "heads": {
+        "dev": {
+          "blob": "26e25c3dedb95fef14f519ad3b6a3a458c98aff9",
+          "lines": 36,
+          "threeWay": 34
+        },
+        "main": {
+          "blob": "26e25c3dedb95fef14f519ad3b6a3a458c98aff9",
+          "lines": 36,
+          "threeWay": 34
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallVideoCapture.java",
+      "imported": "4502c3f8ac8f6970b8f85f9254e2bec0c5665bf5",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CallVideoCapture.java",
+      "upstreamBlob": "5693ff55fa68cdc7aca83a2b9db16cd0e27943a5",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 221,
+      "upstreamLines": 221,
+      "shared": 198,
+      "heads": {
+        "dev": {
+          "blob": "a37aa54e05a2e53ec69224503100cf321d8256b4",
+          "lines": 231,
+          "threeWay": 181
+        },
+        "main": {
+          "blob": "a37aa54e05a2e53ec69224503100cf321d8256b4",
+          "lines": 231,
+          "threeWay": 181
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CodecSupport.java",
+      "imported": "df7722ab9b5fa8c5193c7bd482fd1add5a4e9637",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CodecSupport.java",
+      "upstreamBlob": "4d952944d8b681faa764b3a40731022e4619b89b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 33,
+      "upstreamLines": 33,
+      "shared": 28,
+      "heads": {
+        "dev": {
+          "blob": "019d7b35d1cbcbd16574f3074e4a3ab4da0face8",
+          "lines": 57,
+          "threeWay": 28
+        },
+        "main": {
+          "blob": "019d7b35d1cbcbd16574f3074e4a3ab4da0face8",
+          "lines": 57,
+          "threeWay": 28
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupAudioMixer.java",
+      "imported": "afcf1396a2ccd0f3baf1f4d522ce2c608ae72c20",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/GroupAudioMixer.java",
+      "upstreamBlob": "e5da19d9569d3d365614e8e365aa6313aa95448c",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 59,
+      "upstreamLines": 59,
+      "shared": 59,
+      "heads": {
+        "dev": {
+          "blob": "ea2fb282b30064c3509b58389db3336eec7f3d15",
+          "lines": 59,
+          "threeWay": 59
+        },
+        "main": {
+          "blob": "ea2fb282b30064c3509b58389db3336eec7f3d15",
+          "lines": 59,
+          "threeWay": 59
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupCallRecorder.java",
+      "imported": "b20f7c68d082c2e4ad967f375865db21dcd5e209",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/GroupCallRecorder.java",
+      "upstreamBlob": "ac5c45ffe777eb02d91a6c4e80c315cb47e09555",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 234,
+      "upstreamLines": 234,
+      "shared": 182,
+      "heads": {
+        "dev": {
+          "blob": "9124ed9aeb8c88b3baac0965868434945195d221",
+          "lines": 229,
+          "threeWay": 118
+        },
+        "main": {
+          "blob": "9124ed9aeb8c88b3baac0965868434945195d221",
+          "lines": 229,
+          "threeWay": 118
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/GroupVideoScene.java",
+      "imported": "d2b1ab802489b33a60917c3e9a9705fdbfbdc739",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/GroupVideoScene.java",
+      "upstreamBlob": "2a1ba480dda5f0d23bb23d5fc884f5d354c78f05",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 102,
+      "upstreamLines": 102,
+      "shared": 101,
+      "heads": {
+        "dev": {
+          "blob": "5f82a0f930a87cad4e1f28c3b8e70cd0cd120003",
+          "lines": 102,
+          "threeWay": 101
+        },
+        "main": {
+          "blob": "5f82a0f930a87cad4e1f28c3b8e70cd0cd120003",
+          "lines": 102,
+          "threeWay": 101
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/PauseTimeline.java",
+      "imported": "cf2fc1ac6324d6c8891cffbd04ae569528cd37b0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/PauseTimeline.java",
+      "upstreamBlob": "020f76123b87156d241d7bd679109356fd4e1752",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 22,
+      "upstreamLines": 22,
+      "shared": 22,
+      "heads": {
+        "dev": {
+          "blob": "303979ed4596d7439f102d2038a288fec54f72d5",
+          "lines": 22,
+          "threeWay": 22
+        },
+        "main": {
+          "blob": "303979ed4596d7439f102d2038a288fec54f72d5",
+          "lines": 22,
+          "threeWay": 22
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordIconDrawable.java",
+      "imported": "0fa076b7984ab255a4c245edadbe7da7c2f3e32a",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordIconDrawable.java",
+      "upstreamBlob": "2a57d69c3653532346e060e14f77681b6460e1b1",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 17,
+      "upstreamLines": 17,
+      "shared": 17,
+      "heads": {
+        "dev": {
+          "blob": "ab255ac03537cebcd434e3e7888ac5855bf9eb37",
+          "lines": 17,
+          "threeWay": 17
+        },
+        "main": {
+          "blob": "ab255ac03537cebcd434e3e7888ac5855bf9eb37",
+          "lines": 17,
+          "threeWay": 17
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingCodecs.java",
+      "imported": "e89f64db354ae78d828d2ede16e3ae0e7a8fb980",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingCodecs.java",
+      "upstreamBlob": "d292f2f05ae997a1a97bb0b2eae010f6d89a3bec",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 74,
+      "upstreamLines": 74,
+      "shared": 74,
+      "heads": {
+        "dev": {
+          "blob": "9cea744b94de6bd1799ead52ec1c075bc24028f4",
+          "lines": 109,
+          "threeWay": 72
+        },
+        "main": {
+          "blob": "9cea744b94de6bd1799ead52ec1c075bc24028f4",
+          "lines": 109,
+          "threeWay": 72
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingFolder.java",
+      "imported": "68ff9a35ed05182471f00adc225baaad64158e17",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingFolder.java",
+      "upstreamBlob": "771bb06257111c8c954562c2476ee1bb661c9464",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 99,
+      "upstreamLines": 99,
+      "shared": 88,
+      "heads": {
+        "dev": {
+          "blob": "e0084461a0e16e3109817b9406278dcd6fba854b",
+          "lines": 99,
+          "threeWay": 88
+        },
+        "main": {
+          "blob": "e0084461a0e16e3109817b9406278dcd6fba854b",
+          "lines": 99,
+          "threeWay": 88
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingProgress.java",
+      "imported": "9e459754d8c3b947212c46e3f96c42931041f64e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingProgress.java",
+      "upstreamBlob": "b82611d2ce4f377fb700f1c81c96225b7d83e93a",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 91,
+      "upstreamLines": 91,
+      "shared": 91,
+      "heads": {
+        "dev": {
+          "blob": "4f83c72c20c60888ee8626777878ad6a75159273",
+          "lines": 94,
+          "threeWay": 91
+        },
+        "main": {
+          "blob": "4f83c72c20c60888ee8626777878ad6a75159273",
+          "lines": 94,
+          "threeWay": 91
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingProgressUi.java",
+      "imported": "77a9e61347eb6c839c93c1d2c35a085361e5c865",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingProgressUi.java",
+      "upstreamBlob": "6725b6a08e8fa6d6aef713e302507bbd42115e40",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 440,
+      "upstreamLines": 440,
+      "shared": 430,
+      "heads": {
+        "dev": {
+          "blob": "6f2184a315098cea49b4427646b02cb0bf555f3b",
+          "lines": 463,
+          "threeWay": 427
+        },
+        "main": {
+          "blob": "6f2184a315098cea49b4427646b02cb0bf555f3b",
+          "lines": 463,
+          "threeWay": 427
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingSaver.java",
+      "imported": "fab1e4b4aa0d98db455afa47f4c7093eddf403e0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingSaver.java",
+      "upstreamBlob": "c80addd301e7d23360d2890e7ee88a203bc6d2b2",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 292,
+      "upstreamLines": 289,
+      "shared": 266,
+      "heads": {
+        "dev": {
+          "blob": "234c56f7d5d6a948a4d14e7a0d0628a5743a1241",
+          "lines": 299,
+          "threeWay": 266
+        },
+        "main": {
+          "blob": "234c56f7d5d6a948a4d14e7a0d0628a5743a1241",
+          "lines": 299,
+          "threeWay": 266
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/RecordingSender.java",
+      "imported": "6ea9523c059cb66115eff971a59e036fc1ec90fd",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/RecordingSender.java",
+      "upstreamBlob": "55573bb25b60ca4ff04316e06d3bc7e808aac134",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 111,
+      "upstreamLines": 111,
+      "shared": 83,
+      "heads": {
+        "dev": {
+          "blob": "f0408a38edfb8723bd0fdff633e89b0cccf48536",
+          "lines": 134,
+          "threeWay": 67
+        },
+        "main": {
+          "blob": "f0408a38edfb8723bd0fdff633e89b0cccf48536",
+          "lines": 134,
+          "threeWay": 67
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/VideoCallAudioFix.java",
+      "imported": "8a26030480a94ba0f63b9ab031a3063c29f46f3a",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/VideoCallAudioFix.java",
+      "upstreamBlob": "5c3e0a570f86c42990dba73b1c0eba51b101a673",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 44,
+      "upstreamLines": 44,
+      "shared": 37,
+      "heads": {
+        "dev": {
+          "blob": "b479455294b21b5774c4cbb92a02eea17e590d04",
+          "lines": 44,
+          "threeWay": 37
+        },
+        "main": {
+          "blob": "b479455294b21b5774c4cbb92a02eea17e590d04",
+          "lines": 44,
+          "threeWay": 37
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java",
+      "imported": "fdddb762e7d61e26e992633ab2f65756e72108f0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/ChatHeadAction.java",
+      "upstreamBlob": "3266e3305a546f2d60f405d148711f1d8da2d544",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 8,
+      "upstreamLines": 8,
+      "shared": 7,
+      "heads": {
+        "dev": {
+          "blob": "b3147a2ca2a7b2fa52abd57a4ab38079443616e6",
+          "lines": 488,
+          "threeWay": 7
+        },
+        "main": {
+          "blob": "b3147a2ca2a7b2fa52abd57a4ab38079443616e6",
+          "lines": 488,
+          "threeWay": 7
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatInfoBridge.java",
+      "imported": "08f800a6e9e1c87b7047e56a497825ea5f95cca4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/ChatInfoBridge.java",
+      "upstreamBlob": "866c7ea7a5e1ab80126f98d579fb479360e816bd",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 11,
+      "upstreamLines": 11,
+      "shared": 11,
+      "heads": {
+        "dev": {
+          "blob": "453907d96bd529ad3336a6110b436c5a2d0dd4e8",
+          "lines": 11,
+          "threeWay": 11
+        },
+        "main": {
+          "blob": "453907d96bd529ad3336a6110b436c5a2d0dd4e8",
+          "lines": 11,
+          "threeWay": 11
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatInfoRows.java",
+      "imported": "45b79d1cec94e23153f564a40a3bf01e00280242",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/ChatInfoRows.java",
+      "upstreamBlob": "d72da7a9e8c2b76b6ddc9344ade6777bbcd13a0b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 52,
+      "upstreamLines": 52,
+      "shared": 45,
+      "heads": {
+        "dev": {
+          "blob": "11854a9302bb250af8897a22b23cda79c8e23a7b",
+          "lines": 53,
+          "threeWay": 45
+        },
+        "main": {
+          "blob": "11854a9302bb250af8897a22b23cda79c8e23a7b",
+          "lines": 53,
+          "threeWay": 45
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatOptions.java",
+      "imported": "15957819e7ec631a66078434bb63a6aab452dce7",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/ChatOptions.java",
+      "upstreamBlob": "4a1e094e672e27a42d86ab5c2259ebe675cc9bf4",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 18,
+      "upstreamLines": 15,
+      "shared": 8,
+      "heads": {
+        "dev": {
+          "blob": "f9c0fa34d019c4b02084188c09da6c3df86f1f0a",
+          "lines": 100,
+          "threeWay": 6
+        },
+        "main": {
+          "blob": "f9c0fa34d019c4b02084188c09da6c3df86f1f0a",
+          "lines": 100,
+          "threeWay": 6
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ExternalLinks.java",
+      "imported": "1f5b1281d002d802e79073c1678530427516b42a",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/ExternalLinks.java",
+      "upstreamBlob": "fc65016a86243e3e49ad26baa35ba83d4f50c0f6",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 44,
+      "shared": 40,
+      "heads": {
+        "dev": {
+          "blob": "87b7a2070910cec8f5360979368a6bb27b8cfbf1",
+          "lines": 46,
+          "threeWay": 40
+        },
+        "main": {
+          "blob": "87b7a2070910cec8f5360979368a6bb27b8cfbf1",
+          "lines": 46,
+          "threeWay": 40
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MarkAsRead.java",
+      "imported": "3c542fd9467a55b55adab42c4d2624478ff611c4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/MarkAsRead.java",
+      "upstreamBlob": "5cdc062ced3425f601efc50f71333655cdda0769",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 100,
+      "upstreamLines": 100,
+      "shared": 79,
+      "heads": {
+        "dev": {
+          "blob": "297f9d16b9a8e68bbe924d4109a5c338314f80e5",
+          "lines": 183,
+          "threeWay": 59
+        },
+        "main": {
+          "blob": "297f9d16b9a8e68bbe924d4109a5c338314f80e5",
+          "lines": 183,
+          "threeWay": 59
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MessageInputLines.java",
+      "imported": "586c0c90697f2ff24a693a352ddfb9e21811ef9b",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/MessageInputLines.java",
+      "upstreamBlob": "59418ceb58b49c49088a3d421ea588bc2ba2002b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 104,
+      "upstreamLines": 104,
+      "shared": 99,
+      "heads": {
+        "dev": {
+          "blob": "0e3728626811f866a18014468f9b362ac0dd6116",
+          "lines": 104,
+          "threeWay": 99
+        },
+        "main": {
+          "blob": "0e3728626811f866a18014468f9b362ac0dd6116",
+          "lines": 104,
+          "threeWay": 99
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/MuteMentionAll.java",
+      "imported": "f36258b06b0ad6dcf4d2237fa4c1781aedefd56f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/MuteMentionAll.java",
+      "upstreamBlob": "d7b58bf0ad8f631494803adfe0577c7c616352e7",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 87,
+      "upstreamLines": 87,
+      "shared": 69,
+      "heads": {
+        "dev": {
+          "blob": "7096cebb2cb25d2b4743b4c35e8e63a2438baa7c",
+          "lines": 87,
+          "threeWay": 69
+        },
+        "main": {
+          "blob": "7096cebb2cb25d2b4743b4c35e8e63a2438baa7c",
+          "lines": 87,
+          "threeWay": 69
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/NotificationMarkAsRead.java",
+      "imported": "21e70f4920d4dbc4a6f63aee27a8005fa9cfec69",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/NotificationMarkAsRead.java",
+      "upstreamBlob": "572a90dd84893b7dbf3b7353236520b15b93e433",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 163,
+      "upstreamLines": 163,
+      "shared": 142,
+      "heads": {
+        "dev": {
+          "blob": "3fd492c2547ec2ecea301bf209f1b6395b3362ad",
+          "lines": 164,
+          "threeWay": 142
+        },
+        "main": {
+          "blob": "3fd492c2547ec2ecea301bf209f1b6395b3362ad",
+          "lines": 164,
+          "threeWay": 142
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/OnlineStatus.java",
+      "imported": "3e33e02010f0859912ff552ddd2d8f32761f3833",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/OnlineStatus.java",
+      "upstreamBlob": "254b2bde1e0bae9effdbcfb56f0893c660ff471e",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 123,
+      "upstreamLines": 123,
+      "shared": 110,
+      "heads": {
+        "dev": {
+          "blob": "5f6d0bc9641b75a4545276cae10bdb2976740ce0",
+          "lines": 123,
+          "threeWay": 110
+        },
+        "main": {
+          "blob": "5f6d0bc9641b75a4545276cae10bdb2976740ce0",
+          "lines": 123,
+          "threeWay": 110
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ReadOnlyChats.java",
+      "imported": "e27fff1f8f490190f536c92d3a87eb26833e9650",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/ui/ZaloUi.java",
+      "upstreamBlob": "94bd1725ac76591ce52a5bc9f6a203b78539e890",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 134,
+      "upstreamLines": 447,
+      "shared": 5,
+      "heads": {
+        "dev": {
+          "blob": "77b6acbb3eeb208d770955ab88432ca365e058ae",
+          "lines": 101,
+          "threeWay": 5
+        },
+        "main": {
+          "blob": "77b6acbb3eeb208d770955ab88432ca365e058ae",
+          "lines": 101,
+          "threeWay": 5
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/UrlCleaner.java",
+      "imported": "e71c5aaa605061377fe717f0e3a5c8c73c9b2743",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AppIconPage.java",
+      "upstreamBlob": "4aab9bd691cdc5a35e1b36186b82453583d04c36",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 40,
+      "upstreamLines": 67,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "baaf0c4280c7d2310756fe187618a3bf90f7c9e2",
+          "lines": 116,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "baaf0c4280c7d2310756fe187618a3bf90f7c9e2",
+          "lines": 116,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/MentionRemap.java",
+      "imported": "68c0fa9e081b99f5ae411042a939974ffb313319",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/MentionRemap.java",
+      "upstreamBlob": "c8fce33a89fce8a1ceb81a4492145b0d8bca5f87",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 45,
+      "upstreamLines": 45,
+      "shared": 45,
+      "heads": {
+        "dev": {
+          "blob": "6b0697edff8d79bc3f66c52498c62b49f3b32911",
+          "lines": 45,
+          "threeWay": 45
+        },
+        "main": {
+          "blob": "6b0697edff8d79bc3f66c52498c62b49f3b32911",
+          "lines": 45,
+          "threeWay": 45
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextClipboard.java",
+      "imported": "34acb0db0dbc62e7a33814097de6ea317767c413",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextClipboard.java",
+      "upstreamBlob": "062ff4860256279b490d3ac693028b35a59c2da6",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 99,
+      "upstreamLines": 99,
+      "shared": 89,
+      "heads": {
+        "dev": {
+          "blob": "769761192d599ce2df4024db89d03967d8e70169",
+          "lines": 99,
+          "threeWay": 89
+        },
+        "main": {
+          "blob": "769761192d599ce2df4024db89d03967d8e70169",
+          "lines": 99,
+          "threeWay": 89
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextConfig.java",
+      "imported": "f291026314f6eb00f4ab19fce565b860facb5d1f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextConfig.java",
+      "upstreamBlob": "c97ba6dc2e4c32987f4a0c6382f97a773798dee1",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 50,
+      "upstreamLines": 50,
+      "shared": 48,
+      "heads": {
+        "dev": {
+          "blob": "293255a3b1e74a99bef680c5b36ce8ef7acd1e2d",
+          "lines": 50,
+          "threeWay": 48
+        },
+        "main": {
+          "blob": "293255a3b1e74a99bef680c5b36ce8ef7acd1e2d",
+          "lines": 50,
+          "threeWay": 48
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextEditor.java",
+      "imported": "97115375d0c19a000d3033af8460f7b1fb79f9a4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextEditor.java",
+      "upstreamBlob": "70958ff834285e884e7dfae8eba972d0440e8a8e",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 349,
+      "upstreamLines": 349,
+      "shared": 330,
+      "heads": {
+        "dev": {
+          "blob": "36e00f9e0a096bf76897ab6a61484f3c5e22d271",
+          "lines": 353,
+          "threeWay": 329
+        },
+        "main": {
+          "blob": "36e00f9e0a096bf76897ab6a61484f3c5e22d271",
+          "lines": 353,
+          "threeWay": 329
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextIcons.java",
+      "imported": "299bcf25417bc249d27ce7e5a92ae829fbff8aec",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextIcons.java",
+      "upstreamBlob": "afaf917ff2ef0e2fdd28bc98e0052a57558a0118",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 30,
+      "upstreamLines": 30,
+      "shared": 29,
+      "heads": {
+        "dev": {
+          "blob": "a16b3547b431162c78fd28a8305b9753a6f1c7bf",
+          "lines": 30,
+          "threeWay": 29
+        },
+        "main": {
+          "blob": "a16b3547b431162c78fd28a8305b9753a6f1c7bf",
+          "lines": 30,
+          "threeWay": 29
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextLog.java",
+      "imported": "3585f895e73ebefb6419a72a90e0bec8889e0d85",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextLog.java",
+      "upstreamBlob": "6935b904f0d68901950c475825d46f5f40128e48",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 106,
+      "upstreamLines": 106,
+      "shared": 106,
+      "heads": {
+        "dev": {
+          "blob": "d4ab3ce49ea0f1e20b0d3c95e336dad38ad2c7c2",
+          "lines": 106,
+          "threeWay": 106
+        },
+        "main": {
+          "blob": "d4ab3ce49ea0f1e20b0d3c95e336dad38ad2c7c2",
+          "lines": 106,
+          "threeWay": 106
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextParser.java",
+      "imported": "5466033adf29d0ed6d561c7162cb8ecec9551a2c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextParser.java",
+      "upstreamBlob": "70fc4d0f35d18b555e0953ff3e26a395f3015183",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 97,
+      "upstreamLines": 97,
+      "shared": 97,
+      "heads": {
+        "dev": {
+          "blob": "a50a46b4dea2cea186782a943d492c18e10e0435",
+          "lines": 97,
+          "threeWay": 97
+        },
+        "main": {
+          "blob": "a50a46b4dea2cea186782a943d492c18e10e0435",
+          "lines": 97,
+          "threeWay": 97
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRanges.java",
+      "imported": "90d8860aa37771d292559ee5d38855e664ced250",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextRanges.java",
+      "upstreamBlob": "24b0b95f03f2f46d321b40298a4d9944674b583b",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 83,
+      "upstreamLines": 83,
+      "shared": 83,
+      "heads": {
+        "dev": {
+          "blob": "caf35a57e28c1d834432cae192c30888788dd7f5",
+          "lines": 83,
+          "threeWay": 83
+        },
+        "main": {
+          "blob": "caf35a57e28c1d834432cae192c30888788dd7f5",
+          "lines": 83,
+          "threeWay": 83
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRecompose.java",
+      "imported": "695fa75db202cc22fb0ac2a3bba508ea776c4e53",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextRecompose.java",
+      "upstreamBlob": "0a54b73739ad74e86f8eecd86ed7d7c4f78bc2fa",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 47,
+      "upstreamLines": 47,
+      "shared": 47,
+      "heads": {
+        "dev": {
+          "blob": "103bb89c6bc58754516c7a682153bcbd1d112d5a",
+          "lines": 47,
+          "threeWay": 47
+        },
+        "main": {
+          "blob": "103bb89c6bc58754516c7a682153bcbd1d112d5a",
+          "lines": 47,
+          "threeWay": 47
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRun.java",
+      "imported": "3b6173a701f0913acf0cf4f6cc3e7e04840b6b3e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextRun.java",
+      "upstreamBlob": "3ecfde5e6ca44875cbf1138812607e02c6749397",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 10,
+      "upstreamLines": 10,
+      "shared": 10,
+      "heads": {
+        "dev": {
+          "blob": "aeb9d71b9673e10643963a44f40ced28b4084bd1",
+          "lines": 10,
+          "threeWay": 10
+        },
+        "main": {
+          "blob": "aeb9d71b9673e10643963a44f40ced28b4084bd1",
+          "lines": 10,
+          "threeWay": 10
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextRuns.java",
+      "imported": "565e35c615d11710bbee74a07c146f8ee0107bc1",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextRuns.java",
+      "upstreamBlob": "9515eef093aa772229c157e9b5fb6984b714d29b",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 62,
+      "upstreamLines": 62,
+      "shared": 62,
+      "heads": {
+        "dev": {
+          "blob": "715db871009be26e509c9cb2f05093cd2eac6dfd",
+          "lines": 62,
+          "threeWay": 62
+        },
+        "main": {
+          "blob": "715db871009be26e509c9cb2f05093cd2eac6dfd",
+          "lines": 62,
+          "threeWay": 62
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSend.java",
+      "imported": "0d356005891eaad4e58b401c5ddd1f7d2e51d288",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextSend.java",
+      "upstreamBlob": "b6c2b2c20a332243f126896cff6d4405b0dd2719",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 97,
+      "upstreamLines": 97,
+      "shared": 85,
+      "heads": {
+        "dev": {
+          "blob": "c806ca9495fedbb1063a68a2aa4758459e62f180",
+          "lines": 97,
+          "threeWay": 85
+        },
+        "main": {
+          "blob": "c806ca9495fedbb1063a68a2aa4758459e62f180",
+          "lines": 97,
+          "threeWay": 85
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSerializer.java",
+      "imported": "9e409ae856b4c05b47d85758d180ed21551f09b7",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextSerializer.java",
+      "upstreamBlob": "dd4430ce466a6ce33b71d7eb7958b0866561ae1c",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 69,
+      "upstreamLines": 69,
+      "shared": 69,
+      "heads": {
+        "dev": {
+          "blob": "f69083c27bd82fdf9d407fc1d7a4ba5c5eaa50a8",
+          "lines": 69,
+          "threeWay": 69
+        },
+        "main": {
+          "blob": "f69083c27bd82fdf9d407fc1d7a4ba5c5eaa50a8",
+          "lines": 69,
+          "threeWay": 69
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextSpans.java",
+      "imported": "f594942230f21c48b717fea92155b49c408532b2",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextSpans.java",
+      "upstreamBlob": "f7a942c7fde157e90f90b5971946a3f223d2f7a4",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 62,
+      "upstreamLines": 62,
+      "shared": 62,
+      "heads": {
+        "dev": {
+          "blob": "be3cd534522de3edb8b76aaa117be62110839e54",
+          "lines": 62,
+          "threeWay": 62
+        },
+        "main": {
+          "blob": "be3cd534522de3edb8b76aaa117be62110839e54",
+          "lines": 62,
+          "threeWay": 62
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextStyle.java",
+      "imported": "989b291e0d69702e70c3095d8f578a6a8e5425b6",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextStyle.java",
+      "upstreamBlob": "1566e30f94518d3fc42fb1fba59a7b2b5b73115d",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 31,
+      "upstreamLines": 31,
+      "shared": 31,
+      "heads": {
+        "dev": {
+          "blob": "355fb55afb758e25c316dde453c6987239b9ac70",
+          "lines": 31,
+          "threeWay": 31
+        },
+        "main": {
+          "blob": "355fb55afb758e25c316dde453c6987239b9ac70",
+          "lines": 31,
+          "threeWay": 31
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/RichTextToolbar.java",
+      "imported": "6fb80ccfbadfc57a9530906efd52d8bb93563a3e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextToolbar.java",
+      "upstreamBlob": "ce351e42bc95bcfa544f346a11dabcc77b8ea002",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 455,
+      "upstreamLines": 455,
+      "shared": 424,
+      "heads": {
+        "dev": {
+          "blob": "472885fd1ef56b26fa5ab1b78ca156490987351e",
+          "lines": 458,
+          "threeWay": 424
+        },
+        "main": {
+          "blob": "472885fd1ef56b26fa5ab1b78ca156490987351e",
+          "lines": 458,
+          "threeWay": 424
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/richtext/SvgPath.java",
+      "imported": "2e4b6bbf7b1f3eab8d7ee1407d91e1dcdec5f2d9",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/SvgPath.java",
+      "upstreamBlob": "4ba619e9a5d075a279d8995fbea1efe35c9c7a76",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 28,
+      "upstreamLines": 28,
+      "shared": 28,
+      "heads": {
+        "dev": {
+          "blob": "50b0d8308b21812936994319f18d132462931340",
+          "lines": 28,
+          "threeWay": 28
+        },
+        "main": {
+          "blob": "50b0d8308b21812936994319f18d132462931340",
+          "lines": 28,
+          "threeWay": 28
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaxorExtras.java",
+      "imported": "4fd0f8d987e3ef896179a49d73bbd806b2c03ad0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/backup/DriveTokenRecovery.java",
+      "upstreamBlob": "cd31f9c358024d39b8315eb1222a2a0b5ec04617",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 95,
+      "upstreamLines": 241,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "09a23f7fedd2f67494713e55ef27920719b886d4",
+          "lines": 447,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "09a23f7fedd2f67494713e55ef27920719b886d4",
+          "lines": 447,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/feed/FeedAds.java",
+      "imported": "8b5b1ac4616f563006d83f8cd76a3ab60064f50e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/feed/FeedAds.java",
+      "upstreamBlob": "b37b222e7b627ad7d626fd730b149aafbc73a6a2",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 10,
+      "upstreamLines": 10,
+      "shared": 8,
+      "heads": {
+        "dev": {
+          "blob": "54a5a1d4e3311d9aaed1340fd188562a6d3073f5",
+          "lines": 10,
+          "threeWay": 8
+        },
+        "main": {
+          "blob": "54a5a1d4e3311d9aaed1340fd188562a6d3073f5",
+          "lines": 10,
+          "threeWay": 8
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/HlsDownloader.java",
+      "imported": "fde640e25849e47d52d4c8be90ac64aad647e22d",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/HlsDownloader.java",
+      "upstreamBlob": "88449d2d21286e70bf4c5ffd11bb4a66c2b587f5",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 174,
+      "upstreamLines": 174,
+      "shared": 167,
+      "heads": {
+        "dev": {
+          "blob": "771fb13abbdc172acc862894bb375672a7371345",
+          "lines": 176,
+          "threeWay": 166
+        },
+        "main": {
+          "blob": "771fb13abbdc172acc862894bb375672a7371345",
+          "lines": 176,
+          "threeWay": 166
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/MediaStoreWriter.java",
+      "imported": "3ec0ed341f1198ff72e96a87a409c8629d47441a",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/MediaStoreWriter.java",
+      "upstreamBlob": "5f54b2261fe5f0739516a26172a5cfe27cc6869d",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 40,
+      "upstreamLines": 40,
+      "shared": 39,
+      "heads": {
+        "dev": {
+          "blob": "2805ee94a2ec9d61b50768c7fd67a1173101b91c",
+          "lines": 40,
+          "threeWay": 39
+        },
+        "main": {
+          "blob": "2805ee94a2ec9d61b50768c7fd67a1173101b91c",
+          "lines": 40,
+          "threeWay": 39
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/PostPhotoSave.java",
+      "imported": "2ff7535deecf50f988ba7b59e2441fbf07601d42",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/PostPhotoSave.java",
+      "upstreamBlob": "6a01ca90236954cdab768c0e5d6a4d95550f8930",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 104,
+      "upstreamLines": 104,
+      "shared": 92,
+      "heads": {
+        "dev": {
+          "blob": "7d5efaed49393a2d878505cfd055ce4503a02af2",
+          "lines": 104,
+          "threeWay": 92
+        },
+        "main": {
+          "blob": "7d5efaed49393a2d878505cfd055ce4503a02af2",
+          "lines": 104,
+          "threeWay": 92
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/PostVideoSave.java",
+      "imported": "880d0f1f965ee942394c87329633223a201e5aa0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/PostVideoSave.java",
+      "upstreamBlob": "4ed48f2ce2b37cec1201d1ae3855682ee0510152",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 106,
+      "upstreamLines": 106,
+      "shared": 82,
+      "heads": {
+        "dev": {
+          "blob": "2abb8dbb6e10ebc6cbbbeadb4d1f334f2f105d92",
+          "lines": 110,
+          "threeWay": 78
+        },
+        "main": {
+          "blob": "2abb8dbb6e10ebc6cbbbeadb4d1f334f2f105d92",
+          "lines": 110,
+          "threeWay": 78
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/SaveMedia.java",
+      "imported": "4c6f2dc6f17e9d9e24f508379f3ff2a82408e614",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/SaveMedia.java",
+      "upstreamBlob": "ddec8faf51ef2787e1cfb49b405801d38f8764c1",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 62,
+      "upstreamLines": 62,
+      "shared": 51,
+      "heads": {
+        "dev": {
+          "blob": "64b8aadfffbdbad3209230b1922ffc812ab604e9",
+          "lines": 62,
+          "threeWay": 50
+        },
+        "main": {
+          "blob": "64b8aadfffbdbad3209230b1922ffc812ab604e9",
+          "lines": 62,
+          "threeWay": 50
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/ZaloVideoSave.java",
+      "imported": "17209bccb600a6728cca92c8831ae598e0621172",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/media/ZaloVideoSave.java",
+      "upstreamBlob": "7efb713fdbe45688b960d6f6ed9dc6916fd2010a",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 148,
+      "upstreamLines": 145,
+      "shared": 113,
+      "heads": {
+        "dev": {
+          "blob": "b0724aa0c190575aff98c7a8f61b7a59400b82ee",
+          "lines": 146,
+          "threeWay": 100
+        },
+        "main": {
+          "blob": "b0724aa0c190575aff98c7a8f61b7a59400b82ee",
+          "lines": 146,
+          "threeWay": 100
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/InboxFilter.java",
+      "imported": "c05ea7737df28a1c3bc52c920a59a8edc224cfa1",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/RichTextToolbar.java",
+      "upstreamBlob": "ce351e42bc95bcfa544f346a11dabcc77b8ea002",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 163,
+      "upstreamLines": 455,
+      "shared": 8,
+      "heads": {
+        "dev": {
+          "blob": "8a8fe7572153002f40698d8f22a41d6a1126701c",
+          "lines": 1005,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "8a8fe7572153002f40698d8f22a41d6a1126701c",
+          "lines": 1005,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/MessagesTab.java",
+      "imported": "a33dd16f32488716fae27867cbf820c1a7f8291b",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/messages/MessagesTab.java",
+      "upstreamBlob": "cb8034701dce9b28bf45f123ceb31141dc05ff05",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 12,
+      "upstreamLines": 12,
+      "shared": 7,
+      "heads": {
+        "dev": {
+          "blob": "b312fe33c5bbe4efb5a15e78a18c78eeacd1f5a7",
+          "lines": 14,
+          "threeWay": 7
+        },
+        "main": {
+          "blob": "b312fe33c5bbe4efb5a15e78a18c78eeacd1f5a7",
+          "lines": 14,
+          "threeWay": 7
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/messages/OfficialAccounts.java",
+      "imported": "5ca5c74a024704675d0af84cb0eeacbbdf384612",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/messages/OfficialAccounts.java",
+      "upstreamBlob": "2636a0226afdcc0beca4db5cc3484f298a0024d6",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 166,
+      "upstreamLines": 146,
+      "shared": 109,
+      "heads": {
+        "dev": {
+          "blob": "72a303b95e35465bde7c16d70389542cdb1c25bf",
+          "lines": 332,
+          "threeWay": 77
+        },
+        "main": {
+          "blob": "72a303b95e35465bde7c16d70389542cdb1c25bf",
+          "lines": 332,
+          "threeWay": 77
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/ConversationGlass.java",
+      "imported": "d5cc4708b399523d063a4c593ab0e47c7e47fd62",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/MuteMentionAll.java",
+      "upstreamBlob": "d7b58bf0ad8f631494803adfe0577c7c616352e7",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 33,
+      "upstreamLines": 87,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "a091a771721af5b7cd7a5a8763ef7eecbcfe1cab",
+          "lines": 79,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "a091a771721af5b7cd7a5a8763ef7eecbcfe1cab",
+          "lines": 79,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/GlassTabIndicator.java",
+      "imported": "bd2ef0ff62eb76d87ad8379383a37bc6d07213bd",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/GlassTabIndicator.java",
+      "upstreamBlob": "243aa5ce75d4565430e371c5ea71935a350264a5",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 117,
+      "upstreamLines": 117,
+      "shared": 117,
+      "heads": {
+        "dev": {
+          "blob": "5025b8a67326e9940e43a1b6459319c18e9d0731",
+          "lines": 438,
+          "threeWay": 80
+        },
+        "main": {
+          "blob": "5025b8a67326e9940e43a1b6459319c18e9d0731",
+          "lines": 438,
+          "threeWay": 80
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/LiquidGlassDialog.java",
+      "imported": "11c75aab8485af6e8e1cc1146bb4c200e1ebd140",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/LiquidGlassDialog.java",
+      "upstreamBlob": "f7c767bfaf1e9665051caf0b1a8f726703bc042d",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 451,
+      "upstreamLines": 451,
+      "shared": 445,
+      "heads": {
+        "dev": {
+          "blob": "e6fe068c3f1912bb9230a1cfd8c361ac93417440",
+          "lines": 483,
+          "threeWay": 428
+        },
+        "main": {
+          "blob": "e6fe068c3f1912bb9230a1cfd8c361ac93417440",
+          "lines": 483,
+          "threeWay": 428
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/LiquidGlassNav.java",
+      "imported": "b59ef093e5881628bfd63896d18f38774da5833c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/LiquidGlassNav.java",
+      "upstreamBlob": "6e7f7054dfbf4a05f8bffcb1da72b3f555e34cce",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 282,
+      "upstreamLines": 278,
+      "shared": 252,
+      "heads": {
+        "dev": {
+          "blob": "58fb8bfd88fe5374e73d9d3cd8dda35eeb0b5fe2",
+          "lines": 1162,
+          "threeWay": 230
+        },
+        "main": {
+          "blob": "58fb8bfd88fe5374e73d9d3cd8dda35eeb0b5fe2",
+          "lines": 1162,
+          "threeWay": 230
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/NavigationTabs.java",
+      "imported": "2faed0ac957bde1c351bd2ea11a529e9d58b10eb",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/NavigationTabs.java",
+      "upstreamBlob": "3fc2437c7f9e45a5c5933a1f1c13306ecefddaa3",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 121,
+      "upstreamLines": 96,
+      "shared": 76,
+      "heads": {
+        "dev": {
+          "blob": "184ee2763951962e852f0626095cb94e433f4355",
+          "lines": 141,
+          "threeWay": 71
+        },
+        "main": {
+          "blob": "184ee2763951962e852f0626095cb94e433f4355",
+          "lines": 141,
+          "threeWay": 71
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/NavigationTabsPage.java",
+      "imported": "776ec533b7c7020d776ed118d8a9e185e655c659",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/NavigationTabsPage.java",
+      "upstreamBlob": "706e4f4e65f59fce61e58026e3c9abf758b59ebf",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 144,
+      "upstreamLines": 125,
+      "shared": 121,
+      "heads": {
+        "dev": {
+          "blob": "e4bafb6d730dd1a2c849d9863f96720a81fa94c0",
+          "lines": 162,
+          "threeWay": 119
+        },
+        "main": {
+          "blob": "e4bafb6d730dd1a2c849d9863f96720a81fa94c0",
+          "lines": 162,
+          "threeWay": 119
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/SearchRecentContactsGrid.java",
+      "imported": "31049c4251f70c39541b0f65a23cee33ac3ccdc4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/call/CallRecordingUi.java",
+      "upstreamBlob": "71d20e47cec209f76c0fb771d98287908a0cdb28",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 55,
+      "upstreamLines": 181,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "3e109508545e872c92bece4f0db21a8bb60296e1",
+          "lines": 65,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "3e109508545e872c92bece4f0db21a8bb60296e1",
+          "lines": 65,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/LiquidGlassView.java",
+      "imported": "0ddfa4201cfbf4e9a3bbaa48fc1bbe0068350655",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/navigation/liquidglass/LiquidGlassView.java",
+      "upstreamBlob": "d896a1b479731ccaf34f7bfec1f218b893195a14",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 150,
+      "upstreamLines": 150,
+      "shared": 150,
+      "heads": {
+        "dev": {
+          "blob": "ae5f6f6a001b43764f13720681c2bbff424d0f50",
+          "lines": 238,
+          "threeWay": 29
+        },
+        "main": {
+          "blob": "ae5f6f6a001b43764f13720681c2bbff424d0f50",
+          "lines": 238,
+          "threeWay": 29
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/PasscodeBridge.java",
+      "imported": "a6b9a28d5f5faa6a90d06ebd39f03172689ae2c4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/passcode/PasscodeBridge.java",
+      "upstreamBlob": "a450e4ca90e7d798f9f1a976dcdacfc81a95eb80",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 3,
+      "upstreamLines": 3,
+      "shared": 3,
+      "heads": {
+        "dev": {
+          "blob": "5de6be50886d0db228ceb584c5546c6d8699ad5b",
+          "lines": 3,
+          "threeWay": 3
+        },
+        "main": {
+          "blob": "5de6be50886d0db228ceb584c5546c6d8699ad5b",
+          "lines": 3,
+          "threeWay": 3
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/PasscodeTimeout.java",
+      "imported": "14bef6e85a3cfe93b768f75d14fbdacf9ec0b224",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/passcode/PasscodeTimeout.java",
+      "upstreamBlob": "8b5a4192a2d61e7f1dd3530b5714c33fcb1da35a",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 34,
+      "upstreamLines": 34,
+      "shared": 29,
+      "heads": {
+        "dev": {
+          "blob": "d87036cadb3919839b243a0afb7826dbf7eb9c9e",
+          "lines": 34,
+          "threeWay": 29
+        },
+        "main": {
+          "blob": "d87036cadb3919839b243a0afb7826dbf7eb9c9e",
+          "lines": 34,
+          "threeWay": 29
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/quickmessage/LocalQuickMessages.java",
+      "imported": "7f474135c617d9bfa2a76fb5f645e49c659d2e78",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/quickmessage/LocalQuickMessages.java",
+      "upstreamBlob": "7f3e9082da495c621d643e8f361f862df9db18b8",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 28,
+      "upstreamLines": 28,
+      "shared": 26,
+      "heads": {
+        "dev": {
+          "blob": "867ccd447cb9984b4afb60386ad5f8af18cd5d09",
+          "lines": 28,
+          "threeWay": 26
+        },
+        "main": {
+          "blob": "867ccd447cb9984b4afb60386ad5f8af18cd5d09",
+          "lines": 28,
+          "threeWay": 26
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/AudioFormatDialog.java",
+      "imported": "55d7075116a392ec456c15058c52f8714433b0d9",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/AudioFormatDialog.java",
+      "upstreamBlob": "2ad0996251703592e5d0af10d0462cc4c4d4c6dd",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 96,
+      "upstreamLines": 96,
+      "shared": 89,
+      "heads": {
+        "dev": {
+          "blob": "39c9b66dbbee17f10def408ed0deb349cc7fdbeb",
+          "lines": 96,
+          "threeWay": 89
+        },
+        "main": {
+          "blob": "39c9b66dbbee17f10def408ed0deb349cc7fdbeb",
+          "lines": 96,
+          "threeWay": 89
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/CodecChoice.java",
+      "imported": "2c5d074388f2783c8acfadb7e5c5b2d359aea0d6",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/CodecChoice.java",
+      "upstreamBlob": "5591a8311e5e72edd3e0d7feb4ff9952379208ae",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 44,
+      "upstreamLines": 44,
+      "shared": 44,
+      "heads": {
+        "dev": {
+          "blob": "f920ee06471640952a04499c71a022e943c14561",
+          "lines": 44,
+          "threeWay": 44
+        },
+        "main": {
+          "blob": "f920ee06471640952a04499c71a022e943c14561",
+          "lines": 44,
+          "threeWay": 44
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/RestartPrompt.java",
+      "imported": "1b409754c4f7586c9618062d4b247d07d2bc6131",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/RestartPrompt.java",
+      "upstreamBlob": "6fa5e9cc75426506bbb8e86fc39b18fa8fb2e487",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 37,
+      "upstreamLines": 37,
+      "shared": 34,
+      "heads": {
+        "dev": {
+          "blob": "0f847dfe8770531e8fefa8fb564785009ea91cc1",
+          "lines": 38,
+          "threeWay": 33
+        },
+        "main": {
+          "blob": "0f847dfe8770531e8fefa8fb564785009ea91cc1",
+          "lines": 38,
+          "threeWay": 33
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsBackup.java",
+      "imported": "6ce215fb9897c36216f86fbd89eb82a6e69a7ba7",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/buglog/BugLogExport.java",
+      "upstreamBlob": "3a26572ff87cd445a935ae8be6f4f9c89eaa8ce5",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 216,
+      "upstreamLines": 75,
+      "shared": 18,
+      "heads": {
+        "dev": {
+          "blob": "ea6a6a728212e207b0bda8eb3a379a0b269d1413",
+          "lines": 509,
+          "threeWay": 18
+        },
+        "main": {
+          "blob": "ea6a6a728212e207b0bda8eb3a379a0b269d1413",
+          "lines": 509,
+          "threeWay": 18
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsLabel.java",
+      "imported": "3328cca4da7874cf8f9bb5795111e4b56c6dbcc0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/SettingsLabel.java",
+      "upstreamBlob": "ff56ee8b9b7c56a988227423ab02ed82a5f3c7db",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 38,
+      "upstreamLines": 26,
+      "shared": 20,
+      "heads": {
+        "dev": {
+          "blob": "62b0bc5c18db8286c7a84a087d82b8fd399f8658",
+          "lines": 38,
+          "threeWay": 20
+        },
+        "main": {
+          "blob": "62b0bc5c18db8286c7a84a087d82b8fd399f8658",
+          "lines": 38,
+          "threeWay": 20
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SettingsLabelDialog.java",
+      "imported": "68d68c68d4bf577119d1ce43b710c352c6c9d598",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/SettingsLabelDialog.java",
+      "upstreamBlob": "352850414cb3f88bd9ff8fb8cd684b19ff3d6469",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 157,
+      "upstreamLines": 156,
+      "shared": 150,
+      "heads": {
+        "dev": {
+          "blob": "4b698056943e264746761bfac06594a2162fa2ea",
+          "lines": 157,
+          "threeWay": 150
+        },
+        "main": {
+          "blob": "4b698056943e264746761bfac06594a2162fa2ea",
+          "lines": 157,
+          "threeWay": 150
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/VideoQualityDialog.java",
+      "imported": "4c76777a7801e286b199de6151d5c9a894d44535",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/VideoQualityDialog.java",
+      "upstreamBlob": "3cd4be0108c16b2fbdad118dc44d0e7a4fdd7c9d",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 103,
+      "upstreamLines": 103,
+      "shared": 97,
+      "heads": {
+        "dev": {
+          "blob": "9f40a9d57df2c27cf76b10eefcd37749ea2ab5c0",
+          "lines": 129,
+          "threeWay": 87
+        },
+        "main": {
+          "blob": "9f40a9d57df2c27cf76b10eefcd37749ea2ab5c0",
+          "lines": 129,
+          "threeWay": 87
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorAvatar.java",
+      "imported": "001bb447aa716f4c04117909aa37c9d874cc7fb0",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/NezumiAvatar.java",
+      "upstreamBlob": "9e599ca1ecbb93536f7b14696b7878870610cbfb",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 27,
+      "upstreamLines": 28,
+      "shared": 7,
+      "heads": {
+        "dev": {
+          "blob": "4f4ca4efad4b25e5963808dedd6234dce2ca94da",
+          "lines": 27,
+          "threeWay": 7
+        },
+        "main": {
+          "blob": "4f4ca4efad4b25e5963808dedd6234dce2ca94da",
+          "lines": 27,
+          "threeWay": 7
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorBuildInfo.java",
+      "imported": "9e287e6cece9595d833e75a71b6e68f0df899319",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/NezumiBuildInfo.java",
+      "upstreamBlob": "e93ea7411e71b3e8ef95dd0158454a6e4b40ea21",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 2,
+      "upstreamLines": 2,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "0edc56ac1bd23c3fa7258a7fdb4b2ca57f4bae9b",
+          "lines": 2,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "0edc56ac1bd23c3fa7258a7fdb4b2ca57f4bae9b",
+          "lines": 2,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorPrefs.java",
+      "imported": "dbc143b0453105f1d1957774dd21765cd079c01c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/NezumiPrefs.java",
+      "upstreamBlob": "58f6a549133b5986c7111b435199f3bf5864f2ff",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 102,
+      "upstreamLines": 76,
+      "shared": 74,
+      "heads": {
+        "dev": {
+          "blob": "71e821851d94adee6c6f1fa7471e67a3308c3067",
+          "lines": 419,
+          "threeWay": 69
+        },
+        "main": {
+          "blob": "71e821851d94adee6c6f1fa7471e67a3308c3067",
+          "lines": 419,
+          "threeWay": 69
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettings.java",
+      "imported": "8c56b986fece935adbe890ba060cae770df8eb74",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/NezumiSettings.java",
+      "upstreamBlob": "674a473ef68e07c5cf15a6b36ea53b430cabe7f3",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 81,
+      "upstreamLines": 53,
+      "shared": 26,
+      "heads": {
+        "dev": {
+          "blob": "e4cd060cd5d5ee44ed60ee13e7deea8d8b2f00e7",
+          "lines": 283,
+          "threeWay": 23
+        },
+        "main": {
+          "blob": "e4cd060cd5d5ee44ed60ee13e7deea8d8b2f00e7",
+          "lines": 283,
+          "threeWay": 23
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettingsPage.java",
+      "imported": "1d9723ba6e73284984b916d73950d82eac0a23fc",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/settings/NezumiSettingsPage.java",
+      "upstreamBlob": "5050640bb18f23b4795350c5dfdf4ed18ee3095c",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 825,
+      "upstreamLines": 579,
+      "shared": 426,
+      "heads": {
+        "dev": {
+          "blob": "f6e2f00c358a98a00c45c8be6cee79f645bc96a3",
+          "lines": 3440,
+          "threeWay": 393
+        },
+        "main": {
+          "blob": "f6e2f00c358a98a00c45c8be6cee79f645bc96a3",
+          "lines": 3440,
+          "threeWay": 393
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/Browser.java",
+      "imported": "a4a3260dd6724c807728e9c736bceba01efd296f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/shared/Browser.java",
+      "upstreamBlob": "3323c180769dbe64a3fb62ab8d5cdf8e1dee164e",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 51,
+      "upstreamLines": 50,
+      "shared": 43,
+      "heads": {
+        "dev": {
+          "blob": "e41bf4c5647f43743872f5c221d0a982e3ba2df0",
+          "lines": 72,
+          "threeWay": 41
+        },
+        "main": {
+          "blob": "e41bf4c5647f43743872f5c221d0a982e3ba2df0",
+          "lines": 72,
+          "threeWay": 41
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/SimpleJson.java",
+      "imported": "e3c885c8225355f53a3ec130c4ccf436f45fece4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/chat/richtext/SvgPath.java",
+      "upstreamBlob": "4ba619e9a5d075a279d8995fbea1efe35c9c7a76",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 113,
+      "upstreamLines": 28,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "82c875c7d74e09d6c16bc1ee7e7243ec512efbb9",
+          "lines": 113,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "82c875c7d74e09d6c16bc1ee7e7243ec512efbb9",
+          "lines": 113,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/shared/ZaloEnv.java",
+      "imported": "be5f4b7383821fca700ea57e0de4d009e1a6782f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/shared/ZaloEnv.java",
+      "upstreamBlob": "735362dfebb38deaa5de309cb792caac5cc59e1e",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 43,
+      "upstreamLines": 38,
+      "shared": 33,
+      "heads": {
+        "dev": {
+          "blob": "65f709901389aa4e21fa1ca718dece1e24e18dc0",
+          "lines": 173,
+          "threeWay": 23
+        },
+        "main": {
+          "blob": "65f709901389aa4e21fa1ca718dece1e24e18dc0",
+          "lines": 173,
+          "threeWay": 23
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/sound/CustomSounds.java",
+      "imported": "0898892209a5060aac16b5a10bc4fa7d28593cc8",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/sound/CustomSounds.java",
+      "upstreamBlob": "44cc922677099718556743b2c827db02831dcd2d",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 119,
+      "upstreamLines": 118,
+      "shared": 101,
+      "heads": {
+        "dev": {
+          "blob": "7070cfc4ccb2cf17bda2d47dd845c51d1b68f03c",
+          "lines": 132,
+          "threeWay": 97
+        },
+        "main": {
+          "blob": "7070cfc4ccb2cf17bda2d47dd845c51d1b68f03c",
+          "lines": 132,
+          "threeWay": 97
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/sound/SoundProvider.java",
+      "imported": "f219462b85e5564317a2a651674a38b2e7067f1b",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/sound/SoundProvider.java",
+      "upstreamBlob": "5d8ae59aab09c9e60843e88bd84f39d3c85f927a",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 23,
+      "upstreamLines": 23,
+      "shared": 20,
+      "heads": {
+        "dev": {
+          "blob": "dc05474ba099595add20894b6658063cccd48d6c",
+          "lines": 23,
+          "threeWay": 20
+        },
+        "main": {
+          "blob": "dc05474ba099595add20894b6658063cccd48d6c",
+          "lines": 23,
+          "threeWay": 20
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ChatAvatarComet.java",
+      "imported": "7a62a3468cc1a172244839c87cb435eee616c0bd",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentColor.java",
+      "upstreamBlob": "716325b331c6b1c50e189c7dd8136a97e2d28695",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 57,
+      "upstreamLines": 338,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "932813fc88634a921daf55895120789a387140ce",
+          "lines": 85,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "932813fc88634a921daf55895120789a387140ce",
+          "lines": 85,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/LineIcon.java",
+      "imported": "5ddc3f77d4e627fa12ff6e652a79a8f6980713e7",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/ui/LineIcon.java",
+      "upstreamBlob": "fa57d1d7b553bdb971e0662c5c006b9d6b8c46d6",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 22,
+      "upstreamLines": 22,
+      "shared": 22,
+      "heads": {
+        "dev": {
+          "blob": "ea554d601b1bdbb660f3da98b0d4a87636476c20",
+          "lines": 22,
+          "threeWay": 22
+        },
+        "main": {
+          "blob": "ea554d601b1bdbb660f3da98b0d4a87636476c20",
+          "lines": 22,
+          "threeWay": 22
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloForm.java",
+      "imported": "6e7836afc8ae9f900928cb9c932704315c6a74ad",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/ui/ZaloForm.java",
+      "upstreamBlob": "fa337d1ab9a00e356788a7dec4e5f78276cc2ef6",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 142,
+      "upstreamLines": 142,
+      "shared": 141,
+      "heads": {
+        "dev": {
+          "blob": "cd54596037228ae99361b06e7919501faaf060ff",
+          "lines": 142,
+          "threeWay": 141
+        },
+        "main": {
+          "blob": "cd54596037228ae99361b06e7919501faaf060ff",
+          "lines": 142,
+          "threeWay": 141
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloToggle.java",
+      "imported": "ccfe849f3f4c8ddd366cfef30a83de2d641bb5f6",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/ui/ZaloToggle.java",
+      "upstreamBlob": "d67a2aaacce8cc10696fb462c3a7c73b2f388dd5",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 31,
+      "upstreamLines": 31,
+      "shared": 31,
+      "heads": {
+        "dev": {
+          "blob": "46a204d2ea41fcbb387aa9dcfc8266e2d5726abd",
+          "lines": 61,
+          "threeWay": 10
+        },
+        "main": {
+          "blob": "46a204d2ea41fcbb387aa9dcfc8266e2d5726abd",
+          "lines": 61,
+          "threeWay": 10
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/ZaloUi.java",
+      "imported": "ea3f5efddb565de62d5b0e034d090c1cea6217da",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/ui/ZaloUi.java",
+      "upstreamBlob": "94bd1725ac76591ce52a5bc9f6a203b78539e890",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 447,
+      "upstreamLines": 447,
+      "shared": 439,
+      "heads": {
+        "dev": {
+          "blob": "13de364fc83c63e5efa7342ba5bc626ad86c7d2c",
+          "lines": 652,
+          "threeWay": 335
+        },
+        "main": {
+          "blob": "13de364fc83c63e5efa7342ba5bc626ad86c7d2c",
+          "lines": 652,
+          "threeWay": 335
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/Changelog.java",
+      "imported": "a2add3b3cd3d97fc19dadab9a5970d2fe78c417f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/update/Changelog.java",
+      "upstreamBlob": "b62640329c37e523c2b17d06982c51745ba19ca6",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 42,
+      "upstreamLines": 42,
+      "shared": 42,
+      "heads": {
+        "dev": {
+          "blob": "9a1333e50d53b0bed666a6d6de1a0c3b11805865",
+          "lines": 51,
+          "threeWay": 23
+        },
+        "main": {
+          "blob": "9a1333e50d53b0bed666a6d6de1a0c3b11805865",
+          "lines": 51,
+          "threeWay": 23
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/UpdateChecker.java",
+      "imported": "3fc7e2770fb5c614a96e7f0e56a739f5b7e8c781",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/update/UpdateChecker.java",
+      "upstreamBlob": "6717ce52130c4ab58cfdb56e60c111595bb4a579",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 155,
+      "upstreamLines": 150,
+      "shared": 122,
+      "heads": {
+        "dev": {
+          "blob": "74f878b039fa2985dfd25afa5d973a1c81a58b17",
+          "lines": 156,
+          "threeWay": 122
+        },
+        "main": {
+          "blob": "74f878b039fa2985dfd25afa5d973a1c81a58b17",
+          "lines": 156,
+          "threeWay": 122
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/UpdateDialog.java",
+      "imported": "3402083b926ef16cf3143d87969e284af19e2495",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/update/UpdateDialog.java",
+      "upstreamBlob": "9d7f0368cdbde94c36f9351adcd55bf631d125f9",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 191,
+      "upstreamLines": 188,
+      "shared": 183,
+      "heads": {
+        "dev": {
+          "blob": "211e8a13adbe965a8562dd002dec6d6b7dc7affb",
+          "lines": 191,
+          "threeWay": 183
+        },
+        "main": {
+          "blob": "211e8a13adbe965a8562dd002dec6d6b7dc7affb",
+          "lines": 191,
+          "threeWay": 183
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/update/Version.java",
+      "imported": "ece4a5f588f6f6eaba473ace9f98570fcf3c06ad",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/update/Version.java",
+      "upstreamBlob": "a7f372208798922ec75513df022af879008586f0",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 39,
+      "upstreamLines": 39,
+      "shared": 39,
+      "heads": {
+        "dev": {
+          "blob": "80ead607e97d34136d104b5c17c5ae6d04c49890",
+          "lines": 39,
+          "threeWay": 39
+        },
+        "main": {
+          "blob": "80ead607e97d34136d104b5c17c5ae6d04c49890",
+          "lines": 39,
+          "threeWay": 39
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/S3Client.java",
+      "imported": "d93fad5c1e9a1833df21c25cb5f5df7b6ed6dd08",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/S3Client.java",
+      "upstreamBlob": "f3d4cf407a7feb148a180513aebbecf6c054acf3",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 104,
+      "upstreamLines": 104,
+      "shared": 104,
+      "heads": {
+        "dev": {
+          "blob": "1c1ef8f183cbf35c4a2f761588e3aba8ab016408",
+          "lines": 104,
+          "threeWay": 104
+        },
+        "main": {
+          "blob": "1c1ef8f183cbf35c4a2f761588e3aba8ab016408",
+          "lines": 104,
+          "threeWay": 104
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultChatRow.java",
+      "imported": "6edf49c25ebe1390ea0b3e6c197397d7e234cb15",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultChatRow.java",
+      "upstreamBlob": "681b8007fc83de1c585439726fcf6ab7023869eb",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 67,
+      "upstreamLines": 67,
+      "shared": 60,
+      "heads": {
+        "dev": {
+          "blob": "14ba192326e4e238987d9841a11be23d5cace746",
+          "lines": 67,
+          "threeWay": 60
+        },
+        "main": {
+          "blob": "14ba192326e4e238987d9841a11be23d5cace746",
+          "lines": 67,
+          "threeWay": 60
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultConfig.java",
+      "imported": "25c373f15f731e89dce4466fc6e533a95f2e3d4e",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultConfig.java",
+      "upstreamBlob": "c92467c5dc6d70300b8659ea9a0fe1a98c6b93c7",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 140,
+      "upstreamLines": 140,
+      "shared": 135,
+      "heads": {
+        "dev": {
+          "blob": "33df012dbb52b830bba0d4998f9fb427e18246e0",
+          "lines": 153,
+          "threeWay": 128
+        },
+        "main": {
+          "blob": "33df012dbb52b830bba0d4998f9fb427e18246e0",
+          "lines": 153,
+          "threeWay": 128
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultKeys.java",
+      "imported": "74c1413aae9218ba0b908b51ef879fc0d794765b",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultKeys.java",
+      "upstreamBlob": "37a97cf92d672709b9daf63cb57c154de7aeb897",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 50,
+      "upstreamLines": 50,
+      "shared": 50,
+      "heads": {
+        "dev": {
+          "blob": "30ac60958c3ead367337d8ba351e0bce28441986",
+          "lines": 54,
+          "threeWay": 48
+        },
+        "main": {
+          "blob": "30ac60958c3ead367337d8ba351e0bce28441986",
+          "lines": 54,
+          "threeWay": 48
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultNotifier.java",
+      "imported": "b93b8a2a29ac71e25e87400e7738e38633593561",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultNotifier.java",
+      "upstreamBlob": "ac321f93f377b28c063d91921f49a519f415a33f",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 63,
+      "upstreamLines": 60,
+      "shared": 54,
+      "heads": {
+        "dev": {
+          "blob": "d7fea4482b6e847bb34d60fbb8bb88fdd3db195a",
+          "lines": 63,
+          "threeWay": 54
+        },
+        "main": {
+          "blob": "d7fea4482b6e847bb34d60fbb8bb88fdd3db195a",
+          "lines": 63,
+          "threeWay": 54
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultRestore.java",
+      "imported": "f5f2a8d4afaef0ab67dd70078d4fbeae05010964",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultRestore.java",
+      "upstreamBlob": "00a9f167768876f3d1e85b27baaf0c8ba2666ea2",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 63,
+      "upstreamLines": 63,
+      "shared": 57,
+      "heads": {
+        "dev": {
+          "blob": "7f2737a36599293b872a9cdbdda8c45ff3be4463",
+          "lines": 63,
+          "threeWay": 57
+        },
+        "main": {
+          "blob": "7f2737a36599293b872a9cdbdda8c45ff3be4463",
+          "lines": 63,
+          "threeWay": 57
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultServices.java",
+      "imported": "9c21b06af6a29ddeae811c93eb52ba27c54e79ca",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultServices.java",
+      "upstreamBlob": "801b535ea5d85eac4cd8a69107b33bc53cb9b929",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 64,
+      "upstreamLines": 64,
+      "shared": 62,
+      "heads": {
+        "dev": {
+          "blob": "b74dec4b5263539b74348899c294a94b79478e26",
+          "lines": 64,
+          "threeWay": 62
+        },
+        "main": {
+          "blob": "b74dec4b5263539b74348899c294a94b79478e26",
+          "lines": 64,
+          "threeWay": 62
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultStore.java",
+      "imported": "a85fe214f4deb13dde097aae6a7193ac898e70fe",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultStore.java",
+      "upstreamBlob": "0e1651782feca8e6d685e5af5fb1e68acedde62b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 109,
+      "upstreamLines": 109,
+      "shared": 108,
+      "heads": {
+        "dev": {
+          "blob": "056a135752e8b44aa86c7c8417e9d694e9408944",
+          "lines": 109,
+          "threeWay": 108
+        },
+        "main": {
+          "blob": "056a135752e8b44aa86c7c8417e9d694e9408944",
+          "lines": 109,
+          "threeWay": 108
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/VaultWorker.java",
+      "imported": "15b7d75ee13c3a68e230d059172709b18955bbfe",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/VaultWorker.java",
+      "upstreamBlob": "1e9483499291529af41dc9d9aed98d66db161ecb",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 187,
+      "upstreamLines": 187,
+      "shared": 171,
+      "heads": {
+        "dev": {
+          "blob": "d892c93db4822269d2cd3cd966e52a5cda243c25",
+          "lines": 187,
+          "threeWay": 171
+        },
+        "main": {
+          "blob": "d892c93db4822269d2cd3cd966e52a5cda243c25",
+          "lines": 187,
+          "threeWay": 171
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVault.java",
+      "imported": "1f90bbb64552020958aba7895f041165368cd760",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/ZVault.java",
+      "upstreamBlob": "3b3139f162e8af3c0f16965fe1f6628f8917a6df",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 249,
+      "upstreamLines": 249,
+      "shared": 226,
+      "heads": {
+        "dev": {
+          "blob": "fea0f627ef813df084a465f01448eeb21f47da6c",
+          "lines": 249,
+          "threeWay": 226
+        },
+        "main": {
+          "blob": "fea0f627ef813df084a465f01448eeb21f47da6c",
+          "lines": 249,
+          "threeWay": 226
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultBridge.java",
+      "imported": "d27d18e9899763419ad8e47ee3f11a7cea08152c",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/ZVaultBridge.java",
+      "upstreamBlob": "ea1961b32613d2e63e4d39219b9b359f4758754f",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 34,
+      "upstreamLines": 34,
+      "shared": 34,
+      "heads": {
+        "dev": {
+          "blob": "09d0a6302d0e368fcbeb046a3fa7190aef58c145",
+          "lines": 34,
+          "threeWay": 34
+        },
+        "main": {
+          "blob": "09d0a6302d0e368fcbeb046a3fa7190aef58c145",
+          "lines": 34,
+          "threeWay": 34
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultJobService.java",
+      "imported": "2e14c7d07be3d8337378c5278e1f4180fad20b52",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/ZVaultJobService.java",
+      "upstreamBlob": "bac7661c6c501d661b0c8a7988509aceca3306cd",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 39,
+      "upstreamLines": 39,
+      "shared": 32,
+      "heads": {
+        "dev": {
+          "blob": "4453400b7f509a51389d8ac25d506a1b174f1b22",
+          "lines": 39,
+          "threeWay": 32
+        },
+        "main": {
+          "blob": "4453400b7f509a51389d8ac25d506a1b174f1b22",
+          "lines": 39,
+          "threeWay": 32
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/ZVaultSettings.java",
+      "imported": "64faa4366c96456283e4bb91f662fb1d3369372f",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/ZVaultSettings.java",
+      "upstreamBlob": "f631d9c1038b56f1b83635bd94a86c7a3ee69c33",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 454,
+      "upstreamLines": 451,
+      "shared": 427,
+      "heads": {
+        "dev": {
+          "blob": "e698982b46cf812c9474fbc80d227168f3d7e9d5",
+          "lines": 463,
+          "threeWay": 423
+        },
+        "main": {
+          "blob": "e698982b46cf812c9474fbc80d227168f3d7e9d5",
+          "lines": 463,
+          "threeWay": 423
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/Argon2id.java",
+      "imported": "83b54f5505c5fe75ed5b8dffe69cc71b93a7e360",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/crypto/Argon2id.java",
+      "upstreamBlob": "e08286c7bb047833aa09bc4d30aacaea96985d45",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 105,
+      "upstreamLines": 105,
+      "shared": 105,
+      "heads": {
+        "dev": {
+          "blob": "d564dbf388bc84ff7bf577cac70ca618775e1a40",
+          "lines": 106,
+          "threeWay": 103
+        },
+        "main": {
+          "blob": "d564dbf388bc84ff7bf577cac70ca618775e1a40",
+          "lines": 106,
+          "threeWay": 103
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/Blake2b.java",
+      "imported": "bcdf5208583e29594618af8269c6dd44e1751328",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/crypto/Blake2b.java",
+      "upstreamBlob": "b39837b57c496a1666551cceacf6b035786e5b00",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 59,
+      "upstreamLines": 59,
+      "shared": 59,
+      "heads": {
+        "dev": {
+          "blob": "851c08c0727ba28722e577867b7c567a4c5d283a",
+          "lines": 59,
+          "threeWay": 59
+        },
+        "main": {
+          "blob": "851c08c0727ba28722e577867b7c567a4c5d283a",
+          "lines": 59,
+          "threeWay": 59
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/vault/crypto/StreamingAead.java",
+      "imported": "dcbab305842a5cbc0f668b78e0c83b8b2daa95ff",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/vault/crypto/StreamingAead.java",
+      "upstreamBlob": "40cf6eb8915bc5a1fb0e3a51d14b6bafea4e8d77",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 61,
+      "upstreamLines": 61,
+      "shared": 61,
+      "heads": {
+        "dev": {
+          "blob": "77d7f0446860e9040671e5728b746a69081059bb",
+          "lines": 61,
+          "threeWay": 61
+        },
+        "main": {
+          "blob": "77d7f0446860e9040671e5728b746a69081059bb",
+          "lines": 61,
+          "threeWay": 61
+        }
+      }
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/video/VideoAds.java",
+      "imported": "2b054b9dbae82483466798cc2411944859815346",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/video/VideoAds.java",
+      "upstreamBlob": "b048cea99f9e0043bb5e893980510cde1f89e700",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 6,
+      "upstreamLines": 6,
+      "shared": 4,
+      "heads": {
+        "dev": {
+          "blob": "12aef313a290e076172321fc654e7094e7228008",
+          "lines": 6,
+          "threeWay": 4
+        },
+        "main": {
+          "blob": "12aef313a290e076172321fc654e7094e7228008",
+          "lines": 6,
+          "threeWay": 4
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/AmoledThemePatch.kt",
+      "imported": "c91e51b20400d1045f5d791047eafc1d928d7c02",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/AmoledThemePatch.kt",
+      "upstreamBlob": "2d002d0dbb6f3efbb14e206f13fdfba9ee92188c",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 133,
+      "upstreamLines": 133,
+      "shared": 129,
+      "heads": {
+        "dev": {
+          "blob": "86312713d858dfa18bfd200cc86b5c9327ff8bae",
+          "lines": 136,
+          "threeWay": 125
+        },
+        "main": {
+          "blob": "86312713d858dfa18bfd200cc86b5c9327ff8bae",
+          "lines": 136,
+          "threeWay": 125
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BrowserQueriesPatch.kt",
+      "imported": "db72fd10f68b31a7dbf142fa8230766a3f1161cf",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/BrowserQueriesPatch.kt",
+      "upstreamBlob": "6514553ddb697dd2aec1ea16ac3ca3e3a8a3209a",
+      "expectedPath": true,
+      "equalNormalized": true,
+      "importLines": 21,
+      "upstreamLines": 21,
+      "shared": 21,
+      "heads": {
+        "dev": {
+          "blob": "21d2502059109719cc69afe31505417290014104",
+          "lines": 21,
+          "threeWay": 21
+        },
+        "main": {
+          "blob": "21d2502059109719cc69afe31505417290014104",
+          "lines": 21,
+          "threeWay": 21
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogPatch.kt",
+      "imported": "77cec29160b27818ff1d254e8d74ca09a7cbce10",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/BugLogPatch.kt",
+      "upstreamBlob": "a92322951aa700a3be9a484b8e99d7b0137a1d3b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 19,
+      "upstreamLines": 12,
+      "shared": 5,
+      "heads": {
+        "dev": {
+          "blob": "4268292eea5d962b29963513b9c95cf7a2336289",
+          "lines": 20,
+          "threeWay": 5
+        },
+        "main": {
+          "blob": "4268292eea5d962b29963513b9c95cf7a2336289",
+          "lines": 20,
+          "threeWay": 5
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogRegistry.kt",
+      "imported": "8ec8979fe3b26e6f8982bd92d1a0ae05ad5127d3",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/BugLogRegistry.kt",
+      "upstreamBlob": "0abe03cce4d32e028b11dee4f1ef9f1624b4e451",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 139,
+      "upstreamLines": 119,
+      "shared": 111,
+      "heads": {
+        "dev": {
+          "blob": "3fa6a0ecfeefe5e5953292a4d32122f1b5fd9f4b",
+          "lines": 238,
+          "threeWay": 108
+        },
+        "main": {
+          "blob": "3fa6a0ecfeefe5e5953292a4d32122f1b5fd9f4b",
+          "lines": 238,
+          "threeWay": 108
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BypassDriveContactsPermissionPatch.kt",
+      "imported": "15ed66a3c7a7c47aef13bcdd2a4cfc7947ed36da",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/SendPhotoAsFilePatch.kt",
+      "upstreamBlob": "712974c67e2009057d13f244a8cc1e2e445c1ebd",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 50,
+      "upstreamLines": 59,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "ac1dcff8dfa72394eb44cc97eef1fd3550253e09",
+          "lines": 47,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "ac1dcff8dfa72394eb44cc97eef1fd3550253e09",
+          "lines": 47,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CallRecordingPatch.kt",
+      "imported": "59da481618564ba9c89f0a15a9238d021e43db5d",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 270,
+      "upstreamLines": 270,
+      "shared": 237,
+      "heads": {
+        "dev": {
+          "blob": "d372f9ad7b790add413410c7d58d02d01995fab0",
+          "lines": 367,
+          "threeWay": 206
+        },
+        "main": {
+          "blob": "d372f9ad7b790add413410c7d58d02d01995fab0",
+          "lines": 367,
+          "threeWay": 206
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChangePhotosPickerPackagePatch.kt",
+      "imported": "30a4906905405cf32728672a9864a20d687e9e13",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomAccentColorPatch.kt",
+      "upstreamBlob": "04f0199b13308ed0cfe5fa8faaf6d7003e16a6fa",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 53,
+      "upstreamLines": 493,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "c8eda6d44b78ce4085acceef84bc5788610da783",
+          "lines": 52,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "c8eda6d44b78ce4085acceef84bc5788610da783",
+          "lines": 52,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatAvatarCometPatch.kt",
+      "imported": "d200798df3fe3aa6bdc87be237186b06898060d4",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 35,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "1826658a5977ab2520d6dc0ed38409fc8413a8bf",
+          "lines": 65,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "1826658a5977ab2520d6dc0ed38409fc8413a8bf",
+          "lines": 65,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatHeadsPatch.kt",
+      "imported": "48c20b5c0287cf287254a082708279534bd41716",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ChatHeadsPatch.kt",
+      "upstreamBlob": "bc5c8a9235e24970550c23d8579eec80a9224fb3",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 57,
+      "upstreamLines": 57,
+      "shared": 55,
+      "heads": {
+        "dev": {
+          "blob": "6fc9ae92f349b60c12908acf0d2e8641362ce72a",
+          "lines": 380,
+          "threeWay": 47
+        },
+        "main": {
+          "blob": "6fc9ae92f349b60c12908acf0d2e8641362ce72a",
+          "lines": 380,
+          "threeWay": 47
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatInfoRowsPatch.kt",
+      "imported": "b946a014543bd40bc5accb28517b6da6a383118f",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ChatInfoRowsPatch.kt",
+      "upstreamBlob": "de61af91bc1aa8e701a80264c30545d0b6aa8fc4",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 192,
+      "upstreamLines": 192,
+      "shared": 187,
+      "heads": {
+        "dev": {
+          "blob": "3f8f4cb68cd896c41eae3d3853c78eaf3f00a490",
+          "lines": 191,
+          "threeWay": 187
+        },
+        "main": {
+          "blob": "3f8f4cb68cd896c41eae3d3853c78eaf3f00a490",
+          "lines": 191,
+          "threeWay": 187
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ClonePackagePatch.kt",
+      "imported": "0cd70f2dcb654f5415f751307057e3c9fb2b3bee",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ClonePackagePatch.kt",
+      "upstreamBlob": "56198e4bd067a361cb301b9c74abfdd202a43c34",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 98,
+      "upstreamLines": 98,
+      "shared": 96,
+      "heads": {
+        "dev": {
+          "blob": "23c411704d45b6e7031ab00a708895ded064799c",
+          "lines": 98,
+          "threeWay": 93
+        },
+        "main": {
+          "blob": "23c411704d45b6e7031ab00a708895ded064799c",
+          "lines": 98,
+          "threeWay": 93
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConfigurableBackupIntervalPatch.kt",
+      "imported": "2f244aeab36375ed092ffa4744afaf60c9b16bea",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 26,
+      "upstreamLines": 270,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "a9983e0f305adaea0f5a7e679aebfdcc57d21896",
+          "lines": 23,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "a9983e0f305adaea0f5a7e679aebfdcc57d21896",
+          "lines": 23,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConfirmBeforeCallPatch.kt",
+      "imported": "3eda8e405df197e5fa4e71dc66c39f2d1a67fe56",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomAccentColorPatch.kt",
+      "upstreamBlob": "04f0199b13308ed0cfe5fa8faaf6d7003e16a6fa",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 21,
+      "upstreamLines": 493,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "0ff2fb5211ead2f0f92e5bf662149d942ac319f0",
+          "lines": 19,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "0ff2fb5211ead2f0f92e5bf662149d942ac319f0",
+          "lines": 19,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConversationGlassMenuPatch.kt",
+      "imported": "56a3be0b5c76241b316d9c351802ee8b02f67f04",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 18,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "26adfe51a717f5e849a8ea2568ceabd80cde89c5",
+          "lines": 11,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "26adfe51a717f5e849a8ea2568ceabd80cde89c5",
+          "lines": 11,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomAccentColorPatch.kt",
+      "imported": "32848d5e5b5b7c3696e7134592a4eda4118c3072",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomAccentColorPatch.kt",
+      "upstreamBlob": "04f0199b13308ed0cfe5fa8faaf6d7003e16a6fa",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 493,
+      "upstreamLines": 493,
+      "shared": 470,
+      "heads": {
+        "dev": {
+          "blob": "3e81cc6182068b6a252282b66ff94b521b20d7e7",
+          "lines": 487,
+          "threeWay": 465
+        },
+        "main": {
+          "blob": "3e81cc6182068b6a252282b66ff94b521b20d7e7",
+          "lines": 487,
+          "threeWay": 465
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomAppIconPatch.kt",
+      "imported": "4d19463f124146a7f51c07f3fa6469c035ee0325",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt",
+      "upstreamBlob": "05d57ad6a1d20ae58ff4ee8a994681c05acf3a2f",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 246,
+      "upstreamLines": 246,
+      "shared": 237,
+      "heads": {
+        "dev": {
+          "blob": "92efaa2ad270ea7bcd80adf10e28cb4c1b0d1764",
+          "lines": 254,
+          "threeWay": 223
+        },
+        "main": {
+          "blob": "92efaa2ad270ea7bcd80adf10e28cb4c1b0d1764",
+          "lines": 254,
+          "threeWay": 223
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomFontPatch.kt",
+      "imported": "db02f7a9a48ac0ce01dfabb9a4fa14982346bc07",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomFontPatch.kt",
+      "upstreamBlob": "ce7fc0c55da675563117f7e15084cbbd0e2d1452",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 90,
+      "upstreamLines": 90,
+      "shared": 84,
+      "heads": {
+        "dev": {
+          "blob": "ede3c3945c19091530f2aaa25488cce4259d91e9",
+          "lines": 90,
+          "threeWay": 84
+        },
+        "main": {
+          "blob": "ede3c3945c19091530f2aaa25488cce4259d91e9",
+          "lines": 90,
+          "threeWay": 84
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomSoundsPatch.kt",
+      "imported": "eb22b950ba5502f0901798c3000bf06ebf91a750",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomSoundsPatch.kt",
+      "upstreamBlob": "9d889a09d8a5373a5052ca2db66464772545ba26",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 62,
+      "upstreamLines": 62,
+      "shared": 57,
+      "heads": {
+        "dev": {
+          "blob": "2ba63d618b3f8d4313b5de736a3e4339ff333d50",
+          "lines": 90,
+          "threeWay": 56
+        },
+        "main": {
+          "blob": "2ba63d618b3f8d4313b5de736a3e4339ff333d50",
+          "lines": 90,
+          "threeWay": 56
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomizeNavigationTabsPatch.kt",
+      "imported": "f97ed1264a9c7af9822d4044dabe84cf0996625f",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomizeNavigationTabsPatch.kt",
+      "upstreamBlob": "ea77f4e80a11f5e721812501cda9890aad8fdb55",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 51,
+      "upstreamLines": 50,
+      "shared": 44,
+      "heads": {
+        "dev": {
+          "blob": "9672819b8e38631c55f6b364def8094680174961",
+          "lines": 59,
+          "threeWay": 41
+        },
+        "main": {
+          "blob": "9672819b8e38631c55f6b364def8094680174961",
+          "lines": 59,
+          "threeWay": 41
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DisableSponsoredAdsPatch.kt",
+      "imported": "6b904a52f7082f6d34ba793c1fed4d303c1fb2fe",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 47,
+      "upstreamLines": 270,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "f1f43c8d5ae594ca4c60016c85918086f0e982d1",
+          "lines": 51,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "f1f43c8d5ae594ca4c60016c85918086f0e982d1",
+          "lines": 51,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DisableTelemetryPatch.kt",
+      "imported": "b49fd12e5c83e3e7397f2862dcb85348d9f2e8dc",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 58,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "b61210f186085d53e1434184b955e48cdcc8511e",
+          "lines": 53,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "b61210f186085d53e1434184b955e48cdcc8511e",
+          "lines": 53,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+      "imported": "28f2c89d398ab619347c08c7c0938fd1f3b83162",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/DriveBackupMicroGPatch.kt",
+      "upstreamBlob": "91f37bf07deab1e19de6eae380d60bf389c9df9f",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 211,
+      "upstreamLines": 210,
+      "shared": 200,
+      "heads": {
+        "dev": {
+          "blob": "7052ed9ac7b39d8f3d0c05e7bb1bf879b48d9a7b",
+          "lines": 218,
+          "threeWay": 29
+        },
+        "main": {
+          "blob": "7052ed9ac7b39d8f3d0c05e7bb1bf879b48d9a7b",
+          "lines": 218,
+          "threeWay": 29
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/EnableStrangerNotificationsPatch.kt",
+      "imported": "ca3fca2676826b5e4773ff6a90e7f90a6ac9d7d3",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 19,
+      "upstreamLines": 270,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "5e5020df250f258b2a3288b0aab6c8ab7ebb85ec",
+          "lines": 13,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "5e5020df250f258b2a3288b0aab6c8ab7ebb85ec",
+          "lines": 13,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ExtensionClasses.kt",
+      "imported": "c9632fa64c171eccb746793d789fecc59f2e1633",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ExtensionClasses.kt",
+      "upstreamBlob": "72db8a99a37e7958f9ef1fc7030ec395e1f528d7",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 62,
+      "upstreamLines": 53,
+      "shared": 48,
+      "heads": {
+        "dev": {
+          "blob": "dbe8a656c354d447250efb349e6d3d82bce69d69",
+          "lines": 124,
+          "threeWay": 47
+        },
+        "main": {
+          "blob": "dbe8a656c354d447250efb349e6d3d82bce69d69",
+          "lines": 124,
+          "threeWay": 47
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FilterPromoNotificationsPatch.kt",
+      "imported": "e73a87cd7679efc6be319d9e4ab9cf5ffc4530c2",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 34,
+      "upstreamLines": 270,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "a579d8161dd888705e94994e827e0aa5dd4f8fdc",
+          "lines": 29,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "a579d8161dd888705e94994e827e0aa5dd4f8fdc",
+          "lines": 29,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FixVideoCallVolumePatch.kt",
+      "imported": "a449795c1e77ec9d92e5940b3c605dc3def7a0ed",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/FixVideoCallVolumePatch.kt",
+      "upstreamBlob": "bae6614b211ca867cac099cd8ab46a66e84c2926",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 104,
+      "upstreamLines": 104,
+      "shared": 102,
+      "heads": {
+        "dev": {
+          "blob": "cb8ee275d7ccf7acf44ce8350e6c0e85ff47651a",
+          "lines": 84,
+          "threeWay": 74
+        },
+        "main": {
+          "blob": "cb8ee275d7ccf7acf44ce8350e6c0e85ff47651a",
+          "lines": 84,
+          "threeWay": 74
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ForceHighestVideoQualityPatch.kt",
+      "imported": "030107f07fbf5b2707fae3c78c1a97c1057c54b6",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "c56f91a4b7eff214e25a2f631ebf467d003ea62c",
+          "lines": 64,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "c56f91a4b7eff214e25a2f631ebf467d003ea62c",
+          "lines": 64,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideBusinessBoxPatch.kt",
+      "imported": "5c935cd3f999e78698ff4788ddb1960c04495ecb",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideBusinessBoxPatch.kt",
+      "upstreamBlob": "eceef357c27477554454f5159add7bd40a362ba5",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 51,
+      "upstreamLines": 51,
+      "shared": 45,
+      "heads": {
+        "dev": {
+          "blob": "929dea0bdba30b4a132fd4b898ca882ed2f777f0",
+          "lines": 38,
+          "threeWay": 26
+        },
+        "main": {
+          "blob": "929dea0bdba30b4a132fd4b898ca882ed2f777f0",
+          "lines": 38,
+          "threeWay": 26
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideCallEndedToastPatch.kt",
+      "imported": "aa17f9a2b414fb76586b86e1cc41ef2032c76fdb",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 27,
+      "upstreamLines": 270,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "e55fc69e297d30eed382f2937c571f334d03139e",
+          "lines": 25,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "e55fc69e297d30eed382f2937c571f334d03139e",
+          "lines": 25,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideDeliveryReceiptsPatch.kt",
+      "imported": "5524ebe9e97860549afbe2601ddad782a8cd5613",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideDeliveryReceiptsPatch.kt",
+      "upstreamBlob": "88ef9d6f9b34d365fafb1cb8a49fd5c35b6e0fe0",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 30,
+      "upstreamLines": 30,
+      "shared": 18,
+      "heads": {
+        "dev": {
+          "blob": "3bab4fd82ba050f161d0a5178cc4dfe663b129b4",
+          "lines": 12,
+          "threeWay": 3
+        },
+        "main": {
+          "blob": "3bab4fd82ba050f161d0a5178cc4dfe663b129b4",
+          "lines": 12,
+          "threeWay": 3
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideFeedAdsPatch.kt",
+      "imported": "7b0518d28e7d7083db50ce3f507e27ff91992a5a",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideFeedAdsPatch.kt",
+      "upstreamBlob": "a60c95e463f1810b215ea1c1eac89a90af9f0e75",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 44,
+      "upstreamLines": 44,
+      "shared": 40,
+      "heads": {
+        "dev": {
+          "blob": "69ca9a0e10b4417b989c0c0a76f34f40fc8e9812",
+          "lines": 11,
+          "threeWay": 4
+        },
+        "main": {
+          "blob": "69ca9a0e10b4417b989c0c0a76f34f40fc8e9812",
+          "lines": 11,
+          "threeWay": 4
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideMediaBoxPatch.kt",
+      "imported": "8432f7d19da12f3889cf2055b67a9194f48ef81a",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideMediaBoxPatch.kt",
+      "upstreamBlob": "247feac895418976d7092c7dd4721378d4427c5a",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 34,
+      "upstreamLines": 34,
+      "shared": 28,
+      "heads": {
+        "dev": {
+          "blob": "e3f90a33f708817c26141c65fd5e0f64ae5dfdb4",
+          "lines": 23,
+          "threeWay": 13
+        },
+        "main": {
+          "blob": "e3f90a33f708817c26141c65fd5e0f64ae5dfdb4",
+          "lines": 23,
+          "threeWay": 13
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideMessageAdsPatch.kt",
+      "imported": "c876edf68cefa9c34f7e194786c1b8256a5a8026",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideMessageAdsPatch.kt",
+      "upstreamBlob": "05d3e160c9db586133256e29c2aae212e1ea8aab",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 47,
+      "upstreamLines": 46,
+      "shared": 37,
+      "heads": {
+        "dev": {
+          "blob": "d159cfd457ece7364b32535c3c7a72ceb324e9cd",
+          "lines": 14,
+          "threeWay": 4
+        },
+        "main": {
+          "blob": "d159cfd457ece7364b32535c3c7a72ceb324e9cd",
+          "lines": 14,
+          "threeWay": 4
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideOfficialAccountsPatch.kt",
+      "imported": "2a17c77d33a05664d827a7b14b19f4e24fb4f0a1",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideOfficialAccountsPatch.kt",
+      "upstreamBlob": "994e04b776e59fb8a8647786ddd3bce58637d969",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 56,
+      "upstreamLines": 34,
+      "shared": 28,
+      "heads": {
+        "dev": {
+          "blob": "1d05b421bc374c86155cb5141001ea47e01f0f3c",
+          "lines": 42,
+          "threeWay": 12
+        },
+        "main": {
+          "blob": "1d05b421bc374c86155cb5141001ea47e01f0f3c",
+          "lines": 42,
+          "threeWay": 12
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideReadReceiptsPatch.kt",
+      "imported": "c81f91b8492cdb4d3b641bafdbb8af73c1a2e75b",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideReadReceiptsPatch.kt",
+      "upstreamBlob": "12945729bdb40f5cf210966b745bae3f400d7287",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 45,
+      "shared": 37,
+      "heads": {
+        "dev": {
+          "blob": "3b7820256322297add1fc821d0a9c532aaefe9ce",
+          "lines": 24,
+          "threeWay": 10
+        },
+        "main": {
+          "blob": "3b7820256322297add1fc821d0a9c532aaefe9ce",
+          "lines": 24,
+          "threeWay": 10
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideStoryViewsPatch.kt",
+      "imported": "077d5b1fd309013789840519ae6591897d82d5cb",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 28,
+      "upstreamLines": 270,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "e6de2d4124fdf3c4eb8c0ddee68dd37d9e55163a",
+          "lines": 26,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "e6de2d4124fdf3c4eb8c0ddee68dd37d9e55163a",
+          "lines": 26,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideTextTypingPatch.kt",
+      "imported": "3d693a3568581f2ee461426cdbc2fa76e0eef477",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideTextTypingPatch.kt",
+      "upstreamBlob": "a898f94bef4b941e2bb894c22986d12e4175259e",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 22,
+      "upstreamLines": 28,
+      "shared": 6,
+      "heads": {
+        "dev": {
+          "blob": "dcf44db3e4c0b1e5fb732ae6b535a6d6bb6f6b97",
+          "lines": 20,
+          "threeWay": 4
+        },
+        "main": {
+          "blob": "dcf44db3e4c0b1e5fb732ae6b535a6d6bb6f6b97",
+          "lines": 20,
+          "threeWay": 4
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideUpdatePromptsPatch.kt",
+      "imported": "b4d5bb67a0f0b63dd2e924837176c5620e3311a6",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+      "upstreamBlob": "6645c6a56a4f42e71542529219131e30a8034354",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 270,
+      "shared": 1,
+      "heads": {
+        "dev": {
+          "blob": "e4e4427e88073110f7b3eb4e9586e10610823e9d",
+          "lines": 42,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "e4e4427e88073110f7b3eb4e9586e10610823e9d",
+          "lines": 42,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZStyleBusinessPatch.kt",
+      "imported": "8e293a127ca098ed98fb93b5b542857035414a92",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ChatInfoRowsPatch.kt",
+      "upstreamBlob": "de61af91bc1aa8e701a80264c30545d0b6aa8fc4",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 36,
+      "upstreamLines": 192,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "4a2eafed05273fca129dab592e5d21f7fc195659",
+          "lines": 35,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "4a2eafed05273fca129dab592e5d21f7fc195659",
+          "lines": 35,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZaloVideoAdsPatch.kt",
+      "imported": "ed9f4a90dc4f996f121f52f179a8a3bc7a521fe1",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideZaloVideoAdsPatch.kt",
+      "upstreamBlob": "3020a9a9aaa18ffb18a66bc772f1fded904aa7a0",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 117,
+      "upstreamLines": 117,
+      "shared": 108,
+      "heads": {
+        "dev": {
+          "blob": "68ab661fb23dde5635f2583615b717ebeede53ce",
+          "lines": 115,
+          "threeWay": 107
+        },
+        "main": {
+          "blob": "68ab661fb23dde5635f2583615b717ebeede53ce",
+          "lines": 115,
+          "threeWay": 107
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/InboxFilterChipsPatch.kt",
+      "imported": "ce756c54cd670e96165a3fbf778ae7d6e5883659",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/HideOfficialAccountsPatch.kt",
+      "upstreamBlob": "994e04b776e59fb8a8647786ddd3bce58637d969",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 33,
+      "upstreamLines": 34,
+      "shared": 4,
+      "heads": {
+        "dev": {
+          "blob": "9fb6560a133f0da9ac9a587cd40603fe31043ccc",
+          "lines": 9,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "9fb6560a133f0da9ac9a587cd40603fe31043ccc",
+          "lines": 9,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/KeepExpiredMediaPatch.kt",
+      "imported": "ac0a7457b6a0658b58b66c2d61c293743ce5dd45",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomAccentColorPatch.kt",
+      "upstreamBlob": "04f0199b13308ed0cfe5fa8faaf6d7003e16a6fa",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 26,
+      "upstreamLines": 493,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "e7f7dadc68af04bebc4c807c6f7879a606b44901",
+          "lines": 16,
+          "threeWay": 1
+        },
+        "main": {
+          "blob": "e7f7dadc68af04bebc4c807c6f7879a606b44901",
+          "lines": 16,
+          "threeWay": 1
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/LiquidGlassNavigationBarPatch.kt",
+      "imported": "b8e9ef293680f1bf64a30ec678372ac309612b50",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/LiquidGlassNavigationBarPatch.kt",
+      "upstreamBlob": "8cfca120176020089e519a79c0381e3c653c2840",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 70,
+      "upstreamLines": 70,
+      "shared": 66,
+      "heads": {
+        "dev": {
+          "blob": "8a31c13d1cdb517f38e8a31ca5ca82532e674b95",
+          "lines": 110,
+          "threeWay": 63
+        },
+        "main": {
+          "blob": "8a31c13d1cdb517f38e8a31ca5ca82532e674b95",
+          "lines": 110,
+          "threeWay": 63
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MessageInputLinesPatch.kt",
+      "imported": "c1c29480f30be24cadc785b145cd0bebd0cbaa3b",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/MessageInputLinesPatch.kt",
+      "upstreamBlob": "2aa7cf3ead4d6eb317afebfcc157f60cd99e8419",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 34,
+      "upstreamLines": 34,
+      "shared": 31,
+      "heads": {
+        "dev": {
+          "blob": "b18ab51d48093e6dab98128a2a80c0b46e65f821",
+          "lines": 32,
+          "threeWay": 29
+        },
+        "main": {
+          "blob": "b18ab51d48093e6dab98128a2a80c0b46e65f821",
+          "lines": 32,
+          "threeWay": 29
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MuteAllNotificationsPatch.kt",
+      "imported": "4f3b7d61f33c5c2973cb5ced49b2e344bf0c20dd",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/MuteAllNotificationsPatch.kt",
+      "upstreamBlob": "fc0585fd38b70bf28f971d76f589e45fae76a115",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 300,
+      "upstreamLines": 300,
+      "shared": 284,
+      "heads": {
+        "dev": {
+          "blob": "e3135ef59081270ca5637061131f0ec0545add4b",
+          "lines": 307,
+          "threeWay": 263
+        },
+        "main": {
+          "blob": "e3135ef59081270ca5637061131f0ec0545add4b",
+          "lines": 307,
+          "threeWay": 263
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NativeSignaturePatch.kt",
+      "imported": "127aa2da4cbe85fbc976d769d4ee1f264f778bc9",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/NativeSignaturePatch.kt",
+      "upstreamBlob": "cea6b55a29fd7712b72134b2fbb37d3ac897efb4",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 45,
+      "upstreamLines": 45,
+      "shared": 43,
+      "heads": {
+        "dev": {
+          "blob": "05c67700dd3b60df19e22072bda3770db0eb8abe",
+          "lines": 8,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "05c67700dd3b60df19e22072bda3770db0eb8abe",
+          "lines": 8,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationMarkAsReadPatch.kt",
+      "imported": "937934dfd287f522d63a6c5d3441d0a473d94986",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/NotificationMarkAsReadPatch.kt",
+      "upstreamBlob": "e4ade90287855a879d2fccb7d992ebae12820422",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 34,
+      "upstreamLines": 34,
+      "shared": 30,
+      "heads": {
+        "dev": {
+          "blob": "720c2df1846787c23cb2d964222831567b4a5023",
+          "lines": 29,
+          "threeWay": 25
+        },
+        "main": {
+          "blob": "720c2df1846787c23cb2d964222831567b4a5023",
+          "lines": 29,
+          "threeWay": 25
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/OpenLinksExternallyPatch.kt",
+      "imported": "42fde7122816683c065418bfa487eded7917c9f9",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/OpenLinksExternallyPatch.kt",
+      "upstreamBlob": "89f1b148afed60493be71a702680fc0ab074fb41",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 248,
+      "upstreamLines": 245,
+      "shared": 239,
+      "heads": {
+        "dev": {
+          "blob": "6cea12782c85f5355ee9331f7367cfd8ac3cf014",
+          "lines": 242,
+          "threeWay": 233
+        },
+        "main": {
+          "blob": "6cea12782c85f5355ee9331f7367cfd8ac3cf014",
+          "lines": 242,
+          "threeWay": 233
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/PasscodeRelockGracePatch.kt",
+      "imported": "0f36f34de48639fb7775f80fdc004c35bb6495ca",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/PasscodeRelockGracePatch.kt",
+      "upstreamBlob": "73a9459dcb893e5d3233525307d26b3d221f6e86",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 158,
+      "upstreamLines": 158,
+      "shared": 155,
+      "heads": {
+        "dev": {
+          "blob": "614591d8e003d40cd35b6b0b16afafc421241716",
+          "lines": 154,
+          "threeWay": 148
+        },
+        "main": {
+          "blob": "614591d8e003d40cd35b6b0b16afafc421241716",
+          "lines": 154,
+          "threeWay": 148
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadOnlyChatsPatch.kt",
+      "imported": "b359b23a0af665724ecca5cb0b2f30045f977943",
+      "upstreamPath": "extensions/extension/src/main/java/app/template/extension/zalo/appearance/AccentArsc.java",
+      "upstreamBlob": "4523e9e0f137953a902b6ddc2b4dcb53ff94b10f",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 66,
+      "upstreamLines": 73,
+      "shared": 0,
+      "heads": {
+        "dev": {
+          "blob": "1945361bc4b28296c1afec7792c66802c5aa50f6",
+          "lines": 32,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "1945361bc4b28296c1afec7792c66802c5aa50f6",
+          "lines": 32,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/RemoveBackupMediaLimitPatch.kt",
+      "imported": "1538e9fdbbc6bf5c518312c6d2411062454e4c5b",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/UnlimitedQuickMessagesPatch.kt",
+      "upstreamBlob": "dd03e99de7b84b836efc884bf6735a47f50640dd",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 33,
+      "upstreamLines": 143,
+      "shared": 10,
+      "heads": {
+        "dev": {
+          "blob": "a6c66152419150b4ff09d21d8dad0d77be66e09b",
+          "lines": 6,
+          "threeWay": 0
+        },
+        "main": {
+          "blob": "a6c66152419150b4ff09d21d8dad0d77be66e09b",
+          "lines": 6,
+          "threeWay": 0
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/RichTextFormattingPatch.kt",
+      "imported": "814b89ce96e8ba6af081aa510f67a20a5bb8c847",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/RichTextFormattingPatch.kt",
+      "upstreamBlob": "869c958b7db468970f01fbf2538e8c080de5ca8b",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 226,
+      "upstreamLines": 229,
+      "shared": 219,
+      "heads": {
+        "dev": {
+          "blob": "534d0601b6275a452a11f8c79169878248bccc89",
+          "lines": 217,
+          "threeWay": 203
+        },
+        "main": {
+          "blob": "534d0601b6275a452a11f8c79169878248bccc89",
+          "lines": 217,
+          "threeWay": 203
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SaveMediaPatch.kt",
+      "imported": "6bad54f994c006d0756c03c28d60e85551d86d35",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/SaveMediaPatch.kt",
+      "upstreamBlob": "3fe690ce1c59265b41d1398f81d1b4d696e52a17",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 337,
+      "upstreamLines": 334,
+      "shared": 305,
+      "heads": {
+        "dev": {
+          "blob": "86a626f57432e719007c2e034e0a8b06acae0851",
+          "lines": 362,
+          "threeWay": 283
+        },
+        "main": {
+          "blob": "86a626f57432e719007c2e034e0a8b06acae0851",
+          "lines": 362,
+          "threeWay": 283
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SearchRecentContactsGridPatch.kt",
+      "imported": "276e3140d6be786bd741dfc8b6131f73977c5388",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/CustomSoundsPatch.kt",
+      "upstreamBlob": "9d889a09d8a5373a5052ca2db66464772545ba26",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 80,
+      "upstreamLines": 62,
+      "shared": 2,
+      "heads": {
+        "dev": {
+          "blob": "96ff984f63a3a58a5a196833fc21354b87519d2e",
+          "lines": 137,
+          "threeWay": 2
+        },
+        "main": {
+          "blob": "96ff984f63a3a58a5a196833fc21354b87519d2e",
+          "lines": 137,
+          "threeWay": 2
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SendPhotoAsFilePatch.kt",
+      "imported": "1095f38905fd4459e1b15cf37f8437fd765f27c6",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/SendPhotoAsFilePatch.kt",
+      "upstreamBlob": "712974c67e2009057d13f244a8cc1e2e445c1ebd",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 59,
+      "upstreamLines": 59,
+      "shared": 58,
+      "heads": {
+        "dev": {
+          "blob": "028d73fca8242ef560669520ce60d99fbc6d84cb",
+          "lines": 142,
+          "threeWay": 51
+        },
+        "main": {
+          "blob": "028d73fca8242ef560669520ce60d99fbc6d84cb",
+          "lines": 142,
+          "threeWay": 51
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/UnlimitedQuickMessagesPatch.kt",
+      "imported": "42866cae15dd4d143b858c1b0621e9508f61102f",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/UnlimitedQuickMessagesPatch.kt",
+      "upstreamBlob": "dd03e99de7b84b836efc884bf6735a47f50640dd",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 143,
+      "upstreamLines": 143,
+      "shared": 103,
+      "heads": {
+        "dev": {
+          "blob": "6cd1bf20c8b01222309a77b1a7395f05c13713c8",
+          "lines": 223,
+          "threeWay": 94
+        },
+        "main": {
+          "blob": "6cd1bf20c8b01222309a77b1a7395f05c13713c8",
+          "lines": 223,
+          "threeWay": 94
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ViewOnlineStatusPrivatelyPatch.kt",
+      "imported": "38a327bb3326c68af53d477a19fe422fcd50d36a",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/ViewOnlineStatusPrivatelyPatch.kt",
+      "upstreamBlob": "a69317f30c7de01abb965bae2215629246b2c836",
+      "expectedPath": true,
+      "equalNormalized": false,
+      "importLines": 220,
+      "upstreamLines": 220,
+      "shared": 214,
+      "heads": {
+        "dev": {
+          "blob": "7296687cb61910ead7b8db28d4515b1b99b55101",
+          "lines": 220,
+          "threeWay": 207
+        },
+        "main": {
+          "blob": "7296687cb61910ead7b8db28d4515b1b99b55101",
+          "lines": 220,
+          "threeWay": 207
+        }
+      }
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaxorSettingsCore.kt",
+      "imported": "90bee4bdac9ce401f83b5bbcc2ec88fc683c69f4",
+      "upstreamPath": "patches/src/main/kotlin/app/template/patches/zalo/NezumiSettingsCore.kt",
+      "upstreamBlob": "7206ba6329e786c818bfa2be3bfcc84efd6278c3",
+      "expectedPath": false,
+      "equalNormalized": false,
+      "importLines": 43,
+      "upstreamLines": 42,
+      "shared": 32,
+      "heads": {
+        "dev": {
+          "blob": "2451f92d288d835019152bccfbdfb5f9a902d5c2",
+          "lines": 60,
+          "threeWay": 31
+        },
+        "main": {
+          "blob": "2451f92d288d835019152bccfbdfb5f9a902d5c2",
+          "lines": 60,
+          "threeWay": 31
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "locket": {
+    "name": "com.locket.Locket",
+    "versionName": "2.6.0",
+    "versionCode": 684,
+    "minSdk": 29,
+    "signer": "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16",
+    "patch": "Allow a narrower home screen widget",
+    "publisher": "https://locket.camera/.well-known/assetlinks.json",
+    "parts": {
+      "base.apk": "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+      "split_config.arm64_v8a.apk": "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+      "split_config.vi.apk": "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e",
+      "split_config.xxhdpi.apk": "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec"
+    }
+  },
+  "zalo": {
+    "name": "com.zing.zalo",
+    "versionName": "26.12.02",
+    "versionCode": 261202901,
+    "minSdk": 32,
+    "signer": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+    "patch": "Hide conversation shortcuts in Android sharing",
+    "publisher": "https://zalo.me/.well-known/assetlinks.json",
+    "parts": {
+      "base.apk": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+      "split_config.arm64_v8a.apk": "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+      "split_config.xxhdpi.apk": "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+    }
+  }
+}

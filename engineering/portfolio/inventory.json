@@ -1,0 +1,932 @@
+[
+  {
+    "task": "APP-01",
+    "package": "com.adobe.lrmobile",
+    "aliases": [
+      "Lightroom Mobile"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-01",
+    "branch": "codex/v2-app-01",
+    "worktree": "../task-app-01",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-02",
+    "package": "com.alightcreative.motion",
+    "aliases": [
+      "Alight Motion"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-02",
+    "branch": "codex/v2-app-02",
+    "worktree": "../task-app-02",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-03",
+    "package": "com.alphainventor.filemanager",
+    "aliases": [
+      "File Manager Plus"
+    ],
+    "tags": 17,
+    "publishedCatalogs": 16,
+    "firstPublishedTag": "v1.154.0-dev.6",
+    "lastPublishedTag": "v1.158.0-dev.5",
+    "owner": "R-03",
+    "branch": "codex/v2-app-03",
+    "worktree": "../task-app-03",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-04",
+    "package": "com.amazon.mp3",
+    "aliases": [
+      "Amazon Music"
+    ],
+    "tags": 20,
+    "publishedCatalogs": 19,
+    "firstPublishedTag": "v1.154.0-dev.3",
+    "lastPublishedTag": "v1.158.0-dev.5",
+    "owner": "R-04",
+    "branch": "codex/v2-app-04",
+    "worktree": "../task-app-04",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-05",
+    "package": "com.bigwinepot.nwdn.international",
+    "aliases": [
+      "Remini"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-05",
+    "branch": "codex/v2-app-05",
+    "worktree": "../task-app-05",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-06",
+    "package": "com.booking",
+    "aliases": [
+      "Booking"
+    ],
+    "tags": 60,
+    "publishedCatalogs": 59,
+    "firstPublishedTag": "v1.148.0-dev.4",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-06",
+    "branch": "codex/v2-app-06",
+    "worktree": "../task-app-06",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-07",
+    "package": "com.brave.browser",
+    "aliases": [
+      "Brave Browser"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-07",
+    "branch": "codex/v2-app-07",
+    "worktree": "../task-app-07",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-08",
+    "package": "com.brave.browser_beta",
+    "aliases": [
+      "Brave Beta"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-08",
+    "branch": "codex/v2-app-08",
+    "worktree": "../task-app-08",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-09",
+    "package": "com.brave.browser_nightly",
+    "aliases": [
+      "Brave Nightly"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-09",
+    "branch": "codex/v2-app-09",
+    "worktree": "../task-app-09",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-10",
+    "package": "com.camerasideas.instashot",
+    "aliases": [
+      "InShot"
+    ],
+    "tags": 23,
+    "publishedCatalogs": 23,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.94.0",
+    "owner": "R-10",
+    "branch": "codex/v2-app-10",
+    "worktree": "../task-app-10",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-11",
+    "package": "com.chess",
+    "aliases": [
+      "Chess.com"
+    ],
+    "tags": 73,
+    "publishedCatalogs": 72,
+    "firstPublishedTag": "v1.36.0",
+    "lastPublishedTag": "v1.95.1-dev.2",
+    "owner": "R-11",
+    "branch": "codex/v2-app-11",
+    "worktree": "../task-app-11",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-12",
+    "package": "com.cloudflare.onedotonedotonedotone",
+    "aliases": [
+      "1.1.1.1",
+      "1.1.1.1 WARP"
+    ],
+    "tags": 82,
+    "publishedCatalogs": 81,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-12",
+    "branch": "codex/v2-app-12",
+    "worktree": "../task-app-12",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-13",
+    "package": "com.discord",
+    "aliases": [
+      "Discord"
+    ],
+    "tags": 42,
+    "publishedCatalogs": 42,
+    "firstPublishedTag": "v1.63.0",
+    "lastPublishedTag": "v1.95.1-dev.2",
+    "owner": "R-13",
+    "branch": "codex/v2-app-13",
+    "worktree": "../task-app-13",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-14",
+    "package": "com.duolingo",
+    "aliases": [
+      "Duolingo"
+    ],
+    "tags": 87,
+    "publishedCatalogs": 86,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-14",
+    "branch": "codex/v2-app-14",
+    "worktree": "../task-app-14",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-15",
+    "package": "com.facebook.katana",
+    "aliases": [
+      "Facebook"
+    ],
+    "tags": 102,
+    "publishedCatalogs": 101,
+    "firstPublishedTag": "v1.63.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-15",
+    "branch": "codex/v2-app-15",
+    "worktree": "../task-app-15",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-16",
+    "package": "com.facebook.lite",
+    "aliases": [
+      "Facebook Lite"
+    ],
+    "tags": 127,
+    "publishedCatalogs": 126,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-16",
+    "branch": "codex/v2-app-16",
+    "worktree": "../task-app-16",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-17",
+    "package": "com.facebook.orca",
+    "aliases": [
+      "Messenger"
+    ],
+    "tags": 258,
+    "publishedCatalogs": 256,
+    "firstPublishedTag": "v1.14.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-17",
+    "branch": "codex/v2-app-17",
+    "worktree": "../task-app-17",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-18",
+    "package": "com.google.android.apps.maps",
+    "aliases": [
+      "Google Maps"
+    ],
+    "tags": 350,
+    "publishedCatalogs": 346,
+    "firstPublishedTag": "v1.4.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-18",
+    "branch": "codex/v2-app-18",
+    "worktree": "../task-app-18",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-19",
+    "package": "com.google.android.apps.photos",
+    "aliases": [
+      "Google Photos"
+    ],
+    "tags": 298,
+    "publishedCatalogs": 295,
+    "firstPublishedTag": "v1.63.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-19",
+    "branch": "codex/v2-app-19",
+    "worktree": "../task-app-19",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-20",
+    "package": "com.google.android.apps.youtube.kids",
+    "aliases": [
+      "YouTube Kids"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-20",
+    "branch": "codex/v2-app-20",
+    "worktree": "../task-app-20",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-21",
+    "package": "com.google.android.apps.youtube.unplugged",
+    "aliases": [
+      "YouTube TV"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-21",
+    "branch": "codex/v2-app-21",
+    "worktree": "../task-app-21",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-22",
+    "package": "com.google.android.apps.youtube.vr.oculus",
+    "aliases": [
+      "YouTube VR"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-22",
+    "branch": "codex/v2-app-22",
+    "worktree": "../task-app-22",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-23",
+    "package": "com.google.android.gm",
+    "aliases": [
+      "Gmail"
+    ],
+    "tags": 20,
+    "publishedCatalogs": 20,
+    "firstPublishedTag": "v1.81.0",
+    "lastPublishedTag": "v1.95.1-dev.2",
+    "owner": "R-23",
+    "branch": "codex/v2-app-23",
+    "worktree": "../task-app-23",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-24",
+    "package": "com.google.android.inputmethod.latin",
+    "aliases": [
+      "Gboard"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-24",
+    "branch": "codex/v2-app-24",
+    "worktree": "../task-app-24",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-25",
+    "package": "com.google.android.youtube.tv",
+    "aliases": [
+      "YouTube for Android TV"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-25",
+    "branch": "codex/v2-app-25",
+    "worktree": "../task-app-25",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-26",
+    "package": "com.google.android.youtube.tvunplugged",
+    "aliases": [
+      "YouTube TV (Android TV)"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-26",
+    "branch": "codex/v2-app-26",
+    "worktree": "../task-app-26",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-27",
+    "package": "com.instagram.android",
+    "aliases": [
+      "Instagram"
+    ],
+    "tags": 195,
+    "publishedCatalogs": 193,
+    "firstPublishedTag": "v1.39.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-27",
+    "branch": "codex/v2-app-27",
+    "worktree": "../task-app-27",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-28",
+    "package": "com.instagram.barcelona",
+    "aliases": [
+      "Threads"
+    ],
+    "tags": 132,
+    "publishedCatalogs": 130,
+    "firstPublishedTag": "v1.37.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-28",
+    "branch": "codex/v2-app-28",
+    "worktree": "../task-app-28",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-29",
+    "package": "com.intsig.camscanner",
+    "aliases": [
+      "CamScanner"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-29",
+    "branch": "codex/v2-app-29",
+    "worktree": "../task-app-29",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-30",
+    "package": "com.kiloo.subwaysurf",
+    "aliases": [
+      "Subway Surfers"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-30",
+    "branch": "codex/v2-app-30",
+    "worktree": "../task-app-30",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-31",
+    "package": "com.king.candycrushsaga",
+    "aliases": [
+      "Candy Crush Saga"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-31",
+    "branch": "codex/v2-app-31",
+    "worktree": "../task-app-31",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-32",
+    "package": "com.lemon.lvoverseas",
+    "aliases": [
+      "CapCut"
+    ],
+    "tags": 68,
+    "publishedCatalogs": 68,
+    "firstPublishedTag": "v1.67.0",
+    "lastPublishedTag": "v1.153.0-dev.14",
+    "owner": "R-32",
+    "branch": "codex/v2-app-32",
+    "worktree": "../task-app-32",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-33",
+    "package": "com.locket.Locket",
+    "aliases": [
+      "Locket",
+      "Locket Widget"
+    ],
+    "tags": 378,
+    "publishedCatalogs": 373,
+    "firstPublishedTag": "v1.0.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "04",
+    "branch": "codex/v2-locket",
+    "worktree": "../task-locket",
+    "scope": "experimental",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-34",
+    "package": "com.netflix.mediaclient",
+    "aliases": [
+      "Netflix"
+    ],
+    "tags": 374,
+    "publishedCatalogs": 369,
+    "firstPublishedTag": "v1.1.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-34",
+    "branch": "codex/v2-app-34",
+    "worktree": "../task-app-34",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-35",
+    "package": "com.netflix.ninja",
+    "aliases": [
+      "Netflix (Android TV)"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-35",
+    "branch": "codex/v2-app-35",
+    "worktree": "../task-app-35",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-36",
+    "package": "com.nexstreaming.app.kinemasterfree",
+    "aliases": [
+      "KineMaster"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-36",
+    "branch": "codex/v2-app-36",
+    "worktree": "../task-app-36",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-37",
+    "package": "com.openai.chatgpt",
+    "aliases": [
+      "ChatGPT"
+    ],
+    "tags": 3,
+    "publishedCatalogs": 3,
+    "firstPublishedTag": "v1.5.0",
+    "lastPublishedTag": "v1.5.2",
+    "owner": "R-37",
+    "branch": "codex/v2-app-37",
+    "worktree": "../task-app-37",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-38",
+    "package": "com.picsart.studio",
+    "aliases": [
+      "PicsArt"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-38",
+    "branch": "codex/v2-app-38",
+    "worktree": "../task-app-38",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-39",
+    "package": "com.pinterest",
+    "aliases": [
+      "Pinterest"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-39",
+    "branch": "codex/v2-app-39",
+    "worktree": "../task-app-39",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-40",
+    "package": "com.reddit.frontpage",
+    "aliases": [
+      "Reddit"
+    ],
+    "tags": 81,
+    "publishedCatalogs": 80,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-40",
+    "branch": "codex/v2-app-40",
+    "worktree": "../task-app-40",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-41",
+    "package": "com.snapchat.android",
+    "aliases": [
+      "Snapchat"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-41",
+    "branch": "codex/v2-app-41",
+    "worktree": "../task-app-41",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-42",
+    "package": "com.soundcloud.android",
+    "aliases": [
+      "SoundCloud"
+    ],
+    "tags": 174,
+    "publishedCatalogs": 171,
+    "firstPublishedTag": "v1.5.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-42",
+    "branch": "codex/v2-app-42",
+    "worktree": "../task-app-42",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-43",
+    "package": "com.spotify.music",
+    "aliases": [
+      "Spotify"
+    ],
+    "tags": 230,
+    "publishedCatalogs": 228,
+    "firstPublishedTag": "v1.41.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-43",
+    "branch": "codex/v2-app-43",
+    "worktree": "../task-app-43",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-44",
+    "package": "com.tinder",
+    "aliases": [
+      "Tinder"
+    ],
+    "tags": 109,
+    "publishedCatalogs": 108,
+    "firstPublishedTag": "v1.56.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-44",
+    "branch": "codex/v2-app-44",
+    "worktree": "../task-app-44",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-45",
+    "package": "com.truecaller",
+    "aliases": [
+      "Truecaller"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-45",
+    "branch": "codex/v2-app-45",
+    "worktree": "../task-app-45",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-46",
+    "package": "com.twitter.android",
+    "aliases": [
+      "X (Twitter)"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-46",
+    "branch": "codex/v2-app-46",
+    "worktree": "../task-app-46",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-47",
+    "package": "com.vsco.cam",
+    "aliases": [
+      "VSCO"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-47",
+    "branch": "codex/v2-app-47",
+    "worktree": "../task-app-47",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-48",
+    "package": "com.waze",
+    "aliases": [
+      "Waze"
+    ],
+    "tags": 60,
+    "publishedCatalogs": 59,
+    "firstPublishedTag": "v1.148.0-dev.4",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "R-48",
+    "branch": "codex/v2-app-48",
+    "worktree": "../task-app-48",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-49",
+    "package": "com.whatsapp",
+    "aliases": [
+      "WhatsApp"
+    ],
+    "tags": 28,
+    "publishedCatalogs": 28,
+    "firstPublishedTag": "v1.70.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-49",
+    "branch": "codex/v2-app-49",
+    "worktree": "../task-app-49",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-50",
+    "package": "com.xt.retouchoversea",
+    "aliases": [
+      "Hypic"
+    ],
+    "tags": 8,
+    "publishedCatalogs": 8,
+    "firstPublishedTag": "v1.148.0-dev.4",
+    "lastPublishedTag": "v1.148.0-dev.10",
+    "owner": "R-50",
+    "branch": "codex/v2-app-50",
+    "worktree": "../task-app-50",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-51",
+    "package": "com.zhiliaoapp.musically",
+    "aliases": [
+      "TikTok"
+    ],
+    "tags": 27,
+    "publishedCatalogs": 27,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.95.1-dev.2",
+    "owner": "R-51",
+    "branch": "codex/v2-app-51",
+    "worktree": "../task-app-51",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-52",
+    "package": "com.zhiliaoapp.musically.go",
+    "aliases": [
+      "TikTok Lite"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-52",
+    "branch": "codex/v2-app-52",
+    "worktree": "../task-app-52",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-53",
+    "package": "com.zing.zalo",
+    "aliases": [
+      "Zalo"
+    ],
+    "tags": 378,
+    "publishedCatalogs": 373,
+    "firstPublishedTag": "v1.0.0",
+    "lastPublishedTag": "v1.159.0-dev.2",
+    "owner": "03",
+    "branch": "codex/v2-zalo",
+    "worktree": "../task-zalo",
+    "scope": "experimental",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-54",
+    "package": "deezer.android.app",
+    "aliases": [
+      "Deezer"
+    ],
+    "tags": 21,
+    "publishedCatalogs": 21,
+    "firstPublishedTag": "v1.76.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-54",
+    "branch": "codex/v2-app-54",
+    "worktree": "../task-app-54",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-55",
+    "package": "jp.naver.line.android",
+    "aliases": [
+      "LINE"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-55",
+    "branch": "codex/v2-app-55",
+    "worktree": "../task-app-55",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-56",
+    "package": "org.telegram.messenger",
+    "aliases": [
+      "Telegram"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-56",
+    "branch": "codex/v2-app-56",
+    "worktree": "../task-app-56",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-57",
+    "package": "org.telegram.messenger.web",
+    "aliases": [
+      "Telegram (Direct Web APK)"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-57",
+    "branch": "codex/v2-app-57",
+    "worktree": "../task-app-57",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  },
+  {
+    "task": "APP-58",
+    "package": "tv.twitch.android.app",
+    "aliases": [
+      "Twitch"
+    ],
+    "tags": 22,
+    "publishedCatalogs": 22,
+    "firstPublishedTag": "v1.75.0",
+    "lastPublishedTag": "v1.92.0",
+    "owner": "R-58",
+    "branch": "codex/v2-app-58",
+    "worktree": "../task-app-58",
+    "scope": "excluded",
+    "status": "BLOCKED"
+  }
+]

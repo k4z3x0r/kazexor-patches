@@ -1,0 +1,171 @@
+{
+  "APP-06": {
+    "package": "com.booking",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+    ],
+    "responseSha256": "3bb31e3fcf0fc009a136c4cc45b1cdf64208f92433ee15b76e3582fc8496f3b3",
+    "host": "www.booking.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-14": {
+    "package": "com.duolingo",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731",
+      "6a92b68a883a85d159e33575f471000dfb27ecda45c1a772942859e1ddbd0c71"
+    ],
+    "responseSha256": "f66572359d57e2a6dffcdb366661f4dea200f1043dd46d8a1b37ff0ff0d53b4a",
+    "host": "www.duolingo.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-15": {
+    "package": "com.facebook.katana",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "129dc53480e2bf1b55cf6eec205fe0f59d2b9f81e7ee4fb67cecbbee25a0b080",
+      "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "responseSha256": "774d4284e4ff7ce985e5ccad1f42dc55124bc32eaffbdd79ac3f4be4ec3ce845",
+    "host": "www.facebook.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-16": {
+    "package": "com.facebook.lite",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "responseSha256": "774d4284e4ff7ce985e5ccad1f42dc55124bc32eaffbdd79ac3f4be4ec3ce845",
+    "host": "www.facebook.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-17": {
+    "package": "com.facebook.orca",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "129dc53480e2bf1b55cf6eec205fe0f59d2b9f81e7ee4fb67cecbbee25a0b080",
+      "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "responseSha256": "4e1eca0ce52e21d4d205a0f4b5e78fa2cec189196936940049a5cbcc48ec74ec",
+    "host": "www.messenger.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-18": {
+    "package": "com.google.android.apps.maps",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "1975b2f17177bc89a5dff31f9e64a6cae281a53dc1d1d59b1d147fe1c82afa00",
+      "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+      "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+    ],
+    "responseSha256": "faad4aef65f2359178b1b40bc8d6ac49da7252fa0e9485e8f6e6541bbf921044",
+    "host": "maps.google.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-19": {
+    "package": "com.google.android.apps.photos",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+      "7fd2cea30c3a6022eb29419ce8f6f92ce8a4bd35b0cc879ed3cca6cbf5e9992d"
+    ],
+    "responseSha256": "b5b464ef31e29daca47ddbe8b568ff3add77850cb50be11cb20a9a238cd530fe",
+    "host": "photos.google.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-27": {
+    "package": "com.instagram.android",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+      "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+    ],
+    "responseSha256": "175f226d035746db0ebde6f513a8bc56591e500a0a801af72fac738c32c00211",
+    "host": "www.instagram.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-28": {
+    "package": "com.instagram.barcelona",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+      "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+    ],
+    "responseSha256": "c3a29f170c6d8c401cff7398e6219e0ac213d9414511042ec4bf79349d7dc78f",
+    "host": "www.threads.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-34": {
+    "package": "com.netflix.mediaclient",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "280bf00d987a64f235ea34f9f4d3bb2f95d48fb304e5ee8a2b1d1e5f3d19cfd0",
+      "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+    ],
+    "responseSha256": "90ec081bddd7f43d6392e03ed2b0d47ccba1fd35574e7fb6f75581d682a01c8f",
+    "host": "www.netflix.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-40": {
+    "package": "com.reddit.frontpage",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+    ],
+    "responseSha256": "32ef56d652fdb0cd285ddfa6058ced8a6c83f5f2391501f2cc18b2ca84402044",
+    "host": "www.reddit.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-42": {
+    "package": "com.soundcloud.android",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2",
+      "c785f3ed5935366b3efa10ef37f2b881dcf4ab5302b11350b9c19a83a1e14734"
+    ],
+    "responseSha256": "505acb4e468dcdbaef72527c0c77ef0bfc195a5e9d49e53b10a3334ea37ef373",
+    "host": "soundcloud.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-43": {
+    "package": "com.spotify.music",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "3f6a8113086f25779b7316caec8b09c89a7efa56446ec1b8877d3c1cc98ff518",
+      "644d12f22fe5ad82a2bf0bec66e99e699eb0a41608919507c784f648009b9290",
+      "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+    ],
+    "responseSha256": "93f01e3a35f6bb6c8e53fb7eb1631ff395a234d376d478ee153b217694cb4eae",
+    "host": "open.spotify.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-44": {
+    "package": "com.tinder",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "14f14531436f29e3e8f68eba035b326f8d73dd7ea5dd36aa263531c7376e2957",
+      "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b",
+      "f1759b3cf6f783bc7d889cdc1334145867702bf7eb7b09545c024b9fd22113db",
+      "f795ea383d3a5a65d8ccc161050828c33266dd575c956e5a8b9e40be8d7d8c74"
+    ],
+    "responseSha256": "b3118afadb270b03ed5e317702cdd6e6976473b7bb3eb307c6fdfb9ec74c6b24",
+    "host": "tinder.com",
+    "checkedUtc": "2026-12-19"
+  },
+  "APP-48": {
+    "package": "com.waze",
+    "relation": "delegate_permission/common.handle_all_urls",
+    "declared": [
+      "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7",
+      "7fd2cea30c3a6022eb29419ce8f6f92ce8a4bd35b0cc879ed3cca6cbf5e9992d"
+    ],
+    "responseSha256": "9e5bb7ef48e2937740b38152faf58126d1bac936868b10e17ef5e7c556fd4dc4",
+    "host": "www.waze.com",
+    "checkedUtc": "2026-12-19"
+  }
+}

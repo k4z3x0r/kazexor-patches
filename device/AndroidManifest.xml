@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.kazexor.probe">
+    <uses-sdk android:minSdkVersion="32" android:targetSdkVersion="35" />
+    <queries>
+        <package android:name="com.locket.Locket" />
+        <package android:name="com.zing.zalo" />
+    </queries>
+    <application android:allowBackup="false" android:label="KazeXor resource test" />
+    <instrumentation android:name=".ResourceProbe" android:targetPackage="io.kazexor.probe" />
+</manifest>

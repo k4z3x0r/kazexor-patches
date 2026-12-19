@@ -20,127 +20,64 @@ provided that such references:
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
 
-========================================================================
-KazeXor Patches — Licensing & Third-Party Attributions
-========================================================================
+KazeXor Patches · 2.0 development
+Independent project, compatible with Morphe. No endorsement is implied.
+Source: https://github.com/k4z3x0r/kazexor-patches
+GPL-3.0-only for the new patch sources. No extra KazeXor terms.
+Build template and catalog generator: Copyright 2025 Morphe.
+https://github.com/MorpheApp/morphe-patches-template
+The following notices belong to their respective upstream projects.
+Morphe NOTICE
 
-KazeXor Patches (https://github.com/k4z3x0r/kazexor-patches) is licensed
-under the GNU General Public License version 3 or later (GPL-3.0-or-later).
-See LICENSE for the full license text.
+https://github.com/MorpheApp/morphe-patcher
 
-This repository imposes NO additional Section 7(b) or 7(c) restrictions
-beyond the GNU GPL-3.0 itself and the Morphe Project Name Restriction
-preserved verbatim above. All upstream copyright notices, license headers,
-and author attributions are preserved in full in the corresponding source
-files, in docs/PROVENANCE_AUDIT.md, docs/LICENSE_COMPLIANCE.md,
-docs/UPSTREAM.md, and THIRD_PARTY_NOTICES.md.
+=============
 
-========================================================================
-Active 18-Application Bundle — Upstream & Third-Party Attributions
-========================================================================
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
 
-Framework, Libraries & Datasets:
-- MorpheApp/morphe-patcher (https://github.com/MorpheApp/morphe-patcher, GPL-3.0):
-  Core DEX/resource patcher SDK and app.morphe.patches Gradle plugin (2.1.2).
-- MorpheApp/morphe-patches (https://github.com/MorpheApp/morphe-patches, GPL-3.0):
-  Universal patch architecture patterns, release workflow conventions, and
-  compatibility metadata format.
-- MorpheApp/MicroG-RE (https://github.com/MorpheApp/MicroG-RE, Apache-2.0):
-  Non-root GmsCore compatibility integration for Google Photos, Google Maps,
-  Spotify, and Zalo Drive/Maps backup.
-- QWEA0/Liquid-Glass-Android (https://github.com/QWEA0/Liquid-Glass-Android, MIT,
-  Copyright (c) 2025-2026 pandadog):
-  Active derivative portions in extensions/zalo/.../liquidglass/LiquidGlassView.java
-  and extensions/messenger/.../liquidglass/MessengerLiquidGlassView.java.
-- ClearURLs/Rules (https://github.com/ClearURLs/Rules, LGPL-3.0):
-  Tracking-parameter reference taxonomy used by URL sanitizers.
-- Unicode CLDR Data (https://www.unicode.org/license.txt, Unicode-3.0,
-  Copyright (C) 1991-2026 Unicode, Inc.):
-  ISO 639 / BCP 47 language, script, and territory metadata for localization.
-- SponsorBlock API (https://sponsor.ajay.app, CC BY-NC-SA 4.0 / LGPL-3.0):
-  Optional public podcast segment API queried by Spotify podcast skipper.
-- LRCLIB.net (https://lrclib.net, MIT):
-  Optional open synced lyrics API queried by Spotify Lyrics Studio.
 
-Zalo (com.zing.zalo):
-- Nezumi-2711/morphe-patches (https://github.com/Nezumi-2711/morphe-patches, GPL-3.0):
-  Core Zalo patch foundation, settings base, call recording, media saving,
-  Chat File Keeper, bug log, recalled timestamp hooks, and MicroG Maps bridge
-  (@cf07fe6f / @84c0faae).
-- zeldrisho/morphe-patches (https://github.com/zeldrisho/morphe-patches, GPL-3.0):
-  Google Drive / microG backup integration (DriveBackupMicroGPatch.kt,
-  ZaloMicroGSupport.java), expired media access, promo filter, telemetry hardening.
-- QWEA0/Liquid-Glass-Android (https://github.com/QWEA0/Liquid-Glass-Android, MIT,
-  Copyright (c) 2025-2026 pandadog): LiquidGlassView.java.
-- PATCoder97/morphe-zalo-tp75 (https://github.com/PATCoder97/morphe-zalo-tp75, GPL-3.0)
-- segfawlt/morphe-patches-zalo (https://github.com/segfawlt/morphe-patches-zalo, GPL-3.0)
-- MrZen287/zensetting-patches (https://github.com/MrZen287/zensetting-patches, GPL-3.0)
-- rustybrozen/anhpan-patches (https://github.com/rustybrozen/anhpan-patches, GPL-3.0)
-- mnhqngl/quang-patches (https://github.com/mnhqngl/quang-patches, GPL-3.0)
-- ElectroHeavenVN/morphe-patches (https://github.com/ElectroHeavenVN/morphe-patches, GPL-3.0)
-- amarinne/zalo-patch, longkrichamp-sketch/ZaloX, ncdai/zadark (MPL-2.0 reference only)
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
 
-Netflix (com.netflix.mediaclient):
-- semicoloncolonel/mobile-morphe-patches (https://github.com/semicoloncolonel/mobile-morphe-patches,
-  GPL-3.0): HiddenCategoriesPatch, AutoSkipPatch, BackgroundPlaybackPatch,
-  DisableAutoplayPatch, DisablePauseTimeoutPatch, EnablePictureInPicturePatch,
-  KeepBrightnessPatch, BypassTamperProtectionPatch, NetflixRotationLock, NetflixAutoSkipper.
-  (Native libkxguard.so in native/kxguard/ is an original KazeXor implementation.)
-- ajstrick81/morphe-androidtv-patches (https://github.com/ajstrick81/morphe-androidtv-patches, GPL-3.0)
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
 
-Google Photos (com.google.android.apps.photos):
-- Akash-Sriram/morphe-google-photos (https://github.com/Akash-Sriram/morphe-google-photos, GPL-3.0):
-  PhotosTimelineSqlRewriter (@bed01b4c).
-- bearinmindcat/morphe-patches (https://github.com/bearinmindcat/morphe-patches, GPL-3.0):
-  PhotosCleanAndAiPatches.
-- lokesh-sparrow/loki-patches (https://github.com/lokesh-sparrow/loki-patches, GPL-3.0),
-  rushiforai/morphe-patches (GPL-3.0), RookieEnough/De-Vanced (GPL-3.0),
-  hmy0901/GPhotos-MediaScanner (GPL-3.0): PhotosMediaAndDcimPatches.
 
-Messenger (com.facebook.orca):
-- SysAdminDoc/HushMessenger (https://github.com/SysAdminDoc/HushMessenger, GPL-3.0),
-  SysAdminDoc/HushFacebook (GPL-3.0), andrewliang25/morphe-patches (GPL-3.0):
-  MessengerMediaHelpers, MessengerSignature, RemoveMetaAiPatch, RestoreTrustPatch.
-- mnhqngl/quang-patches (https://github.com/mnhqngl/quang-patches, GPL-3.0):
-  FixPhotosPickerPatch.
-- RookieEnough/De-Vanced (https://github.com/RookieEnough/De-Vanced, GPL-3.0):
-  RemoveMetaAiPatch MobileConfig prefix technique.
-- QWEA0/Liquid-Glass-Android (https://github.com/QWEA0/Liquid-Glass-Android, MIT,
-  Copyright (c) 2025-2026 pandadog): MessengerLiquidGlassView.java.
+GPLv3 Section 7e: Declining Grant of Trademark Rights
 
-Google Maps (com.google.android.apps.maps):
-- ShindouAris/morphe-patches (https://github.com/ShindouAris/morphe-patches, GPL-3.0):
-  MapsVietmapWidget.java, MapsVietmapWidgetReader.java (@c1c222e).
-- Community ecosystem references: bearinmindcat/morphe-patches, johninnld/nl-morphe-patches,
-  v1rtu0s/morphe-googlemaps-blitzer, fangkampanat/google-maps-automotive-patches,
-  Dan1elTheMan1el/Morphe-Patches, selim-durmus/ungoogled-maps-local-enhancements,
-  shuili1013/Maps-AA-AnyMode-Morphe.
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.
 
-Spotify (com.spotify.music):
-- spicetify/morphe-patches (GPL-3.0), pablobaro/pablobaro-morphe-patches (GPL-3.0),
-  sircoderin/morphe-patches (GPL-3.0): SpotifyHookEngine.kt.
+Morphe NOTICE
 
-SoundCloud (com.soundcloud.android):
-- Allvoid/arsound (https://github.com/Allvoid/arsound, GPL-3.0),
-  longthree1/morphe-patches (GPL-3.0): SoundCloudHookEngine.kt.
+https://github.com/MorpheApp/morphe-patches
 
-========================================================================
-Historical Attributions — Removed Applications
-========================================================================
+=============
 
-The following applications existed in earlier repository commits and were
-removed from the active source tree (v1.93.0, v1.95.0, v1.96.0, and the
-2026-12-18 full-repository remediation removing unverified Amazon Music
-and File Manager Plus modules). Historical attributions are preserved for
-Git history transparency:
+GPLv3 Section 7b: Preservation of User Notices
 
-- Removed in 2026-12-18 remediation: Amazon Music (com.amazon.mp3),
-  File Manager Plus (com.alphainventor.filemanager) — unverified APK baselines.
-- Removed in v1.96.0: CapCut, Chess.com, Discord, Gmail, TikTok (and earlier
-  third-party aggregations for Facebook, Instagram, Maps, Messenger, SoundCloud,
-  Spotify, Threads, Tinder, Duolingo).
-- Removed in v1.93.0 & v1.95.0 (30 apps): Gboard, WhatsApp, YouTube variants,
-  Telegram, Candy Crush Saga, Subway Surfers, Twitter / X, Twitch, LINE,
-  Truecaller, CamScanner, Netflix Android TV, PicsArt, Brave Browser,
-  TikTok Lite, Pinterest, Snapchat, VSCO, Deezer, Alight Motion, InShot,
-  Lightroom Mobile, Remini, and KineMaster.
+All derivative works (source code and binaries) must include this
+NOTICE text and provide it to the software user.
+
+Portions of this software are provided "AS IS" by the Morphe software project.
+Any express or implied warranties, including the implied warranties of
+merchantability and fitness for a particular purpose, are disclaimed.
+
+
+GPLv3 Section 7c: Prohibiting Misrepresentation of Origin
+
+You are prohibited from misrepresenting the origin of the Program,
+and modified versions of the Program must be identified and marked in
+reasonable ways as different from the original version so as not to cause
+confusion regarding their origin.
+
+
+GPLv3 Section 7e: Declining Grant of Trademark Rights
+
+This License does not grant any rights or permission under trademark law
+to use the name "Morphe" or any of the Program's trade names, trademarks,
+service marks, or logos.

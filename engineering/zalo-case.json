@@ -1,0 +1,66 @@
+{
+  "avd": "kazexor-case-zalo-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "abi": "x86_64,arm64-v8a",
+  "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",
+  "waitSeconds": [
+    3,
+    7,
+    15
+  ],
+  "attempts": [
+    {
+      "startOk": true,
+      "samples": [
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        }
+      ]
+    },
+    {
+      "startOk": true,
+      "samples": [
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "foreground": false
+        }
+      ]
+    }
+  ],
+  "unsigned": "b63c6c114e75f89155e961d33a2e49f90fd28d30d3c3a2c9fae2d660c17addc7",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "signingMetadataDelta": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/V2-LOCAL.RSA",
+    "META-INF/V2-LOCAL.SF",
+    "stamp-cert-sha256"
+  ],
+  "exitInfoAfterBoth": [
+    "com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0",
+    "com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0",
+    "com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0",
+    "com.zing.zalo reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0"
+  ],
+  "rejectedWorkspace": {
+    "exitCode": 1,
+    "wroteApk": false,
+    "message": "Zalo resource names changed."
+  }
+}

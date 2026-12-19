@@ -1,0 +1,47 @@
+{
+  "testedUtc": "2026-12-19T05:39:25Z",
+  "avd": "xor-api35-nonroot",
+  "api": 35,
+  "abi": "x86_64,arm64-v8a",
+  "package": "com.zing.zalo",
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "variant": "resigned-unmodified-control",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "settleAfterInstallSeconds": 30,
+  "baselineExitRecords": 0,
+  "launchAccepted": true,
+  "installedSha256": [
+    "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a",
+    "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+    "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+  ],
+  "samples": [
+    {
+      "waitAfterStartSeconds": 3,
+      "running": false,
+      "foreground": false
+    },
+    {
+      "waitAfterStartSeconds": 7,
+      "running": false,
+      "foreground": false
+    },
+    {
+      "waitAfterStartSeconds": 15,
+      "running": false,
+      "foreground": false
+    }
+  ],
+  "exitRecords": [
+    {
+      "reasonCode": 1,
+      "reason": "EXIT_SELF",
+      "status": 0,
+      "subreasonCode": 0,
+      "subreason": "UNKNOWN"
+    }
+  ],
+  "rawLogsStored": false,
+  "status": "FAIL"
+}

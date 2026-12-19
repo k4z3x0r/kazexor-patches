@@ -1,36 +1,15 @@
-# KazeXor Patches — License Compliance Report
+# Phạm vi giấy phép
 
-> **Repository License:** GNU General Public License v3.0 or later (`GPL-3.0-or-later`) — [`LICENSE`](../LICENSE)  
-> **Companion Notices:** [`NOTICE`](../NOTICE) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`docs/REDISTRIBUTION.md`](REDISTRIBUTION.md)
+Dùng GPL-3.0-only cho mã mới. Giữ nguyên [GPLv3](../LICENSE) và [thông báo](../NOTICE). Không đặt hạn chế bổ sung riêng mang tên KazeXor. Dự án có tên và nhận diện riêng. Dẫn tên Morphe để mô tả tương thích.
 
-## 1. Removal of Improperly Imposed KazeXor GPL-3.0 §7(b) & §7(c) Terms
+[Mẫu](https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/NOTICE) nêu giới hạn tên dự án. [Patcher](https://github.com/MorpheApp/morphe-patcher/blob/v2.9.0/NOTICE) có điều khoản về nguồn gốc và nhãn hiệu. [Kho bản vá chính](https://github.com/MorpheApp/morphe-patches/blob/38d767448dfaec76a5d4d8ef1a007f958bdcb8d9/NOTICE) có cả yêu cầu bảo lưu thông báo. Giữ văn bản riêng theo nguồn, không gán điều khoản của kho này cho mọi thư viện. [Phần bổ trợ dựng](https://github.com/MorpheApp/morphe-patches-gradle-plugin/blob/v2.3.1/LICENSE) có quy định tên riêng. Không có mã bản vá từ kho chính trong gói thử.
 
-Prior revisions improperly appended KazeXor-specific GPL-3.0 Section 7(b) and 7(c) additional terms to `NOTICE`, `README.md`, `THIRD_PARTY_NOTICES.md`, `docs/REDISTRIBUTION.md`, and **1,619 source files** — including files derived from upstream GPL-3.0 and MIT projects where KazeXor has no authority to impose additional §7 restrictions.
+Đã kiểm tra tệp LICENSE và NOTICE trong META-INF/kazexor của MPP. Trước phân phối cần kiểm tra toàn bộ phụ thuộc bắc cầu, cung cấp mã nguồn tương ứng, văn bản giấy phép và đảm bảo thẻ trỏ đúng commit. Chưa hoàn tất rà soát pháp lý toàn bộ lịch sử.
 
-**Remediation Completed:**
-- Removed the KazeXor-specific `Section 7(b)` and `Section 7(c)` clauses from `NOTICE`, `README.md`, `THIRD_PARTY_NOTICES.md`, `docs/REDISTRIBUTION.md`, and all **1,619** source files.
-- Removed `scripts/downstream_reuse_watch.py`, `scripts/test_downstream_reuse_watch.py`, and `.github/workflows/downstream-reuse-watch.yml`, which policed the improper §7(b)/(c) clauses.
-- Preserved **Morphe's valid GPL-3.0 §7(c) Project Name Restriction** verbatim in [`NOTICE`](../NOTICE).
-- Standardized original KazeXor source headers to clean `SPDX-License-Identifier: GPL-3.0-or-later` without additional §7 clauses.
+## Các khai báo cần đọc kèm nguồn
 
-## 2. License Compatibility Matrix
+* [ANTLR 2](https://www.antlr2.org/license.html) mô tả phần chính thuộc phạm vi công cộng, kèm điều kiện dự phòng tùy nơi áp dụng. JAR 2.7.7 có các lớp sinh mã Python trong antlr/actions/python thuộc BSD-3-Clause. Không gán chung nhãn BSD của POM cho cả bộ.
+* kXML 2.3.0 chứa cả org/xmlpull/v1. POM ghi hai nhãn BSD style và Public Domain. [Văn bản kXML hiện tại](https://github.com/kobjects/kxml2/blob/master/license.txt) là nguồn tham khảo, chưa xác minh toàn bộ bản 2.3.0 theo từng tệp. Giữ nguyên khai báo và không tự quy đổi thành một mã SPDX.
+* [JDOM 2.0.6](https://github.com/hunterhacker/jdom/blob/JDOM-2.0.6/LICENSE.txt) có điều kiện về ghi nhận và tên dự án. Đã kiểm tra META-INF/LICENSE.txt trong JAR, bản quyền Jason Hunter và Brett McLaughlin. Không suy ra Apache-2.0 từ mô tả vắn tắt trong POM.
 
-| Component / Upstream | License | GPL-3.0 Compatible? | Compliance Action Taken |
-| :--- | :--- | :---: | :--- |
-| KazeXor original code (`shared-ui`, `native/kxguard`, original patches) | `GPL-3.0-or-later` | Yes | Standard GPL-3.0-or-later headers; no §7(b)/(c) clauses. |
-| Morphe Patcher & Morphe Patches (`MorpheApp/*`) | `GPL-3.0` + Morphe §7(c) | Yes | Morphe §7(c) Project Name Restriction preserved verbatim in `NOTICE`. |
-| Upstream GPL-3.0 Morphe/ReVanced patch suites (`Nezumi-2711`, `zeldrisho`, `semicoloncolonel`, `Akash-Sriram`, `bearinmindcat`, `lokesh-sparrow`, `SysAdminDoc`, `ShindouAris`, `mnhqngl`, `spicetify`, `Allvoid`, etc.) | `GPL-3.0` | Yes | Restored upstream source attribution + `Modified by https://github.com/k4z3x0r/kazexor-patches` (GPL-3.0 §5(a)) across all 340 derived files. |
-| `QWEA0/Liquid-Glass-Android` (`LiquidGlassView.java`, `MessengerLiquidGlassView.java`) | `MIT` | Yes (one-way into GPL-3.0) | Restored verbatim MIT license text and `Copyright (c) 2025-2026 pandadog` + `Modified by` in both active files. |
-| `MorpheApp/MicroG-RE` | `Apache-2.0` | Yes (compatible with GPL-3.0) | Credited in `NOTICE`, `THIRD_PARTY_NOTICES.md`, `docs/UPSTREAM.md`. |
-| `ClearURLs/Rules` | `LGPL-3.0` | Yes | Credited as tracking-parameter reference taxonomy. |
-| Unicode CLDR Data | `Unicode-3.0` | Yes | Credited with Unicode, Inc. copyright in `NOTICE` and `THIRD_PARTY_NOTICES.md`. |
-| SponsorBlock API / LRCLIB.net | Runtime public HTTP APIs (`CC BY-NC-SA 4.0` / `MIT`) | Yes (external optional runtime queries; no embedded dataset code) | Documented in `NOTICE` and `docs/UPSTREAM.md`. |
-
-## 3. Automated Enforcement
-
-`scripts/provenance_attribution_gate.py --strict` (wired into `.github/workflows/ci.yml` and `.github/workflows/release.yml`, covered by `scripts/test_provenance_attribution_gate.py`) permanently blocks releases if:
-- Any KazeXor-specific GPL-3.0 §7(b)/(c) clause is re-introduced.
-- Morphe's §7(c) Project Name Restriction is removed from `NOTICE`.
-- Any registered upstream-derived file loses its `Modified by` or MIT copyright header.
-- Any unsupported `100% clean-room` or `modified_by = 0` claim appears in governance docs or derived source headers.
-- Any unclassified app, incompatible license, or no-op stub patch enters `patches-list.json`.
+Ba thư viện này phục vụ quá trình dựng. Kiểm kê gói thử chỉ thấy các lớp của hai bản vá và trình tạo danh mục. [Hồ sơ thư viện](DEPENDENCIES.md) lưu riêng tên khai báo gốc. Trước khi thay đổi cách đóng gói cần xác minh lại mã được đưa vào DEX và mọi nghĩa vụ phân phối liên quan.
