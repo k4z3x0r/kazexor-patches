@@ -34,6 +34,44 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Protected"):
             audit(self.root)
 
+    def test_replaced_terms_and_registry_together(self):
+        file = self.root / "NOTICE"
+        file.write_bytes(file.read_bytes() + b"\nAdditional project restriction\n")
+        self.change("docs/provenance-registry.json", lambda reg:
+                    reg["pinned"].update(NOTICE=source_hash(file)))
+        with self.assertRaisesRegex(ValueError, "Protected license baseline"):
+            audit(self.root)
+
+    def test_template_disguised_as_new(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"] == "settings.gradle.kts").update(origin="UNVERIFIED"))
+        with self.assertRaisesRegex(ValueError, "Template mismatch"):
+            audit(self.root)
+
+    def test_patch_mislabeled_as_generated(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"].endswith("Widget.kt")).update(origin="GENERATED"))
+        with self.assertRaisesRegex(ValueError, "Unsupported origin override"):
+            audit(self.root)
+
+    def test_unreviewed_original(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"].endswith("Sharing.kt")).update(origin="VERIFIED_ORIGINAL"))
+        with self.assertRaisesRegex(ValueError, "Missing origin review"):
+            audit(self.root)
+
+    def test_wrong_wrapper_license(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"] == "gradlew").update(license="GPL-3.0-only"))
+        with self.assertRaisesRegex(ValueError, "Wrapper provenance"):
+            audit(self.root)
+
+    def test_banner_claim(self):
+        banner = self.root / ".github/assets/kazexor-banner-v2.svg"
+        banner.write_bytes(banner.read_bytes().replace(b"</svg>", b"<text>100% independent</text></svg>"))
+        with self.assertRaisesRegex(ValueError, "Unsupported claim"):
+            audit(self.root)
+
     def test_duplicate(self):
         self.change("patches-list.json", lambda c: c["patches"].append(c["patches"][0]))
         with self.assertRaisesRegex(ValueError, "Duplicate"):

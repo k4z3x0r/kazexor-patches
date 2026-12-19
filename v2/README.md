@@ -23,4 +23,4 @@ Khi có đúng bộ APK gốc, chạy `python scripts/validate_stock.py THU_MUC_
 
 [So sánh APK đối chứng](engineering/05-apk-comparison.md) · [Số đo Locket](engineering/04-locket-samples.md) · [Kiểm tra phát hành](engineering/03-release-review.md)
 
-Ghi nhận lịch sử 1.x gồm [Nezumi-2711, zeldrisho, toidicakhia và QWEA0/pandadog](https://github.com/k4z3x0r/kazexor-patches/tree/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2). Đã bổ sung nguồn cho 25 tệp kiểm thử và một tệp triển khai Zalo. Những tệp này nằm ngoài gói thử v2.
+Ghi nhận lịch sử 1.x gồm [Nezumi-2711, zeldrisho, toidicakhia và QWEA0/pandadog](https://github.com/k4z3x0r/kazexor-patches/tree/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2). Đã bổ sung nguồn cho 25 tệp kiểm thử, một tệp triển khai và [15 biểu tượng Zalo](docs/PROVENANCE_AUDIT.md). Những tệp này nằm ngoài gói thử v2.

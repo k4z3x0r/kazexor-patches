@@ -12,7 +12,23 @@ import dependency_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
-ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "UNVERIFIED", "GENERATED"}
+ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "UNVERIFIED",
+           "GENERATED", "VERIFIED_ORIGINAL"}
+TEMPLATE = "14c57f5ed8013ca20bc8e39b0b5fd558a859331e"
+TEMPLATE_FILES = {
+    "patches/build.gradle.kts": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878",
+    "settings.gradle.kts": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc",
+    "gradle/libs.versions.toml": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5",
+    "patches/src/main/kotlin/util/PatchListGenerator.kt":
+        "2806f36e7f5d57ab9059655222268cda82fa382e49a6762ca2a706ab8e5aff9b",
+}
+WRAPPER = {"gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.jar", "gradle/wrapper/gradle-wrapper.properties"}
+GENERATED = {"gradle/verification-metadata.xml", "patches-list.json"}
+TERMS = {
+    "NOTICE": "135c709eda06e2626fcb644e39143109ae5db4389b98d8b305654e8e152907b2",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+}
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
     dependency_evidence.REPORT,
@@ -137,6 +153,40 @@ def verified_tests(root):
     return {name for name, count in passed.items() if count == 1}
 
 
+def verify_origins(root, records, pins):
+    check(all(pins.get(path) == sha for path, sha in TERMS.items()), "Protected license baseline changed")
+    required = WRAPPER | GENERATED | set(TEMPLATE_FILES) | {"device/AndroidManifest.xml"}
+    check(required <= records.keys(), "Unclassified build inputs")
+    for path, item in records.items():
+        origin = item["origin"]
+        if path in TEMPLATE_FILES:
+            sha = TEMPLATE_FILES[path]
+            kind = "VERBATIM_UPSTREAM" if sha == item["sha256"] else "UPSTREAM_DERIVED"
+            url = f"https://github.com/MorpheApp/morphe-patches-template/blob/{TEMPLATE}/{path}"
+            check(origin == kind and item.get("sourceCommit") == TEMPLATE and
+                  item.get("upstreamSha256") == sha and item["research"] == url, f"Template mismatch: {path}")
+            if kind == "UPSTREAM_DERIVED":
+                check(read(root, path).splitlines()[:2] == ["// Source: " + url, "// " + MODIFIED],
+                      f"Attribution: {path}")
+        elif path in WRAPPER:
+            check(origin == "THIRD_PARTY_DEPENDENCY" and item["license"] == "Apache-2.0" and
+                  item.get("sourceCommit") == "d822105c78cc3ae77fc285e6b88d436bd380d0f0", "Wrapper provenance")
+        elif path in GENERATED:
+            check(origin == "GENERATED", f"Generator mismatch: {path}")
+        else:
+            check(origin in {"UNVERIFIED", "VERIFIED_ORIGINAL"}, f"Unsupported origin override: {path}")
+            if origin == "VERIFIED_ORIGINAL":
+                review = item.get("review", "")
+                check(re.fullmatch(r"engineering/reviews/[a-z0-9-]+\.json", review) and review in pins,
+                      f"Missing origin review: {path}")
+                evidence = parse(root, review)
+                check(evidence["files"].get(path) == item["sha256"] and evidence["reviewer"].strip() and
+                      evidence["rationale"].strip() and evidence["decision"] == origin,
+                      f"Origin review mismatch: {path}")
+        if path not in WRAPPER:
+            check(item["license"] == "GPL-3.0-only", f"Unexpected source license: {path}")
+
+
 def audit(root=ROOT, release=False, verbose=False):
     reg = parse(root, "docs/provenance-registry.json")
     catalog = parse(root, "patches-list.json")
@@ -156,7 +206,8 @@ def audit(root=ROOT, release=False, verbose=False):
     for path, item in records.items():
         check(path in files and not (root / path).is_symlink(), f"Missing or linked file: {path}")
         check(item["license"] in LICENSES and item["origin"] in ORIGINS, f"License/origin: {path}")
-        check(all(item.get(key) for key in ("author", "component", "research", "history", "verification", "tests")),
+        check(all(item.get(key) for key in ("author", "component", "research", "history", "verification",
+                                            "tests", "dependencies")),
               f"Incomplete provenance: {path}")
         check(source_hash(root / path) == item["sha256"], f"Review changed source: {path}")
         if item["origin"] == "UPSTREAM_DERIVED":
@@ -164,13 +215,14 @@ def audit(root=ROOT, release=False, verbose=False):
         if item["origin"] == "VERBATIM_UPSTREAM":
             check(item["sha256"] == item["upstreamSha256"], f"Upstream mismatch: {path}")
     check(REQUIRED_EVIDENCE <= reg["pinned"].keys(), "Missing protected evidence")
+    verify_origins(root, records, reg["pinned"])
     count, artifacts = dependency_evidence.verify(root)
     if verbose:
         print(f"Gradle: {count} components, {artifacts} pinned files")
     for name, sha in reg["pinned"].items():
         check(source_hash(root / name) == sha, f"Protected notice or evidence changed: {name}")
     for path in files:
-        if not path.endswith((".md", ".kt", ".java", ".kts", ".json", ".yml")):
+        if not path.endswith((".md", ".kt", ".java", ".kts", ".json", ".yml", ".yaml", ".svg", ".txt", ".xml", ".toml")):
             continue
         doc = read(root, path)
         check(not re.search(r"clean[\s‐‑_-]*room|100%\s+independent|KazeXor Name & Branding Restriction", doc, re.I),
@@ -262,6 +314,7 @@ def audit(root=ROOT, release=False, verbose=False):
             check(runtime[step] == "PASS", f"Missing runtime measurement: {step}")
         check(runtime["release"] == runtime["device"] == "PASS", "Device acceptance unavailable")
         check(all(item["origin"] != "UNVERIFIED" for item in records.values()), "Origin review pending")
+        check(all(item["verification"] == "PASS" for item in records.values()), "Verification pending")
 
 
 if __name__ == "__main__":

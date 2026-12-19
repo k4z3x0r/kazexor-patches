@@ -1,0 +1,16 @@
+# Kiểm toán nguồn ngày 19/12/2026 UTC
+
+## Bản thử
+
+[Hồ sơ](provenance-registry.json) có 25 mục, gồm 15 UNVERIFIED, 4 THIRD_PARTY_DEPENDENCY, 2 UPSTREAM_DERIVED, 2 VERBATIM_UPSTREAM và 2 GENERATED. Hai mục bản vá liên kết về tệp Kotlin tương ứng. Chưa có kết luận VERIFIED_ORIGINAL nào. Kiểm tra nguồn, thử chức năng và phê duyệt phát hành là ba quyết định riêng biệt.
+
+* [Mẫu Morphe](https://github.com/MorpheApp/morphe-patches-template/tree/14c57f5ed8013ca20bc8e39b0b5fd558a859331e) cung cấp tệp tạo danh mục và danh sách phiên bản giữ nguyên. Hai tệp Gradle đã sửa có ghi nguồn và người sửa.
+* Trình bao Gradle đến từ [dev trước v2](https://github.com/k4z3x0r/kazexor-patches/tree/d822105c78cc3ae77fc285e6b88d436bd380d0f0). Ghi nhận riêng [điều kiện phân phối](LICENSE_COMPLIANCE.md) và [đối chiếu tệp khi dựng](DEPENDENCIES.md).
+* [Điều kiện kiểm tra](../scripts/provenance_attribution_gate.py) ghim mã băm nguồn mẫu, văn bản giấy phép và thông báo. Nếu thay chúng, chỉ cập nhật hồ sơ tệp sẽ bị từ chối. Người rà soát phải so lại tệp thực tế, đường dẫn, nguồn, quyền sử dụng và nội dung sửa đổi.
+* Với kết luận VERIFIED_ORIGINAL, trường review trỏ tới biên bản JSON dưới engineering/reviews có mã băm trong pinned. Trường files ánh xạ đường dẫn tới SHA-256 đã xem, reviewer ghi người rà soát, rationale giải thích bằng chứng, decision ghi kết luận. Công cụ chỉ kiểm tra các trường và liên kết tệp. Cần đối chiếu danh tính và nội dung đánh giá qua lịch sử xét duyệt. Không dùng nhãn tự khai làm chứng cứ.
+
+## Phiên bản 1.x
+
+[Ghi nhận ban đầu](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/history/README.md) bao gồm Nezumi-2711, zeldrisho, toidicakhia, RyuuseiAkira, QWEA0 và pandadog. Đã truy vết [25 tệp kiểm thử](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/04-zalo-tests.md), [một tệp tách từ mã trước lúc nhập](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/05-cross-check.md) và [15 biểu tượng Zalo](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/07-generated-and-icons.md).
+
+Kết quả đối chiếu trên hai nhánh cũ còn 3.138 lượt tệp chưa xác minh và 419 phân loại dẫn xuất sơ bộ. Không dùng trường kiểm thử ghi sẵn trong 19 biên bản ứng dụng cũ. [Kiểm kê 373 MPP](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/06-release-assets.md) ghi nhận 4.471 lượt MPE. Chưa xác định quyền tái phân phối đối với từng thành phần đời cũ. Không chuyển các thành phần đó vào gói v2.

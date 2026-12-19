@@ -368,7 +368,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "6281f0b575aab34733efd8eec37d04b3446fa411042a6938ce26dd9d2d6d74b0",
+      "sha256": "40de60bc36c451d86e11a613018675fc7b5faadda3fe0404d7f7747b03d46bd3",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -405,7 +405,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "ed29468710e06dcc14c3812a6e8a3e4aa6ceb1da7f357f3d11d0a0d39a415678",
+      "sha256": "4a64310bb0bcc8ebb6bba9e9733a2b6ab88ef90f432b493478e85f0a3ac46150",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
