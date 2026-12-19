@@ -14,8 +14,8 @@
 | Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 4 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
 | Thư viện khi dựng | PASS | [Đối chiếu 398 tệp](DEPENDENCIES.md), 164 khai báo giấy phép và 89 thông báo nhúng. Phạm vi [rà soát giấy phép](LICENSE_COMPLIANCE.md) còn giới hạn |
 | Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
-| Dựng trên Linux | PASS | [Hai lần dựng trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50427274656/job/155591824885) khớp SHA-256 trên Windows khi cố định UTC |
-| Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50427274656/job/155592448688) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
+| Dựng trên Linux | PASS | [Hai lần dựng trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50427871319/job/155593787878) khớp SHA-256 trên Windows khi cố định UTC |
+| Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50427871319/job/155594272250) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | DEX trong MPP | PASS | [Android dexdump](../scripts/verify_dex.py) kiểm tra tổng kiểm, 14 lớp, hai đường gọi sửa XML và từ chối bản thử bị đổi một byte |
@@ -23,7 +23,7 @@
 | Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |
 | Locket trên Pixel Launcher | PASS | [Thử đối chứng](../engineering/02-widget-launcher.md) xác nhận kéo 2 × 2 xuống 1 × 1, nhấn mở Locket, giữ kích thước khi quay về và khôi phục 2 × 2. Bản gốc giữ nguyên 2 × 2 |
 | Locket sau đăng nhập | MANUAL_TEST_REQUIRED | Chưa thử đồng bộ và cắt xén ảnh của tài khoản thử. Cần xác minh riêng trên máy thật |
-| Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. Chỉ ký lại các phần gốc cũng tái hiện. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
+| Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. [Đối chứng ba bộ APK tách](../engineering/06-zalo-split.md) tái hiện lỗi cả khi chỉ ký lại và khi chỉ sửa XML, giữ nguyên bảng tài nguyên. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
 | Thiết bị thật | REAL_DEVICE_TEST_REQUIRED | Máy 22081212G, API 35, ARM64, có cả hai gói chính. Không cài đè hoặc dùng tài khoản thật |
 | Kiểm tra pin và lưu lượng | REAL_DEVICE_TEST_REQUIRED | [Mẫu đo Locket](../engineering/04-locket-samples.md) chỉ ghi bộ đếm khi chưa đăng nhập trên máy ảo. Cần đánh giá tác động thực tế |
 | ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Cần thử dài hơn trên máy riêng |

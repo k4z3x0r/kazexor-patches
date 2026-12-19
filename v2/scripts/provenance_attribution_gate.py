@@ -34,6 +34,7 @@ REQUIRED_EVIDENCE = {
     dependency_evidence.REPORT,
     "engineering/perf-stock.json", "engineering/perf-patched.json",
     "engineering/apk-comparison.json",
+    "engineering/zalo-split.json",
     "engineering/soak-patched.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
@@ -93,6 +94,35 @@ def verify_samples(root):
                   for key in ("coldMs", "pssKiB")) and
               all(type(sample[key]) is int and sample[key] >= 0 for key in ("receivedBytes", "sentBytes")),
               "Incomplete Locket sample")
+
+
+def verify_split_observation(root, baseline, runtime):
+    sample = parse(root, "engineering/zalo-split.json")
+    comp = sample["comparison"]
+    active = parse(root, "engineering/apk-comparison.json")["zalo"]
+    check(sample["testSigner"] == runtime["testCertificateSHA256"] and
+          sample["build"] == parse(root, "engineering/widget-stock.json")["build"] and
+          sample["waitSeconds"] == [3, 7, 15], "Unexpected split environment")
+    check(comp["changed"] == ["res/xml/sharing_shortcut.xml"] and comp["entries"] == 10300 and
+          comp["xml"] == active["patched"]["xml"] and
+          comp["table"] == "003750674a78b339549331ed9c1c9ce89d8df203f51916f8c7fd5bedbbbddae3" and
+          comp["manifest"] == "63f02a6418a6dddf3a72bb5c1ac9505e5081e931f6637076458ce63a7950a4fd",
+          "Split resource isolation failed")
+    runs = sample["runs"]
+    check(set(runs) == {"stock", "base", "control"} and
+          runs["stock"]["installed"] == [baseline["parts"][k] for k in sorted(baseline["parts"])] and
+          runs["base"]["installed"][1:] == runs["control"]["installed"][1:] and
+          len({h for run in runs.values() for h in run["installed"]}) == 7,
+          "Split inputs mismatch")
+    for mode, run in runs.items():
+        check(run["variant"] == mode and run["startOk"] is True and len(run["installed"]) == 3 and
+              all(re.fullmatch("[0-9a-f]{64}", h) for h in run["installed"]) and
+              len(run["samples"]) == 3, "Incomplete split observation")
+        sustained = all(s["foreground"] is True and s["running"] is True for s in run["samples"])
+        check(sustained == (mode == "stock") and (not run["exits"] if sustained else
+              all(s["foreground"] is False and s["running"] is False for s in run["samples"]) and
+              any("(EXIT_SELF)" in line and "status=0" in line for line in run["exits"])),
+              "Historical split observation mismatch")
 
 
 def verify_comparison(root, runtime, validation, refs):
@@ -251,6 +281,7 @@ def audit(root=ROOT, release=False, verbose=False):
     check({ref["app"] for ref in reg["patches"]} == set(baseline), "Duplicate application evidence")
     expected_classes = set()
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
+    verify_split_observation(root, baseline["zalo"], runtime)
     verify_repeated_launches(root)
     for ref in reg["patches"]:
         app = ref["app"]

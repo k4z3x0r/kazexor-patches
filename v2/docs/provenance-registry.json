@@ -326,6 +326,25 @@
       ]
     },
     {
+      "path": "scripts/isolate_zalo_xml.py",
+      "sha256": "c6642c5d55d7e264cd476a2ae0f84ba4dafa10707b2cc40e585e404ff999225c",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-split.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/measure_locket.py",
       "sha256": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
       "author": "KazeXor contributors · AI-assisted",
@@ -368,7 +387,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "40de60bc36c451d86e11a613018675fc7b5faadda3fe0404d7f7747b03d46bd3",
+      "sha256": "038e41dcffed53229b64f3b8f19ec23b3cf6a87d9f2c6655bb4f3d4a0f93635e",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -405,7 +424,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "4a64310bb0bcc8ebb6bba9e9733a2b6ab88ef90f432b493478e85f0a3ac46150",
+      "sha256": "778286de62575b7b143f3c9e1af548095de2084b2537a5df8a5443aa929af5e5",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -536,6 +555,7 @@
     }
   ],
   "pinned": {
+    "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
     "engineering/soak-patched.json": "54171bd574cd2389df5dc49b15d89ca24a70b4defd6a8d39e48df8a6c496f873",
     "engineering/apk-comparison.json": "860c90980557351a9bcbbf6630abf096d1ded2f948fd2bb429cae3f0050937ab",

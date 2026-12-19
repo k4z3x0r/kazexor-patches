@@ -129,6 +129,22 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong repeated launch"):
             audit(self.root)
 
+    def test_split_same_base(self):
+        self.update_evidence("engineering/zalo-split.json", lambda d:
+                             d["runs"]["control"].update(installed=d["runs"]["base"]["installed"]))
+        with self.assertRaisesRegex(ValueError, "Split inputs mismatch"):
+            audit(self.root)
+
+    def test_split_table_drift(self):
+        self.update_evidence("engineering/zalo-split.json", lambda d: d["comparison"].update(table="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Split resource isolation"):
+            audit(self.root)
+
+    def test_launch_ok_without_foreground(self):
+        self.update_evidence("engineering/zalo-split.json", lambda d: d["runs"]["base"].update(exits=[]))
+        with self.assertRaisesRegex(ValueError, "Historical split observation"):
+            audit(self.root)
+
     def test_no_second_control(self):
         self.update_evidence("engineering/paired.json", lambda r: r["samples"][2].update(mode="patched"))
         with self.assertRaisesRegex(ValueError, "Incomplete paired"):
