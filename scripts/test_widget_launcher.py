@@ -1,4 +1,4 @@
-"""Thử widget bằng thao tác thật trên Pixel Launcher của hai AVD thử nghiệm riêng."""
+"""Thử widget bằng thao tác thật trên Pixel Launcher của ba AVD thử nghiệm riêng."""
 import argparse
 import json
 import re
@@ -35,8 +35,9 @@ def dimensions(node):
 
 def run(adb, serial, mode):
     require(re.fullmatch(r"emulator-\d+", serial), "Chỉ chạy trên AVD")
-    stock = mode == "stock"
-    avd = "kazexor-widget-control-35" if stock else "kazexor-widget-35"
+    avd = {"stock": "kazexor-widget-control-35", "control": "kx-widget-merged-35",
+           "patched": "kazexor-widget-35"}[mode]
+    patched = mode == "patched"
 
     def command(*args):
         output = subprocess.check_output([adb, "-s", serial, *map(str, args)], timeout=30)
@@ -58,7 +59,9 @@ def run(adb, serial, mode):
     require(active()[0] == LAUNCHER, "Cần mở Pixel Launcher trước khi thử")
     baseline = json.loads((ROOT / "docs/compatibility/stock.json").read_bytes())["locket"]
     runtime = json.loads((ROOT / "engineering/runtime.json").read_bytes())["locket"]
-    expected = sorted(baseline["parts"].values()) if stock else [runtime["signed"]]
+    comparison = json.loads((ROOT / "engineering/apk-comparison.json").read_bytes())["locket"]
+    expected = {"stock": sorted(baseline["parts"].values()),
+                "control": [comparison["control"]["signed"]], "patched": [runtime["signed"]]}[mode]
     installed = sorted(line.split()[0] for line in shell(
         "pm path com.locket.Locket | cut -d: -f2 | xargs sha256sum").splitlines())
     require(installed == expected, "APK cài đặt không khớp hồ sơ")
@@ -109,8 +112,8 @@ def run(adb, serial, mode):
     narrow = dimensions(widget(nodes))
     nodes = drag(nodes, "bottom", 0, -315)
     small = dimensions(widget(nodes))
-    require(narrow == (initial if stock else [205, 588]), "Kéo ngang ngoài dự kiến")
-    require(small == (initial if stock else [205, 273]), "Kéo dọc ngoài dự kiến")
+    require(narrow == ([205, 588] if patched else initial), "Kéo ngang ngoài dự kiến")
+    require(small == ([205, 273] if patched else initial), "Kéo dọc ngoài dự kiến")
     x, y = center(widget(nodes))
     gesture("tap", 798, 882)
     gesture("tap", x, y)
@@ -120,7 +123,7 @@ def run(adb, serial, mode):
     gesture("keyevent", "HOME")
     nodes = snapshot()
     require(dimensions(widget(nodes)) == small, "Kích thước không được giữ khi quay về")
-    if not stock:
+    if patched:
         gesture("swipe", x, y, x, y, 850)
         nodes = drag(snapshot(), "right", 247, 0)
         nodes = drag(nodes, "bottom", 0, 315)
@@ -136,7 +139,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("adb", type=Path)
     parser.add_argument("serial")
-    parser.add_argument("mode", choices=["stock", "patched"])
+    parser.add_argument("mode", choices=["stock", "control", "patched"])
     parser.add_argument("report", type=Path)
     args = parser.parse_args()
     report = run(args.adb, args.serial, args.mode)

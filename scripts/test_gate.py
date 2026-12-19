@@ -958,6 +958,23 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Widget resize"):
             audit(self.root)
 
+    def test_merged_widget_must_not_shrink(self):
+        self.update_evidence("engineering/widget-control.json", lambda row: row.update(horizontal=[205, 588]))
+        with self.assertRaisesRegex(ValueError, "Widget resize"):
+            audit(self.root)
+
+    def test_merged_widget_cannot_reuse_patched_apk(self):
+        patched = json.loads((self.root / "engineering/widget-patched.json").read_bytes())
+        self.update_evidence("engineering/widget-control.json", lambda row: row.update(installed=patched["installed"]))
+        with self.assertRaisesRegex(ValueError, "Wrong widget input: control"):
+            audit(self.root)
+
+    def test_merged_widget_requires_separate_avd(self):
+        stock = json.loads((self.root / "engineering/widget-stock.json").read_bytes())
+        self.update_evidence("engineering/widget-control.json", lambda row: row.update(avd=stock["avd"]))
+        with self.assertRaisesRegex(ValueError, "separate AVDs"):
+            audit(self.root)
+
     def test_unrelated_apk(self):
         self.update_evidence("engineering/widget-stock.json", lambda row: row.update(installed=["0" * 64]))
         with self.assertRaisesRegex(ValueError, "Wrong widget input"):

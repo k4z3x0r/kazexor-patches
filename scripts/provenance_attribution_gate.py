@@ -67,7 +67,7 @@ REQUIRED_EVIDENCE = {
     "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
-    "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
+    "engineering/widget-control.json", "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
 }
 CODE = {".kt", ".java", ".kts", ".c", ".cc", ".cpp", ".h", ".hpp", ".rs", ".smali", ".py", ".mjs", ".jar", ".so",
         ".js", ".cjs", ".ts", ".tsx", ".jsx", ".sh", ".ps1", ".cmd", ".bat", ".dex", ".aar"}
@@ -121,18 +121,24 @@ def source_hash(path):
 
 
 def verify_widget(root, spec, runtime):
-    stock, patched = (parse(root, f"engineering/widget-{mode}.json") for mode in ("stock", "patched"))
-    check(stock["build"] and stock["build"] == patched["build"] and stock["avd"] != patched["avd"],
+    control_hash = parse(root, "engineering/apk-comparison.json")["locket"]["control"]["signed"]
+    inputs = {"stock": sorted(spec["parts"].values()), "control": [control_hash], "patched": [runtime["signed"]]}
+    reports = {key: parse(root, f"engineering/widget-{key}.json") for key in inputs}
+    stock, control, patched = reports["stock"], reports["control"], reports["patched"]
+    check(stock["build"] and len({row["build"] for row in reports.values()}) == 1 and
+          all(row["avd"] for row in reports.values()) and len({row["avd"] for row in reports.values()}) == 3,
           "Widget control requires separate AVDs on the same Android build")
-    for mode, result, installed in (("stock", stock, sorted(spec["parts"].values())),
-                                    ("patched", patched, [runtime["signed"]])):
+    check(control_hash != runtime["signed"] and control_hash not in inputs["stock"], "Widget control APK reused")
+    for mode, installed in inputs.items():
+        result = reports[mode]
         check(result["mode"] == mode and result["status"] == "PASS" and result["installed"] == installed,
               f"Wrong widget input: {mode}")
         check(result["initial"] == result["restored"] == [452, 588] and
               result["tap"] == spec["name"] + "/.MainActivity", f"Widget restoration or launch failed: {mode}")
     check(stock["horizontal"] == stock["both"] == stock["initial"] and
+          control["horizontal"] == control["both"] == control["initial"] and
           patched["horizontal"] == [205, 588] and patched["both"] == [205, 273],
-          "Widget resize not demonstrated against stock")
+          "Widget resize not demonstrated against stock and merged control")
 
 
 def verify_samples(root):
