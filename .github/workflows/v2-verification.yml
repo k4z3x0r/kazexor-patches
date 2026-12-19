@@ -41,6 +41,7 @@ jobs:
             -o "$RUNNER_TEMP/archived-source.zip"
           python engineering/v2/test_origins.py --archive "$RUNNER_TEMP/archived-source.zip"
           python engineering/v2/import_review.py --archive "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/renamed_sources.py --archive "$RUNNER_TEMP/archived-source.zip"
   preparation:
     runs-on: ubuntu-latest
     timeout-minutes: 20

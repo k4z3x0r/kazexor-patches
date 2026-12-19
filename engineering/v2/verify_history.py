@@ -153,6 +153,10 @@ def research_outputs(read, tree, added, seen):
 def review():
     from import_review import TARGET, supported
     from language_sources import SUMMARY, REGISTRY
+    from renamed_sources import REVIEW, evidence
+    extra = json.loads(REVIEW.read_bytes())
+    renamed = {row["path"]: row for row in extra["files"]}
+    require(len(renamed) == len(extra["files"]) == 26, "Sai tập rà soát bổ sung")
     language = json.loads(SUMMARY.read_bytes())
     verify_releases()
     imports = json.loads(TARGET.read_bytes())
@@ -223,6 +227,18 @@ def review():
                         require(item["classification"] == "UPSTREAM_DERIVED", path)
                         row.update(source=entry["upstreamPath"], sourceCommit=imports["source"],
                                    sourceBlob=entry["upstreamBlob"], evidence="import-review.json",
+                                   priorCredits=item["headerRefs"])
+                if path in renamed and branch in renamed[path]["heads"]:
+                    candidate = renamed[path]
+                    require(not supported(by_path[path], branch) and
+                            candidate["heads"][branch]["blob"] == blob and
+                            candidate["imported"] == by_path[path]["imported"] and
+                            added[path] == extra["importCommit"] == imports["imported"] and
+                            extra["sourceCommit"] == imports["source"], path)
+                    if evidence(candidate, branch):
+                        require(row["classification"] == "UPSTREAM_DERIVED" and "evidence" not in row, path)
+                        row.update(source=candidate["source"], sourceCommit=extra["sourceCommit"],
+                                   sourceBlob=candidate["sourceBlob"], evidence="renamed-sources.json",
                                    priorCredits=item["headerRefs"])
                 if path.startswith(ICON_PREFIX) and path[len(ICON_PREFIX):].split("/")[0] in ("glitch", "nature", "pixel"):
                     require("Nezumi-2711/morphe-patches" in matches[blob] and
