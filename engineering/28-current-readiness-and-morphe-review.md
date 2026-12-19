@@ -34,3 +34,11 @@ Reviewed the current official [Morphe license](https://github.com/MorpheApp/morp
 - No remote branch `main`/`dev`, tag, release asset, signing key, Xiaomi device or existing emulator was modified.
 - Resume runtime work when the dedicated test phone is visible in ADB and a verified stock Zalo 26.12.02 APK set/signature is available. Preserve all test outcomes as exact PASS/FAIL/BLOCKED states.
 
+
+## Live recheck — 2026-12-19 14:27 UTC
+
+- Re-read all GitHub Releases with pagination: **373** releases are present.
+- Compared all **322** rows in `history/notice-migration-2026-12-19.jsonl` to current API records by immutable release ID. All tag names and UTF-8 body SHA-256 values match the ledger (`322/322`).
+- Compared the affected release's current single MPP asset against `history/assets.jsonl`: name, byte size and GitHub SHA-256 digest match for **322/322** assets.
+- Scope limitation: this recheck uses GitHub's API digest and repository inventory; it did not download or independently hash the 322 release files. The prior checkpoint's asset ID/name/size/digest/download-URL fingerprint comparison remains the recorded evidence for those fields.
+- No GitHub metadata or release asset was changed during this read-only recheck.
