@@ -2,13 +2,13 @@
 
 - Thời điểm: 2026-12-19 UTC.
 - Kho: `k4z3x0r/kazexor-patches`.
-- Nhánh ứng viên: `rebuild/v2`, commit `93c4e76469dc85f93713c8e3ecc060f9f652ae6d`.
+- Nhánh ứng viên: `rebuild/v2`; commit ứng viên được xác minh tại mốc báo cáo là `6fa9c0397bc17fb7d63bef2914273a88e45b8651`.
 - PR: [#347](https://github.com/k4z3x0r/kazexor-patches/pull/347), nháp tới `dev`.
 - Phạm vi: đọc trạng thái PR/CI, làm mới issue công khai và kiểm tra danh sách thiết bị ADB. Không cài ứng dụng, không đọc dữ liệu trên điện thoại, không thay đổi mô tả phát hành.
 
 ## PR và CI
 
-- PR #347 đang **OPEN / DRAFT / CLEAN**, chưa có review hay bình luận. Đầu PR vẫn là `93c4e76469dc85f93713c8e3ecc060f9f652ae6d`.
+- Tại mốc xác minh, PR #347 là **OPEN / DRAFT / CLEAN**, chưa có review hay bình luận; đầu PR là `6fa9c0397bc17fb7d63bef2914273a88e45b8651`.
 - Các lượt CI gần nhất trên commit này thành công: biên dịch, provenance, kiểm thử và tính tái lập; liên kết tài liệu; chuẩn bị phát hành an toàn; hồ sơ provenance/phát hành lịch sử; CodeQL cho Java/Kotlin, Python và Actions.
 - Cổng kiểm tra expected-SHA promotion bị bỏ qua đúng như thiết kế vì PR chưa phải PR quảng bá vào `main`.
 - Kết quả CI xanh không vượt qua cổng nghiệm thu runtime Zalo/Locket bên dưới.
@@ -44,7 +44,7 @@
 - `python scripts/provenance_attribution_gate.py --strict`: **PASS**; 229 thành phần Gradle, 398 tệp đã ghim, MPP SHA-256 `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`.
 - `python scripts/test_gate.py`: **PASS**, 78/78 kiểm thử.
 - `python engineering/v2/verify_history.py`: **PASS** (mã thoát 0); phân loại lịch sử gồm 2.856 UNVERIFIED, 1.186 GENERATED, 493 UPSTREAM_DERIVED, 68 VERBATIM_UPSTREAM, 8 THIRD_PARTY_DEPENDENCY và 4 LICENSE_CONFLICT. Phân loại UNVERIFIED vẫn được giữ nguyên; lệnh không chứng minh tác giả độc lập.
-- CI/CodeQL trên HEAD `93c4e76469dc85f93713c8e3ecc060f9f652ae6d` đã thành công theo kết quả GitHub Actions đọc trực tiếp trong phiên này. Các kiểm tra cục bộ tài liệu/provenance ở trên chạy sau khi thêm checkpoint.
+- CI/CodeQL trên HEAD ứng viên `6fa9c0397bc17fb7d63bef2914273a88e45b8651` đã thành công theo kết quả GitHub Actions đọc trực tiếp trong phiên này. Các kiểm tra cục bộ tài liệu/provenance ở trên chạy trên cùng nội dung checkpoint; commit chỉ cập nhật checkpoint này được đẩy sau mốc xác minh CI.
 
 ## Bước tiếp theo
 
