@@ -8,10 +8,10 @@ KazeXor là dự án độc lập tương thích với [Morphe](https://morphe.s
 
 ## Kiểm tra cục bộ
 
-Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. Trên Windows dùng `gradlew.bat`.
+Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. Dựng với múi giờ UTC và tiến trình Gradle riêng để D8 ghi cùng dấu thời gian vào gói. Trên Windows dùng `gradlew.bat` và đặt `$env:JAVA_TOOL_OPTIONS='-Duser.timezone=UTC'` trong cửa sổ PowerShell dành riêng cho phép thử.
 
 ```sh
-./gradlew clean buildAndroid :patches:generatePatchesList --dependency-verification strict
+JAVA_TOOL_OPTIONS=-Duser.timezone=UTC ./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
 python scripts/provenance_attribution_gate.py --strict
 python scripts/test_gate.py
 ```

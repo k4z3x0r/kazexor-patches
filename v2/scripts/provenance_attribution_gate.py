@@ -74,7 +74,7 @@ def verified_tests(root):
     return {name for name, count in passed.items() if count == 1}
 
 
-def audit(root=ROOT, release=False):
+def audit(root=ROOT, release=False, verbose=False):
     reg = parse(root, "docs/provenance-registry.json")
     catalog = parse(root, "patches-list.json")
     baseline = parse(root, "docs/compatibility/stock.json")
@@ -166,7 +166,14 @@ def audit(root=ROOT, release=False):
         check(archive.read("classes.dex").startswith(b"dex\n"), "Missing Android DEX")
         for name in ("LICENSE", "NOTICE"):
             check(archive.read("META-INF/kazexor/" + name) == (root / name).read_bytes(), f"Missing {name}")
-    check(digest(bundle.read_bytes()) == validation["bundle"], "Untested binary")
+    actual = digest(bundle.read_bytes())
+    if actual != validation["bundle"] and verbose:
+        with zipfile.ZipFile(bundle) as archive:
+            for entry in archive.infolist():
+                print(entry.filename, entry.date_time, digest(archive.read(entry)))
+    check(actual == validation["bundle"], f"Untested binary: {actual} expected {validation['bundle']}")
+    if verbose:
+        print(f"Validated MPP SHA-256: {actual}")
     if release:
         check(not blocked, "Runtime blocked: " + ", ".join(blocked))
         for step in ("battery", "network", "longRunAnr"):
@@ -181,7 +188,7 @@ if __name__ == "__main__":
     parser.add_argument("--release", action="store_true")
     args = parser.parse_args()
     try:
-        audit(release=args.release)
+        audit(release=args.release, verbose=True)
         print("PASS: source inventory, attribution, catalog, compiled tests and evidence checks")
     except (ValueError, KeyError, OSError, zipfile.BadZipFile) as exc:
         sys.exit(f"FAIL: {exc}")

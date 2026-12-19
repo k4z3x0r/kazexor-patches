@@ -291,7 +291,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "0d03b44cb5eaca6949e3330c07a8ac95f8a213249f2466bfe5057255d373ac14",
+      "sha256": "3b152fdc65fe8de8165884a122a842208c85ab93abdb2d82d471439078e27c84",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -424,7 +424,7 @@
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
-    "engineering/validation.json": "1fff41e813c637715afb5cf40d0dba337e9351feebd984734b22d12e3ff30a78",
+    "engineering/validation.json": "5cbf709da143e4233d23556982dc8c5ebfdd3c52e3f50e7b03cf3da7d1b2fcfe",
     "engineering/runtime.json": "c514d7bc9da9a4d763fa1c394467ec3553cf21d51aad258070ba419e14a00eb0",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441",

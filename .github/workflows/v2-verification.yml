@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  JAVA_TOOL_OPTIONS: -Duser.timezone=UTC
+
 defaults:
   run:
     working-directory: v2
@@ -40,7 +43,7 @@ jobs:
           python scripts/test_gate.py
       - name: Rebuild from source and compare
         run: |
-          sha256sum patches/build/libs/patches-2.0.0-dev.1.mpp > "$RUNNER_TEMP/mpp.sha256"
+          sha256sum patches/build/libs/patches-2.0.0-dev.1.mpp | tee "$RUNNER_TEMP/mpp.sha256"
           ./gradlew clean buildAndroid :patches:generatePatchesList --no-build-cache --rerun-tasks --dependency-verification strict --no-daemon
           sha256sum -c "$RUNNER_TEMP/mpp.sha256"
           git diff --exit-code -- patches-list.json
