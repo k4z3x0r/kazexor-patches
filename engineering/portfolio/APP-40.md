@@ -24,3 +24,13 @@
 ## Tái lập
 
 Chạy `apksigner verify --print-certs` và `aapt2 dump badging` với từng phần trong thư mục reddit. Tính SHA-256 từ nguyên tệp, đối chiếu từng tên trong local-inputs.json. Với từng APK chứa resources.arsc, chạy `aapt2 dump resources`, đối chiếu tên và các cấu hình ở trên. Dùng `aapt2 dump xmltree base.apk --file res/drawable/ama_comment_indent_bg.xml` để xác nhận hai lớp. Chỉ đọc nội dung XML trong ZIP, quy đổi mã vừa tra bằng `int(value, 16).to_bytes(4, "little")` rồi so từng dãy byte. Không ghi APK hoặc dữ liệu người dùng vào kho.
+
+## Lượt thử máy ảo riêng ngày 19/12/2026 UTC
+
+[Bản ghi đã lọc](APP-40-stock-api35.json) bổ sung sau mốc khảo sát tài nguyên, không thay đổi quyết định cách ly. AVD Pixel 6 Google Play mới, Android 15 API 35, x86_64 có dịch ARM64, 2 lõi, yêu cầu 2.560 MiB, không dùng snapshot, tắt camera. Chỉ định riêng cổng 5582. Kiểm tra đúng tên AVD, hoàn tất khởi động, quyền shell thông thường, ro.debuggable bằng 0 và không có gói kể cả trạng thái đã gỡ. ADB có lúc ngoại tuyến khi khởi động. Đã kiểm tra lại trước khi cài.
+
+**PASS** khi cài bản gốc bằng `adb install-multiple --no-incremental`. Đã so SHA-256 của bốn phần lấy từ đường dẫn do `pm path` trả về với bộ đầu vào. Lệnh mở đầu tiên theo MAIN/LAUNCHER với `-p com.reddit.frontpage` trả mã 1. Khi kiểm tra lại không có PID chính và không có hồ sơ thoát của gói. Chưa xác định nguyên nhân lệnh lỗi. Không suy ra ứng dụng đã tự thoát hoặc coi đây là lần mở thành công.
+
+**PASS** cho lần mở chỉ định thành phần `com.reddit.frontpage/launcher.default` do Android phân giải. Sau khi xác nhận lại mã băm, `am start -W` báo thành công. Tính từ khi lệnh trả về, tiến trình chính còn chạy và Reddit ở tiền cảnh tại 3, 7, 15 và 65 giây. Không có bản ghi thoát của gói sau mẫu cuối. Xác minh lại đủ bốn mã băm, gỡ bộ thử, xác nhận gói vắng mặt và tắt AVD.
+
+**MANUAL_TEST_REQUIRED** để kiểm tra thực tế giao diện, cây bình luận, thiết lập có sẵn và độ tương phản. Không đăng nhập, thu ảnh, lưu nội dung màn hình hoặc dùng thiết bị cá nhân. Phép đo tiến trình không chứng minh ứng dụng đã tải xong nội dung hay bản vá sẽ hoạt động.
