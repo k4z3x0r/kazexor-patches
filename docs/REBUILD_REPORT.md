@@ -17,7 +17,7 @@ Mục này ghi trạng thái ứng viên và GitHub đã xác minh tại commit 
 | Chẩn đoán callsite Zalo | BLOCKED · cần APK stock xác minh | Đã cài AOSP API 35 riêng, root được; Frida 17.32.1 chạy và liệt kê tiến trình. Chưa cài ứng dụng do không có bộ split stock đã xác minh. AVD đã tắt; xem [biên bản 24](../engineering/24-zalo-aosp-frida-readiness.md) |
 | Thẻ và bản phát hành | Giữ nguyên; chưa có v2.0.0 | `main`=`a476c2e`, `dev`=`44bcdff`; stable mới nhất `v1.159.0`, prerelease được công bố sau đó `v1.159.0-dev.2` |
 | Metadata tải bản phát hành | Giữ nguyên chủ ý | `patches-bundle.json` tiếp tục trỏ bản phát hành có thật gần nhất `v1.159.0-dev.2`; không tự tạo URL cho `2.0.0-dev.1` chưa công bố. Danh mục ứng viên vẫn ghi riêng ở `patches-list.json` |
-| Đính chính lịch sử | PASS · trong PR nháp | Đợt đầu cập nhật 373/373 mô tả; đợt tiếp theo thêm thông báo SIL/nguồn gốc cho 322/373 trong nhánh ứng viên. Chưa sửa thẻ hay tài sản; xem [checkpoint 20](../engineering/20-historical-notice-migration-applied.md) |
+| Đính chính lịch sử | PASS · đã áp dụng và đối chiếu trực tiếp | API hiện trả 373 bản phát hành/373 thẻ riêng biệt; 322/322 mô tả trong sổ di trú trùng SHA-256 sau sửa, không thiếu bản ghi hay lệch nội dung. Có 289 mô tả SIL. Không sửa thẻ hoặc tệp tải; xem [checkpoint 20](../engineering/20-historical-notice-migration-applied.md) |
 | Issue Zalo #343 | OPEN | PR #342 và #344 đã gộp ba sửa chữa được maintainer nêu; hai nút mắt và tương phản icon vẫn cần reporter retest |
 | Issue Locket #348 | OPEN · chưa tái hiện | Báo cáo Android 16/API 36 ghi 28/48 patch, `hookHits=29`, không có lỗi diagnostics; thiếu bước tái hiện và tên tính năng lỗi |
 
