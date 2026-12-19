@@ -140,3 +140,7 @@ Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu c
 ## Zalo trên API 35 khi không có mạng mặc định
 
 [Đo bốn bộ cài](51-zalo-offline.md) ghi nhận bản gốc ở tiền cảnh cả ba mốc. Cả ba bộ ký thử có EXIT_SELF 0 kể cả khi không gộp và không vá. Giữ **BLOCKED** cho khởi động và chia sẻ.
+
+## Phạm vi lớp giao diện trong các gói lịch sử
+
+[Quét khai báo DEX](52-glass-classes.md) xác nhận 374/374 gói có lớp LiquidGlassView trong phần mở rộng Zalo. Nhóm cần rà MIT gồm 248 bản, 94 băm MPE. Giữ nguyên phạm vi chờ duyệt. Chưa đăng các đính chính.
