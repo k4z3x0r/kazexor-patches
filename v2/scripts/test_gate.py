@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from validate_stock import check_scope
+from check_docs import resolve
 from measure_locket import network_totals
 from compare_apks import resource_names
 from pathlib import Path
@@ -90,6 +91,31 @@ class GateTest(unittest.TestCase):
         path.write_bytes(path.read_bytes().replace(b"26.12.02", b"26.12.99"))
         with self.assertRaisesRegex(ValueError, "Catalog documentation"):
             audit(self.root)
+
+    def test_external_redirect(self):
+        pages = {"https://services.gradle.org/file": (301, "https://downloads.gradle.org/file"),
+                 "https://downloads.gradle.org/file": (200, None)}
+        self.assertEqual(resolve("https://services.gradle.org/file", pages.__getitem__),
+                         "https://downloads.gradle.org/file")
+
+    def test_external_not_found(self):
+        with self.assertRaisesRegex(ValueError, "HTTP 404"):
+            resolve("https://github.com/unknown", lambda url: (404, None))
+
+    def test_external_boundary(self):
+        for location in ("http://github.com/", "https://github.com@localhost/", "//127.0.0.1/",
+                         "https://github.com.evil.invalid/", "https://github.com:8443/"):
+            called = []
+            def redirect(url):
+                called.append(url)
+                return 302, location
+            with self.subTest(location=location), self.assertRaisesRegex(ValueError, "Unreviewed"):
+                resolve("https://github.com/", redirect)
+            self.assertEqual(called, ["https://github.com/"])
+
+    def test_external_cycle(self):
+        with self.assertRaisesRegex(ValueError, "Redirect cycle"):
+            resolve("https://github.com/page", lambda url: (302, "/page"))
 
     def test_local_link_destination(self):
         path = self.root / "SUPPORT.md"

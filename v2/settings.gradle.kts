@@ -4,7 +4,12 @@ rootProject.name = "kazexor-patches"
 
 pluginManagement {
     repositories {
-        gradlePluginPortal()
+        gradlePluginPortal {
+            content {
+                excludeGroupByRegex("com\\.android(\\..*)?")
+                excludeGroupByRegex("androidx\\..*")
+            }
+        }
         google()
     }
 }

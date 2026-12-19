@@ -12,7 +12,7 @@ Bản thử 2.0.0-dev.1 là kết quả dựng cục bộ có đối chứng tr�
 
 ## Trình tự bắt buộc
 
-1. Giải quyết lỗi khởi động Zalo bằng môi trường được hỗ trợ. Nếu không có bản chạy được, loại khỏi danh mục phân phối, cập nhật phạm vi được duyệt và thử lại toàn bộ gói mới. Xác minh ảnh Locket bằng tài khoản thử và máy riêng. Không hạ tiêu chí để công bố gói hiện tại.
+1. Giữ cả Zalo và Locket trong phạm vi nghiệm thu. Giải quyết lỗi khởi động Zalo bằng môi trường được hỗ trợ và kiểm tra đường chia sẻ. Xác minh ảnh Locket bằng tài khoản thử và máy riêng. Giữ chặn phát hành khi một trong hai ứng dụng chưa đạt.
 2. Duyệt nguồn, điều kiện phân phối và tất cả thông báo. Kiểm tra lại SHA-256 của chính tệp sẽ ký. Xác minh từng thay đổi trong cây thay thế, gồm tệp ẩn, mẫu báo lỗi, thẻ nguồn, tài liệu, quy trình và đường dẫn sinh danh mục. Chạy kiểm tra trên một bản sao đầy đủ. Cây tích hợp cục bộ đang dùng chế độ lấy một phần tệp, vì vậy danh sách thư mục trên đĩa không phản ánh toàn bộ các tệp Git.
 3. Mở yêu cầu hợp nhất từ rebuild/v2 vào dev sau khi đạt các điều kiện trên. Soát cài đặt bảo vệ cùng chủ kho. Giữ bước nghiệm thu độc lập và duyệt mọi tác vụ từ xa không thể hoàn tác. Dùng quy trình phát hành đã xét duyệt, kiểm tra chính xác đầu nhánh, thẻ, chữ ký, chứng thực, mã băm, liên kết tải, nội dung MPP và danh mục sau phát hành.
 4. Theo dõi bản dev 24–48 giờ. Chỉ xét yêu cầu hợp nhất dev vào main khi có bằng chứng và chủ kho đồng ý. Kiểm tra lại đầu nhánh ngay trước hợp nhất, không gộp mất lịch sử. Sau công bố, tải tệp phát hành để xác nhận mã băm và đối chiếu chứng thực, chạy thử lại phiên bản thật.

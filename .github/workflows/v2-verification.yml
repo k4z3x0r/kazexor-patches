@@ -80,8 +80,20 @@ jobs:
       - name: Verify Gradle wrapper
         run: echo '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
       - name: Build, test, check API 26 and generate catalog
+        shell: bash
         run: |
-          ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList --dependency-verification strict --no-build-cache --no-daemon
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList \
+              --dependency-verification strict --no-build-cache --no-daemon --max-workers=4 \
+              2>&1 | tee "$RUNNER_TEMP/gradle-$attempt.log"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]] || ! grep -Fq 'Received status code 429 from server' "$RUNNER_TEMP/gradle-$attempt.log"; then
+              exit 1
+            fi
+            sleep "$((30 * attempt))"
+          done
           git diff --exit-code -- patches-list.json
           python scripts/check_docs.py
           python scripts/provenance_attribution_gate.py --strict
@@ -96,8 +108,21 @@ jobs:
           ./gradlew clean buildAndroid :patches:generatePatchesList --no-build-cache --rerun-tasks --dependency-verification strict --no-daemon
           sha256sum -c "$RUNNER_TEMP/mpp.sha256"
           git diff --exit-code -- patches-list.json
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: v2
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify local documents and public HTTPS destinations
+        run: python scripts/check_docs.py --online
   acceptance:
-    needs: [candidate, history, preparation]
+    needs: [candidate, history, preparation, links]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

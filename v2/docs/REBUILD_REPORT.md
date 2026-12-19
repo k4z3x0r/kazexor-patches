@@ -14,8 +14,9 @@
 | Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 5 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
 | Thư viện khi dựng | PASS | [Đối chiếu 398 tệp](DEPENDENCIES.md), 164 khai báo giấy phép và 89 thông báo nhúng. Phạm vi [rà soát giấy phép](LICENSE_COMPLIANCE.md) còn giới hạn |
 | Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
-| Dựng gói trước trên Linux | PASS | [Hai lần dựng gói trước trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599372565) khớp SHA-256 trên Windows khi cố định UTC |
-| Nghiệm thu gói trước | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599925511) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
+| Dựng trên Linux | PASS | [Hai lần dựng](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50433587251/job/155613356230) sau sửa Zalo khớp SHA-256 trên Windows. Lượt đầu gặp HTTP 429, lần chạy lại đạt |
+| Bước chuẩn bị | PASS | [Chạy hàm prepare trên kho tạm](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50433587251/job/155613358249), không ký hoặc công bố |
+| Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50433587251/job/155613849411) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập. Đã giải quyết thay đổi bảng tài nguyên |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | DEX trong MPP | PASS | [Android dexdump](../scripts/verify_dex.py) kiểm tra tổng kiểm, 14 lớp, hai đường gọi sửa XML và từ chối bản thử bị đổi một byte |
@@ -42,4 +43,4 @@ Hai lỗi từng phát hiện khi dựng gồm thiếu minSdk dù CLI trả 0 v�
 
 [CI dev tại thời điểm chụp](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50411724279) thất bại do tài liệu danh mục cũ và thiếu báo cáo npm sau khi tác vụ dừng. Không dùng kết quả dựng của dev làm bằng chứng cho v2. [Theo dõi CI thử nghiệm](https://github.com/k4z3x0r/kazexor-patches/actions/workflows/v2-verification.yml). Kiểm tra phát hành cục bộ bằng `python scripts/provenance_attribution_gate.py --strict --release` phải từ chối khi chưa nghiệm thu. Không tự sinh URL tải hoặc patches-bundle.json cho phiên bản chưa xuất bản.
 
-Chưa chuyển cây gốc, chưa mở yêu cầu hợp nhất triển khai, chưa sửa cơ chế ký hay bảo vệ nhánh. Khi đủ điều kiện, cần soát diff thay thế, quy trình phát hành, xác minh dev và quan sát trước khi duyệt main. Có thể đảo từng commit qua yêu cầu hợp nhất mới. Không di chuyển thẻ hoặc ép đẩy nhánh. Xem [lộ trình](../ROADMAP.md).
+[Kiểm tra đích HTTPS và phụ thuộc](../engineering/10-ci-links.md) chạy riêng với kiểm tra tài liệu ngoại tuyến. Chưa chuyển cây gốc, chưa mở yêu cầu hợp nhất triển khai, chưa sửa cơ chế ký hay bảo vệ nhánh. Khi đủ điều kiện, cần soát diff thay thế, quy trình phát hành, xác minh dev và quan sát trước khi duyệt main. Có thể đảo từng commit qua yêu cầu hợp nhất mới. Không di chuyển thẻ hoặc ép đẩy nhánh. Xem [lộ trình](../ROADMAP.md).

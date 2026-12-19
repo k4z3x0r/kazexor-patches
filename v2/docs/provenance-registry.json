@@ -316,7 +316,7 @@
     },
     {
       "path": "scripts/check_docs.py",
-      "sha256": "907db71f8397baf0824e8dd38151351d488d29fcb0c2e8200e5c9b41e58212e7",
+      "sha256": "aac3223a45ddb5f864bfcc9571aa5a881ecc68bad9d64a5b393e8750d2182b74",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -466,7 +466,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "6eb7f655d79e033d7c8027fdffc1dc0f68dea05c55782e6f824b9eb33f92acb6",
+      "sha256": "347e76798626c110f68e9a3bf7f97cae6627687b553a241ce0f6ebb45816f2ad",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -541,7 +541,7 @@
     },
     {
       "path": "settings.gradle.kts",
-      "sha256": "8a90b542ec2b2c3de8add38849a061cbfd5d47657b358dec2a5344bd62292228",
+      "sha256": "701e702a5c775f0ae4aefd9ad3287527efa55481e42fc10e221f1518b2023816",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
