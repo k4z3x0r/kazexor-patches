@@ -426,6 +426,36 @@ def verify_origins(root, records, pins):
             check(item["license"] == "GPL-3.0-only", f"Unexpected source license: {path}")
 
 
+def verify_portfolio(root, catalog, release):
+    tasks = parse(root, "engineering/portfolio/inventory.json")
+    history = [json.loads(line) for line in read(root, "engineering/v2/history/tags.jsonl").splitlines()]
+    specs = [line.split("|") for line in read(root, "engineering/portfolio/README.md").splitlines()
+             if line.startswith("| APP-")]
+    packages = {name for row in history for name in row["catalogPackages"]}
+    check(len(packages) == len(tasks) == len(specs) and {t["package"] for t in tasks} == packages,
+          "Portfolio coverage mismatch")
+    check(all(len({t[key] for t in tasks}) == len(tasks)
+              for key in ("owner", "task", "branch", "worktree")) and
+          len({s[2].strip() for s in specs}) == len(tasks) and
+          all(len(s) == 6 and all(v.strip() for v in s[1:5]) and s[1].split()[0] == t["task"]
+              for s, t in zip(specs, tasks)), "Missing or duplicate portfolio assignment")
+    selected = {pkg["packageName"] for patch in catalog["patches"] for pkg in patch["compatiblePackages"]}
+    check(selected == {t["package"] for t in tasks if t["scope"] == "experimental"},
+          "Catalog includes an excluded or missing application")
+    for task in tasks:
+        name = task["package"]
+        hits = [r for r in history if name in r["catalogPackages"]]
+        published = sorted((r for r in hits if r["release"]), key=lambda r: r["release"]["published"])
+        check(published and (len(hits), len(published), published[0]["tag"], published[-1]["tag"]) ==
+              (task["tags"], task["publishedCatalogs"], task["firstPublishedTag"], task["lastPublishedTag"]),
+              f"Incorrect historical coverage: {name}")
+        if name not in selected:
+            check(task["scope"] == "excluded" and task["status"] == "BLOCKED",
+                  f"Invalid exclusion: {name}")
+        elif release:
+            check(task["status"] == "PASS", f"Application review pending: {name}")
+
+
 DEVICE_CASES = {
     "locket": {"authentication", "navigation", "camera", "photoSync", "widgetResize",
                "widgetRefresh", "notifications", "stability", "rollback"},
@@ -611,12 +641,15 @@ def audit(root=ROOT, release=False, verbose=False):
     check(actual == validation["bundle"], f"Untested binary: {actual} expected {validation['bundle']}")
     if verbose:
         print(f"Validated MPP SHA-256: {actual}")
-    if release:
+    if not release:
+        verify_portfolio(root, catalog, release=False)
+    else:
         check(not blocked, "Runtime blocked: " + ", ".join(blocked))
         for step in ("battery", "network", "longRunAnr"):
             check(runtime[step] == "PASS", f"Missing runtime measurement: {step}")
         check(runtime["release"] == runtime["device"] == "PASS", "Device acceptance unavailable")
         verify_device_record(root, reg["pinned"], runtime, validation)
+        verify_portfolio(root, catalog, release=True)
         check(all(item["origin"] != "UNVERIFIED" for item in records.values()), "Origin review pending")
         check(all(item["verification"] == "PASS" for item in records.values()), "Verification pending")
     check_docs.verify(root, check_docs.markdown_paths(root))

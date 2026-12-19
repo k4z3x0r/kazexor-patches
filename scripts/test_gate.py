@@ -54,6 +54,21 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Restricted legacy language data"):
             audit(self.root)
 
+    def test_portfolio_missing_task(self):
+        self.change("engineering/portfolio/inventory.json", lambda rows: rows.pop())
+        with self.assertRaisesRegex(ValueError, "Portfolio coverage"):
+            audit(self.root)
+
+    def test_portfolio_cannot_restore_retired_app(self):
+        self.change("engineering/portfolio/inventory.json", lambda rows: rows[0].update(scope="experimental"))
+        with self.assertRaisesRegex(ValueError, "Catalog includes"):
+            audit(self.root)
+
+    def test_portfolio_false_release_count(self):
+        self.change("engineering/portfolio/inventory.json", lambda rows: rows[0].update(publishedCatalogs=0))
+        with self.assertRaisesRegex(ValueError, "Incorrect historical"):
+            audit(self.root)
+
     def test_unregistered_executables(self):
         for ext in ("js", "ts", "ps1", "sh", "dex", "aar", "cmd", "JS"):
             file = self.root / f"extra.{ext}"

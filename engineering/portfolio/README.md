@@ -122,3 +122,9 @@ for t in tasks:
     assert (releases[0]["tag"], releases[-1]["tag"]) == (t["firstPublishedTag"], t["lastPublishedTag"])
 print("PASS", len(tasks), len(history))
 ```
+
+## Kiểm kê đầu vào tại máy phát triển
+
+Ngày 19/12/2026 UTC đã kiểm tra [62 phần APK của 18 gói](local-inputs.json) bằng Android Build Tools 36.0.0. Chỉ đọc các APK nằm trực tiếp trong thư mục có base.apk. Không đưa APK đã vá ở thư mục con, tệp lưu trữ hay gói dịch vụ ngoài danh mục vào phép đếm. Với mỗi tệp, tính SHA-256, dùng `aapt2 dump badging` lấy tên gói và mã phiên bản, chạy `apksigner verify --print-certs` và lấy mọi SHA-256 chứng thư kể cả các dòng riêng theo khoảng SDK. Từng bộ cùng tên gói, mã phiên bản và tập chứng thư. Chữ ký từng phần hợp lệ chưa chứng minh nguồn tải, quyền phân phối, bộ tách đầy đủ hoặc khả năng khởi chạy.
+
+Hai bộ khớp danh sách chứng thư và từng phần đã ghim. Mười sáu bộ khác còn thiếu xác nhận nguồn phát hành riêng, 40 gói không có trong tập đầu vào này. Giữ tất cả 56 ngoài danh mục thử. Không thay đổi cấu hình tương thích dựa vào hồ sơ này.

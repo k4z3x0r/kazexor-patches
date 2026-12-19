@@ -1,0 +1,287 @@
+[
+  {
+    "task": "APP-06",
+    "package": "com.booking",
+    "versionName": "71.8.1",
+    "versionCode": 32257,
+    "verifiedSignerDigests": [
+      "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+    ],
+    "parts": {
+      "base.apk": "dedad017d76f47c8087e615c0dfa755640e9a3d2ef887cb1b5f5b0781f463203",
+      "split_config.arm64_v8a.apk": "6d267c454313cee7117048c79b85edea6a5a6bf0ef30900dcea95b1f21122ffc",
+      "split_config.xxhdpi.apk": "144ed6bf4ce3dbd0e98623ef37668fa9b9d238098061e4d936015609c6b215d6"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-12",
+    "package": "com.cloudflare.onedotonedotonedotone",
+    "versionName": "6.38.12",
+    "versionCode": 5722,
+    "verifiedSignerDigests": [
+      "273a3a5e09dc720d3b3945162e724d9a69b21fc542bed7457f115966b145e8bc"
+    ],
+    "parts": {
+      "base.apk": "605a432c2bfb0d351920bd007ee4d97b4f72c386ddc0a4890dc6834ab87c3f92",
+      "split_config.arm64_v8a.apk": "881818b52c32a3bc90001055133e4416b1a87fcf50702a41d6e05a2be73ea15a",
+      "split_config.vi.apk": "91f078237b3eed96ff5c96795c332010bd4875b047a2a9a8cc0b1c486dba8d50",
+      "split_config.xxhdpi.apk": "362511a773db471e6a001f55fca61343018c8d625610b09ab2e8620b3ae0a67d"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-14",
+    "package": "com.duolingo",
+    "versionName": "6.109.5",
+    "versionCode": 2520,
+    "verifiedSignerDigests": [
+      "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+    ],
+    "parts": {
+      "base.apk": "ec74bcd8ed7904126dda03c9e8760db5b74302401e169d090a97b8dfc810b08d",
+      "split_config.arm64_v8a.apk": "73505d46d3e671514b351b3808c35849324819b88d709f71b72e0517bbaafb76",
+      "split_config.xxhdpi.apk": "0564b2444d38434b56dc4d62027c37efba465bb10b56f8195f9a2e8861e172b7"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-15",
+    "package": "com.facebook.katana",
+    "versionName": "591.1.0.61.56",
+    "versionCode": 708120029,
+    "verifiedSignerDigests": [
+      "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "parts": {
+      "base.apk": "38f2410c730f82097d0e903750da3c4c8da2a2f5f36795791d797e384e9e83a5",
+      "split_config.xxhdpi.apk": "1fe56c217a45427a22dd687934b9cb0cb50d440b3e9ebeaf29b5392bfd126a05",
+      "split_heliumcore.apk": "adac148951377304c7db3710d458d80e2dca1c75b6d0c5a57ba1b18f4661c667",
+      "split_heliumiab.apk": "4c4324a88638fd76ad04f13078a24ddb4381acfd8b0b6aec42f9a47a0e8905e0",
+      "split_heliumiabexp.apk": "0d9b423c16fa84e91e3c49cadeabf01f9d362177b3e53a010d82c55ba9bdb23c",
+      "split_i18n_vi_VN.apk": "e937fafb86fecf87a1de6453ef92b61ad3c49c2a97797ed3fbc238a0843e7408"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-16",
+    "package": "com.facebook.lite",
+    "versionName": "543.0.0.6.108",
+    "versionCode": 517902009,
+    "verifiedSignerDigests": [
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "parts": {
+      "base.apk": "1a9a02e0250dec0c0ce02b4129fca427e238708e1ddf179a0eb5035d542d887c"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-17",
+    "package": "com.facebook.orca",
+    "versionName": "590.0.0.61.199",
+    "versionCode": 348023597,
+    "verifiedSignerDigests": [
+      "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
+      "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
+    ],
+    "parts": {
+      "base.apk": "332b80b0de078f2cf3b500568a32f72cfccfd027da6b457ca31320debaa7ad1e"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-18",
+    "package": "com.google.android.apps.maps",
+    "versionName": "26.50.01.1037654286",
+    "versionCode": 1068929364,
+    "verifiedSignerDigests": [
+      "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053",
+      "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+    ],
+    "parts": {
+      "base.apk": "f61d515e55a79324ee9aee19359683fc545fe905a6977bbace110405a4ddaf98",
+      "split_config.arm64_v8a.apk": "f8aedddf361d8c3f19bf2b46c63d9e24f970ae7ca2cb90d494ee1dbbf0862495",
+      "split_config.vi.apk": "dffe88c4b0a58f6a4b9579616751ca8904c681439f0288867252a0a9fdb782c4",
+      "split_config.xxhdpi.apk": "01ee48650f7d181048d195bd708684de103497ce99723b5de3f1e6f64ea35b34"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-19",
+    "package": "com.google.android.apps.photos",
+    "versionName": "8.4.0.1038368332",
+    "versionCode": 52841733,
+    "verifiedSignerDigests": [
+      "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+      "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+    ],
+    "parts": {
+      "base.apk": "1771d384d9ec1e61e082dcb67491191aafdc76868331d2fc499cc48a63b1e512",
+      "split_config.arm64_v8a.apk": "d2e3a54cd89d1fab897b255614c2b4074318161bcaafa5dabf590b0ad73a4b0d",
+      "split_config.en.apk": "ad29de364ba7afe948d010e51e66b8787589131de182721ad8f30a75e5adec89",
+      "split_config.vi.apk": "9500fa18c96427efd644f86844e2d4ae3f3b9b8b7e13d4f948fe3f8c08aaa1a8",
+      "split_config.xxhdpi.apk": "15b2cc8175c52c53b5c7ab074f428121ceada87cefacb35ea6f669539d8f246a"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-27",
+    "package": "com.instagram.android",
+    "versionName": "459.1.0.56.68",
+    "versionCode": 386514807,
+    "verifiedSignerDigests": [
+      "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+      "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+    ],
+    "parts": {
+      "base.apk": "79014e53eaa81ff9f51738ae5de28e3d019959baa4a98855f6638137a73cb00b",
+      "split_config.xxhdpi.apk": "bed5bde62e8175b8f861d831eb3a924010e2957d5e1b091b4d948c9db4d69164"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-28",
+    "package": "com.instagram.barcelona",
+    "versionName": "459.0.0.50.69",
+    "versionCode": 512908289,
+    "verifiedSignerDigests": [
+      "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500",
+      "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432"
+    ],
+    "parts": {
+      "base.apk": "d1c09211960cda3289c0e36597488d7ae806893d6651c4e2a37ff3984b260046",
+      "split_config.arm64_v8a.apk": "83c738214ab9f97cf7609ad93bd9c30196b3502ecedfd9a3d0a0f6c380e5f0f5",
+      "split_config.xxhdpi.apk": "308e705c460d133055a1e96c649bc24549bf1694b7a40f6eb47033aa4cfc8e69"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-33",
+    "package": "com.locket.Locket",
+    "versionName": "2.6.0",
+    "versionCode": 684,
+    "verifiedSignerDigests": [
+      "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16"
+    ],
+    "parts": {
+      "base.apk": "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+      "split_config.arm64_v8a.apk": "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+      "split_config.vi.apk": "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e",
+      "split_config.xxhdpi.apk": "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec"
+    },
+    "publisherBaseline": "PASS"
+  },
+  {
+    "task": "APP-34",
+    "package": "com.netflix.mediaclient",
+    "versionName": "9.96.1 build 16 74920",
+    "versionCode": 74920,
+    "verifiedSignerDigests": [
+      "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+      "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+    ],
+    "parts": {
+      "base.apk": "f0511d591cec4b6662aaf171505997027a39c5f4e9204e840b3695b455f1fb56",
+      "split_config.arm64_v8a.apk": "4c4127cbde310ab02f51e1104550eb4b7de8bfd3f1992390240dd0d7839dae7b",
+      "split_config.vi.apk": "6aaf5d698280de4d410984cd32b04ef71795b5f750c03349a880314b264c0f49",
+      "split_config.xxhdpi.apk": "2994b5ac0a09a9722bfb8997b6bcc7c98bd3653e76ee29c0d8f0d8a80bcad51a"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-40",
+    "package": "com.reddit.frontpage",
+    "versionName": "2026.50.0",
+    "versionCode": 2650080,
+    "verifiedSignerDigests": [
+      "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+    ],
+    "parts": {
+      "base.apk": "d604207047ffb72a8ffbc1080c90fd55ddd1ba311380bb54d8731b1e7d935ed4",
+      "split_config.arm64_v8a.apk": "754822a8deb8e588e205eca093ee646f17e1b8129487ebd950d0f14b34a2dcb5",
+      "split_config.vi.apk": "1527ca52c4fbcbb946d0d705fb9195791d5aa226cec7f63ed39aad207f9fee03",
+      "split_config.xxhdpi.apk": "25b9ad51f7616910e7d4e2cdbd0e55af95b609a90e5943285be42f22b99ba539"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-42",
+    "package": "com.soundcloud.android",
+    "versionName": "2026.12.04-release",
+    "versionCode": 384070,
+    "verifiedSignerDigests": [
+      "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2"
+    ],
+    "parts": {
+      "base.apk": "d9796092210f847b8c1a54dd45b4ad395d0d81168cffad485f7d05539419eb4c",
+      "split_config.arm64_v8a.apk": "a11960822c2d7545299bd870b4b8d9f69b172757d9a6172f457f05d5fdb53794"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-43",
+    "package": "com.spotify.music",
+    "versionName": "9.2.8.2987",
+    "versionCode": 149442989,
+    "verifiedSignerDigests": [
+      "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+    ],
+    "parts": {
+      "base.apk": "dd1f38d118910fce573d271f65e7c8d904fc7e5e6b0d914339a72587e21fd116",
+      "split_config.arm64_v8a.apk": "a2111ac94ef17a8d5cc9ed25db6c74ce149141bcffc7050162e5b302e4919a96",
+      "split_config.vi.apk": "a7a74ad576f14a3c12bc4ba63df10200bfce395d6df6049feafc32871d0ef0a6",
+      "split_config.xxhdpi.apk": "824f7095238c9556233a10039554d4a5c6f11cede14d8042ec981f0731211eeb"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-44",
+    "package": "com.tinder",
+    "versionName": "17.47.0",
+    "versionCode": 17470025,
+    "verifiedSignerDigests": [
+      "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+    ],
+    "parts": {
+      "base.apk": "264b4d8503c8f6c3b02859362c888300451f9223f802b022b37e017adb2d5be0",
+      "split_config.arm64_v8a.apk": "bb3d7e8078cf384729c19c371ed3f9a98934e47526adeba3d8d630161f810511",
+      "split_config.vi.apk": "e02f243ca27ca2aaabe63e700a2d4d4c8b9975c439218cf74bc008d50b0ecd77",
+      "split_config.xxhdpi.apk": "02a28b2a9ad55f830ec1b8e2b5acfba1e580a1fbe050cdd9fdd1715ebc5f9803"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-48",
+    "package": "com.waze",
+    "versionName": "5.30.0.0",
+    "versionCode": 1030761,
+    "verifiedSignerDigests": [
+      "03637f6c5d8f604e6fdb79a6ffbfa578de4e318f8da22fc6106665247f8807d7"
+    ],
+    "parts": {
+      "base.apk": "3036155ecbab6c8c2aac938ad1ca50b6328b08a1f729f999c049fc822b7bca44",
+      "split_config.arm64_v8a.apk": "1c462947fba10e8845160ceea830944da5cd59852592df7ad0fa4cdb2f0a9478",
+      "split_config.en.apk": "e9f12082dd3b0e5a065080656a4a6e53272d40438ddceb68593689303e3a5afc",
+      "split_config.vi.apk": "35174e1ca4eb09ad671330a703d79d768cf07a4f1a327fd1dd303cd1fc82965b",
+      "split_config.xxhdpi.apk": "b726daea053b043f1490c31804fe3028ec5e793d6eb1328af438b54fd632b6a6"
+    },
+    "publisherBaseline": "UNVERIFIED"
+  },
+  {
+    "task": "APP-53",
+    "package": "com.zing.zalo",
+    "versionName": "26.12.02",
+    "versionCode": 261202901,
+    "verifiedSignerDigests": [
+      "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df"
+    ],
+    "parts": {
+      "base.apk": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+      "split_config.arm64_v8a.apk": "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+      "split_config.xxhdpi.apk": "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+    },
+    "publisherBaseline": "PASS"
+  }
+]

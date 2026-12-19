@@ -1,29 +1,30 @@
 {
   "schema": "kazexor-release-state-v1",
-  "updated_utc": "2026-12-18T18:16:31Z",
+  "updated_utc": "2026-12-19T15:14:26Z",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "latest_stable_release": {
-    "version": "v1.158.0",
-    "tag": "v1.158.0",
-    "commit_sha": "11cd00e0c042ff4eced289347cd54dadbe16992a",
-    "published_utc": "2026-12-18T00:45:00Z",
-    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.158.0",
-    "asset_name": "patches-1.158.0.mpp",
-    "asset_size_bytes": 39864744,
-    "asset_sha256": "a6dbcdd25d8ea5c89cf06aa9ca2eba84e66f241091f02c93b517420e9d9f23f5",
+    "version": "v1.159.0",
+    "tag": "v1.159.0",
+    "commit_sha": "57aeaf17dec61022dcf3099da92ddb46eab7b31e",
+    "published_utc": "2026-12-18T15:54:36Z",
+    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.159.0",
+    "asset_name": "patches-1.159.0.mpp",
+    "asset_size_bytes": 34513478,
+    "asset_sha256": "ccfdcdca997fc664c22c11bc37744340394a0d35368c1dba0b834db155e5715b",
     "status": "PUBLISHED_STABLE"
   },
   "active_dev_cycle": {
     "branch": "dev",
-    "status": "VALIDATING",
+    "status": "BLOCKED",
     "promotion_policy": "STANDARD_24_48H_DEV_VALIDATION_WINDOW (Observe 24-48h dev validation after dev pre-release publication before promoting automatic dev -> main PR)",
-    "pull_request": "https://github.com/k4z3x0r/kazexor-patches/pull/333"
+    "pull_request": null
   },
   "rollback_procedure": {
     "rule": "Never force-push main or delete immutable stable tags.",
     "steps": [
-      "Run .github/workflows/canary-rollback.yml in rollback mode on a known-good tag. Verify the candidate before promotion.",
-      "2. Or create a git revert commit on dev, pass full CI + 5-APK Morphe CLI validate, and promote via reviewed dev -> main PR."
+      "Stop publication and retain the failing candidate, digest and sanitized evidence. Never move a published tag.",
+      "Open a reviewed revert PR targeting dev. Verify the replacement candidate against its exact APK set, signed controls, runtime records, provenance, CI and CodeQL before publishing a new development tag.",
+      "Observe the verified development release for at least 24 hours. Require the reviewed dev-to-main PR, expected SHA and explicit owner approval before stable publication. Verify the new tag, asset digest and attestation."
     ]
   },
   "latest_dev_release": {
