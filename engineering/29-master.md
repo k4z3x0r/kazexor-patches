@@ -64,3 +64,9 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Thử nghiệm sau 8197792f
 
 [Thử cài song song Locket Lab](36-locket-lab.md) xác nhận khởi động trên máy ảo và điện thoại đã root. Không gỡ hoặc thay thế ứng dụng chính. Biến thể này có mã gói riêng nên không thay thế kết quả nghiệm thu v2. Nhóm 08 đã thực hiện thêm nhiệm vụ APP-06, APP-12 và APP-48 trên ba nhánh và thư mục riêng trong sổ. Xem [giới hạn của từng đề xuất](portfolio/README.md). Cả ba vẫn bị cách ly.
+
+## Đường vào đăng nhập và phạm vi ứng dụng sau 04069570
+
+- 04 và 06 đã xác minh [chín lượt mở biểu mẫu](37-locket-login.md). Giữ mã gói gốc. Tên gói khác tái hiện lỗi trước khi nhập thông tin, kể cả khi còn nguyên bộ lọc đăng nhập. [Hai widget cạnh nhau](38-locket-lab-widget.md) chỉ đạt trong phạm vi thao tác trước đăng nhập. Chưa nghiệm thu tài khoản hoặc máy thường.
+- 08 đã mở riêng ba nhánh và thư mục theo sổ cho [Threads](portfolio/APP-28.md), [SoundCloud](portfolio/APP-42.md) và [Tinder](portfolio/APP-44.md). Không có đủ căn cứ để triển khai. SoundCloud đã có đệm ngang và vạch phân cách. Không thêm khoảng đệm khi chưa có phép đo.
+- Đã đối chiếu lại 56 vấn đề mở qua phân trang trước khi sửa. [PR 347](https://github.com/k4z3x0r/kazexor-patches/pull/347) vẫn ở trạng thái nháp sang dev. Không hợp nhất hoặc phát hành.

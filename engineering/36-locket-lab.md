@@ -15,3 +15,7 @@ Trên Pixel 6 ảo API 35 đã có bộ gốc đối chứng, xác nhận đủ 
 Trước mỗi lần cài, xác nhận bản chính có mặt và chưa có gói thử kể cả dữ liệu còn lại. Cài mới cho người dùng Android hiện hành, không yêu cầu thay thế hoặc tự cấp quyền. Đối chiếu mã băm APK đã cài, kiểm tra đường dẫn bộ chính không đổi. Mở thành phần MAIN/LAUNCHER do hệ thống phân giải. Trên cả hai máy, sau khi am start -W trả về, tiến trình còn chạy và hoạt động tiền cảnh thuộc bản sao ở giây 3, 7, 15 và 65. Không có bản ghi thoát của gói thử ở cuối lượt. Xác nhận lại đường dẫn bộ chính và băm bản sao. Máy ảo đã tắt. Giữ bản sao trên Xiaomi theo yêu cầu.
 
 Không thao tác tài khoản cá nhân. Chưa thử đăng nhập, phím tắt, đổi biểu tượng, widget của bản sao, chụp, đồng bộ ảnh, thông báo hoặc pin. Các dịch vụ phụ thuộc mã gói, liên kết hoặc chứng thư có thể hoạt động khác. Không đưa kết quả này vào cổng phát hành thay cho thử nghiệm bản gốc trên máy riêng.
+
+## Điều tra sau lần mở đầu tiên
+
+[Thử hai widget cạnh nhau](38-locket-lab-widget.md) đạt trên Pixel Launcher trước đăng nhập. [Kiểm tra đường vào biểu mẫu](37-locket-login.md) phát hiện lỗi chặn trên bản đổi mã gói. Không coi lần mở 65 giây là nghiệm thu đăng nhập. Dừng phương án cài bản sao đổi mã gói để sử dụng tài khoản.

@@ -30,3 +30,7 @@ Mốc dd4dd31a đạt [CI nhánh](https://github.com/k4z3x0r/kazexor-patches/act
 Tại 99949ea8, 91 kiểm thử Python đạt, gồm kiểm tra lần lượt hai tình huống của [biên bản Widget](reviews/widget-test.json). Nếu chỉ đổi mã và cập nhật mã băm, biên bản nguồn cũ phải bị từ chối. Giả lập cập nhật cả biên bản trong thư mục tạm, cổng vẫn phải bắt được việc mất lời gọi thay đổi XML. Kiểm tra nguồn nghiêm ngặt đạt. Kiểm tra phát hành từ chối vì các lỗi và phép thử Android còn thiếu. Tám ca Node và hai ca bảo mật npm đạt. Đã thử chuẩn bị gói bằng khóa tạm, không truy cập khóa sản xuất.
 
 [Phép thử đảo thứ tự Zalo](34-zalo-reverse.md) loại trừ khác biệt về thứ tự và cách gọi cài đặt trong lần đo này. Chưa tách riêng tác động của cấu trúc ZIP và chữ ký. [Đợt kiểm tra ba ứng dụng gốc](portfolio/README.md) chỉ bổ sung chứng cứ khảo sát. Không thêm bản vá khi chưa xác nhận nhu cầu và vị trí tác động riêng.
+
+## Bổ sung về Locket sau 04069570
+
+[Đối chứng đăng nhập](37-locket-login.md) xác nhận chỉ việc đổi thuộc tính package trong cặp thử đã đủ tái hiện lỗi trước biểu mẫu. Bản vá dùng tên gói gốc hiển thị ô email. Chưa xác nhận đăng nhập. Bản sao cài cạnh ứng dụng chính chỉ là thử nghiệm và không đủ điều kiện phân phối. [Phép đo widget bản sao](38-locket-lab-widget.md) không thay đổi kết luận này. Lượt chạy lại Morphe trả đúng băm của [hồ sơ kiểm chứng](validation.json). Không thay mã bản vá và danh mục.
