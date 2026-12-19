@@ -58,3 +58,11 @@ Reviewed the current official [Morphe license](https://github.com/MorpheApp/morp
 - The four added paths are `patches/src/main/kotlin/io/kazexor/Sharing.kt`, `Widget.kt`, Morphe's catalog generator, and `patches/src/test/kotlin/io/kazexor/ResourceTest.kt`.
 - The complete diff includes 434 exact-content renames. Their destination extensions are 274 `.md`, 153 `.json`, 5 `.tsv`, and 2 `.yaml`; none is Java, Kotlin, XML, native source, bytecode, or a patch bundle. Thus no tracked implementation source was carried into the history archive as a verbatim rename. This check cannot establish that the new code has no transformed resemblance; provenance stays marked according to its evidence.
 - CodeQL Java/Kotlin initially failed on run `50499063232` because Maven Central returned HTTP 429 while resolving `com.google.guava:guava:33.8.0-jre`. Re-ran only the failed CodeQL Java/Kotlin job; it succeeded on the same commit. No source changes were made to bypass the check.
+
+## Full release inventory recheck — 2026-12-19 14:41 UTC
+
+- Extended the read-only GitHub API comparison from the 322 updated releases to all current releases. Current API has **373** releases; `corrections.jsonl` has 373 rows and `assets.jsonl` has 373 rows.
+- All **373/373** current release IDs match the tag-to-ID correction inventory.
+- All **373/373** current releases have one MPP asset whose name, size and GitHub SHA-256 digest match `history/assets.jsonl`; zero mismatches.
+- This compares current API metadata/digests to the captured inventory. It does not redownload or independently recompute the SHA-256 of every release asset.
+- Current host ADB inventory now shows only `emulator-5554`; neither the primary Xiaomi nor dedicated Locket phone is connected. No device operations were attempted.
