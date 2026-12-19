@@ -47,7 +47,8 @@ REQUIRED_EVIDENCE = {
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
     "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
 }
-CODE = {".kt", ".java", ".kts", ".c", ".cc", ".cpp", ".h", ".hpp", ".rs", ".smali", ".py", ".mjs", ".jar", ".so"}
+CODE = {".kt", ".java", ".kts", ".c", ".cc", ".cpp", ".h", ".hpp", ".rs", ".smali", ".py", ".mjs", ".jar", ".so",
+        ".js", ".cjs", ".ts", ".tsx", ".jsx", ".sh", ".ps1", ".cmd", ".bat", ".dex", ".aar"}
 OMIT = {"build", ".gradle", ".kotlin", ".git", "__pycache__", "node_modules"}
 
 
@@ -425,6 +426,39 @@ def verify_origins(root, records, pins):
             check(item["license"] == "GPL-3.0-only", f"Unexpected source license: {path}")
 
 
+DEVICE_CASES = {
+    "locket": {"authentication", "navigation", "camera", "photoSync", "widgetResize",
+               "widgetRefresh", "notifications", "stability", "rollback"},
+    "zalo": {"stockLaunch", "controlLaunch", "patchedLaunch", "textShare", "imageShare",
+             "videoShare", "ordinaryShare", "rollback"},
+}
+
+
+def verify_device_record(root, pins, runtime, validation):
+    """Chỉ chấp nhận kết quả trên đúng bộ thử và điện thoại không có quyền root."""
+    path = "engineering/device-acceptance.json"
+    check(path in pins and (root / path).is_file() and source_hash(root / path) == pins[path],
+          "Missing or changed device evidence")
+    report = parse(root, path)
+    min_api = max(spec["minSdk"] for spec in parse(root, "docs/compatibility/stock.json").values())
+    check(report.get("bundle") == validation["bundle"] and
+          report.get("testCertificateSHA256") == runtime["testCertificateSHA256"] and
+          report.get("physical") is True and report.get("rooted") is False and
+          report.get("abi") == "arm64-v8a" and type(report.get("api")) is int and
+          report["api"] >= min_api and set(report.get("apps", {})) == set(DEVICE_CASES),
+          "Wrong device or candidate")
+    comparison = parse(root, "engineering/apk-comparison.json")
+    for app, cases in DEVICE_CASES.items():
+        row = report["apps"][app]
+        check(row.get("stock") == validation["apps"][app]["stock"] and
+              row.get("control") == comparison[app]["control"]["signed"] and
+              row.get("patched") == runtime[app]["signed"], f"Device APK mismatch: {app}")
+        check(row.get("checks") == dict.fromkeys(cases, "PASS"), f"Incomplete device checks: {app}")
+        note = f"engineering/reviews/{app}-device.md"
+        check(note in pins and (root / note).is_file() and source_hash(root / note) == pins[note]
+              and row["patched"] in read(root, note), f"Missing device observations: {app}")
+
+
 def audit(root=ROOT, release=False, verbose=False):
     reg = parse(root, "docs/provenance-registry.json")
     catalog = parse(root, "patches-list.json")
@@ -451,7 +485,7 @@ def audit(root=ROOT, release=False, verbose=False):
             data = file.read_bytes().replace(b"\r\n", b"\n")
             check(not data.startswith(b"Id\tPart2b\tPart2t\tPart1\tScope\tLanguage_Type\tRef_Name\tComment")
                   and data.count(b'"iso639_3"') < 7900, f"Restricted legacy language data: {path}")
-    sources = {p for p in files if (Path(p).suffix in CODE and not p.startswith(("engineering/v2/", "engineering/archive/"))) or
+    sources = {p for p in files if (Path(p).suffix.lower() in CODE and not p.startswith(("engineering/v2/", "engineering/archive/"))) or
                p in ("gradlew", "gradlew.bat") or p.startswith("patches/src/main/")}
     records = {item["path"]: item for item in reg["files"]}
     check(len(records) == len(reg["files"]) and sources <= records.keys(), f"Unclassified: {sources - records.keys()}")
@@ -582,6 +616,7 @@ def audit(root=ROOT, release=False, verbose=False):
         for step in ("battery", "network", "longRunAnr"):
             check(runtime[step] == "PASS", f"Missing runtime measurement: {step}")
         check(runtime["release"] == runtime["device"] == "PASS", "Device acceptance unavailable")
+        verify_device_record(root, reg["pinned"], runtime, validation)
         check(all(item["origin"] != "UNVERIFIED" for item in records.values()), "Origin review pending")
         check(all(item["verification"] == "PASS" for item in records.values()), "Verification pending")
     check_docs.verify(root, check_docs.markdown_paths(root))

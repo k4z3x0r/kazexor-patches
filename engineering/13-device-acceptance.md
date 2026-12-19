@@ -24,3 +24,12 @@ Ngày 19/12/2026 UTC. **REAL_DEVICE_TEST_REQUIRED**. Chưa có số đo từ đi
 4. So thời gian mở, PSS, số lần thoát, ANR, pin và chênh lệch bộ đếm mạng theo UID trong các phiên tương ứng cùng thời lượng, điều kiện mạng, màn hình và mức sử dụng. Không suy ra tiêu hao pin thực từ mô hình máy ảo. Bỏ chọn và dựng lại để kiểm tra hoàn tác.
 
 Lưu biên bản mới kèm phiên bản, mã băm, thời điểm, điều kiện và kết quả từng bước. Giữ các phép đo máy ảo trước đây. Không sửa kết quả thất bại cũ thành thành công. Mỗi kết luận mới phải truy được tới lượt thử thực tế và đúng gói.
+
+## Bằng chứng bắt buộc khi phát hành
+
+Chỉ tạo tệp `engineering/device-acceptance.json` sau khi thử. Ghim SHA-256 của tệp và hai biên bản `engineering/reviews/locket-device.md`, `engineering/reviews/zalo-device.md` vào `pinned`. Mỗi biên bản phải nêu ngày giờ, model, bản dựng, trình khởi chạy, điều kiện thử, SHA-256 của APK đã vá, kết quả từng bước và giới hạn. Không đưa số sê-ri, nội dung tài khoản, ảnh hay nhật ký gốc vào kho.
+
+- Trường `bundle`, `testCertificateSHA256` phải khớp hồ sơ xác minh và chứng thư thử. Ghi `physical`, `rooted` dạng boolean, `api` dạng số nguyên và `abi` theo thiết bị. Chỉ chấp nhận máy thật ARM64 không root đáp ứng mức API tối thiểu của cả hai ứng dụng.
+- Trong `apps`, mỗi mục `locket` và `zalo` ghi băm `stock` (base gốc), `control` (đối chứng đã ký), `patched` (bản vá đã ký) cùng bảng `checks`. Tên phép thử lấy từ `DEVICE_CASES` trong [cổng phát hành](../scripts/provenance_attribution_gate.py). Thiếu bước hoặc có trạng thái khác PASS đều chặn phát hành.
+- Với Locket, thử thêm điều hướng qua lại, cấp và từ chối quyền camera, chụp mẫu, đồng bộ giữa hai tài khoản thử được phép, nhận thông báo khi chạy nền và khi tắt quyền. Không dùng tài khoản hay ảnh cá nhân. Đối chiếu ảnh mới sau khi đổi cỡ và mở lại ứng dụng.
+- Cổng kiểm tra liên kết và độ đầy đủ của hồ sơ. Người duyệt phải đối chiếu các quan sát với lượt chạy thực tế. Không tự tạo chứng từ từ trạng thái tổng hợp.

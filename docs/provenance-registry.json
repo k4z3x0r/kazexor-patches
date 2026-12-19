@@ -490,13 +490,13 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "70e00c46c66d7d6311d6bf924e548d9aa709480c9913a411a67fb109549c25bf",
+      "sha256": "843e1994befe2ea0a229bd56e41682d13b256075b82d5e365a4abe536b00ba80",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -586,13 +586,13 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "e09d912eb767795361fbdc890295ae39981e252fd13ce8c5f648666886abeba4",
+      "sha256": "a451c229d887b6b6e247c1adca0c22e379ae33a1aaf2f70f4f46c122e1af15c2",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung.",
       "dependencies": [
         "Python 3.12+"
       ],

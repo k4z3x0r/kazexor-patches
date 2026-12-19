@@ -12,3 +12,9 @@
 Không sử dụng phản hồi riêng của người bảo trì làm điều kiện công khai. Không nhập bản vá mẫu hoặc mã ứng dụng bên thứ ba vào bản thử.
 
 Xem thêm [ghi nhận 25 tệp kiểm thử Zalo](https://github.com/k4z3x0r/kazexor-patches/blob/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2/04-zalo-tests.md) và [truy vết tệp tách từ mã của Nezumi-2711](https://github.com/k4z3x0r/kazexor-patches/blob/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2/05-cross-check.md).
+
+## Giới hạn xử lý báo cáo cộng đồng
+
+Đối chiếu API cây Git của mẫu Morphe tại `14c57f5ed8013ca20bc8e39b0b5fd558a859331e`. Hai tệp ở [mốc trước](https://github.com/k4z3x0r/kazexor-patches/tree/87826ed54221b2aaeab5b7e88460748cc01d99fb/.github) trùng nguyên bản theo Git blob. Tệp `.github/scripts/issue-triage/triage.js` có mã `11046c14163a095dcb1635d5a66e7fde105fa22a`, quy trình `.github/workflows/issue_triage.yml` có mã `36981b7950b1869013d0b32ba8786d802eeb08c5`. Đã loại cả hai khỏi cây v2 để nội dung báo cáo và bình luận không tự chuyển tới OpenRouter và tránh đóng vấn đề theo phản hồi mô hình. Lịch sử Git và ghi nhận Morphe được giữ nguyên. Chưa thay đổi nhánh mặc định trên GitHub. Quy trình gắn nhãn nội bộ vẫn có mặt.
+
+Ba tài nguyên nguyên bản của cùng mẫu còn trong `.github/assets/` gồm `add-to-morphe.svg`, `blank-app-icon.svg`, `universal-icon.svg`. Chúng không nằm trong MPP.

@@ -9,7 +9,7 @@ from measure_locket import network_totals
 from compare_apks import resource_names
 from observe_zalo_isolated import filtered_crash_diagnostics
 from pathlib import Path
-from provenance_attribution_gate import ROOT, audit, source_hash
+from provenance_attribution_gate import ROOT, audit, source_hash, verify_device_record, DEVICE_CASES
 
 
 class GateTest(unittest.TestCase):
@@ -53,6 +53,60 @@ class GateTest(unittest.TestCase):
             b"Id\tPart2b\tPart2t\tPart1\tScope\tLanguage_Type\tRef_Name\tComment\n" + b"x" * 150000)
         with self.assertRaisesRegex(ValueError, "Restricted legacy language data"):
             audit(self.root)
+
+    def test_unregistered_executables(self):
+        for ext in ("js", "ts", "ps1", "sh", "dex", "aar", "cmd", "JS"):
+            file = self.root / f"extra.{ext}"
+            with self.subTest(ext=ext), self.assertRaisesRegex(ValueError, "Unclassified"):
+                file.touch()
+                audit(self.root)
+            file.unlink()
+
+    def test_device_evidence_bound_to_candidate_and_observations(self):
+        def load(path):
+            return json.loads((self.root / path).read_bytes())
+        runtime = load("engineering/runtime.json")
+        validation = load("engineering/validation.json")
+        comparison = load("engineering/apk-comparison.json")
+        pins = {}
+        report = dict(bundle=validation["bundle"], physical=True, rooted=False, abi="arm64-v8a",
+                      api=35, testCertificateSHA256=runtime["testCertificateSHA256"], apps={})
+        def verify():
+            path = "engineering/device-acceptance.json"
+            (self.root / path).write_text(json.dumps(report))
+            pins[path] = source_hash(self.root / path)
+            verify_device_record(self.root, pins, runtime, validation)
+        with self.assertRaisesRegex(ValueError, "Missing or changed"):
+            verify_device_record(self.root, pins, runtime, validation)
+        for app, cases in DEVICE_CASES.items():
+            signed = runtime[app]["signed"]
+            report["apps"][app] = dict(stock=validation["apps"][app]["stock"], patched=signed,
+                                       control=comparison[app]["control"]["signed"],
+                                       checks=dict.fromkeys(cases, "PASS"))
+            note = f"engineering/reviews/{app}-device.md"
+            (self.root / note).write_text("Synthetic test fixture " + signed)
+            pins[note] = source_hash(self.root / note)
+        verify()
+        for key, wrong in (("rooted", True), ("physical", False), ("bundle", "0" * 64),
+                           ("testCertificateSHA256", "0" * 64), ("api", True), ("api", 31)):
+            previous, report[key] = report[key], wrong
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Wrong device"):
+                verify()
+            report[key] = previous
+        locket = report["apps"]["locket"]
+        for case in ("authentication", "navigation", "camera", "photoSync", "widgetResize",
+                     "widgetRefresh", "notifications", "stability", "rollback"):
+            del locket["checks"][case]
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "Incomplete device"):
+                verify()
+            locket["checks"][case] = "PASS"
+        locket["patched"] = locket["control"]
+        with self.assertRaisesRegex(ValueError, "APK mismatch"):
+            verify()
+        locket["patched"] = runtime["locket"]["signed"]
+        pins.pop("engineering/reviews/zalo-device.md")
+        with self.assertRaisesRegex(ValueError, "Missing device observations"):
+            verify()
 
     def test_unknown_source(self):
         (self.root / "patches/src/main/Surprise.java").write_text("class Surprise {}")
