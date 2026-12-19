@@ -54,3 +54,7 @@ Cả 58 mã gói có đánh giá riêng. [Danh mục](portfolio/README.md) liên
 ## Locket sau b821a9ce
 
 [Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại và xác nhận đăng nhập thành công ở bộ này. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.
+
+## Đối chiếu kết quả sau e7c4190a
+
+Cổng kiểm tra đối chiếu [kết quả đăng nhập trên Xiaomi](43-locket-auth.md) ngay cả khi đã tạo lại danh mục. Kết quả bộ gốc không thay cho kết quả ứng viên. Đã thêm kiểm tra chéo bộ Zalo giữ vị trí dữ liệu giữa Android 14 và 15. Không thay MPP hoặc cài ứng dụng trong đợt kiểm tra này.

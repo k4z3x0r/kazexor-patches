@@ -689,7 +689,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "5bb19d41c43fb8aba1ecb0e5dacff6b6e22124a6647f1755315c76299a757b41",
+      "sha256": "62cbb063af6d756ea64febb23541d88fcf876a81fb87c9e5c9c4079dd6c81028",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -706,8 +706,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/preserved-control.json",
-      "sourceCommit": "572a19de61ce0f5c911633dff604172da52b4f46"
+      "review": "engineering/reviews/phone-auth.json",
+      "sourceCommit": "530a3a9097a4b761d8d351c84a6dbd3645365e10"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "c95c45ec63c2124f88a60d4b3e5d657a1f8841dc654a98a8db99fa404ea75547",
+      "sha256": "faa818495044c1058271829783a1b984ffe49079c6e0e111e9fee13d537dba48",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/preserved-control.json",
-      "sourceCommit": "572a19de61ce0f5c911633dff604172da52b4f46"
+      "review": "engineering/reviews/phone-auth.json",
+      "sourceCommit": "530a3a9097a4b761d8d351c84a6dbd3645365e10"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -1069,6 +1069,7 @@
     "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df",
     "engineering/locket-api35-phone-entry.json": "8e47b3c615b58cbf1e66d64f312ede5d495b169760cbf77c68f2fa3aeadc910b",
     "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e",
-    "engineering/locket-auth-service.json": "f3835c686393b3ebac84bf0825104d2579278dcd884308c2d404346cdb559614"
+    "engineering/locket-auth-service.json": "f3835c686393b3ebac84bf0825104d2579278dcd884308c2d404346cdb559614",
+    "engineering/reviews/phone-auth.json": "728f0d60b582a3f91e55f08dc71e8576720e722c2adf5e764db9644027b0b54d"
   }
 }

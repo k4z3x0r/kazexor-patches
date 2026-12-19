@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator · 19/12/2026 UTC",
+  "reviewedCommit": "530a3a9097a4b761d8d351c84a6dbd3645365e10",
+  "rationale": "Đối chiếu thay đổi từ e7c4190a với biên bản preserved-control. Tái hiện trong bản sao tạm việc đặt cả xác thực và nghiệm thu thành PASS rồi sinh lại danh mục trong khi hồ sơ điện thoại ghi FAIL. Kiểm tra riêng kết quả mở, phản hồi dịch vụ, xác nhận người thử và bốn phần gốc. Đối chiếu APK ký thử ở hai phiên bản Android với bộ gốc và các mốc đo. Chỉ dùng bằng chứng đã lọc của dự án, không dùng triển khai 1.x hay mã ứng dụng.",
+  "files": {
+    "scripts/provenance_attribution_gate.py": "62cbb063af6d756ea64febb23541d88fcf876a81fb87c9e5c9c4079dd6c81028",
+    "scripts/test_gate.py": "faa818495044c1058271829783a1b984ffe49079c6e0e111e9fee13d537dba48"
+  },
+  "commits": {
+    "scripts/provenance_attribution_gate.py": "530a3a9097a4b761d8d351c84a6dbd3645365e10",
+    "scripts/test_gate.py": "530a3a9097a4b761d8d351c84a6dbd3645365e10"
+  }
+}

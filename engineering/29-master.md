@@ -94,3 +94,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Locket sau b821a9ce
 
 [Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại và xác nhận đăng nhập thành công ở bộ này. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.
+
+## Đối chiếu kết quả sau e7c4190a
+
+06 đã tái hiện trên bản sao tạm tại e7c4190a việc sửa kết quả xác thực và nghiệm thu của Locket thành PASS rồi sinh lại danh mục. Kiểm tra thông thường từng chấp nhận cặp tài liệu này dù [biên bản điện thoại](43-locket-auth.md) vẫn ghi thất bại. Không có bản phát hành trong phép thử. Từ 530a3a90, cổng đối chiếu riêng băm APK, môi trường thử và kết quả từng bước. Cổng cũng so [đối chứng Android 15](zalo-api35-preserved.json) với đúng ba phần ký thử ở Android 14. Năm ca thử trọng điểm đạt, gồm kiểm tra thay đổi bảng tài nguyên độc lập.
