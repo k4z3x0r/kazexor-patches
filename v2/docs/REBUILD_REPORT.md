@@ -13,7 +13,8 @@
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |
-| Locket | MANUAL_TEST_REQUIRED | Mở thành công. Android báo ngưỡng 126 × 126 px tại mật độ 2,625 và lưới ban đầu 2 × 2. Chưa thử ảnh, kéo đổi cỡ và mở bằng widget trên máy thật |
+| Locket trên Pixel Launcher | PASS | [Thử đối chứng](../engineering/02-widget-launcher.md) xác nhận kéo 2 × 2 xuống 1 × 1, nhấn mở Locket, giữ kích thước khi quay về và khôi phục 2 × 2. Bản gốc giữ nguyên 2 × 2 |
+| Locket sau đăng nhập | MANUAL_TEST_REQUIRED | Chưa thử đồng bộ và cắt xén ảnh của tài khoản thử. Cần xác minh riêng trên máy thật |
 | Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. Chỉ ký lại các phần gốc cũng tái hiện. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
 | Thiết bị thật | REAL_DEVICE_TEST_REQUIRED | Máy 22081212G, API 35, ARM64, có cả hai gói chính. Không cài đè hoặc dùng tài khoản thật |
 | Pin, mạng, ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Số đo khởi động và bộ nhớ đơn lẻ không phải so sánh hiệu năng |

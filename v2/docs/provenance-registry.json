@@ -291,7 +291,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "bbe26661de66b809ecb378447c0d31ec6c3250e2d08881dc317f9f004578654e",
+      "sha256": "0d03b44cb5eaca6949e3330c07a8ac95f8a213249f2466bfe5057255d373ac14",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -308,7 +308,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "bc92ee78ce793f9e9d9da2eb68d99473d8447efb64cc6a9931515ba50e0f3ae6",
+      "sha256": "3e873cf27012b225c9be91e3c635181f360c897472d11c6b1173c4bff8fbc9b5",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -321,6 +321,26 @@
       "verification": "UNVERIFIED",
       "tests": [
         "scripts/test_gate.py"
+      ]
+    },
+    {
+      "path": "scripts/test_widget_launcher.py",
+      "sha256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Pixel Launcher API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/widget-stock.json",
+        "engineering/widget-patched.json"
       ]
     },
     {
@@ -407,6 +427,8 @@
     "engineering/validation.json": "1fff41e813c637715afb5cf40d0dba337e9351feebd984734b22d12e3ff30a78",
     "engineering/runtime.json": "c514d7bc9da9a4d763fa1c394467ec3553cf21d51aad258070ba419e14a00eb0",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
-    "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441"
+    "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441",
+    "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
+    "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321"
   }
 }

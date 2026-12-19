@@ -18,4 +18,4 @@ python scripts/test_gate.py
 
 Khi có đúng bộ APK gốc, chạy `python scripts/validate_stock.py THU_MUC_APK BUILD_TOOLS MORPHE_CLI_JAR KET_QUA_JSON`. Thư mục đầu vào chứa hai thư mục con `zalo` và `locket`. Xem [dấu vân tay](docs/compatibility/stock.json). Không đưa APK, khóa ký hoặc dữ liệu tài khoản vào Git.
 
-[Hỗ trợ](SUPPORT.md) · [Bảo mật](SECURITY.md) · [Thư viện](docs/DEPENDENCIES.md) · [Giấy phép](LICENSE) · [Thông báo](NOTICE)
+[Kiểm tra widget trên Pixel Launcher](engineering/02-widget-launcher.md) · [Hỗ trợ](SUPPORT.md) · [Bảo mật](SECURITY.md) · [Thư viện](docs/DEPENDENCIES.md) · [Giấy phép](LICENSE) · [Thông báo](NOTICE)

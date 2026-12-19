@@ -3,7 +3,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from provenance_attribution_gate import ROOT, audit
+from provenance_attribution_gate import ROOT, audit, source_hash
 
 
 class GateTest(unittest.TestCase):
@@ -43,7 +43,6 @@ class GateTest(unittest.TestCase):
             audit(self.root)
 
     def test_no_execution_even_with_updated_hash(self):
-        from provenance_attribution_gate import source_hash
         path = "patches/src/main/kotlin/io/kazexor/Widget.kt"
         file = self.root / path
         file.write_text(file.read_text(encoding="utf8").replace("lowerResizeFloor(it.documentElement)", "Unit"),
@@ -54,7 +53,45 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unconnected"):
             audit(self.root)
 
+    def update_evidence(self, path, edit):
+        self.change(path, edit)
+        self.change("docs/provenance-registry.json", lambda reg:
+                    reg["pinned"].update({path: source_hash(self.root / path)}))
+
+    def test_missing_pin(self):
+        self.change("docs/provenance-registry.json", lambda reg: reg["pinned"].pop("NOTICE"))
+        with self.assertRaisesRegex(ValueError, "Missing protected"):
+            audit(self.root)
+
+    def test_reused_stock_snapshot(self):
+        self.update_evidence("engineering/widget-patched.json", lambda row: row.update(both=row["initial"]))
+        with self.assertRaisesRegex(ValueError, "Widget resize"):
+            audit(self.root)
+
+    def test_unrelated_apk(self):
+        self.update_evidence("engineering/widget-stock.json", lambda row: row.update(installed=["0" * 64]))
+        with self.assertRaisesRegex(ValueError, "Wrong widget input"):
+            audit(self.root)
+
+    def test_bundle_does_not_match_validation(self):
+        self.update_evidence("engineering/validation.json", lambda data: data.update(bundle="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Untested binary"):
+            audit(self.root)
+
+    def test_wrong_test_class(self):
+        path = self.root / "patches/build/test-results/test/TEST-io.kazexor.ResourceTest.xml"
+        path.write_bytes(path.read_bytes().replace(b"io.kazexor.ResourceTest", b"io.kazexor.OtherTest"))
+        with self.assertRaisesRegex(ValueError, "Missing test results"):
+            audit(self.root)
+
+    def test_mismatched_reference(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    reg["patches"][0].update(runtime="engineering/absent.json"))
+        with self.assertRaisesRegex(ValueError, "Patch evidence mismatch"):
+            audit(self.root)
+
     def test_release_blocked(self):
+        self.update_evidence("engineering/runtime.json", lambda row: row["zalo"].update(launch="FAIL"))
         with self.assertRaisesRegex(ValueError, "Runtime blocked"):
             audit(self.root, release=True)
 

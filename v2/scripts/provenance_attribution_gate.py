@@ -1,5 +1,6 @@
 """Kiểm tra bằng chứng bản thử. Không chứng nhận tác giả bằng tiêu đề tệp."""
 import argparse
+import collections
 import hashlib
 import json
 import re
@@ -12,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
 ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "UNVERIFIED", "GENERATED"}
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
+REQUIRED_EVIDENCE = {
+    "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
+    "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
+    "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
+}
 CODE = {".kt", ".java", ".kts", ".c", ".cc", ".cpp", ".h", ".hpp", ".rs", ".smali", ".py", ".jar", ".so"}
 OMIT = {"build", ".gradle", ".kotlin", ".git", "__pycache__"}
 
@@ -36,6 +42,36 @@ def parse(root, path):
 def source_hash(path):
     data = path.read_bytes()
     return digest(data if path.suffix == ".jar" else data.replace(b"\r\n", b"\n"))
+
+
+def verify_widget(root, spec, runtime):
+    stock, patched = (parse(root, f"engineering/widget-{mode}.json") for mode in ("stock", "patched"))
+    check(stock["build"] and stock["build"] == patched["build"] and stock["avd"] != patched["avd"],
+          "Widget control requires separate AVDs on the same Android build")
+    for mode, result, installed in (("stock", stock, sorted(spec["parts"].values())),
+                                    ("patched", patched, [runtime["signed"]])):
+        check(result["mode"] == mode and result["status"] == "PASS" and result["installed"] == installed,
+              f"Wrong widget input: {mode}")
+        check(result["initial"] == result["restored"] == [452, 588] and
+              result["tap"] == spec["name"] + "/.MainActivity", f"Widget restoration or launch failed: {mode}")
+    check(stock["horizontal"] == stock["both"] == stock["initial"] and
+          patched["horizontal"] == [205, 588] and patched["both"] == [205, 273],
+          "Widget resize not demonstrated against stock")
+
+
+def verified_tests(root):
+    passed = collections.Counter()
+    for report in (root / "patches/build/test-results/test").glob("TEST-*.xml"):
+        suite = ET.parse(report).getroot()
+        cases = suite.findall("testcase")
+        check(len(cases) == int(suite.get("tests", "-1")) and
+              all(suite.get(k) == "0" for k in ("skipped", "errors", "failures")),
+              "Incomplete or failing Gradle test suite")
+        for case in cases:
+            check(not list(case), "Incomplete Gradle test")
+            if case.get("classname") == "io.kazexor.ResourceTest":
+                passed[case.get("name")] += 1
+    return {name for name, count in passed.items() if count == 1}
 
 
 def audit(root=ROOT, release=False):
@@ -64,6 +100,7 @@ def audit(root=ROOT, release=False):
             check(item["sourceCommit"] in read(root, path) and MODIFIED in read(root, path), f"Attribution: {path}")
         if item["origin"] == "VERBATIM_UPSTREAM":
             check(item["sha256"] == item["upstreamSha256"], f"Upstream mismatch: {path}")
+    check(REQUIRED_EVIDENCE <= reg["pinned"].keys(), "Missing protected evidence")
     for name, sha in reg["pinned"].items():
         check(source_hash(root / name) == sha, f"Protected notice or evidence changed: {name}")
     for path in files:
@@ -83,9 +120,11 @@ def audit(root=ROOT, release=False):
           "Duplicate or missing patch")
     check(set(baseline) == set(validation["apps"]) == {"locket", "zalo"}, "Unexpected applications")
     check({p["name"] for p in reg["patches"]} == set(patches), "Unclassified patch")
-    tests = list((root / "patches/build/test-results/test").glob("TEST-*.xml"))
-    passed = {node.get("name") for xml in tests for node in ET.parse(xml).iter("testcase") if not list(node)}
+    verify_widget(root, baseline["locket"], runtime["locket"])
+    passed = verified_tests(root)
+    check({ref["app"] for ref in reg["patches"]} == set(baseline), "Duplicate application evidence")
     expected_classes = set()
+    blocked = []
     for ref in reg["patches"]:
         app = ref["app"]
         spec = baseline[app]
@@ -99,9 +138,15 @@ def audit(root=ROOT, release=False):
               target["versionCodes"] == {"ARM64_V8A": spec["versionCode"]} and target["isExperimental"],
               f"Compatibility drift: {app}")
         result = validation["apps"][app]
+        check(all(re.fullmatch("[0-9a-f]{64}", value) for value in
+                  [*spec["parts"].values(), spec["signer"], result["unsigned"], runtime[app]["signed"]]),
+              f"Malformed input or output digest: {app}")
+        check(ref["path"] in records and records[ref["path"]]["component"] == ref["component"] and
+              ref["implementation"] == "engineering/validation.json" and ref["runtime"] == "engineering/runtime.json" and
+              ref["tests"] == records[ref["path"]]["tests"][:2], f"Patch evidence mismatch: {app}")
         check(result["stock"] == spec["parts"]["base.apk"] and result["dexUnchanged"] > 0 and
               result["resources"] == result["validate"] == "PASS", f"Missing APK validation: {app}")
-        check(set(ref["tests"]) <= passed and len(ref["tests"]) >= 2, f"Missing test results: {app}")
+        check(set(ref["tests"]) <= passed and len(set(ref["tests"])) >= 2, f"Missing test results: {app}")
         code = read(root, ref["path"])
         check(code.count("= patch(") == 1 and code.count("execute {") == 1 and
               f'document("{ref["resource"]}").use' in code and
@@ -109,8 +154,9 @@ def audit(root=ROOT, release=False):
               f"Unconnected execution path: {app}")
         check(ref["name"] in read(root, "PATCHES.md"), f"Patch documentation missing: {app}")
         expected_classes.add("io.kazexor." + Path(ref["path"]).stem + "Kt")
-        if release:
-            check(runtime[app]["launch"] == runtime[app]["feature"] == "PASS", f"Runtime blocked: {app}")
+        for step in ("install", "launch", "feature"):
+            if runtime[app][step] != "PASS":
+                blocked.append(f"{app}.{step}={runtime[app][step]}")
     bundle = root / f"patches/build/libs/patches-{version}.mpp"
     with zipfile.ZipFile(bundle) as archive:
         check(archive.testzip() is None and len(archive.namelist()) == len(set(archive.namelist())), "Corrupt MPP")
@@ -120,8 +166,11 @@ def audit(root=ROOT, release=False):
         check(archive.read("classes.dex").startswith(b"dex\n"), "Missing Android DEX")
         for name in ("LICENSE", "NOTICE"):
             check(archive.read("META-INF/kazexor/" + name) == (root / name).read_bytes(), f"Missing {name}")
+    check(digest(bundle.read_bytes()) == validation["bundle"], "Untested binary")
     if release:
-        check(digest(bundle.read_bytes()) == validation["bundle"], "Untested binary")
+        check(not blocked, "Runtime blocked: " + ", ".join(blocked))
+        for step in ("battery", "network", "longRunAnr"):
+            check(runtime[step] == "PASS", f"Missing runtime measurement: {step}")
         check(runtime["release"] == runtime["device"] == "PASS", "Device acceptance unavailable")
         check(all(item["origin"] != "UNVERIFIED" for item in records.values()), "Origin review pending")
 
