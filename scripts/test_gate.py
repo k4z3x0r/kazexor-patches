@@ -745,6 +745,12 @@ class GateTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Locket manifest"):
                     verify_locket_identity(apk, expected)
 
+    def test_locket_renamed_pair_requires_distinct_manifests(self):
+        self.update_evidence("engineering/locket-login-entry.json", lambda d:
+                             d["runs"]["lab7"].update(manifest=d["runs"]["lab6"]["manifest"]))
+        with self.assertRaisesRegex(ValueError, "Locket login manifest controls"):
+            audit(self.root)
+
     def test_locket_login_evidence(self):
         for key, value in (("package", "io.kaze.LocketLab"), ("authentication", "PASS"),
                            ("manifest", "0" * 64), ("installedSha256", ["0" * 64])):

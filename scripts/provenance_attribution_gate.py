@@ -488,6 +488,9 @@ def verify_locket_login(root, stock, runtime, validation):
                       row["manifest"] == comparison[name]["manifest"], f"Locket login APK: {name}")
         check(seen.isdisjoint(hashes), "Locket login reused APK")
         seen.update(hashes)
+    check(runs["lab3"]["manifest"] == runs["lab4"]["manifest"] and
+          len({runs[name]["manifest"] for name in ("patched", "lab2", "lab3", "lab5", "lab6", "lab7")}) == 6,
+          "Locket login manifest controls contradict the comparison")
 
 
 def verify_reverse_pair(root, spec, runtime):
