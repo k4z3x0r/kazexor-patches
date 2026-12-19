@@ -51,3 +51,10 @@ Reviewed the current official [Morphe license](https://github.com/MorpheApp/morp
 - [#343 Zalo](https://github.com/k4z3x0r/kazexor-patches/issues/343): maintainer says three fixes were merged via PRs #342/#344; two eye-button/contrast symptoms remain open for reporter retest. They are outside the two static XML transformations in v2.
 - [#350 Messenger](https://github.com/k4z3x0r/kazexor-patches/issues/350) is outside the current Zalo/Locket scope. Its issue header says `1.159.0`, while embedded diagnostic text says `1.154.0`; this inconsistency is not evidence of a v2 defect.
 - No issue comments, closures, or public metadata edits were made. The new report does not justify expanding application scope or making an ungrounded source change.
+
+## Legacy-source cutover diff — 2026-12-19 14:33 UTC
+
+- Compared current candidate to PR base `dev` at `81ef0785e3deccbd193e1d60cc9b2107e59fbc9e` (`origin/dev...HEAD`). The Git diff reports **933 deletions** and **4 additions** under `extensions/`, `shared-ui/`, and `patches/src/`.
+- The four added paths are `patches/src/main/kotlin/io/kazexor/Sharing.kt`, `Widget.kt`, Morphe's catalog generator, and `patches/src/test/kotlin/io/kazexor/ResourceTest.kt`.
+- The complete diff includes 434 exact-content renames. Their destination extensions are 274 `.md`, 153 `.json`, 5 `.tsv`, and 2 `.yaml`; none is Java, Kotlin, XML, native source, bytecode, or a patch bundle. Thus no tracked implementation source was carried into the history archive as a verbatim rename. This check cannot establish that the new code has no transformed resemblance; provenance stays marked according to its evidence.
+- CodeQL Java/Kotlin initially failed on run `50499063232` because Maven Central returned HTTP 429 while resolving `com.google.guava:guava:33.8.0-jre`. Re-ran only the failed CodeQL Java/Kotlin job; it succeeded on the same commit. No source changes were made to bypass the check.
