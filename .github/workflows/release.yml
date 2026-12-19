@@ -83,6 +83,7 @@ jobs:
          (github.ref == 'refs/heads/dev' ||
           (github.ref == 'refs/heads/main' && inputs.approve_stable_release == true)) }}
     permissions:
+      actions: read
       contents: write
       packages: write
       attestations: write
@@ -115,6 +116,65 @@ jobs:
           test "$EXPECTED_HEAD_SHA" = "$GITHUB_SHA"
       - name: Install release tooling
         run: npm ci --ignore-scripts --include=dev
+      - name: Require successful CI and CodeQL jobs on this exact branch and SHA
+        timeout-minutes: 32
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          branch = os.environ["GITHUB_REF_NAME"]
+          if branch not in ("dev", "main") or os.environ["GITHUB_REF"] != "refs/heads/" + branch:
+              raise SystemExit("Release requires a development or stable branch")
+          required = {
+              "ci.yml": {"Historical provenance and release records", "Exercise release preparation safely",
+                         "Build, provenance, tests and reproducibility", "Check active documentation links"},
+              "codeql.yml": {"Analyze (java-kotlin)", "Analyze (actions)", "Analyze (python)"},
+          }
+
+          def api(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"], timeout=45))
+
+          def ready(workflow, names):
+              data = api(f"actions/workflows/{workflow}/runs?branch={branch}&head_sha={sha}&per_page=100")
+              if data["total_count"] != len(data["workflow_runs"]):
+                  raise SystemExit(f"Incomplete workflow result for {workflow}")
+              runs = [r for r in data["workflow_runs"]
+                      if r["event"] in ("push", "workflow_dispatch") and r["head_sha"] == sha
+                      and r["head_branch"] == branch and r["path"] == ".github/workflows/" + workflow
+                      and r["head_repository"]["full_name"] == repo]
+              if not runs:
+                  return False
+              run = max(runs, key=lambda r: r["id"])
+              if run["status"] != "completed":
+                  return False
+              if run["conclusion"] != "success":
+                  raise SystemExit(f"{workflow} run {run['id']} did not pass")
+              jobs = api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
+              if jobs["total_count"] != len(jobs["jobs"]):
+                  raise SystemExit(f"Incomplete job list for {workflow}")
+              for name in names:
+                  matches = [j for j in jobs["jobs"] if j["name"] == name]
+                  if len(matches) != 1 or matches[0]["head_sha"] != sha or matches[0]["run_id"] != run["id"] or (
+                          matches[0]["status"], matches[0]["conclusion"]) != ("completed", "success"):
+                      raise SystemExit(f"Missing or unsuccessful job in {workflow}: {name}")
+              print(f"Verified {workflow} run {run['id']} at {sha}", flush=True)
+              return True
+
+          deadline = time.monotonic() + 1800
+          while True:
+              if api(f"git/ref/heads/{branch}")["object"]["sha"] != sha:
+                  raise SystemExit("Release branch moved")
+              if all(ready(workflow, names) for workflow, names in required.items()):
+                  break
+              if time.monotonic() >= deadline:
+                  raise SystemExit("Missing CI or CodeQL on this SHA. Run both workflows on this branch and retry.")
+              time.sleep(30)
+          PY
       - name: Publish semantic release
         id: release
         run: npm run release
