@@ -78,7 +78,7 @@ Mốc kiểm tra `87826ed54221b2aaeab5b7e88460748cc01d99fb` trên `rebuild/v2`. 
 | APP-54 Deezer | Clarify repeat mode indicators | Phân biệt lặp một bài và lặp danh sách bằng viền và biểu tượng trạng thái hiện có. | Không đổi chế độ ngẫu nhiên. Duyệt đủ ba chế độ lặp và kiểm tra bài tiếp theo bằng nội dung được phép. |
 | APP-55 LINE | Keep sticker previews dismissible | Giữ nút đóng bản xem trước nhãn dán trong giới hạn khay khi màn hình nằm ngang. | Không đổi vùng gửi. Mở, xoay và đóng bản xem trước trong trò chuyện thử, không gửi nhãn dán. |
 | APP-56 Telegram | Read full folder names | Cho nhãn thư mục dài trong hộp chuyển thư mục sử dụng thêm một dòng. | Không thay bộ lọc. Chọn hai thư mục thử tên gần giống, xác nhận đúng thư mục đang hiển thị. |
-| APP-57 Telegram bản tải trực tiếp | Protect update dialog readability | Cho phần ghi chú cập nhật cuộn riêng để giữ cả hai nút quyết định trên màn hình. | Từ chối APK kênh cửa hàng. Kiểm tra hộp cập nhật chính thức ở cỡ chữ lớn và hoãn, không tải hoặc sửa trình cập nhật. |
+| APP-57 Telegram bản tải trực tiếp | Protect update dialog readability | Cho phần ghi chú cập nhật cuộn riêng để giữ các hành động sẵn có trên màn hình. | Từ chối APK kênh cửa hàng. Kiểm tra hộp cập nhật chính thức ở cỡ chữ lớn. Chỉ hoãn khi có lựa chọn này. Giữ nguyên yêu cầu cập nhật bắt buộc, không tải hoặc sửa trình cập nhật. |
 | APP-58 Twitch | Separate chat and stream volume | Tách nút mở trò chuyện khỏi vùng chỉnh âm lượng khi xem ngang. | Không thay luồng âm thanh. Mở và đóng trò chuyện ở hai mức âm lượng, xác nhận không đổi tiếng hoặc gửi tin. |
 
 ## Kiểm tra lại mà không chạy mã cũ

@@ -1,6 +1,6 @@
 # Đối chiếu tài liệu công khai theo mã gói
 
-Kiểm tra ngày 19/12/2026 UTC cho danh mục ở dd4dd31a. Mỗi đường dẫn dẫn đến trang đã tra cứu. Tên hiển thị lấy từ tiêu đề công khai. Các trang giới thiệu chỉ xác nhận phạm vi sản phẩm. Chưa dùng chúng để chứng thực chứng thư APK, phiên bản tương thích, lỗi giao diện hoặc quyền phân phối. APP-22 và APP-57 dùng tài liệu sản phẩm, chưa xác minh riêng mã gói qua các trang này. Với APP-52 chưa đọc được trang theo mã gói.
+Kiểm tra ngày 19/12/2026 UTC cho danh mục ở dd4dd31a. Mỗi đường dẫn dẫn đến trang đã tra cứu. Tên hiển thị lấy từ tiêu đề công khai. Các trang giới thiệu chỉ xác nhận phạm vi sản phẩm. Chưa dùng chúng để chứng thực chứng thư APK, phiên bản tương thích, lỗi giao diện hoặc quyền phân phối. Với [APP-22](APP-22.md), tài liệu của Google xác nhận sản phẩm trên kính Quest nhưng chưa xác nhận mã gói. [APP-52](APP-52.md) ghi nhận trang cửa hàng theo thị trường Tây Ban Nha. [APP-57](APP-57.md) đối chiếu riêng hai mã gói theo kênh của Telegram.
 
 | Tác vụ | Mã gói lịch sử | Nguồn công khai |
 |---|---|---|
@@ -55,10 +55,10 @@ Kiểm tra ngày 19/12/2026 UTC cho danh mục ở dd4dd31a. Mỗi đường d�
 | APP-49 | `com.whatsapp` | [WhatsApp](https://play.google.com/store/apps/details?id=com.whatsapp) |
 | APP-50 | `com.xt.retouchoversea` | [Hypic - Photo Editor & AI Art](https://play.google.com/store/apps/details?id=com.xt.retouchoversea) |
 | APP-51 | `com.zhiliaoapp.musically` | [TikTok - Videos, Shop & LIVE](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically) |
-| APP-52 | `com.zhiliaoapp.musically.go` | [UNVERIFIED](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically.go) |
+| APP-52 | `com.zhiliaoapp.musically.go` | [TikTok Lite - Faster TikTok](https://play.google.com/store/apps/details?gl=ES&id=com.zhiliaoapp.musically.go) |
 | APP-53 | `com.zing.zalo` | [Zalo](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 | APP-54 | `deezer.android.app` | [Deezer: Music & Podcast Player](https://play.google.com/store/apps/details?id=deezer.android.app) |
 | APP-55 | `jp.naver.line.android` | [LINE: Calls & Messages](https://play.google.com/store/apps/details?id=jp.naver.line.android) |
 | APP-56 | `org.telegram.messenger` | [Telegram](https://play.google.com/store/apps/details?id=org.telegram.messenger) |
-| APP-57 | `org.telegram.messenger.web` | [Telegram for Android](https://telegram.org/android) |
+| APP-57 | `org.telegram.messenger.web` | [Telegram Reproducible Builds](https://core.telegram.org/reproducible-builds) |
 | APP-58 | `tv.twitch.android.app` | [Twitch: Live Streaming](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
