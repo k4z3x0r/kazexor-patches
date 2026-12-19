@@ -1,0 +1,52 @@
+{
+  "source": "5edf0e6d25a2e8457d842e2bf30572b9306cdc0c",
+  "startedUtc": "2026-12-19T15:48:41+00:00",
+  "package": "com.spotify.music",
+  "versionCode": 149442989,
+  "versionName": "9.2.8.2987",
+  "parts": {
+    "base.apk": "dd1f38d118910fce573d271f65e7c8d904fc7e5e6b0d914339a72587e21fd116",
+    "split_config.arm64_v8a.apk": "a2111ac94ef17a8d5cc9ed25db6c74ce149141bcffc7050162e5b302e4919a96",
+    "split_config.vi.apk": "a7a74ad576f14a3c12bc4ba63df10200bfce395d6df6049feafc32871d0ef0a6",
+    "split_config.xxhdpi.apk": "824f7095238c9556233a10039554d4a5c6f11cede14d8042ec981f0731211eeb"
+  },
+  "stockSigner": "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd",
+  "device": "Pixel 6 AVD Google Play",
+  "api": 35,
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "abi": "x86_64,arm64-v8a",
+  "cpu": 2,
+  "memoryMiB": 2560,
+  "physical": false,
+  "cameras": false,
+  "accountUsed": false,
+  "variant": "stock",
+  "installation": "PASS",
+  "component": "com.spotify.music/.MainActivity",
+  "priorExits": 0,
+  "samples": [
+    {
+      "seconds": 3.0,
+      "running": true,
+      "foreground": true
+    },
+    {
+      "seconds": 7.0,
+      "running": true,
+      "foreground": true
+    },
+    {
+      "seconds": 15.0,
+      "running": true,
+      "foreground": true
+    },
+    {
+      "seconds": 65.001,
+      "running": true,
+      "foreground": true
+    }
+  ],
+  "launchAccepted": true,
+  "exitCount": 0,
+  "packageAbsentAfterTest": true
+}
