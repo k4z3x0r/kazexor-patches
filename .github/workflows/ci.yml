@@ -122,6 +122,7 @@ jobs:
           python scripts/npm_security_gate.py --out build/npm-audit-report.json
           npm test
       - name: Rebuild and verify identical bundle bytes
+        id: reproducible
         run: |
           set -euo pipefail
           version="$(sed -n 's/^version[[:space:]]*=[[:space:]]*//p' gradle.properties | head -1)"
@@ -131,6 +132,17 @@ jobs:
             --dependency-verification strict --no-daemon --max-workers=4
           sha256sum --check "$RUNNER_TEMP/mpp.sha256"
           git diff --exit-code -- patches-list.json
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Preserve PR candidate MPP for byte-level review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-mpp-${{ github.sha }}
+          path: patches/build/libs/patches-${{ steps.reproducible.outputs.version }}.mpp
+          if-no-files-found: error
+          retention-days: 1
+          archive: false
 
   links:
     name: Check active documentation links
