@@ -1070,6 +1070,9 @@
     "engineering/locket-api35-phone-entry.json": "8e47b3c615b58cbf1e66d64f312ede5d495b169760cbf77c68f2fa3aeadc910b",
     "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e",
     "engineering/locket-auth-service.json": "f3835c686393b3ebac84bf0825104d2579278dcd884308c2d404346cdb559614",
-    "engineering/reviews/phone-auth.json": "728f0d60b582a3f91e55f08dc71e8576720e722c2adf5e764db9644027b0b54d"
+    "engineering/reviews/phone-auth.json": "728f0d60b582a3f91e55f08dc71e8576720e722c2adf5e764db9644027b0b54d",
+    "engineering/44-binary-mit.md": "907ac4dfee7d09a6eff0c1c5834b5e1ad3b252235f0f74d610cb0e9221414ef3",
+    "engineering/binary-mit.tsv": "7e8d2be143290ceaea32dd65c01eb1e29070616abbdd73dce98158aee919a7a7",
+    "engineering/v2/binary_mit.py": "e9ed51b2b00378235f5010f1122185b2ef443e62504bbee81fcfbac1c78c1a45"
   }
 }
