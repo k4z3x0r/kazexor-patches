@@ -240,7 +240,7 @@ class GateTest(unittest.TestCase):
 
     def test_documented_patch_count(self):
         path = self.root / "README.md"
-        path.write_text(path.read_text(encoding="utf8").replace("2 bản vá", "99 bản vá"), encoding="utf8")
+        path.write_text(path.read_text(encoding="utf8").replace("2 báº£n vÃ¡", "99 báº£n vÃ¡"), encoding="utf8")
         with self.assertRaisesRegex(ValueError, "Catalog documentation"):
             audit(self.root)
 
@@ -338,8 +338,14 @@ class GateTest(unittest.TestCase):
         file.write_text(file.read_text(encoding="utf8").replace("lowerResizeFloor(it.documentElement)", "Unit"),
                         encoding="utf8")
         def update(reg):
-            next(f for f in reg["files"] if f["path"] == path)["sha256"] = source_hash(file)
+            item = next(f for f in reg["files"] if f["path"] == path)
+            item["sha256"] = source_hash(file)
         self.change("docs/provenance-registry.json", update)
+        with self.assertRaisesRegex(ValueError, "Origin review mismatch"):
+            audit(self.root)
+        registry = json.loads((self.root / "docs/provenance-registry.json").read_bytes())
+        review = next(f for f in registry["files"] if f["path"] == path)["review"]
+        self.update_evidence(review, lambda evidence: evidence["files"].update({path: source_hash(file)}))
         with self.assertRaisesRegex(ValueError, "Unconnected"):
             audit(self.root)
 
