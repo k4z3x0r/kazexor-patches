@@ -144,3 +144,7 @@ Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu c
 ## Phạm vi lớp giao diện trong các gói lịch sử
 
 [Quét khai báo DEX](52-glass-classes.md) xác nhận 374/374 gói có lớp LiquidGlassView trong phần mở rộng Zalo. Nhóm cần rà MIT gồm 248 bản, 94 băm MPE. Giữ nguyên phạm vi chờ duyệt. Chưa đăng các đính chính.
+
+## Phạm vi 29 dòng trùng
+
+[So cú pháp chín đối tượng Git](53-glass-bodies.md) phân loại 23 dòng khai báo trong tập 29 dòng và xác nhận một thân onLayout trùng tại 248 bản MIT_REVIEW. Đã bổ sung câu giải thích để duyệt, chưa đăng. Phạm vi rà giấy phép không đổi.

@@ -34,6 +34,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Verify archived branches, tags, snapshots and correction records
         run: |
           set -euo pipefail
@@ -52,6 +56,7 @@ jobs:
           python engineering/v2/binary_mit.py
           python engineering/v2/glass_classes.py
           python engineering/v2/test_glass_classes.py
+          python engineering/v2/glass_bodies.py
           python engineering/v2/dev_followup.py
       - name: Recheck historical imports against pinned upstream source
         run: |
