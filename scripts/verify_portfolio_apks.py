@@ -77,6 +77,10 @@ def inspect(row, directory, tools):
 def verify_launch(root, row):
     task = row["task"]
     record = read(root, PORTFOLIO + task + "-stock-api35.json")
+    exit_key = "exitRecords" if task == "APP-40" else "exitCount"
+    require(set(record) & {"exitCount", "exitRecords"} == {exit_key} and
+            all(type(record[k]) is int and record[k] == 0 for k in ("priorExits", exit_key)),
+            f"Stock launch exits: {task}")
     require(all(record[k] == row[k] for k in ("package", "versionCode", "versionName", "parts")) and
             row["verifiedSignerDigests"] == [record["stockSigner"]] and row["publisherBaseline"] == "PASS" and
             record["component"] == row["package"] + "/" + LAUNCHES[task] and
@@ -84,7 +88,8 @@ def verify_launch(root, row):
             record["accountUsed"] is False and record["cameras"] is False and
             record["build"] == read(root, "engineering/widget-stock.json")["build"] and
             record["installation"] == "PASS" and record["launchAccepted"] is True and
-            record["priorExits"] == record.get("exitCount", record.get("exitRecords")) == 0,
+            record["abi"] == "x86_64,arm64-v8a" and record["device"] == "Pixel 6 AVD Google Play" and
+            re.fullmatch("[0-9a-f]{40}", record["source"]),
             f"Stock launch identity or scope: {task}")
     samples = record["samples"]
     require(len(samples) == 4 and all(s["foreground"] is True and s["running"] is True and
@@ -93,11 +98,15 @@ def verify_launch(root, row):
     if task == "APP-40":
         require(record["firstLaunchCommandAccepted"] is False and record["firstLaunchCommandExitCode"] == 1 and
                 record["statusScope"] == "explicitComponentLaunch" and record["installedHashesMatch"] is True and
-                record["absentAfter"] is True, "Reddit first attempt missing")
+                record["absentBefore"] is True and record["absentAfter"] is True and
+                record["status"] == "PASS" and record["emulatorStopped"] is True,
+                "Reddit first attempt missing")
     else:
         require(record["packageAbsentAfterTest"] is True, "Stock package cleanup missing")
     if task == "APP-14":
         require(record["installedHashesMatched"] is True and record["firstLaunchToWelcome"] == "PASS" and
+                record["visibleKnownLabels"] == ["get started", "i already have an account"] and
+                type(record["appNodeCount"]) is int and record["appNodeCount"] >= 2 and record["avdStopped"] is True and
                 record["learningPath"] == record["lessonPrompt"] == "MANUAL_TEST_REQUIRED",
                 "Duolingo welcome screen cannot establish lesson acceptance")
 

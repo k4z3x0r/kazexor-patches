@@ -125,6 +125,24 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duolingo welcome"):
             audit(self.root)
 
+    def test_stock_launch_rejects_conflicting_observations(self):
+        for task, changes, error in (
+            (40, {"exitCount": 0, "exitRecords": 4}, "Stock launch exits"),
+            (40, {"status": "FAIL"}, "Reddit first attempt"),
+            (40, {"absentBefore": False}, "Reddit first attempt"),
+            (14, {"visibleKnownLabels": [], "appNodeCount": 0}, "Duolingo welcome"),
+            (43, {"source": "bogus"}, "Stock launch identity"),
+            (43, {"abi": "wrong"}, "Stock launch identity"),
+            (43, {"exitCount": False}, "Stock launch exits"),
+        ):
+            with self.subTest(task=task, changes=changes):
+                path = f"engineering/portfolio/APP-{task}-stock-api35.json"
+                self.update_evidence(path, lambda data: data.update(changes))
+                with self.assertRaisesRegex(ValueError, error):
+                    audit(self.root)
+                shutil.copyfile(ROOT / path, self.root / path)
+                shutil.copyfile(ROOT / "docs/provenance-registry.json", self.root / "docs/provenance-registry.json")
+
     def test_unregistered_executables(self):
         for ext in ("js", "ts", "ps1", "sh", "dex", "aar", "cmd", "JS"):
             file = self.root / f"extra.{ext}"
