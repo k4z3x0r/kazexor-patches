@@ -120,3 +120,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Bằng chứng đổi khóa ký
 
 [Kiểm tra 25 phần APK](48-signing-lineage.md) xác nhận chuỗi chứng thư cho bảy ứng dụng. Maps, Photos và Netflix có chuỗi nối tới khóa cũ đã công bố. Không thay số bộ khớp trực tiếp hoặc mở thêm bản vá.
+
+## Facebook Lite trước đăng nhập
+
+[APP-16](portfolio/APP-16.md) đã đo 24 lần mở nguội ngoại tuyến và sáu lần có mạng trên Android 15. Dừng đề xuất sửa bố cục trên 543.0.0.6.108 vì nút không bị che. Hộp thoại chỉ hiển thị tiếng Anh trong phép thử. Vẫn cần nghiệm thu riêng cho #240 trên phiên bản được báo cáo.

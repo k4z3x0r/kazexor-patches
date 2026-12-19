@@ -23,3 +23,20 @@
 ## Đối chiếu bổ sung ngày 19/12/2026 UTC
 
 **PASS** cho danh tính ký. [Khai báo của www.facebook.com](https://www.facebook.com/.well-known/assetlinks.json) khớp 1/1 chứng thư quan sát trên 1 phần APK của `com.facebook.lite`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.
+
+## Kiểm tra ngoại tuyến ngày 19/12/2026 UTC
+
+**PASS** cho phép đo vị trí trên bản gốc 543.0.0.6.108. **BLOCKED** cho đề xuất bản vá. Dừng đề xuất trên phiên bản này vì chưa tái hiện được nút bị che. Không mở rộng kết luận sang #240.
+
+Dùng AVD Pixel 5 riêng, Android 15 API 35 Google Play x86_64 có hỗ trợ ARM64, ro.debuggable=0, UID shell 2000. Đối chiếu lại SHA-256 APK với mốc trên trước khi cài. Không đăng nhập. Tắt Wi-Fi và dữ liệu di động, bật chế độ máy bay. Trước mỗi lần mở, xác nhận Android không có mạng mặc định. Dùng am start -S -W, kiểm tra LaunchState COLD, chờ thêm 5 giây rồi đọc cây giao diện của đúng gói. Giữ dữ liệu ứng dụng giữa các lần mở.
+
+| Chiều rộng | Cỡ chữ | Số lần mở nguội | Khoảng cách từ cuối khung mô tả đến đầu nút | Chiều cao nút |
+|---|---|---|---|---|
+| 320 dp | 100% | 6 | 24 dp | 48 dp |
+| 320 dp | 200% | 6 | 24 dp | 63 dp |
+| 360 dp | 100% | 6 | 24 dp | 48 dp |
+| 360 dp | 200% | 6 | 24 dp | 63 dp |
+
+Màn hình cao 640 dp, mật độ 320 dpi. Mỗi hàng gồm ba lượt đặt vi-VN và ba lượt en-US bằng dịch vụ locale của Android. Cả 24 lượt đều hiện “Connect to a network” bằng tiếng Anh và chỉ có một nút “OK”. Khung tiêu đề, mô tả và nút đều nằm trong màn hình và không chồng nhau. Đã kiểm tra hình ảnh ở 320 dp, 200%. Nút có thuộc tính clickable và focusable. Chưa kiểm tra TalkBack, chữ tiếng Việt thực tế hoặc khả năng đọc từng ký tự ở mọi cấu hình.
+
+Ở 360 dp, 100%, en-US, bật lại mạng khi hộp thoại đang mở. Sau 10 giây đã thấy “Log in” và “Create new account” mà chưa cần chạm nút. Tiếp tục ba lượt mở nguội với giới hạn EDGE của trình giả lập (473.600 bit/s mỗi chiều, không thêm độ trễ) và ba lượt bỏ giới hạn. Cả sáu lượt có mạng mặc định, ứng dụng ở tiền cảnh và hiện hai nhãn đăng nhập, tạo tài khoản khi lấy mẫu sau 6 giây. Không đo thông lượng thực, không xóa bộ nhớ đệm, không kiểm tra mạng chậm trên các kích thước khác. Chưa xác nhận số yêu cầu nội bộ. Không có nút thử lại riêng để kiểm tra thao tác lặp.
