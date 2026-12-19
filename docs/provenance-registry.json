@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "ddb73e06f9cf749009049153af5decfa3d61aa2ffe541c94dc841a03937015e6",
+      "sha256": "c7700929cb60359805c6feb728e73e10d44d5593e19aa09b71df144f9efd25f2",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -978,7 +978,7 @@
       ],
       "sourceCommit": "934ac027e41765ef4eae4d3f756c4dafe3d196b4",
       "review": "engineering/reviews/portfolio-checks.json",
-      "sha256": "6c0c3d21584f4f09e323f0f328b08659a41b5d2e6ac0bea8a260f8e06a5c8f88"
+      "sha256": "4d845fce2d3809f95273a185d64a6c7c40541df4bbb265479efe07635799329d"
     }
   ],
   "patches": [
@@ -1058,7 +1058,7 @@
     "engineering/reviews/widget-test.json": "025f16b1482f2a485eb9fd1c8f4c713289ac49465152ba443bb5378e9d718aac",
     "engineering/reviews/locket-login.json": "2122faa091133bed655c4be477ce3de9ba8e3fb42636e803956903857a5ff63c",
     "engineering/locket-login-entry.json": "61a093ef48a367af853ea0b7cb34d014e40a9bb95371032d56c57c419cd249f0",
-    "engineering/reviews/portfolio-checks.json": "5644005e3756cb106b06cead80f791248c942b21ed0a5adc8bb24f212c7e475a",
+    "engineering/reviews/portfolio-checks.json": "f758f45e24210f2de9786db17894ebc94ade71c1731ffb7ed12416dbbb7b7f68",
     "engineering/portfolio/verified-inputs.json": "f3cbe9ad7baeb1b75cba1aa748c4e47fb270d4e5459ebb70d491d01364cdf270",
     "engineering/portfolio/APP-14-stock-api35.json": "fd5a9b1f2a3d6379f46ff55b67258d43b7b0b9b55b056facd16b02d3dc4242b3",
     "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",

@@ -1,16 +1,16 @@
 {
   "decision": "VERIFIED_ORIGINAL",
   "reviewer": "Codex · coordinator · 19/12/2026 UTC",
-  "rationale": "Đối chiếu 0427af88..934ac027. Công cụ mới xuất phát từ lần đo cục bộ bằng apksigner và aapt2 trên 62 phần APK, đối chiếu 18 bộ với sổ và ba biên bản mở ứng dụng. Thay đổi trong hai tệp kiểm thử chung nối tiếp biên bản locket-login.json. Không dùng triển khai 1.x hoặc mã APK để xây dựng công cụ. Không xác nhận quyền phân phối ứng dụng.",
+  "rationale": "Đối chiếu 0427af88..934ac027. Công cụ mới xuất phát từ lần đo cục bộ bằng apksigner và aapt2 trên 62 phần APK, đối chiếu 18 bộ với sổ và ba biên bản mở ứng dụng. Thay đổi trong hai tệp kiểm thử chung nối tiếp biên bản locket-login.json. Không dùng triển khai 1.x hoặc mã APK để xây dựng công cụ. Không xác nhận quyền phân phối ứng dụng. Lượt rà bổ sung 6c2e837c đối chiếu các điều kiện biên bản mâu thuẫn được phát hiện qua thử thay dữ liệu, giữ riêng trường số lần thoát và phạm vi nghiệm thu từng gói.",
   "files": {
     "scripts/provenance_attribution_gate.py": "e59ddae4ec140170f8eaf762f86ea6452e961174ed6aef5063dc491bb527f9c7",
-    "scripts/test_gate.py": "ddb73e06f9cf749009049153af5decfa3d61aa2ffe541c94dc841a03937015e6",
-    "scripts/verify_portfolio_apks.py": "6c0c3d21584f4f09e323f0f328b08659a41b5d2e6ac0bea8a260f8e06a5c8f88"
+    "scripts/test_gate.py": "c7700929cb60359805c6feb728e73e10d44d5593e19aa09b71df144f9efd25f2",
+    "scripts/verify_portfolio_apks.py": "4d845fce2d3809f95273a185d64a6c7c40541df4bbb265479efe07635799329d"
   },
   "commits": {
     "scripts/provenance_attribution_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
     "scripts/test_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
     "scripts/verify_portfolio_apks.py": "934ac027e41765ef4eae4d3f756c4dafe3d196b4"
   },
-  "reviewedCommit": "934ac027e41765ef4eae4d3f756c4dafe3d196b4"
+  "reviewedCommit": "6c2e837c02ea62c31d4f5baceb2db0bab3a3cfc7"
 }
