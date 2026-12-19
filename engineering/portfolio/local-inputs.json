@@ -43,7 +43,15 @@
       "split_config.arm64_v8a.apk": "73505d46d3e671514b351b3808c35849324819b88d709f71b72e0517bbaafb76",
       "split_config.xxhdpi.apk": "0564b2444d38434b56dc4d62027c37efba465bb10b56f8195f9a2e8861e172b7"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "PASS",
+    "publisherEvidence": {
+      "url": "https://www.duolingo.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731"
+      ]
+    }
   },
   {
     "task": "APP-15",
@@ -106,7 +114,15 @@
       "split_config.vi.apk": "dffe88c4b0a58f6a4b9579616751ca8904c681439f0288867252a0a9fdb782c4",
       "split_config.xxhdpi.apk": "01ee48650f7d181048d195bd708684de103497ce99723b5de3f1e6f64ea35b34"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "UNVERIFIED",
+    "publisherEvidence": {
+      "url": "https://maps.google.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83"
+      ]
+    }
   },
   {
     "task": "APP-19",
@@ -124,7 +140,15 @@
       "split_config.vi.apk": "9500fa18c96427efd644f86844e2d4ae3f3b9b8b7e13d4f948fe3f8c08aaa1a8",
       "split_config.xxhdpi.apk": "15b2cc8175c52c53b5c7ab074f428121ceada87cefacb35ea6f669539d8f246a"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "UNVERIFIED",
+    "publisherEvidence": {
+      "url": "https://photos.google.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+      ]
+    }
   },
   {
     "task": "APP-27",
@@ -139,7 +163,15 @@
       "base.apk": "79014e53eaa81ff9f51738ae5de28e3d019959baa4a98855f6638137a73cb00b",
       "split_config.xxhdpi.apk": "bed5bde62e8175b8f861d831eb3a924010e2957d5e1b091b4d948c9db4d69164"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "UNVERIFIED",
+    "publisherEvidence": {
+      "url": "https://www.instagram.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+      ]
+    }
   },
   {
     "task": "APP-28",
@@ -188,7 +220,15 @@
       "split_config.vi.apk": "6aaf5d698280de4d410984cd32b04ef71795b5f750c03349a880314b264c0f49",
       "split_config.xxhdpi.apk": "2994b5ac0a09a9722bfb8997b6bcc7c98bd3653e76ee29c0d8f0d8a80bcad51a"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "UNVERIFIED",
+    "publisherEvidence": {
+      "url": "https://www.netflix.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
+      ]
+    }
   },
   {
     "task": "APP-40",
@@ -204,7 +244,15 @@
       "split_config.vi.apk": "1527ca52c4fbcbb946d0d705fb9195791d5aa226cec7f63ed39aad207f9fee03",
       "split_config.xxhdpi.apk": "25b9ad51f7616910e7d4e2cdbd0e55af95b609a90e5943285be42f22b99ba539"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "PASS",
+    "publisherEvidence": {
+      "url": "https://www.reddit.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+      ]
+    }
   },
   {
     "task": "APP-42",
@@ -234,7 +282,15 @@
       "split_config.vi.apk": "a7a74ad576f14a3c12bc4ba63df10200bfce395d6df6049feafc32871d0ef0a6",
       "split_config.xxhdpi.apk": "824f7095238c9556233a10039554d4a5c6f11cede14d8042ec981f0731211eeb"
     },
-    "publisherBaseline": "UNVERIFIED"
+    "publisherBaseline": "PASS",
+    "publisherEvidence": {
+      "url": "https://open.spotify.com/.well-known/assetlinks.json",
+      "relation": "delegate_permission/common.handle_all_urls",
+      "checkedUtc": "2026-12-19",
+      "matchingDigests": [
+        "6505b181933344f93893d586e399b94616183f04349cb572a9e81a3335e28ffd"
+      ]
+    }
   },
   {
     "task": "APP-44",

@@ -181,35 +181,39 @@
       "path": "device/AndroidManifest.xml",
       "sha256": "49e81493acbdd397a71b46854e4699e425e12c1aacc7ac7c527f27c476a18feb",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "device-test",
       "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
       "dependencies": [
         "Android API 35"
       ],
       "verification": "PASS",
       "tests": [
         "engineering/probe.txt"
-      ]
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
     },
     {
       "path": "device/ResourceProbe.java",
       "sha256": "0f3ac68201bb660294ec4ce1209eecf900fe0e867bda7862fcce7b9c3a30f6f1",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "device-test",
       "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
       "dependencies": [
         "Android API 35"
       ],
       "verification": "PASS",
       "tests": [
         "engineering/probe.txt"
-      ]
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
     },
     {
       "path": "gradle/libs.versions.toml",
@@ -375,7 +379,7 @@
       "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
       "sha256": "19ba0cdfec9cd753229885cff40b9183bc9e0329daa21ef7b66a7c45e1caeaa3",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "resource.zalo",
       "research": [
@@ -383,7 +387,7 @@
         "docs/compatibility/stock.json",
         "engineering/01-requirements.md"
       ],
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
       "dependencies": [
         "Morphe Patcher 2.9.0",
         "W3C DOM"
@@ -396,13 +400,15 @@
         "engineering/validation.json",
         "engineering/runtime.json"
       ],
-      "implementation": "res/xml/sharing_shortcut.xml -> removeConversationTarget"
+      "implementation": "res/xml/sharing_shortcut.xml -> removeConversationTarget",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
     },
     {
       "path": "patches/src/main/kotlin/io/kazexor/Widget.kt",
       "sha256": "490c7990fb282d1dd5cffa762150ccb8c35015195ca47b3c12ef68d818316143",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "resource.locket",
       "research": [
@@ -410,7 +416,7 @@
         "docs/compatibility/stock.json",
         "engineering/01-requirements.md"
       ],
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
       "dependencies": [
         "Morphe Patcher 2.9.0",
         "W3C DOM"
@@ -422,7 +428,9 @@
         "engineering/validation.json",
         "engineering/runtime.json"
       ],
-      "implementation": "res/xml/locket_widget_info.xml -> lowerResizeFloor"
+      "implementation": "res/xml/locket_widget_info.xml -> lowerResizeFloor",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
     },
     {
       "path": "patches/src/main/kotlin/util/PatchListGenerator.kt",
@@ -452,11 +460,11 @@
       "path": "patches/src/test/kotlin/io/kazexor/ResourceTest.kt",
       "sha256": "f282eac051a422635bef6e5165259abf44e5e33081171d936773f499435d56b8",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "unit-test",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản product-origin tại dd4dd31a.",
       "dependencies": [
         "Kotlin Test",
         "JUnit 4.13.2"
@@ -464,16 +472,18 @@
       "verification": "PASS",
       "tests": [
         ":patches:test"
-      ]
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/product-origin.json"
     },
     {
       "path": "scripts/VerifySigned.java",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "release-automation",
       "research": "engineering/v2/BundleSigningTest.java",
-      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py.",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py. Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
       "dependencies": [
         "Morphe Patcher 2.9.0",
         "Java 21",
@@ -483,34 +493,38 @@
       "tests": [
         "python engineering/v2/prepare_test.py"
       ],
-      "sha256": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e"
+      "sha256": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e",
+      "sourceCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "review": "engineering/reviews/tools-origin.json"
     },
     {
       "path": "scripts/check_docs.py",
       "sha256": "1f8f3a0c734c174d828289f84014b1f47012a64100184e96264b3b6d32f7d864",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập; adjusted for root v2 integration and to keep archive audits separate from active product scans; verified active documentation scope while preserving archive records",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án; adjusted for root v2 integration and to keep archive audits separate from active product scans; verified active documentation scope while preserving archive records Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+"
       ],
-      "verification": "NOT_RUN",
+      "verification": "PASS",
       "tests": [
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+      "review": "engineering/reviews/tools-origin.json"
     },
     {
       "path": "scripts/compare_apks.py",
       "sha256": "13727b5ffd57323cb5306bdfbbf889899c980977eb5ef2cd81af2d393a3a477a",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android Build Tools 36.0.0"
@@ -519,34 +533,38 @@
       "tests": [
         "engineering/apk-comparison.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/dependency_evidence.py",
       "sha256": "1016de9f8b4d1eeeef5d07cd3355a864cb30841cee5ada5c1fabc5bd7378e1ce",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+"
       ],
-      "verification": "UNVERIFIED",
+      "verification": "PASS",
       "tests": [
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "7ee89031d31535134793a565a40395eff8d7e19d",
+      "review": "engineering/reviews/tools-origin.json"
     },
     {
       "path": "scripts/isolate_zalo_xml.py",
       "sha256": "c6642c5d55d7e264cd476a2ae0f84ba4dafa10707b2cc40e585e404ff999225c",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android Build Tools 36.0.0"
@@ -555,17 +573,19 @@
       "tests": [
         "engineering/zalo-split.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "0f7a78ec03ea616022623459845bfc37e389d515",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/measure_locket.py",
       "sha256": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -576,7 +596,9 @@
         "engineering/perf-stock.json",
         "engineering/perf-patched.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/npm_security_gate.py",
@@ -601,11 +623,11 @@
       "path": "scripts/observe_zalo.py",
       "sha256": "fe94a6a4407b60501db4fbe26556649a1d7b7d8d73c33911879ab735feec4b11",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -616,17 +638,19 @@
       "tests": [
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "8e8396b448b6ed2ffd0e254f29a5249f3119b531",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/observe_zalo_isolated.py",
       "sha256": "ee54c545345e7a6f96f6bd3590b2b9241e31fd0f846287c0e433700b3bf736db",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc Ghép đúng PID với tiến trình trong từng bản ghi Android và nhận dạng System.exit.",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc Ghép đúng PID với tiến trình trong từng bản ghi Android và nhận dạng System.exit. Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -637,17 +661,19 @@
       "tests": [
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "9c662618001507ae855c49c88f2e6c8ae43a0117",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/paired_locket.py",
       "sha256": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -657,7 +683,9 @@
       "tests": [
         "engineering/paired.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
@@ -738,11 +766,11 @@
       "path": "scripts/soak_locket.py",
       "sha256": "6cebf7972a381ff35e47ca4186de8753be2772b427c9e16ab4db192109b218c5",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -753,7 +781,9 @@
         "engineering/soak-patched.json",
         "scripts/test_gate.py",
         "engineering/soak-long.json"
-      ]
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/test_gate.py",
@@ -796,11 +826,11 @@
       "path": "scripts/test_widget_launcher.py",
       "sha256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -810,16 +840,18 @@
       "tests": [
         "engineering/widget-stock.json",
         "engineering/widget-patched.json"
-      ]
+      ],
+      "sourceCommit": "da413d236735f8645e0aba5d7d60b34b5f2f7158",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/test_zalo_exit.py",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/19-zalo-api35-clean-reproduction.md",
-      "history": "Kiểm thử ghép PID trong từng ApplicationExitInfo, commit 2cbf1b70.",
+      "history": "Kiểm thử ghép PID trong từng ApplicationExitInfo, commit 2cbf1b70. Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -827,17 +859,19 @@
       "tests": [
         "python scripts/test_zalo_exit.py"
       ],
-      "sha256": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724"
+      "sha256": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724",
+      "sourceCommit": "2cbf1b703f21ccd8ee9d51d323c3e99c24087041",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/validate_stock.py",
       "sha256": "875396adad23cfbd734c57e95fc97cfa50031645c010a538ca981c43e525cbf1",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản lab-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android Build Tools 36.0.0",
@@ -846,17 +880,19 @@
       "verification": "PASS",
       "tests": [
         "engineering/validation.json"
-      ]
+      ],
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "review": "engineering/reviews/lab-origin.json"
     },
     {
       "path": "scripts/verify_dex.py",
       "sha256": "4a42ec6c0f2881e3fddbe2b09ba31138cc4ad13d4a63eebb75b0e8a2514aca11",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · triển khai v2, đã đối chiếu nguồn dự án Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
       "dependencies": [
         "Python 3.12+",
         "Android Build Tools 36.0.0"
@@ -865,16 +901,18 @@
       "tests": [
         "scripts/verify_dex.py",
         "engineering/validation.json"
-      ]
+      ],
+      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "review": "engineering/reviews/tools-origin.json"
     },
     {
       "path": "scripts/verify_signed.py",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "release-automation",
       "research": "engineering/v2/BundleSigningTest.java",
-      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py.",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py. Đối chiếu theo biên bản tools-origin tại dd4dd31a.",
       "dependencies": [
         "Morphe Patcher 2.9.0",
         "Java 21",
@@ -884,7 +922,9 @@
       "tests": [
         "python engineering/v2/prepare_test.py"
       ],
-      "sha256": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a"
+      "sha256": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a",
+      "sourceCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "review": "engineering/reviews/tools-origin.json"
     },
     {
       "path": "settings.gradle.kts",
@@ -971,12 +1011,15 @@
     "engineering/zalo-api35-four-arms.json": "c60fe6ba8759f736b48da241c17c83be0abfb0ffe3d4477d14b2eb714e67f1d3",
     "engineering/locket-api35-widget-retest.json": "152fef3191cf539d9c8f901182f80ff0141e2eb3898445c7407b58821ea8141b",
     "engineering/portfolio/inventory.json": "1e7b6dce147d35ceb0605605cd95f1abb51b34e111a870e705772bc1c37fa75d",
-    "engineering/portfolio/local-inputs.json": "5026a7c7d409b64e4a796fca2675b21f417a4cac4e97ad00aee0861b2cba2ae6",
+    "engineering/portfolio/local-inputs.json": "f904f03494ac4017132e81d6dc24307b3c445194cee23de06f5f8d11e8267960",
     "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
     "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
     "package.json": "d0dc5a9ae191d85b69153c182297ad55e1607551f6cef7a57ad0143e021a92f2",
     "package-lock.json": "cee7404c5bbcb51c12b0a0491b6b5dc46bfda903d33141887014b02c3953ba20",
     "engineering/zalo-api35-reverse.json": "9a6a475100adb0b9d4b8ec679958bb8c795d570d3fc485f10d82f980c33ee301",
-    "engineering/portfolio/public-sources.md": "e80107cd01d2150ec5147d9933061ab65d2310c6f1607e1860c7d3c50dfe60e3"
+    "engineering/portfolio/public-sources.md": "e80107cd01d2150ec5147d9933061ab65d2310c6f1607e1860c7d3c50dfe60e3",
+    "engineering/reviews/product-origin.json": "bd46c586298967d5c721be23c83bf26d1a947c1151d8258695326937ecc304b2",
+    "engineering/reviews/lab-origin.json": "2b1267bfdd8952149f717fc4e326d2b421dc3865f008cbc8a2f68af7eb064a1b",
+    "engineering/reviews/tools-origin.json": "0103d6a912d51775788c7f47daa4b45d2879c6bc540cd6226e4880deb7d6744f"
   }
 }
