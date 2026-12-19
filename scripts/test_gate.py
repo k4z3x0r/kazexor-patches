@@ -3,6 +3,7 @@ import shutil
 import tempfile
 import unittest
 import zipfile
+from test_zalo_exit import ZaloExitTest
 from validate_stock import check_scope
 from check_docs import resolve
 from measure_locket import network_totals
@@ -52,6 +53,12 @@ class GateTest(unittest.TestCase):
         (self.root / "docs/new.tsv").write_bytes(
             b"Id\tPart2b\tPart2t\tPart1\tScope\tLanguage_Type\tRef_Name\tComment\n" + b"x" * 150000)
         with self.assertRaisesRegex(ValueError, "Restricted legacy language data"):
+            audit(self.root)
+
+    def test_json_attribution_is_required(self):
+        path = self.root / "docs/UPSTREAM.md"
+        path.write_text(path.read_text(encoding="utf8").replace("# Modified by", "# Removed"), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Attribution: .releaserc"):
             audit(self.root)
 
     def test_portfolio_missing_task(self):

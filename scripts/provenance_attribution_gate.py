@@ -17,7 +17,19 @@ MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
 ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "UNVERIFIED",
            "GENERATED", "VERIFIED_ORIGINAL"}
 TEMPLATE = "14c57f5ed8013ca20bc8e39b0b5fd558a859331e"
+INITIAL_TEMPLATE = "2ec9a267f653095ecc41b9058766f904ad86c51e"
+INITIAL_FILES = {
+    ".editorconfig": "d55845a878a39a411bfad360dd6c5034178c24f7a652a7e6e95883b0139ab8cf",
+    ".github/assets/add-to-morphe.svg": "558852f7336c08151ff9c3e1b44c4c3859048e9b8cde386f4c5730d9e3917d7b",
+    ".github/assets/blank-app-icon.svg": "bbe6d34722758173c0021242b8665363757c0cce828c5fd4fb1fc9a95b868442",
+    ".github/assets/universal-icon.svg": "8c68f48d24c372f5e700b5829aca03f9af13ed79d00d599dbfde9662d8a2bfa5",
+    ".github/dependabot.yml": "c7c4b3baec6bdbe3ce33cb67cde3b951670c3c03c48b07453c5a24b3576795e2",
+    ".github/workflows/open_pull_request.yml": "e54ad80656f1f2460bec4d94ebe95a5efdc50813d02fa2f1dbb9f9588b64269a",
+    ".github/workflows/release.yml": "913e6d7d761e9756201a8fe5e4156303a8887a271ee12278e98ae450918a1a5f",
+    ".releaserc": "a8951c905731079ffa456b522fc50a6061f70599de0d4cba3dfa90ac7d303ed0"
+}
 TEMPLATE_FILES = {
+    **INITIAL_FILES,
     ".github/scripts/generate_patches_readme.py": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2",
     "patches/build.gradle.kts": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878",
     "settings.gradle.kts": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc",
@@ -400,12 +412,18 @@ def verify_origins(root, records, pins):
         if path in TEMPLATE_FILES:
             sha = TEMPLATE_FILES[path]
             kind = "VERBATIM_UPSTREAM" if sha == item["sha256"] else "UPSTREAM_DERIVED"
-            url = f"https://github.com/MorpheApp/morphe-patches-template/blob/{TEMPLATE}/{path}"
-            check(origin == kind and item.get("sourceCommit") == TEMPLATE and
+            revision = INITIAL_TEMPLATE if path in INITIAL_FILES else TEMPLATE
+            url = f"https://github.com/MorpheApp/morphe-patches-template/blob/{revision}/{path}"
+            check(origin == kind and item.get("sourceCommit") == revision and
                   item.get("upstreamSha256") == sha and item["research"] == url, f"Template mismatch: {path}")
             if kind == "UPSTREAM_DERIVED":
-                prefix = "# " if path.endswith(".py") else "// "
-                check(read(root, path).splitlines()[:2] == [prefix + "Source: " + url, prefix + MODIFIED],
+                prefix = "# " if path.endswith((".py", ".yml")) or path == ".releaserc" else "// "
+                notice = prefix + "Source: " + url + "\n" + prefix + MODIFIED + "\n"
+                if path == ".releaserc":
+                    check(notice in read(root, "docs/UPSTREAM.md"), "Attribution: .releaserc")
+                    parse(root, path)
+                else:
+                    check(read(root, path).startswith(notice),
                       f"Attribution: {path}")
         elif path in WRAPPER:
             check(origin == "THIRD_PARTY_DEPENDENCY" and item["license"] == "Apache-2.0" and
@@ -526,7 +544,7 @@ def audit(root=ROOT, release=False, verbose=False):
                                             "tests", "dependencies")),
               f"Incomplete provenance: {path}")
         check(source_hash(root / path) == item["sha256"], f"Review changed source: {path}")
-        if item["origin"] == "UPSTREAM_DERIVED":
+        if item["origin"] == "UPSTREAM_DERIVED" and path != ".releaserc":
             check(item["sourceCommit"] in read(root, path) and MODIFIED in read(root, path), f"Attribution: {path}")
         if item["origin"] == "VERBATIM_UPSTREAM":
             check(item["sha256"] == item["upstreamSha256"], f"Upstream mismatch: {path}")

@@ -1,3 +1,6 @@
+# Source: https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/dependabot.yml
+# Modified by https://github.com/k4z3x0r/kazexor-patches
+# 2026-12-19 · Đối chiếu nguồn cấu hình và lịch sử thay đổi của KazeXor.
 version: 2
 updates:
   - package-ecosystem: github-actions

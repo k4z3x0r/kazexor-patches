@@ -2,6 +2,101 @@
   "version": "2.0.0-dev.1",
   "files": [
     {
+      "path": ".editorconfig",
+      "sha256": "d55845a878a39a411bfad360dd6c5034178c24f7a652a7e6e95883b0139ab8cf",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.editorconfig",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "d55845a878a39a411bfad360dd6c5034178c24f7a652a7e6e95883b0139ab8cf"
+    },
+    {
+      "path": ".github/assets/add-to-morphe.svg",
+      "sha256": "558852f7336c08151ff9c3e1b44c4c3859048e9b8cde386f4c5730d9e3917d7b",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/add-to-morphe.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "558852f7336c08151ff9c3e1b44c4c3859048e9b8cde386f4c5730d9e3917d7b"
+    },
+    {
+      "path": ".github/assets/blank-app-icon.svg",
+      "sha256": "bbe6d34722758173c0021242b8665363757c0cce828c5fd4fb1fc9a95b868442",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/blank-app-icon.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "bbe6d34722758173c0021242b8665363757c0cce828c5fd4fb1fc9a95b868442"
+    },
+    {
+      "path": ".github/assets/universal-icon.svg",
+      "sha256": "8c68f48d24c372f5e700b5829aca03f9af13ed79d00d599dbfde9662d8a2bfa5",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/assets/universal-icon.svg",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · nguyên trạng",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "8c68f48d24c372f5e700b5829aca03f9af13ed79d00d599dbfde9662d8a2bfa5"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "sha256": "d245da419907aa4371d18b3827e869586c198d3b0b5b269f32cede0c67a423f0",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/dependabot.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "c7c4b3baec6bdbe3ce33cb67cde3b951670c3c03c48b07453c5a24b3576795e2"
+    },
+    {
       "path": ".github/scripts/generate_patches_readme.py",
       "sha256": "f31f9ae9597c9ce30dbfb8921309ffc5d0ebd9fb829a8998d4df910dcdb59432",
       "author": "Morphe · modified by KazeXor contributors",
@@ -24,6 +119,63 @@
       ],
       "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
       "upstreamSha256": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2"
+    },
+    {
+      "path": ".github/workflows/open_pull_request.yml",
+      "sha256": "1db7ac5b1d8c775549307ece03aa2932f71a9fa0ce48c341a614203172164b83",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/workflows/open_pull_request.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "e54ad80656f1f2460bec4d94ebe95a5efdc50813d02fa2f1dbb9f9588b64269a"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "20df0b031d84027dbc61d526b4e47cd5c2550fc793677c0f8eb9ca51ef558f1d",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.github/workflows/release.yml",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "913e6d7d761e9756201a8fe5e4156303a8887a271ee12278e98ae450918a1a5f"
+    },
+    {
+      "path": ".releaserc",
+      "sha256": "6a24329e649467793d2492136812f2aa2b37d1f5019abce43b72750935c620b4",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "repository-template",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc",
+      "history": "Đối chiếu cây Git tại 2426574f8aa2cfee277dcc0afa6a5ff82ef64045 · cấu hình đã sửa, xem docs/UPSTREAM.md",
+      "dependencies": [
+        "Morphe repository template"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/provenance_attribution_gate.py --strict"
+      ],
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "a8951c905731079ffa456b522fc50a6061f70599de0d4cba3dfa90ac7d303ed0"
     },
     {
       "path": "device/AndroidManifest.xml",
@@ -449,13 +601,13 @@
     },
     {
       "path": "scripts/observe_zalo_isolated.py",
-      "sha256": "2f9e796e0057c1f68078f587df60d999a48340c49540860836e06a296d11e353",
+      "sha256": "ee54c545345e7a6f96f6bd3590b2b9241e31fd0f846287c0e433700b3bf736db",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc Ghép đúng PID với tiến trình trong từng bản ghi Android và nhận dạng System.exit.",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -490,7 +642,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "d55c54290499440dbbb29c51d163cffc215df672cd5688050f3cbbbde82b6050",
+      "sha256": "86a4fd5d9f213e71f010bcaad24d01e6ab87799e518c08fd5b7fe4158c587266",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -586,7 +738,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "281faf4c9409ca7af4e64869a00c5d16de46baea6d1e9a3d4f70c7e022db09be",
+      "sha256": "040977af932cdd08c4077f4ceba684677434c1173910fa3461d6752dd1afeba0",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -640,6 +792,23 @@
         "engineering/widget-stock.json",
         "engineering/widget-patched.json"
       ]
+    },
+    {
+      "path": "scripts/test_zalo_exit.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/19-zalo-api35-clean-reproduction.md",
+      "history": "Kiểm thử ghép PID trong từng ApplicationExitInfo, commit 2cbf1b70.",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python scripts/test_zalo_exit.py"
+      ],
+      "sha256": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724"
     },
     {
       "path": "scripts/validate_stock.py",

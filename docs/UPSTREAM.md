@@ -18,3 +18,14 @@ Xem thêm [ghi nhận 25 tệp kiểm thử Zalo](https://github.com/k4z3x0r/kaz
 Đối chiếu API cây Git của mẫu Morphe tại `14c57f5ed8013ca20bc8e39b0b5fd558a859331e`. Hai tệp ở [mốc trước](https://github.com/k4z3x0r/kazexor-patches/tree/87826ed54221b2aaeab5b7e88460748cc01d99fb/.github) trùng nguyên bản theo Git blob. Tệp `.github/scripts/issue-triage/triage.js` có mã `11046c14163a095dcb1635d5a66e7fde105fa22a`, quy trình `.github/workflows/issue_triage.yml` có mã `36981b7950b1869013d0b32ba8786d802eeb08c5`. Đã loại cả hai khỏi cây v2 để nội dung báo cáo và bình luận không tự chuyển tới OpenRouter và tránh đóng vấn đề theo phản hồi mô hình. Lịch sử Git và ghi nhận Morphe được giữ nguyên. Chưa thay đổi nhánh mặc định trên GitHub. Quy trình gắn nhãn nội bộ vẫn có mặt.
 
 Ba tài nguyên nguyên bản của cùng mẫu còn trong `.github/assets/` gồm `add-to-morphe.svg`, `blank-app-icon.svg`, `universal-icon.svg`. Chúng không nằm trong MPP.
+
+## Cấu hình phát hành kế thừa
+
+Cấu hình JSON không nhận chú thích. Hai dòng dưới đây áp dụng riêng cho tệp .releaserc.
+
+```text
+# Source: https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc
+# Modified by https://github.com/k4z3x0r/kazexor-patches
+```
+
+Đối chiếu cây Git của [lần nhập đầu](../engineering/v2/13-template-and-pointers.md). Giữ nguyên nguồn Morphe của quy tắc phiên bản và ghi chú phát hành. Các thay đổi gồm lựa chọn phần bổ trợ nội bộ, phạm vi tệp và cấu hình công bố. Hai quy trình phát hành, mở PR và cấu hình Dependabot có thông báo ngay trong tệp. Tệp .editorconfig cùng ba SVG nguyên trạng được ghi theo phiên bản nhập đầu. Đối chiếu tệp không trao quyền dùng thương hiệu.
