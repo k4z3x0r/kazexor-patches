@@ -1,0 +1,35 @@
+# Checkpoint 28 — Candidate and runtime readiness
+
+- Date: 2026-12-19 UTC.
+- Repository: `k4z3x0r/kazexor-patches`.
+- Candidate: `rebuild/v2`, observed HEAD `4d1bd870a93d6c0a7efaa1e6766a5da4706fe5de` before this checkpoint.
+- PR: [#347](https://github.com/k4z3x0r/kazexor-patches/pull/347), open, draft, mergeable, no review decision.
+- Scope: read-only refresh of PR checks and ADB inventory; static review of candidate patch declarations, tests, catalog, notices and public documentation. No app was installed/launched, and no device data was read.
+
+## Current verification
+
+| Check | Status | Evidence |
+|---|---|---|
+| PR CI, provenance, release-preparation and documentation jobs | PASS | Current PR check rollup: build/provenance/tests/reproducibility, release preparation, historical records, docs links and CodeQL all SUCCESS. Expected-SHA promotion checks SKIPPED because this is a PR targeting `dev`, not a promotion PR. |
+| Patch inventory | PASS | Generated `patches-list.json` advertises 2 experimental patches; both `default=false`. |
+| Locket runtime | MANUAL_TEST_REQUIRED | Static transformation lowers only `minResizeWidth/Height` from 110 dp to 48 dp and preserves the initial 2x2 grid. Unit tests exercise XML transformation only. Login, photo sync and real-device launcher behavior are not verified. |
+| Zalo runtime | FAIL / BLOCKED | Public docs report the re-signed 26.12.02 candidate exits at startup; this does not establish a patch-specific cause because an unchanged signed control also exited. No source fix is justified. |
+| Dedicated test phone | BLOCKED | ADB sees Xiaomi `49d8c506` and `emulator-5554` only. Neither is the user's dedicated phone; neither was modified. |
+| Provenance inventory | UNVERIFIED | Candidate audit still reports 2,856 historical file instances UNVERIFIED, 113 preliminary derived instances and 4 SIL table LICENSE_CONFLICT entries. These labels remain pending direct evidence. |
+| Historical release assets | PASS for recorded migration | Prior checkpoint records post-verification that release IDs/tags and assets were unchanged by additive description notices. |
+
+## Static code review
+
+- Zalo patch `Sharing.kt` removes one declared share-target only after checking resource IDs, target class, category and MIME types. Its tests verify fail-closed XML transformation and preservation of other declarations; they do not validate resulting Android chooser behavior.
+- Locket patch `Widget.kt` changes the two minimum resize dimensions while preserving initial grid metadata. Its tests exercise schema preconditions and the XML result; they do not verify user account, synced photos or device launcher behavior.
+- Both patch provenance records remain `UNVERIFIED`; no clean-room claim is made. README accurately labels Locket `MANUAL_TEST_REQUIRED` and Zalo `FAIL / BLOCKED`.
+
+## Morphe source review
+
+Reviewed the current official [Morphe license](https://github.com/MorpheApp/morphe-patches/blob/main/LICENSE), [NOTICE](https://github.com/MorpheApp/morphe-patches/blob/main/NOTICE), [contribution guidance](https://github.com/MorpheApp/morphe-patches/blob/main/CONTRIBUTING.md), [template guidance](https://github.com/MorpheApp/morphe-patches-template/blob/main/README.md), and official site. The candidate uses distinct KazeXor branding, identifies compatibility descriptively, retains the upstream Morphe NOTICE, and does not claim endorsement. The current contributor guidance encourages patches for other apps to live in third-party repositories; this does not by itself establish approval, indexing or endorsement.
+
+## Decision and blockers
+
+- Keep PR #347 draft and do not merge or publish v2.0.0.
+- No remote branch `main`/`dev`, tag, release asset, signing key, Xiaomi device or existing emulator was modified.
+- Resume runtime work when the dedicated test phone is visible in ADB and a verified stock Zalo 26.12.02 APK set/signature is available. Preserve all test outcomes as exact PASS/FAIL/BLOCKED states.
