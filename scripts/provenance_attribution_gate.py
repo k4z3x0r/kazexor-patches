@@ -57,6 +57,8 @@ REQUIRED_EVIDENCE = {
     "engineering/history-reconciliation.tsv", "engineering/30-tree-audit.tsv",
     "engineering/perf-stock.json", "engineering/perf-patched.json",
     "engineering/apk-comparison.json", "engineering/locket-login-entry.json",
+    "engineering/locket-api35-phone-entry.json", "engineering/locket-auth-service.json",
+    "engineering/zalo-api35-preserved.json",
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
     "engineering/zalo-api34.json", "engineering/zalo-api34-timed.json", "engineering/zalo-api34-preserved.json",
@@ -494,6 +496,41 @@ def verify_locket_login(root, stock, runtime, validation):
           "Locket login manifest controls contradict the comparison")
 
 
+def verify_phone_authentication(root, spec, runtime, validation):
+    """Tách lần mở biểu mẫu khỏi lần xác thực trên cùng điện thoại."""
+    entry = parse(root, "engineering/locket-api35-phone-entry.json")
+    auth = parse(root, "engineering/locket-auth-service.json")
+    lab = parse(root, "engineering/locket-login-entry.json")["runs"]["lab2"]
+    before, after = entry["before"], entry["after"]
+    stock, patched = auth["stock"], auth["patched"]
+    check(entry["bundle"] == validation["bundle"] and entry["testCertificateSHA256"] == runtime["testCertificateSHA256"]
+          and entry["versionName"] == spec["versionName"] and entry["abi"] == "arm64-v8a"
+          and entry["api"] == auth["api"] == 35 and entry["physical"] is auth["physical"] is True
+          and entry["rooted"] is auth["rooted"] is True and entry["testedUtc"][:10] == auth["testedUtc"]
+          and entry["versionCode"] == auth["versionCode"] == spec["versionCode"],
+          "Locket phone environment mismatch")
+    check(before["package"] == lab["package"] and [before["sha256"]] == lab["installedSha256"]
+          and before["screen"] == lab["screen"] and before["removed"] is True
+          and after["package"] == auth["package"] == spec["name"]
+          and after["sha256"] == patched["installed"] == runtime["locket"]["signed"]
+          and stock["installed"] == sorted(spec["parts"].values()) and stock["signer"] == spec["signer"],
+          "Locket phone APK mismatch")
+    check(after["startOk"] is True and after["screen"] == "emailForm" and after["phoneOptionVisible"] is True
+          and after["authentication"] == "MANUAL_TEST_REQUIRED"
+          and stock["emailForm"] is patched["emailForm"] is True, "Locket phone entry mismatch")
+    check(stock["authentication"] == "PASS" and stock["confirmedByTester"] is True
+          and stock["authStateNotification"] is True and stock["idTokenNotification"] is True
+          and type(stock["exitRecordsAtCheck"]) is int and stock["exitRecordsAtCheck"] == 0
+          and stock["appAttestationFailureMessages"] == 2, "Locket stock authentication mismatch")
+    check(patched["authentication"] == "FAIL" and patched["signInWithPasswordPermissionDeniedMessages"] == 6
+          and patched["installationsHttpStatus"] == 403 and patched["installationsReason"] == "ACCESS_DENIED"
+          and patched["appCheckPermissionDenied"] is True and patched["invalidPasswordCodeObserved"] is False,
+          "Locket service denial mismatch")
+    check(runtime["locket"].get("authentication") == patched["authentication"],
+          "Locket authentication summary contradicts trial")
+    return patched["authentication"]
+
+
 def verify_reverse_pair(root, spec, runtime):
     """Đối chiếu dữ liệu lịch sử của phép thử đảo thứ tự, không thay thế lượt nghiệm thu mới."""
     pair = parse(root, "engineering/zalo-api35-reverse.json")
@@ -559,6 +596,34 @@ def verify_preserved_control(root, spec, runtime):
           and all(e["name"] == "EXIT_SELF" and e["reason"] == 1 and e["status"] == 0 for e in run["exits"])
           and run["filteredRuntimeCategories"] == {"system_exit_call": 18}
           and run["filteredExceptionTypes"] == [], "Preserved Zalo exit mismatch")
+
+
+def verify_preserved_pair(root, spec):
+    pair = parse(root, "engineering/zalo-api35-preserved.json")
+    preserved = parse(root, "engineering/zalo-api34-preserved.json")["run"]["installed"]
+    reverse = parse(root, "engineering/zalo-api35-reverse.json")
+    expected = {"preserved": preserved, "stock": sorted(spec["parts"].values())}
+    check(pair["order"] == list(expected) and pair["runs"].keys() == expected.keys()
+          and pair["installMode"] == reverse["installMode"], "Zalo preserved pair order")
+    for mode, hashes in expected.items():
+        run = pair["runs"][mode]
+        stock = mode == "stock"
+        check(run["variant"] == mode and run["installed"] == hashes and run["build"] == reverse["build"]
+              and run["sdk"] == 35 and run["avd"] == "kazexor-zalo-api35-pair"
+              and run["baselineExitRecords"] == 0 and run["settleSeconds"] == 30 and run["startOk"] is True,
+              f"Zalo preserved pair inputs: {mode}")
+        check(len(run["samples"]) == 3 and run["waitSeconds"] == [3, 7, 15]
+              and all(s["waitAfterStartSeconds"] == t and type(s["elapsedMs"]) is int
+                      and 1000*t <= s["elapsedMs"] < 1000*(t+1)
+                      and s["foreground"] is stock and s["running"] is stock
+                      for s, t in zip(run["samples"], run["waitSeconds"])),
+              f"Zalo preserved pair samples: {mode}")
+        exits = run["exits"]
+        check(run["status"] == ("PASS" if stock else "FAIL") and run["filteredExceptionTypes"] == []
+              and run["filteredRuntimeCategories"] == ({} if stock else {"system_exit_call": 1})
+              and (exits == [] if stock else len(exits) == 1 and exits[0]["name"] == "EXIT_SELF"
+                   and exits[0]["reason"] == 1 and exits[0]["status"] == 0),
+              f"Zalo preserved pair exits: {mode}")
 
 
 def verify_portfolio_notes(root, tasks, specs):
@@ -748,6 +813,7 @@ def audit(root=ROOT, release=False, verbose=False):
     verify_zalo_case(root, runtime, validation)
     verify_android14(root, runtime, baseline["zalo"])
     verify_preserved_control(root, baseline["zalo"], runtime)
+    verify_preserved_pair(root, baseline["zalo"])
     if verify_android14(root, runtime, baseline["zalo"], timed=True) != "PASS":
         blocked.append("zalo.api34=FAIL")
     if verify_android35_control(root, runtime, baseline["zalo"]) != "PASS":
@@ -822,6 +888,11 @@ def audit(root=ROOT, release=False, verbose=False):
     if verbose:
         print(f"Validated MPP SHA-256: {actual}")
     verify_locket_login(root, baseline["locket"], runtime, validation)
+    authentication = verify_phone_authentication(root, baseline["locket"], runtime, validation)
+    if authentication != "PASS":
+        blocked.append(f"locket.authentication={authentication}")
+        if not release:
+            check(runtime["locket"]["feature"] == "BLOCKED", "Locket acceptance contradicts authentication")
     if not release:
         verify_portfolio(root, catalog, release=False)
     else:

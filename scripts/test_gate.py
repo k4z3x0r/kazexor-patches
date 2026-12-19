@@ -805,6 +805,58 @@ class GateTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Locket login"):
                     audit(self.root)
 
+    def test_phone_denial_cannot_be_relabelled_after_regenerating_catalog(self):
+        import subprocess
+        import sys
+        self.update_evidence("engineering/runtime.json", lambda d:
+                             d["locket"].update(authentication="PASS", feature="PASS"))
+        subprocess.run([sys.executable, "-I", "-X", "utf8", ".github/scripts/generate_patches_readme.py"],
+                       cwd=self.root, check=True, timeout=20)
+        for release in (False, True):
+            with self.subTest(release=release), self.assertRaisesRegex(ValueError, "authentication summary"):
+                audit(self.root, release=release)
+
+    def test_phone_denial_is_an_independent_release_blocker(self):
+        self.update_evidence("engineering/runtime.json", lambda d: d["locket"].update(feature="PASS"))
+        with self.assertRaisesRegex(ValueError, "Locket acceptance contradicts"):
+            audit(self.root)
+        with self.assertRaisesRegex(ValueError, "locket.authentication=FAIL"):
+            audit(self.root, release=True)
+
+    def test_phone_evidence_cannot_swap_installations_or_outcomes(self):
+        auth = "engineering/locket-auth-service.json"
+        entry = "engineering/locket-api35-phone-entry.json"
+        for path, field, change, error in (
+            (entry, "before", {"removed": False}, "phone APK"),
+            (entry, "after", {"authentication": "PASS"}, "phone entry"),
+            (entry, "after", {"sha256": "a"*64}, "phone APK"),
+            (auth, "patched", {"authentication": "PASS"}, "service denial"),
+            (auth, "patched", {"installationsHttpStatus": 200}, "service denial"),
+            (auth, "patched", {"invalidPasswordCodeObserved": True}, "service denial"),
+            (auth, "stock", {"exitRecordsAtCheck": False}, "stock authentication"),
+            (auth, "stock", {"installed": []}, "phone APK"),
+            (auth, "stock", {"confirmedByTester": False}, "stock authentication"),
+        ):
+            with self.subTest(field=field, change=change):
+                self.update_evidence(path, lambda d: d[field].update(change))
+                with self.assertRaisesRegex(ValueError, error):
+                    audit(self.root)
+                shutil.copyfile(ROOT / path, self.root / path)
+                shutil.copyfile(ROOT / "docs/provenance-registry.json", self.root / "docs/provenance-registry.json")
+
+    def test_preserved_pair_requires_matched_stock_and_signed_control(self):
+        path = "engineering/zalo-api35-preserved.json"
+        for edit, error in (
+            (lambda d: d["order"].reverse(), "order"),
+            (lambda d: d["runs"]["preserved"].update(installed=d["runs"]["stock"]["installed"]), "inputs"),
+            (lambda d: d["runs"]["stock"]["samples"][0].update(elapsedMs=7000), "samples"),
+            (lambda d: d["runs"]["preserved"].update(exits=[]), "exits"),
+        ):
+            shutil.copyfile(ROOT / path, self.root / path)
+            self.update_evidence(path, edit)
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, "Zalo preserved pair " + error):
+                audit(self.root)
+
     def test_release_blocked(self):
         self.update_evidence("engineering/runtime.json", lambda row: row["zalo"].update(launch="FAIL"))
         with self.assertRaisesRegex(ValueError, "Runtime blocked"):
