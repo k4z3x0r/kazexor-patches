@@ -184,7 +184,10 @@ class GateTest(unittest.TestCase):
         validation = load("engineering/validation.json")
         comparison = load("engineering/apk-comparison.json")
         pins = {}
+        stock = load("docs/compatibility/stock.json")
         report = dict(bundle=validation["bundle"], physical=True, rooted=False, abi="arm64-v8a",
+                      model="Synthetic phone", build="synthetic/build", launcher="test.launcher",
+                      testedUtc="2026-12-19T00:00:00Z",
                       api=35, testCertificateSHA256=runtime["testCertificateSHA256"], apps={})
         def verify():
             path = "engineering/device-acceptance.json"
@@ -196,12 +199,39 @@ class GateTest(unittest.TestCase):
         for app, cases in DEVICE_CASES.items():
             signed = runtime[app]["signed"]
             report["apps"][app] = dict(stock=validation["apps"][app]["stock"], patched=signed,
+                                       stockParts=stock[app]["parts"].copy(),
                                        control=comparison[app]["control"]["signed"],
                                        checks=dict.fromkeys(cases, "PASS"))
             note = f"engineering/reviews/{app}-device.md"
-            (self.root / note).write_text("Synthetic test fixture " + signed)
+            header = "\n".join(report[key] for key in ("model", "build", "launcher", "testedUtc"))
+            details = "".join(f"\n- {case} — Synthetic observation of {case}" for case in sorted(cases))
+            (self.root / note).write_text(header + "\n" + signed + details, encoding="utf8")
             pins[note] = source_hash(self.root / note)
         verify()
+        note = "engineering/reviews/locket-device.md"
+        original = (self.root / note).read_text(encoding="utf8")
+        for changed, error in (
+            (runtime["locket"]["signed"], "identify trial"),
+            (original.replace("test.launcher", "other.launcher"), "identify trial"),
+            (original.replace("Synthetic observation of camera", "PASS"), "per-case"),
+            (original.replace("- camera —", "- navigation —"), "per-case"),
+            (original + "\n- camera — duplicate", "per-case"),
+        ):
+            (self.root / note).write_text(changed, encoding="utf8")
+            pins[note] = source_hash(self.root / note)
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                verify()
+        (self.root / note).write_text(original, encoding="utf8")
+        pins[note] = source_hash(self.root / note)
+        report["apps"]["locket"]["stockParts"].pop("base.apk")
+        with self.assertRaisesRegex(ValueError, "APK mismatch"):
+            verify()
+        report["apps"]["locket"]["stockParts"] = stock["locket"]["parts"]
+        for key, wrong in (("model", ""), ("launcher", None), ("build", " "), ("testedUtc", "invalid")):
+            previous, report[key] = report[key], wrong
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify()
+            report[key] = previous
         for key, wrong in (("rooted", True), ("physical", False), ("bundle", "0" * 64),
                            ("testCertificateSHA256", "0" * 64), ("api", True), ("api", 31)):
             previous, report[key] = report[key], wrong
@@ -510,6 +540,20 @@ class GateTest(unittest.TestCase):
                              d["runs"]["control"].update(status="PASS"))
         with self.assertRaisesRegex(ValueError, "Android 14 run status contradicts exits"):
             audit(self.root)
+
+    def test_preserved_zalo_control_cannot_reuse_default_or_erase_exits(self):
+        path = "engineering/zalo-api34-preserved.json"
+        for field, edit in (
+            ("inputs", lambda d: d["parts"]["base.apk"].update(preservedSigned=d["parts"]["base.apk"]["defaultSigned"])),
+            ("ZIP", lambda d: d["parts"]["base.apk"].update(movedPreserved=1)),
+            ("ZIP", lambda d: d["parts"]["base.apk"].update(stockPrefix="0" * 64)),
+            ("trial", lambda d: d["run"]["samples"][1].update(elapsedMs=10000)),
+            ("exit", lambda d: d["run"].update(exits=[])),
+        ):
+            shutil.copyfile(ROOT / path, self.root / path)
+            self.update_evidence(path, edit)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, f"Preserved Zalo {field}"):
+                audit(self.root)
 
     def test_api34_control_substitution(self):
         self.update_evidence("engineering/zalo-api34.json", lambda d:

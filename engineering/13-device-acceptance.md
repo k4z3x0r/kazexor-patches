@@ -12,7 +12,7 @@ Ngày 19/12/2026 UTC. **REAL_DEVICE_TEST_REQUIRED**. Chưa có số đo từ đi
 ## Zalo
 
 1. Trên bộ gốc, xác nhận có thể mở ổn định. Sau khi người giữ máy tự đăng nhập tài khoản thử, xác nhận gợi ý hội thoại bằng văn bản, ảnh và video mẫu trong bảng chia sẻ Android. Nếu không có gợi ý ngay từ đầu, ghi chưa đủ đối chứng.
-2. Trên bản chỉ ký lại và bản đã vá, mở từ biểu tượng, lấy mẫu tiến trình và tiền cảnh sau các khoảng chờ thêm 3, 7 và 15 giây. Kiểm tra lý do thoát. Dừng thử chức năng nếu tiến trình thoát hoặc khởi động lặp. Không xử lý bằng cách giả mạo chữ ký hoặc thay cơ chế xác minh.
+2. Trên bản chỉ ký lại và bản đã vá, mở từ biểu tượng, lấy mẫu tiến trình và tiền cảnh ở giây 3, 7 và 15 tính từ khi lệnh mở trả về, ghi thời gian thực tế theo đồng hồ đơn điệu. Kiểm tra lý do thoát. Dừng thử chức năng nếu tiến trình thoát hoặc khởi động lặp. Không xử lý bằng cách giả mạo chữ ký hoặc thay cơ chế xác minh.
 3. Khi bản vá mở ổn định, lặp lại với cùng loại dữ liệu và trình chia sẻ. Ghi riêng gợi ý do ứng dụng khai báo và gợi ý do hệ thống lưu. Kiểm tra chia sẻ thông thường vẫn vào giao diện chọn người nhận, hủy trước khi gửi. Không gửi cho người ngoài.
 4. Bỏ chọn bản vá khi dựng lại từ bộ gốc, kiểm tra phục hồi khai báo và đường chia sẻ. So với [phạm vi XML](05-apk-comparison.md). Ghi rõ kết quả từng loại dữ liệu.
 
@@ -29,7 +29,8 @@ Lưu biên bản mới kèm phiên bản, mã băm, thời điểm, điều ki�
 
 Chỉ tạo tệp `engineering/device-acceptance.json` sau khi thử. Ghim SHA-256 của tệp và hai biên bản `engineering/reviews/locket-device.md`, `engineering/reviews/zalo-device.md` vào `pinned`. Mỗi biên bản phải nêu ngày giờ, model, bản dựng, trình khởi chạy, điều kiện thử, SHA-256 của APK đã vá, kết quả từng bước và giới hạn. Không đưa số sê-ri, nội dung tài khoản, ảnh hay nhật ký gốc vào kho.
 
-- Trường `bundle`, `testCertificateSHA256` phải khớp hồ sơ xác minh và chứng thư thử. Ghi `physical`, `rooted` dạng boolean, `api` dạng số nguyên và `abi` theo thiết bị. Chỉ chấp nhận máy thật ARM64 không root đáp ứng mức API tối thiểu của cả hai ứng dụng.
-- Trong `apps`, mỗi mục `locket` và `zalo` ghi băm `stock` (base gốc), `control` (đối chứng đã ký), `patched` (bản vá đã ký) cùng bảng `checks`. Tên phép thử lấy từ `DEVICE_CASES` trong [cổng phát hành](../scripts/provenance_attribution_gate.py). Thiếu bước hoặc có trạng thái khác PASS đều chặn phát hành.
+- Trường `bundle`, `testCertificateSHA256` phải khớp hồ sơ xác minh và chứng thư thử. Ghi `physical`, `rooted` dạng boolean, `api` dạng số nguyên và `abi` theo thiết bị. Ghi thêm bốn chuỗi không rỗng `model`, `build`, `launcher` và `testedUtc` (UTC dạng YYYY-MM-DDTHH:MM:SSZ). Chỉ chấp nhận máy thật ARM64 không root đáp ứng mức API tối thiểu của cả hai ứng dụng.
+- Trong `apps`, mỗi mục `locket` và `zalo` ghi băm `stock` (base gốc), bảng `stockParts` ánh xạ tên tất cả các phần gốc sang SHA-256 theo [bộ đã kiểm tra](../docs/compatibility/stock.json), `control` (đối chứng đã ký), `patched` (bản vá đã ký) cùng bảng `checks`. Tên phép thử lấy từ `DEVICE_CASES` trong [cổng phát hành](../scripts/provenance_attribution_gate.py). Thiếu bước hoặc có trạng thái khác PASS đều chặn phát hành.
 - Với Locket, thử thêm điều hướng qua lại, cấp và từ chối quyền camera, chụp mẫu, đồng bộ giữa hai tài khoản thử được phép, nhận thông báo khi chạy nền và khi tắt quyền. Không dùng tài khoản hay ảnh cá nhân. Đối chiếu ảnh mới sau khi đổi cỡ và mở lại ứng dụng.
+- Mỗi biên bản Markdown ghi nguyên văn bốn giá trị nhận diện lượt thử và băm bản vá. Ghi từng phép thử đúng một lần trên dòng riêng theo dạng `- camera — mô tả điều đã quan sát`, thay tên và nội dung bằng dữ liệu thật. Không dùng riêng nhãn trạng thái làm quan sát.
 - Cổng kiểm tra liên kết và độ đầy đủ của hồ sơ. Người duyệt phải đối chiếu các quan sát với lượt chạy thực tế. Không tự tạo chứng từ từ trạng thái tổng hợp.

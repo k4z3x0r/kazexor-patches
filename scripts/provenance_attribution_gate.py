@@ -1,6 +1,7 @@
 """Kiểm tra bằng chứng bản thử. Không chứng nhận tác giả bằng tiêu đề tệp."""
 import argparse
 import collections
+from datetime import datetime
 import hashlib
 import json
 import re
@@ -58,7 +59,7 @@ REQUIRED_EVIDENCE = {
     "engineering/apk-comparison.json", "engineering/locket-login-entry.json",
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
-    "engineering/zalo-api34.json", "engineering/zalo-api34-timed.json",
+    "engineering/zalo-api34.json", "engineering/zalo-api34-timed.json", "engineering/zalo-api34-preserved.json",
     "engineering/zalo-api35-control-retest.json",
     "engineering/zalo-api35-paired-retest.json",
     "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
@@ -530,6 +531,36 @@ def verify_reverse_pair(root, spec, runtime):
         "Reverse pair ZIP mismatch")
 
 
+def verify_preserved_control(root, spec, runtime):
+    evidence = parse(root, "engineering/zalo-api34-preserved.json")
+    control = parse(root, "engineering/zalo-api34-timed.json")["runs"]["control"]
+    previous = parse(root, "engineering/zalo-api35-reverse.json")["staticComparison"]
+    parts, run = evidence["parts"], evidence["run"]
+    check(parts.keys() == spec["parts"].keys() and evidence["testSigner"] == runtime["testCertificateSHA256"]
+          and sorted(p["defaultSigned"] for p in parts.values()) == control["installed"]
+          and sorted(p["preservedSigned"] for p in parts.values()) == run["installed"]
+          and len(set(run["installed"])) == len(parts), "Preserved Zalo inputs mismatch")
+    for name, part in parts.items():
+        check(part["stock"] == spec["parts"][name] and part["entries"] == previous[name]["equalEntries"]
+              and part["movedDefault"] == previous[name]["offsetChanges"]
+              and type(part["movedPreserved"]) is int and part["movedPreserved"] == 0
+              and type(part["preStampBytes"]) is int and part["preStampBytes"] > 0
+              and part["stockPrefix"] == part["preservedPrefix"]
+              and all(re.fullmatch("[0-9a-f]{64}", part[key]) for key in ("stockPrefix", "preservedSigned")),
+              f"Preserved Zalo ZIP mismatch: {name}")
+    check(sum(p["preStampBytes"] for p in parts.values()) == 149510433 and
+          all(run[k] == control[k] for k in ("avd", "variant", "sdk", "build", "abi", "waitSeconds",
+                                           "component", "settleSeconds", "baselineExitRecords"))
+          and run["startOk"] is True and len(run["samples"]) == 3
+          and all(s["waitAfterStartSeconds"] == t and type(s["elapsedMs"]) is int
+                  and 1000*t <= s["elapsedMs"] < 1000*(t+1) and s["running"] is True and s["foreground"] is True
+                  for s, t in zip(run["samples"], (3, 7, 15))), "Preserved Zalo trial mismatch")
+    check(run["status"] == "FAIL" and len(run["exits"]) == 16
+          and all(e["name"] == "EXIT_SELF" and e["reason"] == 1 and e["status"] == 0 for e in run["exits"])
+          and run["filteredRuntimeCategories"] == {"system_exit_call": 18}
+          and run["filteredExceptionTypes"] == [], "Preserved Zalo exit mismatch")
+
+
 def verify_portfolio_notes(root, tasks, specs):
     folder = root / "engineering/portfolio"
     sources = [line.split("|") for line in read(root, "engineering/portfolio/public-sources.md").splitlines()
@@ -600,7 +631,14 @@ def verify_device_record(root, pins, runtime, validation):
     check(path in pins and (root / path).is_file() and source_hash(root / path) == pins[path],
           "Missing or changed device evidence")
     report = parse(root, path)
-    min_api = max(spec["minSdk"] for spec in parse(root, "docs/compatibility/stock.json").values())
+    stock = parse(root, "docs/compatibility/stock.json")
+    min_api = max(spec["minSdk"] for spec in stock.values())
+    fields = ("model", "build", "launcher", "testedUtc")
+    check(all(isinstance(report.get(key), str) and report[key].strip() and
+              report[key].isprintable() for key in fields), "Missing device metadata")
+    stamp = report["testedUtc"]
+    check(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stamp), "Invalid device timestamp")
+    datetime.fromisoformat(stamp)
     check(report.get("bundle") == validation["bundle"] and
           report.get("testCertificateSHA256") == runtime["testCertificateSHA256"] and
           report.get("physical") is True and report.get("rooted") is False and
@@ -611,12 +649,21 @@ def verify_device_record(root, pins, runtime, validation):
     for app, cases in DEVICE_CASES.items():
         row = report["apps"][app]
         check(row.get("stock") == validation["apps"][app]["stock"] and
+              row.get("stockParts") == stock[app]["parts"] and
               row.get("control") == comparison[app]["control"]["signed"] and
               row.get("patched") == runtime[app]["signed"], f"Device APK mismatch: {app}")
         check(row.get("checks") == dict.fromkeys(cases, "PASS"), f"Incomplete device checks: {app}")
         note = f"engineering/reviews/{app}-device.md"
-        check(note in pins and (root / note).is_file() and source_hash(root / note) == pins[note]
-              and row["patched"] in read(root, note), f"Missing device observations: {app}")
+        check(note in pins and (root / note).is_file() and source_hash(root / note) == pins[note],
+              f"Missing device observations: {app}")
+        text = read(root, note)
+        check(all(value in text for value in (row["patched"], *(report[key] for key in fields))),
+              f"Device note does not identify trial: {app}")
+        observations = re.findall(r"^- ([a-zA-Z]+) — (.+)$", text, re.M)
+        check(collections.Counter(case for case, _ in observations) == collections.Counter(sorted(cases))
+              and all(detail.strip() and detail.strip() not in {"PASS", "FAIL", "BLOCKED", "NOT_RUN",
+                      "UNVERIFIED", "MANUAL_TEST_REQUIRED", "NOT_APPLICABLE"} for _, detail in observations),
+              f"Missing per-case device observations: {app}")
 
 
 def audit(root=ROOT, release=False, verbose=False):
@@ -700,6 +747,7 @@ def audit(root=ROOT, release=False, verbose=False):
     verify_reverse_pair(root, baseline["zalo"], runtime)
     verify_zalo_case(root, runtime, validation)
     verify_android14(root, runtime, baseline["zalo"])
+    verify_preserved_control(root, baseline["zalo"], runtime)
     if verify_android14(root, runtime, baseline["zalo"], timed=True) != "PASS":
         blocked.append("zalo.api34=FAIL")
     if verify_android35_control(root, runtime, baseline["zalo"]) != "PASS":
