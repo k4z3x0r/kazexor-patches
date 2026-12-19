@@ -59,15 +59,15 @@
         }
       ],
       "exits": [],
-      "filteredCrashCategories": {
-        "security_exception": 2
-      },
       "filteredExceptionTypes": [
         "java.lang.NullPointerException",
         "java.lang.SecurityException",
         "org.json.JSONException"
       ],
-      "status": "PASS"
+      "status": "PASS",
+      "filteredRuntimeCategories": {
+        "security_exception": 2
+      }
     },
     "control": {
       "avd": "kazexor-zalo-api34-control",
@@ -271,11 +271,11 @@
           "rssKiB": 0
         }
       ],
-      "filteredCrashCategories": {
-        "process_died": 34
-      },
       "filteredExceptionTypes": [],
-      "status": "FAIL"
+      "status": "FAIL",
+      "filteredRuntimeCategories": {
+        "process_died": 34
+      }
     },
     "patched": {
       "avd": "kazexor-zalo-api34-patched",
@@ -477,11 +477,11 @@
           "rssKiB": 0
         }
       ],
-      "filteredCrashCategories": {
-        "process_died": 16
-      },
       "filteredExceptionTypes": [],
-      "status": "FAIL"
+      "status": "FAIL",
+      "filteredRuntimeCategories": {
+        "process_died": 16
+      }
     }
   },
   "note": "Each variant ran on its own wiped AVD with zero initial package exit records. The system settled 30 seconds after installation before launch. Earlier no-settle runs were exploratory and excluded from these statuses. Exit-info records are Android process history, not user launch counts; filtered logs retain only process categories and exception class names."

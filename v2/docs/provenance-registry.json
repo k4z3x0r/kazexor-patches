@@ -450,7 +450,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "4b67cfbae0bcd0e8ff7f53953f4109e8f6524395451caa4da3eaf40a387a6cb0",
+      "sha256": "a26edb486fe5486420767419b421784ad7d46e5d210914264c4592f3da8d13c5",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -589,7 +589,7 @@
     },
     {
       "path": "scripts/observe_zalo_isolated.py",
-      "sha256": "fe6e11b8cf61c9e540eac05de5e4c9d3e8627b84d80221d6d35c4c087c08aaac",
+      "sha256": "2f9e796e0057c1f68078f587df60d999a48340c49540860836e06a296d11e353",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -644,7 +644,7 @@
   ],
   "pinned": {
     "engineering/soak-long.json": "ab9b10fde98df6be9ae46d37b17c1adda0e079775f2c027c400482797519621f",
-    "engineering/zalo-api34.json": "020f16b2e403d808a00addde729f2968c41822f6dc968727ab241acc514dfe69",
+    "engineering/zalo-api34.json": "26bb14f6425dc523938f574c9ed781804b8fc91ee565a1569774d330997f6070",
     "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
     "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",

@@ -222,6 +222,14 @@ def verify_android14(root, runtime, baseline):
         check(isinstance(run["filteredExceptionTypes"], list) and all(
             re.fullmatch(r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:Exception|Error)", value)
             for value in run["filteredExceptionTypes"]), "Unsafe Android 14 crash diagnostics")
+        categories = run["filteredRuntimeCategories"]
+        allowed_categories = {"fatal_exception", "security_exception", "signature_or_certificate",
+                              "integrity_or_tamper", "native_linker", "verification", "system_exit_call",
+                              "kill_process_call", "exit_requested", "process_died", "process_killed",
+                              "process_exited", "force_stopping"}
+        check(isinstance(categories, dict) and set(categories) <= allowed_categories and all(
+            type(count) is int and count > 0 for count in categories.values()),
+            "Unsafe Android 14 runtime diagnostics")
         stayed = all(s["running"] and s["foreground"] for s in run["samples"])
         if not stayed or runtime["zalo"]["api34"][mode] == "FAIL":
             check(exits and all(e["reason"] == 1 and e["name"] == "EXIT_SELF" and e["status"] == 0

@@ -144,7 +144,7 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
                   build=shell("getprop", "ro.build.fingerprint"), abi=abi,
                   waitSeconds=base.WAITS, installed=hashes, component=activity,
                   startOk=True, settleSeconds=settle_seconds, baselineExitRecords=prior, samples=samples,
-                  exits=exits, filteredCrashCategories=categories,
+                  exits=exits, filteredRuntimeCategories=categories,
                   filteredExceptionTypes=exception_types,
                   status="PASS" if all(s["running"] and s["foreground"] for s in samples) and not exits else "FAIL")
     with output.open("x", encoding="utf8", newline="\n") as stream:
