@@ -22,3 +22,11 @@
 - Điện thoại 22081212G, API 35 ARM64 đã kết nối, chủ máy báo có root. Hai gói trùng ứng dụng đang có. Chỉ kiểm tra thuộc tính hệ thống và sự hiện diện của hai gói. Không cài đè, gỡ, đọc dữ liệu ứng dụng hay đăng nhập. [Quy trình máy riêng](13-device-acceptance.md) còn bắt buộc.
 - [Phụ thuộc Gradle](../docs/dependency-evidence.json) đối chiếu 229 thành phần, 398 tệp. Đã loại bộ đọc Google Play không dùng. npm ci cài 192 gói, kiểm toán không báo lỗ hổng. Đạt 5 kiểm thử Kotlin, kiểm tra API, 14 lớp DEX, 87 kiểm thử Python của cổng, 2 kiểm thử bảo mật npm và 8 kiểm thử Node. Thử phát hành dùng Git cục bộ và khóa tạm, không gọi công bố. Cổng phát hành vẫn từ chối theo lỗi Android.
 - [CI và CodeQL trước thay đổi](31-qa-release.md) chỉ áp dụng cho 87826ed5. Xem [kiểm tra của PR hiện hành](https://github.com/k4z3x0r/kazexor-patches/pull/347/checks) theo đúng SHA. Không lấy kết quả của commit trước làm bằng chứng cho commit sau.
+
+## Cập nhật sau đợt kiểm tra ngày 19/12/2026
+
+Mốc dd4dd31a đạt [CI nhánh](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50504764258), [CI yêu cầu tích hợp](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50504770423) và [CodeQL](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50504770304). Tệp thử 49.033 byte khớp mã băm MPP ở trên. Tra cứu riêng từng mốc sau đó.
+
+Tại 99949ea8, 91 kiểm thử Python đạt, gồm kiểm tra lần lượt hai tình huống của [biên bản Widget](reviews/widget-test.json). Nếu chỉ đổi mã và cập nhật mã băm, biên bản nguồn cũ phải bị từ chối. Giả lập cập nhật cả biên bản trong thư mục tạm, cổng vẫn phải bắt được việc mất lời gọi thay đổi XML. Kiểm tra nguồn nghiêm ngặt đạt. Kiểm tra phát hành từ chối vì các lỗi và phép thử Android còn thiếu. Tám ca Node và hai ca bảo mật npm đạt. Đã thử chuẩn bị gói bằng khóa tạm, không truy cập khóa sản xuất.
+
+[Phép thử đảo thứ tự Zalo](34-zalo-reverse.md) loại trừ khác biệt về thứ tự và cách gọi cài đặt trong lần đo này. Chưa tách riêng tác động của cấu trúc ZIP và chữ ký. [Đợt kiểm tra ba ứng dụng gốc](portfolio/README.md) chỉ bổ sung chứng cứ khảo sát. Không thêm bản vá khi chưa xác nhận nhu cầu và vị trí tác động riêng.
