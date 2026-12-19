@@ -14,10 +14,10 @@ Mục này cập nhật trạng thái của ứng viên và GitHub tại commit 
 | Zalo 26.12.02 | FAIL · BLOCKED | Bản ký lại không chỉnh sửa tự thoát trên API 34/35; rà tĩnh chưa gắn được `System.exit(0)` quan sát được với một callsite cụ thể. Không thêm hook suy đoán |
 | Locket 2.6.0 | MANUAL_TEST_REQUIRED | Thay đổi kích thước widget hoạt động trên Pixel Launcher AVD; chưa nghiệm thu ảnh/đồng bộ sau đăng nhập trên điện thoại thử riêng |
 | Thiết bị hiện có | REAL_DEVICE_TEST_REQUIRED | ADB chỉ thấy Xiaomi chính `22081212G` và emulator cũ `emulator-5554`; AVD Zalo sạch dùng để kiểm tra công cụ đã được tắt. Không dùng Xiaomi |
-| Chẩn đoán callsite Zalo | BLOCKED trong SDK hiện có | AVD Android 15 `user/release-keys`, `ro.debuggable=0`; `adb root` bị từ chối. Chi tiết và giới hạn ở [biên bản 23](../engineering/23-zalo-runtime-instrumentation-availability.md) |
+| Chẩn đoán callsite Zalo | BLOCKED · cần APK stock xác minh | Đã cài AOSP API 35 riêng, root được; Frida 17.32.1 chạy và liệt kê tiến trình. Chưa cài ứng dụng do không có bộ split stock đã xác minh. AVD đã tắt; xem [biên bản 24](../engineering/24-zalo-aosp-frida-readiness.md) |
 | Thẻ và bản phát hành | Giữ nguyên; chưa có v2.0.0 | `main`=`a476c2e`, `dev`=`44bcdff`; stable mới nhất `v1.159.0`, prerelease được công bố sau đó `v1.159.0-dev.2` |
 | Metadata tải bản phát hành | Giữ nguyên chủ ý | `patches-bundle.json` tiếp tục trỏ bản phát hành có thật gần nhất `v1.159.0-dev.2`; không tự tạo URL cho `2.0.0-dev.1` chưa công bố. Danh mục ứng viên vẫn ghi riêng ở `patches-list.json` |
-| Đính chính lịch sử | PASS | Đợt đầu cập nhật 373/373 mô tả; đợt tiếp theo thêm thông báo SIL/nguồn gốc cho 322/373. Không thay thẻ hay tài sản; xem [checkpoint 20](../engineering/20-historical-notice-migration-applied.md) |
+| Đính chính lịch sử | PASS · trong PR nháp | Đợt đầu cập nhật 373/373 mô tả; đợt tiếp theo thêm thông báo SIL/nguồn gốc cho 322/373 trong nhánh ứng viên. Chưa sửa thẻ hay tài sản; xem [checkpoint 20](../engineering/20-historical-notice-migration-applied.md) |
 | Issue Zalo #343 | OPEN | PR #342 và #344 đã gộp ba sửa chữa được maintainer nêu; hai nút mắt và tương phản icon vẫn cần reporter retest |
 | Issue Locket #348 | OPEN · chưa tái hiện | Báo cáo Android 16/API 36 ghi 28/48 patch, `hookHits=29`, không có lỗi diagnostics; thiếu bước tái hiện và tên tính năng lỗi |
 
