@@ -90,3 +90,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Kiểm tra trên Xiaomi sau 1bffc022
 
 [Biểu mẫu Locket trên điện thoại và đối chứng Zalo API 35](42-phone-entry.md). Đã thay bản cài Locket theo yêu cầu mới. Bản giữ tên gói gốc mở được biểu mẫu. Chưa xác nhận tài khoản hoặc tương thích máy chưa root. Zalo ký thử vẫn tự thoát dù giữ nguyên vị trí dữ liệu.
+
+## Locket sau b821a9ce
+
+[Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.

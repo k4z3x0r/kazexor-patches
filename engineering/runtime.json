@@ -12,7 +12,8 @@
     "stockColdStartMs": 5910,
     "stockSamplePssKiB": 76605,
     "providerRegistration": "PASS",
-    "feature": "MANUAL_TEST_REQUIRED"
+    "feature": "BLOCKED",
+    "authentication": "FAIL"
   },
   "zalo": {
     "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",

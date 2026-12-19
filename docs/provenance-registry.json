@@ -98,13 +98,13 @@
     },
     {
       "path": ".github/scripts/generate_patches_readme.py",
-      "sha256": "f31f9ae9597c9ce30dbfb8921309ffc5d0ebd9fb829a8998d4df910dcdb59432",
+      "sha256": "9eff29920ec858f443f97499db9d9585534c78b77ad4433cd6f86627698c70d3",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "component": "catalog-docs",
       "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/.github/scripts/generate_patches_readme.py",
-      "history": "2026-12-19 · bản thử dùng trạng thái từ biên bản, tạo tài liệu ngoại tuyến và kiểm tra đồng bộ",
+      "history": "2026-12-19 · bản thử dùng trạng thái từ biên bản, tạo tài liệu ngoại tuyến và kiểm tra đồng bộ Phân biệt mở biểu mẫu với xác thực thất bại trên điện thoại.",
       "dependencies": [
         "Python 3.12+",
         "patches-list.json",
@@ -1030,7 +1030,7 @@
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
     "engineering/validation.json": "eb20ce6505f6f88f7161f0400f907b361ea17db7e7a9fd5ef8abc0f2afba67ad",
-    "engineering/runtime.json": "6a4225827fa32f40c7facb42ea42f91794623e8f95382759753593837e076cab",
+    "engineering/runtime.json": "d816f52ae47b12e1ffa157eb2f70c14d0f591ae856bb15130a205b1f770f946d",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
@@ -1040,7 +1040,7 @@
     "engineering/reviews/release-automation.json": "49c2a8c5a5d115c14f09c21aff29524657ede8484644190aede2c8386b7a1bfe",
     "engineering/zalo-api35-four-arms.json": "c60fe6ba8759f736b48da241c17c83be0abfb0ffe3d4477d14b2eb714e67f1d3",
     "engineering/locket-api35-widget-retest.json": "152fef3191cf539d9c8f901182f80ff0141e2eb3898445c7407b58821ea8141b",
-    "engineering/portfolio/inventory.json": "1e7b6dce147d35ceb0605605cd95f1abb51b34e111a870e705772bc1c37fa75d",
+    "engineering/portfolio/inventory.json": "f0675a020f31cbe9048040e6ca4f99e898f0f6b360d785003711cb68a9ea6fc0",
     "engineering/portfolio/local-inputs.json": "f904f03494ac4017132e81d6dc24307b3c445194cee23de06f5f8d11e8267960",
     "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
     "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
@@ -1068,6 +1068,7 @@
     "engineering/reviews/preserved-control.json": "5f85f936e28d6b27fe59f3274e97cedbca731c914739cf67a3e1a42fb1afeb75",
     "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df",
     "engineering/locket-api35-phone-entry.json": "8e47b3c615b58cbf1e66d64f312ede5d495b169760cbf77c68f2fa3aeadc910b",
-    "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e"
+    "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e",
+    "engineering/locket-auth-service.json": "481322ebd03bd5291e8afc34f781e9ad0409cbc8566923b0f2740e54b5f7fc50"
   }
 }

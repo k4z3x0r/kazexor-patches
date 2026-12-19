@@ -527,7 +527,7 @@
     "branch": "codex/v2-locket",
     "worktree": "../task-locket",
     "scope": "experimental",
-    "status": "MANUAL_TEST_REQUIRED"
+    "status": "BLOCKED"
   },
   {
     "task": "APP-34",

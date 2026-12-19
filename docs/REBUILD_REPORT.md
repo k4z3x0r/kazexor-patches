@@ -4,6 +4,8 @@
 
 ## Kết quả đối chiếu mới nhất
 
+[Locket trên Xiaomi](../engineering/43-locket-auth.md) mở được biểu mẫu nhưng dịch vụ từ chối xác thực trên bản ký thử. [Đối chứng Zalo giữ căn chỉnh](../engineering/41-zalo-preserved.md) vẫn tự thoát.
+
 [Xem bảng công việc](../engineering/29-master.md) và [kiểm kê mã nguồn](../engineering/30-tree-audit.md). Đã tìm thấy và [xác minh đủ bảy phần APK gốc](../engineering/29-android-lab.md). Nhận định thiếu bộ Zalo ở mốc cũ đã được thay thế. Bốn lượt thử [Zalo trên Android 15](../engineering/32-zalo-four-arms.md) xác nhận bản chỉ ký lại đã tự thoát. [Locket trên hai máy ảo mới](../engineering/32-locket-acceptance.md) đạt kiểm tra widget trước đăng nhập. Chưa thể xác nhận 56 gói khác trong [danh mục lịch sử](../engineering/portfolio/README.md). Giữ chặn công bố.
 
 ## Ảnh chụp lịch sử trước đợt xác minh mới

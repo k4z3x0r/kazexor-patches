@@ -1,0 +1,7 @@
+# Locket · Dịch vụ từ chối yêu cầu sau khi mở biểu mẫu
+
+**BLOCKED**. [Lượt mở biểu mẫu](42-phone-entry.md) và lần gửi yêu cầu xác thực là hai phép thử riêng. Ngày 19/12/2026 UTC, trên Xiaomi Android 15 đã root, người thử báo đăng nhập thất bại sau bước nhập mật khẩu. Giao diện báo không thể đăng nhập. Nhật ký đã lọc theo UID của bản 2.6.0 ký thử ghi sáu thông báo lỗi nội bộ kèm Permission denied ở thao tác signInWithPassword. Đây là số dòng ghi nhận, không dùng để đếm số lần thử. Firebase Installations trả HTTP 403 và ACCESS_DENIED. Yêu cầu lấy mã App Check cũng bị từ chối. Không thấy mã INVALID_PASSWORD trong mẫu. Không kết luận mật khẩu đúng hoặc sai, không quy toàn bộ lỗi cho một dịch vụ hay chứng thư cụ thể.
+
+Đã gỡ bộ thử và cài bốn phần gốc cùng phiên bản trên chính điện thoại. Xác minh từng chữ ký, SHA-256 trước và sau cài. Mở được biểu mẫu email. Chưa ghi nhận 403 trong lượt mở ban đầu của bộ gốc. Chưa có kết quả gửi biểu mẫu tương đương ở thời điểm chốt hồ sơ. Không dùng sự vắng mặt của lỗi lúc mở để suy ra đăng nhập thành công.
+
+[Bằng chứng tối thiểu](locket-auth-service.json) chỉ giữ mã lỗi, kết quả, băm và thông tin môi trường. Không lưu nội dung tài khoản, mã xác thực, nhật ký thô hoặc hình màn hình. Không tự thử lại mật khẩu, thay mã dịch vụ hoặc bỏ kiểm tra xác thực. Giữ bản chính thức để sử dụng và đối chiếu. Chỉ mở lại nghiệm thu ứng viên sau khi có cấu hình được nhà cung cấp chấp nhận và thử thành công trên thiết bị đủ điều kiện.

@@ -12,10 +12,10 @@ Các bản vá tĩnh mặc định bỏ chọn. Dựng lại từ [APK gốc](do
 
 Lower both Locket widget resize limits from 110 dp to 48 dp. The initial size stays at 2 × 2 cells. Available sizes depend on your launcher.
 
-Khởi động `PASS` · Nghiệm thu tính năng `MANUAL_TEST_REQUIRED`
+Khởi động `PASS` · Nghiệm thu tính năng `BLOCKED`
 
 Ngưỡng kéo giảm từ 110 xuống 48 dp trên cả hai chiều. Kích thước ban đầu vẫn là 2 × 2 ô. [Pixel Launcher](engineering/02-widget-launcher.md) cho phép thu xuống 1 × 1 ô.
-Chưa xác minh ảnh, đồng bộ và cắt xén sau đăng nhập.
+[Dịch vụ từ chối đăng nhập trên bản ký thử](engineering/43-locket-auth.md). Chưa nghiệm thu đồng bộ ảnh và thông báo.
 
 ## Zalo (com.zing.zalo)
 

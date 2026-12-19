@@ -1,13 +1,13 @@
 ![KazeXor Patches v2 · Chưa phát hành](.github/assets/kazexor-banner-v2.svg)
 
-**Chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher. Zalo tự thoát sau khi ký thử. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
+**Chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher nhưng [đăng nhập thất bại trên bản ký thử](engineering/43-locket-auth.md). Zalo tự thoát sau khi ký thử. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
 
 <!-- PATCHES_START -->
 **2.0.0-dev.1** · **2 bản vá** cho **2 ứng dụng** · [Chi tiết và giới hạn](PATCHES.md)
 
 | Ứng dụng | Phiên bản thử | Khởi động | Nghiệm thu tính năng |
 |---|---|---|---|
-| [**Locket**](PATCHES.md#locket-comlocketlocket) | 2.6.0 | `PASS` | `MANUAL_TEST_REQUIRED` |
+| [**Locket**](PATCHES.md#locket-comlocketlocket) | 2.6.0 | `PASS` | `BLOCKED` |
 | [**Zalo**](PATCHES.md#zalo-comzingzalo) | 26.12.02 | `FAIL` | `BLOCKED` |
 <!-- PATCHES_END -->
 
