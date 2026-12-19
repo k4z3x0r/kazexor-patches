@@ -41,3 +41,15 @@
 2. Khi điện thoại thử riêng hiện trong ADB, thực hiện nghiệm thu Locket bằng tài khoản và ảnh thử riêng.
 3. Tiếp tục Zalo khi có APK stock đúng phiên bản với chữ ký/hash đã xác minh.
 4. Giữ PR #347 ở nháp đến khi lệch artifact được giải thích, review và các cổng runtime bắt buộc đạt.
+
+## Theo dõi — đã khắc phục lệch artifact Windows/Linux
+
+- Thời điểm xác minh: 2026-12-19 13:57 UTC; mã nguồn đang có thay đổi chưa đẩy sau HEAD `62d8ece7422d6f60121bb09cb312cbd5814e61a6`.
+- Tải artifact MPP từ PR-run `50494142697`, ID `17312570761`, SHA-256 `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`.
+- So từng entry giữa MPP Windows và MPP CI xác định hai khác biệt: tệp giấy phép bị checkout CRLF thay vì LF; timestamp của `classes.dex` bị tạo theo múi giờ `Asia/Bangkok` thay vì UTC. Nội dung DEX và các lớp `.class` vốn đã khớp.
+- Sửa `patches/build.gradle.kts` để chuẩn hóa `LICENSE` và `NOTICE` nhúng thành LF; sửa `settings.gradle.kts` để đặt cả thuộc tính lẫn cache múi giờ mặc định của JVM về UTC trước khi chạy tác vụ. Chỉ đặt `user.timezone` trong `gradle.properties` không đủ vì cache múi giờ đã được JVM khởi tạo; dòng thử nghiệm đó đã được gỡ.
+- Cập nhật SHA-256 của hai nguồn dẫn xuất trong `docs/provenance-registry.json`.
+- Dựng sạch Windows không đặt `JAVA_TOOL_OPTIONS`, hai lượt độc lập (`clean buildAndroid ... --no-build-cache`, lượt hai có `--rerun-tasks`) đều sinh đúng SHA-256 đã kiểm chứng `0dc48d…`.
+- Cổng provenance: `PASS`, 229 thành phần Gradle, 398 tệp đã ghim. `scripts/test_gate.py`: `PASS`, 78/78. `scripts/check_docs.py`: `PASS`, 45 Markdown và danh mục.
+- Kết quả build/cổng trên là cục bộ trên mã nguồn đã sửa. CI cho commit chứa các sửa này chưa chạy; cần đẩy checkpoint/các sửa rồi xác minh CI mới trước khi xem phần build đã được xác nhận trên PR.
+- Blocker runtime vẫn giữ nguyên: điện thoại thử chưa kết nối; APK stock Zalo 26.12.02 có chữ ký hợp lệ chưa có; Zalo/Locket sau đăng nhập chưa nghiệm thu. Không merge hoặc phát hành.

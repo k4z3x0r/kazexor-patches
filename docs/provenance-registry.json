@@ -197,7 +197,7 @@
     },
     {
       "path": "patches/build.gradle.kts",
-      "sha256": "f861da5327e2e09030d6bf316020f731df03485049183f441b146af446020c4b",
+      "sha256": "f8a9c1366d366796a04940b18d91e09208e30a38e425f87a7647183e396886a4",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
@@ -681,7 +681,7 @@
     },
     {
       "path": "settings.gradle.kts",
-      "sha256": "701e702a5c775f0ae4aefd9ad3287527efa55481e42fc10e221f1518b2023816",
+      "sha256": "9965fd9ffa01825240fa4651dd2bb2aca559a108dc56debc9c00860ffa5f5a61",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",

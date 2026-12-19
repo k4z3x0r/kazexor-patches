@@ -135,6 +135,16 @@ tasks.processResources {
     from(listOf(rootProject.file("LICENSE"), rootProject.file("NOTICE"))) {
         into("META-INF/kazexor")
     }
+    doLast {
+        listOf("META-INF/kazexor/LICENSE", "META-INF/kazexor/NOTICE").forEach { relativePath ->
+            val embeddedNotice = destinationDir.resolve(relativePath)
+            check(embeddedNotice.isFile) { "Missing embedded notice: $relativePath" }
+            val normalized = embeddedNotice.readText(Charsets.UTF_8)
+                .replace("\r\n", "\n")
+                .replace("\r", "\n")
+            embeddedNotice.writeText(normalized, Charsets.UTF_8)
+        }
+    }
 }
 
 // Dùng thời điểm chốt đầu vào để hai lần dựng cùng nguồn cho cùng siêu dữ liệu.
