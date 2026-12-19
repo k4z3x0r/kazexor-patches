@@ -4,12 +4,12 @@
 
 ## Trạng thái hiện tại đã đối chiếu
 
-Mục này cập nhật trạng thái của ứng viên và GitHub tại commit `29876396b42afb5fc59d652d7e82a5b4db46bfbd` (19/12/2026 UTC). Các mốc CI cũ hơn bên dưới là bằng chứng lịch sử của từng lần chạy, không thay thế trạng thái hiện tại ở đây.
+Mục này ghi trạng thái ứng viên và GitHub đã xác minh tại commit `6f8b3201e1b7e570445719fef5390672e32f525e` (19/12/2026 UTC). Các lần CI gần commit này ở bên dưới; một commit tài liệu tiếp theo cập nhật checkpoint AOSP/Frida.
 
 | Hạng mục | Trạng thái hiện tại | Bằng chứng |
 |---|---|---|
-| PR triển khai | OPEN · DRAFT · CLEAN; `rebuild/v2` → `dev`, chưa có review | [PR #347](https://github.com/k4z3x0r/kazexor-patches/pull/347), đầu PR `29876396`, đầu `dev` `44bcdff` |
-| CI và CodeQL | PASS trên commit hiện tại | [CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50485581563) và [CodeQL](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50485581551) |
+| PR triển khai | OPEN · DRAFT · CLEAN; `rebuild/v2` → `dev`, chưa có review | [PR #347](https://github.com/k4z3x0r/kazexor-patches/pull/347), đầu PR `6f8b3201`, đầu `dev` `44bcdff` |
+| CI và CodeQL | PASS trên commit `6f8b3201` | [CI Windows](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50487462149), [CI Linux](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50487465848) và [CodeQL](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50487465960) |
 | Cổng provenance phát hành | FAIL đúng theo bằng chứng runtime | `python scripts/provenance_attribution_gate.py --strict` PASS; `--strict --release` từ chối vì Zalo API 34/35, khởi động/tính năng Zalo và nghiệm thu tính năng Locket |
 | Zalo 26.12.02 | FAIL · BLOCKED | Bản ký lại không chỉnh sửa tự thoát trên API 34/35; rà tĩnh chưa gắn được `System.exit(0)` quan sát được với một callsite cụ thể. Không thêm hook suy đoán |
 | Locket 2.6.0 | MANUAL_TEST_REQUIRED | Thay đổi kích thước widget hoạt động trên Pixel Launcher AVD; chưa nghiệm thu ảnh/đồng bộ sau đăng nhập trên điện thoại thử riêng |
