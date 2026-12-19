@@ -58,7 +58,7 @@ REQUIRED_EVIDENCE = {
     "engineering/apk-comparison.json", "engineering/locket-login-entry.json",
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
-    "engineering/zalo-api34.json",
+    "engineering/zalo-api34.json", "engineering/zalo-api34-timed.json",
     "engineering/zalo-api35-control-retest.json",
     "engineering/zalo-api35-paired-retest.json",
     "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
@@ -206,8 +206,8 @@ def verify_zalo_case(root, runtime, validation):
               runtime["zalo"]["exit"] == "EXIT_SELF status=0", "Missing Zalo exit evidence")
 
 
-def verify_android14(root, runtime, baseline):
-    data = parse(root, "engineering/zalo-api34.json")
+def verify_android14(root, runtime, baseline, *, timed=False):
+    data = parse(root, "engineering/zalo-api34-timed.json" if timed else "engineering/zalo-api34.json")
     check(data["avds"] == {mode: f"kazexor-zalo-api34-{mode}" for mode in ("stock", "control", "patched")} and
           data["sdk"] == 34 and
           data["build"] == "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys" and
@@ -232,6 +232,11 @@ def verify_android14(root, runtime, baseline):
             type(sample[key]) is bool for sample in run["samples"] for key in ("running", "foreground")) and
             [sample["waitAfterStartSeconds"] for sample in run["samples"]] == [3, 7, 15],
             "Incomplete Android 14 samples")
+        if timed:
+            check(all(type(sample.get("elapsedMs")) is int and
+                      1000 * target <= sample["elapsedMs"] < 1000 * (target + 1)
+                      for target, sample in zip((3, 7, 15), run["samples"], strict=True)),
+                  "Invalid Android 14 sample timing")
         exits = run["exits"]
         check(isinstance(exits, list) and all(type(e["reason"]) is int and type(e["status"]) is int
               and isinstance(e["name"], str) and e["name"] and
@@ -258,6 +263,7 @@ def verify_android14(root, runtime, baseline):
                                 for e in exits),
                   "Missing Android 14 exit evidence")
         observed[mode] = "PASS" if stayed and not exits else "FAIL"
+        check(run["status"] == observed[mode], "Android 14 run status contradicts exits")
     check(observed == runtime["zalo"]["api34"] and observed["stock"] == "PASS",
           "Android 14 observation contradicts status")
     return observed["patched"]
@@ -690,7 +696,8 @@ def audit(root=ROOT, release=False, verbose=False):
     verify_split_observation(root, baseline["zalo"], runtime)
     verify_reverse_pair(root, baseline["zalo"], runtime)
     verify_zalo_case(root, runtime, validation)
-    if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
+    verify_android14(root, runtime, baseline["zalo"])
+    if verify_android14(root, runtime, baseline["zalo"], timed=True) != "PASS":
         blocked.append("zalo.api34=FAIL")
     if verify_android35_control(root, runtime, baseline["zalo"]) != "PASS":
         blocked.append("zalo.api35_control=FAIL")

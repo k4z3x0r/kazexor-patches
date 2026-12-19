@@ -499,6 +499,18 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete paired"):
             audit(self.root)
 
+    def test_api34_cumulative_wait_is_not_a_launch_timestamp(self):
+        self.update_evidence("engineering/zalo-api34-timed.json", lambda d:
+                             d["runs"]["stock"]["samples"][1].update(elapsedMs=10000))
+        with self.assertRaisesRegex(ValueError, "Invalid Android 14 sample timing"):
+            audit(self.root)
+
+    def test_api34_foreground_cannot_hide_exits(self):
+        self.update_evidence("engineering/zalo-api34-timed.json", lambda d:
+                             d["runs"]["control"].update(status="PASS"))
+        with self.assertRaisesRegex(ValueError, "Android 14 run status contradicts exits"):
+            audit(self.root)
+
     def test_api34_control_substitution(self):
         self.update_evidence("engineering/zalo-api34.json", lambda d:
                              d["runs"]["control"].update(installed=d["runs"]["stock"]["installed"]))
