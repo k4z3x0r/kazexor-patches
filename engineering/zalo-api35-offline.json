@@ -1,0 +1,269 @@
+{
+  "testedUtc": "2026-12-19",
+  "source": "fa18f12c76cd58b2dac0fe169ded26fa19e6f619",
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
+  "stockSigner": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "order": [
+    "stock",
+    "preserved",
+    "merged",
+    "patched"
+  ],
+  "physical": false,
+  "accountUsed": false,
+  "installMode": "--no-incremental",
+  "runs": {
+    "stock": {
+      "offlineBeforeInstall": true,
+      "offlineBeforeStart": true,
+      "avd": "kx-zalo-offline-35",
+      "variant": "stock",
+      "sdk": 35,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": true,
+          "foreground": true,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": true,
+          "foreground": true,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": true,
+          "foreground": true,
+          "offline": true
+        }
+      ],
+      "exits": [],
+      "filteredRuntimeCategories": {},
+      "filteredExceptionTypes": [
+        "java.lang.NullPointerException",
+        "java.net.UnknownHostException",
+        "org.json.JSONException"
+      ],
+      "status": "PASS"
+    },
+    "preserved": {
+      "offlineBeforeInstall": true,
+      "offlineBeforeStart": true,
+      "avd": "kx-zalo-offline-35",
+      "variant": "preserved",
+      "sdk": 35,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "064784c51793057d36e5e73cdbe72951f91934a95d1d7b220de96ee189ee3de2",
+        "8d113180cae46c2e7b3d7cf187e34ea4bdf0ec5b6339096454d9031356587481",
+        "9fa1784f09d63515939466676e2f377f9329df63a4e8b668274f5b221e12f343"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "filteredRuntimeCategories": {
+        "system_exit_call": 1
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
+    },
+    "merged": {
+      "offlineBeforeInstall": true,
+      "offlineBeforeStart": true,
+      "avd": "kx-zalo-offline-35",
+      "variant": "merged",
+      "sdk": 35,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "705f29fa0806d530703e3ca3a9aed9d86f56f95fc0ca047dacc956c96f700c2d"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3001,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "filteredRuntimeCategories": {
+        "system_exit_call": 1
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
+    },
+    "patched": {
+      "offlineBeforeInstall": true,
+      "offlineBeforeStart": true,
+      "avd": "kx-zalo-offline-35",
+      "variant": "patched",
+      "sdk": 35,
+      "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+      "abi": [
+        "x86_64",
+        "arm64-v8a"
+      ],
+      "waitSeconds": [
+        3,
+        7,
+        15
+      ],
+      "installed": [
+        "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f"
+      ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
+      "startOk": true,
+      "settleSeconds": 30,
+      "baselineExitRecords": 0,
+      "samples": [
+        {
+          "waitAfterStartSeconds": 3,
+          "elapsedMs": 3000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 7,
+          "elapsedMs": 7000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        },
+        {
+          "waitAfterStartSeconds": 15,
+          "elapsedMs": 15000,
+          "running": false,
+          "foreground": false,
+          "offline": true
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "filteredRuntimeCategories": {
+        "system_exit_call": 1
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
+    }
+  }
+}

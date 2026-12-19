@@ -1093,6 +1093,7 @@
     "engineering/reviews/merge-comparison.json": "b77a2e206adb14d3be6cbba790dbb396a98cecffa7119d23fa83e437ed5596a7",
     "engineering/merge-comparison.json": "f4828726a465ffd3fcac611a7de9e583679e29fd7161f2713c4565971099aeeb",
     "engineering/reviews/widget-control.json": "b6cac8f6dfb7bef411b264a7b50b31c7f8f9438aba8e894b6d3c3af36aea51f7",
-    "engineering/widget-control.json": "70c29b027e047fafe6079705365c026b5d2aa65dc6d173b5ec8c58a974686aae"
+    "engineering/widget-control.json": "70c29b027e047fafe6079705365c026b5d2aa65dc6d173b5ec8c58a974686aae",
+    "engineering/zalo-api35-offline.json": "862e451c37d55af00915e736c18a52d782958d083f220b3af0433a24c7a2137a"
   }
 }

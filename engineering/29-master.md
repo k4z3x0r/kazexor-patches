@@ -136,3 +136,7 @@ Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu c
 ## So sánh ba bản Locket
 
 [Đối chứng bổ sung](50-widget-control.md) trên bản gộp không bật bản vá giữ kích thước 452 × 588 px như bản gốc. Chỉ bản vá thu còn 205 × 273 px. Kết quả giới hạn ở Pixel Launcher trước đăng nhập.
+
+## Zalo trên API 35 khi không có mạng mặc định
+
+[Đo bốn bộ cài](51-zalo-offline.md) ghi nhận bản gốc ở tiền cảnh cả ba mốc. Cả ba bộ ký thử có EXIT_SELF 0 kể cả khi không gộp và không vá. Giữ **BLOCKED** cho khởi động và chia sẻ.
