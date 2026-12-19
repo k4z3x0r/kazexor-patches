@@ -86,3 +86,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Bổ sung sau ad583166
 
 03 và 06 đã [đo đối chứng giữ căn chỉnh](41-zalo-preserved.md) ở Android 14. Không mục nào trong 10.972 mục chung đổi vị trí, nhưng có 16 bản ghi tự thoát. 06 bổ sung đối chiếu tất cả phần APK gốc và [quan sát từng bước trên máy thật](13-device-acceptance.md). Không tạo biên bản nghiệm thu khi chưa thử.
+
+## Kiểm tra trên Xiaomi sau 1bffc022
+
+[Biểu mẫu Locket trên điện thoại và đối chứng Zalo API 35](42-phone-entry.md). Đã thay bản cài Locket theo yêu cầu mới. Bản giữ tên gói gốc mở được biểu mẫu. Chưa xác nhận tài khoản hoặc tương thích máy chưa root. Zalo ký thử vẫn tự thoát dù giữ nguyên vị trí dữ liệu.

@@ -46,3 +46,7 @@ Cả 58 mã gói có đánh giá riêng. [Danh mục](portfolio/README.md) liên
 ## Bổ sung sau ad583166
 
 [Đối chứng giữ căn chỉnh](41-zalo-preserved.md) vẫn tự thoát khi 149.510.433 byte đầu cộng trên ba phần giống hệt bản gốc. Không cần dịch chuyển mục ZIP để tái hiện. Chưa xác minh nguyên nhân nội bộ. Cổng nghiệm thu máy riêng hiện từ chối biên bản chỉ ghi băm hoặc nhãn trạng thái.
+
+## Kiểm tra trên Xiaomi sau 1bffc022
+
+[Biểu mẫu Locket trên điện thoại và đối chứng Zalo API 35](42-phone-entry.md). Đã thay bản cài Locket theo yêu cầu mới. Bản giữ tên gói gốc mở được biểu mẫu. Chưa xác nhận tài khoản hoặc tương thích máy chưa root. Zalo ký thử vẫn tự thoát dù giữ nguyên vị trí dữ liệu.

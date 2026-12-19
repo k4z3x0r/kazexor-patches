@@ -1066,6 +1066,8 @@
     "engineering/reviews/timed-observations.json": "f8ad0846c93e8237c4e076242d928a8afc3e989e1383db4724813b2a710905a2",
     "engineering/zalo-api34-timed.json": "15fe470044edd337034acba7b6416224965b13b81f2300f55f70a6f016ca71d0",
     "engineering/reviews/preserved-control.json": "5f85f936e28d6b27fe59f3274e97cedbca731c914739cf67a3e1a42fb1afeb75",
-    "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df"
+    "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df",
+    "engineering/locket-api35-phone-entry.json": "8e47b3c615b58cbf1e66d64f312ede5d495b169760cbf77c68f2fa3aeadc910b",
+    "engineering/zalo-api35-preserved.json": "3d3c83cf982bba2c9bad84aa3b85a583e19a92f732d7422df385c4001b74ec8e"
   }
 }
