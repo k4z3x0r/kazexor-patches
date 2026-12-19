@@ -621,7 +621,7 @@
     },
     {
       "path": "scripts/observe_zalo.py",
-      "sha256": "fe94a6a4407b60501db4fbe26556649a1d7b7d8d73c33911879ab735feec4b11",
+      "sha256": "13a9ec080b3946c347816ede72fe77b310aabaf9bcf9639ec936989cc1020bbc",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -639,12 +639,12 @@
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
       ],
-      "sourceCommit": "8e8396b448b6ed2ffd0e254f29a5249f3119b531",
-      "review": "engineering/reviews/lab-origin.json"
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
     },
     {
       "path": "scripts/observe_zalo_isolated.py",
-      "sha256": "ee54c545345e7a6f96f6bd3590b2b9241e31fd0f846287c0e433700b3bf736db",
+      "sha256": "bfe57604343599a09fc0df68965bef948160ace925947f1f5f7ebc8a7552a131",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -662,8 +662,8 @@
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
       ],
-      "sourceCommit": "9c662618001507ae855c49c88f2e6c8ae43a0117",
-      "review": "engineering/reviews/lab-origin.json"
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
     },
     {
       "path": "scripts/paired_locket.py",
@@ -689,7 +689,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "e59ddae4ec140170f8eaf762f86ea6452e961174ed6aef5063dc491bb527f9c7",
+      "sha256": "3048226dfd921df1ed81e14a15888be588dc7483432462bf893bf9656678ff33",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -706,8 +706,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/portfolio-checks.json",
-      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
+      "review": "engineering/reviews/timed-observations.json",
+      "sourceCommit": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "c7700929cb60359805c6feb728e73e10d44d5593e19aa09b71df144f9efd25f2",
+      "sha256": "6177292bbb462ba2af6001d07fc30d1f0f0b62b432299863dac92984fdf97664",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/portfolio-checks.json",
-      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
+      "review": "engineering/reviews/timed-observations.json",
+      "sourceCommit": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -867,9 +867,9 @@
       "tests": [
         "python scripts/test_zalo_exit.py"
       ],
-      "sha256": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724",
-      "sourceCommit": "2cbf1b703f21ccd8ee9d51d323c3e99c24087041",
-      "review": "engineering/reviews/lab-origin.json"
+      "sha256": "f6133bbd7093127951b43eb042c45c1b1f20d23964d0e879e1e1f006dd056d5b",
+      "sourceCommit": "64209bb09e519ce3de21a34c6709234b8b55b24e",
+      "review": "engineering/reviews/timed-observations.json"
     },
     {
       "path": "scripts/validate_stock.py",
@@ -1062,6 +1062,8 @@
     "engineering/portfolio/verified-inputs.json": "f3cbe9ad7baeb1b75cba1aa748c4e47fb270d4e5459ebb70d491d01364cdf270",
     "engineering/portfolio/APP-14-stock-api35.json": "fd5a9b1f2a3d6379f46ff55b67258d43b7b0b9b55b056facd16b02d3dc4242b3",
     "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",
-    "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743"
+    "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743",
+    "engineering/reviews/timed-observations.json": "f8ad0846c93e8237c4e076242d928a8afc3e989e1383db4724813b2a710905a2",
+    "engineering/zalo-api34-timed.json": "15fe470044edd337034acba7b6416224965b13b81f2300f55f70a6f016ca71d0"
   }
 }

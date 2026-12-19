@@ -38,3 +38,7 @@ Tại 99949ea8, 91 kiểm thử Python đạt, gồm kiểm tra lần lượt ha
 ## Hồ sơ đầu vào sau cdbfb406
 
 [Đối chiếu APK](39-portfolio-inputs.md) bổ sung kiểm chứng cục bộ 62 phần của 18 ứng dụng và kiểm tra hồi quy trên ba hồ sơ khởi động. Sổ hiện có 47 tệp nguồn, gồm công cụ kiểm tra đầu vào mới. Mốc 46 tệp ở trên phản ánh các lần rà trước. Không tăng số lượng bản vá. 40 gói còn lại chưa có bộ cài, 56 gói vẫn ngoài danh mục.
+
+## Phạm vi đã đánh giá sau 76a02aa3
+
+Cả 58 mã gói có đánh giá riêng. [Danh mục](portfolio/README.md) liên kết 56 hồ sơ bị loại và hai thử nghiệm. Chưa có đầu vào cho 40 gói. Trong 18 bộ có tệp, chỉ 5 bộ đủ căn cứ đối chiếu nhà phát hành. Đã sửa cách đo Android 14, [thử lại trên ba máy ảo](40-timed-observations.md) và giữ hồ sơ trước để đối chiếu. Trạng thái phát hành **BLOCKED**. Thư xin xem xét lại chưa gửi.

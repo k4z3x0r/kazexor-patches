@@ -76,3 +76,9 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 - 08 đã mở nhánh và thư mục riêng cho APP-15, APP-16, APP-17, APP-18, APP-19, APP-27 và APP-34. Cùng chín hồ sơ trước và hai ứng viên, đã có kết quả riêng cho toàn bộ 18 ứng dụng có APK. Còn 40 gói chưa có tệp đầu vào. Xem [kết quả và phạm vi](39-portfolio-inputs.md).
 - 06 thêm kiểm tra chứng thư theo phiên bản Android, tên phần APK, bộ nguồn công khai, phạm vi và tình huống bị lỗi trong ba lượt mở ứng dụng. Kiểm tra tại máy 18 bộ gồm 62 APK đạt. Có 5 bộ khớp đầy đủ hồ sơ nhà phát hành, 13 bộ chưa đủ căn cứ. Kiểm tra tệp không thay thế nghiệm thu tính năng.
 - Lần chạy đầu gặp 13 lỗi vì cập nhật tệp kiểm thử giữa lần chạy. Đã đối chiếu mã băm sau khi sửa và chạy lại đủ 101 kiểm thử tại 0e0a86f0, tất cả đạt. Chưa phát hành. Các giới hạn về đăng nhập, Zalo và máy riêng chưa thay đổi.
+
+## Đánh giá 58 gói và đo lại thời gian
+
+- 08 đã hoàn tất 40 hồ sơ còn thiếu theo nhánh và thư mục riêng. [Bảng tác vụ](portfolio/README.md) liên kết 56 đánh giá ngoài danh mục và hai ứng viên hiện có. Không mở thêm hỗ trợ từ thông tin cửa hàng. Còn thiếu đầu vào của 40 gói, 13 bộ khác chưa đủ căn cứ nhà phát hành.
+- 03 và 06 đã tái hiện lỗi lấy mẫu cộng dồn, gán nhầm lỗi giữa tiến trình và gộp dòng log lặp. Đã sửa tại 64209bb0. [Đối chứng mới](40-timed-observations.md) giữ riêng hồ sơ ban đầu. Thấy ứng dụng ở tiền cảnh chưa đủ để kết luận ổn định.
+- 04 kiểm tra lại mã băm trên máy ảo riêng. Vẫn thiếu nghiệm thu đăng nhập, camera, thông báo, đồng bộ, máy không root và các phép đo thiết bị. Không thay ứng dụng cá nhân. Bản Lab đổi tên vẫn bị loại.
