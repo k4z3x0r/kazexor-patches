@@ -70,3 +70,9 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 - 04 và 06 đã xác minh [chín lượt mở biểu mẫu](37-locket-login.md). Giữ mã gói gốc. Tên gói khác tái hiện lỗi trước khi nhập thông tin, kể cả khi còn nguyên bộ lọc đăng nhập. [Hai widget cạnh nhau](38-locket-lab-widget.md) chỉ đạt trong phạm vi thao tác trước đăng nhập. Chưa nghiệm thu tài khoản hoặc máy thường.
 - 08 đã mở riêng ba nhánh và thư mục theo sổ cho [Threads](portfolio/APP-28.md), [SoundCloud](portfolio/APP-42.md) và [Tinder](portfolio/APP-44.md). Không có đủ căn cứ để triển khai. SoundCloud đã có đệm ngang và vạch phân cách. Không thêm khoảng đệm khi chưa có phép đo.
 - Đã đối chiếu lại 56 vấn đề mở qua phân trang trước khi sửa. [PR 347](https://github.com/k4z3x0r/kazexor-patches/pull/347) vẫn ở trạng thái nháp sang dev. Không hợp nhất hoặc phát hành.
+
+## Đối chiếu đầu vào sau cdbfb406
+
+- 08 đã mở nhánh và thư mục riêng cho APP-15, APP-16, APP-17, APP-18, APP-19, APP-27 và APP-34. Cùng chín hồ sơ trước và hai ứng viên, đã có kết quả riêng cho toàn bộ 18 ứng dụng có APK. Còn 40 gói chưa có tệp đầu vào. Xem [kết quả và phạm vi](39-portfolio-inputs.md).
+- 06 thêm kiểm tra chứng thư theo phiên bản Android, tên phần APK, bộ nguồn công khai, phạm vi và tình huống bị lỗi trong ba lượt mở ứng dụng. Kiểm tra tại máy 18 bộ gồm 62 APK đạt. Có 5 bộ khớp đầy đủ hồ sơ nhà phát hành, 13 bộ chưa đủ căn cứ. Kiểm tra tệp không thay thế nghiệm thu tính năng.
+- Lần chạy đầu gặp 13 lỗi vì cập nhật tệp kiểm thử giữa lần chạy. Đã đối chiếu mã băm sau khi sửa và chạy lại đủ 101 kiểm thử tại 0e0a86f0, tất cả đạt. Chưa phát hành. Các giới hạn về đăng nhập, Zalo và máy riêng chưa thay đổi.

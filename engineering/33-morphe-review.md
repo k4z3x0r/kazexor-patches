@@ -34,3 +34,7 @@ Tại 99949ea8, 91 kiểm thử Python đạt, gồm kiểm tra lần lượt ha
 ## Bổ sung về Locket sau 04069570
 
 [Đối chứng đăng nhập](37-locket-login.md) xác nhận chỉ việc đổi thuộc tính package trong cặp thử đã đủ tái hiện lỗi trước biểu mẫu. Bản vá dùng tên gói gốc hiển thị ô email. Chưa xác nhận đăng nhập. Bản sao cài cạnh ứng dụng chính chỉ là thử nghiệm và không đủ điều kiện phân phối. [Phép đo widget bản sao](38-locket-lab-widget.md) không thay đổi kết luận này. Lượt chạy lại Morphe trả đúng băm của [hồ sơ kiểm chứng](validation.json). Không thay mã bản vá và danh mục.
+
+## Hồ sơ đầu vào sau cdbfb406
+
+[Đối chiếu APK](39-portfolio-inputs.md) bổ sung kiểm chứng cục bộ 62 phần của 18 ứng dụng và kiểm tra hồi quy trên ba hồ sơ khởi động. Sổ hiện có 47 tệp nguồn, gồm công cụ kiểm tra đầu vào mới. Mốc 46 tệp ở trên phản ánh các lần rà trước. Không tăng số lượng bản vá. 40 gói còn lại chưa có bộ cài, 56 gói vẫn ngoài danh mục.
