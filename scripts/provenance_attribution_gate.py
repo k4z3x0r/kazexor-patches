@@ -521,6 +521,29 @@ def verify_reverse_pair(root, spec, runtime):
         "Reverse pair ZIP mismatch")
 
 
+def verify_portfolio_notes(root, tasks, specs):
+    folder = root / "engineering/portfolio"
+    sources = [line.split("|") for line in read(root, "engineering/portfolio/public-sources.md").splitlines()
+               if line.startswith("| APP-")]
+    check(len(sources) == len(tasks), "Incomplete portfolio sources")
+    notes = {path.stem for path in folder.glob("APP-*.md")}
+    check(notes == {task["task"] for task in tasks if task["scope"] == "excluded"},
+          "Missing or unexpected application review")
+    for task, row, spec in zip(tasks, sources, specs, strict=True):
+        name, package = task["task"], task["package"]
+        check(len(row) == 5 and row[1].strip() == name and row[2].strip() == f"`{package}`"
+              and re.fullmatch(r"\[[^\]]+\]\(https://[^\s)]+\)", row[3].strip()),
+              f"Incorrect public source: {name}")
+        if name in notes:
+            note = read(root, f"engineering/portfolio/{name}.md")
+            check(note.startswith(f"# {name} ") and re.search(rf"(?<![\w.]){re.escape(package)}(?![\w.])", note)
+                  and task["owner"] in note and task["status"] in note
+                  and f"]({name}.md)" in spec[4], f"Application review mismatch: {name}")
+    for path in folder.glob("*.md"):
+        for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf8")):
+            check_docs.check_link(root, path.relative_to(root).as_posix(), target)
+
+
 def verify_portfolio(root, catalog, release):
     tasks = parse(root, "engineering/portfolio/inventory.json")
     history = [json.loads(line) for line in read(root, "engineering/v2/history/tags.jsonl").splitlines()]
@@ -550,6 +573,7 @@ def verify_portfolio(root, catalog, release):
         elif release:
             check(task["status"] == "PASS", f"Application review pending: {name}")
 
+    verify_portfolio_notes(root, tasks, specs)
     verify_portfolio_apks.verify(root)
 
 

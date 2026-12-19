@@ -62,6 +62,32 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Attribution: .releaserc"):
             audit(self.root)
 
+    def test_portfolio_wrong_source_even_when_repinned(self):
+        name = "engineering/portfolio/public-sources.md"
+        path = self.root / name
+        path.write_text(path.read_text(encoding="utf8").replace("`com.brave.browser`", "`com.brave.browser_beta`"),
+                        encoding="utf8")
+        self.change("docs/provenance-registry.json", lambda reg: reg["pinned"].update({name: source_hash(path)}))
+        with self.assertRaisesRegex(ValueError, "Incorrect public source: APP-07"):
+            audit(self.root)
+
+    def test_portfolio_review_cannot_disappear(self):
+        (self.root / "engineering/portfolio/APP-07.md").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing or unexpected application review"):
+            audit(self.root)
+
+    def test_portfolio_reviews_cannot_be_swapped(self):
+        folder = self.root / "engineering/portfolio"
+        shutil.copyfile(folder / "APP-07.md", folder / "APP-08.md")
+        with self.assertRaisesRegex(ValueError, "Application review mismatch: APP-08"):
+            audit(self.root)
+
+    def test_portfolio_rejects_broken_local_evidence(self):
+        with (self.root / "engineering/portfolio/APP-08.md").open("a", encoding="utf8") as note:
+            note.write("\n[Chứng cứ](missing.json)\n")
+        with self.assertRaisesRegex(ValueError, "Broken link"):
+            audit(self.root)
+
     def test_portfolio_missing_task(self):
         self.update_evidence("engineering/portfolio/inventory.json", lambda rows: rows.pop())
         with self.assertRaisesRegex(ValueError, "Portfolio coverage"):
