@@ -661,7 +661,6 @@ def audit(root=ROOT, release=False, verbose=False):
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
     verify_split_observation(root, baseline["zalo"], runtime)
     verify_reverse_pair(root, baseline["zalo"], runtime)
-    verify_locket_login(root, baseline["locket"], runtime, validation)
     verify_zalo_case(root, runtime, validation)
     if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
         blocked.append("zalo.api34=FAIL")
@@ -736,6 +735,7 @@ def audit(root=ROOT, release=False, verbose=False):
     check(actual == validation["bundle"], f"Untested binary: {actual} expected {validation['bundle']}")
     if verbose:
         print(f"Validated MPP SHA-256: {actual}")
+    verify_locket_login(root, baseline["locket"], runtime, validation)
     if not release:
         verify_portfolio(root, catalog, release=False)
     else:
