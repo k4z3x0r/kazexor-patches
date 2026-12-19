@@ -1,0 +1,22 @@
+{
+  "testedUtc": "2026-12-19",
+  "environment": "Android 15 API 35, Pixel 6 AVD, Google Play x86_64 + arm64-v8a, WHPX, 3072 MiB, separate fresh data directories",
+  "testCertificateSHA256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "locket": {
+    "signed": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+    "install": "PASS", "launch": "PASS", "coldStartMs": 2052, "samplePssKiB": 124033,
+    "stockLaunch": "PASS", "stockColdStartMs": 5910, "stockSamplePssKiB": 76605,
+    "providerRegistration": "PASS", "feature": "MANUAL_TEST_REQUIRED"
+  },
+  "zalo": {
+    "signed": "f708d5e31de584c17b7c844837767536a7daf938fc591574becebc3833a1d3ed",
+    "install": "PASS", "launch": "FAIL", "attempts": 2, "exit": "EXIT_SELF status=0",
+    "stockLaunch": "PASS", "stockColdStartMs": 4938, "stockSamplePssKiB": 180010,
+    "resignedUnpatchedSplitsLaunch": "FAIL", "feature": "BLOCKED"
+  },
+  "device": "REAL_DEVICE_TEST_REQUIRED",
+  "battery": "NOT_RUN",
+  "network": "NOT_RUN",
+  "longRunAnr": "NOT_RUN",
+  "release": "BLOCKED"
+}

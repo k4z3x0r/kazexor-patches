@@ -1,0 +1,20 @@
+{
+  "bundle": "2659d491a512a6083c85fc2c58f342113c7f76312ce3bea7f5ebc86c9dee1c94",
+  "cli": "7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583",
+  "apps": {
+    "locket": {
+      "stock": "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+      "unsigned": "53e7bc7ed2708336e83a2876d11f77122eecededd58e8a441c6766954adb36ba",
+      "dexUnchanged": 3,
+      "resources": "PASS",
+      "validate": "PASS"
+    },
+    "zalo": {
+      "stock": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+      "unsigned": "7ceba8a4daf1fb15e04cce9e0868218784e4134d68e2613449d6b46feb7ee6e7",
+      "dexUnchanged": 7,
+      "resources": "PASS",
+      "validate": "PASS"
+    }
+  }
+}

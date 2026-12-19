@@ -1,0 +1,67 @@
+name: V2 verification
+on:
+  push:
+    branches: [rebuild/v2]
+  pull_request:
+    branches: [dev, main]
+    paths: ['v2/**', '.github/workflows/v2-verification.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: v2
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: v2
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify Gradle wrapper
+        run: echo '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+      - name: Build, test, check API 26 and generate catalog
+        run: |
+          ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList --dependency-verification strict --no-build-cache --no-daemon
+          git diff --exit-code -- patches-list.json
+          python scripts/provenance_attribution_gate.py --strict
+          python scripts/test_gate.py
+      - name: Rebuild from source and compare
+        run: |
+          sha256sum patches/build/libs/patches-2.0.0-dev.1.mpp > "$RUNNER_TEMP/mpp.sha256"
+          ./gradlew clean buildAndroid :patches:generatePatchesList --no-build-cache --rerun-tasks --dependency-verification strict --no-daemon
+          sha256sum -c "$RUNNER_TEMP/mpp.sha256"
+          git diff --exit-code -- patches-list.json
+  acceptance:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: v2
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check runtime and release evidence
+        run: |
+          echo '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          ./gradlew buildAndroid :patches:generatePatchesList --dependency-verification strict --no-daemon
+          python scripts/provenance_attribution_gate.py --strict --release

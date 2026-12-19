@@ -1,0 +1,412 @@
+{
+  "version": "2.0.0-dev.1",
+  "files": [
+    {
+      "path": "device/AndroidManifest.xml",
+      "sha256": "49e81493acbdd397a71b46854e4699e425e12c1aacc7ac7c527f27c476a18feb",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "device-test",
+      "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Android API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/probe.txt"
+      ]
+    },
+    {
+      "path": "device/ResourceProbe.java",
+      "sha256": "0f3ac68201bb660294ec4ce1209eecf900fe0e867bda7862fcce7b9c3a30f6f1",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "device-test",
+      "research": "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Android API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/probe.txt"
+      ]
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/gradle/libs.versions.toml",
+      "history": "Giữ nguyên",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5"
+    },
+    {
+      "path": "gradle/verification-metadata.xml",
+      "sha256": "e7486cb6002c78ad5b4f317040125d37de6cf9529dc33bdf045b449ab2c82525",
+      "author": "Gradle",
+      "origin": "GENERATED",
+      "license": "GPL-3.0-only",
+      "component": "generated",
+      "research": "docs/DEPENDENCIES.md",
+      "history": "2026-12-19 · tạo từ bản dựng",
+      "dependencies": [
+        "Gradle 9.9.3"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "generatePatchesList",
+        "--dependency-verification strict"
+      ]
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "e0e1ce118e9872fe4222e76770a810bddb951a3eb40631ba09e78c4a3dc95447",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradlew",
+      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "gradlew.bat",
+      "sha256": "31ec098bd961c460b62875950c3eff5c8213bcb0bbde38d769b88512877fd21f",
+      "author": "Gradle contributors",
+      "origin": "THIRD_PARTY_DEPENDENCY",
+      "license": "Apache-2.0",
+      "component": "wrapper",
+      "research": "https://services.gradle.org/distributions/gradle-9.9.3-wrapper.jar.sha256",
+      "history": "Giữ nguyên trình bao từ dev, đối chiếu JAR với Gradle",
+      "dependencies": [
+        "Java 21"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "gradlew --version",
+        "buildAndroid"
+      ],
+      "sourceCommit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0"
+    },
+    {
+      "path": "patches/build.gradle.kts",
+      "sha256": "f861da5327e2e09030d6bf316020f731df03485049183f441b146af446020c4b",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/patches/build.gradle.kts",
+      "history": "2026-12-19 · nhận diện KazeXor, cấu hình gói không mở rộng và kiểm thử",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878"
+    },
+    {
+      "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
+      "sha256": "28a409d7bce329e92ec00de0a4b818b2ca6c9daab4adfb2d44d30a75a8467a8d",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "resource.zalo",
+      "research": [
+        "https://zalo.me/.well-known/assetlinks.json",
+        "docs/compatibility/stock.json",
+        "engineering/01-requirements.md"
+      ],
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "W3C DOM"
+      ],
+      "verification": "FAIL",
+      "tests": [
+        "onlyDeletesConversationDeclaration",
+        "rejectsChangedOrAmbiguousSharing",
+        "engineering/validation.json",
+        "engineering/runtime.json"
+      ],
+      "implementation": "res/xml/sharing_shortcut.xml -> removeConversationTarget"
+    },
+    {
+      "path": "patches/src/main/kotlin/io/kazexor/Widget.kt",
+      "sha256": "490c7990fb282d1dd5cffa762150ccb8c35015195ca47b3c12ef68d818316143",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "resource.locket",
+      "research": [
+        "https://locket.camera/.well-known/assetlinks.json",
+        "docs/compatibility/stock.json",
+        "engineering/01-requirements.md"
+      ],
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "W3C DOM"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "preservesInitialGridAndUpdates",
+        "failsBeforeChangingEitherDimension",
+        "engineering/validation.json",
+        "engineering/runtime.json"
+      ],
+      "implementation": "res/xml/locket_widget_info.xml -> lowerResizeFloor"
+    },
+    {
+      "path": "patches/src/main/kotlin/util/PatchListGenerator.kt",
+      "sha256": "2806f36e7f5d57ab9059655222268cda82fa382e49a6762ca2a706ab8e5aff9b",
+      "author": "Morphe",
+      "origin": "VERBATIM_UPSTREAM",
+      "license": "GPL-3.0-only",
+      "component": "catalog",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/patches/src/main/kotlin/util/PatchListGenerator.kt",
+      "history": "Giữ nguyên",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "2806f36e7f5d57ab9059655222268cda82fa382e49a6762ca2a706ab8e5aff9b"
+    },
+    {
+      "path": "patches/src/test/kotlin/io/kazexor/ResourceTest.kt",
+      "sha256": "16968e0b6f85441122fb7c74f7a8690202878c8ea22c2f19a12884cea064713d",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "unit-test",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Kotlin Test",
+        "JUnit 4.13.2"
+      ],
+      "verification": "PASS",
+      "tests": [
+        ":patches:test"
+      ]
+    },
+    {
+      "path": "patches-list.json",
+      "sha256": "59475915b6dab856862307018b416ed17ed5398f72f5e937546c3b72e5934e57",
+      "author": "Morphe generator",
+      "origin": "GENERATED",
+      "license": "GPL-3.0-only",
+      "component": "generated",
+      "research": "docs/DEPENDENCIES.md",
+      "history": "2026-12-19 · tạo từ bản dựng",
+      "dependencies": [
+        "Gradle 9.9.3"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "generatePatchesList",
+        "--dependency-verification strict"
+      ]
+    },
+    {
+      "path": "scripts/provenance_attribution_gate.py",
+      "sha256": "bbe26661de66b809ecb378447c0d31ec6c3250e2d08881dc317f9f004578654e",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "scripts/test_gate.py"
+      ]
+    },
+    {
+      "path": "scripts/test_gate.py",
+      "sha256": "bc92ee78ce793f9e9d9da2eb68d99473d8447efb64cc6a9931515ba50e0f3ae6",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "scripts/test_gate.py"
+      ]
+    },
+    {
+      "path": "scripts/validate_stock.py",
+      "sha256": "56444aec50b9052c264e108e460d52b7df336a631a6253f814bd70433ada1fea",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0",
+        "Morphe Desktop 2.7.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/validation.json"
+      ]
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "8a90b542ec2b2c3de8add38849a061cbfd5d47657b358dec2a5344bd62292228",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "build",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/settings.gradle.kts",
+      "history": "2026-12-19 · nhận diện KazeXor, cấu hình gói không mở rộng và kiểm thử",
+      "dependencies": [
+        "Gradle 9.9.3",
+        "Morphe Gradle plugin 2.3.1",
+        "Morphe Patcher 2.9.0",
+        "Gson 2.15.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "buildAndroid",
+        "checkAndroidApi",
+        "generatePatchesList"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc"
+    }
+  ],
+  "patches": [
+    {
+      "app": "zalo",
+      "name": "Hide conversation shortcuts in Android sharing",
+      "component": "resource.zalo",
+      "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
+      "resource": "res/xml/sharing_shortcut.xml",
+      "entry": "removeConversationTarget",
+      "mutation": "root.removeChild(target)",
+      "tests": [
+        "onlyDeletesConversationDeclaration",
+        "rejectsChangedOrAmbiguousSharing"
+      ],
+      "implementation": "engineering/validation.json",
+      "runtime": "engineering/runtime.json"
+    },
+    {
+      "app": "locket",
+      "name": "Allow a narrower home screen widget",
+      "component": "resource.locket",
+      "path": "patches/src/main/kotlin/io/kazexor/Widget.kt",
+      "resource": "res/xml/locket_widget_info.xml",
+      "entry": "lowerResizeFloor",
+      "mutation": "value = \"48dp\"",
+      "tests": [
+        "preservesInitialGridAndUpdates",
+        "failsBeforeChangingEitherDimension"
+      ],
+      "implementation": "engineering/validation.json",
+      "runtime": "engineering/runtime.json"
+    }
+  ],
+  "pinned": {
+    "NOTICE": "135c709eda06e2626fcb644e39143109ae5db4389b98d8b305654e8e152907b2",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
+    "engineering/validation.json": "1fff41e813c637715afb5cf40d0dba337e9351feebd984734b22d12e3ff30a78",
+    "engineering/runtime.json": "c514d7bc9da9a4d763fa1c394467ec3553cf21d51aad258070ba419e14a00eb0",
+    "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
+    "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441"
+  }
+}

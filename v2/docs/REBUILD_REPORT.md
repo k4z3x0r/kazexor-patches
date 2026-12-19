@@ -1,0 +1,33 @@
+# Báo cáo thử nghiệm 2.0.0-dev.1 · 19/12/2026 UTC
+
+**BLOCKED** — chưa thay mã đang hoạt động trên main và dev. Không có bản phát hành v2. Nhánh rebuild/v2 lưu hồ sơ kiểm toán và thư mục v2 tách biệt. Không đưa hai ứng dụng thử vào danh mục đang phân phối. Các phiên bản 1.x giữ lịch sử riêng.
+
+## Phạm vi và kết quả
+
+| Hạng mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| Bảo toàn nhánh | PASS | [Đầu nhánh và bản sao](../engineering/00-preservation.md) |
+| Kiểm kê 1.x | PASS | [378 thẻ, 373 bản phát hành, 1.583 commit và hai cây tệp](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history) |
+| Rà soát nguồn từng thành phần | BLOCKED | 4.192 dòng kiểm kê chưa phân loại chắc chắn, cần tiếp tục rà soát |
+| Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 4 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
+| Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
+| Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
+| Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |
+| Locket | MANUAL_TEST_REQUIRED | Mở thành công. Android báo ngưỡng 126 × 126 px tại mật độ 2,625 và lưới ban đầu 2 × 2. Chưa thử ảnh, kéo đổi cỡ và mở bằng widget trên máy thật |
+| Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. Chỉ ký lại các phần gốc cũng tái hiện. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
+| Thiết bị thật | REAL_DEVICE_TEST_REQUIRED | Máy 22081212G, API 35, ARM64, có cả hai gói chính. Không cài đè hoặc dùng tài khoản thật |
+| Pin, mạng, ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Số đo khởi động và bộ nhớ đơn lẻ không phải so sánh hiệu năng |
+| Cài đặt trong ứng dụng, bản địa hóa giao diện, mở rộng chạy nền | NOT_APPLICABLE | Bản thử chỉ sửa XML, không cài mã chạy, công tắc, lớp phủ hoặc mã bản địa |
+| Phát hành | BLOCKED | Cần nghiệm thu, duyệt nguồn, CI và phê duyệt chủ kho |
+
+## Quyết định kỹ thuật
+
+Mỗi ứng dụng có một khai báo Kotlin, một cấu trúc XML cần khớp và một thay đổi có giới hạn. [Yêu cầu trước triển khai](../engineering/01-requirements.md) gắn với [kiểm thử](../patches/src/test/kotlin/io/kazexor/ResourceTest.kt) và [đối chiếu APK](../scripts/validate_stock.py). Các bản vá 1.x, dấu nhận diện cũ, Aurora, Creative FX và camera đều nằm ngoài gói thử. Không khẳng định tương đương tính năng 1.x.
+
+Hai lỗi từng phát hiện khi dựng gồm thiếu minSdk dù CLI trả 0 và dấu thời gian thay đổi trong chỉ mục lớp. Đã khai báo API 29/32, kiểm tra dòng lỗi, chuẩn hóa chỉ mục trước D8 và trước bước ký. Kiểm tra riêng trên ba máy ảo dữ liệu trống cho gói đã vá, bản gốc và bản gốc chỉ ký lại. Các lần thử khởi động dùng APK có cùng SHA-256 trước khi ký với đầu ra cuối. Khóa thử chỉ có trên máy, giới hạn quyền truy cập. Không truy cập khóa thật.
+
+## Tích hợp và phục hồi
+
+[CI dev tại thời điểm chụp](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50411724279) thất bại do tài liệu danh mục cũ và thiếu báo cáo npm sau khi tác vụ dừng. Không dùng kết quả dựng của dev làm bằng chứng cho v2. [Theo dõi CI thử nghiệm](https://github.com/k4z3x0r/kazexor-patches/actions/workflows/v2-verification.yml). Kiểm tra phát hành cục bộ bằng `python scripts/provenance_attribution_gate.py --strict --release` phải từ chối khi chưa nghiệm thu. Không tự sinh URL tải hoặc patches-bundle.json cho phiên bản chưa xuất bản.
+
+Chưa chuyển cây gốc, chưa mở yêu cầu hợp nhất triển khai, chưa sửa cơ chế ký hay bảo vệ nhánh. Khi đủ điều kiện, cần soát diff thay thế, quy trình phát hành, xác minh dev và quan sát trước khi duyệt main. Có thể đảo từng commit qua yêu cầu hợp nhất mới. Không di chuyển thẻ hoặc ép đẩy nhánh. Xem [lộ trình](../ROADMAP.md).
