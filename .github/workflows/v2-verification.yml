@@ -40,6 +40,7 @@ jobs:
           ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList --dependency-verification strict --no-build-cache --no-daemon
           git diff --exit-code -- patches-list.json
           python scripts/provenance_attribution_gate.py --strict
+          python scripts/dependency_evidence.py --cache "$HOME/.gradle/caches/modules-2/files-2.1"
           python scripts/test_gate.py
       - name: Rebuild from source and compare
         run: |

@@ -8,12 +8,14 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+import dependency_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
 ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "UNVERIFIED", "GENERATED"}
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
+    dependency_evidence.REPORT,
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
     "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
@@ -101,6 +103,9 @@ def audit(root=ROOT, release=False, verbose=False):
         if item["origin"] == "VERBATIM_UPSTREAM":
             check(item["sha256"] == item["upstreamSha256"], f"Upstream mismatch: {path}")
     check(REQUIRED_EVIDENCE <= reg["pinned"].keys(), "Missing protected evidence")
+    count, artifacts = dependency_evidence.verify(root)
+    if verbose:
+        print(f"Gradle: {count} components, {artifacts} pinned files")
     for name, sha in reg["pinned"].items():
         check(source_hash(root / name) == sha, f"Protected notice or evidence changed: {name}")
     for path in files:

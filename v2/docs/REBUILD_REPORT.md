@@ -10,6 +10,10 @@
 | Kiểm kê 1.x | PASS | [378 thẻ, 373 bản phát hành, 1.583 commit và hai cây tệp](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history) |
 | Rà soát nguồn từng thành phần | BLOCKED | 4.192 dòng kiểm kê chưa phân loại chắc chắn, cần tiếp tục rà soát |
 | Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 4 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
+| Thư viện khi dựng | PASS | [Đối chiếu 398 tệp](DEPENDENCIES.md), 164 khai báo giấy phép và 89 thông báo nhúng. Phạm vi [rà soát giấy phép](LICENSE_COMPLIANCE.md) còn giới hạn |
+| Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
+| Dựng trên Linux | PASS | [Hai lần dựng trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50420624110/job/155569751831) khớp SHA-256 trên Windows khi cố định UTC |
+| Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50420624110/job/155570455649) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |

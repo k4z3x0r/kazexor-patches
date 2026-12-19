@@ -290,8 +290,25 @@
       ]
     },
     {
+      "path": "scripts/dependency_evidence.py",
+      "sha256": "42a777d999684e641b16b18c145305682fe2af3d5d78e9bbe72ffcb16f2dad58",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "3b152fdc65fe8de8165884a122a842208c85ab93abdb2d82d471439078e27c84",
+      "sha256": "d2dc15fd5503b55a56e2012b96344e33845b0e265cc8d86bf3a34b3d4357234d",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -308,7 +325,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "3e873cf27012b225c9be91e3c635181f360c897472d11c6b1173c4bff8fbc9b5",
+      "sha256": "3cf5fe339eec359900a31e9d985f24a646a1fdcad66511462f7444a2c4233fef",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -420,6 +437,7 @@
     }
   ],
   "pinned": {
+    "docs/dependency-evidence.json": "2260c9fff6ad760a39cbdde72725e601207aee19e5f5320ab789079b9aa8b108",
     "NOTICE": "135c709eda06e2626fcb644e39143109ae5db4389b98d8b305654e8e152907b2",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",

@@ -63,6 +63,38 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing protected"):
             audit(self.root)
 
+    def test_missing_license(self):
+        self.update_evidence("docs/dependency-evidence.json", lambda d:
+                             d["antlr:antlr:2.7.7"]["license"].update(declared=["NOASSERTION"]))
+        with self.assertRaisesRegex(ValueError, "Missing license"):
+            audit(self.root)
+
+    def test_dependency_substitution(self):
+        self.update_evidence("docs/dependency-evidence.json", lambda d:
+                             d["antlr:antlr:2.7.7"]["files"].update({"antlr-2.7.7.jar": "0" * 64}))
+        with self.assertRaisesRegex(ValueError, "Dependency hash drift"):
+            audit(self.root)
+
+    def test_wrong_parent_digest(self):
+        self.update_evidence("docs/dependency-evidence.json", lambda d:
+                             d["org.antlr:antlr:3.5.2"]["license"]["pomChain"][1].update(sha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "POM digest mismatch"):
+            audit(self.root)
+
+    def test_cyclic_parent(self):
+        def cycle(d):
+            chain = d["org.antlr:antlr:3.5.2"]["license"]["pomChain"]
+            chain.append(chain[0])
+        self.update_evidence("docs/dependency-evidence.json", cycle)
+        with self.assertRaisesRegex(ValueError, "Cyclic POM chain"):
+            audit(self.root)
+
+    def test_plugin_terms(self):
+        self.update_evidence("docs/dependency-evidence.json", lambda d:
+                             d["software.morphe:morphe-patches-gradle-plugin:2.3.1"]["license"].pop("terms"))
+        with self.assertRaisesRegex(ValueError, "Plugin terms"):
+            audit(self.root)
+
     def test_reused_stock_snapshot(self):
         self.update_evidence("engineering/widget-patched.json", lambda row: row.update(both=row["initial"]))
         with self.assertRaisesRegex(ValueError, "Widget resize"):

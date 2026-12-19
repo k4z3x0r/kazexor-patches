@@ -18,7 +18,9 @@ Mốc kiểm kê 18–19/12/2026 UTC. Tài liệu này thay cho các tuyên bố
 
 ## Mẫu đính chính theo từng bản phát hành
 
-Trường `correction` chọn các đoạn dưới đây. Đối chiếu lại mã băm mô tả và ngữ cảnh trước khi ghép. Giữ nguyên mô tả ban đầu bên dưới, không thay tệp. Chưa cập nhật mô tả công khai. Có 41 mô tả khớp từ khóa, một số có thể là thông báo đính chính. Có 248 bản phát hành với tiêu đề điều khoản riêng trong NOTICE. Không tự kết luận vi phạm từ kết quả khớp chữ.
+**Cập nhật ngày 19/12/2026 UTC** — Đã sửa và đọc lại 373/373 mô tả. [Nhật ký](corrections.jsonl) và [đối chiếu sau cập nhật](../02-reconciliation.md) ghi kết quả theo ID. Phần dưới lưu tiêu chí lựa chọn trước khi sửa.
+
+Trường `correction` chọn các đoạn dưới đây. Đối chiếu lại mã băm mô tả và ngữ cảnh trước khi ghép. Giữ nguyên mô tả ban đầu bên dưới, không thay tệp. Có 41 mô tả khớp từ khóa, một số có thể là thông báo đính chính. Có 248 bản phát hành với tiêu đề điều khoản riêng trong NOTICE. Không tự kết luận vi phạm từ kết quả khớp chữ.
 
 - **A** — Bản lịch sử này có tài liệu hoặc mã từng mô tả mức độ độc lập vượt quá bằng chứng hiện có. Chúng tôi rút các khẳng định tuyệt đối về tác giả và quy trình phát triển. Vui lòng đối chiếu bản ghi nguồn theo thẻ.
 - **B** — Dự án không yêu cầu người nhận tuân thủ các hạn chế riêng từng mang tên KazeXor ở mục 7(b) và 7(c). Vẫn giữ giấy phép và thông báo áp dụng của từng nguồn.
