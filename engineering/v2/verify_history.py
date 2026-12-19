@@ -83,6 +83,73 @@ def verify_releases():
     require(recorded == reachable and len(recorded) == 1583, "Lịch sử không khớp")
 
 
+KB = "92eda87f1806cf27ef9fef53370d9204ace61789"
+KB_GENERATOR = "scripts/build_research_kb.py"
+ICON_PREFIX = "patches/src/main/resources/zalo/icon/"
+
+
+def research_outputs(read, tree, added, seen):
+    """Kiểm tra đầu ra và dấu vết sinh tệp, không chạy trình tạo hoặc công nhận kết quả thử 1.x."""
+    source = read_tree(KB)
+    require(source[KB_GENERATOR] == "4004dfc11dd89a6bdc4642d30f6d702d35b76147" and
+            source["research/inventory.json"] == tree["research/inventory.json"] ==
+            "8e082f15ee389c1049ae0f859bf8616c80f66c93", "Dữ liệu nghiên cứu khác mốc tạo")
+    generator = git("show", KB + ":" + KB_GENERATOR).decode()
+    require('"gradleUnitTests": "PASS"' in generator, "Kiểm tra lại bằng chứng thử 1.x")
+    index = json.loads(read("research/inventory.json"))
+    outputs = {}
+    for app in index["apps"]:
+        folder = app["path"] + "/"
+        version = app["activeBaseline"]
+        package = app["packageName"]
+        sha = app["baseApkSha256"]
+        require(folder == "research/apps/" + app["slug"] + "/" and re.fullmatch("[0-9a-f]{64}", sha), folder)
+
+        def record(name):
+            path = folder + name
+            require(added[path] == seen[path, tree[path]] == KB and tree[path] == source[path], path)
+            outputs[path] = dict(classification="GENERATED", generator=KB_GENERATOR, sourceCommit=KB,
+                                 source="research/inventory.json")
+            return read(path)
+
+        def document(name, *fields):
+            text = record(name).decode()
+            require(all(str(field) in text for field in fields), folder + name)
+
+        document("README.md", app["appName"], package, sha, version)
+        document("architecture/BASELINE_ARCHITECTURE.md", package, version, sha)
+        document("changelog.md", index["generatedUtc"][:10], sha[:16], version)
+        document("experiments/README.md", app["appName"], "Experimental Research")
+        document("features/README.md", app["appName"], version, "patches-list.json")
+        document("upstream/README.md", package, "docs/PROVENANCE.md")
+        for name in ("architecture/architecture_map.json", "compatibility/active_compatibility.json"):
+            data = json.loads(record(name))
+            require((data["packageName"], data["versionName"], data["sha256"]) == (package, version, sha), folder)
+        history = json.loads(record("compatibility/version_history.json"))
+        require(history["packageName"] == package and history["activeBaseline"] == version and
+                history["livePatchCount"] == app["patchCount"] and
+                history["historicalVersions"] == app["historicalVersions"], folder)
+        audit = json.loads(record("fingerprints/host_symbols_audit.json"))
+        require(audit["baselineSha256"] == sha and audit["packageName"] == package and
+                audit["baselineVersion"] == version and all(audit[key] == data[key] for key in (
+                    "matchedReferencedClasses", "totalReferencedClasses", "missingUniqueClasses")), folder)
+        baseline = json.loads(record("versions/" + version + "/baseline.json"))
+        require(baseline["baseApkSha256"] == sha and baseline["packageName"] == package and
+                baseline["capturedUtc"] == index["generatedUtc"], folder)
+        for old in app["historicalVersions"]:
+            item = json.loads(record("versions/" + old + "/historical_record.json"))
+            require(item["versionName"] == old and item["supersededBy"] == version and
+                    item["archivedUtc"] == index["generatedUtc"] and item["packageName"] == package, folder)
+        status = "testing/verification_status.json"
+        report = json.loads(record(status))
+        require(report["baseApkSha256"] == sha and report["packageName"] == package and
+                report["updatedUtc"] == index["generatedUtc"] and report["gradleUnitTests"] == "PASS" and
+                report["realDeviceVerified"] is False, folder)
+        outputs[folder + status]["unitTestEvidence"] = "UNVERIFIED"
+    require(len(outputs) == 238 and set(outputs) == {k for k in tree if k.startswith("research/apps/")}, "Sai tập KB")
+    return outputs
+
+
 def review():
     verify_releases()
     test_sources = json.loads((HISTORY / "zalo-test-origins.json").read_bytes())
@@ -113,6 +180,7 @@ def review():
                 return data
 
             manifest = json.loads(read("docs/l10n/language-pack-manifest.json"))
+            research = research_outputs(read, tree, added, seen)
             packs = {p["file"]: p for p in manifest["packs"]}
             require(len(packs) == len(manifest["packs"]) == manifest["packCount"] and
                     set(packs) == {p for p in tree if p.startswith("docs/l10n/packs/")}, branch)
@@ -130,6 +198,13 @@ def review():
                                evidence="zalo-test-origins.json")
                 if matches[blob]:
                     row["matchingTrees"] = sorted(matches[blob])
+                if path in research:
+                    row.update(research[path])
+                if path.startswith(ICON_PREFIX) and path[len(ICON_PREFIX):].split("/")[0] in ("glitch", "nature", "pixel"):
+                    require("Nezumi-2711/morphe-patches" in matches[blob] and
+                            added[path] == seen[path, blob] == test_sources["import"], path)
+                    row.update(classification="VERBATIM_UPSTREAM", source=path, sourceBlob=blob,
+                               sourceCommit=test_sources["upstream"], evidence="../07-generated-and-icons.md")
                 if path == transferred:
                     require(blob == "0569d638a0d5644a79018c08c28390f8f947829d" and
                             added[path] == "2ee42f6a225963e12bf70cfd02785e3a3ca3f425", path)

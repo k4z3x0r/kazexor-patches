@@ -12,6 +12,8 @@ Mốc kiểm kê 18–19/12/2026 UTC. Tài liệu này thay cho các tuyên bố
 
 ## Cách đọc hồ sơ
 
+Cập nhật sau kiểm kê ban đầu gồm [đối chiếu 373 MPP](../06-release-assets.md), [biểu tượng và trạng thái kiểm thử cũ](../07-generated-and-icons.md) cùng [phân loại mới nhất](lineage.jsonl). Các số liệu dưới đây là ảnh chụp lúc kiểm kê ban đầu.
+
 [Danh sách thẻ](tags.jsonl) có 378 dòng, 373 bản phát hành và 373 tham chiếu tài sản. Năm thẻ không có bản phát hành gồm v1.11.0, v1.47.0, v1.98.0-dev.1, v1.106.1-dev.1 và v1.154.0-dev.5. Dữ liệu phạm vi lấy từ danh mục đúng commit, chưa xác minh lại từng gói lịch sử. Mã băm tài sản do GitHub cung cấp. Mã băm mô tả tính trên UTF-8 của nội dung trả về. Soát tất cả thẻ, kể cả trước 1.97 và sau 1.158.0-dev.5. Không dùng khoảng phiên bản làm bằng chứng.
 
 [Danh sách tệp](files.jsonl) có 2.706 dòng main và 1.909 dòng dev. Trong đó 419 dòng có cả dẫn xuất ở đầu tệp và đăng ký cũ, 2 trình bao Gradle đã đối chiếu, 2 danh mục tự sinh và 4.192 dòng chưa xác minh. Phân loại sơ bộ theo phiên bản tệp, không công nhận tác giả theo tiêu đề. [Lịch sử](commits.tsv) chứa 1.583 commit có thể đi tới từ hai nhánh và thẻ, gồm cây, cha và thời điểm. Tên tác giả vẫn nằm ở commit gốc. [Chỉ mục vấn đề](issue-index.jsonl) không sao chép nội dung người dùng.

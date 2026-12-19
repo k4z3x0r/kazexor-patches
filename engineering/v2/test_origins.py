@@ -42,6 +42,14 @@ def generate(archive):
                 for head in HEADS.values()), "Sai truy vết khi tách tệp")
         for name in ("LICENSE", "NOTICE"):
             result[name] = oid(bundle.read(root + name))
+        prefix = "patches/src/main/resources/zalo/icon/"
+        icons = {prefix + theme + "/" + part + ".png"
+                 for theme in ("glitch", "nature", "pixel")
+                 for part in ("background", "foreground", "legacy", "monochrome", "notification")}
+        origins = [{"path": p, "importBlob": oid(bundle.read(root + p))} for p in sorted(icons)]
+        changed = check_refs({"files": origins}, expected_count=15)
+        require(not any(changed.values()), "Cần rà soát lại phạm vi biểu tượng Zalo")
+        print("Đối chiếu PNG với nguồn, lần nhập, hai nhánh và 378 thẻ", len(icons))
         for name in sorted(bundle.namelist()):
             if not name.startswith(root + SOURCE) or not name.endswith(".java"):
                 continue
@@ -61,9 +69,9 @@ def generate(archive):
     return result
 
 
-def check_refs(result):
+def check_refs(result, expected_count=25):
     paths = [item["path"] for item in result["files"]]
-    require(len(paths) == len(set(paths)) == 25, "Sai số tệp kiểm thử Zalo")
+    require(len(paths) == len(set(paths)) == expected_count, "Sai số tệp đối chiếu Zalo")
     commits = {r["tag"]: r["commit"] for r in rows("tags.jsonl")}
     commits.update(HEADS)
     commits["import"] = IMPORT
