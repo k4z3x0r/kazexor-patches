@@ -8,10 +8,52 @@ from verify_portfolio_apks import extract_statement, parse_lineage, parse_signer
 from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
 from measure_locket import crash_count, exit_snapshot, network_totals
-from compare_apks import resource_names
+from compare_apks import compare_tables, resource_names
 from observe_zalo_isolated import filtered_crash_diagnostics
 from pathlib import Path
 from provenance_attribution_gate import ROOT, audit, source_hash, verify_device_record, DEVICE_CASES
+
+
+class MergeTableTest(unittest.TestCase):
+    base = """Binary APK
+Package name=example id=01
+  type style id=01 entryCount=1
+    resource 0x01010001 style/Title
+      () (style) size=1
+        0x01020001=@0x01030001
+  type attr id=02 entryCount=1
+    resource 0x01020001 attr/icon
+      () (attr)
+  type string id=04 entryCount=1
+    resource 0x01040001 string/label
+      () "first
+      second"
+"""
+    split = """    resource 0x01030001 drawable/image
+      (hdpi) (file) res/icon.png
+"""
+    delivery = """    resource 0x01050001 xml/splits0
+      () (file) res/xml/splits0.xml
+"""
+    merged = base.replace("0x01020001=@0x01030001", "icon(0x01020001)=@drawable/image") + split
+
+    def test_split_references_and_multiline_values(self):
+        result = compare_tables([self.base + self.delivery, self.split], self.merged)
+        self.assertEqual(result["normalizedStyles"], 1)
+        self.assertEqual(result["mergedConfigurations"], 4)
+        self.assertEqual(result["stockNames"], 5)
+
+    def test_reject_drift_and_ambiguous_input(self):
+        for old, new in (("second", "different"), ("@drawable/image", "@drawable/other"),
+                         ("icon(0x01020001)", "icon(0x01020002)"), ("hdpi", "mdpi"),
+                         ("res/icon.png", "res/changed.png"), ("string/label", "string/title")):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                compare_tables([self.base + self.delivery, self.split], self.merged.replace(old, new))
+        for extra in (self.split, self.split.replace("drawable/image", "drawable/other"),
+                      self.split.replace("0x01030001", "0x01030002")):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                compare_tables([self.base + self.delivery, self.split, extra], self.merged)
+
 
 
 class LocketExitTest(unittest.TestCase):
