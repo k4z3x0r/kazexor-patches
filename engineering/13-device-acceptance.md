@@ -34,3 +34,9 @@ Chỉ tạo tệp `engineering/device-acceptance.json` sau khi thử. Ghim SHA-2
 - Với Locket, thử thêm điều hướng qua lại, cấp và từ chối quyền camera, chụp mẫu, đồng bộ giữa hai tài khoản thử được phép, nhận thông báo khi chạy nền và khi tắt quyền. Không dùng tài khoản hay ảnh cá nhân. Đối chiếu ảnh mới sau khi đổi cỡ và mở lại ứng dụng.
 - Mỗi biên bản Markdown ghi nguyên văn bốn giá trị nhận diện lượt thử và băm bản vá. Ghi từng phép thử đúng một lần trên dòng riêng theo dạng `- camera — mô tả điều đã quan sát`, thay tên và nội dung bằng dữ liệu thật. Không dùng riêng nhãn trạng thái làm quan sát.
 - Cổng kiểm tra liên kết và độ đầy đủ của hồ sơ. Người duyệt phải đối chiếu các quan sát với lượt chạy thực tế. Không tự tạo chứng từ từ trạng thái tổng hợp.
+
+### Số đo đi kèm từng ứng dụng
+
+Trong mỗi mục ứng dụng, thêm bảng `measurements` gồm đúng hai phiên `stock` và `patched` trên các APK đã khai báo. Ghi cùng thời lượng quan sát `durationMs`, thời gian mở nguội `coldStartMs` tính trong phiên và bộ nhớ `pssKiB` tại cùng mốc. Ba số nguyên này phải dương, thời gian mở ngắn hơn phiên. Ghi chênh lệch byte nhận và gửi theo UID (`rxBytes`, `txBytes`), phần trăm pin đầu và cuối phiên không sạc (`batteryStartPct`, `batteryEndPct`), số lỗi làm ứng dụng đóng (`crashes`) và số lần không phản hồi (`anrs`). Các bộ đếm là số nguyên không âm. Nếu thiếu số đo, không điền số 0 thay thế.
+
+Pin phải trong 0–100% và không tăng. Khi có lỗi hoặc ANR, giữ biên bản để điều tra và dừng phát hành. Ghi điều kiện, cách lấy mẫu và giới hạn độ phân giải pin trong biên bản. Người duyệt đánh giá thời lượng, mức tiêu hao và chênh lệch giữa hai phiên. Cổng chỉ xác nhận cấu trúc và tính nhất quán của số liệu.

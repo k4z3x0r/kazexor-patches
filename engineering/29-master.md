@@ -124,3 +124,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Facebook Lite trước đăng nhập
 
 [APP-16](portfolio/APP-16.md) đã đo 24 lần mở nguội ngoại tuyến và sáu lần có mạng trên Android 15. Dừng đề xuất sửa bố cục trên 543.0.0.6.108 vì nút không bị che. Hộp thoại chỉ hiển thị tiếng Anh trong phép thử. Vẫn cần nghiệm thu riêng cho #240 trên phiên bản được báo cáo.
+
+## Đối chứng số liệu trước phát hành
+
+Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu các cặp số đo trên bản gốc và bản vá của cả hai ứng dụng. Kiểm thử dùng dữ liệu tổng hợp tách biệt. Chưa có cặp số đo đủ điều kiện trên máy thật không root. Giữ **BLOCKED** cho phát hành.

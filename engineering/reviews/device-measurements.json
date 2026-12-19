@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7",
+  "rationale": "Đối chiếu cặp số đo từ quy trình thử thiết bị của dự án. Kiểm tra khoảng đo, kiểu số, pin, lưu lượng, lỗi và ANR bằng dữ liệu tổng hợp chỉ trong kiểm thử. Không nhập mã 1.x.",
+  "files": {
+    "scripts/provenance_attribution_gate.py": "3ba8544a64527df965a63248a03be649eb8c2ee0b8f21b9cba87b1d5fbefa308",
+    "scripts/test_gate.py": "7d2fb9f38d54af8b174ec360427dfc5485b9235122a5a631fb96b9287f23c41f"
+  },
+  "commits": {
+    "scripts/provenance_attribution_gate.py": "f24010c865fd80a15f058196b7656f0155a0d5b7",
+    "scripts/test_gate.py": "f24010c865fd80a15f058196b7656f0155a0d5b7"
+  }
+}

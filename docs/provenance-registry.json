@@ -689,7 +689,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "ec8f19f20c38ae69c4f4862a747823042546bc931b3b8e4b06fe99cac339f7e1",
+      "sha256": "3ba8544a64527df965a63248a03be649eb8c2ee0b8f21b9cba87b1d5fbefa308",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -706,8 +706,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/locket-exits.json",
-      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0"
+      "review": "engineering/reviews/device-measurements.json",
+      "sourceCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "f9d6f53e77f0320538ebadac1ad84da525cf8e5beabf7fa620493f14e6f733a8",
+      "sha256": "7d2fb9f38d54af8b174ec360427dfc5485b9235122a5a631fb96b9287f23c41f",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/signing-lineage.json",
-      "sourceCommit": "6d425eb84f3449d24137d087bad7827827a12b60"
+      "review": "engineering/reviews/device-measurements.json",
+      "sourceCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -1083,6 +1083,7 @@
     "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3",
     "engineering/reviews/publisher-links.json": "409089d7e979c0718b81466a252b947ca972f2666a5fc03f160c6ef7aaa747d1",
     "engineering/portfolio/publisher-links.json": "ca9efe7cdbc130094d7faad7b04858b6156aeb331232ec593d3dfb913568a043",
-    "engineering/reviews/signing-lineage.json": "2798bce1793255c6d8472c867f3eb60a9a0790fc1167f1ec1f12d7ba8f01ddb3"
+    "engineering/reviews/signing-lineage.json": "2798bce1793255c6d8472c867f3eb60a9a0790fc1167f1ec1f12d7ba8f01ddb3",
+    "engineering/reviews/device-measurements.json": "b7a56b7cb95e0286663346c1ba2a93c23e6f54052bc1a852cad58cc7f21a5358"
   }
 }
