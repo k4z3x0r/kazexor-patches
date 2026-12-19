@@ -47,3 +47,9 @@
 - Release status is unchanged: candidate CI is green, but Zalo's launch failure on API 34/35 and missing isolated-phone/Locket acceptance evidence still block v2.0.0 publication.
 - A follow-up static review of the exact Zalo DEX-preserving candidate found only SDK/caller-identity certificate paths, with no verified self-certificate cause; see [checkpoint 18](18-zalo-static-signature-paths.md). This narrows the investigation but does not clear the runtime release block.
 - Candidate CI for `rebuild/v2` SHA `e278efe07b628bceec8e4589ba643a63b642e27f` passed build/provenance/tests/reproducibility, release preparation, historical-record, documentation-link and CodeQL checks. PR #347 remains **OPEN / DRAFT / CLEAN**; no branch promotion or release occurred.
+
+## Correction — historical notice migration
+
+The statements above that the 322-description notice proposal remained unapplied describe an earlier checkpoint and are superseded. On 2026-12-19 UTC, the validated notices were added to 322 existing GitHub Release descriptions; the post-update API read confirmed all 373 releases remained, all 322 description hashes matched the expected results, and all 322 asset fingerprints were unchanged. No tags, binaries, or release records were deleted, moved, or replaced. See [checkpoint 20](20-historical-notice-migration-applied.md) and its per-release ledger for the verified scope and evidence.
+
+The current release blockers are unchanged: Zalo 26.12.02 still self-exits after signing/repackaging on API 34/35, with the cause unidentified, and Locket still needs isolated physical-device acceptance. The latest read-only ADB inventory found only the known primary phone and pre-existing emulator; neither was used. PR #347 remains open as a draft to `dev`; no merge, promotion, or v2.0.0 publication occurred.
