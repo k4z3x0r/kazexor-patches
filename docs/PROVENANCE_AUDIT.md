@@ -2,7 +2,7 @@
 
 ## Bản thử
 
-[Hồ sơ](provenance-registry.json) có 29 mục, gồm 18 UNVERIFIED, 4 THIRD_PARTY_DEPENDENCY, 3 UPSTREAM_DERIVED, 2 VERBATIM_UPSTREAM và 2 GENERATED. Hai mục bản vá liên kết về tệp Kotlin tương ứng. Chưa có kết luận VERIFIED_ORIGINAL nào. Kiểm tra nguồn, thử chức năng và phê duyệt phát hành là ba quyết định riêng biệt.
+[Hồ sơ](provenance-registry.json) hiện có 35 mục: 19 UNVERIFIED, 5 VERIFIED_ORIGINAL, 4 THIRD_PARTY_DEPENDENCY, 3 UPSTREAM_DERIVED, 2 VERBATIM_UPSTREAM và 2 GENERATED. Hai mục bản vá liên kết về tệp Kotlin tương ứng. Năm nhãn VERIFIED_ORIGINAL áp dụng cho công cụ phát hành có lịch sử commit đầu tiên trong kho và liên kết tới `engineering/reviews/release-automation.json`; biên bản được ghi bởi kiểm toán tự động. Đây là căn cứ hẹp về nguồn gốc trong lịch sử Git, không chứng nhận quy trình phát triển từ môi trường độc lập, kết luận pháp lý, hay xác nhận độc lập của maintainer. Kiểm tra nguồn, thử chức năng và phê duyệt phát hành là ba quyết định riêng biệt.
 
 * [Mẫu Morphe](https://github.com/MorpheApp/morphe-patches-template/tree/14c57f5ed8013ca20bc8e39b0b5fd558a859331e) cung cấp tệp tạo danh mục và danh sách phiên bản giữ nguyên. Hai tệp Gradle và [trình tạo tài liệu](../.github/scripts/generate_patches_readme.py) đã sửa có ghi nguồn và người sửa.
 * Trình bao Gradle đến từ [dev trước v2](https://github.com/k4z3x0r/kazexor-patches/tree/d822105c78cc3ae77fc285e6b88d436bd380d0f0). Ghi nhận riêng [điều kiện phân phối](LICENSE_COMPLIANCE.md) và [đối chiếu tệp khi dựng](DEPENDENCIES.md).
