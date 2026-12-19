@@ -27,6 +27,17 @@ class GateTest(unittest.TestCase):
         edit(data)
         file.write_text(json.dumps(data), encoding="utf8")
 
+    def test_legacy_language_table(self):
+        (self.root / "docs/iso_639_3.txt").touch()
+        with self.assertRaisesRegex(ValueError, "Restricted legacy language data"):
+            audit(self.root)
+
+    def test_renamed_language_table(self):
+        (self.root / "docs/new.tsv").write_bytes(
+            b"Id\tPart2b\tPart2t\tPart1\tScope\tLanguage_Type\tRef_Name\tComment\n" + b"x" * 150000)
+        with self.assertRaisesRegex(ValueError, "Restricted legacy language data"):
+            audit(self.root)
+
     def test_unknown_source(self):
         (self.root / "patches/src/main/Surprise.java").write_text("class Surprise {}")
         with self.assertRaisesRegex(ValueError, "Unclassified"):

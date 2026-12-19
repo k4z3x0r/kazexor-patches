@@ -33,6 +33,7 @@ jobs:
         working-directory: .
         run: |
           python engineering/v2/verify_history.py
+          python engineering/v2/language_sources.py
           python engineering/v2/release_inventory.py
           python engineering/v2/compare_sources.py
           curl --fail --silent --show-error --max-time 90 --retry 2 --max-filesize 10000000 \

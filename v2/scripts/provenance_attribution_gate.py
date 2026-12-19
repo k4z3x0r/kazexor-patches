@@ -275,6 +275,14 @@ def audit(root=ROOT, release=False, verbose=False):
           "Version mismatch")
     files = {p.relative_to(root).as_posix() for p in root.rglob("*")
              if p.is_file() and not OMIT.intersection(p.relative_to(root).parts)}
+    for path in files:
+        check(Path(path).name.casefold() not in {"iso_639_3.txt", "iso-639-3.tab", "global-language-registry.json"},
+              f"Restricted legacy language data: {path}")
+        file = root / path
+        if file.stat().st_size >= 150_000 and file.suffix.lower() in {".txt", ".json", ".tsv", ".tab", ".csv", ""}:
+            data = file.read_bytes().replace(b"\r\n", b"\n")
+            check(not data.startswith(b"Id\tPart2b\tPart2t\tPart1\tScope\tLanguage_Type\tRef_Name\tComment")
+                  and data.count(b'"iso639_3"') < 7900, f"Restricted legacy language data: {path}")
     sources = {p for p in files if Path(p).suffix in CODE or p in ("gradlew", "gradlew.bat") or
                p.startswith("patches/src/main/")}
     records = {item["path"]: item for item in reg["files"]}

@@ -142,3 +142,6 @@ local.properties
 # Python bytecode cache
 __pycache__/
 *.py[cod]
+
+# Dữ liệu SIL chỉ dùng trong bộ nhớ khi lập báo cáo thống kê.
+/docs/l10n/cache/iso_639_3.txt

@@ -4,6 +4,8 @@ Mốc kiểm kê 18–19/12/2026 UTC. Tài liệu này thay cho các tuyên bố
 
 ## Ghi nhận bổ sung
 
+* [Dữ liệu ngôn ngữ](../10-language-data.md) ghi nhận Unicode CLDR và IANA, bổ sung nguyên văn [Unicode-3.0](Unicode-3.0.txt) và khoanh vùng dữ liệu SIL tại 292 thẻ.
+
 * [Đối chiếu tại lần nhập](../08-import-review.md) bổ sung Nezumi-2711 là nguồn trung gian của LiquidGlassView.java, giữ nguyên ghi nhận QWEA0 và pandadog cùng giấy phép MIT.
 
 * Với `DriveBackupMicroGPatch.kt` và `ZaloMicroGSupport.java`, ghi nhận **Nezumi-2711** là nguồn trung gian quan trọng bên cạnh **zeldrisho** đã ghi ở lần nhập [efc20d2c](https://github.com/k4z3x0r/kazexor-patches/commit/efc20d2cc676d002cdfe096ace9eda07d65f0579). Tại [Nezumi-2711 ngày 02/12](https://github.com/Nezumi-2711/morphe-patches/tree/b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1), tệp cùng tên trùng lần lượt 200/211 và 18/31 dòng được chọn của bản nhập. So sánh với [zeldrisho](https://github.com/zeldrisho/morphe-patches/tree/7503e6fe0ae1147cbefa50466392f2f57f3c4a87) ở phiên bản khác thời điểm không loại trừ nguồn trước đó. Xem [số liệu và mã đối tượng](comparison.json). Đếm tập dòng duy nhất sau khi bỏ khoảng trắng hai đầu, dài ít nhất 32 ký tự, bỏ dòng bắt đầu bằng ký hiệu chú thích, import, package hoặc @. Kiểm tra mã đối tượng Git của từng nguồn trước khi đếm. Đây là bằng chứng tương đồng, không phải phép xác định bản quyền từng dòng.

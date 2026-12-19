@@ -25,6 +25,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import pathlib
 import sys
 import urllib.request
@@ -87,6 +88,19 @@ ANDROID_FONT_NOTES: Dict[str, Tuple[bool, str]] = {
 
 
 def fetch_cached(name: str, url: str, refresh: bool = False) -> str:
+    if name == "iso_639_3":
+        # Dùng bản do người chạy lấy trực tiếp từ SIL và lưu ngoài kho.
+        location = os.environ.get("KAZEXOR_SIL_TABLE")
+        if not location:
+            raise ValueError(f"Đặt KAZEXOR_SIL_TABLE đến tệp ngoài kho từ {SOURCES[name]}")
+        source = pathlib.Path(location).resolve(strict=True)
+        if source.is_relative_to(ROOT.resolve()) or not source.is_file():
+            raise ValueError("Tệp SIL phải nằm ngoài kho")
+        with source.open("rb") as stream:
+            raw = stream.read(2_000_001)
+        if len(raw) > 2_000_000 or not raw.startswith(b"Id\tPart2b\tPart2t\tPart1\t"):
+            raise ValueError("Bảng ISO 639-3 ngoài dự kiến")
+        return raw.decode("utf-8")
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     ext = ".json" if url.endswith(".json") else ".txt"
     cache_path = CACHE_DIR / f"{name}{ext}"
@@ -447,7 +461,8 @@ def discover_all(refresh: bool = False) -> Dict[str, Any]:
         "sourceRevisions": {"iana": iana["fileDate"], "cldr": "main", "iso639_3": "sil-latest"},
         "totalLanguages": len(language_records),
         "statusCounts": lang_status_counts,
-        "languages": language_records,
+        "source": SOURCES["iso_639_3"],
+        "scope": "aggregate-only",
     })
 
     write_json("global-locale-registry.json", {
@@ -488,7 +503,7 @@ def discover_all(refresh: bool = False) -> Dict[str, Any]:
     write_json("unsupported-locales.json", {
         "schemaVersion": 2,
         "generatedAt": now_iso,
-        "blockedOrUnsupportedLanguages": [r for r in language_records if r["status"] in ("BLOCKED", "UNSUPPORTED")],
+        "blockedOrUnsupportedLanguageCount": sum(lang_status_counts.get(k, 0) for k in ("BLOCKED", "UNSUPPORTED")),
         "unsupportedLocales": unsupported_entries,
     })
 

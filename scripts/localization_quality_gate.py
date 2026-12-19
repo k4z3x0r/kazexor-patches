@@ -263,6 +263,26 @@ def validate_universal_deliverables(root: pathlib.Path) -> Dict[str, Any]:
             errors.append(f"Invalid JSON in docs/l10n/{fname}: {exc}")
 
     manifest_p = docs_l10n / "language-pack-manifest.json"
+    if (docs_l10n / "cache/iso_639_3.txt").exists():
+        errors.append("Không lưu bộ mã ISO 639-3 trong kho")
+    try:
+        def load_summary(name):
+            return json.loads((docs_l10n / name).read_text(encoding="utf-8"))
+        summary = load_summary("global-language-registry.json")
+        report = load_summary("language-discovery-report.json")
+        blocked = load_summary("unsupported-locales.json")
+        counts = summary["statusCounts"]
+        if (summary["scope"] != "aggregate-only" or "languages" in summary
+                or "blockedOrUnsupportedLanguages" in blocked
+                or summary["source"] != report["authoritativeSources"]["iso_639_3"]
+                or counts != report["languageStatusCounts"]
+                or sum(counts.values()) != summary["totalLanguages"]
+                or summary["totalLanguages"] != report["totalUniqueLanguagesInventoried"]
+                or blocked["blockedOrUnsupportedLanguageCount"] !=
+                sum(counts.get(k, 0) for k in ("BLOCKED", "UNSUPPORTED"))):
+            errors.append("Báo cáo tổng hợp ngôn ngữ không nhất quán")
+    except (KeyError, ValueError, OSError, TypeError, AttributeError) as exc:
+        errors.append(f"Không kiểm tra được báo cáo ngôn ngữ: {exc}")
     packs_root = (docs_l10n / "packs").resolve()
     packs_ok = 0
     if manifest_p.is_file():

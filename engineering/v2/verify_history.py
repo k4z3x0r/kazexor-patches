@@ -152,6 +152,8 @@ def research_outputs(read, tree, added, seen):
 
 def review():
     from import_review import TARGET, supported
+    from language_sources import SUMMARY, REGISTRY
+    language = json.loads(SUMMARY.read_bytes())
     verify_releases()
     imports = json.loads(TARGET.read_bytes())
     by_path = {entry["path"]: entry for entry in imports["files"]}
@@ -194,6 +196,16 @@ def review():
                 require(len(data) == item["bytes"], path)
                 row = dict(branch=branch, path=path, sha256=digest(data), firstPath=added[path],
                            firstSnapshot=seen[path, blob], classification=item["classification"])
+                if path in language["sources"]:
+                    ref = language["sources"][path]
+                    require(row["sha256"] == ref["sha256"] and blob == ref["sourceBlob"], path)
+                    row.update(ref, evidence="language-sources.json")
+                if path == REGISTRY:
+                    ref = language["registries"][blob]
+                    require(ref["sha256"] == digest(data) and ref["matched"] == 7928, path)
+                    row.update(classification="LICENSE_CONFLICT", evidence="language-sources.json",
+                               generator="scripts/universal_language_discovery.py",
+                               licenseReview="LicenseRef-SIL-ISO-639-3")
                 if path in test_paths:
                     source = test_paths[path]
                     require(added[path] == test_sources["import"], "Sai lần nhập " + path)
