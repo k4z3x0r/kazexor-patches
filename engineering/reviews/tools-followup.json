@@ -1,21 +1,21 @@
 {
   "decision": "VERIFIED_ORIGINAL",
   "reviewer": "Codex · review-tools follow-up · rà soát độc lập delta c959e7c0, 19/12/2026 UTC",
-  "rationale": "Kết luận giới hạn cho hai tệp kiểm chứng ở files tại reviewedCommit. Bằng chứng gồm mốc đầu tiên của công cụ, diff c959e7c0, test hồi quy và đường gọi audit. Không chứng nhận tác giả cá nhân, độc quyền, quyền thư viện hay phê duyệt phát hành.",
+  "rationale": "Kết luận giới hạn cho hai tệp kiểm chứng ở files tại reviewedCommit. Bằng chứng gồm mốc đầu tiên của công cụ, diff c959e7c0, test hồi quy và đường gọi audit. Không chứng nhận tác giả cá nhân, độc quyền, quyền thư viện hay phê duyệt phát hành. Kiểm thử delta chưa chạy thành công ở worktree này do thiếu build outputs, nên kết luận dựa trên diff, đường gọi và cấu trúc test, không tuyên bố test PASS.",
   "files": {
     "scripts/provenance_attribution_gate.py": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
     "scripts/test_gate.py": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d"
   },
   "commits": {
-    "scripts/provenance_attribution_gate.py": "12c478eb",
-    "scripts/test_gate.py": "12c478eb"
+    "scripts/provenance_attribution_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "scripts/test_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e"
   },
   "reviewedCommit": "6344fefb30993ad3b7a19736f93b367426d6b351",
-  "method": "Đối chiếu git show và git diff trước/sau c959e7c0, kiểm hash LF, xác nhận commit tổ tiên, đọc các test mới và chạy riêng chúng trong cây tạm. Không chạy mã lịch sử hoặc truy cập thiết bị.",
+  "method": "Đối chiếu git show và git diff trước/sau c959e7c0, kiểm hash LF, xác nhận commit tổ tiên, đọc các test mới và chuẩn bị lệnh chạy riêng chúng. Lượt chạy bị BLOCKED vì worktree không có patches/build/libs và patches/build/test-results/test. Không chạy mã lịch sử hoặc truy cập thiết bị.",
   "details": {
     "scripts/provenance_attribution_gate.py": {
       "pathAtIntroduction": "v2/scripts/provenance_attribution_gate.py",
-      "firstCommit": "12c478eb",
+      "firstCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
       "currentCommit": "c959e7c07caf383b375885ff98c8f53b86382802",
       "currentBlob": "ab5a639a1953e6ffed37d54154d75acc5fbea2d0",
       "sha256": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
@@ -27,7 +27,7 @@
     },
     "scripts/test_gate.py": {
       "pathAtIntroduction": "v2/scripts/test_gate.py",
-      "firstCommit": "12c478eb",
+      "firstCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
       "currentCommit": "c959e7c07caf383b375885ff98c8f53b86382802",
       "currentBlob": "e99c096c11aee7f463431015a7841251b1e83242",
       "sha256": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d",

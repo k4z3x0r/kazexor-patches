@@ -29,3 +29,5 @@ Cấu hình JSON không nhận chú thích. Hai dòng dưới đây áp dụng r
 ```
 
 Đối chiếu cây Git của [lần nhập đầu](../engineering/v2/13-template-and-pointers.md). Giữ nguyên nguồn Morphe của quy tắc phiên bản và ghi chú phát hành. Các thay đổi gồm lựa chọn phần bổ trợ nội bộ, phạm vi tệp và cấu hình công bố. Hai quy trình phát hành, mở PR và cấu hình Dependabot có thông báo ngay trong tệp. Tệp .editorconfig cùng ba SVG nguyên trạng được ghi theo phiên bản nhập đầu. Đối chiếu tệp không trao quyền dùng thương hiệu.
+
+[Phần bổ trợ phát hành](../scripts/release-bundle.mjs) chuyển thể trình tự successCmd và mẫu thông điệp Git của .releaserc ở mốc mẫu nêu trên. KazeXor triển khai bằng Node, bổ sung xác minh đầu nhánh, kiểm tra trước ký, đối chiếu nội dung sau ký và ghi trạng thái hai kênh. [Biên bản bổ sung](../engineering/reviews/tools-followup.json) ghi phạm vi chuyển thể.

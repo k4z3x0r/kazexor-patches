@@ -10,7 +10,7 @@ Mỗi dòng dùng nhánh codex/v2-<tên> tại thư mục task-<tên> cạnh int
 | 02 | Phòng thử / lab | 01 kiểm kê | Tái dựng đúng MPP, xác minh chữ ký và phạm vi thay đổi | PASS | [Dựng và xác minh hai bộ](29-android-lab.md) |
 | 03 | Zalo / zalo | 02 | Gốc, đối chứng và bản vá ổn định, xác định lỗi đầu tiên, thử chia sẻ | BLOCKED | [Đối chiếu bốn bộ](32-zalo-four-arms.md) |
 | 04 | Locket / locket | 02 | Đăng nhập, điều hướng, camera, đồng bộ, widget, thông báo và độ ổn định | MANUAL_TEST_REQUIRED | [Kết quả máy ảo](32-locket-acceptance.md), cần tài khoản thử và máy riêng |
-| 05 | Nguồn gốc / audit | 01 kiểm kê | Rà mọi đường dẫn và giấy phép, không còn nguồn chưa rõ trong gói | UNVERIFIED | [Rà toàn cây](30-tree-audit.md), 23 nguồn chưa xác nhận |
+| 05 | Nguồn gốc / audit | 01 kiểm kê | Rà mọi đường dẫn và giấy phép, không còn nguồn chưa rõ trong gói | BLOCKED | [Rà nguồn](../docs/PROVENANCE_AUDIT.md), 46 mục đã phân loại, còn duyệt phân phối và lịch sử |
 | 06 | Chất lượng / qa | 02–05 | Kiểm thử hồi quy, kiểm tra phụ thuộc, bảo mật, cổng phát hành | BLOCKED | [Kiểm tra trước ký](31-qa-release.md), còn lỗi khi chạy |
 | 07 | Lịch sử / history | 01 kiểm kê | Ghép mọi tag, commit, release và asset, phân loại thông báo | PASS | [378 thẻ, 373 bản phát hành](history-reconciliation.md), 248 mục cần rà MIT riêng |
 | 08 | Danh mục / portfolio | 01 kiểm kê | Đối chiếu từng gói với lịch sử, đặc tả và chủ việc riêng | PASS | [58 đặc tả](portfolio/README.md), 56 gói bị cách ly |
@@ -47,6 +47,12 @@ Các nhánh từ origin sau fetch, mã rút gọn duy nhất tại thời điể
 
 ## Bàn giao sau tích hợp
 
-Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường dẫn mới hoặc thay đổi. Đối chiếu bằng git diff --name-status 2a97ce6a a2c8d5a7. Tệp mới gồm báo cáo và phép đo, trình xác minh MPP và kiểm thử PID. Hai tệp thử phát hành trong engineering/v2 nay dùng phần bổ trợ của chính cây ứng viên sau khi kiểm tra phạm vi bản sửa lịch sử. Sổ nguồn ghi riêng công cụ đang chạy. Không có thay đổi mã bản vá hoặc danh mục trong đợt này. Sau mốc trên chỉ cập nhật tài liệu bàn giao và hồ sơ xét duyệt.
+Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường dẫn mới hoặc thay đổi. Đối chiếu bằng git diff --name-status 2a97ce6a a2c8d5a7. Tệp mới gồm báo cáo và phép đo, trình xác minh MPP và kiểm thử PID. Hai tệp thử phát hành trong engineering/v2 nay dùng phần bổ trợ của chính cây ứng viên sau khi kiểm tra phạm vi bản sửa lịch sử. Sổ nguồn ghi riêng công cụ đang chạy. Không có thay đổi mã bản vá hoặc danh mục trong đợt này. Đến dd4dd31a chỉ cập nhật tài liệu bàn giao và hồ sơ xét duyệt.
 
-Đã kiểm tra bản dựng, chữ ký thử, phụ thuộc và các hồi quy tại máy. Cổng phát hành vẫn BLOCKED. Cần truy nguyên thoát của Zalo theo cách được hỗ trợ, hoàn tất các phép thử trong [quy trình thiết bị](13-device-acceptance.md) trên máy riêng, xác minh 23 nguồn và xem lại các thông báo lịch sử. Không phân phối thành phần chưa duyệt. Đối chiếu CI theo đúng SHA sau khi đẩy PR. Dùng danh mục APP-01 đến APP-58 trong [hồ sơ từng gói](portfolio/inventory.json) để tiếp tục mà không nhập lại mã cũ.
+Đã kiểm tra bản dựng, chữ ký thử, phụ thuộc và các hồi quy tại máy. Cổng phát hành vẫn BLOCKED. Cần truy nguyên thoát của Zalo theo cách được hỗ trợ, hoàn tất các phép thử trong [quy trình thiết bị](13-device-acceptance.md) trên máy riêng, duyệt hồ sơ nguồn và xem lại các thông báo lịch sử. Không phân phối thành phần chưa duyệt. Đối chiếu CI theo đúng SHA sau khi đẩy PR. Dùng danh mục APP-01 đến APP-58 trong [hồ sơ từng gói](portfolio/inventory.json) để tiếp tục mà không nhập lại mã cũ.
+
+## Đợt đối chiếu bổ sung sau dd4dd31a
+
+- 05A–05C dùng các nhánh codex/v2-review-product, codex/v2-review-lab và codex/v2-review-tools tại các thư mục task-review tương ứng. Đã ghép 22 mã băm vào biên bản mới. Tệp phát hành còn lại được ghi nhận chuyển thể từ mẫu. Không thay quyết định về khả năng phân phối.
+- 03 [đảo thứ tự thử](34-zalo-reverse.md) vẫn tái hiện tự thoát khi chỉ ký lại. 07 [quét lịch sử MIT](35-mit-review.md) kiểm tra mọi đối tượng Git tại 378 thẻ. Không tự sửa mô tả công khai.
+- 08 đã mở nhánh và thư mục riêng đúng tên trong sổ cho APP-14, APP-40, APP-43. [Kết quả](portfolio/README.md) giữ cả ba ngoài phân phối, chờ chứng cứ hành vi và giải pháp có phạm vi riêng.

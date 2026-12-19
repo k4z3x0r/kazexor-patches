@@ -1,6 +1,6 @@
 # Zalo 26.12.02 · đảo thứ tự và dùng cùng cách cài
 
-**BLOCKED**. Ngày 19/12/2026 UTC, trên một AVD Pixel 6 Google Play API 35 mới, thử một lượt mỗi bộ và không đăng nhập. Bằng chứng trong zalo-api35-reverse.json. Dùng bộ đọc chẩn đoán tại dd8c28a4. Không sửa ứng dụng hay can thiệp cơ chế bảo mật.
+**BLOCKED**. Ngày 19/12/2026 UTC, trên một AVD Pixel 6 Google Play API 35 mới, thử một lượt mỗi bộ và không đăng nhập. Xem [kết quả đã lọc](zalo-api35-reverse.json). Dùng bộ đọc chẩn đoán tại dd8c28a4. Không sửa ứng dụng hay can thiệp cơ chế bảo mật.
 
 | Thứ tự | Bộ cài | Tiền cảnh sau 3, 7, 15 giây | Thoát | Kết quả |
 |---|---|---|---|---|

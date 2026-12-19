@@ -45,6 +45,7 @@ jobs:
           python engineering/v2/packed_claims.py
           python engineering/v2/claim_context.py
           python engineering/v2/notice_review.py
+          python engineering/v2/mit_history.py
           python engineering/v2/compare_sources.py
       - name: Recheck historical imports against pinned upstream source
         run: |

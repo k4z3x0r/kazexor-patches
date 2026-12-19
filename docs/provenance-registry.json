@@ -691,11 +691,11 @@
       "path": "scripts/provenance_attribution_gate.py",
       "sha256": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git.",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -703,7 +703,9 @@
       "tests": [
         "scripts/test_gate.py",
         "engineering/zalo-api34.json"
-      ]
+      ],
+      "review": "engineering/reviews/tools-followup.json",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -789,11 +791,11 @@
       "path": "scripts/test_gate.py",
       "sha256": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d",
       "author": "KazeXor contributors · AI-assisted",
-      "origin": "UNVERIFIED",
+      "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git.",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -801,7 +803,9 @@
       "tests": [
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
-      ]
+      ],
+      "review": "engineering/reviews/tools-followup.json",
+      "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -1020,6 +1024,10 @@
     "engineering/portfolio/public-sources.md": "e80107cd01d2150ec5147d9933061ab65d2310c6f1607e1860c7d3c50dfe60e3",
     "engineering/reviews/product-origin.json": "bd46c586298967d5c721be23c83bf26d1a947c1151d8258695326937ecc304b2",
     "engineering/reviews/lab-origin.json": "2b1267bfdd8952149f717fc4e326d2b421dc3865f008cbc8a2f68af7eb064a1b",
-    "engineering/reviews/tools-origin.json": "0103d6a912d51775788c7f47daa4b45d2879c6bc540cd6226e4880deb7d6744f"
+    "engineering/reviews/tools-origin.json": "0103d6a912d51775788c7f47daa4b45d2879c6bc540cd6226e4880deb7d6744f",
+    "engineering/reviews/tools-followup.json": "76a6ee203e3d543a561c12feb375183f3fdab73c366bf9838dc3188e321cc9ed",
+    "engineering/historical-mit.tsv": "b33fc4e9569072872fc468503e21f914f1dd48d31ca6c2b6b85d087eacae6943",
+    "engineering/v2/mit_history.py": "bef612af1a80fe0611597d892de0de0192e8f81878a72660d0106661aabd6f3d",
+    "engineering/v2/history/pandadog-MIT.txt": "b7b41578ce6b8d42fd7ebbb89d7c85d0e7085cdeabf8920d8e1b68b77d60f682"
   }
 }
