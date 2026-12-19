@@ -1,0 +1,146 @@
+[
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/8b5a37aa6c43b665c11714dd3f717542e7c5755a/patches/src/main/kotlin/app/template/patches/zalo/ReplaceGoogleServicesMicroGPatch.kt",
+    "blob": "b43538bfd8ef8c25c29008576bb9972b85aa98e5",
+    "local": 211,
+    "upstream": 293,
+    "shared": 194
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/patches/src/main/kotlin/app/zeldrisho/patches/zalo/microg/ZaloMicroGSupportPatch.kt",
+    "blob": "b4608a4a95d9b11dcbe3b73e23d556de45d588a2",
+    "local": 211,
+    "upstream": 73,
+    "shared": 2
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/patches/src/main/kotlin/app/zeldrisho/patches/zalo/backup/EnableGoogleDriveMediaBackupPatch.kt",
+    "blob": "e914669c7688ba4f4b033a550c81ebc981e245cf",
+    "local": 211,
+    "upstream": 50,
+    "shared": 3
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1/patches/src/main/kotlin/app/template/patches/zalo/DriveBackupMicroGPatch.kt",
+    "blob": "91f37bf07deab1e19de6eae380d60bf389c9df9f",
+    "local": 211,
+    "upstream": 210,
+    "shared": 200
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/8b5a37aa6c43b665c11714dd3f717542e7c5755a/patches/src/main/kotlin/app/template/patches/zalo/ReplaceGoogleServicesMicroGPatch.kt",
+    "blob": "b43538bfd8ef8c25c29008576bb9972b85aa98e5",
+    "local": 218,
+    "upstream": 293,
+    "shared": 28
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/patches/src/main/kotlin/app/zeldrisho/patches/zalo/microg/ZaloMicroGSupportPatch.kt",
+    "blob": "b4608a4a95d9b11dcbe3b73e23d556de45d588a2",
+    "local": 218,
+    "upstream": 73,
+    "shared": 0
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/patches/src/main/kotlin/app/zeldrisho/patches/zalo/backup/EnableGoogleDriveMediaBackupPatch.kt",
+    "blob": "e914669c7688ba4f4b033a550c81ebc981e245cf",
+    "local": 218,
+    "upstream": 50,
+    "shared": 0
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1/patches/src/main/kotlin/app/template/patches/zalo/DriveBackupMicroGPatch.kt",
+    "blob": "91f37bf07deab1e19de6eae380d60bf389c9df9f",
+    "local": 218,
+    "upstream": 210,
+    "shared": 29
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/8b5a37aa6c43b665c11714dd3f717542e7c5755a/extensions/extension/src/main/java/app/template/extension/zalo/backup/ZaloMicroGSupport.java",
+    "blob": "53961cf4f2d1676e06b4478b8f68a4c490ae9445",
+    "local": 31,
+    "upstream": 26,
+    "shared": 16
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/extensions/extension/src/main/java/app/zeldrisho/zalo/extension/ZaloMicroGSupport.java",
+    "blob": "e5c4732b6f449b88bf3c8d70cebf03ce220548ec",
+    "local": 31,
+    "upstream": 74,
+    "shared": 6
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1/extensions/extension/src/main/java/app/template/extension/zalo/backup/ZaloMicroGSupport.java",
+    "blob": "65342d177109bb5a784c5a4fccdeb44b33da1b48",
+    "local": 31,
+    "upstream": 26,
+    "shared": 18
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/8b5a37aa6c43b665c11714dd3f717542e7c5755a/extensions/extension/src/main/java/app/template/extension/zalo/backup/ZaloMicroGSupport.java",
+    "blob": "53961cf4f2d1676e06b4478b8f68a4c490ae9445",
+    "local": 205,
+    "upstream": 26,
+    "shared": 7
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/zeldrisho/morphe-patches/blob/7503e6fe0ae1147cbefa50466392f2f57f3c4a87/extensions/extension/src/main/java/app/zeldrisho/zalo/extension/ZaloMicroGSupport.java",
+    "blob": "e5c4732b6f449b88bf3c8d70cebf03ce220548ec",
+    "local": 205,
+    "upstream": 74,
+    "shared": 5
+  },
+  {
+    "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+    "revision": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+    "source": "https://github.com/Nezumi-2711/morphe-patches/blob/b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1/extensions/extension/src/main/java/app/template/extension/zalo/backup/ZaloMicroGSupport.java",
+    "blob": "65342d177109bb5a784c5a4fccdeb44b33da1b48",
+    "local": 205,
+    "upstream": 26,
+    "shared": 6
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/CapCameraPhotoResolutionPatch.kt",
+    "revision": "0f6faa4f610e5add0f8efb16bcde31866f9fe7bf",
+    "source": "https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/camera/LocketPhotoResolutionPatch.kt",
+    "blob": "cbd85dff50bf9d9c065808b2ec7b47ed8ad98f97",
+    "local": 7,
+    "upstream": 12,
+    "shared": 1
+  },
+  {
+    "file": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/CapCameraPhotoResolutionPatch.kt",
+    "revision": "717b29236e0f70c3a203f7ac9ff4efd3efd23888",
+    "source": "https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/camera/LocketPhotoResolutionPatch.kt",
+    "blob": "cbd85dff50bf9d9c065808b2ec7b47ed8ad98f97",
+    "local": 6,
+    "upstream": 12,
+    "shared": 0
+  }
+]
