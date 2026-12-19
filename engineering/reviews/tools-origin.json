@@ -1,0 +1,196 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · review-tools · rà soát tự động độc lập với tác vụ triển khai, 19/12/2026 UTC",
+  "rationale": "Kết luận chỉ áp dụng cho các phiên bản trong files. Căn cứ vào chuỗi đối tượng Git, thay đổi cùng yêu cầu và kiểm thử cụ thể, đối chiếu phiên bản trước chuyển gốc, nguồn dữ liệu và mã được dùng lại. Phạm vi là nguồn triển khai của dự án. Không chứng nhận tác giả cá nhân, tính độc quyền, quyền đối với thư viện hay sự chấp thuận phát hành. Chưa tìm kiếm toàn bộ nguồn trên Internet. Việc tệp xuất hiện trong Git hoặc không trùng dòng tự nó không đủ để xác nhận nguồn.",
+  "files": {
+    "scripts/VerifySigned.java": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e",
+    "scripts/check_docs.py": "1f8f3a0c734c174d828289f84014b1f47012a64100184e96264b3b6d32f7d864",
+    "scripts/dependency_evidence.py": "1016de9f8b4d1eeeef5d07cd3355a864cb30841cee5ada5c1fabc5bd7378e1ce",
+    "scripts/provenance_attribution_gate.py": "0b44beed23ed8ced5e2223a2095a5c4e019f0869a3242e67dbd1868d5a32f8f4",
+    "scripts/test_gate.py": "6b0f91fd8ae2e2e1b2c448abf2d93d7d5ba27458f14afa0beaf03fac0b3464d9",
+    "scripts/verify_dex.py": "4a42ec6c0f2881e3fddbe2b09ba31138cc4ad13d4a63eebb75b0e8a2514aca11",
+    "scripts/verify_signed.py": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a"
+  },
+  "commits": {
+    "scripts/VerifySigned.java": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+    "scripts/check_docs.py": "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+    "scripts/dependency_evidence.py": "7ee89031d31535134793a565a40395eff8d7e19d",
+    "scripts/provenance_attribution_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "scripts/test_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "scripts/verify_dex.py": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+    "scripts/verify_signed.py": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07"
+  },
+  "reviewedCommit": "dd4dd31af69ce1da205edd2491d8261d6b6e3c78",
+  "method": "Đọc git show <commit>:<đường dẫn> và git log --diff-filter=A theo đường dẫn lúc thêm. So hai cây trước và sau 0dcbfca1, không dùng riêng git log --follow khi tên tệp cũ bị thay thế. SHA-256 theo byte văn bản LF. Với phép đo phụ, bỏ khoảng trắng hai đầu, lấy dòng dài ít nhất 30 ký tự, đếm giao tập và đoạn liên tiếp dài nhất theo difflib.SequenceMatcher với autojunk=False. Kiểm tra các tuyến sử dụng, khai báo nguồn, tài liệu và hồi quy trong kho, không chạy mã lịch sử.",
+  "details": {
+    "scripts/VerifySigned.java": {
+      "pathAtIntroduction": "scripts/VerifySigned.java",
+      "firstCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "initialBlob": "341fb8f3e532f9bdbe275d0785e25ed86e9f9b12",
+      "currentBlob": "341fb8f3e532f9bdbe275d0785e25ed86e9f9b12",
+      "sha256": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e",
+      "reviewedChanges": [
+        "71b7eb324d51e3e8859bf4218b9cade10154b34a",
+        "d3c0e08f18f286f63fe0f1589edc4b91559f8f07"
+      ],
+      "reason": "Đối chiếu khóa công khai do dự án chấp nhận với giá trị trả về từ PatchBundleSignature.INSTANCE.verify. Mốc 71b7eb32 đã thiết lập quy tắc kiểm chữ ký trong engineering/v2/BundleSigningTest.java và hồ sơ 11-signing.md. Mốc d3c0e08f tách bước xác minh bằng Java vào luồng thật và gọi từ verify_signed.py. Morphe Patcher 2.9.0 cung cấp API, không gán mã thực thi API cho KazeXor."
+    },
+    "scripts/check_docs.py": {
+      "pathAtIntroduction": "v2/scripts/check_docs.py",
+      "firstCommit": "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+      "initialBlob": "79921366cc7d130627577108eeec5258ae907470",
+      "currentBlob": "26aeebf62f84f1076bfef57512324da734d16d1b",
+      "sha256": "1f8f3a0c734c174d828289f84014b1f47012a64100184e96264b3b6d32f7d864",
+      "reviewedChanges": [
+        "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+        "98e0db3c8a384442c5c27b4a0719452d50b29b8c",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "reason": "Tệp mới ở v2/scripts được thêm cùng v2/engineering/08-catalog.md, thử lỗi liên kết và kiểm tra kết quả bộ sinh tài liệu. 98e0db3c bổ sung danh sách đích HTTPS, kiểm chuyển hướng và kiểm thử. 0dcbfca1 đổi phạm vi Markdown sang thư mục gốc. Trình sinh .github/scripts/generate_patches_readme.py có nguồn mẫu riêng, được gọi qua tiến trình con. Hai dòng dài trùng công cụ 1.x của kho gồm xác định thư mục gốc và biểu thức chuẩn hóa tiêu đề Markdown. Hàm anchors cùng xử lý hậu tố số khi trùng tiêu đề. Bản trước có trong eb6cd88a cùng kiểm thử danh mục và biên bản bảo trì. Không tuyên bố triển khai không tiếp xúc với công cụ trước.",
+      "beforeCutoverBlob": "ec65c962064ef4285f801cedb58bc6fe191e5eda",
+      "beforeCutoverOverlap": {
+        "sharedDistinct": 48,
+        "currentDistinct": 56,
+        "longestOrderedRun": 29
+      },
+      "legacyComparison": {
+        "commit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+        "sharedDistinct": 2,
+        "currentDistinct": 56,
+        "longestOrderedRun": 1
+      },
+      "priorSamePathCommit": "eb6cd88a2990dbe7123c6a5072c21a19a0fe5093"
+    },
+    "scripts/dependency_evidence.py": {
+      "pathAtIntroduction": "v2/scripts/dependency_evidence.py",
+      "firstCommit": "7ee89031d31535134793a565a40395eff8d7e19d",
+      "initialBlob": "69b6dc2f1b65eb44163f249cde99b3a5c46de5aa",
+      "currentBlob": "175d3f350eb00660a5199bad745385bfaa758e3b",
+      "sha256": "1016de9f8b4d1eeeef5d07cd3355a864cb30841cee5ada5c1fabc5bd7378e1ce",
+      "reviewedChanges": [
+        "7ee89031d31535134793a565a40395eff8d7e19d",
+        "f3fecf15f6a600fde6ee77902c56b8fc303cde86",
+        "0e97cb2da3f2cadaed2e0dcd223dbfc50475d4c0",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "reason": "Cùng mốc xuất hiện trình đọc verification-metadata.xml, hồ sơ dependency-evidence.json, kiểm thử âm và bước CI. Quy tắc khớp chuỗi POM với tệp Gradle đã ghim và băm thông báo trong JAR được bổ sung khả năng lấy tệp thiếu vào thư mục tạm tại f3fecf15 và giới hạn chuyển hướng tại 0e97cb2d. Tệp chuyển gốc nguyên byte. Các giấy phép POM và JAR thuộc nguồn tương ứng.",
+      "beforeCutoverBlob": "175d3f350eb00660a5199bad745385bfaa758e3b",
+      "beforeCutoverOverlap": {
+        "sharedDistinct": 129,
+        "currentDistinct": 129,
+        "longestOrderedRun": 129
+      }
+    },
+    "scripts/provenance_attribution_gate.py": {
+      "pathAtIntroduction": "v2/scripts/provenance_attribution_gate.py",
+      "firstCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "initialBlob": "db09a2ccfc75e2ac5548c5e38d414a75deae7dbb",
+      "currentBlob": "14d377f28b8e3010b45f9ad13cbcfc3a8e303880",
+      "sha256": "0b44beed23ed8ced5e2223a2095a5c4e019f0869a3242e67dbd1868d5a32f8f4",
+      "reviewedChanges": [
+        "494297693543b18b0da69eca481e8f20ffd79575",
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "4b25997f0ddfd155a5b509560b1dba2ba3b3d7ab",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0",
+        "487e635e2c1eff449aab592048faf1150769bca1",
+        "756fabd4c18b9e037b85b506d60096f66324a77d",
+        "70191dab3f757b94725293886271dc4eacb82b8d",
+        "a2c8d5a76f4c3df23f4aa862cf2dd3cffedb62d1"
+      ],
+      "reason": "Mốc 49429769 ghi yêu cầu chặn thiếu nghiệm thu. 12c478eb thêm bộ kiểm tra riêng ở v2/scripts, đối chiếu kết quả JUnit với hai XML và SHA-256 MPP, cùng bộ thử âm. 4b25997f bổ sung yêu cầu bản ghi xét nguồn. Sau chuyển gốc, 487e635e, 756fabd4, 70191dab và a2c8d5a7 mở rộng kiểm chứng theo thiết bị, danh mục, mẫu và dữ liệu mới. URL, băm và chuỗi ghi nguồn Morphe là đối tượng đối chiếu, không phải mã mẫu. Phiên bản 1.x cùng tên là đối tượng khác.",
+      "beforeCutoverBlob": "4435d00982e21a17a365586ead43961a8c3a6d75",
+      "beforeCutoverOverlap": {
+        "sharedDistinct": 428,
+        "currentDistinct": 513,
+        "longestOrderedRun": 260
+      },
+      "legacyComparison": {
+        "commit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+        "sharedDistinct": 0,
+        "currentDistinct": 513,
+        "longestOrderedRun": 0
+      }
+    },
+    "scripts/test_gate.py": {
+      "pathAtIntroduction": "v2/scripts/test_gate.py",
+      "firstCommit": "12c478eba398819098578961c4ab5aa1e0eca26e",
+      "initialBlob": "39089fc04e22cc2d16bc624b268880b069795ad5",
+      "currentBlob": "5499264ef69093b48f7a4f7005d5728ed97a57e1",
+      "sha256": "6b0f91fd8ae2e2e1b2c448abf2d93d7d5ba27458f14afa0beaf03fac0b3464d9",
+      "reviewedChanges": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "7ee89031d31535134793a565a40395eff8d7e19d",
+        "08fc710aefda03840db421691f5d11deaa8fcae6",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0",
+        "487e635e2c1eff449aab592048faf1150769bca1",
+        "756fabd4c18b9e037b85b506d60096f66324a77d",
+        "70191dab3f757b94725293886271dc4eacb82b8d",
+        "a2c8d5a76f4c3df23f4aa862cf2dd3cffedb62d1"
+      ],
+      "reason": "Bộ thử đầu tiên tạo bản sao của ứng viên rồi thay thử NOTICE, danh mục, lời gọi lowerResizeFloor và cập nhật băm để thử khả năng nhận biết mất thao tác. Phát triển song song với hồ sơ phụ thuộc 7ee89031, bằng chứng chạy 08fc710a, nghiệm thu thiết bị 487e635e và danh mục 756fabd4. Dữ liệu âm về tuyên bố và điều khoản cũ chỉ là đầu vào kiểm thử. Tệp ở v2/scripts được chuyển sang scripts khi tích hợp.",
+      "beforeCutoverBlob": "f1ce2994d0c6afdf9af0435226aedadeb1bf94c4",
+      "beforeCutoverOverlap": {
+        "sharedDistinct": 291,
+        "currentDistinct": 349,
+        "longestOrderedRun": 289
+      }
+    },
+    "scripts/verify_dex.py": {
+      "pathAtIntroduction": "v2/scripts/verify_dex.py",
+      "firstCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+      "initialBlob": "79b1bea73813fac1e637c14f87de42bfdf790421",
+      "currentBlob": "79b1bea73813fac1e637c14f87de42bfdf790421",
+      "sha256": "4a42ec6c0f2881e3fddbe2b09ba31138cc4ad13d4a63eebb75b0e8a2514aca11",
+      "reviewedChanges": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "reason": "Hai hàm Kotlin mục tiêu đã có ở 12c478eb. Tại c8e471c2 công cụ gắn đầu ra dexdump của SDK với danh sách 14 lớp của MPP, kiểm đếm hai đường gọi removeConversationTarget và lowerResizeFloor, thử từ chối bản DEX bị đổi byte. Chuyển gốc nguyên byte. Các tên lớp của bộ sinh danh mục Morphe và API nền tảng là định danh được kiểm tra.",
+      "beforeCutoverBlob": "79b1bea73813fac1e637c14f87de42bfdf790421",
+      "beforeCutoverOverlap": {
+        "sharedDistinct": 35,
+        "currentDistinct": 35,
+        "longestOrderedRun": 35
+      }
+    },
+    "scripts/verify_signed.py": {
+      "pathAtIntroduction": "scripts/verify_signed.py",
+      "firstCommit": "d3c0e08f18f286f63fe0f1589edc4b91559f8f07",
+      "initialBlob": "5a08259359e5418e269813ad6ff621cdeb42457a",
+      "currentBlob": "5a08259359e5418e269813ad6ff621cdeb42457a",
+      "sha256": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a",
+      "reviewedChanges": [
+        "71b7eb324d51e3e8859bf4218b9cade10154b34a",
+        "d3c0e08f18f286f63fe0f1589edc4b91559f8f07"
+      ],
+      "reason": "Tách lại đúng 13 dòng chọn ba JAR và kiểm băm từ hàm signing_test trong engineering/v2/prepare_test.py tại 71b7eb32. Phần mới đối chiếu gói chưa ký với engineering/validation.json, kiểm mục trùng, so từng byte nội dung ZIP và gọi VerifySigned.java. Bằng chứng thử bằng khóa tạm nằm ở engineering/v2/prepare_test.py. Ba thư viện được gọi theo giao diện và giữ ghi nhận riêng.",
+      "internalSource": "71b7eb32:engineering/v2/prepare_test.py#L16-L28"
+    }
+  },
+  "unresolved": {
+    "scripts/release-bundle.mjs": {
+      "pathAtIntroduction": "scripts/release-bundle.mjs",
+      "firstCommit": "e78ff1a34b8fb4e7f9643ca76fc03c536bd225e4",
+      "initialBlob": "3631936175d54a0698916c2ab919778f590e3db5",
+      "currentBlob": "e1e2f8dad2d28239c9db3219e6209facf7838bbf",
+      "sha256": "cefc3cf2bf1ea10d1dbafa3cbef597192a555741ba25ea7e1ff507c31fe72e3f",
+      "reviewedChanges": [
+        "2426574f8aa2cfee277dcc0afa6a5ff82ef64045",
+        "e78ff1a34b8fb4e7f9643ca76fc03c536bd225e4",
+        "d0765e706127ab33ba3a45f979e40881b464dd76",
+        "596291105a3ef8aecbbfff572e380bafabb5d1d8",
+        "ea5a74283b02c7e8b906429b738901ae2ac8f39d",
+        "d3c0e08f18f286f63fe0f1589edc4b91559f8f07"
+      ],
+      "reason": "e78ff1a3 thêm phần bổ trợ JS cùng thay đổi .releaserc và kiểm thử, thay chuỗi phần bổ trợ cũ. Bản .releaserc ban đầu từ MorpheApp/morphe-patches-template tại 2ec9a267f653095ecc41b9058766f904ad86c51e có successCmd, quy tắc downloadUrlTemplate, publicKeyPath và hướng hợp nhất main sang dev. Hàm success giữ chuỗi thao tác Git cùng mẫu thông điệp công bố. Có mã riêng của dự án về chống nhánh dịch chuyển, hồ sơ hai kênh và xác minh trước ký. Biên bản release-automation.json chỉ gắn phiên bản ea5a7428. Tạm giữ UNVERIFIED cho tệp đã đổi, đề nghị ghi rõ nguồn cấu hình và đánh giá lại phạm vi dẫn xuất trước khi phân phối.",
+      "legacyComparison": {
+        "commit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+        "sharedDistinct": 77,
+        "currentDistinct": 113,
+        "longestOrderedRun": 60
+      },
+      "decision": "UNVERIFIED"
+    }
+  }
+}
