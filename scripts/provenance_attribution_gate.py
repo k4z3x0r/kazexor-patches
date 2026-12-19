@@ -46,7 +46,10 @@ TERMS = {
 }
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
-    dependency_evidence.REPORT,
+    dependency_evidence.REPORT, "package.json", "package-lock.json",
+    "engineering/zalo-api35-four-arms.json", "engineering/locket-api35-widget-retest.json",
+    "engineering/portfolio/inventory.json", "engineering/portfolio/local-inputs.json",
+    "engineering/history-reconciliation.tsv", "engineering/30-tree-audit.tsv",
     "engineering/perf-stock.json", "engineering/perf-patched.json",
     "engineering/apk-comparison.json",
     "engineering/zalo-split.json",
@@ -423,8 +426,7 @@ def verify_origins(root, records, pins):
                     check(notice in read(root, "docs/UPSTREAM.md"), "Attribution: .releaserc")
                     parse(root, path)
                 else:
-                    check(read(root, path).startswith(notice),
-                      f"Attribution: {path}")
+                    check(read(root, path).startswith(notice), f"Attribution: {path}")
         elif path in WRAPPER:
             check(origin == "THIRD_PARTY_DEPENDENCY" and item["license"] == "Apache-2.0" and
                   item.get("sourceCommit") == "d822105c78cc3ae77fc285e6b88d436bd380d0f0", "Wrapper provenance")

@@ -479,7 +479,7 @@
         "Java 21",
         "Python 3.12+"
       ],
-      "verification": "UNVERIFIED",
+      "verification": "PASS",
       "tests": [
         "python engineering/v2/prepare_test.py"
       ],
@@ -661,7 +661,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "86a4fd5d9f213e71f010bcaad24d01e6ab87799e518c08fd5b7fe4158c587266",
+      "sha256": "0b44beed23ed8ced5e2223a2095a5c4e019f0869a3242e67dbd1868d5a32f8f4",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -671,7 +671,7 @@
       "dependencies": [
         "Python 3.12+"
       ],
-      "verification": "NOT_RUN",
+      "verification": "PASS",
       "tests": [
         "scripts/test_gate.py",
         "engineering/zalo-api34.json"
@@ -756,7 +756,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "040977af932cdd08c4077f4ceba684677434c1173910fa3461d6752dd1afeba0",
+      "sha256": "6b0f91fd8ae2e2e1b2c448abf2d93d7d5ba27458f14afa0beaf03fac0b3464d9",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -879,7 +879,7 @@
         "Java 21",
         "Python 3.12+"
       ],
-      "verification": "UNVERIFIED",
+      "verification": "PASS",
       "tests": [
         "python engineering/v2/prepare_test.py"
       ],
@@ -966,6 +966,14 @@
     "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321",
     "engineering/zalo-api35-control-retest.json": "74def3c3eb3863a7e0f6ce3d7b0a42583af421a137654bb31afc0fb4111803bd",
     "engineering/zalo-api35-paired-retest.json": "1641df32713e00b71ac186ccfb42a8745cfeae2c3f280ba81f678e7a1aef6c76",
-    "engineering/reviews/release-automation.json": "49c2a8c5a5d115c14f09c21aff29524657ede8484644190aede2c8386b7a1bfe"
+    "engineering/reviews/release-automation.json": "49c2a8c5a5d115c14f09c21aff29524657ede8484644190aede2c8386b7a1bfe",
+    "engineering/zalo-api35-four-arms.json": "c60fe6ba8759f736b48da241c17c83be0abfb0ffe3d4477d14b2eb714e67f1d3",
+    "engineering/locket-api35-widget-retest.json": "152fef3191cf539d9c8f901182f80ff0141e2eb3898445c7407b58821ea8141b",
+    "engineering/portfolio/inventory.json": "1e7b6dce147d35ceb0605605cd95f1abb51b34e111a870e705772bc1c37fa75d",
+    "engineering/portfolio/local-inputs.json": "5026a7c7d409b64e4a796fca2675b21f417a4cac4e97ad00aee0861b2cba2ae6",
+    "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
+    "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
+    "package.json": "d0dc5a9ae191d85b69153c182297ad55e1607551f6cef7a57ad0143e021a92f2",
+    "package-lock.json": "cee7404c5bbcb51c12b0a0491b6b5dc46bfda903d33141887014b02c3953ba20"
   }
 }

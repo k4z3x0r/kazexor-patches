@@ -2,7 +2,11 @@
 
 **BLOCKED** — ứng viên hiện ở `rebuild/v2`; PR #347 vẫn mở dạng nháp tới `dev`. Cây mã ứng viên đã chuyển sang v2 và loại mã vá legacy khỏi phạm vi hoạt động của ứng viên. Hai nhánh công khai `main` và `dev` vẫn chưa được thay thế; chưa có bản phát hành v2.0.0. Các phiên bản 1.x giữ lịch sử riêng trong hồ sơ đã gắn nhãn lưu trữ.
 
-## Trạng thái hiện tại đã đối chiếu
+## Kết quả đối chiếu mới nhất
+
+[Xem bảng công việc](../engineering/29-master.md) và [kiểm kê mã nguồn](../engineering/30-tree-audit.md). Đã tìm thấy và [xác minh đủ bảy phần APK gốc](../engineering/29-android-lab.md). Nhận định thiếu bộ Zalo ở mốc cũ đã được thay thế. Bốn lượt thử [Zalo trên Android 15](../engineering/32-zalo-four-arms.md) xác nhận bản chỉ ký lại đã tự thoát. [Locket trên hai máy ảo mới](../engineering/32-locket-acceptance.md) đạt kiểm tra widget trước đăng nhập. Chưa thể xác nhận 56 gói khác trong [danh mục lịch sử](../engineering/portfolio/README.md). Giữ chặn công bố.
+
+## Ảnh chụp lịch sử trước đợt xác minh mới
 
 Mục này ghi trạng thái ứng viên và GitHub đã xác minh tại commit `650977e9c1f389f91917040aee956a0497f472b5` (19/12/2026 UTC), trước đồng bộ tài liệu kiểm toán bên dưới. Các lần CI gần commit này ở bên dưới.
 

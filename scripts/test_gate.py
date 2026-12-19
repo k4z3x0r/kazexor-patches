@@ -62,17 +62,17 @@ class GateTest(unittest.TestCase):
             audit(self.root)
 
     def test_portfolio_missing_task(self):
-        self.change("engineering/portfolio/inventory.json", lambda rows: rows.pop())
+        self.update_evidence("engineering/portfolio/inventory.json", lambda rows: rows.pop())
         with self.assertRaisesRegex(ValueError, "Portfolio coverage"):
             audit(self.root)
 
     def test_portfolio_cannot_restore_retired_app(self):
-        self.change("engineering/portfolio/inventory.json", lambda rows: rows[0].update(scope="experimental"))
+        self.update_evidence("engineering/portfolio/inventory.json", lambda rows: rows[0].update(scope="experimental"))
         with self.assertRaisesRegex(ValueError, "Catalog includes"):
             audit(self.root)
 
     def test_portfolio_false_release_count(self):
-        self.change("engineering/portfolio/inventory.json", lambda rows: rows[0].update(publishedCatalogs=0))
+        self.update_evidence("engineering/portfolio/inventory.json", lambda rows: rows[0].update(publishedCatalogs=0))
         with self.assertRaisesRegex(ValueError, "Incorrect historical"):
             audit(self.root)
 
