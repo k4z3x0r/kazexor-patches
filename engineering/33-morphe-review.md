@@ -53,4 +53,4 @@ Cả 58 mã gói có đánh giá riêng. [Danh mục](portfolio/README.md) liên
 
 ## Locket sau b821a9ce
 
-[Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.
+[Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại và xác nhận đăng nhập thành công ở bộ này. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.

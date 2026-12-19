@@ -93,4 +93,4 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 
 ## Locket sau b821a9ce
 
-[Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.
+[Đăng nhập thất bại sau bước nhập mật khẩu](43-locket-auth.md) trên bản ký thử. Đã chuyển về bộ chính thức cùng phiên bản trên điện thoại và xác nhận đăng nhập thành công ở bộ này. Giữ chặn phát hành, không lấy kết quả vào biểu mẫu thay cho xác thực.

@@ -24,6 +24,11 @@
     ],
     "signer": "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16",
     "emailForm": true,
-    "authentication": "MANUAL_TEST_REQUIRED"
+    "authentication": "PASS",
+    "confirmedByTester": true,
+    "authStateNotification": true,
+    "idTokenNotification": true,
+    "appAttestationFailureMessages": 2,
+    "exitRecordsAtCheck": 0
   }
 }
