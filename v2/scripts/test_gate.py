@@ -82,6 +82,25 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Version mismatch"):
             audit(self.root)
 
+    def test_release_properties_spacing(self):
+        file = self.root / "gradle.properties"
+        file.write_bytes(file.read_bytes().replace(b"version=", b"version = "))
+        audit(self.root)
+
+    def test_duplicate_gradle_version(self):
+        file = self.root / "gradle.properties"
+        for extra in ("version = 9.0.0", "version:9.0.0", " version 9.0.0"):
+            with self.subTest(extra=extra):
+                file.write_bytes((ROOT / "gradle.properties").read_bytes() + b"\n" + extra.encode() + b"\n")
+                with self.assertRaisesRegex(ValueError, "Version mismatch"):
+                    audit(self.root)
+
+    def test_release_version_drift(self):
+        file = self.root / "gradle.properties"
+        file.write_text("version = 2.0.0\n", encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Version mismatch"):
+            audit(self.root)
+
     def test_no_execution_even_with_updated_hash(self):
         path = "patches/src/main/kotlin/io/kazexor/Widget.kt"
         file = self.root / path

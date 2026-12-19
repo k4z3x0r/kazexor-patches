@@ -225,7 +225,13 @@ def audit(root=ROOT, release=False, verbose=False):
     runtime = parse(root, "engineering/runtime.json")
     version = catalog["version"]
     check(len({p["name"] for p in catalog["patches"]}) == len(catalog["patches"]), "Duplicate patch")
-    check(version == reg["version"] and f"version={version}" in read(root, "gradle.properties").splitlines(),
+    # Làm việc với định dạng mà trình phát hành thực sự ghi. Không cho phép khóa ẩn hoặc nối dòng.
+    properties = [line for line in read(root, "gradle.properties").splitlines()
+                  if line.strip() and not line.lstrip().startswith(("#", "!"))]
+    versions = [line for line in properties if re.match(r"^\s*version(?:[\s:=]|$)", line)]
+    check(version == reg["version"] and re.fullmatch(r"\d+\.\d+\.\d+(?:-dev\.\d+)?", version) and
+          all("\\" not in line.partition("=")[0] and not line.endswith("\\") for line in properties) and
+          len(versions) == 1 and re.fullmatch(r"version[ \t]*=[ \t]*" + re.escape(version), versions[0]),
           "Version mismatch")
     files = {p.relative_to(root).as_posix() for p in root.rglob("*")
              if p.is_file() and not OMIT.intersection(p.relative_to(root).parts)}
