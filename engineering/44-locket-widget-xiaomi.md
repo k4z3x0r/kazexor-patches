@@ -1,7 +1,7 @@
 # Locket widget patch on Xiaomi 22081212G
 
 Date: 2026-12-20
-Device: Xiaomi 22081212G, Android 15, ARM64, ADB `49d8c506`
+Device: Xiaomi 22081212G, Android 15, ARM64
 Environment: rooted test device, `su` returned `uid=0`, SELinux restored to `Enforcing`.
 
 ## Artifact
@@ -17,14 +17,12 @@ Environment: rooted test device, `su` returned `uid=0`, SELinux restored to `Enf
 - Launch of `com.locket.Locket/.MainActivity`: PASS
 - Process stability for five seconds: PASS
 - Widget receiver `com.locket.Locket/.Widget` with `APPWIDGET_UPDATE`: PASS
-- Authentication: NOT_RUN on the patched APK. Previous controlled test recorded Firebase App Check `HTTP 403 ACCESS_DENIED` after credentials submission.
+- Authentication: NOT_RUN on the patched APK. Previous controlled test recorded Firebase Installations `HTTP 403 ACCESS_DENIED` after credentials submission.
 - Camera, synchronization and notification acceptance: NOT_RUN
 - This is rooted-device evidence and does not establish non-root compatibility.
 
-## Restoration
+## Hoàn tác và giới hạn
 
-The four official split APKs were reinstalled and the application data archive was restored. SELinux is `Enforcing` and the official package is installed. Android app data file contexts had to be corrected after extraction. The restored data did not restore the Android Keystore-backed login session, so the official app currently shows its login screen and requires manual reauthentication. No credential was written to this report.
+Đã gỡ bản thử và cài lại bốn APK chính thức. Khi phục hồi dữ liệu, việc gán nhầm UID và nhãn tệp gây lỗi EACCES và ứng dụng tự đóng. Sau khi sửa quyền sở hữu và nhãn tệp, ứng dụng mở lại được với SELinux Enforcing. Đã tạm chuyển SELinux sang Permissive khi sao lưu và giải nén. Ứng dụng hiển thị màn hình đăng nhập. Chưa xác định nguyên nhân mất phiên. Đã dọn bản sao tạm trên điện thoại và máy tính.
 
-## Status
-
-The widget patch itself starts and registers its provider on the real Xiaomi. Full Locket acceptance remains `BLOCKED` because authentication on the patched APK fails with App Check denial and camera, sync and notification tests remain incomplete.
+**BLOCKED**. Chỉ xác nhận đăng ký bộ nhận. Chưa đo kích thước trên trình khởi chạy Xiaomi. [Lượt xác thực riêng](43-locket-auth.md) ghi nhận HTTP 403 của Firebase Installations và lỗi App Check. Chưa chứng minh nguyên nhân duy nhất.

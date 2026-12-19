@@ -61,6 +61,6 @@ Cổng kiểm tra đối chiếu [kết quả đăng nhập trên Xiaomi](43-loc
 
 ## Cập nhật sau 18a32ff9
 
-Đã có nghiệm thu trực tiếp bổ sung cho Locket widget trên Xiaomi thật. APK vá mở ổn định và đăng ký `com.locket.Locket/.Widget`; đây là bằng chứng cho widget, không phải nghiệm thu đăng nhập. Firebase App Check của APK vá vẫn trả `HTTP 403 ACCESS_DENIED`, trong khi bốn APK chính thức đã đăng nhập được trước đó. Sau khi cài lại bộ chính thức, phiên Keystore không thể phục hồi từ tar dữ liệu nên trạng thái hiện tại yêu cầu đăng nhập thủ công. [Biên bản widget](44-locket-widget-xiaomi.md) và [JSON kiểm tra](locket-widget-xiaomi.json) ghi rõ trạng thái `PASS`, `FAIL`, `NOT_RUN`.
+[Thử Locket trên Xiaomi](44-locket-widget-xiaomi.md) xác nhận đăng ký bộ nhận và mở ứng dụng trong năm giây. Chưa đo thao tác co giãn trên máy này. [Lượt đăng nhập riêng](43-locket-auth.md) thất bại trên bản vá. Firebase Installations trả HTTP 403 và App Check cũng bị từ chối. Sau khi cài lại bộ chính thức, phiên đăng nhập không được khôi phục. Chưa xác định nguyên nhân mất phiên.
 
 Đã thêm sổ kiểm toán AndroidX Car App cho 378 thẻ và 373 asset, kèm kiểm tra `--verify-committed` trong CI. Commit `4b0085f5` và checkpoint `18a32ff9` đã đẩy lên `rebuild/v2`. CI run `50518782676` đạt các job lịch sử, build, tài liệu và chuẩn bị phát hành. Cổng `--strict --release` vẫn cố ý từ chối vì Locket authentication và Zalo runtime chưa đạt. Hồ sơ này vẫn là bản nháp, chưa gửi Morphe và chưa phát hành.

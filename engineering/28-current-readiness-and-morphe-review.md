@@ -14,7 +14,7 @@
 | Patch inventory | PASS | Generated `patches-list.json` advertises 2 experimental patches; both `default=false`. |
 | Locket runtime | MANUAL_TEST_REQUIRED | Static transformation lowers only `minResizeWidth/Height` from 110 dp to 48 dp and preserves the initial 2x2 grid. Unit tests exercise XML transformation only. Login, photo sync and real-device launcher behavior are not verified. |
 | Zalo runtime | FAIL / BLOCKED | Public docs report the re-signed 26.12.02 candidate exits at startup; this does not establish a patch-specific cause because an unchanged signed control also exited. No source fix is justified. |
-| Dedicated test phone | BLOCKED | ADB sees Xiaomi `49d8c506` and `emulator-5554` only. Neither is the user's dedicated phone; neither was modified. |
+| Dedicated test phone | BLOCKED | ADB sees Xiaomi and `emulator-5554` only. Neither is the user's dedicated phone; neither was modified. |
 | Provenance inventory | UNVERIFIED | Candidate audit still reports 2,856 historical file instances UNVERIFIED, 113 preliminary derived instances and 4 SIL table LICENSE_CONFLICT entries. These labels remain pending direct evidence. |
 | Historical release assets | PASS for recorded migration | Prior checkpoint records post-verification that release IDs/tags and assets were unchanged by additive description notices. |
 

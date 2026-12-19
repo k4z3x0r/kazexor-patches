@@ -101,6 +101,6 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 
 ## Mốc sau 4b0085f5
 
-Đã thử trực tiếp APK Locket vá trên Xiaomi `22081212G` đã root. Ứng dụng cài và mở ổn định, receiver `com.locket.Locket/.Widget` đăng ký đúng. Bản vá xác nhận được phần widget, còn xác thực vẫn bị chặn bởi App Check `HTTP 403 ACCESS_DENIED`; camera, đồng bộ và thông báo chưa được nghiệm thu. Bản chính thức đã cài lại, SELinux ở `Enforcing`, nhưng phiên Android Keystore không nằm trong bản sao thư mục nên cần đăng nhập lại thủ công. [Biên bản](44-locket-widget-xiaomi.md) giữ rõ các trạng thái này.
+[Thử Locket trên Xiaomi](44-locket-widget-xiaomi.md) xác nhận đăng ký bộ nhận và mở ứng dụng trong năm giây. Chưa đo thao tác co giãn trên máy này. [Lượt đăng nhập riêng](43-locket-auth.md) thất bại trên bản vá. Firebase Installations trả HTTP 403 và App Check cũng bị từ chối. Sau khi cài lại bộ chính thức, phiên đăng nhập không được khôi phục. Chưa xác định nguyên nhân mất phiên.
 
 Đã đối chiếu thêm thông báo AndroidX Car App tại 378 thẻ và 373 asset phát hành. [Sổ đối chiếu](v2/history/car-notices.tsv) được kiểm tra bằng `car_notices.py --verify-committed` trong job lịch sử của CI. Commit tích hợp `4b0085f5` đã đẩy lên `rebuild/v2`, CI run `50518782676` đạt toàn bộ job bắt buộc. Cổng phát hành vẫn giữ `BLOCKED` do Locket authentication và Zalo runtime chưa đạt.
