@@ -51,6 +51,30 @@ def parse_signers(output):
     return [list(pair) for pair in pairs]
 
 
+def parse_lineage(verification, output, signers):
+    """Đọc chuỗi từ APK sau khi apksigner xác minh thành công cả hai sơ đồ."""
+    for version in ("v3", "v3.1"):
+        prefix = f"Verified using {version} scheme "
+        require([line for line in verification.splitlines() if line.startswith(prefix)] ==
+                [prefix + f"(APK Signature Scheme {version}): true"], "Missing verified signature scheme")
+    rows = [line for line in output.splitlines() if "certificate SHA-256 digest:" in line]
+    chain = []
+    for index, line in enumerate(rows, 1):
+        prefix = f"Signer #{index} in lineage certificate SHA-256 digest: "
+        require(line.startswith(prefix) and re.fullmatch("[0-9a-f]{64}", line[len(prefix):]),
+                "Malformed signing lineage")
+        chain.append(line[len(prefix):])
+    verify_chain(chain, signers)
+    return chain
+
+
+def verify_chain(chain, signers):
+    require(isinstance(chain, list) and len(chain) >= 2 and
+            all(isinstance(d, str) and re.fullmatch("[0-9a-f]{64}", d) for d in chain) and
+            len(set(chain)) == len(chain) and len(signers) == 2 and
+            [chain[-1], chain[0]] == [digest for _, digest in signers], "Signing lineage mismatch")
+
+
 def inspect(row, directory, tools):
     def run(name, *args):
         tool = tools / name
@@ -68,7 +92,11 @@ def inspect(row, directory, tools):
         with path.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()
         require(sha == row["parts"][path.name], f"APK hash mismatch: {row['task']} {path.name}")
-        signers = parse_signers(run("apksigner", "verify", "--print-certs", path))
+        verification = run("apksigner", "verify", "--verbose", "--print-certs", path)
+        signers = parse_signers(verification)
+        if len(signers) == 2:
+            lineage = run("apksigner", "lineage", "--in", path, "--print-certs")
+            result.setdefault("lineages", {})[path.name] = parse_lineage(verification, lineage, signers)
         line = run("aapt2", "dump", "badging", path).splitlines()[0]
         attrs = dict(re.findall(r"(\w+)='([^']*)'", line))
         require(line.startswith("package: ") and attrs.get("name") == row["package"] and
@@ -166,6 +194,14 @@ def verify(root, responses=None):
             require((name == "base.apk" or re.fullmatch(r"split_[A-Za-z0-9_.]+\.apk", name)) and
                     re.fullmatch("[0-9a-f]{64}", sha) and part == {"sha256": sha, "split": split, "signers": signers},
                     f"Split identity mismatch: {task} {name}")
+        if len(digests) == 2:
+            chains = observed.get("lineages", {})
+            require(set(chains) == set(parts), f"Missing split signing lineage: {task}")
+            for chain in chains.values():
+                verify_chain(chain, signers)
+                require(chain == chains["base.apk"], f"Split signing lineage mismatch: {task}")
+        else:
+            require("lineages" not in observed, f"Unexpected signing lineage: {task}")
         evidence = row.get("publisherEvidence")
         if task in SOURCES:
             host = SOURCES[task]
@@ -188,6 +224,8 @@ def verify(root, responses=None):
             require(matched and evidence == dict(url="https://" + host + "/.well-known/assetlinks.json",
                     relation=RELATION, checkedUtc=statement["checkedUtc"], matchingDigests=matched),
                     f"Publisher source mismatch: {task}")
+            if len(digests) == 2:
+                require(chains["base.apk"][0] in matched, f"Unanchored signing lineage: {task}")
             verified = matched == digests
         else:
             require(evidence is None, f"Unexpected publisher evidence: {task}")

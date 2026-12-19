@@ -213,6 +213,32 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ],
+      "split_config.xxhdpi.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ],
+      "split_heliumcore.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ],
+      "split_heliumiab.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ],
+      "split_heliumiabexp.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ],
+      "split_i18n_vi_VN.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ]
     }
   },
   {
@@ -253,6 +279,12 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
+        "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27"
+      ]
     }
   },
   {
@@ -317,6 +349,24 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+        "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
+      ],
+      "split_config.arm64_v8a.apk": [
+        "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+        "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
+      ],
+      "split_config.vi.apk": [
+        "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+        "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
+      ],
+      "split_config.xxhdpi.apk": [
+        "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+        "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
+      ]
     }
   },
   {
@@ -395,6 +445,28 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+        "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6"
+      ],
+      "split_config.arm64_v8a.apk": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+        "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6"
+      ],
+      "split_config.en.apk": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+        "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6"
+      ],
+      "split_config.vi.apk": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+        "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6"
+      ],
+      "split_config.xxhdpi.apk": [
+        "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+        "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6"
+      ]
     }
   },
   {
@@ -431,6 +503,16 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305",
+        "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014"
+      ],
+      "split_config.xxhdpi.apk": [
+        "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305",
+        "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014"
+      ]
     }
   },
   {
@@ -481,6 +563,20 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+        "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+      ],
+      "split_config.arm64_v8a.apk": [
+        "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+        "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+      ],
+      "split_config.xxhdpi.apk": [
+        "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
+        "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
+      ]
     }
   },
   {
@@ -593,6 +689,28 @@
           ]
         ]
       }
+    },
+    "lineages": {
+      "base.apk": [
+        "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+        "280bf00d987a64f235ea34f9f4d3bb2f95d48fb304e5ee8a2b1d1e5f3d19cfd0",
+        "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91"
+      ],
+      "split_config.arm64_v8a.apk": [
+        "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+        "280bf00d987a64f235ea34f9f4d3bb2f95d48fb304e5ee8a2b1d1e5f3d19cfd0",
+        "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91"
+      ],
+      "split_config.vi.apk": [
+        "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+        "280bf00d987a64f235ea34f9f4d3bb2f95d48fb304e5ee8a2b1d1e5f3d19cfd0",
+        "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91"
+      ],
+      "split_config.xxhdpi.apk": [
+        "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+        "280bf00d987a64f235ea34f9f4d3bb2f95d48fb304e5ee8a2b1d1e5f3d19cfd0",
+        "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91"
+      ]
     }
   },
   {

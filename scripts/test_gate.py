@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from test_zalo_exit import ZaloExitTest
-from verify_portfolio_apks import extract_statement, parse_signers, REPORT, RELATION, PUBLISHERS
+from verify_portfolio_apks import extract_statement, parse_lineage, parse_signers, REPORT, RELATION, PUBLISHERS
 from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
 from measure_locket import crash_count, exit_snapshot, network_totals
@@ -45,6 +45,35 @@ class LocketExitTest(unittest.TestCase):
                 exit_snapshot(self.header + self.record.replace(part, "invalid"))
         with self.assertRaises(RuntimeError):
             exit_snapshot(self.record)
+
+
+class SigningLineageTest(unittest.TestCase):
+    verification = "".join(f"Verified using {v} scheme (APK Signature Scheme {v}): true\n"
+                           for v in ("v3", "v3.1"))
+    certs = ["a" * 64, "b" * 64, "c" * 64]
+    signers = [["new", certs[-1]], ["old", certs[0]]]
+
+    @staticmethod
+    def listing(certs):
+        return "".join(f"Signer #{i} in lineage certificate SHA-256 digest: {cert}\n"
+                       for i, cert in enumerate(certs, 1))
+
+    def test_intermediate_retained(self):
+        listing = self.listing(self.certs).replace("\n", "\r\n")
+        self.assertEqual(parse_lineage(self.verification, listing, self.signers), self.certs)
+
+    def test_both_schemes_required(self):
+        for line in self.verification.splitlines():
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "Missing verified"):
+                parse_lineage(self.verification.replace(line, line.replace("true", "false")),
+                              self.listing(self.certs), self.signers)
+
+    def test_invalid_or_unrelated_chain(self):
+        for listing in ("", self.listing(self.certs[::-1]), self.listing(self.certs[1:]),
+                        self.listing(self.certs[:1] + self.certs), self.listing(self.certs).replace("#2", "#9"),
+                        self.listing(self.certs).replace("Signer #1 in lineage", "Source Stamp Signer")):
+            with self.subTest(listing=listing), self.assertRaises(ValueError):
+                parse_lineage(self.verification, listing, self.signers)
 
 
 class PublisherLinkTest(unittest.TestCase):
@@ -194,6 +223,25 @@ class GateTest(unittest.TestCase):
         self.update_evidence(REPORT, lambda rows: rows[0]["parts"]["split_config.xxhdpi.apk"].update(
             split="config.vi"))
         with self.assertRaisesRegex(ValueError, "Split identity mismatch"):
+            audit(self.root)
+
+    def test_missing_split_lineage(self):
+        self.update_evidence(REPORT, lambda rows:
+                             next(r for r in rows if r["task"] == "APP-19")["lineages"].pop("base.apk"))
+        with self.assertRaisesRegex(ValueError, "Missing split signing"):
+            audit(self.root)
+
+    def test_divergent_intermediate_certificate(self):
+        def change_chain(rows):
+            chains = next(r for r in rows if r["task"] == "APP-34")["lineages"]
+            chains["base.apk"].pop(1)
+        self.update_evidence(REPORT, change_chain)
+        with self.assertRaisesRegex(ValueError, "Split signing lineage mismatch"):
+            audit(self.root)
+
+    def test_single_signer_cannot_claim_rotation(self):
+        self.update_evidence(REPORT, lambda rows: rows[0].update(lineages={}))
+        with self.assertRaisesRegex(ValueError, "Unexpected signing lineage"):
             audit(self.root)
 
     def test_portfolio_rejects_swapped_api_signers(self):
