@@ -10,3 +10,5 @@
 | [Nguồn lịch sử](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history) | Dẫn chiếu riêng cho phiên bản 1.x |
 
 Không sử dụng phản hồi riêng của người bảo trì làm điều kiện công khai. Không nhập bản vá mẫu hoặc mã ứng dụng bên thứ ba vào bản thử.
+
+Xem thêm [ghi nhận 25 tệp kiểm thử Zalo](https://github.com/k4z3x0r/kazexor-patches/blob/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2/04-zalo-tests.md) và [truy vết tệp tách từ mã của Nezumi-2711](https://github.com/k4z3x0r/kazexor-patches/blob/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2/05-cross-check.md).

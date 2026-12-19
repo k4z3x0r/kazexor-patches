@@ -290,6 +290,25 @@
       ]
     },
     {
+      "path": "scripts/compare_apks.py",
+      "sha256": "8de09722a2a90ea00398ca096e18c60987813f291b903477cdfc0754e8cb763c",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/apk-comparison.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/dependency_evidence.py",
       "sha256": "1016de9f8b4d1eeeef5d07cd3355a864cb30841cee5ada5c1fabc5bd7378e1ce",
       "author": "KazeXor contributors · AI-assisted",
@@ -307,8 +326,49 @@
       ]
     },
     {
+      "path": "scripts/measure_locket.py",
+      "sha256": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/perf-stock.json",
+        "engineering/perf-patched.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
+      "path": "scripts/paired_locket.py",
+      "sha256": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/paired.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "d2dc15fd5503b55a56e2012b96344e33845b0e265cc8d86bf3a34b3d4357234d",
+      "sha256": "6281f0b575aab34733efd8eec37d04b3446fa411042a6938ce26dd9d2d6d74b0",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -324,8 +384,28 @@
       ]
     },
     {
+      "path": "scripts/soak_locket.py",
+      "sha256": "7cd123c680d4dfc835c9bb5e2329836c6c58d2db4394b218534104198afae947",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 15 API 35"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/soak-patched.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/test_gate.py",
-      "sha256": "3cf5fe339eec359900a31e9d985f24a646a1fdcad66511462f7444a2c4233fef",
+      "sha256": "ed29468710e06dcc14c3812a6e8a3e4aa6ceb1da7f357f3d11d0a0d39a415678",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -376,6 +456,25 @@
       ],
       "verification": "PASS",
       "tests": [
+        "engineering/validation.json"
+      ]
+    },
+    {
+      "path": "scripts/verify_dex.py",
+      "sha256": "4a42ec6c0f2881e3fddbe2b09ba31138cc4ad13d4a63eebb75b0e8a2514aca11",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/verify_dex.py",
         "engineering/validation.json"
       ]
     },
@@ -437,13 +536,18 @@
     }
   ],
   "pinned": {
+    "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
+    "engineering/soak-patched.json": "54171bd574cd2389df5dc49b15d89ca24a70b4defd6a8d39e48df8a6c496f873",
+    "engineering/apk-comparison.json": "860c90980557351a9bcbbf6630abf096d1ded2f948fd2bb429cae3f0050937ab",
+    "engineering/perf-stock.json": "ab98b375cd95c5b2eec18706da720ec78cee508020f7ab4d1ceb1b08b5b1f988",
+    "engineering/perf-patched.json": "268edda726b36290abfce96cd4998bc7679eb4b1e37107e375b369417d54859f",
     "docs/dependency-evidence.json": "2260c9fff6ad760a39cbdde72725e601207aee19e5f5320ab789079b9aa8b108",
     "NOTICE": "135c709eda06e2626fcb644e39143109ae5db4389b98d8b305654e8e152907b2",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
     "engineering/validation.json": "5cbf709da143e4233d23556982dc8c5ebfdd3c52e3f50e7b03cf3da7d1b2fcfe",
-    "engineering/runtime.json": "c514d7bc9da9a4d763fa1c394467ec3553cf21d51aad258070ba419e14a00eb0",
+    "engineering/runtime.json": "59fa93558d471c7e836b11cd816427ca2756135ffa4bc3b6583004ae4278696d",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",

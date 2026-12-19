@@ -1,0 +1,46 @@
+{
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "avd": "kazexor-perf-patched-35",
+  "inputs": {
+    "patched": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+    "control": "7376b97e1245a52099d10603b6e060d2d32fe79914b8c15a1050d769824c5803"
+  },
+  "samples": [
+    {
+      "mode": "patched",
+      "warmupMs": 4088,
+      "coldMs": 1697,
+      "pssKiB": 87287
+    },
+    {
+      "mode": "control",
+      "warmupMs": 2196,
+      "coldMs": 1623,
+      "pssKiB": 85747
+    },
+    {
+      "mode": "control",
+      "warmupMs": 2657,
+      "coldMs": 1628,
+      "pssKiB": 85772
+    },
+    {
+      "mode": "patched",
+      "warmupMs": 1778,
+      "coldMs": 1466,
+      "pssKiB": 85812
+    },
+    {
+      "mode": "control",
+      "warmupMs": 1901,
+      "coldMs": 1672,
+      "pssKiB": 86143
+    },
+    {
+      "mode": "patched",
+      "warmupMs": 1985,
+      "coldMs": 1963,
+      "pssKiB": 85893
+    }
+  ]
+}

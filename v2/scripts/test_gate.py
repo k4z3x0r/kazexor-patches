@@ -2,6 +2,8 @@ import json
 import shutil
 import tempfile
 import unittest
+from measure_locket import network_totals
+from compare_apks import resource_names
 from pathlib import Path
 from provenance_attribution_gate import ROOT, audit, source_hash
 
@@ -61,6 +63,71 @@ class GateTest(unittest.TestCase):
     def test_missing_pin(self):
         self.change("docs/provenance-registry.json", lambda reg: reg["pinned"].pop("NOTICE"))
         with self.assertRaisesRegex(ValueError, "Missing protected"):
+            audit(self.root)
+
+    def test_partial_sample(self):
+        self.update_evidence("engineering/perf-patched.json", lambda s: s["coldMs"].pop())
+        with self.assertRaisesRegex(ValueError, "Incomplete Locket"):
+            audit(self.root)
+
+    def test_counter_scope(self):
+        data = ("ident=[] uid=123 set=DEFAULT tag=0x0\n st=0 rb=10 rp=2 tb=20\n"
+                "ident=[] uid=123 set=FOREGROUND tag=0x0\n st=1 rb=5 rp=1 tb=6\n"
+                "ident=[] uid=123 set=FOREGROUND tag=0x22\n st=1 rb=5 rp=1 tb=6\n"
+                "ident=[] uid=1234 set=DEFAULT tag=0x0\n st=1 rb=500 rp=1 tb=90\n")
+        self.assertEqual(network_totals(data, "123"), [15, 26])
+        with self.assertRaises(RuntimeError):
+            network_totals(data, "9")
+
+    def test_stale_issue_template(self):
+        path = self.root / ".github/ISSUE_TEMPLATE/v2.yml"
+        path.write_bytes(path.read_bytes().replace(b"Allow a narrower", b"Other"))
+        with self.assertRaisesRegex(ValueError, "Issue template catalog"):
+            audit(self.root)
+
+    def test_reused_repeated_inputs(self):
+        self.update_evidence("engineering/paired.json", lambda r:
+                             r["inputs"].update(control=r["inputs"]["patched"]))
+        with self.assertRaisesRegex(ValueError, "Wrong repeated launch"):
+            audit(self.root)
+
+    def test_no_second_control(self):
+        self.update_evidence("engineering/paired.json", lambda r: r["samples"][2].update(mode="patched"))
+        with self.assertRaisesRegex(ValueError, "Incomplete paired"):
+            audit(self.root)
+
+    def test_shortened_observation(self):
+        self.update_evidence("engineering/soak-patched.json", lambda r: r["samples"][-1].update(seconds=599))
+        with self.assertRaisesRegex(ValueError, "Incomplete observation"):
+            audit(self.root)
+
+    def test_resource_names(self):
+        self.assertEqual(resource_names("    resource 0x01 string/title\n      () value"), {"0x01": "string/title"})
+        with self.assertRaisesRegex(ValueError, "Duplicate resource"):
+            resource_names("resource 0x01 string/a\nresource 0x01 string/b")
+
+    def test_false_resource_claim(self):
+        self.update_evidence("engineering/apk-comparison.json", lambda row:
+                             row["locket"].update(renamedResources=1))
+        with self.assertRaisesRegex(ValueError, "Inconsistent resource"):
+            audit(self.root)
+
+    def test_resource_table_only_can_block_release(self):
+        def make_table_change(rows):
+            row = rows["locket"]
+            row["control"]["table"] = "0" * 64
+            row["tableUnchanged"] = False
+            row["changedEntries"].append("resources.arsc")
+        self.update_evidence("engineering/apk-comparison.json", make_table_change)
+        self.update_evidence("engineering/runtime.json", lambda runs:
+                             [runs[app].update(launch="PASS", feature="PASS") for app in ("zalo", "locket")])
+        with self.assertRaisesRegex(ValueError, "locket.resourceTable=FAIL"):
+            audit(self.root, release=True)
+
+    def test_unrelated_control(self):
+        self.update_evidence("engineering/apk-comparison.json", lambda row:
+                             row["zalo"]["control"].update(signed=row["zalo"]["patched"]["signed"]))
+        with self.assertRaisesRegex(ValueError, "Mismatched APK controls"):
             audit(self.root)
 
     def test_missing_license(self):

@@ -1,6 +1,6 @@
-# KazeXor Patches · v2
+![KazeXor Patches v2 · Chưa phát hành](.github/assets/kazexor-banner-v2.svg)
 
-**Bản thử 2.0.0-dev.1 đang bị chặn phát hành.** Hai bản vá tài nguyên cho hai ứng dụng đã qua Morphe CLI. Zalo tự thoát sau khi ký thử. Chưa khuyến nghị cài trên điện thoại cá nhân.
+**Bản thử 2.0.0-dev.1 chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher. Zalo tự thoát sau khi ký thử và có 42 tên tài nguyên thay đổi ngoài XML dự kiến. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
 
 [Danh mục](PATCHES.md) · [Kết quả kiểm tra](docs/REBUILD_REPORT.md) · [Nguồn gốc](docs/PROVENANCE.md) · [Ghi nhận lịch sử](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history)
 
@@ -13,9 +13,14 @@ Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. D�
 ```sh
 JAVA_TOOL_OPTIONS=-Duser.timezone=UTC ./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
 python scripts/provenance_attribution_gate.py --strict
+python scripts/verify_dex.py "$ANDROID_HOME/build-tools/36.0.0/dexdump"
 python scripts/test_gate.py
 ```
 
 Khi có đúng bộ APK gốc, chạy `python scripts/validate_stock.py THU_MUC_APK BUILD_TOOLS MORPHE_CLI_JAR KET_QUA_JSON`. Thư mục đầu vào chứa hai thư mục con `zalo` và `locket`. Xem [dấu vân tay](docs/compatibility/stock.json). Không đưa APK, khóa ký hoặc dữ liệu tài khoản vào Git.
 
 [Kiểm tra widget trên Pixel Launcher](engineering/02-widget-launcher.md) · [Hỗ trợ](SUPPORT.md) · [Bảo mật](SECURITY.md) · [Thư viện](docs/DEPENDENCIES.md) · [Giấy phép](LICENSE) · [Thông báo](NOTICE)
+
+[So sánh APK đối chứng](engineering/05-apk-comparison.md) · [Số đo Locket](engineering/04-locket-samples.md) · [Kiểm tra phát hành](engineering/03-release-review.md)
+
+Ghi nhận lịch sử 1.x gồm [Nezumi-2711, zeldrisho, toidicakhia và QWEA0/pandadog](https://github.com/k4z3x0r/kazexor-patches/tree/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2). Đã bổ sung nguồn cho 25 tệp kiểm thử và một tệp triển khai Zalo. Những tệp này nằm ngoài gói thử v2.

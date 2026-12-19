@@ -1,0 +1,28 @@
+{
+  "mode": "patched",
+  "avd": "kazexor-perf-patched-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": [
+    "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"
+  ],
+  "elapsedSeconds": 112.97,
+  "coldMs": [
+    7172,
+    7490,
+    3599
+  ],
+  "pssKiB": [
+    92306,
+    90470,
+    92066
+  ],
+  "foregroundChecks": 12,
+  "crashOrAnrExits": 0,
+  "receivedBytes": 77838,
+  "sentBytes": 38765,
+  "modeledUidMah": 0.0,
+  "cpuUserSystemMs": [
+    12942,
+    15005
+  ]
+}

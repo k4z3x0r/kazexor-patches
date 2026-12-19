@@ -16,6 +16,9 @@ ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "U
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
     dependency_evidence.REPORT,
+    "engineering/perf-stock.json", "engineering/perf-patched.json",
+    "engineering/apk-comparison.json",
+    "engineering/soak-patched.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
     "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
@@ -59,6 +62,64 @@ def verify_widget(root, spec, runtime):
     check(stock["horizontal"] == stock["both"] == stock["initial"] and
           patched["horizontal"] == [205, 588] and patched["both"] == [205, 273],
           "Widget resize not demonstrated against stock")
+
+
+def verify_samples(root):
+    for mode in ("stock", "patched"):
+        sample = parse(root, f"engineering/perf-{mode}.json")
+        widget = parse(root, f"engineering/widget-{mode}.json")
+        check(sample["mode"] == mode and sample["avd"] == f"kazexor-perf-{mode}-35" and
+              sample["build"] == widget["build"] and sample["installed"] == widget["installed"],
+              "Performance input mismatch")
+        check(sample["elapsedSeconds"] >= 81 and sample["foregroundChecks"] == 12 and
+              sample["crashOrAnrExits"] == 0 and
+              all(len(sample[key]) == 3 and all(type(n) is int and n > 0 for n in sample[key])
+                  for key in ("coldMs", "pssKiB")) and
+              all(type(sample[key]) is int and sample[key] >= 0 for key in ("receivedBytes", "sentBytes")),
+              "Incomplete Locket sample")
+
+
+def verify_comparison(root, runtime, validation, refs):
+    comparisons = parse(root, "engineering/apk-comparison.json")
+    check(set(comparisons) == set(validation["apps"]), "Incomplete APK comparisons")
+    blocked = []
+    for ref in refs:
+        app = ref["app"]
+        row = comparisons[app]
+        control, patched = row["control"], row["patched"]
+        check(all(re.fullmatch("[0-9a-f]{64}", side[k]) for side in (control, patched)
+                  for k in ("manifest", "signed", "table", "xml")), "Malformed comparison hashes")
+        check(control["manifest"] == patched["manifest"] and control["xml"] != patched["xml"] and
+              control["signed"] != patched["signed"] == runtime[app]["signed"] and
+              row["dexUnchanged"] == validation["apps"][app]["dexUnchanged"],
+              "Mismatched APK controls")
+        table_changed = control["table"] != patched["table"]
+        check(row["tableUnchanged"] is (not table_changed) and
+              row["changedEntries"] == sorted([ref["resource"]] + (["resources.arsc"] if table_changed else [])) and
+              0 <= row["renamedResources"] <= row["resourceIds"] and row["resourceIds"] > 0 and
+              (table_changed or row["renamedResources"] == 0), "Inconsistent resource evidence")
+        if table_changed:
+            blocked.append(f"{app}.resourceTable=FAIL ({row['renamedResources']} renamed)")
+    return blocked
+
+
+def verify_repeated_launches(root):
+    previous = parse(root, "engineering/perf-patched.json")
+    paired = parse(root, "engineering/paired.json")
+    soak = parse(root, "engineering/soak-patched.json")
+    apks = parse(root, "engineering/apk-comparison.json")["locket"]
+    check(all(paired[key] == previous[key] == soak[key] for key in ("build", "avd")) and
+          paired["inputs"] == {k: apks[k]["signed"] for k in ("patched", "control")} and
+          soak["installed"] == previous["installed"], "Wrong repeated launch inputs")
+    samples = paired["samples"]
+    check([r["mode"] for r in samples] == ["patched", "control", "control", "patched", "control", "patched"] and
+          all(type(s[k]) is int and s[k] > 0 for s in samples for k in ("warmupMs", "coldMs", "pssKiB")),
+          "Incomplete paired launches")
+    observations = soak["samples"]
+    check(soak["processUnchanged"] is True and soak["newExitRecords"] == 0 and len(observations) == 21 and
+          all(30 * i <= s["seconds"] < 30 * (i + 1) and s["pssKiB"] > 0 and
+              s["returnedHome"] is (i in (4, 8, 12, 16, 20)) for i, s in enumerate(observations)),
+          "Incomplete observation window")
 
 
 def verified_tests(root):
@@ -126,10 +187,19 @@ def audit(root=ROOT, release=False, verbose=False):
     check(set(baseline) == set(validation["apps"]) == {"locket", "zalo"}, "Unexpected applications")
     check({p["name"] for p in reg["patches"]} == set(patches), "Unclassified patch")
     verify_widget(root, baseline["locket"], runtime["locket"])
+    verify_samples(root)
+    template = read(root, ".github/ISSUE_TEMPLATE/v2.yml")
+    choices = re.findall(r"^        - (.+)$", template.partition("      options:\n")[2].partition("    validations:")[0], re.M)
+    check(sorted(choices) == sorted(patches), "Issue template catalog drift")
+    banner = ET.parse(root / ".github/assets/kazexor-banner-v2.svg")
+    check(not any(node.tag.split("}")[-1] in {"script", "image", "foreignObject"} or
+                  any(k.lower().startswith("on") or "href" in k for k in node.attrib)
+                  for node in banner.iter()), "Active content in banner")
     passed = verified_tests(root)
     check({ref["app"] for ref in reg["patches"]} == set(baseline), "Duplicate application evidence")
     expected_classes = set()
-    blocked = []
+    blocked = verify_comparison(root, runtime, validation, reg["patches"])
+    verify_repeated_launches(root)
     for ref in reg["patches"]:
         app = ref["app"]
         spec = baseline[app]
@@ -168,6 +238,13 @@ def audit(root=ROOT, release=False, verbose=False):
         check(f"Version: {version}" in archive.read("META-INF/MANIFEST.MF").decode().splitlines(), "MPP version")
         index = archive.read("META-INF/morphe/patch-classes").decode().splitlines()
         check(len(index[2:]) == 2 and set(index[2:]) == expected_classes, "MPP index mismatch")
+        classes = {p[:-6].replace("/", ".") for p in archive.namelist() if p.endswith(".class")}
+        check(classes == expected_classes | {
+            "util.JsonCompatibility", "util.JsonCompatibility$Target", "util.JsonPatch",
+            "util.JsonPatch$Option", "util.PatchListGeneratorKt", "util.PatchListGeneratorKt$WhenMappings",
+            "util.PatchListGeneratorKt$generatePatchList$$inlined$sortedBy$1"
+        } and [n for n in archive.namelist() if n.endswith(".dex")] == ["classes.dex"],
+            "Unreviewed executable content in MPP")
         check(archive.read("classes.dex").startswith(b"dex\n"), "Missing Android DEX")
         for name in ("LICENSE", "NOTICE"):
             check(archive.read("META-INF/kazexor/" + name) == (root / name).read_bytes(), f"Missing {name}")

@@ -1,0 +1,116 @@
+{
+  "avd": "kazexor-perf-patched-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": [
+    "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"
+  ],
+  "samples": [
+    {
+      "seconds": 0.18,
+      "pssKiB": 80364,
+      "returnedHome": false
+    },
+    {
+      "seconds": 30.19,
+      "pssKiB": 80363,
+      "returnedHome": false
+    },
+    {
+      "seconds": 60.2,
+      "pssKiB": 80320,
+      "returnedHome": false
+    },
+    {
+      "seconds": 90.63,
+      "pssKiB": 80391,
+      "returnedHome": false
+    },
+    {
+      "seconds": 124.46,
+      "pssKiB": 82303,
+      "returnedHome": true
+    },
+    {
+      "seconds": 150.23,
+      "pssKiB": 80296,
+      "returnedHome": false
+    },
+    {
+      "seconds": 180.2,
+      "pssKiB": 80951,
+      "returnedHome": false
+    },
+    {
+      "seconds": 210.21,
+      "pssKiB": 80407,
+      "returnedHome": false
+    },
+    {
+      "seconds": 244.56,
+      "pssKiB": 82487,
+      "returnedHome": true
+    },
+    {
+      "seconds": 270.34,
+      "pssKiB": 81543,
+      "returnedHome": false
+    },
+    {
+      "seconds": 300.35,
+      "pssKiB": 80675,
+      "returnedHome": false
+    },
+    {
+      "seconds": 330.18,
+      "pssKiB": 81814,
+      "returnedHome": false
+    },
+    {
+      "seconds": 364.6,
+      "pssKiB": 82761,
+      "returnedHome": true
+    },
+    {
+      "seconds": 390.26,
+      "pssKiB": 80437,
+      "returnedHome": false
+    },
+    {
+      "seconds": 420.36,
+      "pssKiB": 81203,
+      "returnedHome": false
+    },
+    {
+      "seconds": 450.45,
+      "pssKiB": 80747,
+      "returnedHome": false
+    },
+    {
+      "seconds": 484.67,
+      "pssKiB": 84129,
+      "returnedHome": true
+    },
+    {
+      "seconds": 510.2,
+      "pssKiB": 80541,
+      "returnedHome": false
+    },
+    {
+      "seconds": 540.35,
+      "pssKiB": 81637,
+      "returnedHome": false
+    },
+    {
+      "seconds": 570.42,
+      "pssKiB": 81005,
+      "returnedHome": false
+    },
+    {
+      "seconds": 604.55,
+      "pssKiB": 83988,
+      "returnedHome": true
+    }
+  ],
+  "processUnchanged": true,
+  "newExitRecords": 0
+}

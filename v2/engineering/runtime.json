@@ -15,8 +15,8 @@
     "resignedUnpatchedSplitsLaunch": "FAIL", "feature": "BLOCKED"
   },
   "device": "REAL_DEVICE_TEST_REQUIRED",
-  "battery": "NOT_RUN",
-  "network": "NOT_RUN",
+  "battery": "REAL_DEVICE_TEST_REQUIRED",
+  "network": "MANUAL_TEST_REQUIRED",
   "longRunAnr": "NOT_RUN",
   "release": "BLOCKED"
 }

@@ -33,6 +33,7 @@ jobs:
         working-directory: .
         run: |
           python engineering/v2/verify_history.py
+          python engineering/v2/release_inventory.py
           python engineering/v2/compare_sources.py
           curl --fail --silent --show-error --max-time 90 --retry 2 --max-filesize 10000000 \
             https://codeload.github.com/Nezumi-2711/morphe-patches/zip/10a2e2032c0407a5118af7db40b1a570fe12828f \
@@ -60,6 +61,9 @@ jobs:
           ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList --dependency-verification strict --no-build-cache --no-daemon
           git diff --exit-code -- patches-list.json
           python scripts/provenance_attribution_gate.py --strict
+          dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump | sort -V | tail -1)"
+          test -x "$dexdump"
+          python scripts/verify_dex.py "$dexdump"
           python scripts/dependency_evidence.py --cache "$HOME/.gradle/caches/modules-2/files-2.1" --complete-from-central
           python scripts/test_gate.py
       - name: Rebuild from source and compare

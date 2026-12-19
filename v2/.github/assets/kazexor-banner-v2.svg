@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" role="img" aria-labelledby="title desc">
+  <title id="title">KazeXor Patches · v2</title>
+  <desc id="desc">Bản thử nghiệm tài nguyên Android. Chưa phát hành.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".35">
+      <stop stop-color="#101527"/><stop offset="1" stop-color="#132f38"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#93d5c5" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="256" rx="22" fill="url(#ink)"/>
+  <path fill="url(#grid)" d="M768 0h410q22 0 22 22v212q0 22-22 22H768z"/>
+  <g fill="none" stroke-linecap="square" stroke-width="20">
+    <path d="M67 72v112M160 72l-55 56 55 56" stroke="#78f5d1"/>
+    <path d="M182 99l-28 29 28 29" stroke="#ffbc77"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="235" y="132" fill="#f4f8fd" font-size="67" font-weight="700" letter-spacing="-2">KazeXor Patches</text>
+    <text x="239" y="180" fill="#a7c4d3" font-size="24">Bản thử nghiệm tài nguyên Android</text>
+    <text x="1082" y="132" fill="#78f5d1" font-size="84" font-weight="700" text-anchor="end">v2</text>
+    <text x="1082" y="180" fill="#ffcb93" font-size="20" font-weight="600" text-anchor="end">CHƯA PHÁT HÀNH</text>
+  </g>
+</svg>

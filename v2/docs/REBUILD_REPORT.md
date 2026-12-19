@@ -8,7 +8,7 @@
 |---|---|---|
 | Bảo toàn nhánh | PASS | [Đầu nhánh và bản sao](../engineering/00-preservation.md) |
 | Kiểm kê 1.x | PASS | [378 thẻ, 373 bản phát hành, 1.583 commit và hai cây tệp](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history) |
-| Rà soát nguồn từng thành phần | BLOCKED | Đã đối chiếu thêm 496 gói ngôn ngữ với dữ liệu nguồn. Còn 3.696 trong 4.615 lượt tệp 1.x chưa xác minh nguồn gốc |
+| Rà soát nguồn từng thành phần | BLOCKED | [Chỉ mục mới](https://github.com/k4z3x0r/kazexor-patches/blob/e67166a945cefa0d1f91bd32ad487a2d85d519b3/engineering/v2/05-cross-check.md) ghi 3.644 lượt chưa xác minh trong 4.615 lượt tệp 1.x. Có 419 lượt dẫn xuất cần rà soát thêm |
 | Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 4 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
 | Thư viện khi dựng | PASS | [Đối chiếu 398 tệp](DEPENDENCIES.md), 164 khai báo giấy phép và 89 thông báo nhúng. Phạm vi [rà soát giấy phép](LICENSE_COMPLIANCE.md) còn giới hạn |
 | Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
@@ -16,12 +16,15 @@
 | Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50420624110/job/155570455649) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
+| DEX trong MPP | PASS | [Android dexdump](../scripts/verify_dex.py) kiểm tra tổng kiểm, 14 lớp, hai đường gọi sửa XML và từ chối bản thử bị đổi một byte |
+| Phạm vi sửa tài nguyên | FAIL | [Hai APK đối chứng bỏ chọn bản vá](../engineering/05-apk-comparison.md) cho thấy Locket chỉ đổi XML. Zalo đổi thêm 42 tên trong bảng tài nguyên, giữ nguyên các mã số |
 | Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |
 | Locket trên Pixel Launcher | PASS | [Thử đối chứng](../engineering/02-widget-launcher.md) xác nhận kéo 2 × 2 xuống 1 × 1, nhấn mở Locket, giữ kích thước khi quay về và khôi phục 2 × 2. Bản gốc giữ nguyên 2 × 2 |
 | Locket sau đăng nhập | MANUAL_TEST_REQUIRED | Chưa thử đồng bộ và cắt xén ảnh của tài khoản thử. Cần xác minh riêng trên máy thật |
 | Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. Chỉ ký lại các phần gốc cũng tái hiện. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
 | Thiết bị thật | REAL_DEVICE_TEST_REQUIRED | Máy 22081212G, API 35, ARM64, có cả hai gói chính. Không cài đè hoặc dùng tài khoản thật |
-| Pin, mạng, ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Số đo khởi động và bộ nhớ đơn lẻ không phải so sánh hiệu năng |
+| Kiểm tra pin và lưu lượng | REAL_DEVICE_TEST_REQUIRED | [Mẫu đo Locket](../engineering/04-locket-samples.md) chỉ ghi bộ đếm khi chưa đăng nhập trên máy ảo. Cần đánh giá tác động thực tế |
+| ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Cần thử dài hơn trên máy riêng |
 | Cài đặt trong ứng dụng, bản địa hóa giao diện, mở rộng chạy nền | NOT_APPLICABLE | Bản thử chỉ sửa XML, không cài mã chạy, công tắc, lớp phủ hoặc mã bản địa |
 | Phát hành | BLOCKED | Cần nghiệm thu, duyệt nguồn, CI và phê duyệt chủ kho |
 
@@ -32,6 +35,8 @@ Mỗi ứng dụng có một khai báo Kotlin, một cấu trúc XML cần khớ
 Hai lỗi từng phát hiện khi dựng gồm thiếu minSdk dù CLI trả 0 và dấu thời gian thay đổi trong chỉ mục lớp. Đã khai báo API 29/32, kiểm tra dòng lỗi, chuẩn hóa chỉ mục trước D8 và trước bước ký. Kiểm tra riêng trên ba máy ảo dữ liệu trống cho gói đã vá, bản gốc và bản gốc chỉ ký lại. Các lần thử khởi động dùng APK có cùng SHA-256 trước khi ký với đầu ra cuối. Khóa thử chỉ có trên máy, giới hạn quyền truy cập. Không truy cập khóa thật.
 
 ## Tích hợp và phục hồi
+
+[Kiểm tra quy trình phát hành](../engineering/03-release-review.md) ghi kết quả của từng công việc CI, phạm vi các bước kiểm tra 1.x và quy trình khôi phục. Đã chuẩn bị mẫu báo lỗi cùng biểu ngữ cho cây thử, chưa chuyển mẫu sang nhánh mặc định.
 
 [CI dev tại thời điểm chụp](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50411724279) thất bại do tài liệu danh mục cũ và thiếu báo cáo npm sau khi tác vụ dừng. Không dùng kết quả dựng của dev làm bằng chứng cho v2. [Theo dõi CI thử nghiệm](https://github.com/k4z3x0r/kazexor-patches/actions/workflows/v2-verification.yml). Kiểm tra phát hành cục bộ bằng `python scripts/provenance_attribution_gate.py --strict --release` phải từ chối khi chưa nghiệm thu. Không tự sinh URL tải hoặc patches-bundle.json cho phiên bản chưa xuất bản.
 
