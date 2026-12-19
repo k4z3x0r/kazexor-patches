@@ -24,3 +24,5 @@ python scripts/dependency_evidence.py --cache "$HOME/.gradle/caches/modules-2/fi
 ```
 
 Dùng tùy chọn `--output` kèm đường dẫn ngoài hồ sơ để rà soát một lần phân giải mới. Xác minh nguồn từng thay đổi trước khi cập nhật hồ sơ và mã băm. Không đưa các tệp JAR dùng để dựng vào gói phát hành.
+
+Khi Linux không yêu cầu đủ các tệp từng phân giải trên Windows, CI dùng `--complete-from-central` sau bước dựng nghiêm ngặt. Chỉ tải tệp thiếu từ Maven Central vào thư mục tạm, đối chiếu SHA-256 đã ghim trước khi đọc, không thực thi và không ghi vào Gradle. Nếu tệp đã có nhưng khác mã băm, quy trình dừng ngay. [Lần chạy phát hiện khác biệt](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50421394762/job/155572319948) thiếu kotlin-build-tools-api-2.4.0.jar.

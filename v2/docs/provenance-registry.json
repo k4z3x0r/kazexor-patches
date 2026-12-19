@@ -291,7 +291,7 @@
     },
     {
       "path": "scripts/dependency_evidence.py",
-      "sha256": "42a777d999684e641b16b18c145305682fe2af3d5d78e9bbe72ffcb16f2dad58",
+      "sha256": "55fd31f2f57f920aa5e2f91606039da98335d61a3d5698b43656a0eb9b300aee",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",

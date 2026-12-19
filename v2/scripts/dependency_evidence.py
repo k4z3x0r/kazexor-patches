@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -46,7 +48,7 @@ def inventory(root):
     return result
 
 
-def resolve_license(cache, coordinate):
+def resolve_license(cache, coordinate, supplemental=None):
     if coordinate == PLUGIN:
         return {"source": PLUGIN_LICENSE, "declared": ["GPL-3.0-only"], "terms": "Morphe Project Name Restriction"}
     chain = []
@@ -56,6 +58,8 @@ def resolve_license(cache, coordinate):
         require(len(parts) == 3 and all(re.fullmatch(r"[\w.+-]+", s) and s not in (".", "..")
                                         for s in parts), "Unexpected dependency coordinate")
         poms = list(cache.joinpath(*parts).glob("*/*.pom"))
+        if not poms and supplemental:
+            poms = list(supplemental.joinpath(*parts).glob("*.pom"))
         require(len(poms) == 1, "Need unique POM " + current)
         pom = poms[0]
         chain.append({"coordinate": current, "sha256": sha(pom)})
@@ -70,7 +74,35 @@ def resolve_license(cache, coordinate):
     raise ValueError("Cyclic POM chain " + coordinate)
 
 
-def generate(cache):
+def fetch_missing(cache, supplemental, report):
+    """Chỉ bổ sung tệp vắng mặt vào thư mục tạm. Không ghi vào bộ nhớ đệm Gradle."""
+    pins = {k: dict(v) for k, v in inventory(ROOT).items()}
+    for row in report.values():
+        for pom in row.get("license", {}).get("pomChain", []):
+            coordinate = pom["coordinate"]
+            group, name, version = coordinate.split(":")
+            pins[coordinate].setdefault(f"{name}-{version}.pom", pom["sha256"])
+    for coordinate, files in pins.items():
+        parts = coordinate.split(":")
+        require(all(re.fullmatch(r"[\w+-]+(?:\.[\w+-]+)*", s) for s in parts), coordinate)
+        for filename, expected in files.items():
+            require(re.fullmatch(r"[\w.+-]+", filename) and filename not in (".", ".."), filename)
+            present = list(cache.joinpath(*parts).glob("*/" + filename))
+            if present:
+                require(all(sha(p) == expected for p in present), "Cached file mismatch " + filename)
+                continue
+            group, name, version = parts
+            target = supplemental.joinpath(*parts, filename)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            base = "https://repo.maven.apache.org/maven2/"
+            url = base + "/".join([group.replace(".", "/"), name, version, filename])
+            print("Maven Central:", filename, flush=True)
+            subprocess.run(["curl", "--disable", "--proto", "=https", "--fail", "--silent", "--show-error",
+                            "--max-time", "90", "--retry", "2", "--output", str(target), url], check=True)
+            require(sha(target) == expected, "Downloaded file mismatch " + filename)
+
+
+def generate(cache, supplemental=None):
     records = {}
     for coordinate, files in inventory(ROOT).items():
         parts = coordinate.split(":")
@@ -79,6 +111,10 @@ def generate(cache):
         for name, expected in files.items():
             require(re.fullmatch(r"[\w.+-]+", name) and name not in (".", ".."), name)
             matched = [p for p in cache.joinpath(*parts).glob("*/" + name) if sha(p) == expected]
+            if not matched and supplemental:
+                file = supplemental.joinpath(*parts, name)
+                if file.is_file() and sha(file) == expected:
+                    matched = [file]
             require(matched, "Missing verified artifact " + name)
             if name.endswith(".jar"):
                 with zipfile.ZipFile(matched[0]) as jar:
@@ -87,7 +123,7 @@ def generate(cache):
                     if notices:
                         entry.setdefault("embeddedNotices", {})[name] = notices
         if any(f.endswith((".jar", ".signature")) for f in files):
-            entry["license"] = resolve_license(cache, coordinate)
+            entry["license"] = resolve_license(cache, coordinate, supplemental)
         records[coordinate] = entry
     return records
 
@@ -137,7 +173,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, help="Đường dẫn Gradle caches/modules-2/files-2.1 đã phân giải")
     parser.add_argument("--output", type=Path, help="Ghi bản đối chiếu riêng để rà soát")
+    parser.add_argument("--complete-from-central", action="store_true",
+                        help="Đối chiếu tệp thiếu bằng Maven Central trong thư mục tạm")
     args = parser.parse_args()
+    if args.complete_from_central and (args.output or not args.cache):
+        parser.error("Chỉ bổ sung khi kiểm tra bộ nhớ đệm với hồ sơ đã duyệt")
     if args.output:
         if not args.cache or args.output.resolve() == (ROOT / REPORT).resolve():
             parser.error("Dùng tệp đầu ra riêng, không tự thay bằng chứng đã duyệt")
@@ -146,6 +186,10 @@ if __name__ == "__main__":
     else:
         print(verify(ROOT))
         if args.cache:
-            require(generate(args.cache) == json.loads((ROOT / REPORT).read_bytes()),
-                    "Gradle cache or POM license chain differs from reviewed evidence")
+            report = json.loads((ROOT / REPORT).read_bytes())
+            with tempfile.TemporaryDirectory() as temp:
+                if args.complete_from_central:
+                    fetch_missing(args.cache, Path(temp), report)
+                require(generate(args.cache, Path(temp)) == report,
+                        "Gradle cache or POM license chain differs from reviewed evidence")
             print("PASS: artifacts, license declarations, POM parents and embedded notices")
