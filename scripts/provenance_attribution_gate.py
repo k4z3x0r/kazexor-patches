@@ -53,7 +53,7 @@ REQUIRED_EVIDENCE = {
     "engineering/portfolio/inventory.json", "engineering/portfolio/local-inputs.json",
     "engineering/history-reconciliation.tsv", "engineering/30-tree-audit.tsv",
     "engineering/perf-stock.json", "engineering/perf-patched.json",
-    "engineering/apk-comparison.json",
+    "engineering/apk-comparison.json", "engineering/locket-login-entry.json",
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
     "engineering/zalo-api34.json",
@@ -452,6 +452,36 @@ def verify_origins(root, records, pins):
             check(item["license"] == "GPL-3.0-only", f"Unexpected source license: {path}")
 
 
+def verify_locket_login(root, stock, runtime, validation):
+    report = parse(root, "engineering/locket-login-entry.json")
+    comparison = parse(root, "engineering/apk-comparison.json")["locket"]
+    runs = report["runs"]
+    order = ["patched", "control", "lab3", "stock", "lab2", "lab4", "lab5", "lab6", "lab7"]
+    check(report["order"] == order and set(runs) == set(order) and
+          report["bundle"] == validation["bundle"] and report["api"] == 35 and
+          report["build"] == parse(root, "engineering/widget-stock.json")["build"] and
+          report["testSigner"] == runtime["testCertificateSHA256"], "Locket login environment")
+    seen = set()
+    for name in order:
+        row = runs[name]
+        renamed = name in {"lab2", "lab3", "lab4", "lab5", "lab7"}
+        expected = (("io.kaze.LocketLab", "FAIL", "unavailableAfterRetry", "BLOCKED") if renamed
+                    else ("com.locket.Locket", "PASS", "emailForm", "MANUAL_TEST_REQUIRED"))
+        check(tuple(row[k] for k in ("package", "entry", "screen", "authentication")) == expected,
+              f"Locket login outcome: {name}")
+        hashes = row["installedSha256"]
+        if name == "stock":
+            check(hashes == sorted(stock["parts"].values()), "Locket login stock inputs")
+        else:
+            check(len(hashes) == 1 and all(re.fullmatch("[0-9a-f]{64}", h)
+                  for h in (hashes[0], row["manifest"])), f"Locket login evidence: {name}")
+            if name in {"patched", "control"}:
+                check(hashes == [comparison[name]["signed"]] and
+                      row["manifest"] == comparison[name]["manifest"], f"Locket login APK: {name}")
+        check(seen.isdisjoint(hashes), "Locket login reused APK")
+        seen.update(hashes)
+
+
 def verify_reverse_pair(root, spec, runtime):
     """Đối chiếu dữ liệu lịch sử của phép thử đảo thứ tự, không thay thế lượt nghiệm thu mới."""
     pair = parse(root, "engineering/zalo-api35-reverse.json")
@@ -631,6 +661,7 @@ def audit(root=ROOT, release=False, verbose=False):
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
     verify_split_observation(root, baseline["zalo"], runtime)
     verify_reverse_pair(root, baseline["zalo"], runtime)
+    verify_locket_login(root, baseline["locket"], runtime, validation)
     verify_zalo_case(root, runtime, validation)
     if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
         blocked.append("zalo.api34=FAIL")

@@ -31,6 +31,15 @@ def run(*args):
     return result
 
 
+def verify_locket_identity(apk, expected_manifest):
+    """Từ chối bản đổi mã gói hoặc thay đổi đường trả kết quả đăng nhập."""
+    with zipfile.ZipFile(apk) as archive:
+        name = "AndroidManifest.xml"
+        require(archive.namelist().count(name) == 1, "Missing or duplicate Locket manifest")
+        require(hashlib.sha256(archive.read(name)).hexdigest() == expected_manifest,
+                "Locket manifest differs from the tested sign-in build")
+
+
 def verify_output(app, tools, base, apk):
     xml = "sharing_shortcut" if app == "zalo" else "locket_widget_info"
     def tree(path):
@@ -45,6 +54,8 @@ def verify_output(app, tools, base, apk):
         require("android.intent.action.SEND" in manifest and "DirectShareChooserService" in manifest,
                 "Missing general share action or legacy chooser")
     else:
+        evidence = json.loads((ROOT / "engineering/locket-login-entry.json").read_bytes())
+        verify_locket_identity(apk, evidence["runs"]["patched"]["manifest"])
         for axis in ("Width", "Height"):
             for tag, value, doc in [("minResize", 110, before), ("minResize", 48, after),
                                     ("targetCell", 2, before), ("targetCell", 2, after)]:

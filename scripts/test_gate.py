@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from test_zalo_exit import ZaloExitTest
-from validate_stock import check_scope
+from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
 from measure_locket import network_totals
 from compare_apks import resource_names
@@ -624,6 +624,31 @@ class GateTest(unittest.TestCase):
                     reg["patches"][0].update(runtime="engineering/absent.json"))
         with self.assertRaisesRegex(ValueError, "Patch evidence mismatch"):
             audit(self.root)
+
+    def test_locket_login_identity(self):
+        import hashlib
+        original = b"manifest with original package"
+        expected = hashlib.sha256(original).hexdigest()
+        apk = self.root / "fixture.apk"
+        for content in (original, b"renamed package", b"missing callback", None):
+            with zipfile.ZipFile(apk, "w") as archive:
+                if content is not None:
+                    archive.writestr("AndroidManifest.xml", content)
+            if content == original:
+                verify_locket_identity(apk, expected)
+            else:
+                with self.assertRaisesRegex(ValueError, "Locket manifest"):
+                    verify_locket_identity(apk, expected)
+
+    def test_locket_login_evidence(self):
+        for key, value in (("package", "io.kaze.LocketLab"), ("authentication", "PASS"),
+                           ("manifest", "0" * 64), ("installedSha256", ["0" * 64])):
+            with self.subTest(key=key):
+                path = "engineering/locket-login-entry.json"
+                shutil.copyfile(ROOT / path, self.root / path)
+                self.update_evidence(path, lambda row: row["runs"]["patched"].update({key: value}))
+                with self.assertRaisesRegex(ValueError, "Locket login"):
+                    audit(self.root)
 
     def test_release_blocked(self):
         self.update_evidence("engineering/runtime.json", lambda row: row["zalo"].update(launch="FAIL"))
