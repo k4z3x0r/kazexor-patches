@@ -322,11 +322,45 @@ class GateTest(unittest.TestCase):
                                        stockParts=stock[app]["parts"].copy(),
                                        control=comparison[app]["control"]["signed"],
                                        checks=dict.fromkeys(cases, "PASS"))
+            report["apps"][app]["measurements"] = {
+                variant: dict(durationMs=3600000, coldStartMs=1500, pssKiB=80000,
+                              rxBytes=2048, txBytes=0, batteryStartPct=100, batteryEndPct=98,
+                              crashes=0, anrs=0)
+                for variant in ("stock", "patched")
+            }
             note = f"engineering/reviews/{app}-device.md"
             header = "\n".join(report[key] for key in ("model", "build", "launcher", "testedUtc"))
             details = "".join(f"\n- {case} — Synthetic observation of {case}" for case in sorted(cases))
             (self.root / note).write_text(header + "\n" + signed + details, encoding="utf8")
             pins[note] = source_hash(self.root / note)
+        verify()
+        for app in DEVICE_CASES:
+            row = report["apps"][app]
+            samples = row.pop("measurements")
+            with self.subTest(app=app), self.assertRaisesRegex(ValueError, "Missing paired"):
+                verify()
+            row["measurements"] = samples
+            for variant in ("stock", "patched"):
+                sample = samples.pop(variant)
+                with self.subTest(app=app, variant=variant), self.assertRaisesRegex(ValueError, "Missing paired"):
+                    verify()
+                samples[variant] = sample
+                for key in list(sample):
+                    value = sample.pop(key)
+                    with self.subTest(missing=key), self.assertRaisesRegex(ValueError, "Invalid device"):
+                        verify()
+                    sample[key] = value
+                for key, wrong, error in (
+                    ("rxBytes", True, "Invalid"), ("txBytes", -1, "Invalid"),
+                    ("pssKiB", 0, "Invalid"), ("coldStartMs", 0.5, "Invalid"),
+                    ("durationMs", 1500, "Inconsistent"), ("durationMs", 3599999, "Unequal"),
+                    ("batteryStartPct", 101, "Inconsistent"), ("batteryStartPct", 97, "Inconsistent"),
+                    ("crashes", 1, "Unstable"), ("anrs", 1, "Unstable"),
+                ):
+                    previous, sample[key] = sample[key], wrong
+                    with self.subTest(app=app, variant=variant, key=key), self.assertRaisesRegex(ValueError, error):
+                        verify()
+                    sample[key] = previous
         verify()
         note = "engineering/reviews/locket-device.md"
         original = (self.root / note).read_text(encoding="utf8")

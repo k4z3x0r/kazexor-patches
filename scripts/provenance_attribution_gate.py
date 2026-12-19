@@ -691,6 +691,26 @@ DEVICE_CASES = {
 }
 
 
+def verify_device_measurements(app, samples):
+    """Đối chiếu hai phiên cùng thời lượng, không suy ra hiệu năng chỉ từ nhãn PASS."""
+    variants = {"stock", "patched"}
+    positive = {"durationMs", "coldStartMs", "pssKiB"}
+    counters = {"rxBytes", "txBytes", "batteryStartPct", "batteryEndPct", "crashes", "anrs"}
+    check(isinstance(samples, dict) and set(samples) == variants, f"Missing paired measurements: {app}")
+    for variant in sorted(variants):
+        sample = samples[variant]
+        label = f"{app}/{variant}"
+        check(isinstance(sample, dict) and set(sample) == positive | counters and
+              all(type(value) is int and value >= 0 for value in sample.values()) and
+              all(sample[key] > 0 for key in positive), f"Invalid device measurements: {label}")
+        check(sample["coldStartMs"] < sample["durationMs"] and
+              sample["batteryEndPct"] <= sample["batteryStartPct"] <= 100,
+              f"Inconsistent device measurements: {label}")
+        check(sample["crashes"] == sample["anrs"] == 0, f"Unstable device trial: {label}")
+    check(samples["stock"]["durationMs"] == samples["patched"]["durationMs"],
+          f"Unequal observation windows: {app}")
+
+
 def verify_device_record(root, pins, runtime, validation):
     """Chỉ chấp nhận kết quả trên đúng bộ thử và điện thoại không có quyền root."""
     path = "engineering/device-acceptance.json"
@@ -719,6 +739,7 @@ def verify_device_record(root, pins, runtime, validation):
               row.get("control") == comparison[app]["control"]["signed"] and
               row.get("patched") == runtime[app]["signed"], f"Device APK mismatch: {app}")
         check(row.get("checks") == dict.fromkeys(cases, "PASS"), f"Incomplete device checks: {app}")
+        verify_device_measurements(app, row.get("measurements"))
         note = f"engineering/reviews/{app}-device.md"
         check(note in pins and (root / note).is_file() and source_hash(root / note) == pins[note],
               f"Missing device observations: {app}")
