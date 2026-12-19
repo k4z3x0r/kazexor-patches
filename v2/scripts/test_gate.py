@@ -280,7 +280,19 @@ class GateTest(unittest.TestCase):
     def test_api34_control_substitution(self):
         self.update_evidence("engineering/zalo-api34.json", lambda d:
                              d["runs"]["control"].update(installed=d["runs"]["stock"]["installed"]))
-        with self.assertRaisesRegex(ValueError, "Wrong Android 14 input"):
+        with self.assertRaisesRegex(ValueError, "Wrong Android 14 isolated input"):
+            audit(self.root)
+
+    def test_api34_shared_avd(self):
+        self.update_evidence("engineering/zalo-api34.json", lambda d:
+                             d["runs"]["control"].update(avd=d["runs"]["stock"]["avd"]))
+        with self.assertRaisesRegex(ValueError, "Wrong Android 14 isolated input"):
+            audit(self.root)
+
+    def test_api34_nonempty_baseline_exits(self):
+        self.update_evidence("engineering/zalo-api34.json", lambda d:
+                             d["runs"]["patched"].update(baselineExitRecords=1))
+        with self.assertRaisesRegex(ValueError, "Wrong Android 14 isolated input"):
             audit(self.root)
 
     def test_api34_deletes_sample(self):

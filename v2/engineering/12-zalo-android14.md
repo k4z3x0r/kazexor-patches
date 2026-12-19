@@ -1,25 +1,23 @@
 # Zalo 26.12.02 · Đối chứng Android 14
 
-Ngày 19/12/2026 UTC. **FAIL khi khởi động sau ký thử** trên API 34. Cả bản gốc và hai đối chứng đều mở qua hoạt động mà Android chọn cho MAIN và LAUNCHER. Không dùng tài khoản hoặc dữ liệu thật.
+Ngày 19/12/2026 UTC. **FAIL khi khởi động sau ký thử** trên API 34. Ba biến thể được chạy lần lượt trên ba AVD mới, mỗi AVD chỉ cài một biến thể. Trước khi cài, hồ sơ thoát của gói Zalo trên từng AVD đều rỗng. Không dùng tài khoản hoặc dữ liệu thật.
 
-| Bộ cài | Có tiến trình chính | Có màn hình tiền cảnh | Bản ghi thoát của tiến trình chính |
-|---|---|---|---|
-| Ba phần gốc | 3/3 | 3/3 | 0 |
-| Ba phần gốc chỉ căn chỉnh và ký lại | 1/3 | 2/3 | 16 lần EXIT_SELF, trạng thái 0 |
-| APK gộp do Morphe tạo sau sửa bảng tài nguyên, ký thử | 0/3 | 1/3 | 16 lần EXIT_SELF, trạng thái 0 |
+| Bộ cài | AVD riêng | Có tiến trình chính | Có màn hình tiền cảnh | Hồ sơ thoát tiến trình chính |
+|---|---|---:|---:|---|
+| Ba phần gốc | `kazexor-zalo-api34-stock` | 3/3 | 3/3 | 0 · PASS |
+| Ba phần gốc chỉ căn chỉnh và ký lại | `kazexor-zalo-api34-control` | 1/3 | 3/3 | 13 lần EXIT_SELF, trạng thái 0 · FAIL |
+| APK gộp do Morphe tạo sau sửa bảng tài nguyên, ký thử | `kazexor-zalo-api34-patched` | 1/3 | 3/3 | 16 lần EXIT_SELF, trạng thái 0 · FAIL |
 
-[Biên bản](zalo-api34.json) lưu mã băm của các phần đã cài và từng mẫu. Các lần đọc trạng thái màn hình và tiến trình là hai lệnh liên tiếp. Màn hình có thể đang chuyển khi tiến trình đã biến mất. Không quy đổi số bản ghi hệ thống thành số lần người dùng mở ứng dụng. Phép thử không xác định điều kiện nội bộ gây thoát.
+[Biên bản máy riêng](zalo-api34.json) lưu tên AVD, mã băm gói cài, mẫu quan sát và xác nhận hồ sơ thoát ban đầu rỗng. Các lần đọc trạng thái màn hình và tiến trình là hai lệnh liên tiếp. Màn hình có thể đang chuyển khi tiến trình đã biến mất. Số hồ sơ thoát là số bản ghi Android, không phải số lần người dùng mở ứng dụng. Phép thử không xác định điều kiện nội bộ gây thoát.
 
 ## Tái hiện
 
-Máy ảo trống tên kazexor-zalo-api34, Pixel 6, ảnh Google Play Android 14 x86_64 có hỗ trợ arm64-v8a, phiên bản UE1A.230829.036.A4/12096271, WHPX, hai lõi và 2.048 MiB. Đã xác minh bản user, ro.debuggable bằng 0 và trình lệnh UID 2000. [Trình đo](../scripts/observe_zalo.py) chỉ chạy trên máy ảo có tên định trước, đối chiếu SHA-256, chứng thư và căn chỉnh trước khi cài. Kiểm tra không có gói cũ trước mỗi lần cài và so lại nội dung đã cài trước khi gỡ đúng bộ thử. Không lưu mã định danh máy hoặc nội dung người dùng.
+Ba AVD Pixel 6 dùng ảnh Google Play Android 14 x86_64 có hỗ trợ arm64-v8a, phiên bản UE1A.230829.036.A4/12096271, WHPX, hai lõi và 2.048 MiB. Mỗi AVD nằm trong thư mục dữ liệu riêng. Đã xác minh bản user, ro.debuggable bằng 0 và trình lệnh UID 2000. [Trình đo cách ly](../scripts/observe_zalo_isolated.py) chỉ chạy trên tên AVD định trước, đối chiếu SHA-256, chứng thư và căn chỉnh trước khi cài. Trình đo yêu cầu không có gói Zalo hay hồ sơ thoát ban đầu, rồi gỡ đúng bộ thử sau khi xác minh lại mã băm đã cài. Không lưu mã định danh máy hoặc nội dung người dùng.
 
 ```sh
-python scripts/observe_zalo.py ADB emulator-5590 THU_MUC_GOC_ZALO THU_MUC_THU BUILD_TOOLS KET_QUA_MOI.json
+python scripts/observe_zalo_isolated.py ADB emulator-5590 THU_MUC_GOC_ZALO THU_MUC_THU BUILD_TOOLS stock KET_QUA_MOI.json --avd kazexor-zalo-api34-stock
 ```
 
-Thư mục thử chứa split-zalo/control.apk, hai phần phụ đã ký thử cùng tên bản gốc và case/zalo-test.apk. Xem [đối chứng tách](06-zalo-split.md) và [biên bản gộp](09-zalo-case.md). Trước khi ghi nhận, lần chạy chỉ nêu tên gói bị Android từ chối phân giải khi mở. Đã kiểm tra mã băm, gỡ đúng bộ thử rồi bắt đầu lại với tên thành phần trả về từ trình quản lý gói. Lượt đó không được tính vào ba lần thử trên.
+Chạy riêng từng biến thể với AVD tương ứng và tệp kết quả mới. Thư mục thử chứa split-zalo/control.apk, hai phần phụ đã ký thử cùng tên bản gốc và case/zalo-test.apk. Xem [đối chứng tách](06-zalo-split.md) và [biên bản gộp](09-zalo-case.md).
 
-Sau khi am start -W trả về, lần lượt chờ thêm 3, 7 và 15 giây, kiểm tra tiền cảnh và tiến trình. Đọc lý do thoát sau lần cuối. Không áp dụng bất kỳ điều chỉnh nào lên quy trình xác minh chữ ký của ứng dụng. Đã gỡ các bộ thử và tắt máy ảo.
-
-Kết quả Android 14 và [Android 15](09-zalo-case.md) đều cho thấy lỗi xuất hiện ngay ở nhóm chỉ ký lại. Không đủ căn cứ quy lỗi cho việc sửa XML hoặc khẳng định hỗ trợ thiết bị ARM64. Giữ chặn phát hành. Cần thiết bị thử độc lập và kênh ký được nhà phát hành hỗ trợ nếu môi trường hợp lệ vẫn từ chối gói ký thử.
+Biên bản Android 14 cũ dùng chung một AVD qua ba lần cài. Vì `dumpsys activity exit-info` có thể giữ lịch sử tiến trình giữa các lần cài, các số đếm thoát của biên bản cũ bị thay thế. Phép thử tách biệt mới xác nhận stock ổn định trong cửa sổ quan sát, còn cả control chỉ ký lại lẫn gói patched đều mất tiến trình và có bản ghi thoát. Không đủ căn cứ quy lỗi cho riêng sửa XML hoặc khẳng định hỗ trợ thiết bị ARM64. Giữ chặn phát hành; cần kiểm tra trên điện thoại thử độc lập sau khi thiết bị đó được kết nối.

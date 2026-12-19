@@ -186,7 +186,8 @@ def verify_zalo_case(root, runtime, validation):
 
 def verify_android14(root, runtime, baseline):
     data = parse(root, "engineering/zalo-api34.json")
-    check(data["avd"] == "kazexor-zalo-api34" and data["sdk"] == 34 and
+    check(data["avds"] == {mode: f"kazexor-zalo-api34-{mode}" for mode in ("stock", "control", "patched")} and
+          data["sdk"] == 34 and
           data["build"] == "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys" and
           data["abi"] == ["x86_64", "arm64-v8a"] and data["waitSeconds"] == [3, 7, 15],
           "Unexpected Android 14 environment")
@@ -198,10 +199,14 @@ def verify_android14(root, runtime, baseline):
     for mode, expected in hashes.items():
         run = data["runs"][mode]
         check(run["installed"] == expected and run["startOk"] is True and
+              run["avd"] == data["avds"][mode] and run["variant"] == mode and run["sdk"] == 34 and
+              run["build"] == data["build"] and run["abi"] == data["abi"] and
+              run["waitSeconds"] == data["waitSeconds"] and run["baselineExitRecords"] == 0 and
               run["component"] in ("com.zing.zalo/.ui.SplashActivity", "com.zing.zalo/com.zing.zalo.ui.SplashActivity"),
-              "Wrong Android 14 input")
+              "Wrong Android 14 isolated input")
         check(len(run["samples"]) == 3 and all(
-            type(sample[key]) is bool for sample in run["samples"] for key in ("running", "foreground")),
+            type(sample[key]) is bool for sample in run["samples"] for key in ("running", "foreground")) and
+            [sample["waitAfterStartSeconds"] for sample in run["samples"]] == [3, 7, 15],
             "Incomplete Android 14 samples")
         exits = run["exits"]
         check(isinstance(exits, list) and all(type(e["reason"]) is int and type(e["status"]) is int

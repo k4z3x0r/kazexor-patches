@@ -450,19 +450,20 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "23c78005803e39cbb981cbb4a9a5418d65cc1766941a5c38bc31decc954c90ab",
+      "sha256": "1e77cf77d305131d069976cdf95178137f4951363104dda682895c9cdc7ddb12",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · xác nhận phép thử Android 14 dùng AVD tách biệt; hồ sơ thoát ban đầu rỗng",
       "dependencies": [
         "Python 3.12+"
       ],
-      "verification": "UNVERIFIED",
+      "verification": "PASS",
       "tests": [
-        "scripts/test_gate.py"
+        "scripts/test_gate.py",
+        "engineering/zalo-api34.json"
       ]
     },
     {
@@ -488,17 +489,17 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "a58a1c9909285690353a7f8f08913bd0a246967a60fa91f80b936cf1f41a94b0",
+      "sha256": "8f94e43da0f2004fcd9267e6117ef4b81fd2950da983a808b4620b601316973b",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "history": "2026-12-19 · xác nhận phép thử Android 14 dùng AVD tách biệt; hồ sơ thoát ban đầu rỗng",
       "dependencies": [
         "Python 3.12+"
       ],
-      "verification": "UNVERIFIED",
+      "verification": "PASS",
       "tests": [
         "scripts/test_gate.py"
       ]
@@ -584,6 +585,27 @@
       ],
       "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
       "upstreamSha256": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc"
+    },
+    {
+      "path": "scripts/observe_zalo_isolated.py",
+      "sha256": "bb4ee97d601257c568197754769b22587d3ad10fbaf0a6a70ccce4ba70b870af",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · thêm phép thử Zalo Android 14 cách ly; cần rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 14 API 34",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-api34.json",
+        "scripts/test_gate.py"
+      ]
     }
   ],
   "patches": [
@@ -621,7 +643,7 @@
   ],
   "pinned": {
     "engineering/soak-long.json": "ab9b10fde98df6be9ae46d37b17c1adda0e079775f2c027c400482797519621f",
-    "engineering/zalo-api34.json": "95cc682bd2675cb73bcc120ff525e9574b9f345927856d98c191a3ded3a3ae01",
+    "engineering/zalo-api34.json": "d66718a55a6ea188fb5bb77bbbf8bc6bb7f1628c521ae9e3dea96e67e14a0ab6",
     "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
     "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
