@@ -689,13 +689,13 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "e580d4563d2c9d9a34028286a1e8772ebdb71167b03c0f5c53c2762b845b4623",
+      "sha256": "e59ddae4ec140170f8eaf762f86ea6452e961174ed6aef5063dc491bb527f9c7",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61.",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; adjusted for root v2 integration and to keep archive audits separate from active product scans; archive audit paths excluded from production provenance classification; verified active documentation scope while preserving archive records; normalized CRLF/LF when comparing packaged notices to source after Windows checkout exposed a newline-only mismatch; normalized CRLF/LF for packaged notice comparisons across Windows checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -703,9 +703,10 @@
       "tests": [
         "scripts/test_gate.py",
         "engineering/zalo-api34.json",
-        "engineering/locket-login-entry.json"
+        "engineering/locket-login-entry.json",
+        "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/locket-login.json",
+      "review": "engineering/reviews/portfolio-checks.json",
       "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
     },
     {
@@ -790,13 +791,13 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "ddf9e0f9d5fdd3cd8fe15a5ca5d9693c9f99e8cf35284441ae507888f5fdb84c",
+      "sha256": "ddb73e06f9cf749009049153af5decfa3d61aa2ffe541c94dc841a03937015e6",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61.",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc; added regression coverage for packaged notice comparison across LF and CRLF checkouts Kiểm tra kết quả từng tính năng trên máy thật và các đuôi tệp thực thi bổ sung. Đối chiếu danh mục, phân công và trạng thái cách ly với từng thẻ Git. Rà lại thay đổi kiểm tra nguồn và phép thử đảo thứ tự ở c959e7c0. Bổ sung hồi quy mã gói và màn hình đăng nhập theo đợt thử 98349b61. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -804,9 +805,10 @@
       "tests": [
         "engineering/zalo-api34.json",
         "scripts/test_gate.py",
-        "engineering/locket-login-entry.json"
+        "engineering/locket-login-entry.json",
+        "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/locket-login.json",
+      "review": "engineering/reviews/portfolio-checks.json",
       "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
     },
     {
@@ -956,6 +958,27 @@
       ],
       "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
       "upstreamSha256": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc"
+    },
+    {
+      "path": "scripts/verify_portfolio_apks.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/portfolio/README.md",
+      "history": "2026-12-19 · Tạo công cụ đối chiếu bộ APK từ số đo Android Build Tools. Đối chiếu nguồn bộ APK và biên bản chạy Android tại 934ac027.",
+      "dependencies": [
+        "Python 3.12+",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "scripts/test_gate.py",
+        "engineering/portfolio/verified-inputs.json"
+      ],
+      "sourceCommit": "934ac027e41765ef4eae4d3f756c4dafe3d196b4",
+      "review": "engineering/reviews/portfolio-checks.json",
+      "sha256": "6c0c3d21584f4f09e323f0f328b08659a41b5d2e6ac0bea8a260f8e06a5c8f88"
     }
   ],
   "patches": [
@@ -1034,6 +1057,11 @@
     "engineering/v2/history/pandadog-MIT.txt": "b7b41578ce6b8d42fd7ebbb89d7c85d0e7085cdeabf8920d8e1b68b77d60f682",
     "engineering/reviews/widget-test.json": "025f16b1482f2a485eb9fd1c8f4c713289ac49465152ba443bb5378e9d718aac",
     "engineering/reviews/locket-login.json": "2122faa091133bed655c4be477ce3de9ba8e3fb42636e803956903857a5ff63c",
-    "engineering/locket-login-entry.json": "61a093ef48a367af853ea0b7cb34d014e40a9bb95371032d56c57c419cd249f0"
+    "engineering/locket-login-entry.json": "61a093ef48a367af853ea0b7cb34d014e40a9bb95371032d56c57c419cd249f0",
+    "engineering/reviews/portfolio-checks.json": "5644005e3756cb106b06cead80f791248c942b21ed0a5adc8bb24f212c7e475a",
+    "engineering/portfolio/verified-inputs.json": "f3cbe9ad7baeb1b75cba1aa748c4e47fb270d4e5459ebb70d491d01364cdf270",
+    "engineering/portfolio/APP-14-stock-api35.json": "fd5a9b1f2a3d6379f46ff55b67258d43b7b0b9b55b056facd16b02d3dc4242b3",
+    "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",
+    "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743"
   }
 }
