@@ -408,6 +408,27 @@
       ]
     },
     {
+      "path": "scripts/observe_zalo.py",
+      "sha256": "fe94a6a4407b60501db4fbe26556649a1d7b7d8d73c33911879ab735feec4b11",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+",
+        "Android SDK platform-tools",
+        "Android 14 API 34",
+        "Android Build Tools 36.0.0"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "engineering/zalo-api34.json",
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/paired_locket.py",
       "sha256": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
       "author": "KazeXor contributors · AI-assisted",
@@ -429,7 +450,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "f40aae6f0b84b4213bcc344283b72bd23bf2cbc59ffc0cc50929979ce46bb70c",
+      "sha256": "23c78005803e39cbb981cbb4a9a5418d65cc1766941a5c38bc31decc954c90ab",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -446,7 +467,7 @@
     },
     {
       "path": "scripts/soak_locket.py",
-      "sha256": "7cd123c680d4dfc835c9bb5e2329836c6c58d2db4394b218534104198afae947",
+      "sha256": "6cebf7972a381ff35e47ca4186de8753be2772b427c9e16ab4db192109b218c5",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -461,12 +482,13 @@
       "verification": "PASS",
       "tests": [
         "engineering/soak-patched.json",
-        "scripts/test_gate.py"
+        "scripts/test_gate.py",
+        "engineering/soak-long.json"
       ]
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "a12d2550c0c9fcf08127741310083bebbba3b03ea3d58e177d857e966afef3f5",
+      "sha256": "a58a1c9909285690353a7f8f08913bd0a246967a60fa91f80b936cf1f41a94b0",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -598,6 +620,8 @@
     }
   ],
   "pinned": {
+    "engineering/soak-long.json": "ab9b10fde98df6be9ae46d37b17c1adda0e079775f2c027c400482797519621f",
+    "engineering/zalo-api34.json": "95cc682bd2675cb73bcc120ff525e9574b9f345927856d98c191a3ded3a3ae01",
     "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
     "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
@@ -611,7 +635,7 @@
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
     "engineering/validation.json": "eb20ce6505f6f88f7161f0400f907b361ea17db7e7a9fd5ef8abc0f2afba67ad",
-    "engineering/runtime.json": "1ed1424b5b5ae430b18fa72e4227c275c00fae41372f37013ec3a670fc74d16e",
+    "engineering/runtime.json": "72dd95d3cd78f54f037fdb70deb5945346c339382e18edbe5547591e10808fc8",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",

@@ -1,0 +1,317 @@
+{
+  "avd": "kazexor-long-locket-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
+  "samples": [
+    {
+      "seconds": 0.71,
+      "pssKiB": 117369,
+      "returnedHome": false
+    },
+    {
+      "seconds": 31.07,
+      "pssKiB": 61566,
+      "returnedHome": false
+    },
+    {
+      "seconds": 61.63,
+      "pssKiB": 65912,
+      "returnedHome": false
+    },
+    {
+      "seconds": 90.72,
+      "pssKiB": 59602,
+      "returnedHome": false
+    },
+    {
+      "seconds": 124.9,
+      "pssKiB": 82523,
+      "returnedHome": true
+    },
+    {
+      "seconds": 150.82,
+      "pssKiB": 77386,
+      "returnedHome": false
+    },
+    {
+      "seconds": 180.29,
+      "pssKiB": 70154,
+      "returnedHome": false
+    },
+    {
+      "seconds": 210.21,
+      "pssKiB": 72116,
+      "returnedHome": false
+    },
+    {
+      "seconds": 244.56,
+      "pssKiB": 81220,
+      "returnedHome": true
+    },
+    {
+      "seconds": 270.45,
+      "pssKiB": 78805,
+      "returnedHome": false
+    },
+    {
+      "seconds": 300.23,
+      "pssKiB": 79496,
+      "returnedHome": false
+    },
+    {
+      "seconds": 330.18,
+      "pssKiB": 77871,
+      "returnedHome": false
+    },
+    {
+      "seconds": 364.47,
+      "pssKiB": 81165,
+      "returnedHome": true
+    },
+    {
+      "seconds": 390.21,
+      "pssKiB": 79180,
+      "returnedHome": false
+    },
+    {
+      "seconds": 420.37,
+      "pssKiB": 80078,
+      "returnedHome": false
+    },
+    {
+      "seconds": 450.54,
+      "pssKiB": 79306,
+      "returnedHome": false
+    },
+    {
+      "seconds": 484.65,
+      "pssKiB": 81555,
+      "returnedHome": true
+    },
+    {
+      "seconds": 510.21,
+      "pssKiB": 80086,
+      "returnedHome": false
+    },
+    {
+      "seconds": 540.36,
+      "pssKiB": 80030,
+      "returnedHome": false
+    },
+    {
+      "seconds": 570.18,
+      "pssKiB": 82074,
+      "returnedHome": false
+    },
+    {
+      "seconds": 604.51,
+      "pssKiB": 82805,
+      "returnedHome": true
+    },
+    {
+      "seconds": 630.31,
+      "pssKiB": 81929,
+      "returnedHome": false
+    },
+    {
+      "seconds": 660.18,
+      "pssKiB": 81273,
+      "returnedHome": false
+    },
+    {
+      "seconds": 690.17,
+      "pssKiB": 80927,
+      "returnedHome": false
+    },
+    {
+      "seconds": 724.44,
+      "pssKiB": 82964,
+      "returnedHome": true
+    },
+    {
+      "seconds": 750.17,
+      "pssKiB": 81004,
+      "returnedHome": false
+    },
+    {
+      "seconds": 780.32,
+      "pssKiB": 81620,
+      "returnedHome": false
+    },
+    {
+      "seconds": 810.36,
+      "pssKiB": 81127,
+      "returnedHome": false
+    },
+    {
+      "seconds": 844.52,
+      "pssKiB": 84367,
+      "returnedHome": true
+    },
+    {
+      "seconds": 870.18,
+      "pssKiB": 81010,
+      "returnedHome": false
+    },
+    {
+      "seconds": 900.36,
+      "pssKiB": 81418,
+      "returnedHome": false
+    },
+    {
+      "seconds": 930.17,
+      "pssKiB": 81470,
+      "returnedHome": false
+    },
+    {
+      "seconds": 964.43,
+      "pssKiB": 83315,
+      "returnedHome": true
+    },
+    {
+      "seconds": 990.21,
+      "pssKiB": 81497,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1020.4,
+      "pssKiB": 81737,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1050.21,
+      "pssKiB": 82618,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1084.38,
+      "pssKiB": 83474,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1110.17,
+      "pssKiB": 81162,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1140.31,
+      "pssKiB": 82012,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1170.17,
+      "pssKiB": 83031,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1204.59,
+      "pssKiB": 83461,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1230.29,
+      "pssKiB": 82787,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1260.17,
+      "pssKiB": 83351,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1290.17,
+      "pssKiB": 81872,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1324.42,
+      "pssKiB": 83792,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1350.16,
+      "pssKiB": 81604,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1380.21,
+      "pssKiB": 82320,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1410.23,
+      "pssKiB": 81728,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1444.48,
+      "pssKiB": 83394,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1470.28,
+      "pssKiB": 81574,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1500.18,
+      "pssKiB": 83602,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1530.19,
+      "pssKiB": 81994,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1564.63,
+      "pssKiB": 83710,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1590.21,
+      "pssKiB": 83018,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1620.3,
+      "pssKiB": 82166,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1650.28,
+      "pssKiB": 83174,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1684.37,
+      "pssKiB": 83854,
+      "returnedHome": true
+    },
+    {
+      "seconds": 1710.33,
+      "pssKiB": 81834,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1740.18,
+      "pssKiB": 82490,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1770.33,
+      "pssKiB": 81921,
+      "returnedHome": false
+    },
+    {
+      "seconds": 1804.47,
+      "pssKiB": 83593,
+      "returnedHome": true
+    }
+  ],
+  "processUnchanged": true,
+  "newExitRecords": 0,
+  "receivedBytes": 36676,
+  "sentBytes": 45087,
+  "loggedIn": false
+}

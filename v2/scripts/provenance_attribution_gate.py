@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -38,7 +39,8 @@ REQUIRED_EVIDENCE = {
     "engineering/apk-comparison.json",
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
-    "engineering/soak-patched.json", "engineering/paired.json",
+    "engineering/zalo-api34.json",
+    "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
     "engineering/probe.txt", "engineering/widget-stock.json", "engineering/widget-patched.json",
@@ -62,6 +64,30 @@ def read(root, path):
 
 def parse(root, path):
     return json.loads(read(root, path))
+
+
+def check_claims(text, path):
+    normalized = unicodedata.normalize("NFKC", text)
+    normalized = "".join(c for c in normalized if unicodedata.category(c) != "Cf")
+    check(not re.search(r"clean[\s‐‑‒–—−_-]*room|100%\s+(?:independent|original)|"
+                        r"KazeXor Name & Branding Restriction", normalized, re.I),
+          f"Unsupported claim: {path}")
+
+
+def verify_bundle_contents(archive):
+    expected = {"META-INF/MANIFEST.MF", "META-INF/io.kazexor.v2_patches.kotlin_module",
+                "META-INF/kazexor/LICENSE", "META-INF/kazexor/NOTICE",
+                "META-INF/morphe/patch-classes", "classes.dex"}
+    for entry in archive.infolist():
+        if entry.is_dir():
+            check(entry.file_size == 0, "Unexpected MPP directory content")
+            continue
+        name = entry.filename
+        if not name.endswith(".class"):
+            check(name in expected, f"Unreviewed MPP entry: {name}")
+            expected.remove(name)
+        check_claims(archive.read(entry).decode("utf8", "replace"), name)
+    check(not expected, f"Missing MPP entries: {sorted(expected)}")
 
 
 def source_hash(path):
@@ -158,6 +184,38 @@ def verify_zalo_case(root, runtime, validation):
               runtime["zalo"]["exit"] == "EXIT_SELF status=0", "Missing Zalo exit evidence")
 
 
+def verify_android14(root, runtime, baseline):
+    data = parse(root, "engineering/zalo-api34.json")
+    check(data["avd"] == "kazexor-zalo-api34" and data["sdk"] == 34 and
+          data["build"] == "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys" and
+          data["abi"] == ["x86_64", "arm64-v8a"] and data["waitSeconds"] == [3, 7, 15],
+          "Unexpected Android 14 environment")
+    split = parse(root, "engineering/zalo-split.json")["runs"]["control"]
+    hashes = {"stock": sorted(baseline["parts"].values()), "control": sorted(split["installed"]),
+              "patched": [runtime["zalo"]["signed"]]}
+    check(data["runs"].keys() == hashes.keys(), "Missing Android 14 variant")
+    observed = {}
+    for mode, expected in hashes.items():
+        run = data["runs"][mode]
+        check(run["installed"] == expected and run["startOk"] is True and
+              run["component"] in ("com.zing.zalo/.ui.SplashActivity", "com.zing.zalo/com.zing.zalo.ui.SplashActivity"),
+              "Wrong Android 14 input")
+        check(len(run["samples"]) == 3 and all(
+            type(sample[key]) is bool for sample in run["samples"] for key in ("running", "foreground")),
+            "Incomplete Android 14 samples")
+        exits = run["exits"]
+        check(isinstance(exits, list) and all(type(e["reason"]) is int and type(e["status"]) is int
+              and isinstance(e["name"], str) and e["name"] for e in exits), "Invalid Android 14 exit data")
+        stayed = all(s["running"] and s["foreground"] for s in run["samples"])
+        if not stayed:
+            check(exits and all(e == {"reason": 1, "name": "EXIT_SELF", "status": 0} for e in exits),
+                  "Missing Android 14 exit evidence")
+        observed[mode] = "PASS" if stayed and not exits else "FAIL"
+    check(observed == runtime["zalo"]["api34"] and observed["stock"] == "PASS",
+          "Android 14 observation contradicts status")
+    return observed["patched"]
+
+
 def verify_comparison(root, runtime, validation, refs):
     comparisons = parse(root, "engineering/apk-comparison.json")
     check(set(comparisons) == set(validation["apps"]), "Incomplete APK comparisons")
@@ -205,6 +263,23 @@ def verify_repeated_launches(root):
           all(30 * i <= s["seconds"] < 30 * (i + 1) and s["pssKiB"] > 0 and
               s["returnedHome"] is (i in (4, 8, 12, 16, 20)) for i, s in enumerate(observations)),
           "Incomplete observation window")
+    verify_long_observation(parse(root, "engineering/soak-long.json"), previous)
+
+
+def verify_long_observation(data, previous):
+    check(data["avd"] == "kazexor-long-locket-35" and data["build"] == previous["build"] and
+          [data["installed"]] == previous["installed"] and data["loggedIn"] is False,
+          "Wrong extended observation inputs")
+    check(data["processUnchanged"] is True and type(data["newExitRecords"]) is int and
+          data["newExitRecords"] == 0 and
+          all(type(data[k]) is int and data[k] >= 0 for k in ("receivedBytes", "sentBytes")),
+          "Invalid extended observation counters")
+    samples = data["samples"]
+    check(len(samples) == 61 and all(
+        type(row["seconds"]) in (int, float) and i * 30 <= row["seconds"] < (i + 1) * 30 and
+        type(row["pssKiB"]) is int and row["pssKiB"] > 0 and
+        row["returnedHome"] is (i > 0 and i % 4 == 0) for i, row in enumerate(samples)),
+        "Incomplete extended observation")
 
 
 def verified_tests(root):
@@ -306,11 +381,13 @@ def audit(root=ROOT, release=False, verbose=False):
     for name, sha in reg["pinned"].items():
         check(source_hash(root / name) == sha, f"Protected notice or evidence changed: {name}")
     for path in files:
-        if not path.endswith((".md", ".kt", ".java", ".kts", ".json", ".yml", ".yaml", ".svg", ".txt", ".xml", ".toml")):
+        if Path(path).name not in ("NOTICE", "LICENSE") and not path.endswith(
+                (".md", ".kt", ".java", ".kts", ".json", ".yml", ".yaml", ".svg", ".txt", ".xml", ".toml")):
             continue
         doc = read(root, path)
-        check(not re.search(r"clean[\s‐‑_-]*room|100%\s+independent|KazeXor Name & Branding Restriction", doc, re.I),
-              f"Unsupported claim: {path}")
+        check_claims(doc, path)
+        if path.endswith(".json"):
+            check_claims(json.dumps(json.loads(doc), ensure_ascii=False), path)
     patches = {p["name"]: p for p in catalog["patches"]}
     check(len(patches) == len(catalog["patches"]) == len(reg["patches"]) == len(baseline) == 2,
           "Duplicate or missing patch")
@@ -331,6 +408,8 @@ def audit(root=ROOT, release=False, verbose=False):
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
     verify_split_observation(root, baseline["zalo"], runtime)
     verify_zalo_case(root, runtime, validation)
+    if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
+        blocked.append("zalo.api34=FAIL")
     verify_repeated_launches(root)
     for ref in reg["patches"]:
         app = ref["app"]
@@ -371,6 +450,7 @@ def audit(root=ROOT, release=False, verbose=False):
     bundle = root / f"patches/build/libs/patches-{version}.mpp"
     with zipfile.ZipFile(bundle) as archive:
         check(archive.testzip() is None and len(archive.namelist()) == len(set(archive.namelist())), "Corrupt MPP")
+        verify_bundle_contents(archive)
         check(f"Version: {version}" in archive.read("META-INF/MANIFEST.MF").decode().splitlines(), "MPP version")
         index = archive.read("META-INF/morphe/patch-classes").decode().splitlines()
         check(len(index[2:]) == 2 and set(index[2:]) == expected_classes, "MPP index mismatch")

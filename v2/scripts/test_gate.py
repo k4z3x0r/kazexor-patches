@@ -80,6 +80,30 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrapper provenance"):
             audit(self.root)
 
+    def test_claim_in_unversioned_notice(self):
+        (self.root / "docs/NOTICE").write_text("100% original")
+        with self.assertRaisesRegex(ValueError, "Unsupported claim"):
+            audit(self.root)
+
+    def test_escaped_json_claim(self):
+        (self.root / "docs/extra.json").write_text(r'{"note":"cl\u0065an\u200b\u2014room"}')
+        with self.assertRaisesRegex(ValueError, "Unsupported claim"):
+            audit(self.root)
+
+    def test_packed_extension_without_review(self):
+        version = json.loads((self.root / "patches-list.json").read_bytes())["version"]
+        with zipfile.ZipFile(self.root / f"patches/build/libs/patches-{version}.mpp", "a") as archive:
+            archive.writestr("extensions/unknown.mpe", b"dex\n035\0")
+        with self.assertRaisesRegex(ValueError, "Unreviewed MPP entry"):
+            audit(self.root)
+
+    def test_claim_in_binary_entry(self):
+        version = json.loads((self.root / "patches-list.json").read_bytes())["version"]
+        with zipfile.ZipFile(self.root / f"patches/build/libs/patches-{version}.mpp", "a") as archive:
+            archive.writestr("unexpected.class", b"\xff\0clean-room\0")
+        with self.assertRaisesRegex(ValueError, "Unsupported claim"):
+            audit(self.root)
+
     def test_banner_claim(self):
         banner = self.root / ".github/assets/kazexor-banner-v2.svg"
         banner.write_bytes(banner.read_bytes().replace(b"</svg>", b"<text>100% independent</text></svg>"))
@@ -251,6 +275,57 @@ class GateTest(unittest.TestCase):
     def test_no_second_control(self):
         self.update_evidence("engineering/paired.json", lambda r: r["samples"][2].update(mode="patched"))
         with self.assertRaisesRegex(ValueError, "Incomplete paired"):
+            audit(self.root)
+
+    def test_api34_control_substitution(self):
+        self.update_evidence("engineering/zalo-api34.json", lambda d:
+                             d["runs"]["control"].update(installed=d["runs"]["stock"]["installed"]))
+        with self.assertRaisesRegex(ValueError, "Wrong Android 14 input"):
+            audit(self.root)
+
+    def test_api34_deletes_sample(self):
+        self.update_evidence("engineering/zalo-api34.json", lambda d: d["runs"]["patched"]["samples"].pop())
+        with self.assertRaisesRegex(ValueError, "Incomplete Android 14 samples"):
+            audit(self.root)
+
+    def test_api34_erased_exits(self):
+        self.update_evidence("engineering/zalo-api34.json", lambda d: d["runs"]["patched"].update(exits=[]))
+        with self.assertRaisesRegex(ValueError, "Missing Android 14 exit"):
+            audit(self.root)
+
+    def test_api34_falsifies_status(self):
+        self.update_evidence("engineering/runtime.json", lambda d: d["zalo"]["api34"].update(stock="FAIL"))
+        with self.assertRaisesRegex(ValueError, "Android 14 observation contradicts"):
+            audit(self.root)
+
+    def test_long_observation_wrong_binary(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d.update(installed="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Wrong extended observation"):
+            audit(self.root)
+
+    def test_long_observation_cannot_prove_login(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d.update(loggedIn=True))
+        with self.assertRaisesRegex(ValueError, "Wrong extended observation"):
+            audit(self.root)
+
+    def test_long_observation_missing_return(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d["samples"][60].update(returnedHome=False))
+        with self.assertRaisesRegex(ValueError, "Incomplete extended observation"):
+            audit(self.root)
+
+    def test_long_observation_shortened(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d["samples"][-1].update(seconds=1799))
+        with self.assertRaisesRegex(ValueError, "Incomplete extended observation"):
+            audit(self.root)
+
+    def test_long_observation_reset(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d.update(receivedBytes=-1))
+        with self.assertRaisesRegex(ValueError, "Invalid extended observation"):
+            audit(self.root)
+
+    def test_long_observation_process_exit(self):
+        self.update_evidence("engineering/soak-long.json", lambda d: d.update(newExitRecords=1))
+        with self.assertRaisesRegex(ValueError, "Invalid extended observation"):
             audit(self.root)
 
     def test_shortened_observation(self):
