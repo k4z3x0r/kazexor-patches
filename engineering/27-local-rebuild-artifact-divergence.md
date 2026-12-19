@@ -51,5 +51,7 @@
 - Cập nhật SHA-256 của hai nguồn dẫn xuất trong `docs/provenance-registry.json`.
 - Dựng sạch Windows không đặt `JAVA_TOOL_OPTIONS`, hai lượt độc lập (`clean buildAndroid ... --no-build-cache`, lượt hai có `--rerun-tasks`) đều sinh đúng SHA-256 đã kiểm chứng `0dc48d…`.
 - Cổng provenance: `PASS`, 229 thành phần Gradle, 398 tệp đã ghim. `scripts/test_gate.py`: `PASS`, 78/78. `scripts/check_docs.py`: `PASS`, 45 Markdown và danh mục.
-- Kết quả build/cổng trên là cục bộ trên mã nguồn đã sửa. CI cho commit chứa các sửa này chưa chạy; cần đẩy checkpoint/các sửa rồi xác minh CI mới trước khi xem phần build đã được xác nhận trên PR.
+- CI sau khi đẩy sửa trên commit `5a2f3171a3c4ece5a95da57d412a83ef9bfaff05`: PR-run [50495899113](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50495899113) và push-run [50495892336](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50495892336) đều `SUCCESS` cho build/provenance/tests/reproducibility, historical records, release preparation và documentation links; CodeQL Java/Kotlin, Python và Actions đều `SUCCESS`. Expected-SHA promotion bị `SKIPPED` vì đây không phải PR `dev -> main`.
+- PR artifact `17312419893` có digest `0dc48d…`; sau khi tải xuống, toàn bộ byte bằng artifact Windows. Artifact chỉ được giữ một ngày để phục vụ đối chiếu.
+- PR #347 vẫn `OPEN / DRAFT / MERGEABLE`, chưa có review. Không merge hay phát hành.
 - Blocker runtime vẫn giữ nguyên: điện thoại thử chưa kết nối; APK stock Zalo 26.12.02 có chữ ký hợp lệ chưa có; Zalo/Locket sau đăng nhập chưa nghiệm thu. Không merge hoặc phát hành.
