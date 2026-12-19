@@ -1,0 +1,102 @@
+{
+  "source": "87826ed54221b2aaeab5b7e88460748cc01d99fb",
+  "testedUtc": "2026-12-19",
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
+  "launcherTestSHA256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+  "physical": false,
+  "accountUsed": false,
+  "cameraEnabled": false,
+  "sdk": 35,
+  "memoryMiB": 2560,
+  "cores": 2,
+  "secondsAfterLaunch": [
+    3,
+    7,
+    15
+  ],
+  "trials": {
+    "stock": {
+      "install": "PASS",
+      "launch": {
+        "foreground": [
+          true,
+          true,
+          true
+        ],
+        "crashes": 0,
+        "status": "PASS"
+      },
+      "widget": {
+        "mode": "stock",
+        "avd": "kazexor-widget-control-35",
+        "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+        "installed": [
+          "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+          "794d292e07b82dfbdf9ba9cd90b1da121191d4916a0a3ee7d0154fede4266dec",
+          "d809e9a1da21e6d0a64f19c90844938fc3f48371a88178a65e760bcc6a9c9fc3",
+          "df008e52eb145840b7371a40f790552a7d423cb85d9fa6279331d18c5ccadb0e"
+        ],
+        "initial": [
+          452,
+          588
+        ],
+        "horizontal": [
+          452,
+          588
+        ],
+        "both": [
+          452,
+          588
+        ],
+        "tap": "com.locket.Locket/.MainActivity",
+        "restored": [
+          452,
+          588
+        ],
+        "status": "PASS"
+      },
+      "reportSHA256": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
+      "previousReportSHA256": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1"
+    },
+    "patched": {
+      "install": "PASS",
+      "launch": {
+        "foreground": [
+          true,
+          true,
+          true
+        ],
+        "crashes": 0,
+        "status": "PASS"
+      },
+      "widget": {
+        "mode": "patched",
+        "avd": "kazexor-widget-35",
+        "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+        "installed": [
+          "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"
+        ],
+        "initial": [
+          452,
+          588
+        ],
+        "horizontal": [
+          205,
+          588
+        ],
+        "both": [
+          205,
+          273
+        ],
+        "tap": "com.locket.Locket/.MainActivity",
+        "restored": [
+          452,
+          588
+        ],
+        "status": "PASS"
+      },
+      "reportSHA256": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321",
+      "previousReportSHA256": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321"
+    }
+  }
+}
