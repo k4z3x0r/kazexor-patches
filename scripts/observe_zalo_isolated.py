@@ -37,7 +37,7 @@ def filtered_crash_diagnostics(logs, pids):
         "integrity_or_tamper": r"(?i)(integrity|tamper|repackag|modified package)",
         "native_linker": r"(?i)(UnsatisfiedLinkError|dlopen failed|linker)",
         "verification": r"(?i)(VerifyError|NoClassDefFoundError|ClassNotFoundException)",
-        "system_exit_call": r"(?i)\bSystem\.exit\s*\(",
+        "system_exit_call": r"(?i)\bSystem\.exit(?:\s*\(|\s+called,\s*status:)",
         "kill_process_call": r"(?i)\bProcess\.killProcess\s*\(",
         "exit_requested": r"(?i)\bexit requested\b",
         "process_died": r"(?i)\bProcess\b.{0,80}\bdied\b",
@@ -59,6 +59,35 @@ def filtered_crash_diagnostics(logs, pids):
         if match:
             exception_types.add(match[1])
     return categories, sorted(exception_types)
+
+
+def parse_exit_info(after):
+    """Tách theo từng bản ghi để PID trước trường process không lẫn sang lượt khác."""
+    base.require("PROCESS EXIT INFO" in after, "Thiếu tiêu đề hồ sơ thoát")
+    exits, pids = [], set()
+    for record in re.split(r"\bApplicationExitInfo\b", after)[1:]:
+        processes = re.findall(r"\bprocess=(\S+)", record)
+        base.require(len(processes) == 1, "Không tách được hồ sơ từng tiến trình")
+        if processes[0] != base.PACKAGE:
+            continue
+        reason = re.search(r"\breason=(\d+) \(([A-Z_ ()]+)\)", record)
+        status = re.search(r"\bstatus=(-?\d+)", record)
+        base.require(reason and status, "Thiếu lý do thoát")
+        pid = re.search(r"\bpid=(\d+)", record)
+        base.require(pid and int(pid[1]) > 0, "Thiếu PID tiến trình thoát")
+        pids.add(int(pid[1]))
+        subreason = re.search(r"\bsubreason=(\d+) \(([A-Z_ ()]+)\)", record)
+        importance = re.search(r"\bimportance=(\d+)", record)
+        pss = re.search(r"\bpss=(\d+)", record)
+        rss = re.search(r"\brss=(\d+)", record)
+        exits.append(dict(reason=int(reason[1]), name=reason[2], status=int(status[1]),
+                          subreasonCode=int(subreason[1]) if subreason else None,
+                          subreasonName=subreason[2] if subreason else None,
+                          importance=int(importance[1]) if importance else None,
+                          pssKiB=int(pss[1]) if pss else None,
+                          rssKiB=int(rss[1]) if rss else None))
+    base.require(len(exits) == len(re.findall(r"\bprocess=com\.zing\.zalo(?:\s|$)", after)), "Sai số lý do thoát")
+    return exits, pids
 
 
 def capture(adb, serial, variant, files, expected, name, output, settle_seconds):
@@ -94,7 +123,7 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
     require(activity in (base.PACKAGE + "/.ui.SplashActivity", base.PACKAGE + "/com.zing.zalo.ui.SplashActivity"),
             "Không tìm thấy SplashActivity")
     before = shell("dumpsys", "activity", "exit-info", base.PACKAGE)
-    prior = len(re.findall(r"\bprocess=com\.zing\.zalo\s", before))
+    prior = len(parse_exit_info(before)[0])
     require(prior == 0, "Hồ sơ thoát ban đầu không rỗng")
 
     command("logcat", "-c")
@@ -114,27 +143,8 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
         print(variant, samples[-1], flush=True)
 
     after = shell("dumpsys", "activity", "exit-info", base.PACKAGE)
-    exits = []
-    for record in re.split(r"\bprocess=", after)[1:]:
-        if not re.match(r"com\.zing\.zalo\s", record):
-            continue
-        reason = re.search(r"\breason=(\d+) \(([A-Z_ ()]+)\)", record)
-        status = re.search(r"\bstatus=(-?\d+)", record)
-        require(reason and status, "Thiếu lý do thoát")
-        pid = re.search(r"\bpid=(\d+)", record)
-        if pid:
-            pids.add(int(pid[1]))
-        subreason = re.search(r"\bsubreason=(\d+) \(([A-Z_ ()]+)\)", record)
-        importance = re.search(r"\bimportance=(\d+)", record)
-        pss = re.search(r"\bpss=(\d+)", record)
-        rss = re.search(r"\brss=(\d+)", record)
-        exits.append(dict(reason=int(reason[1]), name=reason[2], status=int(status[1]),
-                          subreasonCode=int(subreason[1]) if subreason else None,
-                          subreasonName=subreason[2] if subreason else None,
-                          importance=int(importance[1]) if importance else None,
-                          pssKiB=int(pss[1]) if pss else None,
-                          rssKiB=int(rss[1]) if rss else None))
-    require(len(exits) == len(re.findall(r"\bprocess=com\.zing\.zalo\s", after)), "Sai số lý do thoát")
+    exits, exited_pids = parse_exit_info(after)
+    pids.update(exited_pids)
 
     # Keep only stable diagnostic categories. Do not write raw log lines or app content.
     logs = command("logcat", "-d", "-b", "all", "-v", "brief")
