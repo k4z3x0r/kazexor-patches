@@ -1,6 +1,27 @@
 # Báo cáo thử nghiệm 2.0.0-dev.1 · 19/12/2026 UTC
 
-**BLOCKED** — ứng viên nhánh `codex/v2-root-cutover` đưa gói mới lên gốc và loại mã bản vá legacy khỏi cây hoạt động của ứng viên. Nhánh `main` và `dev` công khai vẫn chưa được thay thế; chưa có bản phát hành v2. Các phiên bản 1.x giữ lịch sử riêng trong hồ sơ đã gắn nhãn lưu trữ.
+**BLOCKED** — ứng viên hiện ở `rebuild/v2`; PR #347 vẫn mở dạng nháp tới `dev`. Cây mã ứng viên đã chuyển sang v2 và loại mã vá legacy khỏi phạm vi hoạt động của ứng viên. Hai nhánh công khai `main` và `dev` vẫn chưa được thay thế; chưa có bản phát hành v2.0.0. Các phiên bản 1.x giữ lịch sử riêng trong hồ sơ đã gắn nhãn lưu trữ.
+
+## Trạng thái hiện tại đã đối chiếu
+
+Mục này cập nhật trạng thái của ứng viên và GitHub tại commit `29876396b42afb5fc59d652d7e82a5b4db46bfbd` (19/12/2026 UTC). Các mốc CI cũ hơn bên dưới là bằng chứng lịch sử của từng lần chạy, không thay thế trạng thái hiện tại ở đây.
+
+| Hạng mục | Trạng thái hiện tại | Bằng chứng |
+|---|---|---|
+| PR triển khai | OPEN · DRAFT · CLEAN; `rebuild/v2` → `dev`, chưa có review | [PR #347](https://github.com/k4z3x0r/kazexor-patches/pull/347), đầu PR `29876396`, đầu `dev` `44bcdff` |
+| CI và CodeQL | PASS trên commit hiện tại | [CI](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50485581563) và [CodeQL](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50485581551) |
+| Cổng provenance phát hành | FAIL đúng theo bằng chứng runtime | `python scripts/provenance_attribution_gate.py --strict` PASS; `--strict --release` từ chối vì Zalo API 34/35, khởi động/tính năng Zalo và nghiệm thu tính năng Locket |
+| Zalo 26.12.02 | FAIL · BLOCKED | Bản ký lại không chỉnh sửa tự thoát trên API 34/35; rà tĩnh chưa gắn được `System.exit(0)` quan sát được với một callsite cụ thể. Không thêm hook suy đoán |
+| Locket 2.6.0 | MANUAL_TEST_REQUIRED | Thay đổi kích thước widget hoạt động trên Pixel Launcher AVD; chưa nghiệm thu ảnh/đồng bộ sau đăng nhập trên điện thoại thử riêng |
+| Thiết bị hiện có | REAL_DEVICE_TEST_REQUIRED | ADB chỉ thấy Xiaomi chính `22081212G` và emulator cũ `emulator-5554`; AVD Zalo sạch dùng để kiểm tra công cụ đã được tắt. Không dùng Xiaomi |
+| Chẩn đoán callsite Zalo | BLOCKED trong SDK hiện có | AVD Android 15 `user/release-keys`, `ro.debuggable=0`; `adb root` bị từ chối. Chi tiết và giới hạn ở [biên bản 23](../engineering/23-zalo-runtime-instrumentation-availability.md) |
+| Thẻ và bản phát hành | Giữ nguyên; chưa có v2.0.0 | `main`=`a476c2e`, `dev`=`44bcdff`; stable mới nhất `v1.159.0`, prerelease được công bố sau đó `v1.159.0-dev.2` |
+| Metadata tải bản phát hành | Giữ nguyên chủ ý | `patches-bundle.json` tiếp tục trỏ bản phát hành có thật gần nhất `v1.159.0-dev.2`; không tự tạo URL cho `2.0.0-dev.1` chưa công bố. Danh mục ứng viên vẫn ghi riêng ở `patches-list.json` |
+| Đính chính lịch sử | PASS | Đợt đầu cập nhật 373/373 mô tả; đợt tiếp theo thêm thông báo SIL/nguồn gốc cho 322/373. Không thay thẻ hay tài sản; xem [checkpoint 20](../engineering/20-historical-notice-migration-applied.md) |
+| Issue Zalo #343 | OPEN | PR #342 và #344 đã gộp ba sửa chữa được maintainer nêu; hai nút mắt và tương phản icon vẫn cần reporter retest |
+| Issue Locket #348 | OPEN · chưa tái hiện | Báo cáo Android 16/API 36 ghi 28/48 patch, `hookHits=29`, không có lỗi diagnostics; thiếu bước tái hiện và tên tính năng lỗi |
+
+Không merge, promote `dev` lên `main`, hoặc phát hành v2.0.0 cho tới khi các cổng runtime, nghiệm thu thiết bị, review và quy trình phát hành đạt yêu cầu. Trạng thái này không phải phê duyệt của Morphe.
 
 [Kiểm toán nguồn và phân loại](PROVENANCE_AUDIT.md) · [Tài sản của 373 bản phát hành](https://github.com/k4z3x0r/kazexor-patches/blob/910d8944ee1615043ae6597ff0d0528bf3f77187/engineering/v2/06-release-assets.md)
 
