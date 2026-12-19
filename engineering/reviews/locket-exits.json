@@ -1,0 +1,18 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+  "rationale": "Bổ sung phân tích ApplicationExitInfo từ định dạng quan sát thực tế và các mã Android công khai. Đối chiếu cùng mẫu trên máy Xiaomi, kiểm tra thay bản ghi cùng lý do, dữ liệu thiếu, trường mô tả và kiểu bộ đếm. Chỉ thay công cụ kiểm chứng của dự án, giữ nguyên số liệu đo lịch sử và mã sản phẩm.",
+  "files": {
+    "scripts/measure_locket.py": "445eedfcf83e79d80e0418bc619dc2d2191a339dae39f71896b2aea204d1c6a3",
+    "scripts/provenance_attribution_gate.py": "ec8f19f20c38ae69c4f4862a747823042546bc931b3b8e4b06fe99cac339f7e1",
+    "scripts/soak_locket.py": "fa0088125faa7b9fc45c494a57e1f55e674cfe76005d3434581594663e69a883",
+    "scripts/test_gate.py": "810820c0ee89950b9c1326bb2bf73f18064c81d23c9b653a202e7b39cb52aa66"
+  },
+  "commits": {
+    "scripts/measure_locket.py": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+    "scripts/provenance_attribution_gate.py": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+    "scripts/soak_locket.py": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+    "scripts/test_gate.py": "297c264d5e667f83184fd54e67ca3656846bf8b0"
+  }
+}

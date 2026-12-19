@@ -579,7 +579,7 @@
     },
     {
       "path": "scripts/measure_locket.py",
-      "sha256": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
+      "sha256": "445eedfcf83e79d80e0418bc619dc2d2191a339dae39f71896b2aea204d1c6a3",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -597,8 +597,8 @@
         "engineering/perf-patched.json",
         "scripts/test_gate.py"
       ],
-      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
-      "review": "engineering/reviews/lab-origin.json"
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+      "review": "engineering/reviews/locket-exits.json"
     },
     {
       "path": "scripts/npm_security_gate.py",
@@ -689,7 +689,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "62cbb063af6d756ea64febb23541d88fcf876a81fb87c9e5c9c4079dd6c81028",
+      "sha256": "ec8f19f20c38ae69c4f4862a747823042546bc931b3b8e4b06fe99cac339f7e1",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -706,8 +706,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/phone-auth.json",
-      "sourceCommit": "530a3a9097a4b761d8d351c84a6dbd3645365e10"
+      "review": "engineering/reviews/locket-exits.json",
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -768,7 +768,7 @@
     },
     {
       "path": "scripts/soak_locket.py",
-      "sha256": "6cebf7972a381ff35e47ca4186de8753be2772b427c9e16ab4db192109b218c5",
+      "sha256": "fa0088125faa7b9fc45c494a57e1f55e674cfe76005d3434581594663e69a883",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -786,12 +786,12 @@
         "scripts/test_gate.py",
         "engineering/soak-long.json"
       ],
-      "sourceCommit": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
-      "review": "engineering/reviews/lab-origin.json"
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0",
+      "review": "engineering/reviews/locket-exits.json"
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "faa818495044c1058271829783a1b984ffe49079c6e0e111e9fee13d537dba48",
+      "sha256": "810820c0ee89950b9c1326bb2bf73f18064c81d23c9b653a202e7b39cb52aa66",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/phone-auth.json",
-      "sourceCommit": "530a3a9097a4b761d8d351c84a6dbd3645365e10"
+      "review": "engineering/reviews/locket-exits.json",
+      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -1079,6 +1079,7 @@
     "engineering/v2/dev_followup.py": "437e65bcd2f7d815b9a5fbfe1d13a8f3b86ebc6d5902c268fcc142fef03723a5",
     "engineering/v2/history/car-notices.tsv": "4790b1a77668c392a96564ff3e1e47786d5e3d9453949eda46cb42486c8439ac",
     "engineering/locket-widget-xiaomi.json": "69ead3da15ee58968b52fca5dd270337c83600d53a1df4e3bc1aa4bd39f9d526",
-    "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4"
+    "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4",
+    "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3"
   }
 }

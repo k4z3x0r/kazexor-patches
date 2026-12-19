@@ -108,3 +108,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Đồng bộ dev tại e6ee46b9
 
 [Phần bổ sung](45-dev-followup.md) đưa tổng kiểm kê lên 379 thẻ và 374 bản phát hành, gồm [đợt quét MIT ban đầu](44-binary-mit.md) và một gói 1.x mới. Không nhập lại mã sản phẩm cũ. Chưa sửa mô tả công khai. Chưa nghiệm thu hai bản vá v2.
+
+## Đếm sự cố Locket sau 62045c17
+
+04 và 06 đã tái hiện [lỗi bỏ sót năm bản ghi khi khôi phục bộ chính thức](46-locket-exits.md). Đã sửa công cụ đo ở 297c264d. Không nâng trạng thái các lượt cũ. Xác thực trên bản vá vẫn FAIL và nghiệm thu thiết bị vẫn BLOCKED.
