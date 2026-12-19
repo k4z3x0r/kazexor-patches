@@ -99,7 +99,11 @@ def verify_committed():
     băm asset, commit lịch sử và băm tệp nguồn từ Git.
     """
     tags = rows("tags.jsonl")
-    assets = {item["tag"]: item for item in rows("assets.jsonl")}
+    items = rows("assets.jsonl")
+    require(len(items) == 373, "Trùng hoặc thiếu gói")
+    assets = {item["tag"]: item for item in items}
+    require(digest(REPORT.read_bytes()) == "4790b1a77668c392a96564ff3e1e47786d5e3d9453949eda46cb42486c8439ac",
+            "Sai băm sổ AndroidX")
     source = source_index(tags)
     expected = {item["tag"] for item in tags if item["release"]}
     require(len(tags) == 378 and set(assets) == expected and len(assets) == 373,
@@ -121,13 +125,13 @@ def verify_committed():
             require(row["mppSha256"] == row["mppNoticeSha256"] == "-" and row["result"] == "TAG_ONLY",
                     "Sai dòng không phát hành " + tag)
             continue
-        require(row["mppSha256"] == asset["sha256"], "Sai băm gói " + tag)
+        require(asset["commit"] == item["commit"] and row["mppSha256"] == asset["sha256"], "Sai băm gói " + tag)
         has_notice = NOTICE in asset["notices"]
         if has_notice:
             require(original is not None and row["mppNoticeSha256"] == source_hash and row["result"] == "MATCH",
                     "Sai thông báo gói " + tag)
         else:
-            require(row["mppNoticeSha256"] == "-" and row["result"] == "PATH_ABSENT",
+            require(original is None and row["mppNoticeSha256"] == "-" and row["result"] == "PATH_ABSENT",
                     "Sai trạng thái thiếu thông báo " + tag)
     return digest(REPORT.read_bytes())
 

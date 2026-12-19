@@ -64,3 +64,7 @@ Cổng kiểm tra đối chiếu [kết quả đăng nhập trên Xiaomi](43-loc
 [Thử Locket trên Xiaomi](44-locket-widget-xiaomi.md) xác nhận đăng ký bộ nhận và mở ứng dụng trong năm giây. Chưa đo thao tác co giãn trên máy này. [Lượt đăng nhập riêng](43-locket-auth.md) thất bại trên bản vá. Firebase Installations trả HTTP 403 và App Check cũng bị từ chối. Sau khi cài lại bộ chính thức, phiên đăng nhập không được khôi phục. Chưa xác định nguyên nhân mất phiên.
 
 Đã thêm sổ kiểm toán AndroidX Car App cho 378 thẻ và 373 asset, kèm kiểm tra `--verify-committed` trong CI. Commit `4b0085f5` và checkpoint `18a32ff9` đã đẩy lên `rebuild/v2`. CI run `50518782676` đạt các job lịch sử, build, tài liệu và chuẩn bị phát hành. Cổng `--strict --release` vẫn cố ý từ chối vì Locket authentication và Zalo runtime chưa đạt. Hồ sơ này vẫn là bản nháp, chưa gửi Morphe và chưa phát hành.
+
+## Đồng bộ dev tại e6ee46b9
+
+[Phần bổ sung](45-dev-followup.md) đưa tổng kiểm kê lên 379 thẻ và 374 bản phát hành, gồm [đợt quét MIT ban đầu](44-binary-mit.md) và một gói 1.x mới. Không nhập lại mã sản phẩm cũ. Chưa sửa mô tả công khai. Chưa nghiệm thu hai bản vá v2.

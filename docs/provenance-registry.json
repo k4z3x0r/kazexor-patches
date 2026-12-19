@@ -1073,6 +1073,12 @@
     "engineering/reviews/phone-auth.json": "728f0d60b582a3f91e55f08dc71e8576720e722c2adf5e764db9644027b0b54d",
     "engineering/44-binary-mit.md": "907ac4dfee7d09a6eff0c1c5834b5e1ad3b252235f0f74d610cb0e9221414ef3",
     "engineering/binary-mit.tsv": "7e8d2be143290ceaea32dd65c01eb1e29070616abbdd73dce98158aee919a7a7",
-    "engineering/v2/binary_mit.py": "e9ed51b2b00378235f5010f1122185b2ef443e62504bbee81fcfbac1c78c1a45"
+    "engineering/v2/binary_mit.py": "e9ed51b2b00378235f5010f1122185b2ef443e62504bbee81fcfbac1c78c1a45",
+    "engineering/v2/car_notices.py": "5027a7f5abbe91a8a3ca4b5c685e75484fdb4018b9a36a142b72d966527003ec",
+    "engineering/v2/test_car_notices.py": "39f98501e506e65f04e42534fd94a306c184daab88b64be73a0c7f14260542f1",
+    "engineering/v2/dev_followup.py": "437e65bcd2f7d815b9a5fbfe1d13a8f3b86ebc6d5902c268fcc142fef03723a5",
+    "engineering/v2/history/car-notices.tsv": "4790b1a77668c392a96564ff3e1e47786d5e3d9453949eda46cb42486c8439ac",
+    "engineering/locket-widget-xiaomi.json": "69ead3da15ee58968b52fca5dd270337c83600d53a1df4e3bc1aa4bd39f9d526",
+    "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4"
   }
 }

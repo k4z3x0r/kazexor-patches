@@ -104,3 +104,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 [Thử Locket trên Xiaomi](44-locket-widget-xiaomi.md) xác nhận đăng ký bộ nhận và mở ứng dụng trong năm giây. Chưa đo thao tác co giãn trên máy này. [Lượt đăng nhập riêng](43-locket-auth.md) thất bại trên bản vá. Firebase Installations trả HTTP 403 và App Check cũng bị từ chối. Sau khi cài lại bộ chính thức, phiên đăng nhập không được khôi phục. Chưa xác định nguyên nhân mất phiên.
 
 Đã đối chiếu thêm thông báo AndroidX Car App tại 378 thẻ và 373 asset phát hành. [Sổ đối chiếu](v2/history/car-notices.tsv) được kiểm tra bằng `car_notices.py --verify-committed` trong job lịch sử của CI. Commit tích hợp `4b0085f5` đã đẩy lên `rebuild/v2`, CI run `50518782676` đạt toàn bộ job bắt buộc. Cổng phát hành vẫn giữ `BLOCKED` do Locket authentication và Zalo runtime chưa đạt.
+
+## Đồng bộ dev tại e6ee46b9
+
+[Phần bổ sung](45-dev-followup.md) đưa tổng kiểm kê lên 379 thẻ và 374 bản phát hành, gồm [đợt quét MIT ban đầu](44-binary-mit.md) và một gói 1.x mới. Không nhập lại mã sản phẩm cũ. Chưa sửa mô tả công khai. Chưa nghiệm thu hai bản vá v2.
