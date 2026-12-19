@@ -151,7 +151,11 @@ def research_outputs(read, tree, added, seen):
 
 
 def review():
+    from import_review import TARGET, supported
     verify_releases()
+    imports = json.loads(TARGET.read_bytes())
+    by_path = {entry["path"]: entry for entry in imports["files"]}
+    require(len(by_path) == len(imports["files"]) == 196, "Sai số tệp tại lần nhập")
     test_sources = json.loads((HISTORY / "zalo-test-origins.json").read_bytes())
     test_paths = {record["path"]: record for record in test_sources["files"]}
     files = rows("files.jsonl")
@@ -200,6 +204,14 @@ def review():
                     row["matchingTrees"] = sorted(matches[blob])
                 if path in research:
                     row.update(research[path])
+                if path in by_path:
+                    entry = by_path[path]
+                    require(entry["heads"][branch]["blob"] == blob and added[path] == imports["imported"], path)
+                    if supported(entry, branch):
+                        require(item["classification"] == "UPSTREAM_DERIVED", path)
+                        row.update(source=entry["upstreamPath"], sourceCommit=imports["source"],
+                                   sourceBlob=entry["upstreamBlob"], evidence="import-review.json",
+                                   priorCredits=item["headerRefs"])
                 if path.startswith(ICON_PREFIX) and path[len(ICON_PREFIX):].split("/")[0] in ("glitch", "nature", "pixel"):
                     require("Nezumi-2711/morphe-patches" in matches[blob] and
                             added[path] == seen[path, blob] == test_sources["import"], path)

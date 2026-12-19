@@ -39,6 +39,7 @@ jobs:
             https://codeload.github.com/Nezumi-2711/morphe-patches/zip/10a2e2032c0407a5118af7db40b1a570fe12828f \
             -o "$RUNNER_TEMP/archived-source.zip"
           python engineering/v2/test_origins.py --archive "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/import_review.py --archive "$RUNNER_TEMP/archived-source.zip"
   candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
