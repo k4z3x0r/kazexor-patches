@@ -1,0 +1,54 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · review-tools follow-up · rà soát độc lập delta c959e7c0, 19/12/2026 UTC",
+  "rationale": "Kết luận giới hạn cho hai tệp kiểm chứng ở files tại reviewedCommit. Bằng chứng gồm mốc đầu tiên của công cụ, diff c959e7c0, test hồi quy và đường gọi audit. Không chứng nhận tác giả cá nhân, độc quyền, quyền thư viện hay phê duyệt phát hành.",
+  "files": {
+    "scripts/provenance_attribution_gate.py": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
+    "scripts/test_gate.py": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d"
+  },
+  "commits": {
+    "scripts/provenance_attribution_gate.py": "12c478eb",
+    "scripts/test_gate.py": "12c478eb"
+  },
+  "reviewedCommit": "6344fefb30993ad3b7a19736f93b367426d6b351",
+  "method": "Đối chiếu git show và git diff trước/sau c959e7c0, kiểm hash LF, xác nhận commit tổ tiên, đọc các test mới và chạy riêng chúng trong cây tạm. Không chạy mã lịch sử hoặc truy cập thiết bị.",
+  "details": {
+    "scripts/provenance_attribution_gate.py": {
+      "pathAtIntroduction": "v2/scripts/provenance_attribution_gate.py",
+      "firstCommit": "12c478eb",
+      "currentCommit": "c959e7c07caf383b375885ff98c8f53b86382802",
+      "currentBlob": "ab5a639a1953e6ffed37d54154d75acc5fbea2d0",
+      "sha256": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
+      "reviewedChanges": [
+        "c959e7c07caf383b375885ff98c8f53b86382802",
+        "6344fefb"
+      ],
+      "reason": "Biến thể hiện hành bổ sung kiểm tra nguồn gốc release-bundle.mjs dựa trên nguồn .releaserc và khóa commit của review, thêm bằng chứng bắt buộc cho phép đo Zalo đảo thứ tự và tài liệu nguồn công khai, cùng verify_reverse_pair để từ chối bộ cài đổi, thứ tự sai, chẩn đoán thiếu, ZIP sai hoặc môi trường sai. Đây là logic kiểm chứng riêng của KazeXor, phát triển nối tiếp cổng v2, không có bằng chứng là mã Morphe. Phần thay đổi tại c959e7c0 được kiểm thử bằng các bài regression mới ở test_gate.py."
+    },
+    "scripts/test_gate.py": {
+      "pathAtIntroduction": "v2/scripts/test_gate.py",
+      "firstCommit": "12c478eb",
+      "currentCommit": "c959e7c07caf383b375885ff98c8f53b86382802",
+      "currentBlob": "e99c096c11aee7f463431015a7841251b1e83242",
+      "sha256": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d",
+      "reviewedChanges": [
+        "c959e7c07caf383b375885ff98c8f53b86382802",
+        "6344fefb"
+      ],
+      "reason": "Biến thể hiện hành bổ sung test_wrong_origin_commit, test_inherited_release_hook, test_reverse_pair_rejects_swapped_install và test_reverse_pair_rejects_inconsistent_markers. Các test tạo cây tạm, sửa bằng chứng và yêu cầu audit từ chối đúng lỗi. Nội dung là hồi quy riêng cho cổng v2, nối tiếp bộ test ban đầu của 12c478eb và các thay đổi thiết bị trước đó, không lấy từ mã nguồn Morphe."
+    }
+  },
+  "unresolved": {
+    "scripts/release-bundle.mjs": {
+      "decision": "UPSTREAM_DERIVED_ATTRIBUTION_SUPPORTED_WITH_LIMITS",
+      "currentCommit": "c959e7c07caf383b375885ff98c8f53b86382802",
+      "evidence": [
+        "Tệp hiện có ba dòng Source/Modified by trỏ tới .releaserc của Morphe template commit 2ec9a267.",
+        "c959e7c0 thêm attribution header và đổi TEMPLATE_FILES để cổng kiểm tra URL, sourceCommit và upstreamSha256 của .releaserc.",
+        "Hàm Node được thêm tại e78ff1a3, sau đó thay đổi đáng kể ở d0765e70, 59629110, ea5a7428 và d3c0e08f.",
+        "Tệp không phải bản sao byte của .releaserc. Nó tái triển khai bằng Node một số trình tự successCmd và thêm các kiểm tra KazeXor."
+      ],
+      "assessment": "Ghi nhận UPSTREAM_DERIVED phù hợp nếu hiểu nguồn là cấu hình và trình tự successCmd được chuyển thể. Không nên diễn đạt như nguồn mã JavaScript trực tiếp hoặc VERBATIM_UPSTREAM. Cần giữ Modified by và ghi rõ các phần triển khai mới của KazeXor."
+    }
+  }
+}
