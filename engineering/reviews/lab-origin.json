@@ -1,0 +1,180 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · rà soát nguồn độc lập theo phân công review_lab, có hỗ trợ tự động",
+  "rationale": "Phạm vi kết luận là mã kiểm thử do dự án phát triển trong Git. Có tiêu chí trước triển khai, trình tự hình thành từng công cụ, quan hệ giữa các công cụ, bằng chứng riêng của các phép đo và các sửa đổi khi phát hiện sai số. Đối chiếu từng nội dung với các mốc được ghi bên dưới. Không xác nhận danh tính cá nhân, quyền đối với APK, tình trạng pháp lý, tính độc lập tuyệt đối hay kết quả nghiệm thu sản phẩm. Không mở rộng kết luận sang hai bản vá hoặc tệp khác.",
+  "reviewedCommit": "dd4dd31af69ce1da205edd2491d8261d6b6e3c78",
+  "requirementCommit": "494297693543b18b0da69eca481e8f20ffd79575",
+  "requirementPath": "engineering/v2/01-requirements.md",
+  "relocationCommit": "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0",
+  "files": {
+    "scripts/compare_apks.py": "13727b5ffd57323cb5306bdfbbf889899c980977eb5ef2cd81af2d393a3a477a",
+    "scripts/isolate_zalo_xml.py": "c6642c5d55d7e264cd476a2ae0f84ba4dafa10707b2cc40e585e404ff999225c",
+    "scripts/measure_locket.py": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
+    "scripts/observe_zalo.py": "fe94a6a4407b60501db4fbe26556649a1d7b7d8d73c33911879ab735feec4b11",
+    "scripts/observe_zalo_isolated.py": "ee54c545345e7a6f96f6bd3590b2b9241e31fd0f846287c0e433700b3bf736db",
+    "scripts/paired_locket.py": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
+    "scripts/soak_locket.py": "6cebf7972a381ff35e47ca4186de8753be2772b427c9e16ab4db192109b218c5",
+    "scripts/test_widget_launcher.py": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+    "scripts/test_zalo_exit.py": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724",
+    "scripts/validate_stock.py": "875396adad23cfbd734c57e95fc97cfa50031645c010a538ca981c43e525cbf1"
+  },
+  "commits": {
+    "scripts/compare_apks.py": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+    "scripts/isolate_zalo_xml.py": "0f7a78ec03ea616022623459845bfc37e389d515",
+    "scripts/measure_locket.py": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+    "scripts/observe_zalo.py": "8e8396b448b6ed2ffd0e254f29a5249f3119b531",
+    "scripts/observe_zalo_isolated.py": "9c662618001507ae855c49c88f2e6c8ae43a0117",
+    "scripts/paired_locket.py": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+    "scripts/soak_locket.py": "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+    "scripts/test_widget_launcher.py": "da413d236735f8645e0aba5d7d60b34b5f2f7158",
+    "scripts/test_zalo_exit.py": "2cbf1b703f21ccd8ee9d51d323c3e99c24087041",
+    "scripts/validate_stock.py": "12c478eba398819098578961c4ab5aa1e0eca26e"
+  },
+  "evidence": {
+    "scripts/compare_apks.py": {
+      "firstPath": "v2/scripts/compare_apks.py",
+      "firstSHA256": "8de09722a2a90ea00398ca096e18c60987813f291b903477cdfc0754e8cb763c",
+      "history": [
+        "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+        "18eb7b95f0cfa9d53c028dc00c73a21d3c27426c",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Dùng validate_stock và các mã băm runtime, validation từ 12c478eb. So bản ký thử bỏ chọn và được chọn, tách metadata ký, đếm tên thay đổi theo ID. Báo cáo đầu ghi 42 tên Zalo khác nhau. Sau 18eb7b95 có tùy chọn đường dẫn bản vá riêng và số khác biệt trở về 0. Mốc 29-android-lab.md xác nhận lại từng byte báo cáo.",
+      "firstReportPath": "v2/engineering/apk-comparison.json",
+      "firstReportSHA256": "860c90980557351a9bcbbf6630abf096d1ded2f948fd2bb429cae3f0050937ab",
+      "distinctFourLineWindows": 64,
+      "overlap": 0
+    },
+    "scripts/isolate_zalo_xml.py": {
+      "firstPath": "v2/scripts/isolate_zalo_xml.py",
+      "firstSHA256": "c6642c5d55d7e264cd476a2ae0f84ba4dafa10707b2cc40e585e404ff999225c",
+      "history": [
+        "0f7a78ec03ea616022623459845bfc37e389d515",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Tiếp nối sự khác biệt bảng tài nguyên trong c8e471c2. Dùng đúng XML theo SHA-256 từ apk-comparison, gọi entries của compare_apks và verify_output của validate_stock. Phép đối chứng tách riêng base, chỉ cho phép sharing_shortcut.xml khác và đếm bảy DEX. Cùng commit có báo cáo 06-zalo-split.md và dữ liệu ba biến thể.",
+      "firstReportPath": "v2/engineering/zalo-split.json",
+      "firstReportSHA256": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
+      "distinctFourLineWindows": 32,
+      "overlap": 0
+    },
+    "scripts/measure_locket.py": {
+      "firstPath": "v2/scripts/measure_locket.py",
+      "firstSHA256": "a0f6085db8f01a037a3d8271b23e92aa808bfb3cfca6f7e5c7b51a5bd5333330",
+      "history": [
+        "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Đọc đúng ảnh hệ thống và SHA-256 đã ghi từ da413d23 cho mỗi nhóm. Ghép 3 lần lạnh và 12 kiểm tra tiền cảnh với bộ đếm UID không gắn thẻ. Hai kết quả perf-stock và perf-patched cùng mốc với phép đo, được diễn giải trong 04-locket-samples.md. Không dùng số đo giả lập để chứng nhận pin thật.",
+      "firstReportPath": "v2/engineering/perf-stock.json",
+      "firstReportSHA256": "ab98b375cd95c5b2eec18706da720ec78cee508020f7ab4d1ceb1b08b5b1f988",
+      "distinctFourLineWindows": 91,
+      "overlap": 0
+    },
+    "scripts/observe_zalo.py": {
+      "firstPath": "v2/scripts/observe_zalo.py",
+      "firstSHA256": "fe94a6a4407b60501db4fbe26556649a1d7b7d8d73c33911879ab735feec4b11",
+      "history": [
+        "8e8396b448b6ed2ffd0e254f29a5249f3119b531",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Lấy bộ tách và đối chứng đã được định danh tại 0f7a78ec, kết hợp bản gộp đã sửa tại 18eb7b95. Chỉ chạy trên kazexor-zalo-api34 với kiểm tra ba biến thể theo lược đồ ở chính commit thêm tệp. Đối chiếu đúng báo cáo ban đầu từ Git. Lượt sau thay phương pháp dùng chung máy ảo bằng ba máy tách biệt.",
+      "firstReportPath": "v2/engineering/zalo-api34.json",
+      "firstReportSHA256": "95cc682bd2675cb73bcc120ff525e9574b9f345927856d98c191a3ded3a3ae01",
+      "distinctFourLineWindows": 103,
+      "overlap": 0
+    },
+    "scripts/observe_zalo_isolated.py": {
+      "firstPath": "v2/scripts/observe_zalo_isolated.py",
+      "firstSHA256": "bb4ee97d601257c568197754769b22587d3ad10fbaf0a6a70ccce4ba70b870af",
+      "history": [
+        "9c662618001507ae855c49c88f2e6c8ae43a0117",
+        "ed6324c9de8cdf0566673a02b5884f281defb41f",
+        "a069a5876773f834beb96c020e28758326f7f577",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0",
+        "2cbf1b703f21ccd8ee9d51d323c3e99c24087041"
+      ],
+      "observations": "Tách phép đo từ observe_zalo sau mốc 8e8396b4. Tái sử dụng verify_inputs, chỉ cho một biến thể mỗi AVD. ed6324c9 bổ sung chờ sau cài, a069a587 điều chỉnh chẩn đoán lọc. 14-zalo-isolated-retest.md lưu lý do thay cách đo. 2cbf1b70 ghép PID theo ranh giới ApplicationExitInfo, sau đó dd8c28a4 đối chiếu trên API 35 bằng bộ đọc. Không áp lại kết quả API 35 cho toàn bộ lệnh capture API 34.",
+      "firstReportPath": "v2/engineering/zalo-api34.json",
+      "firstReportSHA256": "d66718a55a6ea188fb5bb77bbbf8bc6bb7f1628c521ae9e3dea96e67e14a0ab6",
+      "distinctFourLineWindows": 161,
+      "overlap": 0
+    },
+    "scripts/paired_locket.py": {
+      "firstPath": "v2/scripts/paired_locket.py",
+      "firstSHA256": "c5d115ca9b1605bc16a96bf5bdbeca95dff89208c20e20f4eb86f3347bdc2d84",
+      "history": [
+        "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Liên kết trực tiếp phép đo cùng đợt trong measure_locket với hai APK đã gộp của compare_apks. Trình tự P C C P C P, phép làm nóng trước phép đo lạnh và bộ ba thời gian làm nóng, thời gian lạnh, PSS xuất hiện đúng trong sáu hàng paired.json. P là bản vá, C là đối chứng.",
+      "firstReportPath": "v2/engineering/paired.json",
+      "firstReportSHA256": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
+      "distinctFourLineWindows": 56,
+      "overlap": 0
+    },
+    "scripts/soak_locket.py": {
+      "firstPath": "v2/scripts/soak_locket.py",
+      "firstSHA256": "7cd123c680d4dfc835c9bb5e2329836c6c58d2db4394b218534104198afae947",
+      "history": [
+        "c8e471c26fdd555467a80ff9f5f7e189e78f09e3",
+        "8e8396b448b6ed2ffd0e254f29a5249f3119b531",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Quan sát 21 mẫu trên AVD perf-patched. 8e8396b4 mở rộng thành 61 mẫu, AVD mới và 15 lần mở lại theo chu kỳ bốn mẫu, dùng network_totals của measure_locket. Cả hai biên bản soak-patched và soak-long lưu đúng mẫu, kiểm PID không đổi và số thoát mới, xem 11-locket-observation.md.",
+      "firstReportPath": "v2/engineering/soak-patched.json",
+      "firstReportSHA256": "54171bd574cd2389df5dc49b15d89ca24a70b4defd6a8d39e48df8a6c496f873",
+      "distinctFourLineWindows": 77,
+      "overlap": 0
+    },
+    "scripts/test_widget_launcher.py": {
+      "firstPath": "v2/scripts/test_widget_launcher.py",
+      "firstSHA256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+      "history": [
+        "da413d236735f8645e0aba5d7d60b34b5f2f7158",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Hiện thực thử thu nhỏ, nhấn mở, trở về và phóng lại từ đặc tả 49429769. Chỉ chấp nhận SHA-256 đã cài của stock hoặc runtime từ 12c478eb. Bộ chọn Pixel Launcher và vùng ảnh đo theo từng trục. Hai báo cáo widget-stock và widget-patched tạo cùng commit. Lượt a4f7bf63 ghi cùng mã băm của cả hai báo cáo trên AVD mới, chỉ trước đăng nhập.",
+      "firstReportPath": "v2/engineering/widget-patched.json",
+      "firstReportSHA256": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321",
+      "distinctFourLineWindows": 111,
+      "overlap": 0
+    },
+    "scripts/test_zalo_exit.py": {
+      "firstPath": "scripts/test_zalo_exit.py",
+      "firstSHA256": "b0e70164808a4a5795af58303809e1248639c3297985081b709832586ba59724",
+      "history": [
+        "2cbf1b703f21ccd8ee9d51d323c3e99c24087041"
+      ],
+      "observations": "Kiểm thử hồi quy viết cùng sửa bộ đọc trong observe_zalo_isolated. Mẫu tổng hợp đặt PID trước process, thêm tiến trình phụ push, hai bản ghi nối tiếp và thiếu trường để bắt lỗi gán sai tiến trình. Xác nhận đúng dấu System.exit đã ghi trong 19-zalo-api35-clean-reproduction.md. 32-zalo-four-arms.md ghi lần xác nhận trực tiếp, không chứa dữ liệu thô. Chạy lại python scripts/test_zalo_exit.py đạt 3/3.",
+      "distinctFourLineWindows": 29,
+      "overlap": 0
+    },
+    "scripts/validate_stock.py": {
+      "firstPath": "v2/scripts/validate_stock.py",
+      "firstSHA256": "56444aec50b9052c264e108e460d52b7df336a631a6253f814bd70433ada1fea",
+      "history": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "18eb7b95f0cfa9d53c028dc00c73a21d3c27426c",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "observations": "Yêu cầu tại 49429769 quy định hai XML, 110 xuống 48 dp, lưới 2 × 2, lớp chia sẻ và kiểm tra từng phần trước CLI. Lần thêm đầu đã kiểm đúng hai trục, lớp đích, đường chia sẻ thường và từng DEX. 18eb7b95 bổ sung thử hoa thường, đối chứng 0 và 1 bản vá, yêu cầu đúng một XML khác. Hồ sơ 09-zalo-case.md mô tả lý do, 29-android-lab.md ghi lần tái lập đủ bảy APK và đối chiếu báo cáo.",
+      "firstReportPath": "v2/engineering/validation.json",
+      "firstReportSHA256": "1fff41e813c637715afb5cf40d0dba337e9351feebd984734b22d12e3ff30a78",
+      "distinctFourLineWindows": 118,
+      "overlap": 0
+    }
+  },
+  "unresolved": {},
+  "comparison": {
+    "snapshotPythonFiles": {
+      "2426574f8aa2cfee277dcc0afa6a5ff82ef64045": 1,
+      "d822105c78cc3ae77fc285e6b88d436bd380d0f0": 62,
+      "a476c2e29164f793bc5274e04d3301a434c716ee": 62
+    },
+    "distinctPythonBlobs": 63,
+    "procedure": "Dùng git ls-tree -r tại ba mốc, đọc từng blob .py bằng git cat-file. Chuẩn hóa từng dòng bằng str.strip(), bỏ dòng trống và dòng bắt đầu bằng #, import hoặc from (hai từ khóa sau kèm khoảng trắng). So tập cửa sổ trượt 4 dòng liền nhau, giữ nguyên nội dung và tên. Đọc lịch sử đổi tên bằng git log --follow, kiểm tra Git blob hai bên mốc di chuyển và ghép với báo cáo theo phiên bản.",
+    "limits": "Chỉ khảo sát ba cây Git chỉ định và các lần sửa trực tiếp. Không loại trừ mã viết lại hoặc nguồn ngoài phạm vi. Không suy ra tác giả từ việc không có đoạn trùng. Tên gói, đầu ra công cụ Android, tên tài nguyên, giá trị đo và ký hiệu API là dữ liệu đối chiếu, không được tính là sáng tác riêng.",
+    "attribution": "Rà tiêu đề, chú thích, chuỗi dẫn nguồn, câu lệnh nhập và lời gọi công cụ. Mười tệp chỉ nhập thư viện chuẩn Python và các mô-đun kiểm thử của dự án. Không tìm thấy thông báo tác giả bên ngoài trong các phiên bản đã kiểm. Bảo lưu nguồn Morphe Patcher, CLI, Android SDK, công cụ dựng và tài liệu nền tảng đã ghi ở docs/UPSTREAM.md."
+  }
+}
