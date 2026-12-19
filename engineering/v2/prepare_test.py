@@ -12,6 +12,28 @@ from pathlib import Path
 from verify_history import HEADS, HERE, git, require
 
 
+def signing_test(workspace, bundle, tested, env):
+    cache = Path(env.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / "caches/modules-2/files-2.1"
+    jars = {
+        "io.github.morpheapp/morphe-patcher/2.9.0": "e84ed02ea40c8f73ef0a50c45a0ac4b365519d32f68908352e6a628d24f8b0e8",
+        "org.bouncycastle/bcprov-jdk18on/1.79": "0d81ecc3124536b539bce9aa3fe9621b7f84c9cee371b635a5b31c78b79ab1da",
+        "org.jetbrains.kotlin/kotlin-stdlib/2.4.21": "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3",
+    }
+    classpath = []
+    for coordinate, sha in jars.items():
+        artifact, version = coordinate.split("/")[1:]
+        hits = [p for p in (cache / coordinate).glob(f"*/{artifact}-{version}.jar")
+                if hashlib.sha256(p.read_bytes()).hexdigest() == sha]
+        require(len(hits) == 1, "Thiếu phụ thuộc ký đã kiểm tra " + coordinate)
+        classpath.append(str(hits[0]))
+    reference = workspace / "patches-list.json"
+    catalog = reference.read_bytes()
+    subprocess.run(["java", "-cp", os.pathsep.join(classpath), str(HERE / "BundleSigningTest.java"),
+                    str(bundle), tested], cwd=workspace, env=env, check=True, timeout=480)
+    require(reference.read_bytes() == catalog, "Danh mục đổi sau ký")
+    print("PASS: signed catalog unchanged")
+
+
 def environment():
     allowed = {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT",
                "TEMP", "TMP", "TMPDIR", "APPDATA", "LOCALAPPDATA", "PROGRAMFILES", "JAVA_HOME",
@@ -77,6 +99,7 @@ def exercise(folder, revision):
     tested = json.loads((workspace / "engineering/validation.json").read_bytes())["bundle"]
     require(hashlib.sha256(bundle.read_bytes()).hexdigest() == tested, "Gói chưa thử")
     print("PASS: prepared MPP", tested)
+    signing_test(workspace, bundle, tested, env)
 
 
 if __name__ == "__main__":

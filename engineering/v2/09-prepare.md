@@ -14,4 +14,4 @@ python engineering/v2/prepare_test.py
 
 Kết quả cục bộ trên Java 21 và Node 26.15.0 đạt. Lệnh từ chối sai SHA, sai kênh và phiên bản không hợp lệ trước khi thay tệp. Với dữ liệu đúng, README, PATCHES và patches-list.json không đổi, gói MPP khớp SHA-256 `2f1e702859d591cdbe9371932f5d5c6ba48498ea16c5098795e8def423a19948`. Khi đầu nhánh cục bộ di chuyển, phần bổ trợ từ chối. Không tạo thẻ hoặc patches-bundle.json.
 
-Đây là kiểm thử tích hợp trước khi chuyển cây. Bước nghiệm thu chạy riêng và phải đạt trước khi cho phép phát hành. Chưa thay bằng chứng sau khi ký, chưa xác nhận triển khai thực trên dev hoặc main.
+Đây là kiểm thử tích hợp trước khi chuyển cây. Bước nghiệm thu chạy riêng và phải đạt trước khi cho phép phát hành. Mã băm trên thuộc lần thử đầu tiên. [Bước kiểm tra ký bổ sung](11-signing.md) chạy sau khi hoàn thành prepare trên gói mới và dùng khóa tạm trong bản sao riêng. Chưa xác nhận triển khai thực trên dev hoặc main.
