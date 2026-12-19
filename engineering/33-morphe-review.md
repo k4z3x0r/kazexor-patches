@@ -1,0 +1,24 @@
+# Hồ sơ xét duyệt KazeXor Patches v2
+
+**BLOCKED · 19/12/2026 UTC.** Tài liệu để chủ dự án rà soát. Chưa gửi cho Morphe. Chưa có xác nhận đưa dự án trở lại danh sách. Chưa có gói v2 đủ điều kiện phân phối.
+
+## Phạm vi thay đổi
+
+[PR nháp 347](https://github.com/k4z3x0r/kazexor-patches/pull/347) nhắm vào dev. Mốc đầu 87826ed5, [mã tích hợp đã kiểm tra](https://github.com/k4z3x0r/kazexor-patches/commit/a2c8d5a76f4c3df23f4aa862cf2dd3cffedb62d1). Cây ứng viên dùng mô-đun patches. Hai biến đổi XML tĩnh đều thử nghiệm, không chọn mặc định. Không đóng gói mã mở rộng, móc DEX hoặc dữ liệu ngôn ngữ 1.x. Các đối tượng Git cũ, thẻ, mô tả và tài sản lịch sử vẫn được giữ lại.
+
+| Vấn đề | Biện pháp và bằng chứng | Việc chưa xong |
+|---|---|---|
+| Nguồn lịch sử, ghi nhận thiếu, điều kiện bổ sung | [Rà nguồn](../docs/PROVENANCE_AUDIT.md), [nguồn trung gian](../docs/UPSTREAM.md), [thông báo](../NOTICE), [giấy phép](../LICENSE), [bên thứ ba](../THIRD_PARTY_NOTICES.md). Giữ giới hạn tên dự án của Morphe. Không thêm điều kiện riêng cho KazeXor. | Chưa xác minh toàn bộ quyền của lịch sử. 4 mục xung đột dữ liệu SIL ở hồ sơ cũ không được đưa vào gói thử. |
+| Phạm vi sản phẩm 1.x không rõ | [58 mã gói và đặc tả](portfolio/README.md), [phân công riêng](portfolio/inventory.json), [đầu vào](portfolio/local-inputs.json). Cổng 756fabd4 đối chiếu từng gói với thẻ lịch sử. | 56 gói ngoài danh mục, chưa tái triển khai. Cần kiểm chứng nhu cầu, nguồn, kiểm thử và lợi ích độc lập theo từng gói. |
+| Nguồn công cụ, cấu hình và tài sản | [Kiểm kê từng tệp](30-tree-audit.md), [sổ nguồn](../docs/provenance-registry.json). Mốc 70191dab bổ sung tám tệp mẫu còn thiếu. Mốc 487e635e ngừng xử lý issue bằng dịch vụ ngoài trên nhánh ứng viên. | 23/46 hồ sơ nguồn còn UNVERIFIED, gồm hai bản vá. Hai PNG cũ ngoài MPP chưa đủ hồ sơ nguồn. Không dùng kết quả băm thay đánh giá tác giả. |
+| Công bố sai gói sau khi kiểm tra | [Kiểm tra quy trình](31-qa-release.md), mốc a01fa000 và d3c0e08f. So đúng SHA, phiên bản, danh mục, từng mục ZIP và danh tính công khai. [Trạng thái và hoàn tác](RELEASE_STATE.json) đã đối chiếu stable v1.159.0 và dev v1.159.0-dev.2. | Chưa ký sản xuất. Cần xác nhận khóa công khai được phê duyệt trước phát hành. Không thay khóa. |
+| Thông báo lịch sử | [Bảng 378 thẻ](history-reconciliation.tsv), [phân loại và dự thảo](history-reconciliation.md). 373 bản phát hành khớp ID và băm tài sản GitHub. 322 mô tả khớp lần sửa thứ hai và 51 khớp lần đầu. Năm thẻ không có release. | 248 bản cần rà thêm thông báo MIT. Không tải lại toàn bộ gói trong lần này. Chủ dự án duyệt trước khi sửa thông báo. |
+
+## Mã và bằng chứng
+
+- [Yêu cầu](01-requirements.md) và [kiểm thử Kotlin](../patches/src/test/kotlin/io/kazexor/ResourceTest.kt) mô tả hai thay đổi giới hạn. Không xác nhận độc lập về quyền tác giả. [Đối chiếu phòng thử](29-android-lab.md) xác nhận SHA-256 MPP `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`, 7 phần APK, hai lượt Morphe validate theo ứng dụng và 10 DEX không đổi.
+- [Zalo 26.12.02](32-zalo-four-arms.md) **FAIL**. Mốc 2cbf1b70 sửa lỗi liên kết PID. Mốc dd8c28a4 ghi 3/3 mẫu gốc chạy, 0/3 ở từng bộ ký lại, gộp đối chứng và gộp đã vá. Đã thấy System.exit mã 0. Chưa xác định nguyên nhân nội bộ và chưa thử hành vi chia sẻ. Không can thiệp cơ chế bảo vệ.
+- [Locket 2.6.0](32-locket-acceptance.md) **MANUAL_TEST_REQUIRED**. Mốc a4f7bf63 xác nhận cài đặt, mở ứng dụng và co giãn widget trước đăng nhập trên Pixel Launcher API 35. Chưa xác nhận tài khoản, điều hướng sau đăng nhập, camera, ảnh, thông báo hoặc độ ổn định trên máy thật.
+- Điện thoại 22081212G, API 35 ARM64 đã kết nối, chủ máy báo có root. Hai gói trùng ứng dụng đang có. Chỉ kiểm tra thuộc tính hệ thống và sự hiện diện của hai gói. Không cài đè, gỡ, đọc dữ liệu ứng dụng hay đăng nhập. [Quy trình máy riêng](13-device-acceptance.md) còn bắt buộc.
+- [Phụ thuộc Gradle](../docs/dependency-evidence.json) đối chiếu 229 thành phần, 398 tệp. Đã loại bộ đọc Google Play không dùng. npm ci cài 192 gói, kiểm toán không báo lỗ hổng. Đạt 5 kiểm thử Kotlin, kiểm tra API, 14 lớp DEX, 87 kiểm thử Python của cổng, 2 kiểm thử bảo mật npm và 8 kiểm thử Node. Thử phát hành dùng Git cục bộ và khóa tạm, không gọi công bố. Cổng phát hành vẫn từ chối theo lỗi Android.
+- [CI và CodeQL trước thay đổi](31-qa-release.md) chỉ áp dụng cho 87826ed5. Xem [kiểm tra của PR hiện hành](https://github.com/k4z3x0r/kazexor-patches/pull/347/checks) theo đúng SHA. Không lấy kết quả của commit trước làm bằng chứng cho commit sau.

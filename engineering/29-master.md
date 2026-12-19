@@ -8,13 +8,13 @@ Mỗi dòng dùng nhánh codex/v2-<tên> tại thư mục task-<tên> cạnh int
 |---|---|---|---|---|---|
 | 01 | Điều phối / coordinator | 02–08 | Đối chiếu nhánh, lập hồ sơ và kiểm tra bản tích hợp | BLOCKED | [Mốc trước](28-current-readiness-and-morphe-review.md), chưa nghiệm thu |
 | 02 | Phòng thử / lab | 01 kiểm kê | Tái dựng đúng MPP, xác minh chữ ký và phạm vi thay đổi | PASS | [Dựng và xác minh hai bộ](29-android-lab.md) |
-| 03 | Zalo / zalo | 02 | Gốc, đối chứng và bản vá ổn định, xác định lỗi đầu tiên, thử chia sẻ | BLOCKED | [Tự thoát](19-zalo-api35-clean-reproduction.md) |
-| 04 | Locket / locket | 02 | Đăng nhập, điều hướng, camera, đồng bộ, widget, thông báo và độ ổn định | MANUAL_TEST_REQUIRED | [Quy trình](13-device-acceptance.md), cần tài khoản thử |
-| 05 | Nguồn gốc / audit | 01 kiểm kê | Rà mọi đường dẫn và giấy phép, không còn nguồn chưa rõ trong gói | UNVERIFIED | [Sổ nguồn](../docs/provenance-registry.json) |
-| 06 | Chất lượng / qa | 02–05 | Kiểm thử hồi quy, kiểm tra phụ thuộc, bảo mật, cổng phát hành | BLOCKED | [Bằng chứng chạy](runtime.json) |
+| 03 | Zalo / zalo | 02 | Gốc, đối chứng và bản vá ổn định, xác định lỗi đầu tiên, thử chia sẻ | BLOCKED | [Đối chiếu bốn bộ](32-zalo-four-arms.md) |
+| 04 | Locket / locket | 02 | Đăng nhập, điều hướng, camera, đồng bộ, widget, thông báo và độ ổn định | MANUAL_TEST_REQUIRED | [Kết quả máy ảo](32-locket-acceptance.md), cần tài khoản thử và máy riêng |
+| 05 | Nguồn gốc / audit | 01 kiểm kê | Rà mọi đường dẫn và giấy phép, không còn nguồn chưa rõ trong gói | UNVERIFIED | [Rà toàn cây](30-tree-audit.md), 23 nguồn chưa xác nhận |
+| 06 | Chất lượng / qa | 02–05 | Kiểm thử hồi quy, kiểm tra phụ thuộc, bảo mật, cổng phát hành | BLOCKED | [Kiểm tra trước ký](31-qa-release.md), còn lỗi khi chạy |
 | 07 | Lịch sử / history | 01 kiểm kê | Ghép mọi tag, commit, release và asset, phân loại thông báo | PASS | [378 thẻ, 373 bản phát hành](history-reconciliation.md), 248 mục cần rà MIT riêng |
 | 08 | Danh mục / portfolio | 01 kiểm kê | Đối chiếu từng gói với lịch sử, đặc tả và chủ việc riêng | PASS | [58 đặc tả](portfolio/README.md), 56 gói bị cách ly |
-| 09 | Hồ sơ Morphe / coordinator | 01–08 | Báo cáo, thư tiếng Anh chưa gửi, giới hạn, bằng chứng | BLOCKED | Chưa có ứng viên đủ điều kiện |
+| 09 | Hồ sơ Morphe / coordinator | 01–08 | Báo cáo, thư tiếng Anh chưa gửi, giới hạn, bằng chứng | BLOCKED | [Hồ sơ chủ dự án](33-morphe-review.md), thư nháp lưu riêng, chưa gửi |
 
 ## Mốc nhánh
 
@@ -44,3 +44,9 @@ Các nhánh từ origin sau fetch, mã rút gọn duy nhất tại thời điể
 - origin/fix/version-sources-2apps a31bb5c052e2d65fc872ad4f13ab74748a4423c6
 - origin/main a476c2e29164f793bc5274e04d3301a434c716ee
 - origin/rebuild/v2 87826ed54221b2aaeab5b7e88460748cc01d99fb
+
+## Bàn giao sau tích hợp
+
+Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường dẫn mới hoặc thay đổi. Đối chiếu bằng git diff --name-status 2a97ce6a a2c8d5a7. Tệp mới gồm báo cáo và phép đo, trình xác minh MPP và kiểm thử PID. Hai tệp thử phát hành trong engineering/v2 nay dùng phần bổ trợ của chính cây ứng viên sau khi kiểm tra phạm vi bản sửa lịch sử. Sổ nguồn ghi riêng công cụ đang chạy. Không có thay đổi mã bản vá hoặc danh mục trong đợt này. Sau mốc trên chỉ cập nhật tài liệu bàn giao và hồ sơ xét duyệt.
+
+Đã kiểm tra bản dựng, chữ ký thử, phụ thuộc và các hồi quy tại máy. Cổng phát hành vẫn BLOCKED. Cần truy nguyên thoát của Zalo theo cách được hỗ trợ, hoàn tất các phép thử trong [quy trình thiết bị](13-device-acceptance.md) trên máy riêng, xác minh 23 nguồn và xem lại các thông báo lịch sử. Không phân phối thành phần chưa duyệt. Đối chiếu CI theo đúng SHA sau khi đẩy PR. Dùng danh mục APP-01 đến APP-58 trong [hồ sơ từng gói](portfolio/inventory.json) để tiếp tục mà không nhập lại mã cũ.
