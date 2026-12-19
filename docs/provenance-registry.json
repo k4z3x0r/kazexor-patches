@@ -789,7 +789,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d",
+      "sha256": "6f0872c30310ed668c9834138d5c4361df4147a5d164c0951923619532618728",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -804,7 +804,7 @@
         "engineering/zalo-api34.json",
         "scripts/test_gate.py"
       ],
-      "review": "engineering/reviews/tools-followup.json",
+      "review": "engineering/reviews/widget-test.json",
       "sourceCommit": "12c478eba398819098578961c4ab5aa1e0eca26e"
     },
     {
@@ -1028,6 +1028,7 @@
     "engineering/reviews/tools-followup.json": "76a6ee203e3d543a561c12feb375183f3fdab73c366bf9838dc3188e321cc9ed",
     "engineering/historical-mit.tsv": "b33fc4e9569072872fc468503e21f914f1dd48d31ca6c2b6b85d087eacae6943",
     "engineering/v2/mit_history.py": "bef612af1a80fe0611597d892de0de0192e8f81878a72660d0106661aabd6f3d",
-    "engineering/v2/history/pandadog-MIT.txt": "b7b41578ce6b8d42fd7ebbb89d7c85d0e7085cdeabf8920d8e1b68b77d60f682"
+    "engineering/v2/history/pandadog-MIT.txt": "b7b41578ce6b8d42fd7ebbb89d7c85d0e7085cdeabf8920d8e1b68b77d60f682",
+    "engineering/reviews/widget-test.json": "025f16b1482f2a485eb9fd1c8f4c713289ac49465152ba443bb5378e9d718aac"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator · 19/12/2026 UTC",
+  "rationale": "Đối chiếu af0c265f..56b4059c. Ca thử riêng cho Widget.kt cập nhật bản sao tạm của mã băm nguồn rồi kiểm tra biên bản cũ bị từ chối. Sau khi sửa cả biên bản tạm và mã băm của nó, cổng phải phát hiện mất lời gọi xử lý XML. Không sửa kiểm tra sản phẩm, không dùng mã bên ngoài. Phạm vi chỉ gồm thay đổi này, nối tiếp tools-followup.json.",
+  "files": {
+    "scripts/test_gate.py": "6f0872c30310ed668c9834138d5c4361df4147a5d164c0951923619532618728"
+  },
+  "commits": {
+    "scripts/test_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e"
+  },
+  "reviewedCommit": "56b4059c23d50107c3999ebca7859591d4165504"
+}
