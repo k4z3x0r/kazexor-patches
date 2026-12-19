@@ -1,0 +1,2383 @@
+{
+  "globalCommit": "c6533cf1219cca47cddaf4f683e1b8effa239228",
+  "previous": "2185c2b04fae2c8a3500daabf5f7009034f93db9",
+  "cacheCommit": "f3dbac094d5f71f4318a5f66ff24c14c6e0810ea",
+  "locales": {
+    "en": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 204,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "vi": {
+      "previous": 196,
+      "retained": 194,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "tr": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "es": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "pt-BR": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "pt-PT": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "fr": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "de": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "it": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "nl": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 6,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ru": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "uk": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "pl": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ro": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 10,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "cs": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "hu": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 6,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "el": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sv": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 10,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "nb": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "da": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 9,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "fi": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "bg": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "hr": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "zh-CN": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "zh-TW": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ja": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ko": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "id": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ms": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "th": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "fil": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 18,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "hi": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "bn": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ar": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "fa": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "he": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ur": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sw": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sk": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sr": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "my": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "km": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "lo": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ta": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "te": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mr": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "gu": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "pa": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "kn": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ml": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ne": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "si": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "am": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sq": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "hy": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "az": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "eu": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "be": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "bs": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ca": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "et": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "gl": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ka": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "is": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ga": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "lv": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "lt": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "lb": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mk": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mt": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sl": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 10,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "cy": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ps": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ckb": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "sd": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ug": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "yi": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ceb": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "jv": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "su": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "kk": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ky": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mn": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "tg": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "uz": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "or": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mi": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "af": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ha": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ig": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "mg": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "so": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "yo": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "zu": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "ht": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "eo": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "existing"
+    },
+    "dv": {
+      "previous": 196,
+      "retained": 140,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bal": {
+      "previous": 196,
+      "retained": 167,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "yue": {
+      "previous": 196,
+      "retained": 169,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "as": {
+      "previous": 196,
+      "retained": 187,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bho": {
+      "previous": 196,
+      "retained": 176,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mai": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "doi": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "gom": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mni-Mtei": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "lus": {
+      "previous": 196,
+      "retained": 159,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "sa": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "sat": {
+      "previous": 196,
+      "retained": 145,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bo": {
+      "previous": 196,
+      "retained": 172,
+      "equalsEnglish": 13,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "dz": {
+      "previous": 196,
+      "retained": 172,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "awa": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "new": {
+      "previous": 196,
+      "retained": 138,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mwr": {
+      "previous": 196,
+      "retained": 144,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tcy": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kha": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "trp": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "shn": {
+      "previous": 196,
+      "retained": 155,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kac": {
+      "previous": 196,
+      "retained": 151,
+      "equalsEnglish": 19,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ilo": {
+      "previous": 196,
+      "retained": 159,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "war": {
+      "previous": 196,
+      "retained": 150,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ace": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ban": {
+      "previous": 196,
+      "retained": 187,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bbc": {
+      "previous": 196,
+      "retained": 171,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "btx": {
+      "previous": 196,
+      "retained": 174,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bts": {
+      "previous": 196,
+      "retained": 188,
+      "equalsEnglish": 14,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bew": {
+      "previous": 196,
+      "retained": 188,
+      "equalsEnglish": 16,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "iba": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mad": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 16,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mak": {
+      "previous": 196,
+      "retained": 159,
+      "equalsEnglish": 18,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "min": {
+      "previous": 196,
+      "retained": 167,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tet": {
+      "previous": 196,
+      "retained": 173,
+      "equalsEnglish": 16,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tk": {
+      "previous": 196,
+      "retained": 184,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tt": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ba": {
+      "previous": 196,
+      "retained": 175,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "cv": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "sah": {
+      "previous": 196,
+      "retained": 167,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tyv": {
+      "previous": 196,
+      "retained": 164,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bua": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ce": {
+      "previous": 196,
+      "retained": 173,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "av": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ab": {
+      "previous": 196,
+      "retained": 172,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "os": {
+      "previous": 196,
+      "retained": 165,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kv": {
+      "previous": 196,
+      "retained": 164,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "udm": {
+      "previous": 196,
+      "retained": 161,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "chm": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "crh": {
+      "previous": 196,
+      "retained": 148,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "gd": {
+      "previous": 196,
+      "retained": 184,
+      "equalsEnglish": 9,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "gv": {
+      "previous": 196,
+      "retained": 168,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "br": {
+      "previous": 196,
+      "retained": 184,
+      "equalsEnglish": 9,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "fo": {
+      "previous": 196,
+      "retained": 178,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "co": {
+      "previous": 196,
+      "retained": 176,
+      "equalsEnglish": 30,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "oc": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 9,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "fur": {
+      "previous": 196,
+      "retained": 177,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "lij": {
+      "previous": 196,
+      "retained": 185,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "lmo": {
+      "previous": 196,
+      "retained": 184,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "scn": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "vec": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 12,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "li": {
+      "previous": 196,
+      "retained": 185,
+      "equalsEnglish": 24,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "szl": {
+      "previous": 196,
+      "retained": 179,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ltg": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "se": {
+      "previous": 196,
+      "retained": 186,
+      "equalsEnglish": 15,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "rom": {
+      "previous": 196,
+      "retained": 186,
+      "equalsEnglish": 20,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "hrx": {
+      "previous": 196,
+      "retained": 171,
+      "equalsEnglish": 6,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "st": {
+      "previous": 196,
+      "retained": 169,
+      "equalsEnglish": 27,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "nso": {
+      "previous": 196,
+      "retained": 168,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tn": {
+      "previous": 196,
+      "retained": 165,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ts": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ss": {
+      "previous": 196,
+      "retained": 164,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ve": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "nr": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ndc-ZW": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tum": {
+      "previous": 196,
+      "retained": 158,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bem": {
+      "previous": 196,
+      "retained": 145,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "rw": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 10,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "rn": {
+      "previous": 196,
+      "retained": 153,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "lg": {
+      "previous": 196,
+      "retained": 154,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "cgg": {
+      "previous": 196,
+      "retained": 162,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ach": {
+      "previous": 196,
+      "retained": 167,
+      "equalsEnglish": 27,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "luo": {
+      "previous": 196,
+      "retained": 154,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "din": {
+      "previous": 196,
+      "retained": 144,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "nus": {
+      "previous": 196,
+      "retained": 154,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "om": {
+      "previous": 196,
+      "retained": 166,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ti": {
+      "previous": 196,
+      "retained": 157,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "aa": {
+      "previous": 196,
+      "retained": 158,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ln": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kg": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ktu": {
+      "previous": 196,
+      "retained": 152,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "lua": {
+      "previous": 196,
+      "retained": 158,
+      "equalsEnglish": 29,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "sg": {
+      "previous": 196,
+      "retained": 151,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ak": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ee": {
+      "previous": 196,
+      "retained": 158,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "fon": {
+      "previous": 196,
+      "retained": 157,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "gaa": {
+      "previous": 196,
+      "retained": 165,
+      "equalsEnglish": 6,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bci": {
+      "previous": 196,
+      "retained": 154,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "bm": {
+      "previous": 196,
+      "retained": 164,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "dyu": {
+      "previous": 196,
+      "retained": 160,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "wo": {
+      "previous": 196,
+      "retained": 158,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ff": {
+      "previous": 196,
+      "retained": 151,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kr": {
+      "previous": 196,
+      "retained": 164,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tiv": {
+      "previous": 196,
+      "retained": 157,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kri": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mfe": {
+      "previous": 196,
+      "retained": 173,
+      "equalsEnglish": 22,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "crs": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 16,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "dov": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 15,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "gn": {
+      "previous": 196,
+      "retained": 183,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "qu": {
+      "previous": 196,
+      "retained": 180,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ay": {
+      "previous": 196,
+      "retained": 180,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "nhe": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 20,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "yua": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 15,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kek": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "mam": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 22,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "zap": {
+      "previous": 196,
+      "retained": 179,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "iu": {
+      "previous": 196,
+      "retained": 176,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "kl": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "pap": {
+      "previous": 196,
+      "retained": 187,
+      "equalsEnglish": 13,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "haw": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 16,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "sm": {
+      "previous": 196,
+      "retained": 176,
+      "equalsEnglish": 20,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "to": {
+      "previous": 196,
+      "retained": 176,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "fj": {
+      "previous": 196,
+      "retained": 174,
+      "equalsEnglish": 2,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ty": {
+      "previous": 196,
+      "retained": 173,
+      "equalsEnglish": 5,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "ch": {
+      "previous": 196,
+      "retained": 181,
+      "equalsEnglish": 30,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "chk": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 14,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "tpi": {
+      "previous": 196,
+      "retained": 180,
+      "equalsEnglish": 34,
+      "orderedJSON": true,
+      "mode": "listed"
+    },
+    "en-GB": {
+      "previous": 196,
+      "retained": 192,
+      "equalsEnglish": 196,
+      "orderedJSON": true,
+      "mode": "transform:en-GB"
+    },
+    "en-AU": {
+      "previous": 196,
+      "retained": 189,
+      "equalsEnglish": 193,
+      "orderedJSON": true,
+      "mode": "transform:en-AU"
+    },
+    "es-MX": {
+      "previous": 196,
+      "retained": 184,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "transform:es-MX"
+    },
+    "es-AR": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 3,
+      "orderedJSON": true,
+      "mode": "transform:es-AR"
+    },
+    "fr-CA": {
+      "previous": 196,
+      "retained": 185,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "transform:fr-CA"
+    },
+    "de-AT": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 7,
+      "orderedJSON": true,
+      "mode": "transform:de-AT"
+    },
+    "de-CH": {
+      "previous": 196,
+      "retained": 192,
+      "equalsEnglish": 8,
+      "orderedJSON": true,
+      "mode": "transform:de-CH"
+    },
+    "nl-BE": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 6,
+      "orderedJSON": true,
+      "mode": "transform:nl-BE"
+    },
+    "zh-HK": {
+      "previous": 196,
+      "retained": 182,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:zh-HK"
+    },
+    "sr-Latn": {
+      "previous": 196,
+      "retained": 193,
+      "equalsEnglish": 4,
+      "orderedJSON": true,
+      "mode": "transform:sr-Latn"
+    },
+    "uz-Cyrl": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:uz-Cyrl"
+    },
+    "az-Cyrl": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:az-Cyrl"
+    },
+    "ar-EG": {
+      "previous": 196,
+      "retained": 188,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:ar-EG"
+    },
+    "ar-SA": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:ar-SA"
+    },
+    "ar-MA": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:ar-MA"
+    },
+    "pa-Arab": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "gt:pa-Arab"
+    },
+    "ms-Arab": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "gt:ms-Arab"
+    },
+    "bm-Nkoo": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "gt:bm-Nkoo"
+    },
+    "ber-Latn": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "gt:ber-Latn"
+    },
+    "sat-Latn": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "gt:sat-Latn"
+    },
+    "iu-Latn": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "gt:iu-Latn"
+    },
+    "crh-Latn": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 1,
+      "orderedJSON": true,
+      "mode": "gt:crh-Latn"
+    },
+    "bn-IN": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:bn-IN"
+    },
+    "sv-FI": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 10,
+      "orderedJSON": true,
+      "mode": "transform:sv-FI"
+    },
+    "ta-LK": {
+      "previous": 0,
+      "retained": 0,
+      "equalsEnglish": 0,
+      "orderedJSON": true,
+      "mode": "transform:ta-LK"
+    }
+  },
+  "caches": {
+    "zh-tw": {
+      "keys": 4930,
+      "equalsInput": 1499,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "zh-hk": {
+      "keys": 4930,
+      "equalsInput": 1499,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "zh-cn": {
+      "keys": 4931,
+      "equalsInput": 200,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "ja": {
+      "keys": 4930,
+      "equalsInput": 1646,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "ko": {
+      "keys": 4930,
+      "equalsInput": 1431,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "id": {
+      "keys": 4931,
+      "equalsInput": 198,
+      "claimKeys": 4,
+      "claimValues": 1
+    },
+    "ms": {
+      "keys": 4931,
+      "equalsInput": 618,
+      "claimKeys": 4,
+      "claimValues": 0
+    },
+    "th": {
+      "keys": 4919,
+      "equalsInput": 4640,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "fil": {
+      "keys": 4919,
+      "equalsInput": 4618,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "hi": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "bn": {
+      "keys": 4919,
+      "equalsInput": 4712,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ur": {
+      "keys": 4919,
+      "equalsInput": 4640,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ta": {
+      "keys": 4919,
+      "equalsInput": 4579,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "te": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ar": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "fa": {
+      "keys": 4919,
+      "equalsInput": 4604,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "he": {
+      "keys": 4919,
+      "equalsInput": 4592,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ru": {
+      "keys": 4919,
+      "equalsInput": 4576,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "uk": {
+      "keys": 4919,
+      "equalsInput": 4609,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "es": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "es-mx": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "pt-br": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "pt": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "fr": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "de": {
+      "keys": 4919,
+      "equalsInput": 4611,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "it": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "nl": {
+      "keys": 4919,
+      "equalsInput": 4580,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "pl": {
+      "keys": 4919,
+      "equalsInput": 4576,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "cs": {
+      "keys": 4919,
+      "equalsInput": 4621,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "sk": {
+      "keys": 4919,
+      "equalsInput": 4613,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ro": {
+      "keys": 4919,
+      "equalsInput": 4611,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "hu": {
+      "keys": 4919,
+      "equalsInput": 4605,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "el": {
+      "keys": 4919,
+      "equalsInput": 4623,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "bg": {
+      "keys": 4919,
+      "equalsInput": 4601,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "sr": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "hr": {
+      "keys": 4919,
+      "equalsInput": 4615,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "sv": {
+      "keys": 4919,
+      "equalsInput": 4622,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "da": {
+      "keys": 4919,
+      "equalsInput": 4624,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "nb": {
+      "keys": 4919,
+      "equalsInput": 4612,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "fi": {
+      "keys": 4919,
+      "equalsInput": 4625,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "km": {
+      "keys": 4919,
+      "equalsInput": 4653,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "lo": {
+      "keys": 4919,
+      "equalsInput": 4656,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "my": {
+      "keys": 4919,
+      "equalsInput": 4628,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ne": {
+      "keys": 4919,
+      "equalsInput": 4919,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "si": {
+      "keys": 4919,
+      "equalsInput": 4609,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "kn": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ml": {
+      "keys": 4919,
+      "equalsInput": 4576,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "mr": {
+      "keys": 4919,
+      "equalsInput": 4909,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "gu": {
+      "keys": 4919,
+      "equalsInput": 4734,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "pa": {
+      "keys": 4919,
+      "equalsInput": 4575,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "kk": {
+      "keys": 4919,
+      "equalsInput": 4601,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "uz": {
+      "keys": 4919,
+      "equalsInput": 4605,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "az": {
+      "keys": 4919,
+      "equalsInput": 4596,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ka": {
+      "keys": 4919,
+      "equalsInput": 4637,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "hy": {
+      "keys": 4919,
+      "equalsInput": 4643,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "ca": {
+      "keys": 4919,
+      "equalsInput": 4593,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "lt": {
+      "keys": 4919,
+      "equalsInput": 4585,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "lv": {
+      "keys": 4919,
+      "equalsInput": 4600,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "et": {
+      "keys": 4919,
+      "equalsInput": 4594,
+      "claimKeys": 4,
+      "claimValues": 4
+    },
+    "sl": {
+      "keys": 4919,
+      "equalsInput": 4608,
+      "claimKeys": 4,
+      "claimValues": 4
+    }
+  },
+  "generated": {
+    "booking": {
+      "blob": "79aecce8507a7a15bcfae75c51d6e7852dfcef6d",
+      "keysEdited": false,
+      "rawSHA256": "40876a241c811c7dd563bc762c887087223a8c3dad6e73bf756e9829a8657e65"
+    },
+    "duolingo": {
+      "blob": "dc8a92b441fd92ba19a1a7647396fbad7665ce12",
+      "keysEdited": false,
+      "rawSHA256": "9dc5c1fcf02e24cfc8d539ac546a3848bfa83518dc8fee30405ec242fecc39d5"
+    },
+    "facebook": {
+      "blob": "cf0c5045b522996aebeedd137b62b8a48a13ecf8",
+      "keysEdited": false,
+      "rawSHA256": "11cbd8de616f5eee52789ea75094b3647d3c6e7f1eb662ded6c05dfc3123ab0a"
+    },
+    "fblite": {
+      "blob": "b5a838cdea00b65b71d2067812486bc83676095a",
+      "keysEdited": false,
+      "rawSHA256": "bc8a37029ffd512b8a9c504d3969c6354cc63107890b1c25df1b8f0e402ee81c"
+    },
+    "instagram": {
+      "blob": "037b20ac90b0e7cb708462dabe1d6f7234745e57",
+      "keysEdited": false,
+      "rawSHA256": "3db19308f40428c4298a60c5dafc5b7faf1a57007a144b6871f6cda11738c9f1"
+    },
+    "locket": {
+      "blob": "c00086a377e946056f8c9fb15fffce2e0efd99c7",
+      "keysEdited": true,
+      "rawSHA256": "af404497750b6c2486fcfde35fd111befbd3cdcaff3a42814103241261fc5400"
+    },
+    "maps": {
+      "blob": "392700b192256a9108f873265a09b8044828f9e4",
+      "keysEdited": true,
+      "rawSHA256": "b5c4f0f26b9e7c1d3bae2f8de0ad7c3fc931bd49adcc08d01989563665fd316c"
+    },
+    "messenger": {
+      "blob": "c93fa665b3e9f2c3040160b55ac4fa6824f4712f",
+      "keysEdited": false,
+      "rawSHA256": "a2a30661eaea6b860b556a3e293d62ec6ddbca0c9e0d3a672653960d788206fe"
+    },
+    "netflix": {
+      "blob": "57a1bbe329b565b5bd1d3b2dab46a1ad97743b1e",
+      "keysEdited": true,
+      "rawSHA256": "1215f3698fed7f38749d70ace3f0398f30eb49777ea5b8143c1add948b2857e5"
+    },
+    "photos": {
+      "blob": "f855a74f8ed587dbf35cf11503cec3cfee5fdd6e",
+      "keysEdited": false,
+      "rawSHA256": "7f22eebd8da2373d4417019d91f1bfa509ee942ba2c80becc267fbadba4432de"
+    },
+    "reddit": {
+      "blob": "8fb70b68622d53d3df862ab57b716abbe7b557ce",
+      "keysEdited": false,
+      "rawSHA256": "7c9cb102fa46e609df07c8bf4baa2bb7ccf30b39a7b90b2911c382004fd22e3d"
+    },
+    "soundcloud": {
+      "blob": "1a67c33e9619f452b68cacaa5328b70a7bc7a9ee",
+      "keysEdited": false,
+      "rawSHA256": "d1dea6f0996032eb5ad52c1b419859ca1320019ba2b860b95ccfd4b750636805"
+    },
+    "spotify": {
+      "blob": "a1b0c8ecab627cd78df504808d20aefae671c519",
+      "keysEdited": false,
+      "rawSHA256": "4067b6c4ca698c1b6cb6f2a9d0a8d011927cb7c91ece6270a8055743fc25be9b"
+    },
+    "threads": {
+      "blob": "4acc8dcfeb44e9481ff51175b586d96ec2d0ad32",
+      "keysEdited": false,
+      "rawSHA256": "d77da26f4defed0b2834c0c7d13b80fcb00b403f03b7a8149f1b1a8332a87dca"
+    },
+    "tinder": {
+      "blob": "ba46722b9dc59c4267fe85d396c6765c31777b83",
+      "keysEdited": false,
+      "rawSHA256": "1c9e01f848e51d244f0c88b241db13a3fd4b5c95a16b70a0ef1eead3130a5f62"
+    },
+    "warp1111": {
+      "blob": "bc651287f9ed59dd6d545dbfe92a950ce062705c",
+      "keysEdited": false,
+      "rawSHA256": "8b93030b4d30ede02ae125ebfe9398d06ea8bee3288f4e3e3e08ef8e90ff052c"
+    },
+    "waze": {
+      "blob": "cc97f4d2557bfee72328dca7d1260488cdd81bec",
+      "keysEdited": false,
+      "rawSHA256": "73b4d3589f6e6967399278496bd5c39880171094f4a6b800c30459200a379aab"
+    },
+    "zalo": {
+      "blob": "1d6c11e91364415bf3778bcbac146449b205c03c",
+      "keysEdited": false,
+      "rawSHA256": "499e0de00de9b5aa626ec8ecaab74efd1ea62db1b84169f3fa495aa6ba50d9db"
+    }
+  },
+  "apps": {
+    "dev": {
+      "locket": {
+        "keys": 1125,
+        "cells": 67500,
+        "equalsInput": 59460,
+        "claimCells": 53,
+        "missingCache": 60,
+        "differsFromCache": 60,
+        "unpackedSHA256": "af404497750b6c2486fcfde35fd111befbd3cdcaff3a42814103241261fc5400"
+      },
+      "zalo": {
+        "keys": 924,
+        "cells": 55440,
+        "equalsInput": 51222,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "499e0de00de9b5aa626ec8ecaab74efd1ea62db1b84169f3fa495aa6ba50d9db"
+      }
+    },
+    "main": {
+      "booking": {
+        "keys": 129,
+        "cells": 7740,
+        "equalsInput": 4904,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "40876a241c811c7dd563bc762c887087223a8c3dad6e73bf756e9829a8657e65"
+      },
+      "duolingo": {
+        "keys": 147,
+        "cells": 8820,
+        "equalsInput": 6872,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "9dc5c1fcf02e24cfc8d539ac546a3848bfa83518dc8fee30405ec242fecc39d5"
+      },
+      "facebook": {
+        "keys": 108,
+        "cells": 6480,
+        "equalsInput": 5832,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "11cbd8de616f5eee52789ea75094b3647d3c6e7f1eb662ded6c05dfc3123ab0a"
+      },
+      "fblite": {
+        "keys": 107,
+        "cells": 6420,
+        "equalsInput": 5752,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "bc8a37029ffd512b8a9c504d3969c6354cc63107890b1c25df1b8f0e402ee81c"
+      },
+      "instagram": {
+        "keys": 259,
+        "cells": 15540,
+        "equalsInput": 13983,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "3db19308f40428c4298a60c5dafc5b7faf1a57007a144b6871f6cda11738c9f1"
+      },
+      "locket": {
+        "keys": 1125,
+        "cells": 67500,
+        "equalsInput": 59460,
+        "claimCells": 53,
+        "missingCache": 60,
+        "differsFromCache": 60,
+        "unpackedSHA256": "af404497750b6c2486fcfde35fd111befbd3cdcaff3a42814103241261fc5400"
+      },
+      "maps": {
+        "keys": 337,
+        "cells": 20220,
+        "equalsInput": 17803,
+        "claimCells": 107,
+        "missingCache": 120,
+        "differsFromCache": 120,
+        "unpackedSHA256": "b5c4f0f26b9e7c1d3bae2f8de0ad7c3fc931bd49adcc08d01989563665fd316c"
+      },
+      "messenger": {
+        "keys": 484,
+        "cells": 29040,
+        "equalsInput": 26152,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "a2a30661eaea6b860b556a3e293d62ec6ddbca0c9e0d3a672653960d788206fe"
+      },
+      "netflix": {
+        "keys": 174,
+        "cells": 10440,
+        "equalsInput": 9335,
+        "claimCells": 53,
+        "missingCache": 60,
+        "differsFromCache": 60,
+        "unpackedSHA256": "1215f3698fed7f38749d70ace3f0398f30eb49777ea5b8143c1add948b2857e5"
+      },
+      "photos": {
+        "keys": 173,
+        "cells": 10380,
+        "equalsInput": 9358,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "7f22eebd8da2373d4417019d91f1bfa509ee942ba2c80becc267fbadba4432de"
+      },
+      "reddit": {
+        "keys": 161,
+        "cells": 9660,
+        "equalsInput": 5100,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "7c9cb102fa46e609df07c8bf4baa2bb7ccf30b39a7b90b2911c382004fd22e3d"
+      },
+      "soundcloud": {
+        "keys": 95,
+        "cells": 5700,
+        "equalsInput": 4924,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "d1dea6f0996032eb5ad52c1b419859ca1320019ba2b860b95ccfd4b750636805"
+      },
+      "spotify": {
+        "keys": 199,
+        "cells": 11940,
+        "equalsInput": 10776,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "4067b6c4ca698c1b6cb6f2a9d0a8d011927cb7c91ece6270a8055743fc25be9b"
+      },
+      "threads": {
+        "keys": 137,
+        "cells": 8220,
+        "equalsInput": 5335,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "d77da26f4defed0b2834c0c7d13b80fcb00b403f03b7a8149f1b1a8332a87dca"
+      },
+      "tinder": {
+        "keys": 109,
+        "cells": 6540,
+        "equalsInput": 4856,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "1c9e01f848e51d244f0c88b241db13a3fd4b5c95a16b70a0ef1eead3130a5f62"
+      },
+      "warp1111": {
+        "keys": 43,
+        "cells": 2580,
+        "equalsInput": 2370,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "8b93030b4d30ede02ae125ebfe9398d06ea8bee3288f4e3e3e08ef8e90ff052c"
+      },
+      "waze": {
+        "keys": 127,
+        "cells": 7620,
+        "equalsInput": 4970,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "73b4d3589f6e6967399278496bd5c39880171094f4a6b800c30459200a379aab"
+      },
+      "zalo": {
+        "keys": 924,
+        "cells": 55440,
+        "equalsInput": 51222,
+        "claimCells": 0,
+        "missingCache": 0,
+        "differsFromCache": 0,
+        "unpackedSHA256": "499e0de00de9b5aa626ec8ecaab74efd1ea62db1b84169f3fa495aa6ba50d9db"
+      }
+    }
+  }
+}

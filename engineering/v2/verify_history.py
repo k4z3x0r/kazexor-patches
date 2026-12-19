@@ -151,6 +151,10 @@ def research_outputs(read, tree, added, seen):
 
 
 def review():
+    from template_origins import ROOT, annotations
+    template = annotations()
+    from translation_outputs import annotations as translation_annotations
+    translations = translation_annotations()
     from import_review import TARGET, supported
     from language_sources import SUMMARY, REGISTRY
     from renamed_sources import REVIEW, evidence
@@ -200,6 +204,12 @@ def review():
                 require(len(data) == item["bytes"], path)
                 row = dict(branch=branch, path=path, sha256=digest(data), firstPath=added[path],
                            firstSnapshot=seen[path, blob], classification=item["classification"])
+                if (branch, path) in template:
+                    require(added[path] == ROOT and item["classification"] in
+                            ("UNVERIFIED", "THIRD_PARTY_DEPENDENCY"), path)
+                    row.update(template[branch, path])
+                    if item.get("headerRefs"):
+                        row["priorCredits"] = item["headerRefs"]
                 if path in language["sources"]:
                     ref = language["sources"][path]
                     require(row["sha256"] == ref["sha256"] and blob == ref["sourceBlob"], path)
@@ -259,6 +269,11 @@ def review():
                     require(pack["sha256"] == digest(data) and pack["compressedBytes"] == len(data)
                             and pack["uncompressedBytes"] == len(expected) and gzip.decompress(data) == expected, path)
                     row.update(classification="GENERATED", source=source, generator="scripts/universal_translation_engine.py")
+                if (branch, path) in translations:
+                    require(row["classification"] == "UNVERIFIED" and "evidence" not in row, path)
+                    row.update(translations[branch, path])
+                    if item.get("headerRefs"):
+                        row["priorCredits"] = item["headerRefs"]
                 if path.endswith(("LocketCreativeFxPatches.kt", "LocketCameraPatches.kt")):
                     code = data.decode("utf8")
                     executions = list(re.finditer(r"\bexecute\s*\{", code))

@@ -33,8 +33,13 @@ jobs:
         working-directory: .
         run: |
           python engineering/v2/verify_history.py
+          python engineering/v2/release_pointer.py
           python engineering/v2/language_sources.py
           python engineering/v2/release_inventory.py
+          python engineering/v2/asset_contents.py
+          python engineering/v2/packed_claims.py
+          python engineering/v2/claim_context.py
+          python engineering/v2/notice_review.py
           python engineering/v2/compare_sources.py
           curl --fail --silent --show-error --max-time 90 --retry 2 --max-filesize 10000000 \
             https://codeload.github.com/Nezumi-2711/morphe-patches/zip/10a2e2032c0407a5118af7db40b1a570fe12828f \

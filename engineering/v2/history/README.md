@@ -4,6 +4,10 @@ Mốc kiểm kê 18–19/12/2026 UTC. Tài liệu này thay cho các tuyên bố
 
 ## Ghi nhận bổ sung
 
+* [Bảng đối chiếu bổ sung](../14-packed-notices.md) ghi nhận thêm 64 bản có khẳng định về quy trình trong NOTICE. Dự án rút các khẳng định tuyệt đối không có chứng cứ đó, kể cả trong dữ liệu đóng gói. Giữ nguyên ghi nhận tác giả, bản quyền và điều khoản áp dụng.
+
+* [Nguồn mẫu Morphe và liên kết tải](../13-template-and-pointers.md) xác nhận 42 tệp ở commit đầu. Đã phân loại thêm 50 lượt và ghi nhận sai lệch danh mục ở cả hai nhánh lưu trữ.
+
 * [Dữ liệu ngôn ngữ](../10-language-data.md) ghi nhận Unicode CLDR và IANA, bổ sung nguyên văn [Unicode-3.0](Unicode-3.0.txt) và khoanh vùng dữ liệu SIL tại 292 thẻ.
 
 * [Đối chiếu tại lần nhập](../08-import-review.md) bổ sung Nezumi-2711 là nguồn trung gian của LiquidGlassView.java, giữ nguyên ghi nhận QWEA0 và pandadog cùng giấy phép MIT.
