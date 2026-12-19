@@ -19,3 +19,7 @@
 2. **MANUAL_TEST_REQUIRED**. Trên máy thử chưa có hồ sơ VPN, đo ba lần mở nguội. Ghi trạng thái tiền cảnh sau 3, 7, 15 và 65 giây, số lần thoát hoặc ANR và nhãn trạng thái. Chủ máy thử tự quyết định việc chấp thuận điều khoản. Nếu đến được hộp thoại cấp quyền VPN, chọn từ chối. Kiểm tra nhãn ngắt kết nối khi quay lại và sau khi mở lại. Dừng nếu ứng dụng yêu cầu cài hồ sơ để tiếp tục. Không suy rộng sang trạng thái đã kết nối.
 3. Đo độ tương phản chữ và nền tại nhãn ngắt kết nối trong hai chủ đề, tiếng Việt và tiếng Anh, phông 100% và 200%. Mục tiêu thiết kế là ít nhất 4,5 trên 1, không cắt chữ, không đổi nội dung hoặc màu cảnh báo. Nếu bản gốc đáp ứng hoặc có cài đặt tương đương, dừng đề xuất.
 4. Chỉ xét sửa XML khi xác định được tài nguyên riêng cho đúng nhãn và mọi biến thể. Từ chối trường hợp thiếu, trùng, dùng chung với lỗi hoặc áp màu khi chạy. Khi có ứng viên, so bản gốc, đối chứng ký lại và bản vá theo cùng quy trình. Kiểm tra áp dụng lần hai không đổi thêm, chỉ XML dự kiến khác ngoài chữ ký, bỏ chọn khôi phục giao diện gốc. Kiểm thử bản vá và Morphe hiện **NOT_APPLICABLE**.
+
+## Rà soát bổ sung
+
+[#353](https://github.com/k4z3x0r/kazexor-patches/issues/353) ghi 6.38.12 (5722), trùng phiên bản và mã của bộ tại máy. Phần mô tả vẫn là mẫu, chưa có bình luận tại thời điểm kiểm tra. Chưa xác định yêu cầu thay đổi trạng thái kết nối. Không dùng thông tin phiên bản làm chứng cứ danh tính ký.

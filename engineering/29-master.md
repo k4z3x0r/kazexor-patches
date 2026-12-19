@@ -112,3 +112,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Đếm sự cố Locket sau 62045c17
 
 04 và 06 đã tái hiện [lỗi bỏ sót năm bản ghi khi khôi phục bộ chính thức](46-locket-exits.md). Đã sửa công cụ đo ở 297c264d. Không nâng trạng thái các lượt cũ. Xác thực trên bản vá vẫn FAIL và nghiệm thu thiết bị vẫn BLOCKED.
+
+## Đối chiếu chứng thư sau f1166f35
+
+[Kiểm tra lại 62 tệp](47-publisher-links.md) cho kết quả 14/18 bộ khớp đầy đủ danh tính ký. Còn thiếu căn cứ cho WARP, Maps, Photos và Netflix. 56 gói vẫn ngoài danh mục v2. 57 vấn đề đang mở khi rà lại, đã phân loại thêm #353.

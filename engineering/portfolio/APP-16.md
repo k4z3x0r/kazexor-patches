@@ -19,3 +19,7 @@
 1. Xác minh nguồn đầu vào, dùng máy thử riêng không root. Với từng phiên bản, đo ba lần mở nguội khi trực tuyến, mạng chậm và mất mạng. Ở chiều rộng 320 và 360 dp, phông 100% và 200%, tiếng Việt và tiếng Anh, xác nhận toàn bộ thông báo đọc được, nút không chồng chữ, tiêu điểm trợ năng tới được nút. Khi nối lại mạng, chạm một lần và kiểm tra không lặp thao tác hoặc tạo hai màn hình. Nếu không có nút hoặc bố cục gốc đã đáp ứng, dừng đề xuất.
 2. Chỉ viết phép sửa khi xác định một bố cục riêng cho đúng trạng thái, không dùng chung với các màn hình trên. Kiểm thử từ chối bố cục thiếu, trùng, sai quan hệ cha con và tài nguyên dùng chung. Áp dụng lần hai không đổi thêm. Đối chiếu ba bộ gốc, ký lại không vá và đã vá, kiểm tra lưới trực tuyến không đổi và bỏ chọn khôi phục bản gốc.
 3. Với #240, cần đúng phiên bản và tài khoản thử do chủ máy tự xác thực. Kiểm tra tiền cảnh và lý do thoát sau đăng nhập, khi mở lại và khi trở về từ nền. Không gỡ bản cá nhân hoặc suy ra tương thích bản sao từ thử nghiệm mã gói gốc. **MANUAL_TEST_REQUIRED** cho hành vi. Chưa chạy ứng dụng. Thử bản vá và Morphe **NOT_APPLICABLE** tại mốc khảo sát.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của www.facebook.com](https://www.facebook.com/.well-known/assetlinks.json) khớp 1/1 chứng thư quan sát trên 1 phần APK của `com.facebook.lite`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

@@ -20,3 +20,7 @@ Trong `aapt2 dump resources`, cả 17 mục layout và 5.064/5.082 mục id bị
 3. Đóng phải trở về danh sách đúng vị trí và giữ trạng thái chưa đọc tại máy nhận. Chọn mở phải vào đúng hội thoại mẫu một lần. So với hành vi gốc khi quay lại. Chỉ xét thay đổi XML nếu có tài nguyên riêng, từ chối mục thiếu, trùng hoặc dùng chung, kiểm tra áp dụng hai lần và hoàn tác. Không thu nội dung, ảnh màn hình, danh tính hoặc nhật ký hội thoại.
 
 **MANUAL_TEST_REQUIRED** cho hành vi. Chưa mở ứng dụng, xem tin nhắn hoặc thay đổi dữ liệu. Kiểm thử bản vá và Morphe **NOT_APPLICABLE** cho đợt khảo sát.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của www.messenger.com](https://www.messenger.com/.well-known/assetlinks.json) khớp 2/2 chứng thư quan sát trên 1 phần APK của `com.facebook.orca`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

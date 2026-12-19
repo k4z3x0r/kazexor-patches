@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "810820c0ee89950b9c1326bb2bf73f18064c81d23c9b653a202e7b39cb52aa66",
+      "sha256": "32463d21bd980d5598107a39fb73010542f3904433b2ed29fdd85153105e6ca6",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/locket-exits.json",
-      "sourceCommit": "297c264d5e667f83184fd54e67ca3656846bf8b0"
+      "review": "engineering/reviews/publisher-links.json",
+      "sourceCommit": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -976,9 +976,9 @@
         "scripts/test_gate.py",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "sourceCommit": "934ac027e41765ef4eae4d3f756c4dafe3d196b4",
-      "review": "engineering/reviews/portfolio-checks.json",
-      "sha256": "4d845fce2d3809f95273a185d64a6c7c40541df4bbb265479efe07635799329d"
+      "sourceCommit": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a",
+      "review": "engineering/reviews/publisher-links.json",
+      "sha256": "6f195a19dde42069ade738b7edac9bbd1b700652e7e5132d2d9c5d8480c474a7"
     }
   ],
   "patches": [
@@ -1041,7 +1041,7 @@
     "engineering/zalo-api35-four-arms.json": "c60fe6ba8759f736b48da241c17c83be0abfb0ffe3d4477d14b2eb714e67f1d3",
     "engineering/locket-api35-widget-retest.json": "152fef3191cf539d9c8f901182f80ff0141e2eb3898445c7407b58821ea8141b",
     "engineering/portfolio/inventory.json": "f0675a020f31cbe9048040e6ca4f99e898f0f6b360d785003711cb68a9ea6fc0",
-    "engineering/portfolio/local-inputs.json": "f904f03494ac4017132e81d6dc24307b3c445194cee23de06f5f8d11e8267960",
+    "engineering/portfolio/local-inputs.json": "5a41eb2f2a947e0285aeebd53bb4feb18e4b167d4ebd7249cedeb89835109f66",
     "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
     "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
     "package.json": "d0dc5a9ae191d85b69153c182297ad55e1607551f6cef7a57ad0143e021a92f2",
@@ -1080,6 +1080,8 @@
     "engineering/v2/history/car-notices.tsv": "4790b1a77668c392a96564ff3e1e47786d5e3d9453949eda46cb42486c8439ac",
     "engineering/locket-widget-xiaomi.json": "69ead3da15ee58968b52fca5dd270337c83600d53a1df4e3bc1aa4bd39f9d526",
     "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4",
-    "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3"
+    "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3",
+    "engineering/reviews/publisher-links.json": "409089d7e979c0718b81466a252b947ca972f2666a5fc03f160c6ef7aaa747d1",
+    "engineering/portfolio/publisher-links.json": "ca9efe7cdbc130094d7faad7b04858b6156aeb331232ec593d3dfb913568a043"
   }
 }

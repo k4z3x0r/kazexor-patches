@@ -21,3 +21,7 @@ Dùng `aapt2 dump resources` xác định mã tài nguyên từ bộ đang kiể
 **MANUAL_TEST_REQUIRED** sau khi xác minh nguồn. Trên máy thử riêng, dùng bản ghi được phép dài trên một giờ và một bản ngắn. Dừng ở sát mốc 59 phút 59 giây, qua một giờ và gần cuối. Kiểm tra khi kéo, thả và trở về từ thanh phát thu nhỏ. Ghi riêng nhãn đã phát, tổng thời lượng hoặc thời lượng còn lại theo đúng cách bản gốc hiển thị. Đo khoảng trống hai phía vạch, phần chữ vượt khung và độ khớp với vị trí phát. Không gửi bình luận, không lưu thông tin tài khoản hay âm thanh.
 
 Thử phông 100% và 200%, hai hướng chữ, dọc và ngang. Dừng nếu không tái hiện. Khi có lỗi, chỉ xét thay đổi cục bộ nếu nhận diện riêng được đúng cặp nhãn và vạch, từ chối khi thiếu hoặc trùng. So bản gốc, đối chứng ký lại và ứng viên. Yêu cầu đọc đủ ký số, không đè vạch, giữ nguyên cách làm tròn, vùng kéo, nhãn xem trước và thứ tự đọc trợ năng. Kiểm tra áp dụng lần hai không đổi và bỏ chọn khôi phục giao diện gốc. Chưa chạy ứng dụng hoặc dùng mã bản vá cũ. Kiểm thử bản vá và Morphe **NOT_APPLICABLE**.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của soundcloud.com](https://soundcloud.com/.well-known/assetlinks.json) khớp 1/1 chứng thư quan sát trên 2 phần APK của `com.soundcloud.android`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

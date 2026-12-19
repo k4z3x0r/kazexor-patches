@@ -21,3 +21,7 @@ Theo [hướng dẫn báo cáo của Tinder](https://www.help.tinder.com/hc/en-u
 3. Chỉ thiết kế bản vá khi xác nhận tài nguyên riêng cho đúng bảng. Kiểm thử âm phải từ chối cấu trúc thiếu, trùng, dùng chung với màn hình hủy ghép đôi hoặc danh sách tạo động chưa xác minh. So bản gốc, đối chứng ký lại và bản vá trên cùng ma trận. Kiểm tra áp dụng hai lần không làm tăng khoảng cách lần nữa và bỏ chọn phục hồi bố cục gốc.
 
 **MANUAL_TEST_REQUIRED** cho hành vi. Chưa chạy Tinder, truy cập hồ sơ, đăng nhập hay thay đổi dữ liệu. Kiểm thử bản vá và Morphe **NOT_APPLICABLE** ở mốc khảo sát.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của tinder.com](https://tinder.com/.well-known/assetlinks.json) khớp 1/1 chứng thư quan sát trên 4 phần APK của `com.tinder`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

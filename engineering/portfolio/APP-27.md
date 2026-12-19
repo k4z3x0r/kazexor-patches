@@ -17,3 +17,7 @@
 1. **MANUAL_TEST_REQUIRED**. Sau khi xác minh đủ đầu vào, dùng máy riêng không root, tài khoản thử được phép và hai ảnh tổng hợp có nhãn A và B. Lưu A sau khi thêm chú thích, mở lại để kiểm tra ảnh và chữ. Rời trình soạn B, xác nhận lưu và bỏ có cùng xuất hiện hay không. Chỉ thử bỏ B nếu chưa đăng và không ảnh hưởng A. Không chạm nút chia sẻ. Không mở nội dung cá nhân.
 2. Đo khung chạm, khoảng cách gần nhất, thứ tự tiêu điểm và trạng thái mặc định ở phông 100% và 200%, tiếng Việt và tiếng Anh. Dùng bàn phím mở rồi đóng, kiểm tra quay lại và hủy. Dừng đề xuất nếu hai thao tác không cùng xuất hiện, đã đủ tách biệt hoặc chưa tái hiện được lỗi.
 3. Chỉ xét sửa XML khi tách được chính xác bảng đích. Từ chối mẫu thiếu nút, trùng nút, bố cục dùng chung, biến thể chưa biết. Kiểm tra áp dụng hai lần cho kết quả như nhau và bỏ chọn khôi phục bản gốc. So bản gốc, đối chứng ký lại và bản vá trên cùng kịch bản. Không đổi sự kiện, mặc định, nội dung nháp A, màn quản lý bản nháp, quảng bá, Reels hay Stories. **NOT_APPLICABLE** cho thử bản vá ở mốc khảo sát này. Không chạy Instagram hoặc đọc dữ liệu người dùng.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của www.instagram.com](https://www.instagram.com/.well-known/assetlinks.json) khớp 2/2 chứng thư quan sát trên 2 phần APK của `com.instagram.android`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

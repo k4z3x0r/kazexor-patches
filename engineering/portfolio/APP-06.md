@@ -21,3 +21,7 @@
 3. So sánh bản gốc, đối chứng ký lại và ứng viên với cùng điều kiện hiển thị. Tất cả chữ gốc phải đọc được, kể cả mốc giờ và múi giờ nếu có. Không che giá, tiền tệ, thuế, liên kết, nút hoặc đổi thứ tự tiêu điểm. Nếu đề nghị phòng thay đổi giữa lượt thì loại phép so. Chỉ lưu cấu hình và kết quả quan sát đã lọc.
 
 Không chạy ứng dụng hoặc tạo bản vá trong đợt này. Kiểm thử Morphe cho APP-06 **NOT_APPLICABLE**.
+
+## Đối chiếu bổ sung ngày 19/12/2026 UTC
+
+**PASS** cho danh tính ký. [Khai báo của www.booking.com](https://www.booking.com/.well-known/assetlinks.json) khớp 1/1 chứng thư quan sát trên 3 phần APK của `com.booking`. Kết quả này cập nhật riêng phần xác minh nhà phát hành ở trên. [Phạm vi phép đo](../47-publisher-links.md) chưa xác nhận nguồn tải, quyền phân phối hay hành vi khi chạy. Giữ **BLOCKED** cho bản vá.

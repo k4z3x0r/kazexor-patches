@@ -148,3 +148,7 @@ Xem [nguồn công khai theo sản phẩm](public-sources.md) và trường publ
 ## Đối chiếu chứng thư và lần khởi động
 
 [Hồ sơ đo](verified-inputs.json) và [quy trình tái lập](../39-portfolio-inputs.md) phân biệt khóa ứng dụng theo phiên bản Android với chứng thư dấu nguồn. Đã so từng phần của 18 bộ. Cả 16 ứng dụng trong số này ngoài danh mục hiện hành đều có biên bản riêng. Các bộ còn lại chưa có APK đủ điều kiện. Ba lần mở ứng dụng gốc trên máy ảo không thay thế nghiệm thu tính năng.
+
+## Đối chiếu chứng thư sau f1166f35
+
+[Kiểm tra lại 62 tệp](../47-publisher-links.md) cho kết quả 14/18 bộ khớp đầy đủ danh tính ký. Còn thiếu căn cứ cho WARP, Maps, Photos và Netflix. 56 gói vẫn ngoài danh mục v2. 57 vấn đề đang mở khi rà lại, đã phân loại thêm #353.
