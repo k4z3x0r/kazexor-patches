@@ -1,0 +1,16 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2",
+  "rationale": "Thêm phép đo trên bản gộp không chọn bản vá. Kiểm tra APK đã cài, tách máy ảo, so hai lần kéo với bộ gốc và bản vá. Dùng lại thao tác của chính dự án và kiểm thử âm cho ba trường hợp sai.",
+  "files": {
+    "scripts/test_gate.py": "7a118cf1689c105b19b6682e667c81089698491e68b0acd3c6d8a849d4dcb2f2",
+    "scripts/provenance_attribution_gate.py": "f463948cd4ae19a56970854420f312fe51718b40277d1d29bc52d6356c7586ac",
+    "scripts/test_widget_launcher.py": "df71ce9aaa0d4dd28438f80139c047259f444d4b631cf79dec047f5ef76aedc8"
+  },
+  "commits": {
+    "scripts/test_gate.py": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2",
+    "scripts/provenance_attribution_gate.py": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2",
+    "scripts/test_widget_launcher.py": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2"
+  }
+}

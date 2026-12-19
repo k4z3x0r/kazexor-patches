@@ -690,7 +690,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "3ba8544a64527df965a63248a03be649eb8c2ee0b8f21b9cba87b1d5fbefa308",
+      "sha256": "f463948cd4ae19a56970854420f312fe51718b40277d1d29bc52d6356c7586ac",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -705,10 +705,11 @@
         "scripts/test_gate.py",
         "engineering/zalo-api34.json",
         "engineering/locket-login-entry.json",
-        "engineering/portfolio/verified-inputs.json"
+        "engineering/portfolio/verified-inputs.json",
+        "engineering/widget-control.json"
       ],
-      "review": "engineering/reviews/device-measurements.json",
-      "sourceCommit": "f24010c865fd80a15f058196b7656f0155a0d5b7"
+      "review": "engineering/reviews/widget-control.json",
+      "sourceCommit": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -792,7 +793,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "b4d03c685f334bd8f2ce3da7972b14b4b975deadaf7adb67e1f768f52ee6248c",
+      "sha256": "7a118cf1689c105b19b6682e667c81089698491e68b0acd3c6d8a849d4dcb2f2",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,10 +809,11 @@
         "scripts/test_gate.py",
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json",
-        "engineering/merge-comparison.json"
+        "engineering/merge-comparison.json",
+        "engineering/widget-control.json"
       ],
-      "review": "engineering/reviews/merge-comparison.json",
-      "sourceCommit": "607f33095f81de057365d0480bf98f8526cc440c"
+      "review": "engineering/reviews/widget-control.json",
+      "sourceCommit": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -834,7 +836,7 @@
     },
     {
       "path": "scripts/test_widget_launcher.py",
-      "sha256": "b02b393611aa2ec699958e31930f6177cf9624d76dd79826f0b48f1019a86803",
+      "sha256": "df71ce9aaa0d4dd28438f80139c047259f444d4b631cf79dec047f5ef76aedc8",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -849,10 +851,11 @@
       "verification": "PASS",
       "tests": [
         "engineering/widget-stock.json",
-        "engineering/widget-patched.json"
+        "engineering/widget-patched.json",
+        "engineering/widget-control.json"
       ],
-      "sourceCommit": "da413d236735f8645e0aba5d7d60b34b5f2f7158",
-      "review": "engineering/reviews/lab-origin.json"
+      "sourceCommit": "ce8ec08fb2031be8100fb4f2fcfadf4499ade2a2",
+      "review": "engineering/reviews/widget-control.json"
     },
     {
       "path": "scripts/test_zalo_exit.py",
@@ -1088,6 +1091,8 @@
     "engineering/reviews/signing-lineage.json": "2798bce1793255c6d8472c867f3eb60a9a0790fc1167f1ec1f12d7ba8f01ddb3",
     "engineering/reviews/device-measurements.json": "b7a56b7cb95e0286663346c1ba2a93c23e6f54052bc1a852cad58cc7f21a5358",
     "engineering/reviews/merge-comparison.json": "b77a2e206adb14d3be6cbba790dbb396a98cecffa7119d23fa83e437ed5596a7",
-    "engineering/merge-comparison.json": "f4828726a465ffd3fcac611a7de9e583679e29fd7161f2713c4565971099aeeb"
+    "engineering/merge-comparison.json": "f4828726a465ffd3fcac611a7de9e583679e29fd7161f2713c4565971099aeeb",
+    "engineering/reviews/widget-control.json": "b6cac8f6dfb7bef411b264a7b50b31c7f8f9438aba8e894b6d3c3af36aea51f7",
+    "engineering/widget-control.json": "70c29b027e047fafe6079705365c026b5d2aa65dc6d173b5ec8c58a974686aae"
   }
 }

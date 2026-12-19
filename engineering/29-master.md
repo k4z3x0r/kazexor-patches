@@ -132,3 +132,7 @@ Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu c
 ## So sánh trước và sau gộp APK
 
 [Đối chiếu bảy phần gốc](49-merge-comparison.md) xác nhận cả hai bảng chỉ mất cấu hình danh sách phần APK. Không phát hiện thay đổi giá trị kiểu sau đối chiếu mã. Chưa giải quyết lỗi xác thực Locket hoặc khởi động Zalo.
+
+## So sánh ba bản Locket
+
+[Đối chứng bổ sung](50-widget-control.md) trên bản gộp không bật bản vá giữ kích thước 452 × 588 px như bản gốc. Chỉ bản vá thu còn 205 × 273 px. Kết quả giới hạn ở Pixel Launcher trước đăng nhập.

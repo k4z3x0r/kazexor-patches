@@ -1,0 +1,26 @@
+{
+  "mode": "control",
+  "avd": "kx-widget-merged-35",
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "installed": [
+    "7376b97e1245a52099d10603b6e060d2d32fe79914b8c15a1050d769824c5803"
+  ],
+  "initial": [
+    452,
+    588
+  ],
+  "horizontal": [
+    452,
+    588
+  ],
+  "both": [
+    452,
+    588
+  ],
+  "tap": "com.locket.Locket/.MainActivity",
+  "restored": [
+    452,
+    588
+  ],
+  "status": "PASS"
+}
