@@ -561,7 +561,14 @@ def audit(root=ROOT, release=False, verbose=False):
             "Unreviewed executable content in MPP")
         check(archive.read("classes.dex").startswith(b"dex\n"), "Missing Android DEX")
         for name in ("LICENSE", "NOTICE"):
-            check(archive.read("META-INF/kazexor/" + name) == (root / name).read_bytes(), f"Missing {name}")
+            packaged_notice = archive.read("META-INF/kazexor/" + name)
+            source_notice = (root / name).read_bytes()
+            # Git may check text files out with CRLF on Windows even when the
+            # committed and packaged notice uses LF. Compare canonical text
+            # bytes so the release gate checks content rather than checkout
+            # newline conversion.
+            check(packaged_notice.replace(b"\r\n", b"\n") ==
+                  source_notice.replace(b"\r\n", b"\n"), f"Missing {name}")
     actual = digest(bundle.read_bytes())
     if actual != validation["bundle"] and verbose:
         with zipfile.ZipFile(bundle) as archive:

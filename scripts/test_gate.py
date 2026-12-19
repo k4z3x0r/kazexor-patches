@@ -64,6 +64,12 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Protected"):
             audit(self.root)
 
+    def test_packaged_notices_match_across_checkout_line_endings(self):
+        license_file = self.root / "LICENSE"
+        license_file.write_bytes(
+            license_file.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        audit(self.root)
+
     def test_replaced_terms_and_registry_together(self):
         file = self.root / "NOTICE"
         file.write_bytes(file.read_bytes() + b"\nAdditional project restriction\n")
