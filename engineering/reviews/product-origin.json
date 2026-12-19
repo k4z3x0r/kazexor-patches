@@ -1,0 +1,335 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · review_product · đối chiếu tự động và đọc từng tệp, tách khỏi nhóm triển khai",
+  "rationale": "Trong phạm vi nguồn dự án, năm tệp có chuỗi yêu cầu, đầu vào APK, mã, ca thử và quan sát tương ứng. Đã rà nội dung từng tệp, lịch sử thay đổi và đối chiếu với nguồn tham khảo lưu trữ. Kết luận chỉ áp dụng cho các mã băm đã liệt kê. Không xác nhận tác giả cá nhân, tính tách biệt tuyệt đối, quyền pháp lý, chất lượng khi chạy hay phê duyệt công bố.",
+  "files": {
+    "device/AndroidManifest.xml": "49e81493acbdd397a71b46854e4699e425e12c1aacc7ac7c527f27c476a18feb",
+    "device/ResourceProbe.java": "0f3ac68201bb660294ec4ce1209eecf900fe0e867bda7862fcce7b9c3a30f6f1",
+    "patches/src/main/kotlin/io/kazexor/Sharing.kt": "19ba0cdfec9cd753229885cff40b9183bc9e0329daa21ef7b66a7c45e1caeaa3",
+    "patches/src/main/kotlin/io/kazexor/Widget.kt": "490c7990fb282d1dd5cffa762150ccb8c35015195ca47b3c12ef68d818316143",
+    "patches/src/test/kotlin/io/kazexor/ResourceTest.kt": "f282eac051a422635bef6e5165259abf44e5e33081171d936773f499435d56b8"
+  },
+  "commits": {
+    "device/AndroidManifest.xml": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "device/ResourceProbe.java": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "patches/src/main/kotlin/io/kazexor/Sharing.kt": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "patches/src/main/kotlin/io/kazexor/Widget.kt": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "patches/src/test/kotlin/io/kazexor/ResourceTest.kt": "12c478eba398819098578961c4ab5aa1e0eca26e"
+  },
+  "unresolved": {},
+  "reviewedCommit": "dd4dd31af69ce1da205edd2491d8261d6b6e3c78",
+  "reviewDateUtc": "2026-12-19",
+  "attribution": "KazeXor contributors · AI-assisted",
+  "licenseAsRecorded": "GPL-3.0-only",
+  "requirements": {
+    "commit": "494297693543b18b0da69eca481e8f20ffd79575",
+    "path": "engineering/v2/01-requirements.md",
+    "blob": "be438a1a8e40b28dadf546bc8f578c69b161cbb3",
+    "relation": "Cha trực tiếp của commit thêm tệp. Nội dung giữ nguyên khi ghi ở v2/engineering/01-requirements.md. Có tiếp xúc với tài liệu và lịch sử dự án, xem engineering/00-preservation.md."
+  },
+  "caseRegression": {
+    "before": "ffad85586ab47c9be93f771f3ac989a306ddfd0d",
+    "after": "18eb7b95f0cfa9d53c028dc00c73a21d3c27426c",
+    "path": "v2/engineering/apk-comparison.json",
+    "renamedResources": [
+      42,
+      0
+    ],
+    "tableUnchanged": [
+      false,
+      true
+    ]
+  },
+  "observations": {
+    "method": "Android Build Tools 36.0.0. So SHA-256, apksigner verify --print-certs, aapt2 dump badging, xmltree cho hai XML và manifest Locket, resources cho cặp ID Zalo. Không cài đặt hay đọc dữ liệu cá nhân. Lần rà này kiểm tra trực tiếp hai base.apk. Lịch sử tải ban đầu chưa được chứng thực.",
+    "apps": {
+      "locket": {
+        "baseSHA256": "549a4bbf2661cc2e4948152925201a884372a253f6aae01dd5df761a6f2e7d84",
+        "signerSHA256": "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16",
+        "package": "com.locket.Locket",
+        "version": "2.6.0",
+        "versionCode": 684
+      },
+      "zalo": {
+        "baseSHA256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "signerSHA256": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+        "package": "com.zing.zalo",
+        "version": "26.12.02",
+        "versionCode": 261202901
+      }
+    }
+  },
+  "findings": {
+    "device/AndroidManifest.xml": {
+      "decision": "VERIFIED_ORIGINAL",
+      "firstPath": "v2/device/AndroidManifest.xml",
+      "initialBlob": "c62b71a9a49ae89c05292612f8ee9d354bc63ef2",
+      "reviewedBlob": "c62b71a9a49ae89c05292612f8ee9d354bc63ef2",
+      "historyOldestFirst": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "basis": "Tệp khai báo gói thử io.kazexor.probe với đích đo chính nó và hai truy vấn gói đúng phạm vi. Không khai báo quyền hoặc dịch vụ. Bộ thử ghép cặp này tương ứng với hai ứng dụng và mục tiêu đọc lại tài nguyên đã nêu từ trước. Các phần tử XML theo cú pháp Android.",
+      "references": [
+        "https://developer.android.com/guide/topics/manifest/queries-element",
+        "device/ResourceProbe.java",
+        "engineering/probe.txt"
+      ],
+      "significantLines": 6,
+      "sharedLineOccurrences": {}
+    },
+    "device/ResourceProbe.java": {
+      "decision": "VERIFIED_ORIGINAL",
+      "firstPath": "v2/device/ResourceProbe.java",
+      "initialBlob": "dc97ca9112c3c9ac3cd62ed6ee822355a67ed7a7",
+      "reviewedBlob": "dc97ca9112c3c9ac3cd62ed6ee822355a67ed7a7",
+      "historyOldestFirst": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "basis": "Đọc AppWidgetProviderInfo của đúng lớp Widget thấy trong manifest gốc, quy đổi ngưỡng 48 dp với sai số một pixel và kiểm tra lưới 2 × 2. Đếm đồng thời gốc shortcuts và share-target trong tài nguyên Zalo. Kết quả đi cùng commit đầu ghi 126 × 126 px ở mật độ 2,625 và một gốc không còn đích. Cặp phép đo và kỳ vọng cụ thể truy được về yêu cầu. Bốn dòng trùng là lệnh lấy Context, mật độ và hai lệnh kết thúc đo theo API chuẩn.",
+      "references": [
+        "https://developer.android.com/reference/android/app/Instrumentation",
+        "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+        "engineering/probe.txt"
+      ],
+      "significantLines": 26,
+      "sharedLineOccurrences": {
+        "Context context = getTargetContext();": 1,
+        "finish(Activity.RESULT_CANCELED, result);": 1,
+        "finish(Activity.RESULT_OK, result);": 2,
+        "float density = context.getResources().getDisplayMetrics().density;": 21
+      }
+    },
+    "patches/src/main/kotlin/io/kazexor/Sharing.kt": {
+      "decision": "VERIFIED_ORIGINAL",
+      "firstPath": "v2/patches/src/main/kotlin/io/kazexor/Sharing.kt",
+      "initialBlob": "a109f819f42772e9524f1dab538eb3f0a7174039",
+      "reviewedBlob": "66cc7154ab7b00bd49381f50eeb46a4a52c8b199",
+      "historyOldestFirst": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "18eb7b95f0cfa9d53c028dc00c73a21d3c27426c",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "basis": "Mẫu nhận diện đối chiếu đúng một share-target, lớp TempShareViaActivity, nhóm SHARE_TARGET và bốn MIME text/*, image/*, video/*, */* trong XML gốc. Kiểm tra ID ADD và add là hồi quy bổ sung sau khi bản trước đổi 42 tên. Đã đọc lại hai tên khác mã trong bảng tài nguyên gốc và so sự thay đổi của hàm với kiểm thử ở commit sửa. Chỉ thay khai báo XML. Khởi động Zalo đã ký thử vẫn FAIL.",
+      "references": [
+        "https://developer.android.com/develop/ui/compose/sharing/direct-share-targets",
+        "engineering/09-zalo-case.md",
+        "engineering/32-zalo-four-arms.md"
+      ],
+      "significantLines": 26,
+      "sharedLineOccurrences": {}
+    },
+    "patches/src/main/kotlin/io/kazexor/Widget.kt": {
+      "decision": "VERIFIED_ORIGINAL",
+      "firstPath": "v2/patches/src/main/kotlin/io/kazexor/Widget.kt",
+      "initialBlob": "085159173a78a83cd2cc2ee3e95c401ab5aedc91",
+      "reviewedBlob": "085159173a78a83cd2cc2ee3e95c401ab5aedc91",
+      "historyOldestFirst": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "basis": "Tài nguyên gốc có bốn giới hạn 110 dp, hai trục đổi cỡ, lưới 2 × 2 và chu kỳ cập nhật bằng 0. Thao tác chọn riêng hai thuộc tính minResize để hạ xuống 48 dp đúng mốc yêu cầu. Cùng blob từ commit đầu. Dòng trùng là định danh công khai com.locket.Locket lấy từ chính APK. Đã có phép đo kéo và phục hồi, còn thiếu nghiệm thu sau đăng nhập.",
+      "references": [
+        "https://developer.android.com/reference/android/appwidget/AppWidgetProviderInfo",
+        "engineering/02-widget-launcher.md",
+        "engineering/32-locket-acceptance.md"
+      ],
+      "significantLines": 17,
+      "sharedLineOccurrences": {
+        "packageName = \"com.locket.Locket\",": 1
+      }
+    },
+    "patches/src/test/kotlin/io/kazexor/ResourceTest.kt": {
+      "decision": "VERIFIED_ORIGINAL",
+      "firstPath": "v2/patches/src/test/kotlin/io/kazexor/ResourceTest.kt",
+      "initialBlob": "0cc40719b38d7269b6300767cf66c4d06e08f641",
+      "reviewedBlob": "35e613be760731fef8b41eec75e954a8f9846532",
+      "historyOldestFirst": [
+        "12c478eba398819098578961c4ab5aa1e0eca26e",
+        "18eb7b95f0cfa9d53c028dc00c73a21d3c27426c",
+        "0dcbfca1e28a4f35e3e58eca69f86d9bbb12a7a0"
+      ],
+      "basis": "Hai mẫu XML rút gọn chủ động đổi thứ tự category và data so với bản gốc, thêm shortcut giả keep, dùng cả 110dp và 110.0dip. Các phép thử âm đảo lớp, loại MIME, số đích, kích thước và kiểm tra lần áp dụng thứ hai khớp yêu cầu. Ca kiểm tra ID null, khác và trùng được thêm cùng biện pháp ADD/add. Giá trị và định danh XML dùng để nhận diện đầu vào, không coi chúng là sáng tạo của dự án.",
+      "references": [
+        "engineering/01-requirements.md",
+        "engineering/09-zalo-case.md",
+        "engineering/29-android-lab.md"
+      ],
+      "significantLines": 31,
+      "sharedLineOccurrences": {}
+    }
+  },
+  "comparison": {
+    "method": "Đọc tệp có đuôi .kt, .java, .xml, .kts trong 26 ZIP tham khảo đã lưu và hai cây git archive. Không thực thi nội dung. Trong từng tệp lấy tập dòng UTF-8 bỏ BOM và khoảng trắng hai đầu, dài từ 32 ký tự, loại tiền tố //, *, /*, import kèm dấu cách, package kèm dấu cách và @. Đếm số tệp chứa từng dòng trùng, kể cả khi tệp lặp giữa các phiên bản. Không phát hiện mọi biến đổi cú pháp hoặc nguồn ngoài tập so. SHA-256 của ZIP mô tả bản lưu cục bộ. Không suy ra quyền sử dụng từ sự có mặt hoặc vắng mặt của dòng trùng.",
+    "examinedFiles": 21379,
+    "snapshots": [
+      {
+        "repository": "Nezumi-2711/morphe-patches",
+        "commit": "8b5a37aa6c43b665c11714dd3f717542e7c5755a",
+        "examined": 414,
+        "zipSHA256": "c3bbc6171078c6623b5c94d54d1a2a0e4b5a1e23103974f3215e3c2fca8bc69a"
+      },
+      {
+        "repository": "Nezumi-2711/morphe-patches",
+        "commit": "10a2e2032c0407a5118af7db40b1a570fe12828f",
+        "examined": 202,
+        "zipSHA256": "c890c154c91f4e0165292ecdc078e5dc1311ce5166f4fed4af44daec21dc5884"
+      },
+      {
+        "repository": "Nezumi-2711/morphe-patches",
+        "commit": "b10f5c8b596df1b3f9a0cb5ff917c6bcaf79aff1",
+        "examined": 179,
+        "zipSHA256": "0b6d2b1bbed239a6f42ddcccaca19919fd83d76e6d9fc42b4864064a4cfa1a8d"
+      },
+      {
+        "repository": "QWEA0/Liquid-Glass-Android",
+        "commit": "09006632f03cd07eb5341a27b16175eee0fcd1ab",
+        "examined": 113,
+        "zipSHA256": "5f92712e33a1b24fe16c129302680b8251f01de7554bdbfdeae09e46e2af9453"
+      },
+      {
+        "repository": "Akash-Sriram/morphe-google-photos",
+        "commit": "6fe105e9e8990ca8a7db4d84d59e7c7437dab9f1",
+        "examined": 275,
+        "zipSHA256": "6b113fb40f06071b682233f4a2678ac7929c1868292798325d70574a8f378574"
+      },
+      {
+        "repository": "Allvoid/arsound",
+        "commit": "b0375f25d1560883da370650998c37755f29d5b9",
+        "examined": 1787,
+        "zipSHA256": "d5b635d27706510eb50f89a7120b0a5c9d6ec6792d54a2202d12e8a295d4f82d"
+      },
+      {
+        "repository": "MorpheApp/morphe-patches",
+        "commit": "38d767448dfaec76a5d4d8ef1a007f958bdcb8d9",
+        "examined": 3856,
+        "zipSHA256": "aaae15f35e7f27232c8a4c3599a8f0115b545b687e3ad641d61eff9a278b6228"
+      },
+      {
+        "repository": "MorpheApp/morphe-patches-template",
+        "commit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+        "examined": 11,
+        "zipSHA256": "224f0e7e4ffcb10024665d07f7b170fc715df6c7f9e02a420fe59a80447ed33f"
+      },
+      {
+        "repository": "RookieEnough/De-Vanced",
+        "commit": "2ed98b3ee43265ce12a31e4d25b1c888e6dba956",
+        "examined": 289,
+        "zipSHA256": "92864d6dcda744a99ef8e5f92b2ad43246eef307b44956c934dc2f57e8f05415"
+      },
+      {
+        "repository": "ShindouAris/morphe-patches",
+        "commit": "5ab61386b33a44549366c943c4bc80b4acdaf5f7",
+        "examined": 331,
+        "zipSHA256": "551d651fe45716217cf8b404772f722c6d1a5cd2b47df7282d00d5b829a29a94"
+      },
+      {
+        "repository": "SysAdminDoc/HushFacebook",
+        "commit": "934d6ae85e58fa363b7bd49b17fc48259e321556",
+        "examined": 2367,
+        "zipSHA256": "2b282d9855d222613b3e035eaec5d04b4220ea0e2c8c949b882744a2ed2b69a5"
+      },
+      {
+        "repository": "SysAdminDoc/HushMessenger",
+        "commit": "d1f7fe851dbaabfdfe3e08d916f8d83f2dd60d4e",
+        "examined": 744,
+        "zipSHA256": "1600f4676ab7856908f40e4768585112a744a71af595dfab562d140207ca4f66"
+      },
+      {
+        "repository": "andrewliang25/morphe-patches",
+        "commit": "7b7115fceca9246668cfd6309e17a36e1fa0dd15",
+        "examined": 108,
+        "zipSHA256": "4227a0d09740346d2b8eff30be6f1587501d8aff2f56fbddc1dc1068f6ea0dd5"
+      },
+      {
+        "repository": "bearinmindcat/morphe-patches",
+        "commit": "fe4a6a149b0f111d32079b4ab32953995b4efbb5",
+        "examined": 5898,
+        "zipSHA256": "e843ab57ee01d54965bfcd90ee4c1b70d5765b9c41d296abe717223016e7c7c2"
+      },
+      {
+        "repository": "hmy0901/GPhotos-MediaScanner",
+        "commit": "c9f55703968215392cdecc3d7f0db23ab73c8c8c",
+        "examined": 31,
+        "zipSHA256": "bb629e86cecce8877358736728b89ae70adb49ea17e2abc66650244b69cd6208"
+      },
+      {
+        "repository": "lokesh-sparrow/loki-patches",
+        "commit": "9a75565a2977549d8b18c7292dbbc8016b58999e",
+        "examined": 219,
+        "zipSHA256": "424db2a4da7488af05cf08b2d3e79b24c9876aaa604e72592bed0f5f5eba19c6"
+      },
+      {
+        "repository": "longthree1/morphe-patches",
+        "commit": "e9eb959c1a233a0a07f7198166aad5cacf02ae90",
+        "examined": 30,
+        "zipSHA256": "4fedd92db6a0797e7cb562a812ccc438b74e2edf8f6328f740fdacd8a467eb6f"
+      },
+      {
+        "repository": "mnhqngl/quang-patches",
+        "commit": "596c0b30ec08223b4d445ecedfc8e18e080c95a2",
+        "examined": 11,
+        "zipSHA256": "e5b278298f16dd26aceeb7c4581e2eb82f383e7ddbee02e6a970a4cdcbc4f614"
+      },
+      {
+        "repository": "pablobaro/pablobaro-morphe-patches",
+        "commit": "7c67ff8d15a1d41ad040026aed96149115690721",
+        "examined": 44,
+        "zipSHA256": "3403b3b3039a46038edfad27e7b140735154297bb1d279f9586ec10dd817793e"
+      },
+      {
+        "repository": "rushiforai/morphe-patches",
+        "commit": "1aa52934593635cde03763d0c11b97d8eeae4751",
+        "examined": 554,
+        "zipSHA256": "90d88f492a5c56a8b0e92365ee7363ebca03aea5d2cb07b59764d030d66c73d5"
+      },
+      {
+        "repository": "semicoloncolonel/mobile-morphe-patches",
+        "commit": "518bd7ff5904049cdbdfa7b1b8a26a24f313057c",
+        "examined": 821,
+        "zipSHA256": "834c3969bcee37c8f3c9bb929b700c5f58d759cf49edf9741940a0514266a84e"
+      },
+      {
+        "repository": "sircoderin/morphe-patches",
+        "commit": "4e35f79c227dcd589f64de4fe5eb2a6d00a92f5a",
+        "examined": 24,
+        "zipSHA256": "41a42e200332bc5203acb05822b1bd676a565f28152b3f9bbfc8445ac15049df"
+      },
+      {
+        "repository": "spicetify/morphe-patches",
+        "commit": "a4741a4f71a01f35c1b99d6a29db5ed12269d05e",
+        "examined": 264,
+        "zipSHA256": "4a87e5527d37e50ebdd445a6f08af59c0f830f149e6f2544464a631ef0cd0d24"
+      },
+      {
+        "repository": "RyuuseiAkira/locket-patches",
+        "commit": "e06358319609defb765e98fba2b85e7d6976c00c",
+        "examined": 253,
+        "zipSHA256": "06a9cbda678a0c627b9247744a361591b6255ed393d14d52bf093f250096c2c2"
+      },
+      {
+        "repository": "toidicakhia/morphe-app-patches",
+        "commit": "d7bef8e20202db7e930a3a9f2de481f7b140a549",
+        "examined": 396,
+        "zipSHA256": "d1a14ef10c69360832d2f23e7df6966f2dd257ba77e945123ba9b000286380f2"
+      },
+      {
+        "repository": "zeldrisho/morphe-patches",
+        "commit": "7503e6fe0ae1147cbefa50466392f2f57f3c4a87",
+        "examined": 89,
+        "zipSHA256": "5378023308bf4a53aad86cea08d6e9927f54bfbe3de65b942fceeb2a623915ff"
+      },
+      {
+        "repository": "k4z3x0r/kazexor-patches",
+        "commit": "d822105c78cc3ae77fc285e6b88d436bd380d0f0",
+        "examined": 637
+      },
+      {
+        "repository": "k4z3x0r/kazexor-patches",
+        "commit": "a476c2e29164f793bc5274e04d3301a434c716ee",
+        "examined": 1432
+      }
+    ]
+  }
+}
