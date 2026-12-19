@@ -19,6 +19,14 @@ def require(condition, reason):
         raise RuntimeError(reason)
 
 
+def sample_times():
+    """Đo từ lúc lệnh mở trả về, tính cả thời gian chạy ADB giữa hai mẫu."""
+    start = time.monotonic()
+    for target in WAITS:
+        time.sleep(max(0, target - (time.monotonic() - start)))
+        yield target, round((time.monotonic() - start) * 1000)
+
+
 def read(path):
     return json.loads((ROOT / path).read_bytes())
 
@@ -88,12 +96,12 @@ def collect(adb, serial, variants, expected):
         launch = shell("am", "start", "-W", *intent[:-2], "-n", component)
         require("Status: ok" in launch, "Không gửi được lệnh mở")
         samples = []
-        for seconds in WAITS:
-            time.sleep(seconds)
+        for seconds, elapsed in sample_times():
             state = shell("dumpsys", "activity", "activities")
             foreground = any("topResumedActivity=" in row and PACKAGE + "/" in row for row in state.splitlines())
             running = bool(shell("pidof " + PACKAGE + " || true"))
-            samples.append(dict(running=running, foreground=foreground))
+            samples.append(dict(waitAfterStartSeconds=seconds, elapsedMs=elapsed,
+                                running=running, foreground=foreground))
         raw = shell("dumpsys", "activity", "exit-info", PACKAGE)
         require("PROCESS EXIT INFO" in raw, "Thiếu hồ sơ thoát")
         exits = []

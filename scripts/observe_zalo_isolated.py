@@ -13,25 +13,8 @@ import observe_zalo as base
 def filtered_crash_diagnostics(logs, pids):
     categories = {}
     exception_types = set()
-    relevant_lines = []
-    fatal_blocks = []
-    active_fatal = []
-    for line in logs.splitlines():
-        if "FATAL EXCEPTION" in line:
-            if active_fatal:
-                fatal_blocks.append(active_fatal)
-            active_fatal = [line]
-        elif active_fatal:
-            active_fatal.append(line)
-    if active_fatal:
-        fatal_blocks.append(active_fatal)
-    for block in fatal_blocks:
-        if any(re.search(r"\bProcess:\s*com\.zing\.zalo(?::|,|\s)", line) or
-               re.search(r"\(\s*(\d+)\)\s*:", line) and
-               int(re.search(r"\(\s*(\d+)\)\s*:", line)[1]) in pids for line in block):
-            relevant_lines.extend(block)
-            categories["fatal_exception"] = categories.get("fatal_exception", 0) + 1
     patterns = {
+        "fatal_exception": r"FATAL EXCEPTION",
         "security_exception": r"SecurityException",
         "signature_or_certificate": r"(?i)(signature|certificate|signing identity)",
         "integrity_or_tamper": r"(?i)(integrity|tamper|repackag|modified package)",
@@ -45,16 +28,15 @@ def filtered_crash_diagnostics(logs, pids):
         "process_exited": r"(?i)\bProcess\b.{0,80}\bexited\b",
         "force_stopping": r"(?i)\bforce stopping\b",
     }
+    # Chỉ nhận PID ở đầu bản ghi logcat brief. Nội dung thông báo có thể chứa PID giả.
     for line in logs.splitlines():
-        pid_match = re.search(r"\(\s*(\d+)\)\s*:", line)
-        if "com.zing.zalo" in line or (pid_match and int(pid_match[1]) in pids):
-            relevant_lines.append(line)
-    relevant_lines = list(dict.fromkeys(relevant_lines))
-    for line in relevant_lines:
+        match = re.match(r"^[VDIWEFA]/[^\r\n]*?\(\s*(\d+)\s*\):\s*(.*)$", line)
+        if not match or int(match[1]) not in pids:
+            continue
+        line = match[2]
         for key, pattern in patterns.items():
             if re.search(pattern, line):
                 categories[key] = categories.get(key, 0) + 1
-    for line in relevant_lines:
         match = re.search(r"\b([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:Exception|Error))(?::|$)", line)
         if match:
             exception_types.add(match[1])
@@ -100,6 +82,7 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
     def shell(*args):
         return command("shell", *args)
 
+    require(re.fullmatch(r"emulator-\d+", serial) and name == f"kazexor-zalo-api34-{variant}", "Sai đích thử")
     require(command("emu", "avd", "name").splitlines()[0] == name, "Sai AVD")
     require(shell("getprop", "ro.build.version.sdk") == "34" and
             shell("getprop", "ro.debuggable") == "0" and shell("id", "-u") == "2000" and
@@ -131,15 +114,15 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
     require("Status: ok" in start, "Không khởi động được activity")
     samples = []
     pids = set()
-    for seconds in base.WAITS:
-        time.sleep(seconds)
+    for seconds, elapsed in base.sample_times():
         state = shell("dumpsys", "activity", "activities")
         foreground = any("topResumedActivity=" in row and base.PACKAGE + "/" in row
                          for row in state.splitlines())
         running_pids = shell("pidof " + base.PACKAGE + " || true")
         running = bool(running_pids)
         pids.update(int(pid) for pid in running_pids.split() if pid.isdigit())
-        samples.append(dict(waitAfterStartSeconds=seconds, running=running, foreground=foreground))
+        samples.append(dict(waitAfterStartSeconds=seconds, elapsedMs=elapsed,
+                            running=running, foreground=foreground))
         print(variant, samples[-1], flush=True)
 
     after = shell("dumpsys", "activity", "exit-info", base.PACKAGE)
@@ -159,6 +142,7 @@ def capture(adb, serial, variant, files, expected, name, output, settle_seconds)
                   status="PASS" if all(s["running"] and s["foreground"] for s in samples) and not exits else "FAIL")
     with output.open("x", encoding="utf8", newline="\n") as stream:
         stream.write(json.dumps(result, indent=2) + "\n")
+    require(command("emu", "avd", "name").splitlines()[0] == name, "AVD đã đổi")
     installed_now = sorted(
         shell("sha256sum", re.fullmatch(r"package:(/data/app/[A-Za-z0-9_./=~-]+\.apk)", line)[1]).split()[0]
         for line in shell("pm", "path", base.PACKAGE).splitlines())
