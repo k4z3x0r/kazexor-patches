@@ -33,7 +33,7 @@ Mốc kiểm tra `87826ed54221b2aaeab5b7e88460748cc01d99fb` trên `rebuild/v2`. 
 | APP-09 Brave Nightly | Highlight find toolbar focus | Thêm viền tiêu điểm bàn phím cho cặp nút tìm trước và sau trên trang. | Không thay trạng thái vô hiệu. Dùng Tab và Shift+Tab tìm hai kết quả trên trang cục bộ. |
 | APP-10 InShot | Keep export dimensions visible | Cho chiều rộng và chiều cao trong bộ chọn đầu ra đủ chỗ cạnh tỷ lệ khung hình. | Giữ nguyên giá trị và mã tùy chọn. Xuất đoạn thử và so kích thước với mục đã chọn. |
 | APP-11 Chess.com | Enlarge move history text | Dùng đơn vị co giãn theo phông cho ký hiệu nước đi trong lịch sử ván đã kết thúc. | Không sửa bàn cờ hoặc đồng hồ. Phát lại ván mẫu đến cuối và quay về nước đầu. |
-| APP-12 1.1.1.1 WARP | Clarify connection status | Tăng độ tương phản dòng trạng thái kết nối, giữ nguyên nhãn và màu lỗi riêng. | Không đổi khai báo VPN. Thử khởi động nguội và từ chối quyền VPN, hiển thị đúng trạng thái ngắt (#349, #282). |
+| APP-12 1.1.1.1 WARP | Clarify connection status | Tăng độ tương phản dòng trạng thái kết nối, giữ nguyên nhãn và màu lỗi riêng. | Không đổi khai báo VPN. Thử khởi động nguội và từ chối quyền VPN, hiển thị đúng trạng thái ngắt (xem phân loại #349 và #282 trong [hồ sơ WARP](APP-12.md)). |
 | APP-13 Discord | Separate mute and disconnect | Tăng khoảng cách nút tắt mic và ngắt cuộc gọi trong thanh thoại thu gọn. | Không đổi bộ xử lý nút. Tắt mic ở phòng thử vẫn ở trong cuộc gọi, rồi thoát có chủ đích. |
 | APP-14 Duolingo | Make lesson prompts fit | Cho hướng dẫn bài tập nhiều dòng cuộn trong vùng riêng, không đẩy nút tiếp tục ra ngoài. | Mẫu câu dài giữ vùng trả lời. Mở nguội, vào lộ trình hơn 60 giây và hoàn tất một bài (#296). |
 | APP-15 Facebook | Keep search results selectable | Tách vùng nhấn tên kết quả khỏi nút phụ liền kề bằng khoảng đệm hàng. | Bảo toàn hành động của cả hai vùng. Tìm và mở hồ sơ thử rồi quay lại mà không gửi lời mời (#322). |
@@ -136,3 +136,10 @@ Xem [nguồn công khai theo sản phẩm](public-sources.md) và trường publ
 - [Duolingo](APP-14.md) dùng chung bố cục cho nhiều loại bài, chưa chứng minh lỗi cắt hướng dẫn.
 - [Reddit](APP-40.md) có mảng màu trong chủ đề nhưng chưa tách được tham chiếu cho vạch bình luận.
 - [Spotify](APP-43.md) không có thuộc tính màu riêng đã xác minh trong nút của trình phát thu nhỏ. Dừng phương án sửa màu toàn cục.
+
+
+## Đối chiếu yêu cầu trên ba bộ chưa xác minh nhà phát hành
+
+- [Booking.com](APP-06.md) cần tái hiện lỗi cắt điều kiện hủy của từng phương án trước khi đặt. Không can thiệp giá, thời hạn hoặc giao dịch.
+- [WARP](APP-12.md) chưa có mô tả triệu chứng ở #349. Nội dung #282 nói về Locket dù có nhãn WARP. Không dùng hai báo cáo làm bằng chứng lỗi tương phản.
+- [Waze](APP-48.md) đã có danh sách tuyến và phí ước tính. Chỉ xét lỗi trình bày nếu tái hiện được khi đứng yên, trước khi bắt đầu dẫn đường.

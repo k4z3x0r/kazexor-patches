@@ -60,3 +60,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Mẫu khởi động Android 15
 
 Đã đối chiếu 11 phần của ba bộ gốc, mã gói, phiên bản và dấu vân tay với hồ sơ đầu vào. [Duolingo](portfolio/APP-14-stock-api35.json), [Reddit](portfolio/APP-40-stock-api35.json) và [Spotify](portfolio/APP-43-stock-api35.json) đều giữ tiền cảnh ở bốn mốc đến giây 65 khi mở bằng thành phần đã xác định. Reddit có lần gọi theo tên gói trả mã 1 trước đó. Không chuyển kết quả mở ứng dụng thành nghiệm thu tính năng. [Locket](32-locket-acceptance.md) đã mở lại với camera mô phỏng. Còn chờ chủ tài khoản tự đăng nhập và thử tương tác.
+
+## Thử nghiệm sau 8197792f
+
+[Thử cài song song Locket Lab](36-locket-lab.md) xác nhận khởi động trên máy ảo và điện thoại đã root. Không gỡ hoặc thay thế ứng dụng chính. Biến thể này có mã gói riêng nên không thay thế kết quả nghiệm thu v2. Nhóm 08 đã thực hiện thêm nhiệm vụ APP-06, APP-12 và APP-48 trên ba nhánh và thư mục riêng trong sổ. Xem [giới hạn của từng đề xuất](portfolio/README.md). Cả ba vẫn bị cách ly.
