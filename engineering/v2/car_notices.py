@@ -91,14 +91,60 @@ def generate(folder):
     return text.getvalue()
 
 
+def verify_committed():
+    """Kiểm tra sổ đã commit bằng chỉ mục Git và asset đã ghim.
+
+    Việc đọc toàn bộ 373 gói phát hành quá nặng cho mỗi job CI. Sổ được sinh
+    trong phiên kiểm toán có dữ liệu gói đầy đủ, còn CI kiểm tra lại mọi khóa,
+    băm asset, commit lịch sử và băm tệp nguồn từ Git.
+    """
+    tags = rows("tags.jsonl")
+    assets = {item["tag"]: item for item in rows("assets.jsonl")}
+    source = source_index(tags)
+    expected = {item["tag"] for item in tags if item["release"]}
+    require(len(tags) == 378 and set(assets) == expected and len(assets) == 373,
+            "Sai phạm vi AndroidX")
+    with REPORT.open(encoding="utf8", newline="") as stream:
+        records = list(csv.DictReader(stream, delimiter="\t"))
+    require(len(records) == 378 and {row["tag"] for row in records} == {item["tag"] for item in tags},
+            "Sai số dòng AndroidX")
+    by_tag = {row["tag"]: row for row in records}
+    for item in tags:
+        tag = item["tag"]
+        row = by_tag[tag]
+        require(row["commit"] == item["commit"], "Sai commit " + tag)
+        original = source[tag]
+        source_hash = digest(original) if original else "-"
+        require(row["sourceNoticeSha256"] == source_hash, "Sai băm nguồn " + tag)
+        asset = assets.get(tag)
+        if asset is None:
+            require(row["mppSha256"] == row["mppNoticeSha256"] == "-" and row["result"] == "TAG_ONLY",
+                    "Sai dòng không phát hành " + tag)
+            continue
+        require(row["mppSha256"] == asset["sha256"], "Sai băm gói " + tag)
+        has_notice = NOTICE in asset["notices"]
+        if has_notice:
+            require(original is not None and row["mppNoticeSha256"] == source_hash and row["result"] == "MATCH",
+                    "Sai thông báo gói " + tag)
+        else:
+            require(row["mppNoticeSha256"] == "-" and row["result"] == "PATH_ABSENT",
+                    "Sai trạng thái thiếu thông báo " + tag)
+    return digest(REPORT.read_bytes())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("cache", type=Path)
+    parser.add_argument("cache", type=Path, nargs="?")
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--verify-committed", action="store_true")
     args = parser.parse_args()
-    report = generate(args.cache)
-    if args.write:
-        with REPORT.open("x", encoding="utf8", newline="\n") as out:
-            out.write(report)
-    require(REPORT.read_text(encoding="utf8") == report, "Sai sổ AndroidX")
-    print("PASS", digest(report.encode()))
+    if args.verify_committed:
+        print("PASS", verify_committed())
+    else:
+        require(args.cache is not None, "Thiếu thư mục cache")
+        report = generate(args.cache)
+        if args.write:
+            with REPORT.open("x", encoding="utf8", newline="\n") as out:
+                out.write(report)
+        require(REPORT.read_text(encoding="utf8") == report, "Sai sổ AndroidX")
+        print("PASS", digest(report.encode()))

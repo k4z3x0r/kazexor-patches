@@ -47,6 +47,7 @@ jobs:
           python engineering/v2/notice_review.py
           python engineering/v2/mit_history.py
           python engineering/v2/compare_sources.py
+          python engineering/v2/car_notices.py --verify-committed
       - name: Recheck historical imports against pinned upstream source
         run: |
           set -euo pipefail
