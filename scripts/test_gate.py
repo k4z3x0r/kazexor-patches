@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from test_zalo_exit import ZaloExitTest
-from verify_portfolio_apks import parse_signers, REPORT
+from verify_portfolio_apks import extract_statement, parse_signers, REPORT, RELATION, PUBLISHERS
 from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
 from measure_locket import crash_count, exit_snapshot, network_totals
@@ -45,6 +45,26 @@ class LocketExitTest(unittest.TestCase):
                 exit_snapshot(self.header + self.record.replace(part, "invalid"))
         with self.assertRaises(RuntimeError):
             exit_snapshot(self.record)
+
+
+class PublisherLinkTest(unittest.TestCase):
+    def test_exact_package_relation_and_namespace(self):
+        cert = ":".join(["AB"] * 32)
+        target = dict(namespace="android_app", package_name="example.app", sha256_cert_fingerprints=[cert])
+        valid = dict(target=target, relation=[RELATION])
+        noise = [dict(valid, target=dict(target, package_name="example.app.beta")),
+                 dict(valid, target=dict(target, namespace="web")),
+                 dict(valid, relation=[RELATION + "_other"]), dict(valid, relation=RELATION)]
+        with self.assertRaisesRegex(ValueError, "Missing publisher"):
+            extract_statement(json.dumps(noise).encode(), "example.app")
+        result = extract_statement(json.dumps(noise + [valid, valid]).encode(), "example.app")
+        self.assertEqual(result["declared"], ["ab" * 32])
+
+    def test_invalid_fingerprints_do_not_count(self):
+        for values in ([], ["ab" * 32], ["00:01"], ["GG:" * 31 + "AA"], [False]):
+            target = dict(namespace="android_app", package_name="example.app", sha256_cert_fingerprints=values)
+            with self.subTest(values=values), self.assertRaisesRegex(ValueError, "Invalid publisher"):
+                extract_statement(json.dumps([dict(target=target, relation=[RELATION])]).encode(), "example.app")
 
 
 class GateTest(unittest.TestCase):
@@ -143,6 +163,25 @@ class GateTest(unittest.TestCase):
         for text in (stamp, signer + "\n" + signer, signer + "\nSigner #2 certificate SHA-256 digest: bad"):
             with self.assertRaisesRegex(ValueError, "Unrecognized APK signers"):
                 parse_signers(text)
+
+    def test_cannot_promote_unlisted_second_certificate(self):
+        def promote(rows):
+            item = next(r for r in rows if r["task"] == "APP-18")
+            item["publisherEvidence"]["matchingDigests"] = item["verifiedSignerDigests"]
+            item["publisherBaseline"] = "PASS"
+        self.update_evidence("engineering/portfolio/local-inputs.json", promote)
+        with self.assertRaisesRegex(ValueError, "Publisher source mismatch"):
+            audit(self.root)
+
+    def test_shared_domain_cannot_use_two_different_responses(self):
+        self.update_evidence(PUBLISHERS, lambda rows: rows["APP-16"].update(responseSha256="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Publisher statement mismatch"):
+            audit(self.root)
+
+    def test_publisher_statement_cannot_be_reassigned(self):
+        self.update_evidence(PUBLISHERS, lambda rows: rows["APP-15"].update(package="com.facebook.lite"))
+        with self.assertRaisesRegex(ValueError, "Publisher statement mismatch"):
+            audit(self.root)
 
     def test_portfolio_cannot_promote_partial_publisher_match(self):
         path = "engineering/portfolio/local-inputs.json"

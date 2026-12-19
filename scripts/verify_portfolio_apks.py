@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PORTFOLIO = "engineering/portfolio/"
 REPORT = PORTFOLIO + "verified-inputs.json"
 LAUNCHES = {"APP-14": ".app.LoginActivity", "APP-40": "launcher.default", "APP-43": ".MainActivity"}
-FILES = {REPORT, *(PORTFOLIO + task + "-stock-api35.json" for task in LAUNCHES)}
 FOLDERS = {
     "APP-06": "booking", "APP-12": "warp1111", "APP-14": "duolingo", "APP-15": "facebook",
     "APP-16": "fblite", "APP-17": "messenger", "APP-18": "maps", "APP-19": "photos",
@@ -18,7 +17,13 @@ FOLDERS = {
     "APP-40": "reddit", "APP-42": "soundcloud", "APP-43": "spotify", "APP-44": "tinder",
     "APP-48": "waze", "APP-53": "zalo",
 }
+PUBLISHERS = PORTFOLIO + "publisher-links.json"
+FILES = {REPORT, PUBLISHERS, *(PORTFOLIO + task + "-stock-api35.json" for task in LAUNCHES)}
+RELATION = "delegate_permission/common.handle_all_urls"
 SOURCES = {
+    "APP-06": "www.booking.com", "APP-15": "www.facebook.com", "APP-16": "www.facebook.com",
+    "APP-17": "www.messenger.com", "APP-28": "www.threads.com", "APP-42": "soundcloud.com",
+    "APP-44": "tinder.com", "APP-48": "www.waze.com",
     "APP-14": "www.duolingo.com", "APP-18": "maps.google.com", "APP-19": "photos.google.com",
     "APP-27": "www.instagram.com", "APP-34": "www.netflix.com",
     "APP-40": "www.reddit.com", "APP-43": "open.spotify.com",
@@ -111,8 +116,32 @@ def verify_launch(root, row):
                 "Duolingo welcome screen cannot establish lesson acceptance")
 
 
-def verify(root):
+def extract_statement(raw, package):
+    """Chỉ giữ dấu vân tay từ đúng khai báo ứng dụng, quan hệ và mã gói."""
+    statements = json.loads(raw)
+    require(isinstance(statements, list), "Invalid publisher response")
+    matches = set()
+    for item in statements:
+        target = item.get("target", {})
+        relations = item.get("relation", [])
+        if not (isinstance(relations, list) and RELATION in relations and
+                target.get("namespace") == "android_app" and target.get("package_name") == package):
+            continue
+        values = target.get("sha256_cert_fingerprints")
+        require(isinstance(values, list) and values and all(
+            isinstance(value, str) and re.fullmatch(r"(?:[a-fA-F0-9]{2}:){31}[a-fA-F0-9]{2}", value)
+            for value in values), "Invalid publisher fingerprints")
+        matches.update(value.lower().replace(":", "") for value in values)
+    require(matches, "Missing publisher statement")
+    return {"package": package, "relation": RELATION, "declared": sorted(matches),
+            "responseSha256": hashlib.sha256(raw).hexdigest()}
+
+
+def verify(root, responses=None):
     rows = read(root, PORTFOLIO + "local-inputs.json")
+    evidence_by_task = read(root, PUBLISHERS)
+    require(set(evidence_by_task) == set(SOURCES), "Publisher coverage mismatch")
+    responses_by_host = {}
     report = read(root, REPORT)
     tasks = {item["task"]: item["package"] for item in read(root, PORTFOLIO + "inventory.json")}
     baseline = {s["name"]: s for s in read(root, "docs/compatibility/stock.json").values()}
@@ -139,11 +168,27 @@ def verify(root):
                     f"Split identity mismatch: {task} {name}")
         evidence = row.get("publisherEvidence")
         if task in SOURCES:
-            require(evidence and evidence["url"] == "https://" + SOURCES[task] + "/.well-known/assetlinks.json"
-                    and evidence["relation"] == "delegate_permission/common.handle_all_urls" and
-                    evidence["matchingDigests"] and set(evidence["matchingDigests"]) <= set(digests),
+            host = SOURCES[task]
+            statement = evidence_by_task[task]
+            declared = statement["declared"]
+            sha = statement["responseSha256"]
+            require(isinstance(statement.get("checkedUtc"), str) and
+                    re.fullmatch(r"\d{4}-\d{2}-\d{2}", statement["checkedUtc"]), "Missing publisher date")
+            require(statement["package"] == row["package"] and statement["relation"] == RELATION and
+                    statement["host"] == host and re.fullmatch("[a-f0-9]{64}", sha) and
+                    responses_by_host.setdefault(host, sha) == sha and
+                    declared == sorted(set(declared)) and all(re.fullmatch("[a-f0-9]{64}", d) for d in declared),
+                    f"Publisher statement mismatch: {task}")
+            if responses is not None:
+                raw = (responses / (host + ".json")).read_bytes()
+                require(dict(extract_statement(raw, row["package"]), host=host,
+                             checkedUtc=statement["checkedUtc"]) == statement,
+                        f"Publisher snapshot mismatch: {task}")
+            matched = [d for d in digests if d in declared]
+            require(matched and evidence == dict(url="https://" + host + "/.well-known/assetlinks.json",
+                    relation=RELATION, checkedUtc=statement["checkedUtc"], matchingDigests=matched),
                     f"Publisher source mismatch: {task}")
-            verified = sorted(evidence["matchingDigests"]) == sorted(digests)
+            verified = matched == digests
         else:
             require(evidence is None, f"Unexpected publisher evidence: {task}")
             stock = baseline.get(row["package"])
@@ -161,8 +206,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk_directory", type=Path)
     parser.add_argument("build_tools", type=Path)
+    parser.add_argument("--responses", type=Path, help="Thư mục chứa phản hồi HTTPS theo tên miền.json")
     args = parser.parse_args()
-    verify(ROOT)
+    verify(ROOT, args.responses)
     rows = read(ROOT, PORTFOLIO + "local-inputs.json")
     for row, expected in zip(rows, read(ROOT, REPORT), strict=True):
         require(inspect(row, args.apk_directory, args.build_tools) == expected,
