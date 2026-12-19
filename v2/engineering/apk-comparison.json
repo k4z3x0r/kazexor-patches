@@ -29,19 +29,18 @@
       "manifest": "e053fee4459fcbf99a8087bea7467547a1b9f58fa758ce592546bb3a0747da7b"
     },
     "patched": {
-      "signed": "f708d5e31de584c17b7c844837767536a7daf938fc591574becebc3833a1d3ed",
-      "table": "64c62b4f5ccd04539c1ca8a62d8467b0e008b501f59f0df304c0dc1503224690",
+      "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",
+      "table": "ccff70b022b5e8ca17d3759405683574a4686a6be530cb31f34cb148f699da6f",
       "xml": "b3ce9f9106b5d04cbfd6d1ff62643a38442e0529cae9af2027ccdb382457744c",
       "manifest": "e053fee4459fcbf99a8087bea7467547a1b9f58fa758ce592546bb3a0747da7b"
     },
     "changedEntries": [
-      "res/xml/sharing_shortcut.xml",
-      "resources.arsc"
+      "res/xml/sharing_shortcut.xml"
     ],
     "archiveEntries": 10971,
     "dexUnchanged": 7,
     "resourceIds": 39643,
-    "renamedResources": 42,
-    "tableUnchanged": false
+    "renamedResources": 0,
+    "tableUnchanged": true
   }
 }

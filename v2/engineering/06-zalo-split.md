@@ -24,4 +24,4 @@ Cả hai bộ ký thử dùng cùng hai phần phụ, cùng khóa thử ngoài G
 
 Kết quả tự thoát tái hiện cả khi giữ nguyên bảng tài nguyên, không gộp APK và không thay XML. Chưa xác định điều kiện nội bộ gây thoát. Không kết luận có kiểm tra cụ thể nào từ mã thoát. Chưa có bằng chứng trên điện thoại ARM64 riêng. Không thay cơ chế xác minh ứng dụng.
 
-Thử riêng chế độ fullResourceEncode của Patcher 2.9.0, SHA-256 đầu ra chưa ký `ab9d54c4f5932072da060046af0e01bcd7d93c46733095f1b1d0d1987013edcd`. Đọc lại 39.643 mã tài nguyên, vẫn đổi 42 tên và thay thêm byte của tệp kê khai Android. Không tích hợp phương án này. [Quy trình MPP mặc định](05-apk-comparison.md) vẫn bị chặn. Phép thử tách APK không thay thế nghiệm thu của chính MPP.
+Thử riêng chế độ fullResourceEncode của Patcher 2.9.0, SHA-256 đầu ra chưa ký `ab9d54c4f5932072da060046af0e01bcd7d93c46733095f1b1d0d1987013edcd`. Đọc lại 39.643 mã tài nguyên, vẫn đổi 42 tên và thay thêm byte của tệp kê khai Android. Không tích hợp phương án này. [Kiểm tra bổ sung](09-zalo-case.md) giải quyết đổi tên trên quy trình MPP và xác nhận lỗi khởi động vẫn còn. Phép thử tách APK không thay thế nghiệm thu của chính MPP.

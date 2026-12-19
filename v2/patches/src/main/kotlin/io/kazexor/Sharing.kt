@@ -5,6 +5,8 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceIds
+import app.morphe.patcher.resource.ResourceType
 import org.w3c.dom.Element
 
 val conversationSuggestions = patch(
@@ -20,7 +22,16 @@ val conversationSuggestions = patch(
         targets = listOf(AppTarget("26.12.02", mapOf(SupportedAbi.ARM64_V8A to 261202901), isExperimental = true, minSdk = 32))
     ))
     execute {
-        document("res/xml/sharing_shortcut.xml").use { removeConversationTarget(it.documentElement) }
+        document("res/xml/sharing_shortcut.xml").use {
+            requireDistinctIds(resourceIds.getOrNull(ResourceType.ID, "ADD"), resourceIds.getOrNull(ResourceType.ID, "add"))
+            removeConversationTarget(it.documentElement)
+        }
+    }
+}
+
+internal fun requireDistinctIds(upper: Long?, lower: Long?) {
+    require(upper != null && lower != null && upper != lower) {
+        "Zalo resource names changed. Use case-sensitive storage for the patcher and Java temporary files."
     }
 }
 

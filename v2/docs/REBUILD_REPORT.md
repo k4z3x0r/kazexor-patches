@@ -11,19 +11,19 @@
 | Bảo toàn nhánh | PASS | [Đầu nhánh và bản sao](../engineering/00-preservation.md) |
 | Kiểm kê 1.x | PASS | [378 thẻ, 373 bản phát hành, 1.583 commit và hai cây tệp](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history) |
 | Rà soát nguồn từng thành phần | BLOCKED | [Chỉ mục mới](https://github.com/k4z3x0r/kazexor-patches/blob/9a510f851d0d3d73534c6245de0011a418c8458d/engineering/v2/08-import-review.md) ghi 3.138 lượt chưa xác minh trong 4.615 lượt tệp 1.x. Có 145 lượt dẫn xuất cần rà soát thêm |
-| Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 4 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
+| Dựng và kiểm thử cục bộ | PASS | Java 21, Gradle 9.9.3, 5 kiểm thử Kotlin, AnimalSniffer API 26, D8, tạo danh mục chính thức |
 | Thư viện khi dựng | PASS | [Đối chiếu 398 tệp](DEPENDENCIES.md), 164 khai báo giấy phép và 89 thông báo nhúng. Phạm vi [rà soát giấy phép](LICENSE_COMPLIANCE.md) còn giới hạn |
 | Đính chính lịch sử | PASS | [373 mô tả được đọc lại](https://github.com/k4z3x0r/kazexor-patches/blob/a5a18702b4a9c50e940920adf2b83d639e3b1241/engineering/v2/02-reconciliation.md), giữ nguyên thẻ và tài sản |
-| Dựng trên Linux | PASS | [Hai lần dựng trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599372565) khớp SHA-256 trên Windows khi cố định UTC |
-| Nghiệm thu | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599925511) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
+| Dựng gói trước trên Linux | PASS | [Hai lần dựng gói trước trên GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599372565) khớp SHA-256 trên Windows khi cố định UTC |
+| Nghiệm thu gói trước | FAIL | [Kết quả GitHub](https://github.com/k4z3x0r/kazexor-patches/actions/runs/50429571553/job/155599925511) chặn do Zalo và thiếu bằng chứng Locket sau đăng nhập |
 | Dựng lại không dùng bộ nhớ đệm | PASS | Hai lần dựng trên cùng máy có cùng SHA-256 như [biên bản](../engineering/validation.json) |
 | Morphe Desktop 2.7.0 | PASS | Kiểm tra cả nhật ký và mã thoát. Đọc lại XML nhị phân. 7 DEX Zalo và 3 DEX Locket không đổi |
 | DEX trong MPP | PASS | [Android dexdump](../scripts/verify_dex.py) kiểm tra tổng kiểm, 14 lớp, hai đường gọi sửa XML và từ chối bản thử bị đổi một byte |
-| Phạm vi sửa tài nguyên | FAIL | [Hai APK đối chứng bỏ chọn bản vá](../engineering/05-apk-comparison.md) cho thấy Locket chỉ đổi XML. Zalo đổi thêm 42 tên trong bảng tài nguyên, giữ nguyên các mã số |
+| Phạm vi sửa tài nguyên | PASS | [Hai APK đối chứng bỏ chọn bản vá](../engineering/05-apk-comparison.md) cho thấy cả hai chỉ đổi XML khi dùng thư mục phân biệt hoa thường. [Đã sửa lỗi 42 tên](../engineering/09-zalo-case.md) và thử lại sau ký |
 | Cài đặt máy ảo | PASS | Ký thử riêng, xác minh chữ ký và căn chỉnh. [Môi trường và số đo](../engineering/runtime.json) |
 | Locket trên Pixel Launcher | PASS | [Thử đối chứng](../engineering/02-widget-launcher.md) xác nhận kéo 2 × 2 xuống 1 × 1, nhấn mở Locket, giữ kích thước khi quay về và khôi phục 2 × 2. Bản gốc giữ nguyên 2 × 2 |
 | Locket sau đăng nhập | MANUAL_TEST_REQUIRED | Chưa thử đồng bộ và cắt xén ảnh của tài khoản thử. Cần xác minh riêng trên máy thật |
-| Zalo | FAIL | Bản gốc mở được. Bản vá tự thoát hai lần. [Đối chứng ba bộ APK tách](../engineering/06-zalo-split.md) tái hiện lỗi cả khi chỉ ký lại và khi chỉ sửa XML, giữ nguyên bảng tài nguyên. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
+| Zalo | FAIL | Bản gốc mở được. [Bản vá sau sửa bảng](../engineering/zalo-case.json) tự thoát hai lần. [Đối chứng ba bộ APK tách](../engineering/06-zalo-split.md) tái hiện lỗi cả khi chỉ ký lại và khi chỉ sửa XML, giữ nguyên bảng tài nguyên. Đọc được một nút shortcuts và không có share-target trên máy ảo. Chưa kết luận nguyên nhân nội bộ |
 | Thiết bị thật | REAL_DEVICE_TEST_REQUIRED | Máy 22081212G, API 35, ARM64, có cả hai gói chính. Không cài đè hoặc dùng tài khoản thật |
 | Kiểm tra pin và lưu lượng | REAL_DEVICE_TEST_REQUIRED | [Mẫu đo Locket](../engineering/04-locket-samples.md) chỉ ghi bộ đếm khi chưa đăng nhập trên máy ảo. Cần đánh giá tác động thực tế |
 | ANR dài hạn, hồi quy sau đăng nhập | NOT_RUN | Cần thử dài hơn trên máy riêng |

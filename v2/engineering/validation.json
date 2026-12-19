@@ -1,5 +1,5 @@
 {
-  "bundle": "2f1e702859d591cdbe9371932f5d5c6ba48498ea16c5098795e8def423a19948",
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
   "cli": "7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583",
   "apps": {
     "locket": {
@@ -7,14 +7,32 @@
       "unsigned": "53e7bc7ed2708336e83a2876d11f77122eecededd58e8a441c6766954adb36ba",
       "dexUnchanged": 3,
       "resources": "PASS",
-      "validate": "PASS"
+      "validate": "PASS",
+      "scope": {
+        "control": "74ca97646564ffe0edeace09fe94c19f44b2c6d8bddda388b2d565bb9d53ebcb",
+        "entries": 2226,
+        "changed": [
+          "res/xml/locket_widget_info.xml"
+        ],
+        "table": "8d5ff0654c9d0ea1ececb6be7e397ff149cd57c585e32a773623760007f24f71",
+        "xml": "02ad800b5d3d5a3190c01ec61ba264194b18b5d54bac322ba49d331696a864e7"
+      }
     },
     "zalo": {
       "stock": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
-      "unsigned": "7ceba8a4daf1fb15e04cce9e0868218784e4134d68e2613449d6b46feb7ee6e7",
+      "unsigned": "b63c6c114e75f89155e961d33a2e49f90fd28d30d3c3a2c9fae2d660c17addc7",
       "dexUnchanged": 7,
       "resources": "PASS",
-      "validate": "PASS"
+      "validate": "PASS",
+      "scope": {
+        "control": "a0ca6aa9cfd003d7ab0ab08cac0402ddf68eebcb41387133c1da974c64acdb49",
+        "entries": 10969,
+        "changed": [
+          "res/xml/sharing_shortcut.xml"
+        ],
+        "table": "ccff70b022b5e8ca17d3759405683574a4686a6be530cb31f34cb148f699da6f",
+        "xml": "b3ce9f9106b5d04cbfd6d1ff62643a38442e0529cae9af2027ccdb382457744c"
+      }
     }
   }
 }

@@ -110,7 +110,8 @@ def render():
             details.append("Bỏ khai báo hội thoại trong bảng chia sẻ Android. "
                            "Gợi ý cũ có thể còn trong bộ nhớ đệm hoặc dịch vụ chọn người nhận.")
             if run["launch"] == "FAIL":
-                details.append("Bản ký thử [tự thoát khi khởi động](engineering/06-zalo-split.md).")
+                details.append("Bản ký thử [tự thoát khi khởi động](engineering/09-zalo-case.md).")
+            details.append("Cần thư mục phân biệt chữ hoa và chữ thường cho Morphe và tệp tạm của Java.")
         elif key == "locket":
             details.append("Ngưỡng kéo giảm từ 110 xuống 48 dp trên cả hai chiều. "
                            "Kích thước ban đầu vẫn là 2 × 2 ô. "

@@ -9,7 +9,7 @@
     "providerRegistration": "PASS", "feature": "MANUAL_TEST_REQUIRED"
   },
   "zalo": {
-    "signed": "f708d5e31de584c17b7c844837767536a7daf938fc591574becebc3833a1d3ed",
+    "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",
     "install": "PASS", "launch": "FAIL", "attempts": 2, "exit": "EXIT_SELF status=0",
     "stockLaunch": "PASS", "stockColdStartMs": 4938, "stockSamplePssKiB": 180010,
     "resignedUnpatchedSplitsLaunch": "FAIL", "feature": "BLOCKED"

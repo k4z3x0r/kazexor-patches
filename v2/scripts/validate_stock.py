@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -59,12 +60,27 @@ def verify_output(app, tools, base, apk):
     return len(original)
 
 
+def check_scope(control, output, xml):
+    with zipfile.ZipFile(control) as before, zipfile.ZipFile(output) as after:
+        names = set(before.namelist())
+        require(len(names) == len(before.namelist()) == len(after.namelist())
+                and names == set(after.namelist()), "Duplicate or changed APK entries")
+        def digest(archive, name):
+            with archive.open(name) as stream:
+                return hashlib.file_digest(stream, "sha256").digest()
+        changed = sorted(name for name in names if digest(before, name) != digest(after, name))
+        require(changed == [xml], f"Unexpected APK changes: {changed[:10]}")
+        return {"control": sha(control), "entries": len(names), "changed": changed,
+                "table": digest(after, "resources.arsc").hex(), "xml": digest(after, xml).hex()}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("apk_directory", type=Path)
     parser.add_argument("build_tools", type=Path)
     parser.add_argument("cli", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--workspace", type=Path, help="Thư mục phân biệt chữ hoa và chữ thường")
     args = parser.parse_args()
     require(sha(args.cli) == CLI, "Unexpected CLI SHA-256")
     baseline = json.loads((ROOT / "docs/compatibility/stock.json").read_text(encoding="utf8"))
@@ -76,7 +92,14 @@ def main():
     aapt = tool("aapt2", ".exe")
     signer = tool("apksigner", ".bat")
     results = {"bundle": sha(mpp), "cli": CLI, "apps": {}}
-    with tempfile.TemporaryDirectory() as tmp:
+    require(not args.report.exists(), "Report already exists")
+    with tempfile.TemporaryDirectory(dir=args.workspace) as tmp:
+        scratch = Path(tmp).resolve()
+        (scratch / "case-probe").touch(exist_ok=False)
+        require(not (scratch / "CASE-PROBE").exists(), "Use a case-sensitive --workspace")
+        cli = scratch / "cli.jar"
+        shutil.copyfile(args.cli, cli)
+        require(sha(cli) == CLI, "Unexpected workspace CLI")
         for app, spec in baseline.items():
             files = args.apk_directory / app
             parts = sorted(files.glob("*.apk"))
@@ -98,15 +121,23 @@ def main():
                 for part in parts:
                     archive.write(part, part.name)
             output = Path(tmp) / (app + ".apk")
-            report = run("java", "-Xmx4g", "-jar", args.cli, "patch", "-p", mpp,
-                         "--exclusive", "-e", spec["patch"], "--validate", "--unsigned",
-                         "-o", output, package)
+            control = scratch / f"{app}-control.apk"
+            cmd = ["java", f"-Djava.io.tmpdir={scratch}", "-Xmx4g", "-jar", cli, "patch",
+                   "-p", mpp, "--exclusive", "--validate", "--unsigned"]
+            log = run(*cmd, "-o", control, package)
+            require("INFO: Applying 0 patches..." in log and "INFO: Applied:" not in log
+                    and control.is_file(), "Control applied patches")
+            report = run(*cmd, "-e", spec["patch"], "-o", output, package)
             require(report.count("INFO: Applied: ") == 1 and "Applied: " + spec["patch"] in report,
                     "Patch was skipped or more than one patch ran")
             count = verify_output(app, aapt, files / "base.apk", output)
+            xml = "sharing_shortcut" if app == "zalo" else "locket_widget_info"
+            scope = check_scope(control, output, f"res/xml/{xml}.xml")
             results["apps"][app] = {"stock": spec["parts"]["base.apk"], "unsigned": sha(output),
-                                    "dexUnchanged": count, "resources": "PASS", "validate": "PASS"}
-    args.report.write_text(json.dumps(results, indent=2) + "\n", encoding="utf8")
+                                    "dexUnchanged": count, "resources": "PASS", "validate": "PASS",
+                                    "scope": scope}
+    with args.report.open("x", encoding="utf8", newline="\n") as report:
+        report.write(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results))
 
 

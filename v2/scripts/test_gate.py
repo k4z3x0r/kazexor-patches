@@ -2,6 +2,8 @@ import json
 import shutil
 import tempfile
 import unittest
+import zipfile
+from validate_stock import check_scope
 from measure_locket import network_totals
 from compare_apks import resource_names
 from pathlib import Path
@@ -219,6 +221,35 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incomplete observation"):
             audit(self.root)
 
+    def test_changed_table_before_signing(self):
+        control, patched = self.root / "a.zip", self.root / "b.zip"
+        for file, content in ((control, "old"), (patched, "new")):
+            with zipfile.ZipFile(file, "w") as z:
+                z.writestr("resources.arsc", content)
+                z.writestr("res/xml/example.xml", content)
+        with self.assertRaisesRegex(ValueError, "Unexpected APK changes"):
+            check_scope(control, patched, "res/xml/example.xml")
+
+    def test_false_launch_after_case_fix(self):
+        self.update_evidence("engineering/runtime.json", lambda row: row["zalo"].update(launch="PASS"))
+        with self.assertRaisesRegex(ValueError, "contradicts observations"):
+            audit(self.root)
+
+    def test_guard_must_stop_output(self):
+        self.update_evidence("engineering/zalo-case.json", lambda row: row["rejectedWorkspace"].update(wroteApk=True))
+        with self.assertRaisesRegex(ValueError, "rejected workspace"):
+            audit(self.root)
+
+    def test_stale_unsigned_hash(self):
+        self.update_evidence("engineering/zalo-case.json", lambda row: row.update(unsigned="0" * 64))
+        with self.assertRaisesRegex(ValueError, "case-sensitive input"):
+            audit(self.root)
+
+    def test_unlinked_unsigned_xml(self):
+        self.update_evidence("engineering/validation.json", lambda row: row["apps"]["locket"]["scope"].update(xml="0" * 64))
+        with self.assertRaisesRegex(ValueError, "Unsigned resource"):
+            audit(self.root)
+
     def test_resource_names(self):
         self.assertEqual(resource_names("    resource 0x01 string/title\n      () value"), {"0x01": "string/title"})
         with self.assertRaisesRegex(ValueError, "Duplicate resource"):
@@ -237,6 +268,12 @@ class GateTest(unittest.TestCase):
             row["tableUnchanged"] = False
             row["changedEntries"].append("resources.arsc")
         self.update_evidence("engineering/apk-comparison.json", make_table_change)
+        def sustained(case):
+            case["exitInfoAfterBoth"].clear()
+            for run in case["attempts"]:
+                for sample in run["samples"]:
+                    sample.update(running=True, foreground=True)
+        self.update_evidence("engineering/zalo-case.json", sustained)
         self.update_evidence("engineering/runtime.json", lambda runs:
                              [runs[app].update(launch="PASS", feature="PASS") for app in ("zalo", "locket")])
         with self.assertRaisesRegex(ValueError, "locket.resourceTable=FAIL"):

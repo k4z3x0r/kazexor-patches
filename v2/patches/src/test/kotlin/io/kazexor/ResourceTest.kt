@@ -20,6 +20,13 @@ class ResourceTest {
         android:minWidth="110dp" android:minHeight="110.0dip"
         android:minResizeWidth="110dp" android:minResizeHeight="110dp" android:updatePeriodMillis="0"/>"""
 
+    @Test fun rejectsFoldedOrMissingResourceNames() {
+        requireDistinctIds(11L, 12L)
+        for ((a, b) in listOf(null to null, 11L to null, null to 12L, 11L to 11L)) {
+            assertFailsWith<IllegalArgumentException> { requireDistinctIds(a, b) }
+        }
+    }
+
     @Test fun onlyDeletesConversationDeclaration() {
         val root = shortcuts(target)
         removeConversationTarget(root)

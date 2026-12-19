@@ -30,7 +30,7 @@ def resource_names(raw):
     return result
 
 
-def compare(root, inputs, tools, app):
+def compare(root, inputs, tools, app, patched=None):
     def tool(name, ext):
         win = tools / (name + ext)
         return win if win.exists() else tools / name
@@ -40,7 +40,7 @@ def compare(root, inputs, tools, app):
     xml = "res/xml/" + ("sharing_shortcut" if app == "zalo" else "locket_widget_info") + ".xml"
     archives, tables, records = [], [], []
     for variant in ("control", "test"):
-        path = inputs / f"{app}-{variant}.apk"
+        path = patched if variant == "test" and patched is not None else inputs / f"{app}-{variant}.apk"
         cert = run(tool("apksigner", ".bat"), "verify", "--print-certs", path)
         require(re.findall(r"Signer #\d+ certificate SHA-256 digest: (\w+)", cert) ==
                 [runtime["testCertificateSHA256"]], "Unexpected test signer")
@@ -74,8 +74,10 @@ if __name__ == "__main__":
     parser.add_argument("inputs", type=Path)
     parser.add_argument("build_tools", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--zalo-patched", type=Path, help="APK Zalo ký thử từ lần dựng phân biệt hoa thường")
     args = parser.parse_args()
-    result = {app: compare(ROOT, args.inputs, args.build_tools, app) for app in ("locket", "zalo")}
+    result = {app: compare(ROOT, args.inputs, args.build_tools, app,
+                           args.zalo_patched if app == "zalo" else None) for app in ("locket", "zalo")}
     with args.output.open("x", encoding="utf8", newline="\n") as stream:
         stream.write(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

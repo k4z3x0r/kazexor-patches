@@ -37,6 +37,7 @@ REQUIRED_EVIDENCE = {
     "engineering/perf-stock.json", "engineering/perf-patched.json",
     "engineering/apk-comparison.json",
     "engineering/zalo-split.json",
+    "engineering/zalo-case.json",
     "engineering/soak-patched.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
@@ -127,6 +128,36 @@ def verify_split_observation(root, baseline, runtime):
               "Historical split observation mismatch")
 
 
+def verify_zalo_case(root, runtime, validation):
+    sample = parse(root, "engineering/zalo-case.json")
+    check(sample["build"] == parse(root, "engineering/widget-stock.json")["build"] and
+          sample["abi"] == "x86_64,arm64-v8a" and sample["waitSeconds"] == [3, 7, 15] and
+          sample["testSigner"] == runtime["testCertificateSHA256"] and
+          sample["signed"] == runtime["zalo"]["signed"] and
+          sample["unsigned"] == validation["apps"]["zalo"]["unsigned"] and
+          sample["signingMetadataDelta"] == ["META-INF/MANIFEST.MF", "META-INF/V2-LOCAL.RSA",
+                                              "META-INF/V2-LOCAL.SF", "stamp-cert-sha256"],
+          "Zalo case-sensitive input mismatch")
+    check(sample["rejectedWorkspace"] == {"exitCode": 1, "wroteApk": False,
+                                           "message": "Zalo resource names changed."},
+          "Missing rejected workspace evidence")
+    runs = sample["attempts"]
+    check(len(runs) == runtime["zalo"]["attempts"] == 2 and
+          all(r["startOk"] is True and len(r["samples"]) == 3 and
+              all(type(s["running"]) is bool and type(s["foreground"]) is bool for s in r["samples"])
+              for r in runs) and isinstance(sample["exitInfoAfterBoth"], list),
+          "Incomplete Zalo startup observation")
+    stayed = not sample["exitInfoAfterBoth"] and all(
+        s["running"] and s["foreground"] for r in runs for s in r["samples"])
+    check(runtime["zalo"]["launch"] == ("PASS" if stayed else "FAIL") and
+          (stayed or runtime["zalo"]["feature"] == "BLOCKED"),
+          "Zalo launch contradicts observations")
+    if not stayed:
+        check(sample["exitInfoAfterBoth"] and all("(EXIT_SELF)" in e and e.endswith("status=0")
+                                                  for e in sample["exitInfoAfterBoth"]) and
+              runtime["zalo"]["exit"] == "EXIT_SELF status=0", "Missing Zalo exit evidence")
+
+
 def verify_comparison(root, runtime, validation, refs):
     comparisons = parse(root, "engineering/apk-comparison.json")
     check(set(comparisons) == set(validation["apps"]), "Incomplete APK comparisons")
@@ -148,6 +179,12 @@ def verify_comparison(root, runtime, validation, refs):
               (table_changed or row["renamedResources"] == 0), "Inconsistent resource evidence")
         if table_changed:
             blocked.append(f"{app}.resourceTable=FAIL ({row['renamedResources']} renamed)")
+        scope = validation["apps"][app]["scope"]
+        check(scope["changed"] == [ref["resource"]] and scope["entries"] + 2 == row["archiveEntries"]
+              and re.fullmatch("[0-9a-f]{64}", scope["control"])
+              and scope["control"] != validation["apps"][app]["unsigned"]
+              and scope["table"] == patched["table"] and scope["xml"] == patched["xml"],
+              "Unsigned resource evidence mismatch")
     return blocked
 
 
@@ -285,6 +322,7 @@ def audit(root=ROOT, release=False, verbose=False):
     expected_classes = set()
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
     verify_split_observation(root, baseline["zalo"], runtime)
+    verify_zalo_case(root, runtime, validation)
     verify_repeated_launches(root)
     for ref in reg["patches"]:
         app = ref["app"]
@@ -304,11 +342,15 @@ def audit(root=ROOT, release=False, verbose=False):
               f"Malformed input or output digest: {app}")
         check(ref["path"] in records and records[ref["path"]]["component"] == ref["component"] and
               ref["implementation"] == "engineering/validation.json" and ref["runtime"] == "engineering/runtime.json" and
-              ref["tests"] == records[ref["path"]]["tests"][:2], f"Patch evidence mismatch: {app}")
+              ref["tests"] == records[ref["path"]]["tests"][:len(ref["tests"])], f"Patch evidence mismatch: {app}")
         check(result["stock"] == spec["parts"]["base.apk"] and result["dexUnchanged"] > 0 and
               result["resources"] == result["validate"] == "PASS", f"Missing APK validation: {app}")
         check(set(ref["tests"]) <= passed and len(set(ref["tests"])) >= 2, f"Missing test results: {app}")
         code = read(root, ref["path"])
+        if app == "zalo":
+            guard = 'requireDistinctIds(resourceIds.getOrNull(ResourceType.ID, "ADD"), resourceIds.getOrNull(ResourceType.ID, "add"))'
+            check(guard in code and code.index(guard) < code.index("removeConversationTarget(it.documentElement)")
+                  and "rejectsFoldedOrMissingResourceNames" in ref["tests"], "Missing Zalo resource guard")
         check(code.count("= patch(") == 1 and code.count("execute {") == 1 and
               f'document("{ref["resource"]}").use' in code and
               f'{ref["entry"]}(it.documentElement)' in code and ref["mutation"] in code,

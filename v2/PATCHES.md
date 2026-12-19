@@ -28,7 +28,7 @@ Remove Zalo's sharing shortcut declaration while keeping the normal share action
 Khởi động `FAIL` · Nghiệm thu tính năng `BLOCKED`
 
 Bỏ khai báo hội thoại trong bảng chia sẻ Android. Gợi ý cũ có thể còn trong bộ nhớ đệm hoặc dịch vụ chọn người nhận.
-Bản ký thử [tự thoát khi khởi động](engineering/06-zalo-split.md).
-[Đối chứng APK](engineering/05-apk-comparison.md) ghi nhận 42 tên tài nguyên thay đổi ngoài XML dự kiến.
+Bản ký thử [tự thoát khi khởi động](engineering/09-zalo-case.md).
+Cần thư mục phân biệt chữ hoa và chữ thường cho Morphe và tệp tạm của Java.
 
 [Tiêu chí nghiệm thu](engineering/01-requirements.md) · [Kết quả kiểm thử](docs/REBUILD_REPORT.md)

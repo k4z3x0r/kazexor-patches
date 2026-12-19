@@ -3,7 +3,7 @@
   "files": [
     {
       "path": ".github/scripts/generate_patches_readme.py",
-      "sha256": "79eabd9e9c33463849e0540e5eafb2c629cbb29fa3d065f01d6c95db9f456e0c",
+      "sha256": "f31f9ae9597c9ce30dbfb8921309ffc5d0ebd9fb829a8998d4df910dcdb59432",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
@@ -203,7 +203,7 @@
     },
     {
       "path": "patches/src/main/kotlin/io/kazexor/Sharing.kt",
-      "sha256": "28a409d7bce329e92ec00de0a4b818b2ca6c9daab4adfb2d44d30a75a8467a8d",
+      "sha256": "19ba0cdfec9cd753229885cff40b9183bc9e0329daa21ef7b66a7c45e1caeaa3",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -222,6 +222,7 @@
       "tests": [
         "onlyDeletesConversationDeclaration",
         "rejectsChangedOrAmbiguousSharing",
+        "rejectsFoldedOrMissingResourceNames",
         "engineering/validation.json",
         "engineering/runtime.json"
       ],
@@ -279,7 +280,7 @@
     },
     {
       "path": "patches/src/test/kotlin/io/kazexor/ResourceTest.kt",
-      "sha256": "16968e0b6f85441122fb7c74f7a8690202878c8ea22c2f19a12884cea064713d",
+      "sha256": "f282eac051a422635bef6e5165259abf44e5e33081171d936773f499435d56b8",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -332,7 +333,7 @@
     },
     {
       "path": "scripts/compare_apks.py",
-      "sha256": "8de09722a2a90ea00398ca096e18c60987813f291b903477cdfc0754e8cb763c",
+      "sha256": "13727b5ffd57323cb5306bdfbbf889899c980977eb5ef2cd81af2d393a3a477a",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -428,7 +429,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "0ba0606ea7a4735fc42d31451fb21c354c8ea4d9dfe541d7651bace690034e1d",
+      "sha256": "e081e3a5e97f8fea4e7fb6590714062275f0cae268b4f803e7b0280c17124ce8",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -465,7 +466,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "f85b11421e563c481bb812fce8a20825d9d231d4df59b2e5afb029f25434dca1",
+      "sha256": "6eb7f655d79e033d7c8027fdffc1dc0f68dea05c55782e6f824b9eb33f92acb6",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -502,7 +503,7 @@
     },
     {
       "path": "scripts/validate_stock.py",
-      "sha256": "56444aec50b9052c264e108e460d52b7df336a631a6253f814bd70433ada1fea",
+      "sha256": "875396adad23cfbd734c57e95fc97cfa50031645c010a538ca981c43e525cbf1",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -574,7 +575,8 @@
       "mutation": "root.removeChild(target)",
       "tests": [
         "onlyDeletesConversationDeclaration",
-        "rejectsChangedOrAmbiguousSharing"
+        "rejectsChangedOrAmbiguousSharing",
+        "rejectsFoldedOrMissingResourceNames"
       ],
       "implementation": "engineering/validation.json",
       "runtime": "engineering/runtime.json"
@@ -596,10 +598,11 @@
     }
   ],
   "pinned": {
+    "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
     "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",
     "engineering/soak-patched.json": "54171bd574cd2389df5dc49b15d89ca24a70b4defd6a8d39e48df8a6c496f873",
-    "engineering/apk-comparison.json": "860c90980557351a9bcbbf6630abf096d1ded2f948fd2bb429cae3f0050937ab",
+    "engineering/apk-comparison.json": "823bed06b4958213e8a04b887e513d107de29f1e3c3da810a7053bbf92c0be8f",
     "engineering/perf-stock.json": "ab98b375cd95c5b2eec18706da720ec78cee508020f7ab4d1ceb1b08b5b1f988",
     "engineering/perf-patched.json": "268edda726b36290abfce96cd4998bc7679eb4b1e37107e375b369417d54859f",
     "docs/dependency-evidence.json": "2260c9fff6ad760a39cbdde72725e601207aee19e5f5320ab789079b9aa8b108",
@@ -607,8 +610,8 @@
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
-    "engineering/validation.json": "5cbf709da143e4233d23556982dc8c5ebfdd3c52e3f50e7b03cf3da7d1b2fcfe",
-    "engineering/runtime.json": "59fa93558d471c7e836b11cd816427ca2756135ffa4bc3b6583004ae4278696d",
+    "engineering/validation.json": "eb20ce6505f6f88f7161f0400f907b361ea17db7e7a9fd5ef8abc0f2afba67ad",
+    "engineering/runtime.json": "1ed1424b5b5ae430b18fa72e4227c275c00fae41372f37013ec3a670fc74d16e",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
