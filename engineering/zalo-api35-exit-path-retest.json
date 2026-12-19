@@ -1,0 +1,56 @@
+{
+  "tested_utc": "2026-12-19T11:42:32Z",
+  "avd": "xor-api35-zalo-clean-repro",
+  "api": 35,
+  "build_type": "user",
+  "ro_debuggable": 0,
+  "shell_uid": 2000,
+  "abi": ["x86_64", "arm64-v8a"],
+  "fresh_data_wipe": true,
+  "package": "com.zing.zalo",
+  "version_name": "26.12.02",
+  "version_code": 261202901,
+  "variant": "resigned_unmodified_control",
+  "signer_certificate_sha256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "installed_apk_sha256": [
+    "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+    "b64323d7921e953f145860aff1130e79a44beb2f6cc242da",
+    "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"
+  ],
+  "installed_hashes_verified_against_prior_control_record": true,
+  "settle_after_install_seconds": 30,
+  "launch": {
+    "accepted": true,
+    "activity": "com.zing.zalo/.ui.ZaloLauncherActivity"
+  },
+  "samples": [
+    {"wait_after_start_seconds": 3, "running": false, "foreground": false},
+    {"wait_after_start_seconds": 7, "running": false, "foreground": false},
+    {"wait_after_start_seconds": 15, "running": false, "foreground": false}
+  ],
+  "exit": {
+    "timestamp_local": "2026-12-19 18:42:32.389",
+    "reason": "EXIT_SELF",
+    "subreason": "UNKNOWN",
+    "status": 0
+  },
+  "filtered_log_markers": {
+    "system_exit_called_status_0": 1,
+    "database_chat_helper_failed": 0,
+    "system_install_failed": 0,
+    "sqlite_exception": 0,
+    "java_fatal_exception": 0,
+    "raw_logs_stored": false
+  },
+  "cleanup": {
+    "package_uninstalled": true,
+    "avd_stopped": true
+  },
+  "status": "FAIL",
+  "limitations": [
+    "The app was launched without an account or personal data.",
+    "The direct System.exit callsite was not captured; the Android exit record alone does not identify it.",
+    "No named database or application-context failure appeared in the selected log markers; this does not prove those paths did not execute.",
+    "This emulator run does not establish non-root physical-device compatibility or identify a patchable cause."
+  ]
+}
