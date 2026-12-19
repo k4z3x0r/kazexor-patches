@@ -18,3 +18,9 @@
 Database initialization is a verified static route to `uv7.g()` in DEX bytes shared with the stock payload and is a plausible explanation to check against a future runtime capture. The current evidence does **not** show that this route executed in the API 34/35 launch failure, does not identify an exception from either database backend, and does not connect the path to APK signing. It is not a root-cause finding or a basis for a hook. Zalo remains **BLOCKED** for release.
 
 The next discriminating evidence is a controlled, privacy-safe capture from an isolated AVD that shows whether `ga7.b()` ran and, if so, the exception class and database-wrapper stage. Do not collect account, contact, message, or database contents. Preserve the existing stock-versus-re-signed comparison and keep the personal phone untouched.
+
+## Follow-up runtime check — API 35 control
+
+After wiping the dedicated Pixel 6 AVD again, the exact re-signed unmodified split set was installed and verified by SHA-256. The test waited 30 seconds after installation before launching. At 3, 7, and 15 seconds the process was absent and the app was not foreground. Android recorded one `EXIT_SELF`, status 0, `UNKNOWN` subreason. Filtered logcat contained the `System.exit called, status: 0` line but no `Create DatabaseChatHelper failed`, custom-database error, SQLite exception, or Java fatal exception. The package was uninstalled and the AVD stopped. The machine-readable, raw-log-free record is [zalo-api35-db-diagnostic-retest.json](zalo-api35-db-diagnostic-retest.json).
+
+This narrows the diagnosis only by showing that this clean control run produced no named database error in the filtered logs. It does not prove the database path was not entered or identify the call site. Zalo remains **BLOCKED** for release.

@@ -1,0 +1,70 @@
+{
+  "testedUtc": "2026-12-19",
+  "avd": "xor-api35-zalo-clean-repro",
+  "deviceProfile": "Pixel 6 AVD",
+  "api": 35,
+  "buildFingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "buildType": "user",
+  "roDebuggable": 0,
+  "shellUid": 2000,
+  "abi": ["x86_64", "arm64-v8a"],
+  "package": "com.zing.zalo",
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "freshAvdData": true,
+  "packageAbsentBeforeInstall": true,
+  "settleAfterInstallSeconds": 30,
+  "variant": "resignedUnmodifiedControl",
+  "artifacts": [
+    {
+      "name": "control.apk",
+      "sha256": "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+      "signerCertificateSha256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7"
+    },
+    {
+      "name": "split_config.arm64_v8a.apk",
+      "sha256": "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+    },
+    {
+      "name": "split_config.xxhdpi.apk",
+      "sha256": "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"
+    }
+  ],
+  "installedHashesMatched": true,
+  "launch": {
+    "status": "ok",
+    "activity": "com.zing.zalo/.ui.ZaloLauncherActivity"
+  },
+  "samples": [
+    {"afterStartSeconds": 3, "running": false, "foreground": false},
+    {"afterStartSeconds": 7, "running": false, "foreground": false},
+    {"afterStartSeconds": 15, "running": false, "foreground": false}
+  ],
+  "exitRecords": [
+    {
+      "timestamp": "2026-12-19T18:14:17.116",
+      "reason": "EXIT_SELF",
+      "subreason": "UNKNOWN",
+      "status": 0
+    }
+  ],
+  "filteredLogSummary": {
+    "systemExitCalledStatus0": 1,
+    "databaseChatHelperFailureLines": 0,
+    "customDatabaseOpenErrorLines": 0,
+    "stockWrapperFallbackErrorLines": 0,
+    "sqliteExceptionLines": 0,
+    "javaFatalExceptionLines": 0,
+    "rawLogsStored": false
+  },
+  "cleanup": {
+    "packageUninstalled": true,
+    "avdStopped": true
+  },
+  "status": "FAIL",
+  "limitations": [
+    "This confirms the re-signed control exit under the clean API 35 protocol; it does not identify the caller of System.exit.",
+    "No database-specific message in filtered logcat does not prove that the database initialization route did not execute.",
+    "No account or personal device data was used."
+  ]
+}
