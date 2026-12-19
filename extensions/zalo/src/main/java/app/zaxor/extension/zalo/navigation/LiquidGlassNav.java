@@ -211,6 +211,17 @@ public final class LiquidGlassNav {
      * Strictly prefers the first Unicode letter so numeric UIDs (e.g. {@code "460900200"})
      * never render a random leading digit on the floating search pill (Issue #114).
      */
+    public static boolean hasLetter(String accountOrName) {
+        if (accountOrName == null) return false;
+        String trimmed = accountOrName.trim();
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (Character.isLetter(trimmed.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static String resolveMonogram(String accountOrName) {
         if (accountOrName != null) {
             String trimmed = accountOrName.trim();
@@ -1333,7 +1344,7 @@ public final class LiquidGlassNav {
                                     lastAvatarProbeMs[0] = now;
                                     avatarProbeCount[0]++;
                                     String liveName = ZaloEnv.currentDisplayName(Patch.LIQUID_GLASS_NAVIGATION_BAR);
-                                    if (liveName != null && !liveName.isEmpty()) {
+                                    if (hasLetter(liveName)) {
                                         String nextMono = resolveMonogram(liveName);
                                         TextView tv = (TextView) avatarBadge;
                                         if (!nextMono.contentEquals(tv.getText())) {
