@@ -22,7 +22,7 @@
 
 - Zalo patch `Sharing.kt` removes one declared share-target only after checking resource IDs, target class, category and MIME types. Its tests verify fail-closed XML transformation and preservation of other declarations; they do not validate resulting Android chooser behavior.
 - Locket patch `Widget.kt` changes the two minimum resize dimensions while preserving initial grid metadata. Its tests exercise schema preconditions and the XML result; they do not verify user account, synced photos or device launcher behavior.
-- Both patch provenance records remain `UNVERIFIED`; no clean-room claim is made. README accurately labels Locket `MANUAL_TEST_REQUIRED` and Zalo `FAIL / BLOCKED`.
+- Both patch provenance records remain `UNVERIFIED`; origin remains undetermined. README accurately labels Locket `MANUAL_TEST_REQUIRED` and Zalo `FAIL / BLOCKED`.
 
 ## Morphe source review
 
@@ -33,3 +33,4 @@ Reviewed the current official [Morphe license](https://github.com/MorpheApp/morp
 - Keep PR #347 draft and do not merge or publish v2.0.0.
 - No remote branch `main`/`dev`, tag, release asset, signing key, Xiaomi device or existing emulator was modified.
 - Resume runtime work when the dedicated test phone is visible in ADB and a verified stock Zalo 26.12.02 APK set/signature is available. Preserve all test outcomes as exact PASS/FAIL/BLOCKED states.
+
