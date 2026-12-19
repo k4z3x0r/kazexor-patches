@@ -17,7 +17,8 @@
 - The complete root-DEX JNI declaration inventory covered seven DEX entries, 54,536 classes and 259,189 methods; it recorded 40 native libraries. Per-library relocation/table coverage is partial, so this does not prove all runtime registrations or calls.
 - Direct references show `com.zing.zalocore.connection.socket.LoaderUtils.a()` attempts to load `curl`, `leveldb-jni` and `znetwork`, then calls `nativeSetNativePath`. The extracted `lib/arm64-v8a/libznetwork.so` from the reviewed APK hashes to `b671210b5b039dd2666fe308f9034ddf31dfc43571feb6e4c8c888b813b7eb50`, matching the APK's recorded library entry.
 - `llvm-strings` and `llvm-readelf` found networking/protocol symbols such as peer-verification controls, checksums and `zproto_trust_verify_*`. These observations do not demonstrate a check of the APK's signing identity or explain the launch exit.
-- Function-level native analysis remains **NOT_RUN**: REA reported no configured ELF analysis provider on this host. The library was not executed. No new JNI or native patch was introduced.
+- Basic `llvm-objdump` disassembly found `nativeSetNativePath` at `0x2104c4`, a short branch to `initNativeLib`; the latter is a 1,216-byte function in the same library. The visible setup flow consumes JNI strings, assembles strings and writes Android log messages. `JNI_OnLoad` at `0x2104cc` obtains the JNI environment and calls registration routines for the socket, E2EE, download, HTTP and WebSocket native APIs. This is symbol- and instruction-level evidence, not a complete decompilation or control-flow reconstruction.
+- Detailed provider-backed native analysis remains **NOT_RUN**: REA reports no configured ELF analysis provider on this host. The library was not executed. No new JNI or native patch was introduced.
 
 ## Conclusion and release status
 
