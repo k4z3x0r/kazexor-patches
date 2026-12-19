@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import zipfile
 from test_zalo_exit import ZaloExitTest
+from verify_portfolio_apks import parse_signers, REPORT
 from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
 from measure_locket import network_totals
@@ -74,6 +75,54 @@ class GateTest(unittest.TestCase):
     def test_portfolio_false_release_count(self):
         self.update_evidence("engineering/portfolio/inventory.json", lambda rows: rows[0].update(publishedCatalogs=0))
         with self.assertRaisesRegex(ValueError, "Incorrect historical"):
+            audit(self.root)
+
+    def test_source_stamp_is_not_an_apk_signer(self):
+        stamp = "Source Stamp Signer certificate SHA-256 digest: " + "a" * 64
+        signer = "Signer #1 certificate SHA-256 digest: " + "b" * 64
+        self.assertEqual(parse_signers(stamp + "\r\n" + signer + "\r\n"), [["#1", "b" * 64]])
+        for text in (stamp, signer + "\n" + signer, signer + "\nSigner #2 certificate SHA-256 digest: bad"):
+            with self.assertRaisesRegex(ValueError, "Unrecognized APK signers"):
+                parse_signers(text)
+
+    def test_portfolio_cannot_promote_partial_publisher_match(self):
+        path = "engineering/portfolio/local-inputs.json"
+        self.update_evidence(path, lambda rows:
+            next(r for r in rows if r["task"] == "APP-18").update(publisherBaseline="PASS"))
+        with self.assertRaisesRegex(ValueError, "Unsupported publisher status"):
+            audit(self.root)
+
+    def test_portfolio_rejects_mismatched_split(self):
+        self.update_evidence(REPORT, lambda rows: rows[0]["parts"]["split_config.xxhdpi.apk"].update(
+            split="config.vi"))
+        with self.assertRaisesRegex(ValueError, "Split identity mismatch"):
+            audit(self.root)
+
+    def test_portfolio_rejects_swapped_api_signers(self):
+        def swap(rows):
+            for part in next(r for r in rows if r["task"] == "APP-15")["parts"].values():
+                first, second = part["signers"]
+                first[1], second[1] = second[1], first[1]
+        self.update_evidence(REPORT, swap)
+        with self.assertRaisesRegex(ValueError, "Signer mismatch"):
+            audit(self.root)
+
+    def test_portfolio_requires_all_stock_samples(self):
+        self.update_evidence("engineering/portfolio/APP-43-stock-api35.json",
+                             lambda data: data["samples"].pop())
+        with self.assertRaisesRegex(ValueError, "Stock launch samples"):
+            audit(self.root)
+
+    def test_reddit_preserves_failed_first_launch(self):
+        self.update_evidence("engineering/portfolio/APP-40-stock-api35.json",
+                             lambda data: data.update(firstLaunchCommandAccepted=True))
+        with self.assertRaisesRegex(ValueError, "Reddit first attempt"):
+            audit(self.root)
+
+    def test_duolingo_welcome_is_not_lesson_acceptance(self):
+        self.update_evidence("engineering/portfolio/APP-14-stock-api35.json",
+                             lambda data: data.update(learningPath="PASS"))
+        with self.assertRaisesRegex(ValueError, "Duolingo welcome"):
             audit(self.root)
 
     def test_unregistered_executables(self):

@@ -11,6 +11,7 @@ import zipfile
 from pathlib import Path
 import dependency_evidence
 import check_docs
+import verify_portfolio_apks
 
 ROOT = Path(__file__).resolve().parents[1]
 MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
@@ -47,6 +48,7 @@ TERMS = {
 }
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
+    *verify_portfolio_apks.FILES,
     dependency_evidence.REPORT, "package.json", "package-lock.json",
     "engineering/zalo-api35-reverse.json", "engineering/portfolio/public-sources.md",
     "engineering/zalo-api35-four-arms.json", "engineering/locket-api35-widget-retest.json",
@@ -547,6 +549,8 @@ def verify_portfolio(root, catalog, release):
                   f"Invalid exclusion: {name}")
         elif release:
             check(task["status"] == "PASS", f"Application review pending: {name}")
+
+    verify_portfolio_apks.verify(root)
 
 
 DEVICE_CASES = {
