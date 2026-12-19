@@ -1,0 +1,76 @@
+{
+  "runs": [
+    {
+      "variant": "stock",
+      "samples": [
+        {
+          "running": true,
+          "waitAfterStartSeconds": 3,
+          "foreground": true
+        },
+        {
+          "running": true,
+          "waitAfterStartSeconds": 7,
+          "foreground": true
+        },
+        {
+          "running": true,
+          "waitAfterStartSeconds": 15,
+          "foreground": true
+        }
+      ],
+      "exitRecords": [],
+      "status": "PASS",
+      "installedSha256": [
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ]
+    },
+    {
+      "variant": "resigned-unmodified-control",
+      "samples": [
+        {
+          "running": false,
+          "waitAfterStartSeconds": 3,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "waitAfterStartSeconds": 7,
+          "foreground": false
+        },
+        {
+          "running": false,
+          "waitAfterStartSeconds": 15,
+          "foreground": false
+        }
+      ],
+      "exitRecords": [
+        {
+          "reason": "EXIT_SELF",
+          "reasonCode": 1,
+          "status": 0
+        }
+      ],
+      "status": "FAIL",
+      "installedSha256": [
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a",
+        "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+      ]
+    }
+  ],
+  "environment": "Pixel 6 Google Play AVD user build, non-root, separate serial, 30-second post-install settle",
+  "abi": "x86_64,arm64-v8a",
+  "rawLogsStored": false,
+  "testedUtc": "2026-12-19T06:06:07Z",
+  "initialExitRecords": 0,
+  "betweenVariantExitRecords": 0,
+  "api": 35,
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "avd": "xor-api35-nonroot",
+  "package": "com.zing.zalo"
+}

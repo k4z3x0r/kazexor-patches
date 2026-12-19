@@ -41,6 +41,7 @@ REQUIRED_EVIDENCE = {
     "engineering/zalo-case.json",
     "engineering/zalo-api34.json",
     "engineering/zalo-api35-control-retest.json",
+    "engineering/zalo-api35-paired-retest.json",
     "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
@@ -273,6 +274,38 @@ def verify_android35_control(root, runtime, baseline):
               "Missing Android 15 Zalo exit evidence")
     check(data["status"] == observed == runtime["zalo"]["api35Control"],
           "Android 15 Zalo observation contradicts status")
+    paired = parse(root, "engineering/zalo-api35-paired-retest.json")
+    check(paired["avd"] == data["avd"] and paired["api"] == data["api"] and
+          paired["abi"] == data["abi"] and paired["package"] == baseline["name"] and
+          paired["versionName"] == baseline["versionName"] and
+          paired["versionCode"] == baseline["versionCode"] and
+          paired["testSigner"] == runtime["testCertificateSHA256"] and
+          paired["initialExitRecords"] == 0 and paired["betweenVariantExitRecords"] == 0 and
+          paired["rawLogsStored"] is False and len(paired["runs"]) == 2,
+          "Invalid paired Android 15 Zalo controls")
+    expected_runs = {
+        "stock": (sorted(baseline["parts"].values()), "PASS"),
+        "resigned-unmodified-control": (hashes, "FAIL"),
+    }
+    for run, expected_variant in zip(paired["runs"], expected_runs.items(), strict=True):
+        variant, (expected_hashes, expected_status) = expected_variant
+        check(run["variant"] == variant and run["installedSha256"] == expected_hashes and
+              run["status"] == expected_status and len(run["samples"]) == 3 and
+              [sample["waitAfterStartSeconds"] for sample in run["samples"]] == [3, 7, 15] and
+              all(type(sample["running"]) is bool and type(sample["foreground"]) is bool
+                  for sample in run["samples"]),
+              "Mismatched paired Android 15 Zalo run")
+        stayed = all(sample["running"] and sample["foreground"] for sample in run["samples"])
+        exits = run["exitRecords"]
+        if expected_status == "PASS":
+            check(stayed and exits == [], "Stock Zalo failed paired Android 15 control")
+        else:
+            check(not stayed and exits and all(row["reasonCode"] == 1 and row["reason"] == "EXIT_SELF" and
+                                                row["status"] == 0 for row in exits),
+                  "Signed control did not fail paired Android 15 test")
+    check(paired["runs"][0]["status"] == runtime["zalo"]["api35Stock"] and
+          paired["runs"][1]["status"] == runtime["zalo"]["api35Control"],
+          "Paired Android 15 result contradicts runtime status")
     return observed
 
 

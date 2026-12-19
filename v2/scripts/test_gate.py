@@ -339,6 +339,20 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Android 15 Zalo observation contradicts status"):
             audit(self.root)
 
+    def test_api35_paired_stock_must_remain_stable(self):
+        self.update_evidence("engineering/zalo-api35-paired-retest.json",
+                             lambda d: d["runs"][0].update(
+                                 samples=[dict(waitAfterStartSeconds=s, running=False, foreground=False)
+                                          for s in (3, 7, 15)]))
+        with self.assertRaisesRegex(ValueError, "Stock Zalo failed paired Android 15 control"):
+            audit(self.root)
+
+    def test_api35_paired_run_order_is_fixed(self):
+        self.update_evidence("engineering/zalo-api35-paired-retest.json",
+                             lambda d: d["runs"].reverse())
+        with self.assertRaisesRegex(ValueError, "Mismatched paired Android 15 Zalo run"):
+            audit(self.root)
+
     def test_long_observation_wrong_binary(self):
         self.update_evidence("engineering/soak-long.json", lambda d: d.update(installed="0" * 64))
         with self.assertRaisesRegex(ValueError, "Wrong extended observation"):

@@ -30,7 +30,8 @@
       "control": "FAIL",
       "patched": "FAIL"
     },
-    "api35Control": "FAIL"
+    "api35Control": "FAIL",
+    "api35Stock": "PASS"
   },
   "device": "REAL_DEVICE_TEST_REQUIRED",
   "battery": "REAL_DEVICE_TEST_REQUIRED",
