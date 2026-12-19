@@ -25,3 +25,7 @@ Tra tên bằng `aapt2 dump resources` trên từng phần có bảng tài nguy�
 1. **MANUAL_TEST_REQUIRED** sau khi xác minh nguồn. Trên điện thoại thử riêng không root, khi đứng yên, không cấp vị trí, dùng hai địa điểm công cộng nhập tay. Chỉ xem trước, không khởi hành. So tuyến ngắn và dài ở ba tùy chọn đơn vị, chữ 100% và 200%, hai hướng màn hình, tiếng Việt và tiếng Anh. Ghi trạng thái cắt chữ, kích thước khung và việc che khuất nút, không lưu hành trình hoặc tài khoản.
 2. Dừng nếu bản gốc hiển thị đủ hoặc có lựa chọn tương đương. Chỉ mở triển khai khi xác nhận đúng một nhãn riêng theo từng biến thể. Từ chối tài nguyên thiếu, trùng, dùng chung với chỉ rẽ, mốc tăng cường hoặc chia sẻ vị trí. Không chỉnh trị số, đơn vị, thứ tự tuyến, thông báo tốc độ, quyền hay giao diện dẫn đường.
 3. Đối chiếu gốc, đối chứng ký lại và ứng viên theo cùng thiết lập. Số và đơn vị phải đọc trọn, đúng như nhãn đầy đủ của bản gốc, không che thời gian hoặc vùng chạm. Thử đổi đơn vị rồi quay lại, đọc bằng TalkBack và hủy. Kiểm tra áp dụng lần hai không đổi thêm, bỏ chọn khôi phục, mã DEX giữ nguyên. Chưa chạy Maps hay dùng vị trí. Kiểm thử bản vá và Morphe **NOT_APPLICABLE** ở mốc khảo sát.
+
+## Kiểm tra lịch sử ký
+
+[Đối chiếu lịch sử](../48-signing-lineage.md) xác nhận cả 4 phần dùng cùng chuỗi 2 chứng thư từ `f0fd6c5b410f` đến `7ce83c1b71f3`. apksigner xác minh v3 và v3.1 trên từng tệp. Khai báo web chỉ khớp khóa đầu, nên giữ UNVERIFIED cho phép so trực tiếp và BLOCKED cho tính năng.

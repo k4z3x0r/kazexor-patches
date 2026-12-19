@@ -152,3 +152,7 @@ Xem [nguồn công khai theo sản phẩm](public-sources.md) và trường publ
 ## Đối chiếu chứng thư sau f1166f35
 
 [Kiểm tra lại 62 tệp](../47-publisher-links.md) cho kết quả 14/18 bộ khớp đầy đủ danh tính ký. Còn thiếu căn cứ cho WARP, Maps, Photos và Netflix. 56 gói vẫn ngoài danh mục v2. 57 vấn đề đang mở khi rà lại, đã phân loại thêm #353.
+
+## Bằng chứng đổi khóa ký
+
+[Kiểm tra 25 phần APK](../48-signing-lineage.md) xác nhận chuỗi chứng thư cho bảy ứng dụng. Maps, Photos và Netflix có chuỗi nối tới khóa cũ đã công bố. Không thay số bộ khớp trực tiếp hoặc mở thêm bản vá.

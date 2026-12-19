@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "32463d21bd980d5598107a39fb73010542f3904433b2ed29fdd85153105e6ca6",
+      "sha256": "f9d6f53e77f0320538ebadac1ad84da525cf8e5beabf7fa620493f14e6f733a8",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/publisher-links.json",
-      "sourceCommit": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a"
+      "review": "engineering/reviews/signing-lineage.json",
+      "sourceCommit": "6d425eb84f3449d24137d087bad7827827a12b60"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -976,9 +976,9 @@
         "scripts/test_gate.py",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "sourceCommit": "6b8ed9eca048de6bc17ff8ae5de44c55bfcfa40a",
-      "review": "engineering/reviews/publisher-links.json",
-      "sha256": "6f195a19dde42069ade738b7edac9bbd1b700652e7e5132d2d9c5d8480c474a7"
+      "sourceCommit": "6d425eb84f3449d24137d087bad7827827a12b60",
+      "review": "engineering/reviews/signing-lineage.json",
+      "sha256": "58a5b80aefcec770f71acaac61f8b7ebc23d29fc63dbb1d7abf88c48bb07d428"
     }
   ],
   "patches": [
@@ -1059,7 +1059,7 @@
     "engineering/reviews/locket-login.json": "2122faa091133bed655c4be477ce3de9ba8e3fb42636e803956903857a5ff63c",
     "engineering/locket-login-entry.json": "61a093ef48a367af853ea0b7cb34d014e40a9bb95371032d56c57c419cd249f0",
     "engineering/reviews/portfolio-checks.json": "f758f45e24210f2de9786db17894ebc94ade71c1731ffb7ed12416dbbb7b7f68",
-    "engineering/portfolio/verified-inputs.json": "f3cbe9ad7baeb1b75cba1aa748c4e47fb270d4e5459ebb70d491d01364cdf270",
+    "engineering/portfolio/verified-inputs.json": "5bbf9280de4f06a4514c11cc480158356dde06994eb7f7fda7beab7db008ce1a",
     "engineering/portfolio/APP-14-stock-api35.json": "fd5a9b1f2a3d6379f46ff55b67258d43b7b0b9b55b056facd16b02d3dc4242b3",
     "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",
     "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743",
@@ -1082,6 +1082,7 @@
     "engineering/45-dev-followup.md": "3434bceaff806ad97aa66757ae3746b50238961c801ed86a484d753f4d8e3de4",
     "engineering/reviews/locket-exits.json": "aaadb89a4514145228a6f6437859c06f8adacfda45f51ca640becc54274fe8f3",
     "engineering/reviews/publisher-links.json": "409089d7e979c0718b81466a252b947ca972f2666a5fc03f160c6ef7aaa747d1",
-    "engineering/portfolio/publisher-links.json": "ca9efe7cdbc130094d7faad7b04858b6156aeb331232ec593d3dfb913568a043"
+    "engineering/portfolio/publisher-links.json": "ca9efe7cdbc130094d7faad7b04858b6156aeb331232ec593d3dfb913568a043",
+    "engineering/reviews/signing-lineage.json": "2798bce1793255c6d8472c867f3eb60a9a0790fc1167f1ec1f12d7ba8f01ddb3"
   }
 }

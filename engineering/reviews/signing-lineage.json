@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "6d425eb84f3449d24137d087bad7827827a12b60",
+  "rationale": "Mở rộng phép đối chiếu của dự án bằng đầu ra apksigner 36.0.0 trên từng APK. Kiểm tra thứ tự lịch sử, hai khoảng API, nguồn khai báo, sự nhất quán giữa các phần và việc giữ chứng thư trung gian. Chỉ ghi dấu vân tay công khai, không dùng mã sản phẩm 1.x.",
+  "files": {
+    "scripts/test_gate.py": "f9d6f53e77f0320538ebadac1ad84da525cf8e5beabf7fa620493f14e6f733a8",
+    "scripts/verify_portfolio_apks.py": "58a5b80aefcec770f71acaac61f8b7ebc23d29fc63dbb1d7abf88c48bb07d428"
+  },
+  "commits": {
+    "scripts/test_gate.py": "6d425eb84f3449d24137d087bad7827827a12b60",
+    "scripts/verify_portfolio_apks.py": "6d425eb84f3449d24137d087bad7827827a12b60"
+  }
+}

@@ -21,3 +21,7 @@
 3. Chỉ mở triển khai khi xác nhận được bố cục riêng cho mẫu. Thử âm với cấu trúc thiếu, trùng, biến thể ngang chưa xác minh và tài nguyên dùng chung. So bản gốc, đối chứng ký lại và ứng viên. Yêu cầu đọc đủ chữ, điều khiển vẫn dễ chạm, không đổi lựa chọn, không thay giao diện phát, áp dụng lần hai không đổi thêm và bỏ chọn phục hồi XML gốc.
 
 Chưa cài, chạy Netflix, truy cập hồ sơ hay thử phát nội dung. Kiểm thử bản vá và Morphe **NOT_APPLICABLE** ở mốc khảo sát.
+
+## Kiểm tra lịch sử ký
+
+[Đối chiếu lịch sử](../48-signing-lineage.md) xác nhận cả 4 phần dùng cùng chuỗi 3 chứng thư từ `363863596ea9` đến `86e17577ebe9`. apksigner xác minh v3 và v3.1 trên từng tệp. Khai báo web chỉ khớp khóa đầu, nên giữ UNVERIFIED cho phép so trực tiếp và BLOCKED cho tính năng.

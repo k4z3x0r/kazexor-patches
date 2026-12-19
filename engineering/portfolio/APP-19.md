@@ -20,3 +20,7 @@
 3. Khi có ứng viên, so bản gốc, đối chứng ký lại và bản vá. Kiểm tra không thay số cột, vùng cuộn hoặc thao tác kéo. Mở cài đặt sao lưu thư mục trên máy thử nếu sẵn có, xác nhận không có lớp nổi che nút dưới rồi thoát không đổi lựa chọn. Kiểm tra bỏ chọn khi dựng lại phục hồi hành vi gốc. Kiểm thử bản vá và Morphe **NOT_APPLICABLE** ở mốc này.
 
 Chưa chạy ứng dụng hoặc truy cập thư viện ảnh. Không đọc mã triển khai cũ, không thay đổi danh mục hay dữ liệu thiết bị.
+
+## Kiểm tra lịch sử ký
+
+[Đối chiếu lịch sử](../48-signing-lineage.md) xác nhận cả 5 phần dùng cùng chuỗi 2 chứng thư từ `3d7a1223019a` đến `5aad2bee6db9`. apksigner xác minh v3 và v3.1 trên từng tệp. Khai báo web chỉ khớp khóa đầu, nên giữ UNVERIFIED cho phép so trực tiếp và BLOCKED cho tính năng.
