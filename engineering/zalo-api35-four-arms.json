@@ -1,0 +1,202 @@
+{
+  "startedUtc": "2026-12-19T15:11:41+00:00",
+  "source": "87826ed54221b2aaeab5b7e88460748cc01d99fb",
+  "bundle": "0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65",
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "api": 35,
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "debuggable": false,
+  "abi": "x86_64,arm64-v8a",
+  "settleSeconds": 30,
+  "stockSigner": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "runs": {
+    "stock": {
+      "installedSha256": [
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": true,
+          "foreground": true
+        }
+      ],
+      "exits": [],
+      "pidScopedMarkers": {
+        "systemExitZero": 0,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0
+      },
+      "status": "PASS"
+    },
+    "control": {
+      "installedSha256": [
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a",
+        "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        {
+          "reason": "EXIT_SELF",
+          "status": 0,
+          "subreason": "UNKNOWN"
+        }
+      ],
+      "pidScopedMarkers": {
+        "systemExitZero": 1,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0
+      },
+      "status": "FAIL"
+    },
+    "mergedControl": {
+      "installedSha256": [
+        "705f29fa0806d530703e3ca3a9aed9d86f56f95fc0ca047dacc956c96f700c2d"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        {
+          "reason": "EXIT_SELF",
+          "status": 0,
+          "subreason": "UNKNOWN"
+        }
+      ],
+      "pidScopedMarkers": {
+        "systemExitZero": 1,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0
+      },
+      "status": "FAIL"
+    },
+    "patched": {
+      "installedSha256": [
+        "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        {
+          "reason": "EXIT_SELF",
+          "status": 0,
+          "subreason": "UNKNOWN"
+        }
+      ],
+      "pidScopedMarkers": {
+        "systemExitZero": 1,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "decompressedPayloadComparison": {
+    "base.apk": {
+      "entriesBefore": 10299,
+      "entriesAfter": 10299,
+      "changed": []
+    },
+    "split_config.arm64_v8a.apk": {
+      "entriesBefore": 41,
+      "entriesAfter": 41,
+      "changed": []
+    },
+    "split_config.xxhdpi.apk": {
+      "entriesBefore": 632,
+      "entriesAfter": 632,
+      "changed": []
+    },
+    "mergedControlToPatched": {
+      "entriesBefore": 10968,
+      "entriesAfter": 10968,
+      "changed": [
+        "res/xml/sharing_shortcut.xml"
+      ]
+    }
+  }
+}
