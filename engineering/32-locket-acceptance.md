@@ -40,3 +40,9 @@ Mốc `494297693543b18b0da69eca481e8f20ffd79575` đã ghi yêu cầu hạ 110 dp
 | Đã vá | 452 × 588 | 205 × 588 | 205 × 273 | MainActivity, giữ kích thước | 452 × 588 |
 
 Đơn vị là pixel của phần tử widget_image trên Pixel Launcher. **PASS** cho thao tác thay đổi kích thước, mở ứng dụng và phóng lại trước đăng nhập. Toàn bộ nghiệm thu tính năng vẫn **MANUAL_TEST_REQUIRED**. Không phát hành từ kết quả này.
+
+## Mở lại máy ảo có camera mô phỏng
+
+Ngày 19/12/2026 UTC, khởi động lại máy ảo kazexor-widget-35 không nạp ảnh trạng thái, giữ dữ liệu thử, hai lõi, yêu cầu 2.048 MiB RAM, camera sau virtualscene và camera trước emulated. Đối chiếu tên máy, bản dựng và toàn bộ đường dẫn APK đã cài với [hồ sơ bản vá](widget-patched.json). SHA-256 trùng 3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12.
+
+Gọi MainActivity bằng am start -W. **PASS** cho mở lại. Hoạt động tiền cảnh thuộc com.locket.Locket ở giây 3, 7, 15 và 65 tính từ khi lệnh trả về. Không thấy bản ghi thoát do lỗi hoặc ANR trong ApplicationExitInfo của gói. Android có khai báo camera trước và sau. Chưa xác nhận ứng dụng có thể chụp, gửi hoặc nhận ảnh. Đã mở cửa sổ cho chủ tài khoản tự thao tác. Không đọc nội dung màn hình hoặc thông tin đăng nhập.

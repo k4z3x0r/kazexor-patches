@@ -56,3 +56,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 - 05A–05C dùng các nhánh codex/v2-review-product, codex/v2-review-lab và codex/v2-review-tools tại các thư mục task-review tương ứng. Đã ghép 22 mã băm vào biên bản mới. Tệp phát hành còn lại được ghi nhận chuyển thể từ mẫu. Không thay quyết định về khả năng phân phối.
 - 03 [đảo thứ tự thử](34-zalo-reverse.md) vẫn tái hiện tự thoát khi chỉ ký lại. 07 [quét lịch sử MIT](35-mit-review.md) kiểm tra mọi đối tượng Git tại 378 thẻ. Không tự sửa mô tả công khai.
 - 08 đã mở nhánh và thư mục riêng đúng tên trong sổ cho APP-14, APP-40, APP-43. [Kết quả](portfolio/README.md) giữ cả ba ngoài phân phối, chờ chứng cứ hành vi và giải pháp có phạm vi riêng.
+
+## Mẫu khởi động Android 15
+
+Đã đối chiếu 11 phần của ba bộ gốc, mã gói, phiên bản và dấu vân tay với hồ sơ đầu vào. [Duolingo](portfolio/APP-14-stock-api35.json), [Reddit](portfolio/APP-40-stock-api35.json) và [Spotify](portfolio/APP-43-stock-api35.json) đều giữ tiền cảnh ở bốn mốc đến giây 65 khi mở bằng thành phần đã xác định. Reddit có lần gọi theo tên gói trả mã 1 trước đó. Không chuyển kết quả mở ứng dụng thành nghiệm thu tính năng. [Locket](32-locket-acceptance.md) đã mở lại với camera mô phỏng. Còn chờ chủ tài khoản tự đăng nhập và thử tương tác.
