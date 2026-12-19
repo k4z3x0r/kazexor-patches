@@ -12,6 +12,13 @@
 - The two direct callers of `SigningInfo.getApkContentsSigners()` are also scoped to other packages: `AuthorizationAppView.Q6(String)` serializes the certificate for the package passed as its argument, and `StartupHelperProvider.query(...)` checks a different calling UID against its configured allowlist. The provider skips that caller-verification branch when `Binder.getCallingUid() == Process.myUid()`.
 - No direct DEX invoke to `PackageManager.hasSigningCertificate` or `getPackageArchiveInfo` was found by the provider. This is a bounded negative result: it does not exclude reflection, JNI, native checks, indirect calls, or other signing-related code paths.
 
+## Native-loading path
+
+- The complete root-DEX JNI declaration inventory covered seven DEX entries, 54,536 classes and 259,189 methods; it recorded 40 native libraries. Per-library relocation/table coverage is partial, so this does not prove all runtime registrations or calls.
+- Direct references show `com.zing.zalocore.connection.socket.LoaderUtils.a()` attempts to load `curl`, `leveldb-jni` and `znetwork`, then calls `nativeSetNativePath`. The extracted `lib/arm64-v8a/libznetwork.so` from the reviewed APK hashes to `b671210b5b039dd2666fe308f9034ddf31dfc43571feb6e4c8c888b813b7eb50`, matching the APK's recorded library entry.
+- `llvm-strings` and `llvm-readelf` found networking/protocol symbols such as peer-verification controls, checksums and `zproto_trust_verify_*`. These observations do not demonstrate a check of the APK's signing identity or explain the launch exit.
+- Function-level native analysis remains **NOT_RUN**: REA reported no configured ELF analysis provider on this host. The library was not executed. No new JNI or native patch was introduced.
+
 ## Conclusion and release status
 
 - This review did not identify an app-self-certificate check that explains the observed exit. The Google/Android paths found above are not a verified Zalo launch-failure root cause.
@@ -24,6 +31,7 @@
 - `PackageManager.getPackageInfo` direct-reference records: `ev_cb77ce2e328fdb6f32a3ba72389bf01fc6249182f2c181a8613b98e16e4c3d36`, `ev_c5588c0d9688c6544e6e3535fa3023f820e8f4f080704f77ecc55f10766c11e6`.
 - Signing-info references: `ev_d22f43f2988edda3b0c1b223687e6f016fded3b0db27ff06d8aa941310044cdd`, `ev_7a546b8f2133587cdc329f5ad68fd1bb1ab122e959de73be6e57612603d77bd5`.
 - Google verifier method body and caller: `ev_c66c4b3d96edc60bb29390dc70f9a0563c19d494e3ab659c89775db6bbadb052`, `ev_f9d254ae8cd4eee8b25bdaa3a537e21aa113ddacbe1689d733bc3c1345fdc69b`.
+- JNI inventory parent: `ev_c0e9a1476f666c0545dbee74450fbebd28269192afdd3f958ac0f1e5c607f199`.
 
 These retained REA identifiers are analysis-session references, not substitutes for the exact artifact hash, source DEX comparison, or the observations recorded above.
 
