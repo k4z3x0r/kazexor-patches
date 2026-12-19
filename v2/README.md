@@ -1,6 +1,15 @@
 ![KazeXor Patches v2 · Chưa phát hành](.github/assets/kazexor-banner-v2.svg)
 
-**Bản thử 2.0.0-dev.1 chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher. Zalo tự thoát sau khi ký thử và có 42 tên tài nguyên thay đổi ngoài XML dự kiến. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
+**Chưa đủ điều kiện phát hành.** Locket cho phép thu nhỏ widget trên Pixel Launcher. Zalo tự thoát sau khi ký thử. Hai bản vá đều mặc định bỏ chọn. Chưa khuyến nghị cài trên điện thoại cá nhân.
+
+<!-- PATCHES_START -->
+**2.0.0-dev.1** · **2 bản vá** cho **2 ứng dụng** · [Chi tiết và giới hạn](PATCHES.md)
+
+| Ứng dụng | Phiên bản thử | Khởi động | Nghiệm thu tính năng |
+|---|---|---|---|
+| [**Locket**](PATCHES.md#locket-comlocketlocket) | 2.6.0 | `PASS` | `MANUAL_TEST_REQUIRED` |
+| [**Zalo**](PATCHES.md#zalo-comzingzalo) | 26.12.02 | `FAIL` | `BLOCKED` |
+<!-- PATCHES_END -->
 
 [Danh mục](PATCHES.md) · [Kết quả kiểm tra](docs/REBUILD_REPORT.md) · [Nguồn gốc](docs/PROVENANCE.md) · [Ghi nhận lịch sử](https://github.com/k4z3x0r/kazexor-patches/tree/494297693543b18b0da69eca481e8f20ffd79575/engineering/v2/history)
 
@@ -12,6 +21,7 @@ Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. D�
 
 ```sh
 JAVA_TOOL_OPTIONS=-Duser.timezone=UTC ./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
+python .github/scripts/generate_patches_readme.py --check
 python scripts/provenance_attribution_gate.py --strict
 python scripts/verify_dex.py "$ANDROID_HOME/build-tools/36.0.0/dexdump"
 python scripts/test_gate.py

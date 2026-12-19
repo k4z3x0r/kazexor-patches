@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 import dependency_evidence
+import check_docs
 
 ROOT = Path(__file__).resolve().parents[1]
 MODIFIED = "Modified by https://github.com/k4z3x0r/kazexor-patches"
@@ -16,6 +17,7 @@ ORIGINS = {"UPSTREAM_DERIVED", "VERBATIM_UPSTREAM", "THIRD_PARTY_DEPENDENCY", "U
            "GENERATED", "VERIFIED_ORIGINAL"}
 TEMPLATE = "14c57f5ed8013ca20bc8e39b0b5fd558a859331e"
 TEMPLATE_FILES = {
+    ".github/scripts/generate_patches_readme.py": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2",
     "patches/build.gradle.kts": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878",
     "settings.gradle.kts": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc",
     "gradle/libs.versions.toml": "e66917ee11013307f5c160bb524f6fb1538c9861d9b78fb37b0b1ffa3f11bbb5",
@@ -196,7 +198,8 @@ def verify_origins(root, records, pins):
             check(origin == kind and item.get("sourceCommit") == TEMPLATE and
                   item.get("upstreamSha256") == sha and item["research"] == url, f"Template mismatch: {path}")
             if kind == "UPSTREAM_DERIVED":
-                check(read(root, path).splitlines()[:2] == ["// Source: " + url, "// " + MODIFIED],
+                prefix = "# " if path.endswith(".py") else "// "
+                check(read(root, path).splitlines()[:2] == [prefix + "Source: " + url, prefix + MODIFIED],
                       f"Attribution: {path}")
         elif path in WRAPPER:
             check(origin == "THIRD_PARTY_DEPENDENCY" and item["license"] == "Apache-2.0" and
@@ -263,12 +266,6 @@ def audit(root=ROOT, release=False, verbose=False):
         doc = read(root, path)
         check(not re.search(r"clean[\s‐‑_-]*room|100%\s+independent|KazeXor Name & Branding Restriction", doc, re.I),
               f"Unsupported claim: {path}")
-        if path.endswith(".md"):
-            for target in re.findall(r"\]\(([^)\s]+)\)", doc):
-                if target.startswith(("https://", "#")):
-                    continue
-                local = ((root / path).parent / target.split("#")[0]).resolve()
-                check(local.is_relative_to(root.resolve()) and local.is_file(), f"Broken link: {path} -> {target}")
     patches = {p["name"]: p for p in catalog["patches"]}
     check(len(patches) == len(catalog["patches"]) == len(reg["patches"]) == len(baseline) == 2,
           "Duplicate or missing patch")
@@ -352,6 +349,7 @@ def audit(root=ROOT, release=False, verbose=False):
         check(runtime["release"] == runtime["device"] == "PASS", "Device acceptance unavailable")
         check(all(item["origin"] != "UNVERIFIED" for item in records.values()), "Origin review pending")
         check(all(item["verification"] == "PASS" for item in records.values()), "Verification pending")
+    check_docs.verify(root, files)
 
 
 if __name__ == "__main__":

@@ -40,6 +40,28 @@ jobs:
             -o "$RUNNER_TEMP/archived-source.zip"
           python engineering/v2/test_origins.py --archive "$RUNNER_TEMP/archived-source.zip"
           python engineering/v2/import_review.py --archive "$RUNNER_TEMP/archived-source.zip"
+  preparation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Exercise the existing prepare hook with a local Git remote
+        working-directory: .
+        run: python engineering/v2/prepare_test.py
   candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -61,6 +83,7 @@ jobs:
         run: |
           ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList --dependency-verification strict --no-build-cache --no-daemon
           git diff --exit-code -- patches-list.json
+          python scripts/check_docs.py
           python scripts/provenance_attribution_gate.py --strict
           dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump | sort -V | tail -1)"
           test -x "$dexdump"
@@ -74,7 +97,7 @@ jobs:
           sha256sum -c "$RUNNER_TEMP/mpp.sha256"
           git diff --exit-code -- patches-list.json
   acceptance:
-    needs: [candidate, history]
+    needs: [candidate, history, preparation]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

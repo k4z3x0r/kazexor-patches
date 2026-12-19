@@ -77,6 +77,51 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             audit(self.root)
 
+    def test_documented_patch_count(self):
+        path = self.root / "README.md"
+        path.write_text(path.read_text(encoding="utf8").replace("2 bản vá", "99 bản vá"), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Catalog documentation"):
+            audit(self.root)
+
+    def test_documented_target(self):
+        path = self.root / "PATCHES.md"
+        path.write_bytes(path.read_bytes().replace(b"26.12.02", b"26.12.99"))
+        with self.assertRaisesRegex(ValueError, "Catalog documentation"):
+            audit(self.root)
+
+    def test_local_link_destination(self):
+        path = self.root / "SUPPORT.md"
+        original = path.read_text(encoding="utf8")
+        for target in ("PATCHES.md#missing", "#nonexistent", "../outside.md", "missing.md"):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "Broken (anchor|link)"):
+                path.write_text(original + f"\n[Test]({target})\n", encoding="utf8")
+                audit(self.root)
+
+    def test_catalog_source_citation_order(self):
+        name = ".github/scripts/generate_patches_readme.py"
+        path = self.root / name
+        lines = path.read_text(encoding="utf8").splitlines(keepends=True)
+        path.write_text("".join([lines[1], lines[0], *lines[2:]]), encoding="utf8")
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"] == name).update(sha256=source_hash(path)))
+        with self.assertRaisesRegex(ValueError, "Attribution"):
+            audit(self.root)
+
+    def test_documented_failure(self):
+        path = self.root / "PATCHES.md"
+        path.write_text(path.read_text(encoding="utf8").replace("FAIL", "PASS"), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Catalog documentation"):
+            audit(self.root)
+
+    def test_incomplete_catalog_markers(self):
+        path = self.root / "README.md"
+        for marker in ("<!-- PATCHES_START -->", "<!-- PATCHES_END -->"):
+            original = (ROOT / "README.md").read_text(encoding="utf8")
+            for altered in (original.replace(marker, ""), original + marker):
+                with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "Catalog documentation"):
+                    path.write_text(altered, encoding="utf8")
+                    audit(self.root)
+
     def test_wrong_version(self):
         self.change("patches-list.json", lambda c: c.update(version="9.0.0"))
         with self.assertRaisesRegex(ValueError, "Version mismatch"):

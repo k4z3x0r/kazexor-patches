@@ -2,6 +2,30 @@
   "version": "2.0.0-dev.1",
   "files": [
     {
+      "path": ".github/scripts/generate_patches_readme.py",
+      "sha256": "79eabd9e9c33463849e0540e5eafb2c629cbb29fa3d065f01d6c95db9f456e0c",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "component": "catalog-docs",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/.github/scripts/generate_patches_readme.py",
+      "history": "2026-12-19 · bản thử dùng trạng thái từ biên bản, tạo tài liệu ngoại tuyến và kiểm tra đồng bộ",
+      "dependencies": [
+        "Python 3.12+",
+        "patches-list.json",
+        "docs/compatibility/stock.json",
+        "engineering/runtime.json",
+        "engineering/apk-comparison.json"
+      ],
+      "verification": "PASS",
+      "tests": [
+        "python .github/scripts/generate_patches_readme.py --check",
+        "scripts/test_gate.py"
+      ],
+      "sourceCommit": "14c57f5ed8013ca20bc8e39b0b5fd558a859331e",
+      "upstreamSha256": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2"
+    },
+    {
       "path": "device/AndroidManifest.xml",
       "sha256": "49e81493acbdd397a71b46854e4699e425e12c1aacc7ac7c527f27c476a18feb",
       "author": "KazeXor contributors · AI-assisted",
@@ -290,6 +314,23 @@
       ]
     },
     {
+      "path": "scripts/check_docs.py",
+      "sha256": "907db71f8397baf0824e8dd38151351d488d29fcb0c2e8200e5c9b41e58212e7",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "verification",
+      "research": "engineering/01-requirements.md",
+      "history": "2026-12-19 · triển khai v2, chờ rà soát độc lập",
+      "dependencies": [
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "scripts/test_gate.py"
+      ]
+    },
+    {
       "path": "scripts/compare_apks.py",
       "sha256": "8de09722a2a90ea00398ca096e18c60987813f291b903477cdfc0754e8cb763c",
       "author": "KazeXor contributors · AI-assisted",
@@ -387,7 +428,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "f90b09904f7b70fc0d7ed7c5d9d4ed96ed18e0d7f65f3c53427406bceff4d35f",
+      "sha256": "0ba0606ea7a4735fc42d31451fb21c354c8ea4d9dfe541d7651bace690034e1d",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -424,7 +465,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "927d7095c72281cf41fcb2afd990ea462bcbcef35f3d646f23c516ac05fd0d75",
+      "sha256": "f85b11421e563c481bb812fce8a20825d9d231d4df59b2e5afb029f25434dca1",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -569,7 +610,7 @@
     "engineering/validation.json": "5cbf709da143e4233d23556982dc8c5ebfdd3c52e3f50e7b03cf3da7d1b2fcfe",
     "engineering/runtime.json": "59fa93558d471c7e836b11cd816427ca2756135ffa4bc3b6583004ae4278696d",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
-    "THIRD_PARTY_NOTICES.md": "3dc0f8a1c842d310f13028e1abcf55a22ad76962aa57730518ef2e776ebe3441",
+    "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
     "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321"
   }

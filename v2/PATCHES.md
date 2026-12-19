@@ -1,10 +1,34 @@
-# Hai bản vá thử nghiệm
+# Danh mục bản thử
 
-Danh mục [do Morphe tạo](patches-list.json) cho phiên bản 2.0.0-dev.1. Chưa có gói v2 công khai. Cả hai thay đổi đều cố định tại lúc vá và mặc định bỏ chọn.
+**2.0.0-dev.1** · **2 bản vá** cho **2 ứng dụng** · [Danh mục Morphe](patches-list.json) · [Trang chính](README.md)
 
-| Ứng dụng | Tên trong Morphe | Tác dụng và giới hạn |
-|---|---|---|
-| Zalo 26.12.02 · 261202901 · API 32+ | Hide conversation shortcuts in Android sharing | Bỏ khai báo đích hội thoại khỏi XML chia sẻ. Không xóa gợi ý đã lưu hay dịch vụ chọn người nhận cũ. Zalo tự thoát khi thử gói đã ký lại. |
-| Locket 2.6.0 · 684 · API 29+ | Allow a narrower home screen widget | Giảm ngưỡng kéo hai chiều từ 110 xuống 48 dp. Lúc thêm vẫn là 2 × 2 ô. Kích thước khả dụng tùy trình khởi chạy. |
+Các bản vá tĩnh mặc định bỏ chọn. Dựng lại từ [APK gốc](docs/compatibility/stock.json) và bỏ chọn bản vá để hoàn tác. Không cài đè ứng dụng đang chứa dữ liệu.
 
-Chỉ thử với các phần APK arm64-v8a đã ghi trong [hồ sơ tương thích](docs/compatibility/stock.json). Để hoàn tác hãy dựng lại từ đầu vào gốc, bỏ chọn bản vá. Không ghi đè ứng dụng đang chứa dữ liệu. [Tiêu chí nghiệm thu](engineering/01-requirements.md).
+## Locket (com.locket.Locket)
+
+2.6.0 · mã 684 · API 29 trở lên · arm64-v8a
+
+**Allow a narrower home screen widget**
+
+Lower both Locket widget resize limits from 110 dp to 48 dp. The initial size stays at 2 × 2 cells. Available sizes depend on your launcher.
+
+Khởi động `PASS` · Nghiệm thu tính năng `MANUAL_TEST_REQUIRED`
+
+Ngưỡng kéo giảm từ 110 xuống 48 dp trên cả hai chiều. Kích thước ban đầu vẫn là 2 × 2 ô. [Pixel Launcher](engineering/02-widget-launcher.md) cho phép thu xuống 1 × 1 ô.
+Chưa xác minh ảnh, đồng bộ và cắt xén sau đăng nhập.
+
+## Zalo (com.zing.zalo)
+
+26.12.02 · mã 261202901 · API 32 trở lên · arm64-v8a
+
+**Hide conversation shortcuts in Android sharing**
+
+Remove Zalo's sharing shortcut declaration while keeping the normal share action. Older chooser services and cached suggestions may remain.
+
+Khởi động `FAIL` · Nghiệm thu tính năng `BLOCKED`
+
+Bỏ khai báo hội thoại trong bảng chia sẻ Android. Gợi ý cũ có thể còn trong bộ nhớ đệm hoặc dịch vụ chọn người nhận.
+Bản ký thử [tự thoát khi khởi động](engineering/06-zalo-split.md).
+[Đối chứng APK](engineering/05-apk-comparison.md) ghi nhận 42 tên tài nguyên thay đổi ngoài XML dự kiến.
+
+[Tiêu chí nghiệm thu](engineering/01-requirements.md) · [Kết quả kiểm thử](docs/REBUILD_REPORT.md)
