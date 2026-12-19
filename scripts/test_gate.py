@@ -7,11 +7,44 @@ from test_zalo_exit import ZaloExitTest
 from verify_portfolio_apks import parse_signers, REPORT
 from validate_stock import check_scope, verify_locket_identity
 from check_docs import resolve
-from measure_locket import network_totals
+from measure_locket import crash_count, exit_snapshot, network_totals
 from compare_apks import resource_names
 from observe_zalo_isolated import filtered_crash_diagnostics
 from pathlib import Path
 from provenance_attribution_gate import ROOT, audit, source_hash, verify_device_record, DEVICE_CASES
+
+
+class LocketExitTest(unittest.TestCase):
+    header = "ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)\n"
+    record = ("  ApplicationExitInfo #0:\n"
+              "    timestamp=2026-12-19 10:10:00.125 pid=123 realUid=10010\n"
+              "    process=com.locket.Locket reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0\n"
+              "    description=private-value reason=6 (ANR)\n")
+
+    def test_numeric_reasons_and_secondary_process(self):
+        self.assertEqual(exit_snapshot(self.header), ())
+        for code, expected in [(4, 1), (5, 1), (6, 1), (10, 0), (1, 0)]:
+            with self.subTest(code=code):
+                raw = self.record.replace("reason=4", f"reason={code}").replace("Locket reason", "Locket:worker reason")
+                snapshot = exit_snapshot(self.header + raw)
+                self.assertEqual(crash_count(snapshot), expected)
+                self.assertNotIn("private-value", repr(snapshot))
+
+    def test_replacement_with_same_reason_changes_snapshot(self):
+        first = exit_snapshot(self.header + self.record)
+        for before, after in [("pid=123", "pid=124"), ("00.125", "00.126")]:
+            self.assertNotEqual(first, exit_snapshot(self.header + self.record.replace(before, after)))
+        other = self.record.replace("pid=123", "pid=999")
+        pair = exit_snapshot(self.header + self.record + other)
+        self.assertEqual(pair, exit_snapshot(self.header + other + self.record))
+        self.assertEqual(crash_count(pair), 2)
+
+    def test_malformed_or_unrelated_records_fail_closed(self):
+        for part in ("pid=123", "timestamp=", "ApplicationExitInfo #0:", "reason=4", "com.locket.Locket"):
+            with self.subTest(part=part), self.assertRaises(RuntimeError):
+                exit_snapshot(self.header + self.record.replace(part, "invalid"))
+        with self.assertRaises(RuntimeError):
+            exit_snapshot(self.record)
 
 
 class GateTest(unittest.TestCase):
@@ -480,6 +513,16 @@ class GateTest(unittest.TestCase):
     def test_missing_pin(self):
         self.change("docs/provenance-registry.json", lambda reg: reg["pinned"].pop("NOTICE"))
         with self.assertRaisesRegex(ValueError, "Missing protected"):
+            audit(self.root)
+
+    def test_boolean_is_not_a_count_of_crashes(self):
+        self.update_evidence("engineering/perf-patched.json", lambda s: s.update(crashOrAnrExits=False))
+        with self.assertRaisesRegex(ValueError, "Incomplete Locket"):
+            audit(self.root)
+
+    def test_boolean_is_not_a_count_of_exits(self):
+        self.update_evidence("engineering/soak-patched.json", lambda s: s.update(newExitRecords=False))
+        with self.assertRaisesRegex(ValueError, "Incomplete observation"):
             audit(self.root)
 
     def test_partial_sample(self):

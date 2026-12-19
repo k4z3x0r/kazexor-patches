@@ -143,7 +143,7 @@ def verify_samples(root):
               sample["build"] == widget["build"] and sample["installed"] == widget["installed"],
               "Performance input mismatch")
         check(sample["elapsedSeconds"] >= 81 and sample["foregroundChecks"] == 12 and
-              sample["crashOrAnrExits"] == 0 and
+              type(sample["crashOrAnrExits"]) is int and sample["crashOrAnrExits"] == 0 and
               all(len(sample[key]) == 3 and all(type(n) is int and n > 0 for n in sample[key])
                   for key in ("coldMs", "pssKiB")) and
               all(type(sample[key]) is int and sample[key] >= 0 for key in ("receivedBytes", "sentBytes")),
@@ -381,7 +381,8 @@ def verify_repeated_launches(root):
           all(type(s[k]) is int and s[k] > 0 for s in samples for k in ("warmupMs", "coldMs", "pssKiB")),
           "Incomplete paired launches")
     observations = soak["samples"]
-    check(soak["processUnchanged"] is True and soak["newExitRecords"] == 0 and len(observations) == 21 and
+    check(soak["processUnchanged"] is True and type(soak["newExitRecords"]) is int and
+          soak["newExitRecords"] == 0 and len(observations) == 21 and
           all(30 * i <= s["seconds"] < 30 * (i + 1) and s["pssKiB"] > 0 and
               s["returnedHome"] is (i in (4, 8, 12, 16, 20)) for i, s in enumerate(observations)),
           "Incomplete observation window")

@@ -15,6 +15,38 @@ def require(ok, detail):
         raise RuntimeError(detail)
 
 
+CRASH_OR_ANR = frozenset({4, 5, 6})
+
+
+def exit_snapshot(data):
+    """Chỉ giữ định danh bản ghi trong bộ nhớ, không lưu mô tả hay nhật ký."""
+    require("PROCESS EXIT INFO" in data, "Thiếu tiêu đề hồ sơ thoát")
+    chunks = re.split(r"(?m)^[ \t]*ApplicationExitInfo[ \t]+#\d+:[ \t]*\r?$", data)
+    require(not re.search(r"\b(?:ApplicationExitInfo|reason=|process=)", chunks[0]),
+            "Sai định dạng hồ sơ thoát")
+    result = []
+    for chunk in chunks[1:]:
+        metadata = re.split(r"\bdescription=", chunk, maxsplit=1)[0]
+        require("ApplicationExitInfo" not in chunk, "Không tách được bản ghi thoát")
+        def field(pattern):
+            values = re.findall(pattern, metadata)
+            require(len(values) == 1, "Trường hồ sơ thoát thiếu hoặc trùng")
+            return values[0]
+
+        process = field(r"\bprocess=(\S+)")
+        require(process == PACKAGE or process.startswith(PACKAGE + ":"), "Sai tiến trình thử")
+        stamp = field(r"\btimestamp=([^\r\n]+?)\s+pid=")
+        pid = int(field(r"\bpid=(\d+)\b"))
+        reason = int(field(r"\breason=(\d+)\s+\("))
+        require(stamp.strip() and pid > 0, "Sai thời điểm hoặc PID")
+        result.append((process, stamp, pid, reason))
+    return tuple(sorted(result))
+
+
+def crash_count(records):
+    return sum(record[3] in CRASH_OR_ANR for record in records)
+
+
 def network_totals(data, uid):
     counters = [0, 0]
     found = selected = False
@@ -52,8 +84,7 @@ def run(adb, serial, mode):
 
     def errors():
         info = shell("dumpsys", "activity", "exit-info", PACKAGE)
-        require("PROCESS EXIT INFO" in info, "Không đọc được thông tin tiến trình")
-        return len(re.findall(r"reason=\d+ \((?:CRASH|CRASH_NATIVE|ANR|APP CRASH|APP CRASH\(NATIVE\))\)", info))
+        return crash_count(exit_snapshot(info))
 
     require(command("emu", "avd", "name").splitlines()[0] == avd, "Sai máy ảo")
     build = shell("getprop", "ro.build.fingerprint")

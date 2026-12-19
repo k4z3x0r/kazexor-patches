@@ -5,7 +5,7 @@ import re
 import subprocess
 import time
 from pathlib import Path
-from measure_locket import network_totals
+from measure_locket import crash_count, exit_snapshot, network_totals
 
 PACKAGE = "com.locket.Locket"
 AVD = "kazexor-perf-patched-35"
@@ -33,8 +33,7 @@ def collect(adb, serial, evidence, extended=False):
 
     def exits():
         data = shell("dumpsys", "activity", "exit-info", PACKAGE)
-        require("PROCESS EXIT INFO" in data, "Thiếu thông tin tiến trình")
-        return re.findall(r"\breason=(\d+)\s+\(", data)
+        return exit_snapshot(data)
 
     def network():
         require("Forced poll" in shell("dumpsys", "netstats", "--poll"), "Không đọc được thống kê")
@@ -56,10 +55,10 @@ def collect(adb, serial, evidence, extended=False):
     original = exits()
     require(pid.isdigit() and active(), "Sai trạng thái đầu")
     if extended:
-        require(not set(original) & {"4", "5", "6"}, "Đã có lỗi khởi động")
+        require(crash_count(original) == 0, "Đã có lỗi khởi động")
         before = network()
     else:
-        require(original and set(original) == {"10"}, "Sai lịch sử khởi động")
+        require(original and all(row[3] == 10 for row in original), "Sai lịch sử khởi động")
     start = time.monotonic()
     records = []
     for index in range(61 if extended else 21):
