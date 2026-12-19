@@ -1,53 +1,114 @@
-name: Open a PR to main
+name: Open validated dev promotion PR
 
 on:
   push:
-    branches:
-      - dev
+    branches: [dev]
+  schedule:
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 
 permissions:
-  pull-requests: write
   contents: read
+  pull-requests: write
+  actions: read
 
 concurrency:
-  group: open-pr-to-main
+  group: open-validated-dev-promotion
   cancel-in-progress: false
 
 jobs:
-  pull-request:
-    name: Open pull request
+  open-promotion:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Open pull request
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Wait for 24 hours and verify dev CI plus prerelease evidence
+        id: readiness
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOURCE_BRANCH: ${{ github.ref_name }}
-          TARGET_BRANCH: main
+          REPOSITORY: ${{ github.repository }}
         run: |
-          # Check if PR already exists (base=main, head=dev)
-          if gh pr list --base "$TARGET_BRANCH" --head "$SOURCE_BRANCH" --json number | jq -e '. | length > 0' >/dev/null; then
-            echo "Pull request already exists."
-            exit 0
+          set -euo pipefail
+          gh api "repos/${REPOSITORY}/commits/dev" > "$RUNNER_TEMP/dev-commit.json"
+          python - "$RUNNER_TEMP/dev-commit.json" <<'PY'
+          import datetime as dt, json, pathlib, sys
+          commit=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          sha=commit['sha']
+          when=dt.datetime.fromisoformat(commit['commit']['committer']['date'].replace('Z','+00:00'))
+          age=(dt.datetime.now(dt.timezone.utc)-when).total_seconds()
+          if age < 86400:
+              raise SystemExit(f"dev head is only {age/3600:.1f} hours old; wait at least 24 hours")
+          pathlib.Path('/tmp/dev-sha').write_text(sha)
+          print(f"Validated head {sha} is {age/3600:.1f} hours old")
+          PY
+          SHA="$(cat /tmp/dev-sha)"
+          git fetch --no-tags origin dev
+          test "$(git rev-parse FETCH_HEAD)" = "$SHA"
+          gh run list --repo "$REPOSITORY" --workflow ci.yml --branch dev --limit 100 \
+            --json headSha,conclusion,status > "$RUNNER_TEMP/ci-runs.json"
+          python - "$RUNNER_TEMP/ci-runs.json" "$SHA" <<'PY'
+          import json, pathlib, sys
+          runs=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          sha=sys.argv[2]
+          if not any(x['headSha']==sha and x['status']=='completed' and x['conclusion']=='success' for x in runs):
+              raise SystemExit('No successful CI run exists for this exact dev head SHA')
+          PY
+          gh release list --repo "$REPOSITORY" --limit 1000 \
+            --json tagName,isDraft,isPrerelease,publishedAt > "$RUNNER_TEMP/releases.json"
+          TAG="$(python - "$RUNNER_TEMP/releases.json" <<'PY'
+          import json, pathlib, sys
+          releases=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          valid=[x for x in releases if x['isPrerelease'] and not x['isDraft'] and '-dev.' in x['tagName']]
+          print(valid[0]['tagName'] if valid else '')
+          PY
+          )"
+          test -n "$TAG" || { echo 'No published dev prerelease found'; exit 1; }
+          gh api "repos/${REPOSITORY}/releases/tags/${TAG}" > "$RUNNER_TEMP/dev-release.json"
+          python - "$RUNNER_TEMP/dev-release.json" "$TAG" <<'PY'
+          import json, pathlib, sys
+          release=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          tag=sys.argv[2]
+          version=tag[1:]
+          asset='patches-'+version+'.mpp'
+          if release['tag_name'] != tag or release['draft'] or not release['prerelease'] or not any(x['name']==asset and x['size']>0 for x in release['assets']):
+              raise SystemExit('Latest dev release is not a published prerelease with its bundle asset')
+          PY
+          RELEASE_SHA="$(gh api "repos/${REPOSITORY}/commits/${TAG}" --jq .sha)"
+          git merge-base --is-ancestor "$RELEASE_SHA" "$SHA"
+          git diff --name-only "$RELEASE_SHA" "$SHA" > "$RUNNER_TEMP/release-to-head-files.txt"
+          if grep -Ev '^(patches-bundle\.json|engineering/RELEASE_STATE\.json)$' "$RUNNER_TEMP/release-to-head-files.txt"; then
+            echo 'dev contains source changes newer than its published prerelease' >&2
+            exit 1
           fi
+          printf 'sha=%s\ntag=%s\n' "$SHA" "$TAG" >> "$GITHUB_OUTPUT"
+      - name: Create or refresh the reviewed PR with its expected head SHA
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          EXPECTED_SHA: ${{ steps.readiness.outputs.sha }}
+          PRERELEASE_TAG: ${{ steps.readiness.outputs.tag }}
+        run: |
+          set -euo pipefail
+          remote="$(git ls-remote --exit-code --refs origin refs/heads/dev | cut -f1)"
+          test "$remote" = "$EXPECTED_SHA"
+          cat > "$RUNNER_TEMP/promotion-body.md" <<EOF
+          This PR promotes the validated development branch to stable review.
 
-          # Check if there are any commits between branches
-          COMMITS=$(gh api "repos/${{ github.repository }}/compare/${TARGET_BRANCH}...${SOURCE_BRANCH}" --jq '.total_commits')
-          if [ "$COMMITS" -eq 0 ]; then
-            echo "No commits between $TARGET_BRANCH and $SOURCE_BRANCH. Skipping PR creation."
-            exit 0
+          Expected head SHA: `$EXPECTED_SHA`
+
+          The exact dev commit passed CI, has a published development prerelease (`$PRERELEASE_TAG`), and has remained unchanged for at least 24 hours. Review the release evidence and test status before merging. Stable publication requires a separate owner-approved dispatch against the exact main SHA.
+          EOF
+          number="$(gh pr list --repo "$REPOSITORY" --base main --head dev --state open --json number --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            gh pr edit "$number" --repo "$REPOSITORY" --title 'chore: review validated dev promotion' \
+              --body-file "$RUNNER_TEMP/promotion-body.md"
+          else
+            gh pr create --repo "$REPOSITORY" --base main --head dev \
+              --title 'chore: review validated dev promotion' \
+              --body-file "$RUNNER_TEMP/promotion-body.md"
           fi
-
-          # Try to create the PR
-          gh pr create \
-            --base "$TARGET_BRANCH" \
-            --head "$SOURCE_BRANCH" \
-            --title 'chore: Merge branch `dev` to `main`' \
-            --body "When dev (pre-release) is ready, then merge this pull request to create a new stable release." \
-            || {
-              echo "::error::Pull request creation failed. Ensure 'Allow GitHub Actions to create and approve pull requests' is enabled in the repo Settings > Actions > General > Workflow permissions"
-              exit 1
-            }
+          actual="$(gh pr list --repo "$REPOSITORY" --base main --head dev --state open --json headRefOid --jq '.[0].headRefOid')"
+          test "$actual" = "$EXPECTED_SHA" || { echo 'PR head changed; expected-SHA status will fail'; exit 1; }

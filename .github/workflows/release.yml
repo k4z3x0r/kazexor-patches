@@ -1,14 +1,21 @@
 name: Release
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-      - dev
+    branches: [main, dev]
+  workflow_dispatch:
+    inputs:
+      approve_stable_release:
+        description: Owner approval to publish a stable release from this exact main commit
+        required: false
+        default: false
+        type: boolean
+      expected_head_sha:
+        description: Exact main SHA reviewed for stable publication (required when approval is true)
+        required: false
+        type: string
 
 concurrency:
-  # A main release also writes dev during backmerge. Never displace a pending main run.
   group: release-main-and-dev
   queue: max
 
@@ -17,126 +24,130 @@ permissions:
 
 jobs:
   pre-release-gates:
-    name: Pre-Release Quality & Security Gates
+    name: Verify every release gate
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
       packages: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
-
-      - name: Setup Python
-        uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - uses: actions/setup-node@v7
         with:
-          distribution: 'temurin'
-          java-version: '21'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Run static, provenance, security and worker gates
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Confirm the checkout is still the tested branch head
         run: |
-          python3 .github/scripts/generate_patches_readme.py --check
-          python3 scripts/check_docs.py
-          python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
-          python3 scripts/support_center_gate.py --root . --strict
-          python3 scripts/feature_gap_gate.py --root . --strict
-          python3 scripts/omega_deep_patch_audit.py --strict
-          python3 scripts/verify_return_hooks_audit.py --root . --strict
-          python3 scripts/bytecode_safety_gate.py --strict
-          python3 scripts/provenance_attribution_gate.py --root . --strict
-          node feedback-worker/worker.test.mjs
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          remote="$(git ls-remote --exit-code --refs origin "$GITHUB_REF" | cut -f1)"
+          test "$remote" = "$GITHUB_SHA"
+      - name: Build exact candidate and run mandatory gates
+        run: |
+          set -euo pipefail
+          ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList \
+            --dependency-verification strict --no-build-cache --no-daemon --max-workers=4
+          git diff --exit-code -- patches-list.json
+          python .github/scripts/generate_patches_readme.py --check
+          python scripts/check_docs.py
+          python scripts/provenance_attribution_gate.py --strict --release
+          dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump | sort -V | tail -1)"
+          test -x "$dexdump"
+          python scripts/verify_dex.py "$dexdump"
+          python scripts/dependency_evidence.py --cache "$HOME/.gradle/caches/modules-2/files-2.1" --complete-from-central
+          python scripts/test_gate.py
           npm ci --ignore-scripts --include=dev
-          python3 scripts/npm_security_gate.py --out build/npm-audit-report.json
+          python scripts/test_npm_security_gate.py
+          python scripts/npm_security_gate.py --out build/npm-audit-report.json
           npm test
-
-      - name: Verify patch unit tests for release SHA
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:test --no-daemon
+          version="$(sed -n 's/^version[[:space:]]*=[[:space:]]*//p' gradle.properties | head -1)"
+          test -n "$version"
+          sha256sum "patches/build/libs/patches-${version}.mpp"
 
   release:
-    name: Release
+    name: Publish verified bundle
     needs: [pre-release-gates]
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    if: >-
+      ${{ needs.pre-release-gates.result == 'success' &&
+         (github.ref == 'refs/heads/dev' ||
+          (github.ref == 'refs/heads/main' && inputs.approve_stable_release == true)) }}
     permissions:
       contents: write
       packages: write
-      pull-requests: read
-      id-token: write
       attestations: write
+      id-token: write
+      pull-requests: read
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '21'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts --include=dev
-
-      - name: Confirm the tested commit is still current
-        id: head
-        shell: bash
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Enforce stable owner approval for this exact SHA
+        if: github.ref == 'refs/heads/main'
+        env:
+          APPROVED: ${{ inputs.approve_stable_release }}
+          EXPECTED_HEAD_SHA: ${{ inputs.expected_head_sha }}
         run: |
           set -euo pipefail
-          remote=$(git ls-remote --exit-code --refs origin "$GITHUB_REF" | cut -f1)
-          if [[ "$remote" == "$GITHUB_SHA" ]]; then
-            echo "current=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::Skipping superseded release of $GITHUB_SHA. $GITHUB_REF now points to $remote."
-            echo "current=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # Semantic release runs its own Gradle build command.
-      # Only dev and main branch will generate a release as specified by .releaserc
-      - name: Release
-        if: steps.head.outputs.current == 'true'
-        run: npm run release
+          test "$APPROVED" = true
+          test "$EXPECTED_HEAD_SHA" = "$GITHUB_SHA"
+      - name: Install release tooling
+        run: npm ci --ignore-scripts --include=dev
+      - name: Publish semantic release
         id: release
+        run: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
-
-      - name: Attest
-        if: ${{ !cancelled() && steps.release.outputs.new_release_published == 'true' }}
+      - name: Attest the published bundle
+        if: steps.release.outputs.new_release_published == 'true'
         uses: actions/attest-build-provenance@v4
         with:
-          subject-name: 'KazeXor Patches ${{ steps.release.outputs.new_release_git_tag }}'
+          subject-name: KazeXor Patches ${{ steps.release.outputs.new_release_git_tag }}
           subject-path: patches/build/libs/patches-${{ steps.release.outputs.version }}.mpp
-
-      - name: Verify project compiles
-        if: steps.head.outputs.current == 'true' && steps.release.outputs.superseded != 'true' && steps.release.outputs.new_release_published != 'true'
+      - name: Verify release tag, asset digest and attestation
+        if: steps.release.outputs.new_release_published == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid clean --no-daemon
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.new_release_git_tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          asset="patches/build/libs/patches-${VERSION}.mpp"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$RUNNER_TEMP/release.json"
+          python - "$RUNNER_TEMP/release.json" "$asset" "$TAG" "$GITHUB_REF_NAME" <<'PY'
+          import hashlib, json, pathlib, sys
+          release=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          asset=pathlib.Path(sys.argv[2]); tag=sys.argv[3]; branch=sys.argv[4]
+          digest=hashlib.sha256(asset.read_bytes()).hexdigest()
+          expected='patches-'+tag[1:]+'.mpp'
+          item=next((x for x in release['assets'] if x['name']==expected),None)
+          if release['tag_name'] != tag or release['draft'] or not item or item['size'] != asset.stat().st_size or item.get('digest') != 'sha256:'+digest:
+              raise SystemExit('Published tag or bundle SHA-256 verification failed')
+          if release['prerelease'] != (branch == 'dev'):
+              raise SystemExit('Published release channel does not match its branch')
+          print('Verified',tag,'SHA-256',digest)
+          PY
+          gh attestation verify "$asset" --repo "$GITHUB_REPOSITORY"

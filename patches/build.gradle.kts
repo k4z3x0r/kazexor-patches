@@ -1,4 +1,12 @@
-﻿import com.android.tools.r8.CompilationMode
+// Source: https://github.com/MorpheApp/morphe-patches-template/blob/14c57f5ed8013ca20bc8e39b0b5fd558a859331e/patches/build.gradle.kts
+// Modified by https://github.com/k4z3x0r/kazexor-patches
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+import java.util.zip.ZipEntry
+import java.time.LocalDateTime
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import com.android.tools.r8.CompilationMode
 import com.android.tools.r8.D8
 import com.android.tools.r8.D8Command
 import com.android.tools.r8.OutputMode
@@ -10,16 +18,17 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.zaxor.patches"
+group = "io.kazexor.v2"
 
 patches {
+
     about {
         name = "KazeXor Patches"
-        description = "Non-root Android patch bundle compatible with Morphe (2 apps: Locket Widget and Zalo)"
-        source = "https://github.com/K4Z3X0R/kazexor-patches"
-        author = "K4Z3X0R"
-        contact = "https://github.com/K4Z3X0R/kazexor-patches/issues"
-        website = "https://github.com/K4Z3X0R/kazexor-patches"
+        description = "Optional Android resource changes for Zalo and Locket Widget"
+        source = "https://github.com/k4z3x0r/kazexor-patches"
+        author = "KazeXor contributors"
+        contact = "https://github.com/k4z3x0r/kazexor-patches/issues"
+        website = "https://github.com/k4z3x0r/kazexor-patches"
         license = "GPLv3"
     }
 }
@@ -29,12 +38,9 @@ patches {
 val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
 
 dependencies {
+    testImplementation(kotlin("test-junit"))
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
-
-    testImplementation(kotlin("test"))
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
     signature(libs.android.api.signature) { artifact { type = "signature" } }
@@ -49,17 +55,13 @@ animalsniffer {
 tasks {
     val patchesFile = jar.flatMap { it.archiveFile }
 
-    test {
-        useJUnitPlatform()
-    }
-
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
         dependsOn(build)
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-        mainClass.set("app.zaxor.patches.shared.PatchCatalogExporterKt")
+        mainClass.set("util.PatchListGeneratorKt")
         argumentProviders.add(CommandLineArgumentProvider {
             listOf(patchesFile.get().asFile.absolutePath)
         })
@@ -125,5 +127,39 @@ tasks {
     // Used by gradle-semantic-release-plugin.
     publish {
         dependsOn("generatePatchesList")
+    }
+}
+
+
+tasks.processResources {
+    from(listOf(rootProject.file("LICENSE"), rootProject.file("NOTICE"))) {
+        into("META-INF/kazexor")
+    }
+}
+
+// Dùng thời điểm chốt đầu vào để hai lần dựng cùng nguồn cho cùng siêu dữ liệu.
+val sourceEpoch = providers.environmentVariable("SOURCE_DATE_EPOCH").orElse("1797638400")
+tasks.named<Jar>("jar") {
+    manifest.attributes["Timestamp"] = (sourceEpoch.get().toLong() * 1000).toString()
+}
+
+// Morphe thêm chỉ mục sau khi Gradle tạo JAR. Chuẩn hóa trước D8 và trước khi ký.
+tasks.named<Jar>("jar") {
+    val archive = archiveFile
+    doLast {
+        val file = archive.get().asFile
+        val temp = file.resolveSibling(file.name + ".normalized")
+        ZipFile(file).use { input ->
+            ZipOutputStream(temp.outputStream().buffered()).use { output ->
+                for (entry in input.entries().asSequence().sortedBy { it.name }) {
+                    val copy = ZipEntry(entry.name)
+                    copy.setTimeLocal(LocalDateTime.of(2000, 1, 1, 0, 0))
+                    output.putNextEntry(copy)
+                    input.getInputStream(entry).use { it.copyTo(output) }
+                    output.closeEntry()
+                }
+            }
+        }
+        Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
     }
 }

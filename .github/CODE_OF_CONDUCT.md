@@ -125,4 +125,4 @@ All reports are reviewed confidentially with an **initial acknowledgement SLA of
 
 ### Attribution
 
-Adapted from the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html), extended with KazeXor Patches engineering integrity and security standards.
+Adapted from the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), extended with KazeXor Patches engineering integrity and security standards.

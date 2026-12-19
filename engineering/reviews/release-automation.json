@@ -1,0 +1,19 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Automated repository provenance audit",
+  "rationale": "Each file has first-party KazeXor Git history. The source and ancestry were inspected for upstream-origin declarations; no upstream implementation was identified. This records source origin only and does not certify legal conclusions or replace owner review.",
+  "files": {
+    "scripts/release-bundle.mjs": "61521ecd1ff89244ec3e20fab3dc6b70b83ecf57d282eb533f7451fe1f9f3e20",
+    "scripts/release.mjs": "dee1e6bd8d7fc89e331283d3547dbc6be5a9a61cd50a5ab708f6a2230e634891",
+    "scripts/release.test.mjs": "7d1bb6aa5933bab1672f3fe6f156b5bc4bf176a99660a9e4c398eadfbb90bf7e",
+    "scripts/npm_security_gate.py": "6bdb010e43955ff1c5dce1c274423ef0cc44b641df5b08fd69d26e7804e43031",
+    "scripts/test_npm_security_gate.py": "20a4bcc788f82d1f4691bad714b111132ca1c7440f47e425cd5837c774c4c8e6"
+  },
+  "commits": {
+    "scripts/release-bundle.mjs": "ea5a74283b02c7e8b906429b738901ae2ac8f39d",
+    "scripts/release.mjs": "596291105a3ef8aecbbfff572e380bafabb5d1d8",
+    "scripts/release.test.mjs": "ea5a74283b02c7e8b906429b738901ae2ac8f39d",
+    "scripts/npm_security_gate.py": "cabf1ef494f4cffa68b72be158b052825b7bcf4d",
+    "scripts/test_npm_security_gate.py": "cabf1ef494f4cffa68b72be158b052825b7bcf4d"
+  }
+}

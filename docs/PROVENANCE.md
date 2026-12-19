@@ -1,11 +1,7 @@
-# KazeXor Patches — Provenance Ledger (Superseded Pointer)
+# Nguồn gốc và giới hạn bằng chứng
 
-> **Notice:** This legacy 8-app provenance summary has been superseded by the comprehensive, CI-enforced provenance audit and machine-readable registry:
-> - [`docs/PROVENANCE_AUDIT.md`](PROVENANCE_AUDIT.md)
-> - [`docs/LICENSE_COMPLIANCE.md`](LICENSE_COMPLIANCE.md)
-> - [`docs/REMEDIATION_REPORT.md`](REMEDIATION_REPORT.md)
-> - [`docs/PATCH_INVENTORY.md`](PATCH_INVENTORY.md)
-> - [`docs/UPSTREAM.md`](UPSTREAM.md)
-> - [`docs/provenance-registry.json`](provenance-registry.json)
+[Hồ sơ từng tệp](provenance-registry.json) ghi nhận tệp, tác giả hoặc nhóm đóng góp, lịch sử, nguồn, giấy phép, kiểm thử và SHA-256. Chuẩn hóa xuống dòng LF cho văn bản. Tệp nhị phân được băm nguyên trạng.
 
-The active bundle distributes **18 verified applications** and **847 patches** under `GPL-3.0-or-later`, with **340 attributed upstream-derived source files**, zero improperly imposed KazeXor GPL-3.0 §7(b)/(c) terms, and Morphe's §7(c) Project Name Restriction preserved verbatim in [`NOTICE`](../NOTICE).
+Thư mục triển khai ban đầu trống. Chỉ tiếp nhận công cụ dựng đã kiểm tra, API, tài liệu nền tảng và thông tin đo từ APK gốc. Kiểm toán mã cũ ở thư mục riêng. Đã tiếp xúc với lịch sử và tài liệu dự án, có trợ giúp của AI. Hai bản vá được viết trong đợt này. Phân loại UNVERIFIED đến khi có người rà soát độc lập. Việc trùng mã băm xác nhận nội dung đã ghi, không xác nhận tác giả.
+
+Đầu vào được kiểm tra bằng apksigner, aapt2 và [chữ ký công bố](compatibility/stock.json). Lịch sử tải ban đầu của các tệp cục bộ chưa có chứng từ riêng. Không phân phối ứng dụng gốc. Xem [nguồn và mốc so sánh](UPSTREAM.md).

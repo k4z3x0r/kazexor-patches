@@ -1,36 +1,10 @@
 name: CI
 
 on:
-  pull_request:
-    branches:
-      - main
-      - dev
   push:
-    branches:
-      - main
-      - dev
-    paths:
-      - 'extensions/**'
-      - 'patches/**'
-      - 'shared-ui/**'
-      - 'docs/**'
-      - 'PATCHES.md'
-      - 'patches-list.json'
-      - 'patches-bundle.json'
-      - 'scripts/**'
-      - 'tools/device-coordinator/**'
-      - 'gradle/**'
-      - '.nvmrc'
-      - 'package.json'
-      - 'package-lock.json'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - '.github/**'
-      - '.releaserc'
-      - 'README.md'
-      - 'NOTICE'
-      - 'THIRD_PARTY_NOTICES.md'
-      - 'AGENTS.md'
+    branches: [dev, main, rebuild/v2, codex/v2-root-cutover]
+  pull_request:
+    branches: [dev, main]
   workflow_dispatch:
 
 concurrency:
@@ -39,170 +13,155 @@ concurrency:
 
 permissions:
   contents: read
-  packages: read
+
+env:
+  JAVA_TOOL_OPTIONS: -Duser.timezone=UTC
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
-  fast-gates:
-    name: Fast Static & Python Gates
+  history:
+    name: Historical provenance and release records
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: npm
-      - name: Run static, localization, compatibility and privacy gates
+      - name: Verify archived branches, tags, snapshots and correction records
         run: |
-          python3 .github/scripts/generate_patches_readme.py --check
-          python3 scripts/check_docs.py
-          python3 scripts/test_catalog.py
-          python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
-          python3 scripts/localization_quality_gate.py --root . --strict
-          python3 scripts/translation_review_gate.py --root .
-          python3 scripts/portfolio_compatibility_report.py --root .
-          python3 scripts/patch_health_report.py --root . --out build/patch-health-report.json
-          python3 scripts/test_patch_health_report.py
-          python3 scripts/support_center_gate.py --root . --strict
-          python3 scripts/feature_gap_gate.py --root . --strict
-          python3 scripts/omega_deep_patch_audit.py --strict
-          python3 scripts/verify_return_hooks_audit.py --root . --strict
-          python3 scripts/bytecode_safety_gate.py --strict
-          python3 scripts/test_bytecode_safety_gate.py
-          python3 scripts/provenance_attribution_gate.py --root . --strict
-          python3 scripts/test_provenance_attribution_gate.py
-          python3 scripts/test_device_coordinator.py
-          python3 tools/device-coordinator/test_device_coordinator.py
-          python3 scripts/test_crash_triage_engine.py
-          python3 scripts/test_diagnostic_processor.py
-          python3 scripts/test_verify_apk_matrix.py
-          python3 scripts/test_apk_device_smoke.py
-          python3 scripts/test_workflow_dispatch_security.py
-          python3 scripts/test_npm_security_gate.py
-          python3 scripts/test_portfolio_report.py
-      - name: Check compatibility watcher syntax
-        run: node --check scripts/upstream_version_watch.mjs
-      - name: Audit release tooling and publish machine-readable status
+          set -euo pipefail
+          python engineering/v2/verify_history.py
+          python engineering/v2/release_pointer.py
+          python engineering/v2/language_sources.py
+          python engineering/v2/release_inventory.py
+          python engineering/v2/asset_contents.py
+          python engineering/v2/packed_claims.py
+          python engineering/v2/claim_context.py
+          python engineering/v2/notice_review.py
+          python engineering/v2/compare_sources.py
+      - name: Recheck historical imports against pinned upstream source
         run: |
-          npm ci --ignore-scripts --include=dev
-          python3 scripts/npm_security_gate.py --out build/npm-audit-report.json
-          npm test
-      - name: Upload npm audit report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: npm-audit-${{ github.run_id }}
-          path: build/npm-audit-report.json
-          if-no-files-found: error
-          retention-days: 30
-      - name: Upload patch health report
-        uses: actions/upload-artifact@v7
-        with:
-          name: patch-health-${{ github.run_id }}
-          path: build/patch-health-report.json
-          if-no-files-found: error
-          retention-days: 30
-  verify:
-    name: Build, Test & Verify API 26
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 90 --retry 2 --max-filesize 10000000 \
+            https://codeload.github.com/Nezumi-2711/morphe-patches/zip/10a2e2032c0407a5118af7db40b1a570fe12828f \
+            -o "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/test_origins.py --archive "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/import_review.py --archive "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/renamed_sources.py --archive "$RUNNER_TEMP/archived-source.zip"
+
+  preparation:
+    name: Exercise release preparation safely
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - uses: actions/checkout@v7
         with:
-          distribution: 'temurin'
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
           java-version: '21'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
-
-      - name: Cache Robolectric Android SDK jars
-        uses: actions/cache@v6
+      - uses: actions/setup-python@v7
         with:
-          path: ~/.m2/repository/org/robolectric
-          key: ${{ runner.os }}-robolectric-${{ hashFiles('extensions/zalo/build.gradle.kts', 'extensions/locket/build.gradle.kts', 'shared-ui/build.gradle.kts') }}
-          restore-keys: |
-            ${{ runner.os }}-robolectric-
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Exercise release prepare hook with a temporary local remote
+        run: python engineering/v2/prepare_test.py
 
-      - name: Run unit tests, build Android bundle & check API 26
+  candidate:
+    name: Build, provenance, tests and reproducibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify pinned Gradle wrapper
+        run: echo '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+      - name: Build, test, check Android API and regenerate catalog
+        run: |
+          set -euo pipefail
+          ./gradlew clean buildAndroid :patches:checkAndroidApi :patches:test :patches:generatePatchesList \
+            --dependency-verification strict --no-build-cache --no-daemon --max-workers=4
+          git diff --exit-code -- patches-list.json
+          python .github/scripts/generate_patches_readme.py --check
+          python scripts/check_docs.py
+          python scripts/provenance_attribution_gate.py --strict
+          dexdump="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump | sort -V | tail -1)"
+          test -x "$dexdump"
+          python scripts/verify_dex.py "$dexdump"
+          python scripts/dependency_evidence.py --cache "$HOME/.gradle/caches/modules-2/files-2.1" --complete-from-central
+          python scripts/test_gate.py
+      - name: Verify release tooling dependencies and tests
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --include=dev
+          python scripts/test_npm_security_gate.py
+          python scripts/npm_security_gate.py --out build/npm-audit-report.json
+          npm test
+      - name: Rebuild and verify identical bundle bytes
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version[[:space:]]*=[[:space:]]*//p' gradle.properties | head -1)"
+          test -n "$version"
+          sha256sum "patches/build/libs/patches-${version}.mpp" > "$RUNNER_TEMP/mpp.sha256"
+          ./gradlew clean buildAndroid :patches:generatePatchesList --rerun-tasks --no-build-cache \
+            --dependency-verification strict --no-daemon --max-workers=4
+          sha256sum --check "$RUNNER_TEMP/mpp.sha256"
+          git diff --exit-code -- patches-list.json
+
+  links:
+    name: Check active documentation links
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify local links, generated documentation and HTTPS destinations
+        run: python scripts/check_docs.py --online
+
+  promotion-head:
+    name: Expected SHA protection for dev promotion
+    if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the reviewed head SHA recorded in the PR
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          GRADLE_ARGS="test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon --console=plain -Drobolectric.dependency.repo.url=https://repo1.maven.org/maven2"
-          if ! ./gradlew $GRADLE_ARGS; then
-            echo "::warning::First Gradle pass failed (retrying once for transient Robolectric/Maven Central network blips)..."
-            sleep 5
-            ./gradlew $GRADLE_ARGS
-          fi
-
-      - name: Run Artifact-Dependent Performance Gate
-        run: |
-          python3 scripts/aurora_performance_gate.py --root .
-
-      - name: Verify patch metadata & write summary
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import sys
-          from collections import Counter
-
-          with open("patches-list.json", encoding="utf-8") as f:
-              data = json.load(f)
-
-          patches = data.get("patches") or []
-          if not patches:
-              print("::error::patches-list.json contains 0 patches")
-              sys.exit(1)
-
-          missing_desc = [p.get("name", "<unnamed>") for p in patches if not (p.get("description") or "").strip()]
-          if missing_desc:
-              print(f"::error::Patches missing descriptions ({len(missing_desc)}): {missing_desc[:10]}")
-              sys.exit(1)
-
-          counts = Counter()
-          duplicates = []
-          seen = set()
-          for p in patches:
-              pkgs = p.get("compatiblePackages") or []
-              if not pkgs:
-                  counts["Universal"] += 1
-                  continue
-              for pkg in pkgs:
-                  app_name = pkg.get("name") or pkg.get("packageName") or "unknown"
-                  key = (pkg.get("packageName"), p.get("name"))
-                  if key in seen:
-                      duplicates.append(key)
-                  seen.add(key)
-                  counts[app_name] += 1
-
-          if duplicates:
-              print(f"::error::Duplicate patch names found: {duplicates[:10]}")
-              sys.exit(1)
-
-          summary = [
-              f"### Patch Bundle Verification Passed",
-              f"- **Total patches:** `{len(patches)}` across `{len(counts)}` apps",
-              f"- **Missing descriptions:** `0`",
-              "",
-              "| App | Patches |",
-              "| :--- | ---: |",
-          ]
-          for app, cnt in sorted(counts.items()):
-              summary.append(f"| {app} | {cnt} |")
-
-          print("\n".join(summary))
-          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary_path:
-              with open(summary_path, "a", encoding="utf-8") as sf:
-                  sf.write("\n".join(summary) + "\n")
+          set -euo pipefail
+          python - <<'PY'
+          import os, re, sys
+          body = os.environ["PR_BODY"]
+          expected = os.environ["EXPECTED_HEAD_SHA"]
+          match = re.search(r"^Expected head SHA: `([0-9a-f]{40})`$", body, re.M)
+          if not match or match.group(1) != expected:
+              sys.exit("PR head changed since its 24-hour validation; refresh the expected SHA and rerun CI.")
+          print("Expected PR head SHA matches.")
           PY
