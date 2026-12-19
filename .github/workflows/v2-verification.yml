@@ -31,7 +31,13 @@ jobs:
           python-version: '3.12'
       - name: Verify archived branches, tags, snapshots and release corrections
         working-directory: .
-        run: python engineering/v2/verify_history.py
+        run: |
+          python engineering/v2/verify_history.py
+          python engineering/v2/compare_sources.py
+          curl --fail --silent --show-error --max-time 90 --retry 2 --max-filesize 10000000 \
+            https://codeload.github.com/Nezumi-2711/morphe-patches/zip/10a2e2032c0407a5118af7db40b1a570fe12828f \
+            -o "$RUNNER_TEMP/archived-source.zip"
+          python engineering/v2/test_origins.py --archive "$RUNNER_TEMP/archived-source.zip"
   candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 25

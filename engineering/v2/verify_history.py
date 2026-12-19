@@ -85,6 +85,8 @@ def verify_releases():
 
 def review():
     verify_releases()
+    test_sources = json.loads((HISTORY / "zalo-test-origins.json").read_bytes())
+    test_paths = {record["path"]: record for record in test_sources["files"]}
     files = rows("files.jsonl")
     matches = collections.defaultdict(set)
     for tree in json.loads((HISTORY / "trees.json").read_bytes()):
@@ -92,6 +94,7 @@ def review():
             matches[match["blob"]].add(tree["repo"])
     require(len(files) == len({(r["branch"], r["path"]) for r in files}) == 4615, "Sai số tệp")
     output = []
+    transferred = "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/JavaAudioCaptureSession.java"
     for branch, head in HEADS.items():
         tree = read_tree(head)
         added, seen = snapshots(head)
@@ -119,8 +122,21 @@ def review():
                 require(len(data) == item["bytes"], path)
                 row = dict(branch=branch, path=path, sha256=digest(data), firstPath=added[path],
                            firstSnapshot=seen[path, blob], classification=item["classification"])
+                if path in test_paths:
+                    source = test_paths[path]
+                    require(added[path] == test_sources["import"], "Sai lần nhập " + path)
+                    row.update(classification="UPSTREAM_DERIVED", source=source["upstreamPath"],
+                               sourceCommit=test_sources["upstream"], sourceBlob=source["upstreamBlob"],
+                               evidence="zalo-test-origins.json")
                 if matches[blob]:
                     row["matchingTrees"] = sorted(matches[blob])
+                if path == transferred:
+                    require(blob == "0569d638a0d5644a79018c08c28390f8f947829d" and
+                            added[path] == "2ee42f6a225963e12bf70cfd02785e3a3ca3f425", path)
+                    row.update(classification="UPSTREAM_DERIVED", sourceCommit=test_sources["upstream"],
+                               sourceBlob="ac5c45ffe777eb02d91a6c4e80c315cb47e09555",
+                               source="extensions/extension/src/main/java/app/template/extension/zalo/call/GroupCallRecorder.java",
+                               evidence="../05-cross-check.md")
                 if path in packs:
                     pack = packs[path]
                     source = "shared-ui/l10n/locales/" + pack["bcp47"] + ".json"
