@@ -1,0 +1,7 @@
+{
+  "device": {"serial": "49d8c506", "model": "22081212G", "android": "15", "rooted": true, "selinux_after_test": "Enforcing"},
+  "artifact": {"path": "../inputs/locket-test.apk", "sha256": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12"},
+  "checks": {"install": "PASS", "launch": "PASS", "stable_5s": "PASS", "widget_receiver": "PASS", "authentication": "NOT_RUN", "camera": "NOT_RUN", "sync": "NOT_RUN", "notifications": "NOT_RUN"},
+  "restoration": {"official_splits_reinstalled": "PASS", "selinux": "Enforcing", "login_session_restored": "FAIL", "reason": "Android Keystore-backed session was not restored by filesystem archive"},
+  "overall": "BLOCKED"
+}
