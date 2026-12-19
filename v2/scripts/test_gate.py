@@ -325,6 +325,20 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing Android 14 exit evidence"):
             audit(self.root)
 
+    def test_api35_control_cannot_erase_exit(self):
+        self.update_evidence("engineering/zalo-api35-control-retest.json",
+                             lambda d: d.update(exitRecords=[]))
+        with self.assertRaisesRegex(ValueError, "Missing Android 15 Zalo exit evidence"):
+            audit(self.root)
+
+    def test_api35_control_cannot_claim_foreground(self):
+        self.update_evidence("engineering/zalo-api35-control-retest.json",
+                             lambda d: d.update(samples=[dict(waitAfterStartSeconds=s,
+                                                              running=True, foreground=True)
+                                                        for s in (3, 7, 15)], exitRecords=[]))
+        with self.assertRaisesRegex(ValueError, "Android 15 Zalo observation contradicts status"):
+            audit(self.root)
+
     def test_long_observation_wrong_binary(self):
         self.update_evidence("engineering/soak-long.json", lambda d: d.update(installed="0" * 64))
         with self.assertRaisesRegex(ValueError, "Wrong extended observation"):

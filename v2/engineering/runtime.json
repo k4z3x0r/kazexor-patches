@@ -4,16 +4,33 @@
   "testCertificateSHA256": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
   "locket": {
     "signed": "3bbac16af5623f64272cca055a25af1e8a7f6ec2f39045a51894a1bdd2794f12",
-    "install": "PASS", "launch": "PASS", "coldStartMs": 2052, "samplePssKiB": 124033,
-    "stockLaunch": "PASS", "stockColdStartMs": 5910, "stockSamplePssKiB": 76605,
-    "providerRegistration": "PASS", "feature": "MANUAL_TEST_REQUIRED"
+    "install": "PASS",
+    "launch": "PASS",
+    "coldStartMs": 2052,
+    "samplePssKiB": 124033,
+    "stockLaunch": "PASS",
+    "stockColdStartMs": 5910,
+    "stockSamplePssKiB": 76605,
+    "providerRegistration": "PASS",
+    "feature": "MANUAL_TEST_REQUIRED"
   },
   "zalo": {
     "signed": "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f",
-    "install": "PASS", "launch": "FAIL", "attempts": 2, "exit": "EXIT_SELF status=0",
-    "stockLaunch": "PASS", "stockColdStartMs": 4938, "stockSamplePssKiB": 180010,
-    "resignedUnpatchedSplitsLaunch": "FAIL", "feature": "BLOCKED",
-    "api34": {"stock": "PASS", "control": "FAIL", "patched": "FAIL"}
+    "install": "PASS",
+    "launch": "FAIL",
+    "attempts": 2,
+    "exit": "EXIT_SELF status=0",
+    "stockLaunch": "PASS",
+    "stockColdStartMs": 4938,
+    "stockSamplePssKiB": 180010,
+    "resignedUnpatchedSplitsLaunch": "FAIL",
+    "feature": "BLOCKED",
+    "api34": {
+      "stock": "PASS",
+      "control": "FAIL",
+      "patched": "FAIL"
+    },
+    "api35Control": "FAIL"
   },
   "device": "REAL_DEVICE_TEST_REQUIRED",
   "battery": "REAL_DEVICE_TEST_REQUIRED",

@@ -40,6 +40,7 @@ REQUIRED_EVIDENCE = {
     "engineering/zalo-split.json",
     "engineering/zalo-case.json",
     "engineering/zalo-api34.json",
+    "engineering/zalo-api35-control-retest.json",
     "engineering/soak-patched.json", "engineering/soak-long.json", "engineering/paired.json",
     "NOTICE", "LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt",
     "docs/compatibility/stock.json", "engineering/validation.json", "engineering/runtime.json",
@@ -241,6 +242,40 @@ def verify_android14(root, runtime, baseline):
     return observed["patched"]
 
 
+def verify_android35_control(root, runtime, baseline):
+    data = parse(root, "engineering/zalo-api35-control-retest.json")
+    hashes = sorted(["0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+                     "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da",
+                     "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a"])
+    check(data["avd"] == "xor-api35-nonroot" and data["api"] == 35 and
+          data["abi"] == "x86_64,arm64-v8a" and data["package"] == baseline["name"] and
+          data["versionName"] == baseline["versionName"] and data["versionCode"] == baseline["versionCode"] and
+          data["testSigner"] == runtime["testCertificateSHA256"] and
+          data["settleAfterInstallSeconds"] == 30 and data["baselineExitRecords"] == 0 and
+          data["variant"] == "resigned-unmodified-control" and data["launchAccepted"] is True and
+          data["installedSha256"] == hashes and data["rawLogsStored"] is False,
+          "Wrong Android 15 Zalo control input")
+    samples = data["samples"]
+    check(len(samples) == 3 and all(type(row.get("running")) is bool and
+          type(row.get("foreground")) is bool for row in samples) and
+          [row["waitAfterStartSeconds"] for row in samples] == [3, 7, 15],
+          "Incomplete Android 15 Zalo samples")
+    exits = data["exitRecords"]
+    check(isinstance(exits, list) and all(type(row["reasonCode"]) is int and
+          isinstance(row["reason"], str) and type(row["status"]) is int and
+          (row["subreasonCode"] is None or type(row["subreasonCode"]) is int) and
+          (row["subreason"] is None or isinstance(row["subreason"], str)) for row in exits),
+          "Invalid Android 15 Zalo exit data")
+    observed = "PASS" if all(row["running"] and row["foreground"] for row in samples) and not exits else "FAIL"
+    if observed == "FAIL":
+        check(exits and all(row["reasonCode"] == 1 and row["reason"] == "EXIT_SELF" and
+                            row["status"] == 0 for row in exits),
+              "Missing Android 15 Zalo exit evidence")
+    check(data["status"] == observed == runtime["zalo"]["api35Control"],
+          "Android 15 Zalo observation contradicts status")
+    return observed
+
+
 def verify_comparison(root, runtime, validation, refs):
     comparisons = parse(root, "engineering/apk-comparison.json")
     check(set(comparisons) == set(validation["apps"]), "Incomplete APK comparisons")
@@ -435,6 +470,8 @@ def audit(root=ROOT, release=False, verbose=False):
     verify_zalo_case(root, runtime, validation)
     if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
         blocked.append("zalo.api34=FAIL")
+    if verify_android35_control(root, runtime, baseline["zalo"]) != "PASS":
+        blocked.append("zalo.api35_control=FAIL")
     verify_repeated_launches(root)
     for ref in reg["patches"]:
         app = ref["app"]

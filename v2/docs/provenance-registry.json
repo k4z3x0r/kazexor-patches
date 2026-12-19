@@ -450,7 +450,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "a26edb486fe5486420767419b421784ad7d46e5d210914264c4592f3da8d13c5",
+      "sha256": "745f445e9413d8a68da4e456754ade59e6c0fbe4633909b420c7dcf95133fa73",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -489,7 +489,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "2cec36cdcafb132eff7f54826d1b498f37f950a734a1e3ee960e25edd2dbb619",
+      "sha256": "3093ecacaf35881d67ac022ebf311b5e3e4e3594440ba34516dff903821b98bb",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -658,10 +658,11 @@
     "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "docs/compatibility/stock.json": "a5b92b087f9bb885f3a03067417b2ea3599181e612d004bf5a5e8a3ff6c3f6ef",
     "engineering/validation.json": "eb20ce6505f6f88f7161f0400f907b361ea17db7e7a9fd5ef8abc0f2afba67ad",
-    "engineering/runtime.json": "72dd95d3cd78f54f037fdb70deb5945346c339382e18edbe5547591e10808fc8",
+    "engineering/runtime.json": "866077eca7b11a6a49a074f1c77175f1cd5edccc6984eaf91b307873e7f74567",
     "engineering/probe.txt": "8723bd797a0b701d10391b1d2eb5d60cf7c9d00ede67b705f1420b04cd5625f5",
     "THIRD_PARTY_NOTICES.md": "c7928553c876078f6bf168be94a1cfc4eb0cef0f166c37a634e90556ac499452",
     "engineering/widget-stock.json": "ff0d5f4064c0c162bbeb3db7a25e1295adb273c7df64ad8f36740ea938b956e1",
-    "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321"
+    "engineering/widget-patched.json": "1b93e1370d566e62004212fc44d1f927f249bf929e60130af92545df8426c321",
+    "engineering/zalo-api35-control-retest.json": "74def3c3eb3863a7e0f6ce3d7b0a42583af421a137654bb31afc0fb4111803bd"
   }
 }
