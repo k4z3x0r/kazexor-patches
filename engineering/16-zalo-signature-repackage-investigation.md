@@ -30,3 +30,9 @@ A future attempt may proceed only from additional authorized evidence that names
 - `python scripts/dependency_evidence.py`: **PASS**, 229 components and 398 pinned files.
 - `python scripts/provenance_attribution_gate.py --strict --release`: **BLOCKED**. The current built MPP hash differs from the MPP hash in approved test evidence (`ae4e7806a24d7bee01688b311cd717d2c475cf1e8914bd0f2fbb1707ed6db914` vs. `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`). The newly built binary therefore has no matching stock validation record. Do not replace the recorded hash or describe it as release-tested.
 - Physical-device acceptance and per-feature interaction checks: **MANUAL_TEST_REQUIRED**. No patched APK was installed on a device.
+
+## Current-candidate follow-up — 2026-12-19
+
+- The hash mismatch above records a separate build output from that investigation worktree, not the current integrated candidate. Re-running `python scripts/provenance_attribution_gate.py --strict --release` from the current `rebuild/v2` candidate validates MPP SHA-256 `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`, matching its recorded stock-validation evidence.
+- The current release gate still returns a nonzero result because runtime acceptance is incomplete: Zalo API 34, Zalo API 35 signed control, Zalo launch, Zalo feature and Locket feature are respectively `FAIL`, `FAIL`, `FAIL`, `BLOCKED` and `MANUAL_TEST_REQUIRED`. The hash mismatch is no longer the current candidate's blocker; the runtime findings remain.
+- See [checkpoint 18](18-zalo-static-signature-paths.md) for the subsequent static call-path review. It does not resolve those runtime failures.
