@@ -17,15 +17,17 @@ KazeXor là dự án độc lập tương thích với [Morphe](https://morphe.s
 
 ## Kiểm tra cục bộ
 
-Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. Dựng với múi giờ UTC và tiến trình Gradle riêng để D8 ghi cùng dấu thời gian vào gói. Trên Windows dùng `gradlew.bat` và đặt `$env:JAVA_TOOL_OPTIONS='-Duser.timezone=UTC'` trong cửa sổ PowerShell dành riêng cho phép thử.
+Trong thư mục này, dùng Java 21, Android SDK và Python 3.12 trở lên. Cấu hình Gradle tự đặt múi giờ UTC và chuẩn hóa line ending của giấy phép nhúng để MPP có cùng byte trên Windows và Linux. Không cần đặt biến môi trường riêng.
 
 ```sh
-JAVA_TOOL_OPTIONS=-Duser.timezone=UTC ./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
+./gradlew clean buildAndroid :patches:generatePatchesList --no-daemon --no-build-cache --dependency-verification strict
 python .github/scripts/generate_patches_readme.py --check
 python scripts/provenance_attribution_gate.py --strict
 python scripts/verify_dex.py "$ANDROID_HOME/build-tools/36.0.0/dexdump"
 python scripts/test_gate.py
 ```
+
+Trên Windows, chạy `gradlew.bat` với cùng tham số.
 
 Khi có đúng bộ APK gốc, chạy `python scripts/validate_stock.py THU_MUC_APK BUILD_TOOLS MORPHE_CLI_JAR KET_QUA_JSON --workspace THU_MUC_THU`. [Thư mục thử](engineering/09-zalo-case.md) phải phân biệt chữ hoa và chữ thường. Thư mục đầu vào chứa hai thư mục con `zalo` và `locket`. Xem [dấu vân tay](docs/compatibility/stock.json). Không đưa APK, khóa ký hoặc dữ liệu tài khoản vào Git.
 
