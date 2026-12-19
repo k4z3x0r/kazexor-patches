@@ -42,3 +42,7 @@ Tại 99949ea8, 91 kiểm thử Python đạt, gồm kiểm tra lần lượt ha
 ## Phạm vi đã đánh giá sau 76a02aa3
 
 Cả 58 mã gói có đánh giá riêng. [Danh mục](portfolio/README.md) liên kết 56 hồ sơ bị loại và hai thử nghiệm. Chưa có đầu vào cho 40 gói. Trong 18 bộ có tệp, chỉ 5 bộ đủ căn cứ đối chiếu nhà phát hành. Đã sửa cách đo Android 14, [thử lại trên ba máy ảo](40-timed-observations.md) và giữ hồ sơ trước để đối chiếu. Trạng thái phát hành **BLOCKED**. Thư xin xem xét lại chưa gửi.
+
+## Bổ sung sau ad583166
+
+[Đối chứng giữ căn chỉnh](41-zalo-preserved.md) vẫn tự thoát khi 149.510.433 byte đầu cộng trên ba phần giống hệt bản gốc. Không cần dịch chuyển mục ZIP để tái hiện. Chưa xác minh nguyên nhân nội bộ. Cổng nghiệm thu máy riêng hiện từ chối biên bản chỉ ghi băm hoặc nhãn trạng thái.

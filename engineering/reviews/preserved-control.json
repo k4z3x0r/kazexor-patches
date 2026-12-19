@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator · 19/12/2026 UTC",
+  "reviewedCommit": "572a19de61ce0f5c911633dff604172da52b4f46",
+  "rationale": "Đối chiếu thay đổi từ ad583166 với biên bản timed-observations. Dùng dữ liệu đo trên AVD Android 14 với bộ đối chứng giữ nguyên vị trí các mục ZIP, kiểm tra mã băm phần đầu từng APK và mã băm chính các phần đã cài. Đối chiếu yêu cầu nghiệm thu máy riêng ở mục 13 với trường hợp biên bản chỉ có băm và kiểm thử tổng hợp. Không dùng nguồn 1.x, mã ứng dụng hay mẫu biên bản của bên khác.",
+  "files": {
+    "scripts/provenance_attribution_gate.py": "5bb19d41c43fb8aba1ecb0e5dacff6b6e22124a6647f1755315c76299a757b41",
+    "scripts/test_gate.py": "c95c45ec63c2124f88a60d4b3e5d657a1f8841dc654a98a8db99fa404ea75547"
+  },
+  "commits": {
+    "scripts/provenance_attribution_gate.py": "572a19de61ce0f5c911633dff604172da52b4f46",
+    "scripts/test_gate.py": "572a19de61ce0f5c911633dff604172da52b4f46"
+  }
+}

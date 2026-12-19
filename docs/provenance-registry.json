@@ -689,7 +689,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "3048226dfd921df1ed81e14a15888be588dc7483432462bf893bf9656678ff33",
+      "sha256": "5bb19d41c43fb8aba1ecb0e5dacff6b6e22124a6647f1755315c76299a757b41",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -706,8 +706,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/timed-observations.json",
-      "sourceCommit": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e"
+      "review": "engineering/reviews/preserved-control.json",
+      "sourceCommit": "572a19de61ce0f5c911633dff604172da52b4f46"
     },
     {
       "path": "scripts/release-bundle.mjs",
@@ -791,7 +791,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "6177292bbb462ba2af6001d07fc30d1f0f0b62b432299863dac92984fdf97664",
+      "sha256": "c95c45ec63c2124f88a60d4b3e5d657a1f8841dc654a98a8db99fa404ea75547",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-only",
@@ -808,8 +808,8 @@
         "engineering/locket-login-entry.json",
         "engineering/portfolio/verified-inputs.json"
       ],
-      "review": "engineering/reviews/timed-observations.json",
-      "sourceCommit": "ca0a0e056629dadccaf8da7aa5ce1d5b30d0459e"
+      "review": "engineering/reviews/preserved-control.json",
+      "sourceCommit": "572a19de61ce0f5c911633dff604172da52b4f46"
     },
     {
       "path": "scripts/test_npm_security_gate.py",
@@ -1064,6 +1064,8 @@
     "engineering/portfolio/APP-40-stock-api35.json": "9ebb8f0e79847090c5cd24785a34523f90f83f9cecc9fd7038179fe10111543e",
     "engineering/portfolio/APP-43-stock-api35.json": "0475171966117a193679124b9e33f28b13a0bfad5ffc57587f41656315763743",
     "engineering/reviews/timed-observations.json": "f8ad0846c93e8237c4e076242d928a8afc3e989e1383db4724813b2a710905a2",
-    "engineering/zalo-api34-timed.json": "15fe470044edd337034acba7b6416224965b13b81f2300f55f70a6f016ca71d0"
+    "engineering/zalo-api34-timed.json": "15fe470044edd337034acba7b6416224965b13b81f2300f55f70a6f016ca71d0",
+    "engineering/reviews/preserved-control.json": "5f85f936e28d6b27fe59f3274e97cedbca731c914739cf67a3e1a42fb1afeb75",
+    "engineering/zalo-api34-preserved.json": "af24e3a615a29002587341810b30b5583d8581b288b70d86d6ffc3560b90c0df"
   }
 }

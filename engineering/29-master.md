@@ -82,3 +82,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 - 08 đã hoàn tất 40 hồ sơ còn thiếu theo nhánh và thư mục riêng. [Bảng tác vụ](portfolio/README.md) liên kết 56 đánh giá ngoài danh mục và hai ứng viên hiện có. Không mở thêm hỗ trợ từ thông tin cửa hàng. Còn thiếu đầu vào của 40 gói, 13 bộ khác chưa đủ căn cứ nhà phát hành.
 - 03 và 06 đã tái hiện lỗi lấy mẫu cộng dồn, gán nhầm lỗi giữa tiến trình và gộp dòng log lặp. Đã sửa tại 64209bb0. [Đối chứng mới](40-timed-observations.md) giữ riêng hồ sơ ban đầu. Thấy ứng dụng ở tiền cảnh chưa đủ để kết luận ổn định.
 - 04 kiểm tra lại mã băm trên máy ảo riêng. Vẫn thiếu nghiệm thu đăng nhập, camera, thông báo, đồng bộ, máy không root và các phép đo thiết bị. Không thay ứng dụng cá nhân. Bản Lab đổi tên vẫn bị loại.
+
+## Bổ sung sau ad583166
+
+03 và 06 đã [đo đối chứng giữ căn chỉnh](41-zalo-preserved.md) ở Android 14. Không mục nào trong 10.972 mục chung đổi vị trí, nhưng có 16 bản ghi tự thoát. 06 bổ sung đối chiếu tất cả phần APK gốc và [quan sát từng bước trên máy thật](13-device-acceptance.md). Không tạo biên bản nghiệm thu khi chưa thử.
