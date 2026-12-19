@@ -1,0 +1,16 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator · kiểm tra thay đổi ngày 19/12/2026 UTC",
+  "rationale": "Đối chiếu thay đổi từ be0adec0 đến reviewedCommit với các biên bản nguồn lab-origin, tools-followup và widget-test. Logic mới dựa trên kết quả thực nghiệm chín lượt, đối chiếu khai báo Android và hồ sơ kiểm thử riêng của dự án. Không chuyển mã ứng dụng, mã bản vá 1.x hay triển khai của bên thứ ba vào công cụ. Chỉ xác nhận lịch sử phát triển trong phạm vi này.",
+  "files": {
+    "scripts/provenance_attribution_gate.py": "e580d4563d2c9d9a34028286a1e8772ebdb71167b03c0f5c53c2762b845b4623",
+    "scripts/test_gate.py": "ddf9e0f9d5fdd3cd8fe15a5ca5d9693c9f99e8cf35284441ae507888f5fdb84c",
+    "scripts/validate_stock.py": "6b6e913bba3d7a67c0942e446f2f691c05f2ec13828f1fe9ff8fbf840e76889a"
+  },
+  "commits": {
+    "scripts/provenance_attribution_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "scripts/test_gate.py": "12c478eba398819098578961c4ab5aa1e0eca26e",
+    "scripts/validate_stock.py": "12c478eba398819098578961c4ab5aa1e0eca26e"
+  },
+  "reviewedCommit": "930015c5008d06c6ec8a5da721547f56e89e5126"
+}
