@@ -21,6 +21,10 @@
 - `python scripts/check_docs.py`: **PASS**, 33 Markdown documents and generated catalog.
 - `python scripts/provenance_attribution_gate.py --strict`: **PASS**, 229 dependency components, 398 pinned files; validated MPP SHA-256 `0dc48d1d7261bb498dec585fc8cc3df5026fc4137266cf25a6e3a6f4f83c9b65`.
 - PyYAML parsing of `.github/workflows/*.yml`: **PASS**, 6 workflow files.
+- `python scripts/check_docs.py --online`: **PASS**, 61 external HTTPS destinations.
+- `python scripts/verify_dex.py .../build-tools/36.0.0/dexdump.exe`: **PASS**, 14 classes and mutation/corruption checks.
+- `python scripts/test_npm_security_gate.py`: **PASS**, 2 tests; `python scripts/npm_security_gate.py`: **PASS**, no reported vulnerabilities.
+- `python engineering/v2/prepare_test.py`: **PASS**, isolated release preparation, exact reproducible MPP bytes, strict provenance and ephemeral Morphe signing verification.
 - `python scripts/provenance_attribution_gate.py --strict --release`: **BLOCKED** by recorded runtime evidence: Zalo fails launch on API 34 and API 35 after signing/repackaging (including the unchanged re-signed control); Locket's feature still requires manual acceptance testing. These results are not represented as product-feature passes.
 - Physical-device feature acceptance: **MANUAL_TEST_REQUIRED**. No personal phone was connected during this validation.
 
@@ -29,4 +33,5 @@
 - Do not publish v2.0.0 while the release gate reports runtime blockers.
 - Zalo's exit cause remains unidentified; no guessed DEX hook or signature bypass was introduced.
 - Historical tags and releases remain intact. The preview for 322 historical description corrections remains local and unapplied.
-- Next work: diagnose Zalo only from new authorized implementation-level evidence; run Locket feature acceptance on the user's isolated test phone; complete a full candidate diff/review, verify the remote branch and protection state, then prepare a draft PR targeting `dev`.
+- Draft PR [#346](https://github.com/k4z3x0r/kazexor-patches/pull/346) targets `dev`. Its first remote CI run found three integration issues (Unix wrapper mode, missing history in the preparation checkout, and a stale `v2/` archive path) plus an advisory URL redirect. Fixes are prepared locally; rerun remote CI after pushing them and resolve the PR's current `DIRTY` merge status against the latest `dev`.
+- Next work: diagnose Zalo only from new authorized implementation-level evidence; identify the isolated test phone without touching the known primary device; resolve PR #346 against the latest `dev`, pass remote CI, and review the complete diff. Keep v2.0.0 blocked until runtime acceptance passes.

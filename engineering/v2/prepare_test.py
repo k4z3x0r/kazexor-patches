@@ -69,7 +69,7 @@ def exercise(folder, revision):
             and original.partition(b"export function publish(")[2] == changed.partition(b"export function publish(")[2],
             "Bản sửa vượt phạm vi chuẩn bị")
     (folder / "test_prepare.mjs").write_bytes((HERE / "test_prepare.mjs").read_bytes())
-    data = subprocess.check_output(["git", "archive", "--format=zip", revision + ":v2"], cwd=HERE.parents[1])
+    data = subprocess.check_output(["git", "archive", "--format=zip", revision], cwd=HERE.parents[1])
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         for entry in archive.infolist():
             require((workspace / entry.filename).resolve().is_relative_to(workspace.resolve()), entry.filename)

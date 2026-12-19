@@ -75,7 +75,7 @@ Mọi hành vi vi phạm được người duy trì xem xét khách quan dựa t
 
 Nếu bạn chứng kiến hành vi vi phạm Quy tắc Ứng xử, hãy báo cáo kín qua:
 - **Email bảo mật & quản trị:** `nguyenngocanhtuwork@gmail.com`
-- **GitHub Private Reporting (cho sự cố liên quan bảo mật/lộ dữ liệu):** [GitHub Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new)
+- **Báo cáo bảo mật riêng tư:** Mở tab Security của repository, chọn Advisories rồi chọn Report a vulnerability. Không đăng công khai thông tin khai thác hoặc dữ liệu nhạy cảm.
 
 Người duy trì cam kết **xác nhận tiếp nhận trong vòng `48 giờ`**, giữ kín danh tính người báo cáo và xử lý công bằng.
 
@@ -119,7 +119,7 @@ Maintainers follow these four escalating impact guidelines when enforcing this C
 This Code of Conduct applies within all project spaces and official external channels representing the project. Report instances of abusive, harassing, or otherwise unacceptable behavior privately to:
 
 - **Maintainer Contact:** `nguyenngocanhtuwork@gmail.com`
-- **Security / Credential Exposure Incidents:** [GitHub Private Security Advisories](https://github.com/k4z3x0r/kazexor-patches/security/advisories/new)
+- **Security / Credential Exposure Incidents:** Open the repository's Security tab, choose Advisories, then Report a vulnerability. Do not post exploit details or sensitive data publicly.
 
 All reports are reviewed confidentially with an **initial acknowledgement SLA of `<= 48 hours`**.
 
