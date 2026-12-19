@@ -1,0 +1,14 @@
+{
+  "decision": "VERIFIED_ORIGINAL",
+  "reviewer": "Codex · coordinator",
+  "reviewedCommit": "607f33095f81de057365d0480bf98f8526cc440c",
+  "rationale": "Đối chiếu đầu ra aapt2 và nội dung ZIP với bảy phần APK đã ghim. Kiểm tra tên, mã, cấu hình và kiểu tham chiếu trên dữ liệu thử riêng. Không dùng mã 1.x.",
+  "files": {
+    "scripts/test_gate.py": "b4d03c685f334bd8f2ce3da7972b14b4b975deadaf7adb67e1f768f52ee6248c",
+    "scripts/compare_apks.py": "cd31ed2e6ba6e650253a6e5bcdeb70e0a8a9836ec07f44b61d4e18cd79c5e4ab"
+  },
+  "commits": {
+    "scripts/test_gate.py": "607f33095f81de057365d0480bf98f8526cc440c",
+    "scripts/compare_apks.py": "607f33095f81de057365d0480bf98f8526cc440c"
+  }
+}

@@ -128,3 +128,7 @@ Mốc a2c8d5a7 có 650 tệp Git. So với kiểm kê 2a97ce6a, có 29 đường
 ## Đối chứng số liệu trước phát hành
 
 Từ f24010c8, [nghiệm thu thiết bị](13-device-acceptance.md) yêu cầu các cặp số đo trên bản gốc và bản vá của cả hai ứng dụng. Kiểm thử dùng dữ liệu tổng hợp tách biệt. Chưa có cặp số đo đủ điều kiện trên máy thật không root. Giữ **BLOCKED** cho phát hành.
+
+## So sánh trước và sau gộp APK
+
+[Đối chiếu bảy phần gốc](49-merge-comparison.md) xác nhận cả hai bảng chỉ mất cấu hình danh sách phần APK. Không phát hiện thay đổi giá trị kiểu sau đối chiếu mã. Chưa giải quyết lỗi xác thực Locket hoặc khởi động Zalo.
