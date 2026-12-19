@@ -189,7 +189,8 @@ def verify_android14(root, runtime, baseline):
     check(data["avds"] == {mode: f"kazexor-zalo-api34-{mode}" for mode in ("stock", "control", "patched")} and
           data["sdk"] == 34 and
           data["build"] == "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.036.A4/12096271:user/release-keys" and
-          data["abi"] == ["x86_64", "arm64-v8a"] and data["waitSeconds"] == [3, 7, 15],
+          data["abi"] == ["x86_64", "arm64-v8a"] and data["waitSeconds"] == [3, 7, 15] and
+          data["settleSeconds"] == 30,
           "Unexpected Android 14 environment")
     split = parse(root, "engineering/zalo-split.json")["runs"]["control"]
     hashes = {"stock": sorted(baseline["parts"].values()), "control": sorted(split["installed"]),
@@ -201,7 +202,8 @@ def verify_android14(root, runtime, baseline):
         check(run["installed"] == expected and run["startOk"] is True and
               run["avd"] == data["avds"][mode] and run["variant"] == mode and run["sdk"] == 34 and
               run["build"] == data["build"] and run["abi"] == data["abi"] and
-              run["waitSeconds"] == data["waitSeconds"] and run["baselineExitRecords"] == 0 and
+              run["waitSeconds"] == data["waitSeconds"] and run["settleSeconds"] == data["settleSeconds"] and
+              run["baselineExitRecords"] == 0 and
               run["component"] in ("com.zing.zalo/.ui.SplashActivity", "com.zing.zalo/com.zing.zalo.ui.SplashActivity"),
               "Wrong Android 14 isolated input")
         check(len(run["samples"]) == 3 and all(
@@ -210,10 +212,20 @@ def verify_android14(root, runtime, baseline):
             "Incomplete Android 14 samples")
         exits = run["exits"]
         check(isinstance(exits, list) and all(type(e["reason"]) is int and type(e["status"]) is int
-              and isinstance(e["name"], str) and e["name"] for e in exits), "Invalid Android 14 exit data")
+              and isinstance(e["name"], str) and e["name"] and
+              (e["subreasonCode"] is None or type(e["subreasonCode"]) is int) and
+              (e["subreasonName"] is None or isinstance(e["subreasonName"], str)) and
+              (e["importance"] is None or type(e["importance"]) is int) and
+              (e["pssKiB"] is None or type(e["pssKiB"]) is int) and
+              (e["rssKiB"] is None or type(e["rssKiB"]) is int) for e in exits),
+              "Invalid Android 14 exit data")
+        check(isinstance(run["filteredExceptionTypes"], list) and all(
+            re.fullmatch(r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:Exception|Error)", value)
+            for value in run["filteredExceptionTypes"]), "Unsafe Android 14 crash diagnostics")
         stayed = all(s["running"] and s["foreground"] for s in run["samples"])
-        if not stayed:
-            check(exits and all(e == {"reason": 1, "name": "EXIT_SELF", "status": 0} for e in exits),
+        if not stayed or runtime["zalo"]["api34"][mode] == "FAIL":
+            check(exits and all(e["reason"] == 1 and e["name"] == "EXIT_SELF" and e["status"] == 0
+                                for e in exits),
                   "Missing Android 14 exit evidence")
         observed[mode] = "PASS" if stayed and not exits else "FAIL"
     check(observed == runtime["zalo"]["api34"] and observed["stock"] == "PASS",

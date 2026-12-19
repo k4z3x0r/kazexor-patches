@@ -450,13 +450,13 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "1e77cf77d305131d069976cdf95178137f4951363104dda682895c9cdc7ddb12",
+      "sha256": "4b67cfbae0bcd0e8ff7f53953f4109e8f6524395451caa4da3eaf40a387a6cb0",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · xác nhận phép thử Android 14 dùng AVD tách biệt; hồ sơ thoát ban đầu rỗng",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc",
       "dependencies": [
         "Python 3.12+"
       ],
@@ -489,18 +489,19 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "8f94e43da0f2004fcd9267e6117ef4b81fd2950da983a808b4620b601316973b",
+      "sha256": "2cec36cdcafb132eff7f54826d1b498f37f950a734a1e3ee960e25edd2dbb619",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · xác nhận phép thử Android 14 dùng AVD tách biệt; hồ sơ thoát ban đầu rỗng",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc",
       "dependencies": [
         "Python 3.12+"
       ],
       "verification": "PASS",
       "tests": [
+        "engineering/zalo-api34.json",
         "scripts/test_gate.py"
       ]
     },
@@ -588,13 +589,13 @@
     },
     {
       "path": "scripts/observe_zalo_isolated.py",
-      "sha256": "bb4ee97d601257c568197754769b22587d3ad10fbaf0a6a70ccce4ba70b870af",
+      "sha256": "fe6e11b8cf61c9e540eac05de5e4c9d3e8627b84d80221d6d35c4c087c08aaac",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "verification",
       "research": "engineering/01-requirements.md",
-      "history": "2026-12-19 · thêm phép thử Zalo Android 14 cách ly; cần rà soát độc lập",
+      "history": "2026-12-19 · đo trên AVD tách biệt sau 30 giây ổn định; nhật ký chỉ lưu chẩn đoán đã lọc",
       "dependencies": [
         "Python 3.12+",
         "Android SDK platform-tools",
@@ -643,7 +644,7 @@
   ],
   "pinned": {
     "engineering/soak-long.json": "ab9b10fde98df6be9ae46d37b17c1adda0e079775f2c027c400482797519621f",
-    "engineering/zalo-api34.json": "d66718a55a6ea188fb5bb77bbbf8bc6bb7f1628c521ae9e3dea96e67e14a0ab6",
+    "engineering/zalo-api34.json": "020f16b2e403d808a00addde729f2968c41822f6dc968727ab241acc514dfe69",
     "engineering/zalo-case.json": "41ec5277e83bbb2986625457bd363284df46927265d67d73aaa6d48c56edfabf",
     "engineering/zalo-split.json": "4d4bb58dfd0d2998621ca1af4396090a47c05a353ba6c8ac56428770a3c5361d",
     "engineering/paired.json": "bae6fdd7712d9d8d6525626434ccb1288eab8f5fe280ac9f4b2c5068ff76040c",

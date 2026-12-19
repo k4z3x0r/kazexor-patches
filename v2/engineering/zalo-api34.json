@@ -11,6 +11,7 @@
     "arm64-v8a"
   ],
   "sdk": 34,
+  "settleSeconds": 30,
   "waitSeconds": [
     3,
     7,
@@ -36,7 +37,9 @@
         "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
         "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
       ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
       "startOk": true,
+      "settleSeconds": 30,
       "baselineExitRecords": 0,
       "samples": [
         {
@@ -56,9 +59,15 @@
         }
       ],
       "exits": [],
-      "filteredCrashCategories": {},
-      "status": "PASS",
-      "component": "com.zing.zalo/.ui.SplashActivity"
+      "filteredCrashCategories": {
+        "security_exception": 2
+      },
+      "filteredExceptionTypes": [
+        "java.lang.NullPointerException",
+        "java.lang.SecurityException",
+        "org.json.JSONException"
+      ],
+      "status": "PASS"
     },
     "control": {
       "avd": "kazexor-zalo-api34-control",
@@ -79,95 +88,194 @@
         "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
         "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
       ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
       "startOk": true,
+      "settleSeconds": 30,
       "baselineExitRecords": 0,
       "samples": [
         {
           "waitAfterStartSeconds": 3,
-          "running": false,
+          "running": true,
           "foreground": true
         },
         {
           "waitAfterStartSeconds": 7,
-          "running": false,
+          "running": true,
           "foreground": true
         },
         {
           "waitAfterStartSeconds": 15,
-          "running": true,
-          "foreground": true
+          "running": false,
+          "foreground": false
         }
       ],
       "exits": [
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        },
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         }
       ],
-      "filteredCrashCategories": {},
-      "status": "FAIL",
-      "component": "com.zing.zalo/.ui.SplashActivity"
+      "filteredCrashCategories": {
+        "process_died": 34
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
     },
     "patched": {
       "avd": "kazexor-zalo-api34-patched",
@@ -186,17 +294,19 @@
       "installed": [
         "905497dcb0cdd90a8157c5792a256b8a602047be858b5db6f64a7acfcb9efe3f"
       ],
+      "component": "com.zing.zalo/.ui.SplashActivity",
       "startOk": true,
+      "settleSeconds": 30,
       "baselineExitRecords": 0,
       "samples": [
         {
           "waitAfterStartSeconds": 3,
-          "running": false,
+          "running": true,
           "foreground": true
         },
         {
           "waitAfterStartSeconds": 7,
-          "running": false,
+          "running": true,
           "foreground": true
         },
         {
@@ -209,88 +319,170 @@
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         },
         {
           "reason": 1,
           "name": "EXIT_SELF",
-          "status": 0
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
         }
       ],
-      "filteredCrashCategories": {},
-      "status": "FAIL",
-      "component": "com.zing.zalo/.ui.SplashActivity"
+      "filteredCrashCategories": {
+        "process_died": 16
+      },
+      "filteredExceptionTypes": [],
+      "status": "FAIL"
     }
   },
-  "note": "Each variant used a separate new AVD. baselineExitRecords must be zero. Android exit-info may retain process history, so the earlier shared-AVD counts are superseded."
+  "note": "Each variant ran on its own wiped AVD with zero initial package exit records. The system settled 30 seconds after installation before launch. Earlier no-settle runs were exploratory and excluded from these statuses. Exit-info records are Android process history, not user launch counts; filtered logs retain only process categories and exception class names."
 }

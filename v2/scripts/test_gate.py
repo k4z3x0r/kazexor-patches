@@ -7,6 +7,7 @@ from validate_stock import check_scope
 from check_docs import resolve
 from measure_locket import network_totals
 from compare_apks import resource_names
+from observe_zalo_isolated import filtered_crash_diagnostics
 from pathlib import Path
 from provenance_attribution_gate import ROOT, audit, source_hash
 
@@ -26,6 +27,20 @@ class GateTest(unittest.TestCase):
         data = json.loads(file.read_bytes())
         edit(data)
         file.write_text(json.dumps(data), encoding="utf8")
+
+    def test_crash_diagnostics_keep_only_exception_types(self):
+        categories, types = filtered_crash_diagnostics(
+            "E/AndroidRuntime(9): FATAL EXCEPTION: unrelated\n"
+            "E AndroidRuntime: Process: com.other.app, PID: 9\n"
+            "E AndroidRuntime: java.lang.IllegalStateException: unrelated\n"
+            "E/AndroidRuntime(42): FATAL EXCEPTION: main\n"
+            "E AndroidRuntime: Process: com.zing.zalo, PID: 42\n"
+            "E/AndroidRuntime(42): java.lang.SecurityException: authToken=private-value\n"
+            "E/Zalo(42): signature check failed authToken=private-value\n", {42})
+        self.assertEqual(categories, {"fatal_exception": 1, "security_exception": 1,
+                                      "signature_or_certificate": 1})
+        self.assertEqual(types, ["java.lang.SecurityException"])
+        self.assertNotIn("private-value", repr((categories, types)))
 
     def test_legacy_language_table(self):
         (self.root / "docs/iso_639_3.txt").touch()
@@ -307,7 +322,7 @@ class GateTest(unittest.TestCase):
 
     def test_api34_falsifies_status(self):
         self.update_evidence("engineering/runtime.json", lambda d: d["zalo"]["api34"].update(stock="FAIL"))
-        with self.assertRaisesRegex(ValueError, "Android 14 observation contradicts"):
+        with self.assertRaisesRegex(ValueError, "Missing Android 14 exit evidence"):
             audit(self.root)
 
     def test_long_observation_wrong_binary(self):
