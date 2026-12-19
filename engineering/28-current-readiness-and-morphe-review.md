@@ -42,3 +42,12 @@ Reviewed the current official [Morphe license](https://github.com/MorpheApp/morp
 - Compared the affected release's current single MPP asset against `history/assets.jsonl`: name, byte size and GitHub SHA-256 digest match for **322/322** assets.
 - Scope limitation: this recheck uses GitHub's API digest and repository inventory; it did not download or independently hash the 322 release files. The prior checkpoint's asset ID/name/size/digest/download-URL fingerprint comparison remains the recorded evidence for those fields.
 - No GitHub metadata or release asset was changed during this read-only recheck.
+
+## Issue refresh — 2026-12-19 14:28 UTC
+
+- Paginated issue refresh returned **56 open issues**. Relevant current reports were read with their comments; reporter content is treated as unverified evidence.
+- [#348 Locket](https://github.com/k4z3x0r/kazexor-patches/issues/348): reporter says all features fail on Locket `2.6.0 (684)`, Android 16/API 36, bundle `v1.159.0-dev.2`, realme RMX5555, `28/48` applied, `hookHits=29`, and no recorded in-app error. Their reply says all features, but names none and does not state whether the package is cloned. Hook-hit count alone does not prove feature behavior. No patch-specific root cause is established.
+- [#329 Locket](https://github.com/k4z3x0r/kazexor-patches/issues/329): the reporter replied that Locket Gold still did not work after the maintainer requested an update. The issue concerns a different feature and patch build from the v2 widget-resize patch; no cause for the v2 candidate is established.
+- [#343 Zalo](https://github.com/k4z3x0r/kazexor-patches/issues/343): maintainer says three fixes were merged via PRs #342/#344; two eye-button/contrast symptoms remain open for reporter retest. They are outside the two static XML transformations in v2.
+- [#350 Messenger](https://github.com/k4z3x0r/kazexor-patches/issues/350) is outside the current Zalo/Locket scope. Its issue header says `1.159.0`, while embedded diagnostic text says `1.154.0`; this inconsistency is not evidence of a v2 defect.
+- No issue comments, closures, or public metadata edits were made. The new report does not justify expanding application scope or making an ungrounded source change.
