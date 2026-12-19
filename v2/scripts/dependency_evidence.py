@@ -98,8 +98,11 @@ def fetch_missing(cache, supplemental, report):
             url = base + "/".join([group.replace(".", "/"), name, version, filename])
             print("Maven Central:", filename, flush=True)
             subprocess.run(["curl", "--disable", "--proto", "=https", "--fail", "--silent", "--show-error",
+                            "--location", "--proto-redir", "=https", "--max-redirs", "3",
+                            "--write-out", "HTTP %{http_code}, bytes %{size_download}, redirects %{num_redirects}\\n",
                             "--max-time", "90", "--retry", "2", "--output", str(target), url], check=True)
-            require(sha(target) == expected, "Downloaded file mismatch " + filename)
+            actual = sha(target)
+            require(actual == expected, f"Downloaded file mismatch {filename}: {actual} expected {expected}")
 
 
 def generate(cache, supplemental=None):
