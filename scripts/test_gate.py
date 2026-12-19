@@ -166,9 +166,34 @@ class GateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsupported origin override"):
             audit(self.root)
 
+    def test_wrong_origin_commit(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"] == "scripts/release.mjs").update(sourceCommit="0"*40))
+        with self.assertRaisesRegex(ValueError, "Origin commit mismatch"):
+            audit(self.root)
+
+    def test_inherited_release_hook(self):
+        self.change("docs/provenance-registry.json", lambda reg:
+                    next(f for f in reg["files"] if f["path"] == "scripts/release-bundle.mjs").update(
+                        research="local"))
+        with self.assertRaisesRegex(ValueError, "Template mismatch"):
+            audit(self.root)
+
+    def test_reverse_pair_rejects_swapped_install(self):
+        self.update_evidence("engineering/zalo-api35-reverse.json", lambda pair:
+                             pair["runs"]["control"].update(installedSha256=pair["runs"]["stock"]["installedSha256"]))
+        with self.assertRaisesRegex(ValueError, "Reverse pair launch"):
+            audit(self.root)
+
+    def test_reverse_pair_rejects_inconsistent_markers(self):
+        self.update_evidence("engineering/zalo-api35-reverse.json", lambda pair:
+                             pair["runs"]["stock"]["pidScopedMarkers"].update(systemExitZero=1))
+        with self.assertRaisesRegex(ValueError, "Reverse pair diagnostic"):
+            audit(self.root)
+
     def test_unreviewed_original(self):
         self.change("docs/provenance-registry.json", lambda reg:
-                    next(f for f in reg["files"] if f["path"].endswith("Sharing.kt")).update(origin="VERIFIED_ORIGINAL"))
+                    next(f for f in reg["files"] if f["path"].endswith("Sharing.kt")).update(origin="VERIFIED_ORIGINAL", review=""))
         with self.assertRaisesRegex(ValueError, "Missing origin review"):
             audit(self.root)
 

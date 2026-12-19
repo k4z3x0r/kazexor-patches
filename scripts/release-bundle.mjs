@@ -1,3 +1,6 @@
+// Source: https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc
+// Modified by https://github.com/k4z3x0r/kazexor-patches
+// 2026-12-19 · Kế thừa trình tự cập nhật sau công bố từ successCmd, triển khai lại bằng Node.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';

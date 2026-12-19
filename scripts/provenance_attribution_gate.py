@@ -30,6 +30,7 @@ INITIAL_FILES = {
 }
 TEMPLATE_FILES = {
     **INITIAL_FILES,
+    "scripts/release-bundle.mjs": INITIAL_FILES[".releaserc"],
     ".github/scripts/generate_patches_readme.py": "9409b578a3ce92e08a466b1f6c21288ca0993a2cb696fc3b1a073889d15231e2",
     "patches/build.gradle.kts": "e8e38a8fa58eafffa7dd8596df2428c7a9ec78bfc544241171c51e349038c878",
     "settings.gradle.kts": "b573bc03fa53d598e45351d6c51972b872b4031a2988d7abb6364d5e46189adc",
@@ -47,6 +48,7 @@ TERMS = {
 LICENSES = {"GPL-3.0-only", "Apache-2.0"}
 REQUIRED_EVIDENCE = {
     dependency_evidence.REPORT, "package.json", "package-lock.json",
+    "engineering/zalo-api35-reverse.json", "engineering/portfolio/public-sources.md",
     "engineering/zalo-api35-four-arms.json", "engineering/locket-api35-widget-retest.json",
     "engineering/portfolio/inventory.json", "engineering/portfolio/local-inputs.json",
     "engineering/history-reconciliation.tsv", "engineering/30-tree-audit.tsv",
@@ -415,8 +417,9 @@ def verify_origins(root, records, pins):
         if path in TEMPLATE_FILES:
             sha = TEMPLATE_FILES[path]
             kind = "VERBATIM_UPSTREAM" if sha == item["sha256"] else "UPSTREAM_DERIVED"
-            revision = INITIAL_TEMPLATE if path in INITIAL_FILES else TEMPLATE
-            url = f"https://github.com/MorpheApp/morphe-patches-template/blob/{revision}/{path}"
+            source = ".releaserc" if path == "scripts/release-bundle.mjs" else path
+            revision = INITIAL_TEMPLATE if source in INITIAL_FILES else TEMPLATE
+            url = f"https://github.com/MorpheApp/morphe-patches-template/blob/{revision}/{source}"
             check(origin == kind and item.get("sourceCommit") == revision and
                   item.get("upstreamSha256") == sha and item["research"] == url, f"Template mismatch: {path}")
             if kind == "UPSTREAM_DERIVED":
@@ -439,11 +442,51 @@ def verify_origins(root, records, pins):
                 check(re.fullmatch(r"engineering/reviews/[a-z0-9-]+\.json", review) and review in pins,
                       f"Missing origin review: {path}")
                 evidence = parse(root, review)
+                commit = evidence.get("commits", {}).get(path)
+                check(isinstance(commit, str) and re.fullmatch("[0-9a-f]{40}", commit)
+                      and item.get("sourceCommit") == commit, f"Origin commit mismatch: {path}")
                 check(evidence["files"].get(path) == item["sha256"] and evidence["reviewer"].strip() and
                       evidence["rationale"].strip() and evidence["decision"] == origin,
                       f"Origin review mismatch: {path}")
         if path not in WRAPPER:
             check(item["license"] == "GPL-3.0-only", f"Unexpected source license: {path}")
+
+
+def verify_reverse_pair(root, spec, runtime):
+    """Đối chiếu dữ liệu lịch sử của phép thử đảo thứ tự, không thay thế lượt nghiệm thu mới."""
+    pair = parse(root, "engineering/zalo-api35-reverse.json")
+    split = parse(root, "engineering/zalo-split.json")
+    check(pair["order"] == ["control", "stock"] and set(pair["runs"]) == set(pair["order"])
+          and pair["installMode"] == "adb install-multiple --no-incremental"
+          and pair["api"] == 35 and pair["debuggable"] is False and pair["settleSeconds"] == 30
+          and pair["package"] == spec["name"] and pair["versionCode"] == spec["versionCode"]
+          and pair["versionName"] == spec["versionName"] and pair["stockSigner"] == spec["signer"]
+          and pair["testSigner"] == runtime["testCertificateSHA256"] and pair["rawLogsStored"] is False
+          and pair["packageAbsentAfterTest"] is True and pair["avdDeleted"] is True,
+          "Reverse pair environment mismatch")
+    for name, run in pair["runs"].items():
+        stock = name == "stock"
+        check(run["installedSha256"] == sorted(split["runs"][name]["installed"])
+              and run["priorExits"] == 0 and run["launchAccepted"] is True
+              and [s["afterLaunchSeconds"] for s in run["samples"]] == [3, 7, 15]
+              and all(s["foreground"] is stock and s["running"] is stock for s in run["samples"])
+              and run["status"] == ("PASS" if stock else "FAIL"), "Reverse pair launch mismatch")
+        exits = run["exits"]
+        check(exits == [] if stock else len(exits) == 1 and exits[0]["name"] == "EXIT_SELF"
+              and exits[0]["reason"] == 1 and exits[0]["status"] == 0, "Reverse pair exit mismatch")
+        markers = run["pidScopedMarkers"]
+        check(len(markers) == 19 and all(type(v) is int and v >= 0 for v in markers.values())
+              and markers["systemExitZero"] == int(not stock) and markers["missingMetadata"] == 6
+              and markers["entryNotFound"] == 2 and collections.Counter(run["markerOrder"]) == collections.Counter(markers),
+              "Reverse pair diagnostic mismatch")
+    check(pair["runs"]["control"]["markerOrder"] == pair["runs"]["stock"]["markerOrder"] + ["systemExitZero"],
+          "Reverse pair order mismatch")
+    comparison = pair["staticComparison"]
+    check(set(comparison) == set(spec["parts"]) and all(
+        info["compressionChanges"] == 0 and 0 <= info["offsetChanges"] <= info["equalEntries"] and
+        info["metadataAdded"] + info["metadataRemoved"] == split["signingMetadataDelta"]
+        for info in comparison.values()) and sum(info["equalEntries"] for info in comparison.values()) == 10972,
+        "Reverse pair ZIP mismatch")
 
 
 def verify_portfolio(root, catalog, release):
@@ -587,6 +630,7 @@ def audit(root=ROOT, release=False, verbose=False):
     expected_classes = set()
     blocked = verify_comparison(root, runtime, validation, reg["patches"])
     verify_split_observation(root, baseline["zalo"], runtime)
+    verify_reverse_pair(root, baseline["zalo"], runtime)
     verify_zalo_case(root, runtime, validation)
     if verify_android14(root, runtime, baseline["zalo"]) != "PASS":
         blocked.append("zalo.api34=FAIL")

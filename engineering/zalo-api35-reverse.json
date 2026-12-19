@@ -1,0 +1,199 @@
+{
+  "startedUtc": "2026-12-19T15:28:33+00:00",
+  "source": "dd8c28a4f9ff623287df9fefd10e75f2d0c99c88",
+  "versionName": "26.12.02",
+  "versionCode": 261202901,
+  "api": 35,
+  "build": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "debuggable": false,
+  "abi": "x86_64,arm64-v8a",
+  "settleSeconds": 30,
+  "stockSigner": "d86efe151e09bf4ca8440cb3bfa0a81be2544f70c78587daf0266dfca2fa25df",
+  "testSigner": "5bf0dfb1e337b63a616294f82ffe68d6c6b96e6e5cf05898b4c11b449c03e4c7",
+  "runs": {
+    "control": {
+      "markerOrder": [
+        "missingMetadata",
+        "missingMetadata",
+        "entryNotFound",
+        "missingMetadata",
+        "missingMetadata",
+        "entryNotFound",
+        "missingMetadata",
+        "missingMetadata",
+        "systemExitZero"
+      ],
+      "installedSha256": [
+        "0da81505bc5c62a828d8b1ac4b8cc4b451925cb9e414fae8535d87612b478e8a",
+        "0f0b01ca6a19d54eba735e666fe22d1e4c8fdba9d693fe7e410814ded5c1e90c",
+        "b64323d7921e953f145860f1b71e31ce952740aff1130e79a44beb2f6cc242da"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": false,
+          "foreground": false
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": false,
+          "foreground": false
+        }
+      ],
+      "exits": [
+        {
+          "reason": 1,
+          "name": "EXIT_SELF",
+          "status": 0,
+          "subreasonCode": 0,
+          "subreasonName": "UNKNOWN",
+          "importance": 100,
+          "pssKiB": 0,
+          "rssKiB": 0
+        }
+      ],
+      "pidScopedMarkers": {
+        "systemExitZero": 1,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0,
+        "androidVerification": 0,
+        "databaseException": 0,
+        "javaUncaught": 0,
+        "memoryExhausted": 0,
+        "signatureMismatch": 0,
+        "nativeAbort": 0,
+        "storageFull": 0,
+        "appNotResponding": 0,
+        "permissionDenied": 0,
+        "missingMetadata": 6,
+        "entryNotFound": 2,
+        "installFailure": 0,
+        "exitRequest": 0
+      },
+      "status": "FAIL"
+    },
+    "stock": {
+      "markerOrder": [
+        "missingMetadata",
+        "missingMetadata",
+        "entryNotFound",
+        "missingMetadata",
+        "missingMetadata",
+        "entryNotFound",
+        "missingMetadata",
+        "missingMetadata"
+      ],
+      "installedSha256": [
+        "32e8e7841304668aa02b170db8c69dfdd28fedc970821420980d2e55103b4c5d",
+        "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "f30a8abf21c982e58d1f4365706a3126c62fbd0afd9adb26d1d43efcf5af423b"
+      ],
+      "priorExits": 0,
+      "activity": "com.zing.zalo/.ui.SplashActivity",
+      "launchAccepted": true,
+      "samples": [
+        {
+          "afterLaunchSeconds": 3.0,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "afterLaunchSeconds": 7.0,
+          "running": true,
+          "foreground": true
+        },
+        {
+          "afterLaunchSeconds": 15.0,
+          "running": true,
+          "foreground": true
+        }
+      ],
+      "exits": [],
+      "pidScopedMarkers": {
+        "systemExitZero": 0,
+        "javaFatal": 0,
+        "nativeFatal": 0,
+        "databaseInitFailure": 0,
+        "securityException": 0,
+        "linkFailure": 0,
+        "androidVerification": 0,
+        "databaseException": 0,
+        "javaUncaught": 0,
+        "memoryExhausted": 0,
+        "signatureMismatch": 0,
+        "nativeAbort": 0,
+        "storageFull": 0,
+        "appNotResponding": 0,
+        "permissionDenied": 0,
+        "missingMetadata": 6,
+        "entryNotFound": 2,
+        "installFailure": 0,
+        "exitRequest": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "package": "com.zing.zalo",
+  "hardware": "Pixel 6 AVD, 2 CPUs, 3072 MiB, Google Play, WHPX",
+  "installMode": "adb install-multiple --no-incremental",
+  "order": [
+    "control",
+    "stock"
+  ],
+  "rawLogsStored": false,
+  "packageAbsentAfterTest": true,
+  "cleanupConfirmedUtc": "2026-12-19T15:31:28Z",
+  "avdDeleted": true,
+  "staticComparison": {
+    "base.apk": {
+      "equalEntries": 10299,
+      "metadataAdded": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/V2-LOCAL.RSA",
+        "META-INF/V2-LOCAL.SF"
+      ],
+      "metadataRemoved": [
+        "stamp-cert-sha256"
+      ],
+      "compressionChanges": 0,
+      "offsetChanges": 10290
+    },
+    "split_config.arm64_v8a.apk": {
+      "equalEntries": 41,
+      "metadataAdded": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/V2-LOCAL.RSA",
+        "META-INF/V2-LOCAL.SF"
+      ],
+      "metadataRemoved": [
+        "stamp-cert-sha256"
+      ],
+      "compressionChanges": 0,
+      "offsetChanges": 0
+    },
+    "split_config.xxhdpi.apk": {
+      "equalEntries": 632,
+      "metadataAdded": [
+        "META-INF/MANIFEST.MF",
+        "META-INF/V2-LOCAL.RSA",
+        "META-INF/V2-LOCAL.SF"
+      ],
+      "metadataRemoved": [
+        "stamp-cert-sha256"
+      ],
+      "compressionChanges": 0,
+      "offsetChanges": 630
+    }
+  }
+}

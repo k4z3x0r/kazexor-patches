@@ -661,7 +661,7 @@
     },
     {
       "path": "scripts/provenance_attribution_gate.py",
-      "sha256": "0b44beed23ed8ced5e2223a2095a5c4e019f0869a3242e67dbd1868d5a32f8f4",
+      "sha256": "69e7754a8b8da5363567ca39bac473e68dcc966f5ad421b7c340daf0ec25c884",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -679,13 +679,13 @@
     },
     {
       "path": "scripts/release-bundle.mjs",
-      "sha256": "cefc3cf2bf1ea10d1dbafa3cbef597192a555741ba25ea7e1ff507c31fe72e3f",
-      "author": "KazeXor maintainers",
-      "origin": "UNVERIFIED",
+      "sha256": "e953e0df8a11beb0524b6e3c3bafb1f93e1084b9df53d4c51612f3bb56035131",
+      "author": "Morphe · modified by KazeXor contributors",
+      "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "component": "release-automation",
-      "research": "First-party Git history; no upstream implementation identified",
-      "history": "First-party source in ea5a74283b02c7e8b906429b738901ae2ac8f39d; reintroduced into the v2 root so the existing release controls remain operative. Bản mới kiểm tra phiên bản, nội dung trước và sau ký. Biên bản release-automation.json chỉ xác nhận phiên bản cũ.",
+      "research": "https://github.com/MorpheApp/morphe-patches-template/blob/2ec9a267f653095ecc41b9058766f904ad86c51e/.releaserc",
+      "history": "Thứ tự thao tác và thông điệp từ successCmd của mẫu Morphe. Tệp Node lần đầu ở e78ff1a34b8fb4e7f9643ca76fc03c536bd225e4. Các mốc ea5a7428 và d3c0e08f mở rộng xác minh trạng thái, gói và danh mục. Ghi nhận này thay kết luận hẹp trong release-automation.json.",
       "dependencies": [
         "Node.js and package-lock.json"
       ],
@@ -693,7 +693,8 @@
       "tests": [
         "node --test --test-isolation=none scripts/release.test.mjs"
       ],
-      "sourceCommit": "ea5a74283b02c7e8b906429b738901ae2ac8f39d"
+      "sourceCommit": "2ec9a267f653095ecc41b9058766f904ad86c51e",
+      "upstreamSha256": "a8951c905731079ffa456b522fc50a6061f70599de0d4cba3dfa90ac7d303ed0"
     },
     {
       "path": "scripts/release.mjs",
@@ -756,7 +757,7 @@
     },
     {
       "path": "scripts/test_gate.py",
-      "sha256": "6b0f91fd8ae2e2e1b2c448abf2d93d7d5ba27458f14afa0beaf03fac0b3464d9",
+      "sha256": "8647df16141cb4364ca07427a4a73f7d186aad5ca6112f887eb74bade6b4308d",
       "author": "KazeXor contributors · AI-assisted",
       "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
@@ -974,6 +975,8 @@
     "engineering/history-reconciliation.tsv": "d4126ed4265708cf66bfaf830e582cc7a6e870510d0e58fd6017389c524aed5c",
     "engineering/30-tree-audit.tsv": "2d7843848bb7f6cb826fd4eeae6ca6db9eca15d18165915a10986e9ef3041ac8",
     "package.json": "d0dc5a9ae191d85b69153c182297ad55e1607551f6cef7a57ad0143e021a92f2",
-    "package-lock.json": "cee7404c5bbcb51c12b0a0491b6b5dc46bfda903d33141887014b02c3953ba20"
+    "package-lock.json": "cee7404c5bbcb51c12b0a0491b6b5dc46bfda903d33141887014b02c3953ba20",
+    "engineering/zalo-api35-reverse.json": "9a6a475100adb0b9d4b8ec679958bb8c795d570d3fc485f10d82f980c33ee301",
+    "engineering/portfolio/public-sources.md": "e80107cd01d2150ec5147d9933061ab65d2310c6f1607e1860c7d3c50dfe60e3"
   }
 }
