@@ -64,6 +64,32 @@ public class MessageMenuRegistryTest {
     }
 
     @Test
+    public void rowClickForwardsTheActualSessionAndLeavesDismissalToTheHost() {
+        Object session = new Object();
+        DummyMessage message = new DummyMessage();
+        DummyMenuZeroArgDismiss menu = new DummyMenuZeroArgDismiss();
+        int customId = 0x5A589998;
+        AtomicBoolean handled = new AtomicBoolean(false);
+        MessageMenuRegistry.register(new MessageMenuRegistry.Contributor() {
+            @Override
+            public void appendItems(List<Object> items, Object view, Context context, Object msg, Object chat) { }
+
+            @Override
+            public boolean handleClick(int id, Object view, Context context, Object msg, Object chat) {
+                if (id != customId) return false;
+                handled.set(view == menu && msg == message && chat == session);
+                return true;
+            }
+        });
+        assertFalse(MessageMenuRegistry.handleRowClick(menu, 123, message, session));
+        assertFalse(handled.get());
+        assertTrue(MessageMenuRegistry.handleRowClick(menu, customId, message, session));
+        assertTrue(handled.get());
+        assertFalse(menu.dismissed);
+        assertFalse(MessageMenuRegistry.handleRowClick(null, customId, message, session));
+    }
+
+    @Test
     public void handleClickDispatchesAndDismissesAndExtractTextReadsBakedField() {
         assertEquals("xin chào", MessageMenuRegistry.extractText(new DummyMessage()));
 

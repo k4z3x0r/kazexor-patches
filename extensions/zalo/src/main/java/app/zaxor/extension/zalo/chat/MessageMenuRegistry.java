@@ -115,8 +115,17 @@ public final class MessageMenuRegistry {
         }
     }
 
-    /** Hooked at entry of {@code MessageContextMenuView.D6(I, Lh04;, Ldy3;, Z)}. */
     public static boolean handleClick(Object menuView, int itemId, Object message, Object chatSession) {
+        return dispatch(menuView, itemId, message, chatSession, true);
+    }
+
+    // The row callback already dismisses its popup after the native handler returns.
+    public static boolean handleRowClick(Object menuView, int itemId, Object message, Object chatSession) {
+        return dispatch(menuView, itemId, message, chatSession, false);
+    }
+
+    private static boolean dispatch(Object menuView, int itemId, Object message, Object chatSession,
+                                    boolean dismissOnSuccess) {
         if (menuView == null) return false;
         try {
             ensureDefaultsRegistered();
@@ -127,7 +136,7 @@ public final class MessageMenuRegistry {
             for (Contributor contributor : CONTRIBUTORS) {
                 try {
                     if (contributor.handleClick(itemId, menuView, context, message, chatSession)) {
-                        dismissMenu(menuView);
+                        if (dismissOnSuccess) dismissMenu(menuView);
                         return true;
                     }
                 } catch (Throwable failure) {

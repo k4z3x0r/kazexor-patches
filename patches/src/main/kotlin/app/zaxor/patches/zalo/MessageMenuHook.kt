@@ -25,6 +25,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val MSG_MENU_VIEW = "Lcom/zing/zalo/ui/chat/contextmenu/MessageContextMenuView;"
 private const val MSG_STRING = "Ljava/lang/String;"
@@ -87,6 +88,8 @@ private object SharedMsgLocalPathFingerprint : Fingerprint(
 
 private const val MSG_MENU_APPEND_REF =
     "$MESSAGE_MENU_REGISTRY->appendAll(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;"
+private const val MSG_ROW_CLICK_REF =
+    "$MESSAGE_MENU_REGISTRY->handleRowClick(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)Z"
 private const val MSG_MENU_CLICK_REF =
     "$MESSAGE_MENU_REGISTRY->handleClick(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)Z"
 
@@ -246,6 +249,43 @@ internal fun installSharedMessageMenuHook(patchId: String) {
     }
 
     registerHooks(patchId, menuBuild, menuClick)
+
+    // The recycler dispatches (id, message, source action) directly. Its last argument
+    // is a String, so obtain the session from the menu instead of treating p3 as a chat.
+    val view = mutableClassDefBy(MSG_MENU_VIEW)
+    val messageType = menuBuild.parameterTypes[0].toString()
+    val sessionType = menuBuild.parameterTypes[1].toString()
+    val rowHandlers = view.methods.filter { method ->
+        !AccessFlags.STATIC.isSet(method.accessFlags) && method.returnType == "V" &&
+            method.parameterTypes.map(CharSequence::toString) == listOf("I", messageType, MSG_STRING) &&
+            method.implementation?.instructions?.any {
+                ((it as? ReferenceInstruction)?.reference as? StringReference)
+                    ?.string == "mChatView"
+            } == true
+    }
+    check(rowHandlers.size <= 1) { "Ambiguous message row dispatch" }
+    val row = rowHandlers.singleOrNull() ?: return
+    val session = view.instanceFields.single { it.type == sessionType }
+    val impl = checkNotNull(row.implementation)
+    check(impl.registerCount >= 8) { "Message row dispatch needs four local registers" }
+    if (impl.instructions.none { (it as? ReferenceInstruction)?.reference?.toString() == MSG_ROW_CLICK_REF }) {
+        val first = impl.instructions.first()
+        row.addInstructionsWithLabels(
+            0,
+            """
+                move-object/from16 v0, p0
+                move/from16 v1, p1
+                move-object/from16 v2, p2
+                iget-object v3, v0, $MSG_MENU_VIEW->${session.name}:$sessionType
+                invoke-static {v0, v1, v2, v3}, $MSG_ROW_CLICK_REF
+                move-result v0
+                if-eqz v0, :zaxor_native_msg_row
+                return-void
+            """.trimIndent(),
+            ExternalLabel("zaxor_native_msg_row", first),
+        )
+    }
+    registerHooks(patchId, row)
 }
 
 /** Bakes a boolean feature-applied flag on {@code MessageMenuRegistry} to {@code true}. */
