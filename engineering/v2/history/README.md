@@ -8,7 +8,7 @@ Mốc kiểm kê 18–19/12/2026 UTC. Tài liệu này thay cho các tuyên bố
 
 * [Nguồn mẫu Morphe và liên kết tải](../13-template-and-pointers.md) xác nhận 42 tệp ở commit đầu. Đã phân loại thêm 50 lượt và ghi nhận sai lệch danh mục ở cả hai nhánh lưu trữ.
 
-* [Dữ liệu ngôn ngữ](../10-language-data.md) ghi nhận Unicode CLDR và IANA, bổ sung nguyên văn [Unicode-3.0](Unicode-3.0.txt) và khoanh vùng dữ liệu SIL tại 292 thẻ.
+* [Dữ liệu ngôn ngữ](../10-language-data.md) ghi nhận Unicode CLDR và IANA, bổ sung nguyên văn [Unicode-3.0](Unicode-3.0.txt) và khoanh vùng dữ liệu SIL tại 292 thẻ. [Bằng chứng điều khoản SIL hiện hành](sil-terms-source.json) xác minh trang chính thức HTTP 200, không kết luận về việc tuân thủ trong từng bản phát hành cũ.
 
 * [Đối chiếu tại lần nhập](../08-import-review.md) bổ sung Nezumi-2711 là nguồn trung gian của LiquidGlassView.java, giữ nguyên ghi nhận QWEA0 và pandadog cùng giấy phép MIT.
 

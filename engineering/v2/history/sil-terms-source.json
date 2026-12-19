@@ -1,0 +1,15 @@
+{
+  "schema": "sil-iso639-3-terms-fetch-v1",
+  "verifiedUtc": "2026-12-19T06:22:58Z",
+  "url": "https://iso639-3.sil.org/code_tables/download_tables",
+  "httpStatus": 200,
+  "pageSha256": "61efe82dca76ec9ded4fdec3786bf8bc06bc1d8510c18e6e5acf8aad6c6539ce",
+  "rawPageStored": false,
+  "checks": {
+    "termsSection": true,
+    "attribution": true,
+    "codeIdentifiersUnmodified": true,
+    "noRedistributionMeans": true,
+    "officialDistributionSource": true
+  }
+}

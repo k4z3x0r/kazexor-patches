@@ -31,7 +31,11 @@ Ngày 19/12/2026 UTC. Hồ sơ này bổ sung cho [đợt sửa trước](02-rec
 
 **SIL**
 
-> Cây mã nguồn tại thẻ này từng lưu bảng ISO 639-3 của SIL. Vui lòng lấy bảng từ [nguồn chính thức](https://iso639-3.sil.org/code_tables/download_tables) và tham khảo điều kiện sử dụng. KazeXor đang rà soát quyền phân phối lại trong lịch sử mã nguồn.
+> Cây mã nguồn tại thẻ này từng lưu bảng ISO 639-3 của SIL. Theo [điều kiện SIL hiện công bố](https://iso639-3.sil.org/code_tables/download_tables), việc đưa bộ mã vào phần mềm phụ thuộc vào ghi nguồn, giữ nguyên mã nhận dạng và không cung cấp khả năng tái phân phối bộ mã; SIL chỉ định trang ISO 639-3 của mình là nguồn phân phối được ủy quyền. KazeXor đang rà soát việc lưu và phân phối trong lịch sử mã nguồn; thông báo này không kết luận về từng tệp phát hành.
+
+Đã đọc trực tiếp trang điều khoản chính thức ngày 19/12/2026 UTC (HTTP 200). [Bằng chứng truy xuất](history/sil-terms-source.json) lưu URL, mã băm trang và kiểm tra sự hiện diện của bốn điều kiện, không sao lưu nội dung trang. Các điều kiện hiện hành cho phép tích hợp bộ mã vào phần mềm nếu đáp ứng hạn chế nêu trên; việc một bảng nằm trong cây nguồn lịch sử chưa tự nó xác định cách tệp đã phát hành đưa dữ liệu đến người dùng.
+
+Bản xem trước cập nhật 16 nằm ngoài Git tại `audit/preview-notices-16.zip`, gồm 322 đề xuất; SHA-256 `34627cec9f14ab8f439dca891c33da3ad83d8197f81bbe23f8c864a3b7eb4d7a`. Các bản xem trước 14 và 15 ban đầu được giữ nguyên để so sánh. Tạo lại bản xem trước đã đọc 373 mô tả hiện có, xác minh định danh mọi bản phát hành và toàn bộ danh sách tài sản chưa đổi, rồi kiểm tra mỗi nội dung gốc bằng mã băm trước khi ghép đề xuất. Không cập nhật mô tả công khai.
 
 ## Tái hiện
 
