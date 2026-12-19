@@ -78,6 +78,8 @@ def exercise(folder, revision):
             target = workspace / entry.filename
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(archive.read(entry))
+    # Giữ kiểm tra phạm vi bản sửa lịch sử, chạy chính mã lấy từ cây ứng viên.
+    plugin.write_bytes((workspace / name).read_bytes())
     wrapper = workspace / "gradle/wrapper/gradle-wrapper.jar"
     require(hashlib.sha256(wrapper.read_bytes()).hexdigest() ==
             "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8", "Sai trình bao Gradle")
@@ -99,7 +101,12 @@ def exercise(folder, revision):
     tested = json.loads((workspace / "engineering/validation.json").read_bytes())["bundle"]
     require(hashlib.sha256(bundle.read_bytes()).hexdigest() == tested, "Gói chưa thử")
     print("PASS: prepared MPP", tested)
+    reference = workspace / "verified-unsigned.tmp"
+    reference.write_bytes(bundle.read_bytes())
     signing_test(workspace, bundle, tested, env)
+    import sys
+    subprocess.run([sys.executable, "scripts/verify_signed.py", str(bundle), str(reference)],
+                   cwd=workspace, env=env, check=True, timeout=60)
 
 
 if __name__ == "__main__":

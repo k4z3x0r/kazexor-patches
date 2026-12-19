@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export class SupersededRelease extends Error {}
@@ -24,29 +24,59 @@ export function verifyReleaseHead({ cwd, env, branch }) {
 }
 
 export function prepare(_, { cwd, env, nextRelease: { version }, branch }) {
-  const propertiesPath = join(cwd, 'gradle.properties');
-  const properties = readFileSync(propertiesPath, 'utf8');
-  const versionLine = /^version[ \t]*=.*$/gm;
-  if (properties.match(versionLine)?.length !== 1) {
-    throw new Error('Expected a single version in gradle.properties');
+  verifyReleaseHead({ cwd, env, branch });
+  if (!['main', 'dev'].includes(branch.name) || !/^\d+\.\d+\.\d+(?:-dev\.\d+)?$/.test(version)
+      || version.includes('-dev.') !== (branch.name === 'dev')) {
+    throw new Error('Invalid release version or branch');
   }
-  writeFileSync(propertiesPath, properties.replace(versionLine, 'version = ' + version));
-  const opts = { cwd, env, stdio: 'inherit' };
-  execFileSync('./gradlew', ['generatePatchesList'], opts);
-  const file = join(cwd, 'patches-list.json');
-  const catalog = JSON.parse(readFileSync(file, 'utf8'));
-  catalog.version = version;
-  writeFileSync(file, JSON.stringify(catalog, null, 2) + '\n');
-  execFileSync('python3', ['.github/scripts/generate_patches_readme.py', env.GITHUB_REPOSITORY, branch.name], opts);
-  execFileSync('python3', ['scripts/check_docs.py'], opts);
-  const bundle = statSync(join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp'));
-  if (!bundle.isFile() || !bundle.size) throw new Error('Missing or empty release bundle');
-  // Check again after Gradle, immediately before the git plugin commits release files.
+  const file = name => readFileSync(join(cwd, name), 'utf8');
+  const catalog = file('patches-list.json');
+  const versions = file('gradle.properties').match(/^version[ \t]*=.*$/gm);
+  if (versions?.length !== 1 || versions[0].split('=')[1].trim() !== version ||
+      JSON.parse(catalog).version !== version || JSON.parse(file('docs/provenance-registry.json')).version !== version) {
+    throw new Error('Release version differs from reviewed candidate');
+  }
+  const python = process.platform === 'win32' ? 'python' : 'python3';
+  const unsigned = { ...env };
+  delete unsigned.MORPHE_SIGNING_KEY;
+  const opts = { cwd, env: unsigned, stdio: 'inherit' };
+  const build = ['clean', 'buildAndroid', ':patches:test', ':patches:generatePatchesList',
+    '--dependency-verification', 'strict', '--no-daemon', '--no-build-cache'];
+  if (process.platform === 'win32') execFileSync('sh', ['./gradlew', ...build], opts);
+  else execFileSync('./gradlew', build, opts);
+  if (file('patches-list.json') !== catalog) throw new Error('Generated catalog differs from reviewed candidate');
+  const production = env.GITHUB_ACTIONS === 'true';
+  execFileSync(python, ['scripts/provenance_attribution_gate.py', '--strict',
+    ...(production ? ['--release'] : [])], opts);
+  const bundle = join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp');
+  const tested = JSON.parse(file('engineering/validation.json')).bundle;
+  if (createHash('sha256').update(readFileSync(bundle)).digest('hex') !== tested) {
+    throw new Error('Unsigned bundle differs from reviewed candidate');
+  }
+  if (production) {
+    verifyReleaseHead({ cwd, env, branch });
+    if (!env.MORPHE_SIGNING_KEY || !file('morphe-signing.pub').trim()) throw new Error('Missing signing identity');
+    copyFileSync(bundle, join(cwd, 'verified-unsigned.tmp'));
+    execFileSync('./gradlew', [...build, '--offline'], { cwd, env, stdio: 'inherit' });
+    execFileSync(python, ['scripts/verify_signed.py', bundle, 'verified-unsigned.tmp'], opts);
+    if (file('patches-list.json') !== catalog) throw new Error('Catalog changed during signing');
+    preparedDigest = createHash('sha256').update(readFileSync(bundle)).digest('hex');
+  }
   verifyReleaseHead({ cwd, env, branch });
 }
 
-export function publish(_, { cwd, env }) {
-  execFileSync('./gradlew', ['publish', '-q'], { cwd, env, stdio: 'inherit' });
+let preparedDigest;
+
+export function publish(_, { cwd, env, nextRelease: { version } }) {
+  const file = join(cwd, 'patches/build/libs', 'patches-' + version + '.mpp');
+  const check = () => {
+    if (!preparedDigest || createHash('sha256').update(readFileSync(file)).digest('hex') !== preparedDigest) {
+      throw new Error('Unverified release bundle');
+    }
+  };
+  check();
+  execFileSync('./gradlew', ['publish', '-q', '--dependency-verification', 'strict'], { cwd, env, stdio: 'inherit' });
+  check();
 }
 
 export function recordRelease(state, release, commit, bytes, branch, pr = null) {

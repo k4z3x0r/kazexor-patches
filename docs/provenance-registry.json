@@ -141,7 +141,7 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "sha256": "20df0b031d84027dbc61d526b4e47cd5c2550fc793677c0f8eb9ca51ef558f1d",
+      "sha256": "b2838343ebec539dc7c645efaa0ebd8fb3798789c7b4e0027e56deaf4a3389d8",
       "author": "Morphe · modified by KazeXor contributors",
       "origin": "UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
@@ -467,6 +467,25 @@
       ]
     },
     {
+      "path": "scripts/VerifySigned.java",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "engineering/v2/BundleSigningTest.java",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "Java 21",
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "python engineering/v2/prepare_test.py"
+      ],
+      "sha256": "a430dbb93d9e4af06bb1a867227f489d69109ee23981010afdbcc09ab9260f1e"
+    },
+    {
       "path": "scripts/check_docs.py",
       "sha256": "1f8f3a0c734c174d828289f84014b1f47012a64100184e96264b3b6d32f7d864",
       "author": "KazeXor contributors · AI-assisted",
@@ -660,22 +679,21 @@
     },
     {
       "path": "scripts/release-bundle.mjs",
-      "sha256": "61521ecd1ff89244ec3e20fab3dc6b70b83ecf57d282eb533f7451fe1f9f3e20",
+      "sha256": "cefc3cf2bf1ea10d1dbafa3cbef597192a555741ba25ea7e1ff507c31fe72e3f",
       "author": "KazeXor maintainers",
-      "origin": "VERIFIED_ORIGINAL",
+      "origin": "UNVERIFIED",
       "license": "GPL-3.0-only",
       "component": "release-automation",
       "research": "First-party Git history; no upstream implementation identified",
-      "history": "First-party source in ea5a74283b02c7e8b906429b738901ae2ac8f39d; reintroduced into the v2 root so the existing release controls remain operative.",
+      "history": "First-party source in ea5a74283b02c7e8b906429b738901ae2ac8f39d; reintroduced into the v2 root so the existing release controls remain operative. Bản mới kiểm tra phiên bản, nội dung trước và sau ký. Biên bản release-automation.json chỉ xác nhận phiên bản cũ.",
       "dependencies": [
         "Node.js and package-lock.json"
       ],
-      "verification": "PASS",
+      "verification": "UNVERIFIED",
       "tests": [
         "node --test --test-isolation=none scripts/release.test.mjs"
       ],
-      "sourceCommit": "ea5a74283b02c7e8b906429b738901ae2ac8f39d",
-      "review": "engineering/reviews/release-automation.json"
+      "sourceCommit": "ea5a74283b02c7e8b906429b738901ae2ac8f39d"
     },
     {
       "path": "scripts/release.mjs",
@@ -847,6 +865,25 @@
         "scripts/verify_dex.py",
         "engineering/validation.json"
       ]
+    },
+    {
+      "path": "scripts/verify_signed.py",
+      "author": "KazeXor contributors · AI-assisted",
+      "origin": "UNVERIFIED",
+      "license": "GPL-3.0-only",
+      "component": "release-automation",
+      "research": "engineering/v2/BundleSigningTest.java",
+      "history": "Đối chiếu nội dung và chứng thư công khai của gói đã ký. Dùng lại danh sách JAR đã ghim từ engineering/v2/prepare_test.py.",
+      "dependencies": [
+        "Morphe Patcher 2.9.0",
+        "Java 21",
+        "Python 3.12+"
+      ],
+      "verification": "UNVERIFIED",
+      "tests": [
+        "python engineering/v2/prepare_test.py"
+      ],
+      "sha256": "f13ddbbb1d9c742a38471900a1ef9e6c00bd925e17c4b90a5c64acd33fe1612a"
     },
     {
       "path": "settings.gradle.kts",
