@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T13:39:07",
-  "description": "## [1.163.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.22...v1.163.0-dev.23) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** recheck guarded recipients and flag sensitive media filenames ([f2e2be2](https://github.com/k4z3x0r/kazexor-patches/commit/f2e2be288cac9f87a1c21157cd573de6057824c2))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.23/patches-1.163.0-dev.23.mpp",
+  "created_at": "2026-12-23T13:52:55",
+  "description": "## [1.163.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.23...v1.163.0-dev.24) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** review selected photo text locally and match seasonal Personal cards ([41cff92](https://github.com/k4z3x0r/kazexor-patches/commit/41cff92a9337c040c2b4d19566544d840a217655))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.24/patches-1.163.0-dev.24.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.23"
+  "version": "1.163.0-dev.24"
 }
