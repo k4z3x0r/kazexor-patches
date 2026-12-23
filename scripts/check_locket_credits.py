@@ -75,12 +75,7 @@ def check(root, bundle):
             if raw.decode("utf8").strip() not in combined:
                 raise ValueError(f"NOTICE thiếu nội dung {path}")
             notices.append(raw)
-        for entry in z.namelist():
-            if entry.startswith(("netflix/", "app/zaxor/patches/netflix/")) or entry == "extensions/netflix.mpe" or (
-                entry.endswith(".dex") and b"Lapp/zaxor/patches/netflix/" in z.read(entry)
-            ):
-                raise ValueError(f"Netflix is quarantined: {entry}")
-        for app_name in ("locket", "zalo", "photos"):
+        for app_name in ("locket", "zalo", "photos", "netflix"):
             name = f"extensions/{app_name}.mpe"
             if z.namelist().count(name) != 1:
                 raise ValueError(f"Thiếu hoặc trùng {name}")

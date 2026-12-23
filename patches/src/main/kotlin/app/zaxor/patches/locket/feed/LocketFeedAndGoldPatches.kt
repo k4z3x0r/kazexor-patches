@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 
 @Suppress("unused")
 val locketLocalGoldSuitePatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Locket Local Gold & Upsell Blocker",
     description = "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
     default = true,
 ) {
@@ -118,8 +117,7 @@ val locketWatermarkFreeDownloaderPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketMomentRecallVaultPatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Locket Moment Recall & Deleted Vault",
     description = "Archives recalled moments and unsent chat messages locally so deleted memories stay viewable.",
     default = true,
 ) {

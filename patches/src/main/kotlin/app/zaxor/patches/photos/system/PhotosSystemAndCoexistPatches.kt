@@ -200,8 +200,7 @@ private val HYBRID_AI_ALLOWLIST_MARKERS = listOf(
 
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Spoof Pixel device profile",
     description = "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
     default = true,
 ) {
@@ -574,8 +573,7 @@ private val photosMicrogVariantOption = stringOption(
 
 @Suppress("unused")
 val photosGmsCoreSupportPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "GmsCore / MicroG-RE support",
     description = "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
     default = true,
 ) {
@@ -960,8 +958,7 @@ private val photosClonePackageOption = stringOption(
 
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Install beside stock Photos (Clone)",
     description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
     default = false,
 ) {
@@ -1272,7 +1269,7 @@ private fun buildLegacyIconXml(base: String) = """
 
 @Suppress("unused")
 val photosCustomAppNameAndIconsPatch = patch(
-    name = null,
+    name = "Custom app name & launcher icons",
     description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
     default = false,
 ) {

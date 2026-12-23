@@ -18,6 +18,7 @@ body:
         # catalog:start
         - "Google Photos (com.google.android.apps.photos)"
         - "Locket Widget (com.locket.Locket)"
+        - "Netflix (com.netflix.mediaclient)"
         - "Zalo (com.zing.zalo)"
         # catalog:end
     validations:

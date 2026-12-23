@@ -38,7 +38,7 @@ class LocketCreditsTest(unittest.TestCase):
             for name in BUNDLE_NOTICES:
                 if name != omit:
                     archive.write(self.root / name, "META-INF/" + name)
-            for app in ("locket", "zalo", "photos"):
+            for app in ("locket", "zalo", "photos", "netflix"):
                 text = b"".join(raw for raw in self.texts if (app, raw) != omit_runtime)
                 if app == "photos" and omit_runtime != ("photos", b"Loki Patches by Lokesh Sparrow"):
                     text += b"Loki Patches by Lokesh Sparrow"
@@ -49,17 +49,8 @@ class LocketCreditsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Loki Patches"):
             check(self.root, self.bundle)
 
-    def test_reject_netflix_payload(self):
-        for path in ("extensions/netflix.mpe", "netflix/native/arm64-v8a/libkxguard.so",
-                     "app/zaxor/patches/netflix/Test.class", "classes.dex"):
-            self.pack()
-            with ZipFile(self.bundle, "a") as archive:
-                archive.writestr(path, b"Lapp/zaxor/patches/netflix/Test;")
-            with self.assertRaisesRegex(ValueError, "Netflix"):
-                check(self.root, self.bundle)
-
-    def test_upstream_text_required_in_all_active_apps(self):
-        for app in ("locket", "zalo", "photos"):
+    def test_upstream_text_required_in_all_four_apps(self):
+        for app in ("locket", "zalo", "photos", "netflix"):
             for raw in self.texts:
                 self.pack(omit_runtime=(app, raw))
                 with self.assertRaisesRegex(ValueError, app + r"\.mpe"):
