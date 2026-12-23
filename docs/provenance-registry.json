@@ -7578,7 +7578,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/Studio.java",
-          "line": 175,
+          "line": 197,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean bubble(View v,Drawable drawable,Canvas canvas){",
           "originalLine": 165

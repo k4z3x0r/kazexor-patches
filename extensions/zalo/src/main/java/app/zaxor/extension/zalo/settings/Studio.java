@@ -43,6 +43,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         {"pdf","Export recent messages to PDF","Xuất tin nhắn gần đây ra PDF"},
         {"translate","Translate drafts and messages","Dịch bản nháp và tin nhắn"},
         {"tint","Per-chat bubble colors","Màu bong bóng theo hội thoại"},
+        {"adaptive","Reduce preloading on battery saver or thermal stress","Giảm tải trước khi tiết kiệm pin hoặc máy nóng"},
         {"eco","Reduce autoplay and feed preloading","Tiết kiệm pin và dữ liệu khi xem bảng tin"},
         {"calendar","Message calendar and daily counts","Lịch và thống kê tin theo ngày"},
         {"size","Measure recent chat attachments","Thống kê tệp gần đây theo hội thoại"},
@@ -77,6 +78,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
                 case "toolbar":en="Choose actions below, then reopen the chat.";vi="Chọn thao tác bên dưới rồi mở lại chat.";break;
                 case "guard":en="Uses the existing attachment confirmation dialog.";vi="Dùng hộp thoại xác nhận tệp đính kèm có sẵn.";break;
                 case "backup":en="At startup, keep three snapshots in app storage. Uninstalling removes them.";vi="Khi mở ứng dụng, giữ ba bản trong dữ liệu riêng. Gỡ ứng dụng sẽ mất chúng.";break;
+                case "adaptive": en="Check system conditions when Zalo requests preload or autoplay.";vi="Kiểm tra trạng thái máy khi Zalo yêu cầu tải trước hoặc tự phát.";break;
                 case "eco":en="Stop feed video, GIF and sticker autoplay and reduce preloading.";vi="Tắt tự phát video, GIF, sticker và hạn chế tải trước bảng tin.";break;
             }
             row(box,c,prefs,dark,lang,PREFIX+o[0],o[1],o[2],en,vi);
@@ -108,11 +110,31 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
             case "font" -> key.endsWith("_min")?11:28;case "cache" -> Math.min(10,original);default -> 0;};
     }
     public static int config(String key,int original){
-        try{String id=control(key);if(id==null)return original;Context c=ctx();boolean active=enabled(c,id);if(active)Transparency.hit(id);return setting(key,original,active||("gif".equals(id)&&enabled(c,"eco")));}
+        try{String id=control(key);if(id==null)return original;Context c=ctx();boolean active=enabled(c,id);if(active)Transparency.hit(id);return setting(key,original,active||("gif".equals(id)&&eco()));}
         catch(RuntimeException|LinkageError ex){return original;}
     }
     public static String scripts(String key){try{if(!"ai_vision@ocr_extra_scripts".equals(key)||!enabled(ctx(),"scripts"))return null;Transparency.hit("scripts");return "latin,chinese,japanese,korean";}catch(RuntimeException ex){return null;}}
-    public static boolean eco(){try{boolean active=enabled(ctx(),"eco");if(active)Transparency.hit("eco");return active;}catch(RuntimeException ex){return false;}}
+    private static volatile long sampledAt = -1;
+    private static volatile boolean conserve;
+    static boolean reduceLoad(boolean saver, int thermal) {
+        return saver || thermal >= app.zaxor.aurora.AuroraPerformanceGovernor.THERMAL_MODERATE;
+    }
+    public static boolean eco() {
+        try {
+            Context context = ctx();
+            if (enabled(context, "eco")) { Transparency.hit("eco"); return true; }
+            if (!enabled(context, "adaptive")) return false;
+            long now = SystemClock.elapsedRealtime();
+            if (sampledAt < 0 || now - sampledAt >= 15000) {
+                app.zaxor.aurora.AuroraPerformanceGovernor.adapt(context, null);
+                conserve = reduceLoad(app.zaxor.aurora.AuroraPerformanceGovernor.isLastPowerSaveMode(),
+                    app.zaxor.aurora.AuroraPerformanceGovernor.getLastThermalStatus());
+                sampledAt = now;
+            }
+            if (conserve) Transparency.hit("adaptive");
+            return conserve;
+        } catch (RuntimeException | LinkageError ignored) { return false; }
+    }
     public static boolean guard(Context c,String id){try{if(c==null||!ConversationTools.valid(id))return false;if(enabled(c,"guard")){Transparency.hit("guard");return true;}return LocalPolicy.profile(c,id,2);}catch(RuntimeException|LinkageError ignored){return false;}}
     static String key(String kind,String ac,String id){String t=ConversationTools.token(ac,id);return t==null?null:PREFIX+kind+"_"+t;}
     static boolean quiet(long until,long now){return until>now&&until-now<=7L*86400000;}

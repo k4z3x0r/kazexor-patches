@@ -109,4 +109,23 @@ public class RuntimeReviewTest {
         assertFalse(LocalPolicy.ownsClip("old", "replacement"));
         assertTrue(LocalPolicy.ownsClip("mine", "mine"));
     }
+
+    @Test public void thermalConservationIsConditional() {
+        assertFalse(Studio.reduceLoad(false, 0));
+        assertFalse(Studio.reduceLoad(false, 1));
+        assertTrue(Studio.reduceLoad(false, 2));
+        assertTrue(Studio.reduceLoad(true, 0));
+        assertFalse(LabRequirements.supports("lab901d_adaptive", Collections.emptySet()));
+    }
+
+    @Test public void glassCodesRoundTripAndRejectInvalidValuesAtomically() {
+        app.zaxor.extension.zalo.navigation.LiquidGlassNav.GlassConfig draft = new app.zaxor.extension.zalo.navigation.LiquidGlassNav.GlassConfig();
+        String code = "ZG1-3-12-40-33-88-10";
+        assertTrue(app.zaxor.extension.zalo.navigation.GlassPresetCode.readInto(code, draft));
+        assertEquals(code, app.zaxor.extension.zalo.navigation.GlassPresetCode.encode(draft));
+        for (String bad : new String[]{null, "", "ZG1-9-0-0-0-0-0", "ZG1-0-0-0-0-0-16", "ZG1-2-0-0-0-0-0-extra", "ZG1-1-2-3-4-5-"}) {
+            assertFalse(app.zaxor.extension.zalo.navigation.GlassPresetCode.readInto(bad, draft));
+            assertEquals(code, app.zaxor.extension.zalo.navigation.GlassPresetCode.encode(draft));
+        }
+    }
 }

@@ -139,6 +139,7 @@ public final class Transparency {
     }
     static void info(Activity a,String title,String text){new AlertDialog.Builder(a).setTitle(title).setMessage(text).setPositiveButton(android.R.string.ok,null).show();}
     static String source(String id){return switch(id){
+        case "adaptive"->"Studio.java · AuroraPerformanceGovernor";
         case "shelf"->"DraftShelf.java · MessageReminders / RichTextToolbar";
         case "calendar"->"ChatCalendar.java · ChatExporter";
         case "ocr","dupes","pdf","size","backup"->"ArchiveTools.java · ChatExporter / SettingsBackup";
@@ -185,6 +186,7 @@ public final class Transparency {
         action(box,c,dark,tr(lang,"History and undo","Nhật ký và hoàn tác"),Transparency::history);
         action(box,c,dark,tr(lang,"Check overlaps","Kiểm tra xung đột"),a->info(a,label(a,"Overlaps","Thiết lập chồng nhau"),conflicts(a)));
         action(box,c,dark,tr(lang,"Status and source","Trạng thái và nguồn mã"),Transparency::status);
+        action(box,c,dark,tr(lang,"Measure frame timing and memory","Đo thời gian khung hình và bộ nhớ"),RuntimeSample::measure);
         action(box,c,dark,tr(lang,"Preview offline report","Xem trước báo cáo ngoại tuyến"),Transparency::report);
         action(box,c,dark,"SHA-256 · APK 26.12.01",a->io.execute(()->{try{String hash=sha(new File(a.getApplicationInfo().sourceDir));main.post(()->{if(!a.isDestroyed()&&!a.isFinishing()&&a==ZaloEnv.topActivity(a))info(a,"SHA-256 · APK",hash);});}catch(Exception ex){note(a,label(a,"Read failed","Không đọc được APK"));}}));
         if(onHere(c,"vision")){hit("vision");box.post(()->enlarge(box));}
