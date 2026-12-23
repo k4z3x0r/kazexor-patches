@@ -1,3 +1,9 @@
+## [1.163.0-dev.37](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.36...v1.163.0-dev.37) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** control notification media previews and reduce Story motion ([297b3d0](https://github.com/k4z3x0r/kazexor-patches/commit/297b3d06029895816b8e6cab530311210f9fb9bd))
+
 ## [1.163.0-dev.36](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.35...v1.163.0-dev.36) (2026-12-23)
 
 ### ✨ New Features
