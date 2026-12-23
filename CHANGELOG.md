@@ -1,3 +1,14 @@
+## [1.161.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.4...v1.161.0-dev.1) (2026-12-23)
+
+### ✨ New Features
+
+* **photos:** localize PhotosI18n labels in zh-CN ([6edadab](https://github.com/k4z3x0r/kazexor-patches/commit/6edadab9c14238bfd0ffb1d4db134cab9dd54050))
+
+### 🐛 Bug Fixes
+
+* **photos:** align remaining zh-CN product terms ([9f7114c](https://github.com/k4z3x0r/kazexor-patches/commit/9f7114c68aabedef83f3677534926b9ad4cf878d))
+* **photos:** resolve zh-CN translation review findings ([d715635](https://github.com/k4z3x0r/kazexor-patches/commit/d7156359af9a167b8057dd3219d2bbd0ee67fd79))
+
 ## [1.160.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.3...v1.160.1-dev.4) (2026-12-23)
 
 ### 🐛 Bug Fixes
