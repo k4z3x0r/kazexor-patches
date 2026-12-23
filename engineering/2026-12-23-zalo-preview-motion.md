@@ -1,0 +1,7 @@
+# Zalo 26.12.01 · selective previews and Story motion
+
+Discovery 64 and 65 on the modified 261201901 sample `00d400e7…`. The three notification keys together uniquely identify `4c59c842f63ccfebef92`. At 0260, 026f and 027b the host checks for integer 1 before the common preview branch. The Story viewer constructor `a37eaac28479a4273d78` caches a boolean used twice by the StoryDetailsView callback. Both preference readers already route through the legacy filters on this sample. No new DEX injection, permissions, content reads or settings writes to the host.
+
+Four opt-in Lab controls gated by the hidden features selection. Suppress only a selected preview type when the host requests it. Preserve unknown values, text policy and stricter shields. Reopen the Story viewer after changing reduced motion or master pause. Use synthetic notifications for picture, video, sticker and text, check each independently with and without lock-screen shielding. Check Story navigation, playback and restoring native motion. Quick reply settings and poor network alerts remain under investigation. Rollback to dev.36.
+
+Focused compilation and 129 JVM plus 101 Robolectric tests passed. No end-to-end APK result. A separate read-only DEX experiment on the existing call mute matcher resolved one activity method, two sites and 14 route entries. This does not verify injection or actual microphone behavior. No calls, messages, login or device installation.

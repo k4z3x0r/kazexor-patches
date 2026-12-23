@@ -25,6 +25,7 @@ public final class LocalPolicy {
     static boolean onHere(Context c,String name){return on(c,P+name);}
     static String hintOption(String key) {
         return switch (key) {
+            case "ENABLE_ANIMATION_STORY_VIEWER" -> "story_motion";
             case "ENABLE_CHAT_PHOTO_SLIDER" -> "strip";
             case "ENABLE_PASTEBOARD_SUGGESTION" -> "paste_hint";
             default -> null;
@@ -212,6 +213,28 @@ public final class LocalPolicy {
         }
         if(view.isClickable())view.setMinimumHeight(Math.max(view.getMinimumHeight(),(int)(56*density)));
         if(view instanceof ViewGroup g)for(int i=0;i<g.getChildCount();i++)enlarge(g.getChildAt(i));
+    }
+
+    static String previewOption(String key) {
+        return switch (key) {
+            case "ENABLE_SHOW_PREVIEW_PICTURE_NOTI" -> "hide_picture";
+            case "ENABLE_SHOW_PREVIEW_VIDEO_NOTI" -> "hide_video";
+            case "ENABLE_SHOW_PREVIEW_STICKER_NOTI" -> "hide_sticker";
+            default -> null;
+        };
+    }
+
+    // Only 1 requests a preview. Leave unknown host modes and disabled previews untouched.
+    static int previewResult(int original, boolean hide) {
+        return original == 1 && hide ? 0 : original;
+    }
+
+    public static int notificationPreview(String key, int original) {
+        String option = previewOption(key);
+        if (option == null || original != 1) return original;
+        int result = previewResult(original, onHere(ctx(), option));
+        if (result != original) Transparency.hit(option);
+        return result;
     }
 
     static String photoOption(String key, String owner) {

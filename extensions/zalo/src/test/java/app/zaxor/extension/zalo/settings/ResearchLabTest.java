@@ -68,6 +68,36 @@ public class ResearchLabTest {
         assertTrue(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", true));
         assertFalse(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", false));
     }
+    @Test public void notificationPreviewControlsAreIndependentAndSuppressionOnly() {
+        String[] kinds = {"PICTURE", "VIDEO", "STICKER"};
+        String[] options = {"hide_picture", "hide_video", "hide_sticker"};
+        for (int i = 0; i < kinds.length; i++) {
+            String key = "ENABLE_SHOW_PREVIEW_" + kinds[i] + "_NOTI";
+            assertEquals(options[i], LocalPolicy.previewOption(key));
+            assertNull(LocalPolicy.previewOption(key + "_EXTRA"));
+            String pref = "lab901e_" + options[i];
+            assertFalse(LabRequirements.supports(pref, Collections.singleton("notification-privacy-shield")));
+            assertTrue(LabRequirements.supports(pref, Collections.singleton("hidden-zalo-features")));
+            for (int original : new int[]{-1, 0, 1, 2}) {
+                assertEquals(original, LocalPolicy.previewResult(original, false));
+                assertEquals(original == 1 ? 0 : original, LocalPolicy.previewResult(original, true));
+                assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyInt(key, original));
+            }
+        }
+        assertNull(LocalPolicy.previewOption("ENABLE_SHOW_PREVIEW_TEXT_NOTI"));
+    }
+
+    @Test public void storyMotionIsScopedToTheViewerAndRequiresLab() {
+        assertEquals("story_motion", LocalPolicy.hintOption("ENABLE_ANIMATION_STORY_VIEWER"));
+        assertNull(LocalPolicy.hintOption("ENABLE_ANIMATION_STORY_VIEWER_EXTRA"));
+        assertFalse(LabRequirements.supports("lab901e_story_motion", Collections.emptySet()));
+        assertTrue(LabRequirements.supports("lab901e_story_motion", Collections.singleton("hidden-zalo-features")));
+        for (boolean original : new boolean[]{true, false}) {
+            assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(
+                "ENABLE_ANIMATION_STORY_VIEWER", original));
+        }
+    }
+
     @Test public void editorAndFeedOnlyAcceptTheExactCurrentAccount() {
         String brush = "ENABLE_PHOTO_EDIT_DOODLE_BLUR_123";
         String feed = "ENABLE_PRELOAD_PHOTO_DETAILS_VIEWFULL_123";

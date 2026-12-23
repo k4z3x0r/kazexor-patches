@@ -353,7 +353,8 @@ public final class ZaloRemoteConfig {
                 if (value != original) markHiddenHit();
                 return value;
             }
-            if ("ENABLE_CHAT_PHOTO_SLIDER".equals(key) || "ENABLE_PASTEBOARD_SUGGESTION".equals(key)) {
+            if ("ENABLE_CHAT_PHOTO_SLIDER".equals(key) || "ENABLE_PASTEBOARD_SUGGESTION".equals(key)
+                    || "ENABLE_ANIMATION_STORY_VIEWER".equals(key)) {
                 boolean show = app.zaxor.extension.zalo.settings.LocalPolicy.showNativeHint(key, original);
                 if (original && !show) markHiddenHit();
                 return show;
@@ -398,6 +399,16 @@ public final class ZaloRemoteConfig {
     }
 
     public static int filterLegacyInt(String key, int original) {
+        if (original == 1 && key != null && key.startsWith("ENABLE_SHOW_PREVIEW_")) {
+            try {
+                int out = app.zaxor.extension.zalo.settings.LocalPolicy.notificationPreview(key, original);
+                if (out != original) markHiddenHit();
+                return out;
+            } catch (Throwable failure) {
+                ZaxorLog.swallowedOnce(Patch.HIDDEN_ZALO_FEATURES, TAG, "notificationPreview failed", failure);
+                return original;
+            }
+        }
         if (!"KEEP_SUGGEST_STICKER_AFTER_SEND_MSG".equals(key)
                 && !"CONFIG_AUTO_DOWNLOAD_HD".equals(key)
                 && !"CONFIG_ENABLE_AUTO_OPEN_FILE_AFTER_DOWNLOAD".equals(key)

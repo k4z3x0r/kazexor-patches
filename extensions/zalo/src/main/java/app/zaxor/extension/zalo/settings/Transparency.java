@@ -34,6 +34,10 @@ public final class Transparency {
         {"contrast","Bubble contrast","Độ tương phản bong bóng","Lighten in light mode, darken in dark mode","Tăng sáng ở giao diện sáng, giảm sáng ở giao diện tối"},
         {"blur_brush","Show the blur brush in photo editors","Hiện bút làm mờ khi sửa ảnh","Reopen the camera or gallery editor. Review the result before sharing. Blur can leave text readable.","Mở lại trình sửa ảnh từ camera hoặc thư viện. Kiểm tra trước khi gửi vì chữ mờ vẫn có thể đọc được."},
         {"no_adjacent","Skip nearby photo details in the feed","Không tải trước chi tiết ảnh kế bên trong Nhật ký","Reopen the viewer. Details load as you browse. This does not block image downloads.","Mở lại trình xem. Chi tiết được tải khi bạn chuyển ảnh. Ảnh vẫn có thể được tải xuống."},
+        {"story_motion","Reduce Story animations","Giảm hiệu ứng khi xem Story","Reopen the Story viewer to apply. Videos still play.","Mở lại trình xem Story để áp dụng. Video vẫn phát."},
+        {"hide_picture","Hide photo previews in notifications","Ẩn ảnh xem trước trong thông báo","Applies to new notifications. Text privacy settings stay in effect.","Áp dụng cho thông báo mới. Giữ nguyên cài đặt ẩn nội dung chữ."},
+        {"hide_video","Hide video thumbnails in notifications","Ẩn hình thu nhỏ video trong thông báo","Applies to new notifications. Photo and sticker previews have separate switches.","Áp dụng cho thông báo mới. Ảnh và sticker có công tắc riêng."},
+        {"hide_sticker","Hide sticker previews in notifications","Ẩn sticker trong thông báo","Applies to new notifications. Stickers in chat are unchanged.","Áp dụng cho thông báo mới. Sticker trong chat vẫn hiển thị như cũ."},
         {"paste_hint","Hide clipboard link suggestions","Ẩn gợi ý liên kết từ bộ nhớ tạm","Disables supported automatic prompts, including group posts. Manual paste stays available.","Tắt lời nhắc tự động ở nơi có hỗ trợ, gồm bài đăng nhóm. Vẫn có thể dán thủ công."},
         {"strip","Hide chat photo thumbnails","Ẩn dải ảnh thu nhỏ trong chat","Reopen the photo viewer after changing this option. Swipe to browse.","Mở lại trình xem ảnh sau khi đổi. Vuốt để chuyển ảnh."},
         {"video","Viewer playback speed","Tốc độ xem video","Supported Zalo viewer only. Starts at 1.25×. Excludes stories, editor and live streams.","Chỉ áp dụng cho trình xem Zalo được hỗ trợ. Ban đầu 1,25×. Không áp dụng cho Story, chỉnh sửa và phát trực tiếp."},
@@ -158,6 +162,8 @@ public final class Transparency {
         case "guard","recipient","bytes","profile"->"LocalPolicy.java + Studio.java · ConfirmSendGuard";
         case "blur_brush"->"LocalPolicy.java · CameraEditorController / LandingPhotoView";
         case "no_adjacent"->"LocalPolicy.java · FeedImageViewer";
+        case "story_motion"->"LocalPolicy.java · ZaloRemoteConfig / StoryDetailsView";
+        case "hide_picture","hide_video","hide_sticker"->"LocalPolicy.java · ZaloRemoteConfig / Notification previews";
         case "paste_hint"->"LocalPolicy.java · ZaloRemoteConfig / GroupPostComposeViewV2";
         case "strip"->"LocalPolicy.java · ZaloRemoteConfig / BaseChatImageViewer";
         case "video"->"ViewerSpeed.java · ZMediaPlayer";
