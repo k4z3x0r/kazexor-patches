@@ -25,6 +25,7 @@ import java.util.List;
 
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
+import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
@@ -251,12 +252,12 @@ public final class MarkAsRead {
         attach(chatView);
     }
 
-    /** Clears local unread state quietly on a worker thread (used by Read-Only Peek & Pop quick action). */
-    public static void markConversationReadQuietly(Context context, String convId) {
+    /** Only called after the explicit receipt warning in the preview. */
+    static void confirmedPeekReceipt(Context context, String convId, String account) {
         if (context == null || convId == null || convId.isEmpty()) return;
         Context appContext = context.getApplicationContext() != null ? context.getApplicationContext() : context;
         boolean group = convId.startsWith("group_");
-        Thread worker = new Thread(() -> run(appContext, convId, group, null), "zaxor-peek-mark-read");
+        Thread worker = new Thread(() -> run(appContext, convId, group, null, account, true), "zaxor-peek-mark-read");
         worker.setDaemon(true);
         worker.start();
     }
@@ -309,33 +310,47 @@ public final class MarkAsRead {
             Object chat = getChat == null ? null : getChat.invoke(presenter);
             Method getMsgs = chat == null ? null : ZaloReflectCache.findPublicMethod(chat.getClass(), "R");
             Object messages = getMsgs == null ? null : getMsgs.invoke(chat);
-            List<?> snapshot = messages instanceof List ? (List<?>) messages : null;
+            List<?> snapshot = messages instanceof List<?> list ? new ArrayList<>(list) : null;
+            String account = ZaloEnv.currentAccount(Patch.HIDE_READ_RECEIPTS);
             Context appContext = context.getApplicationContext() != null ? context.getApplicationContext() : context;
-            Thread worker = new Thread(() -> run(appContext, convId, group, snapshot), "zaxor-mark-read");
+            Thread worker = new Thread(() -> run(appContext, convId, group, snapshot, account, false), "zaxor-mark-read");
             worker.start();
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Mark as read click failed", error);
         }
     }
 
-    private static void run(Context context, String convId, boolean group, List<?> messages) {
-        boolean ok = false;
+    private static boolean current(Context context, String account, String convId, boolean peek) {
+        return !ZaxorPrefs.isMasterPaused(context)
+            && ChatPeekPreview.sameAccount(account, ZaloEnv.currentAccount(Patch.HIDE_READ_RECEIPTS))
+            && (peek ? ChatPeekPreview.isEnabled(context)
+                : ChatOptions.isMarkAsReadButtonShown(context) && PerChatStealthRules.resolveEffectiveStealth(
+                    PerChatStealthRules.modeForChat(context, convId), ZaxorPrefs.bool(context, ZaxorPrefs.HIDE_READ_RECEIPTS, false)));
+    }
+
+    private static void run(Context context, String convId, boolean group, List<?> messages, String account, boolean peek) {
+        if (!current(context, account, convId, peek)) return;
         try {
             sendSeen(convId, group, messages);
-            ok = true;
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Unable to send seen ACK", error);
+            if (current(context, account, convId, peek)) receiptNotice(context, false);
+            return;
         }
+        if (!current(context, account, convId, peek)) return;
         try {
             clearLocalUnread(convId);
         } catch (Exception | LinkageError error) {
             ZaxorLog.w(Patch.HIDE_READ_RECEIPTS, TAG, "Unable to clear local unread state", error);
         }
-        if (ok) {
-            boolean vietnamese = ZaloEnv.isVietnamese(Patch.HIDE_READ_RECEIPTS, context);
-            new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context,
-                vietnamese ? "Đã đánh dấu đã xem" : "Marked as read", Toast.LENGTH_SHORT).show());
-        }
+        receiptNotice(context, true);
+    }
+
+    private static void receiptNotice(Context context, boolean requested) {
+        boolean vi = ZaloEnv.isVietnamese(Patch.HIDE_READ_RECEIPTS, context);
+        String notice = requested ? (vi ? "Đã yêu cầu gửi trạng thái đã xem" : "Read receipt requested")
+            : (vi ? "Không xác nhận được yêu cầu đã xem" : "Could not confirm the read request");
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(context, notice, Toast.LENGTH_SHORT).show());
     }
 
     private static void sendSeen(String convId, boolean group, List<?> messages) throws Exception {

@@ -111,38 +111,71 @@ public final class LocalPolicy {
         static void clear(ClipboardManager manager) { manager.clearPrimaryClip(); }
     }
 
-    static void clearOwnCopy(Activity a) {
-        if (!onHere(a, "copy") || Build.VERSION.SDK_INT < 28 || a != ZaloEnv.resumedActivity(a)) return;
+    static boolean clearMatching(ClipboardManager manager, String expected, String latest) {
+        if (manager == null || Build.VERSION.SDK_INT < 28 || !ownsClip(expected, latest)) return false;
         try {
-            ClipboardManager manager = a.getSystemService(ClipboardManager.class);
             ClipDescription description = manager.getPrimaryClipDescription();
             PersistableBundle extras = description == null ? null : description.getExtras();
-            if (extras != null && ownsClip(lastToken, extras.getString(OWNER))) {
-                ClipboardApi28.clear(manager);
-                lastToken = null;
-                note(a, label(a, "Checked copy cleared", "Đã xóa đoạn sao chép có kiểm tra"));
-                return;
-            }
-        } catch (RuntimeException ignored) { /* Leave unknown clips alone. */ }
-        note(a, label(a, "Clipboard left unchanged", "Giữ nguyên bộ nhớ tạm"));
+            if (extras == null || !ownsClip(expected, extras.getString(OWNER))) return false;
+            ClipboardApi28.clear(manager);
+            return true;
+        } catch (RuntimeException unavailable) { return false; }
     }
 
-    static void copy(Activity a,EditText e,int left,int right){
-        if(left>=right||!onHere(a,"copy"))return;
-        String original=e.getText().toString(),part=original.substring(left,right),ac=account();
-        boolean risk=sensitive(part);Transparency.hit("copy");
-        new AlertDialog.Builder(a).setTitle(label(a,"Copy selected text?","Sao chép đoạn đã chọn?"))
-            .setMessage(misleadingDirection(part) ? label(a,"Invisible or directional characters may change how this text appears. Copy anyway?","Ký tự ẩn hoặc đổi chiều có thể làm chữ hiển thị sai. Vẫn sao chép?") : risk?label(a,"Possible private data. Other apps may read it.","Có thể chứa dữ liệu nhạy cảm. Ứng dụng khác có thể đọc được."):label(a,"Copy to the system clipboard?","Ghi vào bộ nhớ tạm của hệ thống?"))
-            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.copy,(d,i)->{
-                if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.resumedActivity(a)||!onHere(a,"copy")||!e.isShown()||!e.isAttachedToWindow()||!Objects.equals(ac,account())||!original.contentEquals(e.getText()))return;
-                try{ClipData clip=ClipData.newPlainText("Text",part);PersistableBundle extras=new PersistableBundle();extras.putBoolean("android.content.extra.IS_SENSITIVE",true);
-                    String token = UUID.randomUUID().toString();
-                    extras.putString(OWNER, token);
-                    clip.getDescription().setExtras(extras);
-                    a.getSystemService(ClipboardManager.class).setPrimaryClip(clip);
-                    lastToken = token;
-                }catch(RuntimeException ex){note(a,label(a,"Copy unavailable","Không thể sao chép"));}
-            }).show();
+    static void clearOwnCopy(Activity a) {
+        if (!onHere(a, "copy") || Build.VERSION.SDK_INT < 28 || a != ZaloEnv.resumedActivity(a)) return;
+        if (clearMatching(a.getSystemService(ClipboardManager.class), lastToken, lastToken)) {
+            lastToken = null;
+            note(a, label(a, "Checked copy cleared", "Đã xóa đoạn sao chép có kiểm tra"));
+        } else note(a, label(a, "Clipboard left unchanged", "Giữ nguyên bộ nhớ tạm"));
+    }
+
+    private static void expire(String token) {
+        if (!ownsClip(token, lastToken)) return;
+        Activity a = ZaloEnv.resumedActivity(null);
+        if (a == null || !a.hasWindowFocus() || !onHere(a, "copy")) return;
+        if (clearMatching(a.getSystemService(ClipboardManager.class), token, lastToken)) lastToken = null;
+    }
+
+    static ClipData checkedClip(String part, String token) {
+        ClipData clip = ClipData.newPlainText("Text", part);
+        PersistableBundle extras = new PersistableBundle();
+        extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+        extras.putString(OWNER, token);
+        clip.getDescription().setExtras(extras);
+        return clip;
+    }
+
+    static void copy(Activity a, EditText e, int left, int right) {
+        if (left < 0 || left >= right || right > e.length() || !onHere(a, "copy")) return;
+        String original = e.getText().toString(), part = original.substring(left, right), ac = account();
+        if (!ConversationTools.valid(ac)) return;
+        Transparency.hit("copy");
+        String warning = misleadingDirection(part) ? label(a,
+            "Invisible or directional characters may change how this text appears. Copy anyway?",
+            "Ký tự ẩn hoặc đổi chiều có thể làm chữ hiển thị sai. Vẫn sao chép?")
+            : sensitive(part) ? label(a, "Possible private data. Other apps may read it.",
+                "Có thể chứa dữ liệu nhạy cảm. Ứng dụng khác có thể đọc được.")
+            : label(a, "Copy to the system clipboard?", "Ghi vào bộ nhớ tạm của hệ thống?");
+        CheckBox expiry = new CheckBox(a);
+        expiry.setText(label(a, "Clear after 60 seconds if Zalo is in focus and this copy is unchanged",
+            "Xóa sau 60 giây nếu đang dùng Zalo và chưa chép nội dung khác"));
+        expiry.setChecked(false);
+        AlertDialog.Builder prompt = new AlertDialog.Builder(a)
+            .setTitle(label(a, "Copy selected text?", "Sao chép đoạn đã chọn?"))
+            .setMessage(warning).setNegativeButton(android.R.string.cancel, null);
+        if (Build.VERSION.SDK_INT >= 28) prompt.setView(expiry);
+        prompt.setPositiveButton(android.R.string.copy, (d, i) -> {
+            if (a != ZaloEnv.resumedActivity(a) || !onHere(a, "copy") || !e.isShown() || !e.isAttachedToWindow()
+                    || !ac.equals(account()) || !original.contentEquals(e.getText())) return;
+            try {
+                String token = UUID.randomUUID().toString();
+                a.getSystemService(ClipboardManager.class).setPrimaryClip(checkedClip(part, token));
+                lastToken = token;
+                // Retain only the random ownership marker, never the editor, account or copied text.
+                if (expiry.isChecked()) main.postDelayed(() -> expire(token), 60_000L);
+            } catch (RuntimeException ex) { note(a, label(a, "Copy unavailable", "Không thể sao chép")); }
+        }).show();
     }
     static int contrast(int base,boolean dark,int amount){
         if(amount<1||amount>3)return base;
