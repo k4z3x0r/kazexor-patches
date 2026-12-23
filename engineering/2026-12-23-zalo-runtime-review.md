@@ -84,3 +84,11 @@ In the modified 26.12.01 input the custom recorder switch has a strict boundary.
 Local T0 PASS. All six independent Robolectric cases passed on cached API 32 and 35 test runtimes, including both directions on a modeled segmented control, no parent click, and disabled, moving and dragging cases. A geometry sweep passed for widths 4 through 4096. These tests do not establish TalkBack behavior in a running Zalo session. On device, focus the control with TalkBack and toggle both ways without recording or sending. Repeat after re-opening the panel and changing orientation. Do not close #270 until verified.
 
 Rollback before the TalkBack change is v1.163.0-dev.9, source 358571ea, tag 1b407e82, feed 93b54918. CI 51308994040, CodeQL 51308994031 and release 51308994102 PASS. GitHub attestation and release digest match the downloaded SHA-256 `230a3d7a5462274db8014faaf6f2984d144677a31bd17c3a212d0531b8fe94ed`. Confirmed recent search symbols in both DEX payloads, 79 unique names and 72 recommended selections. Device results remain unverified.
+
+## Bubble glass and custom colors, issue #396
+
+The report identifies Zalo 26.12.01 on non-root Magic OS with dev.7. Filtered diagnostic flags showed glass, side colors, local tint and contrast enabled. The old Studio renderer consumed an opaque drawable before the normal glass and side-color path when contrast or a local tint applied. Neither a hook hit nor saved flags establish what the device displayed.
+
+Use one renderer. Explicit conversation tint takes priority over the side palette, followed by contrast and glass alpha. Preserve transparent media, restore pooled fill and top-region colors, and fall back to row geometry when the direction cannot be resolved. Remove private-field reflection between the two extension components. A one-time diagnostic distinguishes the glass and solid paths without message content or account details.
+
+T0 PASS. Local 57 related Java tests and two API 35 Robolectric tests PASS. Test on-device with inbound and outbound bubbles, dark and light themes, a chat tint, contrast, master pause and stickers. Device NOT_RUN. Leave #396 open until physically verified. Pre-change rollback is v1.163.0-dev.10 as documented in the verification note.

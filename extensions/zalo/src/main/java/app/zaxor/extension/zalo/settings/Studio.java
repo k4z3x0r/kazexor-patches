@@ -7,7 +7,6 @@ package app.zaxor.extension.zalo.settings;
 import android.app.*;
 import android.content.*;
 import android.graphics.*;
-import android.graphics.drawable.Drawable;
 import android.os.*;
 import android.text.*;
 import android.view.*;
@@ -182,33 +181,34 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     public static void chat(Object chat,View root){if(chat!=null&&root!=null)chats.put(root,new WeakReference<>(chat));}
     static final int[] LIGHT={0,0xffc9e6ff,0xffc8f3e1,0xffe5d7ff,0xffffdec6},DARK={0,0xff21445f,0xff164a3b,0xff463260,0xff603b29};
     static int shade(int n,boolean dark){return n<1||n>=LIGHT.length?0:(dark?DARK:LIGHT)[n];}
-    private static final class TintAccess {
-        static final Method reader,resolve;
-        static final Field fill,top;
-        static {
-            try {
-                Class<?> type=app.zaxor.extension.zalo.appearance.ChatTextColor.class;
-                reader=MessageReminders.class.getDeclaredMethod("extractConvIdFromChatView",Object.class);
-                resolve=type.getDeclaredMethod("ensureFieldsResolved",View.class);
-                fill=type.getDeclaredField("bubbleFillField");top=type.getDeclaredField("bubbleTopFillField");
-                for(AccessibleObject o:new AccessibleObject[]{reader,resolve,fill,top})o.setAccessible(true);
-            }catch(ReflectiveOperationException e){throw new ExceptionInInitializerError(e);}
+    /** Supply a color to the shared renderer without drawing or mutating pooled drawables. */
+    public static int bubbleColor(View row, int original, int sideColor, boolean dark) {
+        try {
+            if (chats.isEmpty()) return sideColor;
+            Context context = row.getContext();
+            boolean tint = enabled(context, "tint");
+            boolean contrast = LocalPolicy.onHere(context, "contrast");
+            if (!tint && !contrast) return sideColor;
+            Object owner = chatOwner(row);
+            if (owner == null) return sideColor;
+            String ac = account();
+            String id = MessageReminders.extractConvIdFromChatView(owner);
+            if (!accessible(context, ac, id)) return sideColor;
+            SharedPreferences prefs = ZaxorPrefs.of(context);
+            int local = tint ? shade(prefs.getInt(key("tint", ac, id), 0), dark) : 0;
+            int strength = contrast ? prefs.getInt(LocalPolicy.P + "strength", 2) : 0;
+            int result = composeBubbleColor(original, sideColor, local, dark, strength);
+            if (contrast) Transparency.hit("contrast");
+            return result;
+        } catch (RuntimeException | LinkageError unavailable) {
+            return sideColor;
         }
     }
-    public static boolean bubble(View v,Drawable drawable,Canvas canvas){
-        try{if(v==null||drawable==null||canvas==null||chats.isEmpty()||(!enabled(v.getContext(),"tint")&&!LocalPolicy.onHere(v.getContext(),"contrast")))return false;
-            View root=v;while(root!=null&&!chats.containsKey(root))root=root.getParent() instanceof View parent?parent:null;
-            if(root==null)return false;Object host=chats.get(root).get();if(host==null)return false;
-            Method reader=TintAccess.reader;
-            String ac=account(),id=(String)reader.invoke(null,host);Context c=v.getContext();if(!accessible(c,ac,id))return false;
-            String k=key("tint",ac,id);boolean dark=(c.getResources().getConfiguration().uiMode&48)==32;int color=enabled(c,"tint")?shade(ZaxorPrefs.of(c).getInt(k,0),dark):0;boolean contrast=LocalPolicy.onHere(c,"contrast");if(color==0&&!contrast)return false;
-            TintAccess.resolve.invoke(null,v);
-            Field fill=(Field)TintAccess.fill.get(null);if(fill==null||!fill.getDeclaringClass().isInstance(drawable))return false;
-            int before=fill.getInt(drawable);if(Color.alpha(before)==0)return false;
-            if(contrast){color=LocalPolicy.contrast(color==0?before:color,dark,ZaxorPrefs.of(c).getInt(LocalPolicy.P+"strength",2));Transparency.hit("contrast");}
-            Field top=(Field)TintAccess.top.get(null);int old=top==null?0:top.getInt(drawable);
-            try{fill.setInt(drawable,color);if(Color.alpha(old)!=0)top.setInt(drawable,color);drawable.draw(canvas);return true;}
-            finally{fill.setInt(drawable,before);if(top!=null)top.setInt(drawable,old);}
-        }catch(Exception|LinkageError ignored){return false;}
+
+    static int composeBubbleColor(int original, int sideColor, int local, boolean dark, int strength) {
+        if ((original >>> 24) == 0) return 0;
+        int selected = local != 0 ? local : sideColor;
+        if (strength < 1 || strength > 3) return selected;
+        return LocalPolicy.contrast(selected == 0 ? original : selected, dark, strength);
     }
 }

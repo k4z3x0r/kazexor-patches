@@ -1510,7 +1510,7 @@ public final class MessageReminders {
         cm.setPrimaryClip(clip);
     }
 
-    private static String extractConvIdFromChatView(Object chatView) {
+    public static String extractConvIdFromChatView(Object chatView) {
         try {
             Field pf = findField(chatView.getClass(), bakedChatPresenterField());
             if (pf == null) return null;
