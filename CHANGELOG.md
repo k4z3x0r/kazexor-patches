@@ -1,3 +1,9 @@
+## [1.163.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.162.0...v1.163.0-dev.1) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** include all 14 Lab selections in the standard 26.12.01 bundle ([71cc45c](https://github.com/k4z3x0r/kazexor-patches/commit/71cc45cd51ac8f8ef5296ee625c23f16c6217c83))
+
 ## [1.162.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.161.0...v1.162.0) (2026-12-23)
 
 ### ✨ New Features
