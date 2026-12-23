@@ -16,9 +16,9 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
-// Published only as a separate CI artifact. Uses the same exact target as the main Lab.
+// Shared dependencies are deduplicated by Morphe. Runtime preferences stay off until enabled.
 @Suppress("unused")
-val bubbleCallPreview = patch(
+val floatingCallWindowPatch = patch(
     name = "Confirm Calls in Floating Chats",
     description = "Confirm outgoing calls inside the originating chat window. Closing the window cancels the prompt.",
     default = true,
@@ -28,7 +28,7 @@ val bubbleCallPreview = patch(
 }
 
 @Suppress("unused")
-val chatRimPreview = patch(
+val glassRimPatch = patch(
     name = "Sculpted Glass Chat Controls",
     description = "Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies.",
     default = true,
@@ -185,17 +185,21 @@ val labOcr = patch(
                 if(chinese && japanese && korean && m.parameterTypes.singleOrNull()?.toString()==str)engines+=cls.type
             }
         }
-        val reader=stringReaders.single()
-        val stringMethod=mutableClassDefBy(reader.definingClass).methods.single { it.name==reader.name && it.parameterTypes==reader.parameterTypes && it.returnType==str }
-        check(AccessFlags.STATIC.isSet(stringMethod.accessFlags)&&stringMethod.implementation!!.registerCount>2)
-        val firstString=stringMethod.implementation!!.instructions.first()
+        // Resolve both anchors before making any changes. Unknown layouts leave OCR controls hidden.
+        val engine = engines.singleOrNull()?.removePrefix("L")?.removeSuffix(";")?.replace('/', '.') ?: return@execute
+        val reader = stringReaders.singleOrNull() ?: return@execute
+        val stringMethod = mutableClassDefBy(reader.definingClass).methods.singleOrNull {
+            it.name == reader.name && it.parameterTypes == reader.parameterTypes && it.returnType == str
+        } ?: return@execute
+        val body = stringMethod.implementation ?: return@execute
+        if (!AccessFlags.STATIC.isSet(stringMethod.accessFlags) || body.registerCount <= 2) return@execute
+        val firstString = body.instructions.firstOrNull() ?: return@execute
         stringMethod.addInstructionsWithLabels(0,"""
             invoke-static/range {p0 .. p0}, ${studio}->scripts($str)$str
             move-result-object v0
             if-eqz v0, :originalString
             return-object v0
         """.trimIndent(),ExternalLabel("originalString",firstString))
-        val engine=engines.single().removePrefix("L").removeSuffix(";").replace('/','.')
         bakeStringStub("Lapp/zaxor/extension/zalo/settings/ArchiveTools;", "engine", engine)
     }
 }
@@ -216,6 +220,9 @@ val labMaps = patch(
     personalMapsKey()
     execute {
         val key = personalMapsKey.value?.trim().orEmpty()
+        require(mapsApiKeyOption.value.isNullOrBlank() || mapsApiKeyOption.value?.trim() == key) {
+            "Choose one Maps SDK credential. Two different keys were supplied."
+        }
         require(Regex("AIza[A-Za-z0-9_-]{35}").matches(key)) { "Invalid Maps SDK key" }
         ZaloPolicyKernel.applyManifestPrivacyPolicy(permissionsToStrip = emptySet(),
             metaData = mapOf("com.google.android.geo.API_KEY" to key))

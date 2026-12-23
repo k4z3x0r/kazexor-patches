@@ -10,7 +10,7 @@ package app.zaxor.patches.zalo
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 
-private val mapsApiKeyOption = stringOption(
+internal val mapsApiKeyOption = stringOption(
     key = "mapsApiKey",
     default = null,
     title = "Custom Google Maps API key",
