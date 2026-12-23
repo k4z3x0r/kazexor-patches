@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T14:06:11",
-  "description": "## [1.163.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.24...v1.163.0-dev.25) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** align avatar switches, preview all colors and respect reduced motion ([c8f0504](https://github.com/k4z3x0r/kazexor-patches/commit/c8f0504c288c334590486f47cffb5a8093c74686))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.25/patches-1.163.0-dev.25.mpp",
+  "created_at": "2026-12-23T14:20:21",
+  "description": "## [1.163.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.25...v1.163.0-dev.26) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** add reversible AMOLED surfaces to the live OLED controls ([56a9bef](https://github.com/k4z3x0r/kazexor-patches/commit/56a9befb00b7f541fedb5a6385aa614147a95170))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.26/patches-1.163.0-dev.26.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.25"
+  "version": "1.163.0-dev.26"
 }
