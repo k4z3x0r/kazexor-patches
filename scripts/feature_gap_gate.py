@@ -4,7 +4,7 @@ KazeXor Patches — Executable Feature Gap & Candidate Accountability Gate (Wave
 
 Validates docs/FEATURE_GAP_MATRIX.json against the live generated patches-list.json
 and NOTICE attributions to enforce:
-  1. All four active portfolio applications are explicitly covered.
+  1. All three active portfolio applications are explicitly covered.
   2. 100% Candidate Accountability: every discovered external candidate has a valid
      status from the mandatory lifecycle enum, provider repo, commit SHA, license, and
      disposition rationale.
@@ -82,7 +82,6 @@ GPL3_COMPATIBLE_LICENSES: Set[str] = {
 
 REQUIRED_PACKAGES: Set[str] = {
     "com.google.android.apps.photos",
-    "com.netflix.mediaclient",
     "com.locket.Locket",
     "com.zing.zalo",
 }

@@ -80,7 +80,8 @@ private fun Method.reference() = "$definingClass->$name(${parameterTypes.joinToS
 
 @Suppress("unused")
 val fixVideoCallVolumePatch = patch(
-    name = "Video Call Speaker Volume Fix",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume",
     default = false,
 ) {

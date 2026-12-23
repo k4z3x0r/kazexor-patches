@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Launcher manifest logic adapted from https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt
@@ -198,7 +200,8 @@ private val HYBRID_AI_ALLOWLIST_MARKERS = listOf(
 
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
-    name = "Spoof Pixel device profile",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
     default = true,
 ) {
@@ -571,7 +574,8 @@ private val photosMicrogVariantOption = stringOption(
 
 @Suppress("unused")
 val photosGmsCoreSupportPatch = patch(
-    name = "GmsCore / MicroG-RE support",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
     default = true,
 ) {
@@ -956,7 +960,8 @@ private val photosClonePackageOption = stringOption(
 
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
-    name = "Install beside stock Photos (Clone)",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
     default = false,
 ) {
@@ -1267,7 +1272,7 @@ private fun buildLegacyIconXml(base: String) = """
 
 @Suppress("unused")
 val photosCustomAppNameAndIconsPatch = patch(
-    name = "Custom app name & launcher icons",
+    name = null,
     description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
     default = false,
 ) {

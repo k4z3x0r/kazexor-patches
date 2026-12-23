@@ -122,15 +122,6 @@ public enum LocketPatchFeature {
             "Hiện lưới một phần ba và thanh chỉ độ nghiêng.",
             false
     ),
-    TORCH_MIC(
-            "lk_kx_torch_mic",
-            Section.CAMERA_CAPTURE,
-            "Torch Hold & Viewfinder Mic Mute",
-            "Giữ đèn pin & tắt mic khung ngắm",
-            "Keeps rear LED torch active while composing and adds a quick mic mute toggle for video.",
-            "Giữ sáng đèn LED khi căn khung và thêm nút tắt mic nhanh khi quay video.",
-            false
-    ),
     SELFIE_FLASH(
             "lk_kx_selfie_flash",
             Section.CAMERA_CAPTURE,
@@ -378,15 +369,6 @@ public enum LocketPatchFeature {
             "Xóa siêu dữ liệu JPEG",
             "Remove EXIF data and comments when encoding JPEG images.",
             "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
-            false
-    ),
-    SCREENSHOT_PII(
-            "lk_kx_screenshot_pii",
-            Section.PRIVACY_SECURITY,
-            "Screenshot Unblock & PII Masker",
-            "Gỡ chặn chụp màn hình & che PII",
-            "Allows screenshots cleanly and masks personal email/phone rows inside Settings.",
-            "Cho phép chụp màn hình thoải mái và tự động che email/SĐT cá nhân trong Cài đặt.",
             false
     ),
     FRIEND_DND(

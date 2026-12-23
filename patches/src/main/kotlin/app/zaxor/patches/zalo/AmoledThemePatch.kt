@@ -201,7 +201,8 @@ private object GroupCallOnCreateFingerprint : Fingerprint(
 
 @Suppress("unused")
 val amoledThemePatch = patch(
-    name = "True-Black OLED Static Theme",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
     default = false,
 ) {

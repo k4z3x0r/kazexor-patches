@@ -18,7 +18,8 @@ import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 
 @Suppress("unused")
 val locketLocalGoldSuitePatch = bytecodePatch(
-    name = "Locket Local Gold & Upsell Blocker",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
     default = true,
 ) {
@@ -32,8 +33,8 @@ val locketLocalGoldSuitePatch = bytecodePatch(
 
 @Suppress("unused")
 val locketAdFreeNimbusShieldPatch = bytecodePatch(
-    name = "Locket Ad-Free History & Nimbus Shield",
-    description = "Blocks Nimbus ad SDK initialization in Locket so history and friend feeds remain ad-free.",
+    name = "Locket Nimbus Startup Control",
+    description = "Prevent the Nimbus advertising service from starting.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -61,8 +62,8 @@ val locketEndlessCaptionsPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketSeasonalCaptionPacksPatch = bytecodePatch(
-    name = "Locket Seasonal & Viral Caption Packs",
-    description = "Provides quick-fill holiday, seasonal, and Vietnamese viral caption templates plus aesthetic story cards.",
+    name = "Locket Caption Templates",
+    description = "Choose a preset caption to copy to the clipboard.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -75,8 +76,8 @@ val locketSeasonalCaptionPacksPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketExactTimestampsCopyPatch = bytecodePatch(
-    name = "Locket Exact Timestamps & Text Copy",
-    description = "Shows exact HH:mm:ss capture timestamps on moments and enables copying any caption or bio text.",
+    name = "Locket Copy Current Time",
+    description = "Add the current time with seconds to the caption menu.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
@@ -117,7 +118,8 @@ val locketWatermarkFreeDownloaderPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketMomentRecallVaultPatch = bytecodePatch(
-    name = "Locket Moment Recall & Deleted Vault",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Archives recalled moments and unsent chat messages locally so deleted memories stay viewable.",
     default = true,
 ) {

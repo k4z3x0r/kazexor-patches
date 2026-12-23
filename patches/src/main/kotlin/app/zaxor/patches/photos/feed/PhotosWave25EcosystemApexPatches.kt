@@ -83,7 +83,8 @@ private val STORY_TYPOGRAPHY_FLAGS = listOf(
 
 @Suppress("unused")
 val photosRestoreCreationsArchivePatch = bytecodePatch(
-    name = "Restore Creations & Made-for-You archive",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Re-enables classic Made-for-You Creations cards, saved creations buttons, and raw creation downloads, paired with an offline Creations Archive exporter inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
     default = true,
 ) {
@@ -108,7 +109,8 @@ val photosRestoreCreationsArchivePatch = bytecodePatch(
 
 @Suppress("unused")
 val photosProactiveAiModelPrefetchPatch = bytecodePatch(
-    name = "Proactive on-device AI & MDD prefetcher",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Enables eager background pre-fetching of on-device AI editor models (Magic Eraser v3, Unblur, HDRify, Audio Eraser, Segmentation) while suppressing MDD schedule delays and low-tier model pruning. [Off by default, toggle live in Aurora X0R]",
     default = true,
 ) {
