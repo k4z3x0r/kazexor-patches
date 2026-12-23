@@ -1,3 +1,9 @@
+## [1.163.0-dev.33](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.32...v1.163.0-dev.33) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** independently hide viewer thumbnails and clipboard link prompts ([f87b7de](https://github.com/k4z3x0r/kazexor-patches/commit/f87b7de1895d0cec8a0c237b634a59efcc22c0ef))
+
 ## [1.163.0-dev.32](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.31...v1.163.0-dev.32) (2026-12-23)
 
 ### ✨ New Features
