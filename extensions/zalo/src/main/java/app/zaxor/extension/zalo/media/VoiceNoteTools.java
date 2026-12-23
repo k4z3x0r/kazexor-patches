@@ -149,7 +149,7 @@ public final class VoiceNoteTools {
             || lower.endsWith(".wav") || lower.contains("/voice/");
     }
 
-    private static File resolveSafeVoiceFile(Context context, String rawPath) {
+    static File resolveSafeVoiceFile(Context context, String rawPath) {
         if (rawPath == null || rawPath.isEmpty()) return null;
         try {
             File canonical = new File(rawPath).getCanonicalFile();
@@ -216,6 +216,10 @@ public final class VoiceNoteTools {
                         "zds_ic_download_line_24", "zds_ic_save_line_24", "zds_ic_microphone_line_24");
                     items.add(MessageMenuRegistry.createItem(menuView, MENU_ITEM_ID,
                         vi ? "Lưu tin nhắn thoại" : "Save voice note", icon));
+                    if (VoiceCopyEditor.available(context, message, chatSession)) {
+                        items.add(MessageMenuRegistry.createItem(menuView, VoiceCopyEditor.ID,
+                            vi ? "Chỉnh bản sao tin thoại" : "Edit voice copy", icon));
+                    }
                     VoiceTranscriptTool.appendMenuItem(items, menuView, context, message);
                 } catch (Exception failure) {
                     ZaxorLog.swallowedOnce(Patch.VOICE_NOTE_TOOLS, TAG, "append voice save item failed", failure);
@@ -224,6 +228,12 @@ public final class VoiceNoteTools {
 
             @Override
             public boolean handleClick(int itemId, Object menuView, Context context, Object message, Object chatSession) {
+                if (itemId == VoiceCopyEditor.ID) {
+                    if (VoiceCopyEditor.available(context, message, chatSession)) {
+                        VoiceCopyEditor.open(context, message, chatSession, IO_EXECUTOR);
+                    }
+                    return true;
+                }
                 if (VoiceTranscriptTool.handleMenuClick(itemId, context, message)) return true;
                 if (itemId != MENU_ITEM_ID) return false;
                 if (context != null) {
@@ -268,7 +278,7 @@ public final class VoiceNoteTools {
         });
     }
 
-    private static boolean copyToPublicMusic(Context context, File src, String fileName, String mime) {
+    static boolean copyToPublicMusic(Context context, File src, String fileName, String mime) {
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 ContentResolver cr = context.getContentResolver();
@@ -280,65 +290,51 @@ public final class VoiceNoteTools {
                 Uri uri = cr.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values);
                 if (uri == null) return false;
                 boolean ok = false;
-                try (InputStream in = new FileInputStream(src);
-                     OutputStream out = cr.openOutputStream(uri)) {
-                    if (out != null) {
-                        byte[] buf = new byte[16384];
-                        long total = 0L;
-                        boolean exceeded = false;
-                        int n;
-                        while ((n = in.read(buf)) >= 0) {
-                            if (n > 0) {
-                                total += n;
-                                if (total > MAX_VOICE_BYTES) {
-                                    exceeded = true;
-                                    break;
-                                }
-                                out.write(buf, 0, n);
-                            }
-                        }
-                        ok = !exceeded && total > 0L;
+                try {
+                    try (OutputStream out = cr.openOutputStream(uri)) {
+                        if (out == null || !writeCopy(src, out)) return false;
                     }
+                    ContentValues done = new ContentValues();
+                    done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    ok = cr.update(uri, done, null, null) == 1;
+                    return ok;
                 } finally {
-                    if (ok) {
-                        ContentValues done = new ContentValues();
-                        done.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                        cr.update(uri, done, null, null);
-                    } else {
-                        cr.delete(uri, null, null);
-                    }
+                    if (!ok) cr.delete(uri, null, null);
                 }
-                return ok;
             }
             File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "ZaloVoiceNotes");
             if (!dir.isDirectory() && !dir.mkdirs()) return false;
             File out = new File(dir, fileName);
-            boolean exceeded = false;
-            long total = 0L;
-            try (InputStream in = new FileInputStream(src);
-                 OutputStream os = new FileOutputStream(out)) {
-                byte[] buf = new byte[16384];
-                int n;
-                while ((n = in.read(buf)) >= 0) {
-                    if (n > 0) {
-                        total += n;
-                        if (total > MAX_VOICE_BYTES) {
-                            exceeded = true;
-                            break;
-                        }
-                        os.write(buf, 0, n);
-                    }
+            if (!out.createNewFile()) return false;
+            boolean saved = false;
+            try {
+                try (OutputStream os = new FileOutputStream(out)) {
+                    if (!writeCopy(src, os)) return false;
                 }
+                saved = out.isFile() && out.length() > 0L;
+                return saved;
+            } finally {
+                if (!saved) out.delete();
             }
-            if (exceeded || total <= 0L) {
-                //noinspection ResultOfMethodCallIgnored
-                out.delete();
-                return false;
-            }
-            return out.isFile() && out.length() > 0L;
         } catch (Exception failure) {
             ZaxorLog.e(Patch.VOICE_NOTE_TOOLS, TAG, "saving voice note failed", failure);
             return false;
+        }
+    }
+
+    static boolean writeCopy(File src, OutputStream out) throws java.io.IOException {
+        long expected = src.length();
+        if (expected <= 0 || expected > MAX_VOICE_BYTES) return false;
+        try (InputStream in = new FileInputStream(src)) {
+            byte[] buffer = new byte[16384];
+            long total = 0;
+            int n;
+            while ((n = in.read(buffer)) != -1) {
+                total += n;
+                if (total > expected) return false;
+                out.write(buffer, 0, n);
+            }
+            return total == expected;
         }
     }
 }

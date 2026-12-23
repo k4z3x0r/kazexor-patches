@@ -365,7 +365,7 @@ val zaloCallAutomationSuitePatch = patch(
 @Suppress("unused")
 val zaloVoiceNoteDspSuitePatch = patch(
     name = "Voice Note Mic Gain & Noise Gate DSP",
-    description = "Includes high-quality voice recording. Live gain and noise filtering are unavailable until the recorder input is verified.",
+    description = "Trim downloaded voice notes, adjust gain, gate quiet samples and preview a 16 kHz AAC copy before saving. Does not process the live microphone.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

@@ -78,7 +78,7 @@ Static source inspection only. Each row is a Morphe selection. Shared dependenci
 | Video Call Beauty, Rotation, Volume Boost & HUD | on | nativeSignaturePatch, enhanceVideoCallsPatch, hideCallEndedToastPatch, callNetworkQualityHudPatch, boostCallVolumePatch | BOOST_CALL_VOLUME, CALL_NETWORK_QUALITY_HUD, ENHANCE_VIDEO_CALLS, HIDE_CALL_ENDED_TOAST | NOT_RUN |
 | Video Call Speaker Volume Fix | off | nativeSignaturePatch | FIX_VIDEO_CALL_VOLUME | NOT_RUN |
 | Visible Profile Image Export | on | zaloHiddenFeaturesLabPatch | BUG_LOG, CHAT_MEDIA_CACHE_BREAKDOWN, HIDDEN_ZALO_FEATURES, NATIVE_SIGNATURE_FIX, RESTORE_DEV_TOOLS_MENU | NOT_RUN |
-| Voice Note Mic Gain & Noise Gate DSP | on | nativeSignaturePatch, voiceNoteDspPatch | BUG_LOG, CHAT_MEDIA_CACHE_BREAKDOWN, HIGH_QUALITY_VOICE_MESSAGES, NATIVE_SIGNATURE_FIX, RESTORE_DEV_TOOLS_MENU, VOICE_NOTE_DSP | NOT_RUN |
+| Voice Note Mic Gain & Noise Gate DSP | on | nativeSignaturePatch, voiceNoteDspPatch | BUG_LOG, CHAT_MEDIA_CACHE_BREAKDOWN, HIGH_QUALITY_VOICE_MESSAGES, NATIVE_SIGNATURE_FIX, RESTORE_DEV_TOOLS_MENU, VOICE_NOTE_DSP, VOICE_NOTE_TOOLS | NOT_RUN |
 | Wristwatch Video Speaker Routing | off | zaloHiddenFeaturesLabPatch, fixVideoCallVolumePatch, callRecordingPatch | BUG_LOG, CALL_RECORDING, CHAT_MEDIA_CACHE_BREAKDOWN, FIX_VIDEO_CALL_VOLUME, HIDDEN_ZALO_FEATURES, NATIVE_SIGNATURE_FIX, RESTORE_DEV_TOOLS_MENU | NOT_RUN |
 | Zalo Core & Aurora Hub | on | nativeSignaturePatch, restoreDevToolsMenuPatch, chatMediaCacheBreakdownPatch | BUG_LOG, CHAT_MEDIA_CACHE_BREAKDOWN, NATIVE_SIGNATURE_FIX, RESTORE_DEV_TOOLS_MENU | NOT_RUN |
 | Zalo custom app name | off | inline | CHANGE_APP_NAME | NOT_RUN |

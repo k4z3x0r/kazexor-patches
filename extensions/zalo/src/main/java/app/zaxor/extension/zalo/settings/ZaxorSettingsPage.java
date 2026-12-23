@@ -1415,6 +1415,16 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_VOICE_NOTE_TOOLS) != 0) {
             addVoiceNoteToolsRow(list, context, darkMode, vietnamese);
+            if ((features3 & FEATURE3_VOICE_NOTE_DSP) != 0 && Wave901.installed("voice-note-dsp")) {
+                String title = ConversationTools.label(context, "Edit voice copy", "Chỉnh bản sao tin thoại");
+                View editor = ZaloUi.toggleRow(list, context, title, "sound",
+                    prefs.getBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, false), darkMode,
+                    (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, checked).apply());
+                ZaloUi.setRowNote(ZaloUi.rowTitle(editor), title, ConversationTools.label(context,
+                    "Long press a downloaded note to trim, adjust volume and preview AAC. First 90 seconds only.",
+                    "Nhấn giữ tin đã tải để cắt, chỉnh âm lượng và nghe thử AAC trong 90 giây đầu."), darkMode);
+                SettingsSearch.tagKeywords(editor, "voice trim gain normalize AAC DSP cat tin thoai am luong");
+            }
             String memLbl = vietnamese ? "Ghi nhớ tốc độ phát tin nhắn thoại" : "Remember voice message playback speed";
             String memNote = vietnamese
                 ? "Tự động giữ nguyên tốc độ 1.25x / 1.5x / 2.0x giữa các tin nhắn thoại thay vì đặt lại về 1.0x"

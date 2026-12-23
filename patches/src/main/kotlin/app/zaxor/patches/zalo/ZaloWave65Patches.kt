@@ -31,7 +31,7 @@ internal val callAutomationPatch = patch {
 
 internal val voiceNoteDspPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(nativeSignaturePatch, bugLogPatch, highQualityVoiceMessagesPatch)
+    dependsOn(nativeSignaturePatch, bugLogPatch, highQualityVoiceMessagesPatch, voiceNoteToolsPatch)
     extendWith(ZALO_EXTENSION_FILE)
     execute {
         registerApplied(PatchId.VOICE_NOTE_DSP, selfReportedHook = true)
