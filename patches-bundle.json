@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T12:03:46",
-  "description": "## [1.163.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.15...v1.163.0-dev.16) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** keep emoji dialogs and reactions bound to their originating window ([b5cc2f2](https://github.com/k4z3x0r/kazexor-patches/commit/b5cc2f21ba6f1a3247b1a4b5cae0d66907a274c4)), references [#252](https://github.com/k4z3x0r/kazexor-patches/issues/252)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.16/patches-1.163.0-dev.16.mpp",
+  "created_at": "2026-12-23T12:16:16",
+  "description": "## [1.163.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.16...v1.163.0-dev.17) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** compare and save a chosen JPEG or WebP encode without modifying the source ([236ad23](https://github.com/k4z3x0r/kazexor-patches/commit/236ad23edb74c961869d4c0d4cc5eeb5e9de516c))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.17/patches-1.163.0-dev.17.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.16"
+  "version": "1.163.0-dev.17"
 }
