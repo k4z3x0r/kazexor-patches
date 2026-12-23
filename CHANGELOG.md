@@ -1,3 +1,9 @@
+## [1.163.0-dev.35](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.34...v1.163.0-dev.35) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** validate explicit read receipt owners and isolate malformed rows ([a97894b](https://github.com/k4z3x0r/kazexor-patches/commit/a97894b426a318bf894ac317e19c99d1bd27a2cd))
+
 ## [1.163.0-dev.34](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.33...v1.163.0-dev.34) (2026-12-23)
 
 ### ✨ New Features
