@@ -29,15 +29,12 @@ import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
-import org.robolectric.util.ReflectionHelpers;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
 
 import app.zaxor.extension.zalo.chat.ConversationMenuRegistry;
 
@@ -64,14 +61,8 @@ public class RecordingLibraryUiRobolectricTest {
         controller.pause().stop().destroy();
     }
 
-    // Each production queue has one worker. A marker finishes after all prior writes or scans.
-    private static void awaitQueue(Class<?> owner, String field) throws Exception {
-        ExecutorService queue = ReflectionHelpers.getStaticField(owner, field);
-        queue.submit(() -> {}).get(10, TimeUnit.SECONDS);
-    }
-
     private static void awaitLibraryRender() throws Exception {
-        awaitQueue(RecordingLibrary.class, "IO");
+        CallIoBarrier.library();
         Shadows.shadowOf(Looper.getMainLooper()).idle();
     }
 
@@ -195,7 +186,7 @@ public class RecordingLibraryUiRobolectricTest {
         CallRecordingIndex.updateMetadata(activity, null, fTagged, fTagged.getName(), "666001", "Khách VIP",
             false, false, false, ts, 90_000L, 64L,
             CallRecordingIndex.TAG_IMPORTANT, "Báo giá gói Enterprise 2027");
-        awaitQueue(CallRecordingIndex.class, "IO_EXECUTOR");
+        CallIoBarrier.recordings();
         CallRecordingIndex.invalidateCache();
 
         List<RecordingLibrary.Item> items = RecordingLibrary.scanEnrichedRecordings(activity, "666001", "Khách VIP");
