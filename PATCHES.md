@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.162.0** (`main`) · **197 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.162.0** (`main`) · **211 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -188,12 +188,18 @@
 | **Bottom Navigation Customizer &amp; Minimal Top Bar** | Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace. |
 | **CRM Contact Notes, Bookmarks, Reminders &amp; Drafts** | Stores searchable offline CRM notes per contact, Group Focus Digest &amp; VN Money Tally, unlimited local message bookmarks, per-chat local follow-up reminders, and auto-saved composer drafts. |
 | **Call, Send &amp; Sticker Confirmation Guards** | Prevents accidental taps with confirmation prompts before calling or sending messages/media/stickers (with 60s grace unlock), and hides chat-list call buttons. |
+| **Chat Attachment Audit and PDF Export** | Measure recent attachments, find duplicates and export a local PDF from the chat menu. |
 | **Chat Ergonomics, Multi-Select &amp; Pin Jump** | Auto-hides keyboard on scroll, expands input lines &amp; multi-select to 200/100, keeps screen awake, and adds 1-tap pin jump. |
 | **Chat File Keeper &amp; Bulk Media Purge** | Auto-archives chat documents in Chat File Keeper and adds 1-tap per-chat Delete All Media. |
 | **Clean Search, Private DNS &amp; Block Update/Rating Nags** | Removes OA promos from global search, bypasses built-in DoH so Android Private DNS / AdGuard work, and blocks rating &amp; update popups. |
+| **Composer Translation and Checked Copy** | Choose formatting shortcuts and confirm external translation or sensitive clipboard writes. |
+| **Confirm Calls in Floating Chats** | Confirm outgoing calls inside the originating chat window. Closing the window cancels the prompt. |
+| **Conversation Notification Groups and Quiet Hours** | Group ungrouped messages by account and chat, with scheduled redaction. |
+| **Conversation Tints and Bubble Contrast** | Choose chat-specific bubble colors and tune their contrast. |
 | **Custom &amp; Per-Contact Notification Ringtones** | Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection. |
 | **Custom Reactions, Thanos Delete &amp; Disable Chat FX** | Unlocks custom &amp; native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects. |
 | **Custom Wallpaper, Typeface, Font Scale &amp; Timestamps** | Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%. |
+| **Draft Countdown and Text Attachments** | Delay text sends, check the recipient and share long drafts as UTF-8 files after confirmation. |
 | **Dynamic Accent Colors, Bubble Text &amp; Avatar Comet** | Personalizes header gradients, dynamic accent themes, 5-target chat text &amp; bubble colors, and animated avatar comet rings. |
 | **EXIF Scrubber, CCCD Mosaic &amp; Local .kxv Vault** | Losslessly strips GPS/camera EXIF from shared photos, adds Privacy Mosaic &amp; CCCD Anti-Fraud Watermark Studio, and unlocks the Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN. |
 | **External Link Opener, Partial Copy &amp; Exact Time** | Opens links in external browser, unlocks partial substring &amp; zero-width-free copy, and shows exact HH:mm:ss timestamps. |
@@ -202,9 +208,12 @@
 | **Google Photos Picker Redirect** | [Opt-In] • Redirects Zalo's built-in Google Photos media picker &amp; queries manifest to a patched/cloned Google Photos package<br><sub>Options: Photos package name</sub> |
 | **Group Member Nicknames &amp; Quick Header Rename** | Enables custom group member nicknames and adds 1-tap quick contact rename in the chat header. |
 | **Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)** | Adds opt-in controls for partial quotes, pinned messages, GIF search, voice messages, media search, profile shortcuts and one-tap build information alongside the existing client labs. Some features require Zalo services or downloaded modules. |
+| **Highlighted Chat Filter** | Highlight individual conversations and filter the inbox to saved marks. |
 | **Inbox Privacy Declutter &amp; Compact Layout** | Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media &amp; Business boxes. |
 | **Inline 8-Language Chat Translator &amp; Smart Auto-Reply** | Translates chat messages inline across 8 languages and runs schedule-linked auto-reply profiles (Driving/After-Work/Meeting/Weekend + VIP skip). |
+| **Local OA List and Timed Chat Mute** | Filter blocked IDs in inbox and alerts, and set per-chat mute deadlines. |
 | **Lossless Original Photos &amp; Wall Picker** | Sends uncompressed full-resolution photos and enables 4-surface Wall/Comment Google Photos picking. |
+| **Metered Network Photo Rules** | Prefer original photos on unmetered Wi-Fi and restore app defaults on cellular. |
 | **MicroG Dynamite Google Maps Location Bridge** | Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).<br><sub>Options: Custom Google Maps API key</sub> |
 | **MicroG-RE Drive Backup, OAuth, Intervals &amp; Media Age** | Restores Google Drive backup UI, bridges Drive tokens &amp; OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs. |
 | **My Cloud PIN Lock, 10-Chat &amp; Share Pinning** | Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, and pins favorite chats at top of Share/Forward sheet. |
@@ -213,11 +222,13 @@
 | **Notification Quick Mark-Read, Promo &amp; Stranger Filter** | Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts. |
 | **OLED Night Comfort Dimmer &amp; 120Hz Refresh Lock** | Adds a zero-overlay OLED night comfort &amp; warm amber dimmer plus 90/120/144Hz high refresh rate lock for silky scrolling. |
 | **Official Accounts &amp; zStyle Blocker** | Hides Official Accounts &amp; zStyle boxes from Messages with per-OA VN Bank/EVN allowlist support. |
+| **Offline Chat Image Text Search** | Search recent chat images with the installed recognition engine and optional additional scripts. |
 | **Offline HTML/TXT Chat History Exporter** | Exports complete Zalo conversation transcripts cleanly to offline HTML and plain-text archives via Android SAF. |
 | **Offline VietQR Invoice, Bill Splitter &amp; Entity Studio** | Generates scannable VietQR Invoice PNG cards (45+ VN NAPAS banks, CRC-16), Group Bill Splitter, Multi-Photo A4 PDF Binder, Zero-Perm Calendar Meeting Extractor, and Chat Entity Extractor (VN STK/Phones/Couriers). |
 | **On-Device Image OCR, QR Scanner &amp; Media Inspector** | Extracts Vietnamese/English text and scans QR/VietQR codes offline from chat images, and inspects resolution, file size, EXIF camera metadata, and GPS risk live on photos &amp; videos. |
 | **Passcode Relock Grace Timer** | Configures background relock grace intervals before re-prompting for biometric/PIN lock. |
 | **Per-Contact Call Auto-Record &amp; Auto-Mute** | Adds per-contact UID whitelist rules for automatic call recording and opt-in auto-mute microphone on call join. |
+| **Personal Maps SDK Credential** | Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK.<br><sub>Options: Android-restricted Maps SDK key</sub> |
 | **PrismGlass AGSL Nav Dock, Chat &amp; Context Menu** | Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode. |
 | **Pro Camera &amp; 1080p Video Capture** | Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads. |
 | **Protected Chat Screenshot &amp; Copy Freedom** | Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations. |
@@ -227,6 +238,7 @@
 | **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
 | **Scheduled Message Queue &amp; Birthday Auto-Sender** | Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios. |
+| **Sculpted Glass Chat Controls** | Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo<br><sub>Options: Clone package name, Clone app name</sub> |
 | **Smart Media &amp; Cache Auto-Purge** | Reclaims stale Zalo cache &amp; media files older than 7-90 days while strictly protecting .kxv encrypted vaults and databases. |
 | **Stealth Hidden Chat Search &amp; Biometric Shield** | Hides protected conversation UIDs from local search suggestions and requires biometric unlock before revealing stealth threads. |
@@ -238,7 +250,9 @@
 | **VN Notification Keyword Rules &amp; @All Mute** | Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute. |
 | **Video Call Beauty, Rotation, Volume Boost &amp; HUD** | Adds GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts. |
 | **Video Call Speaker Volume Fix** | [Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume |
+| **Visible Profile Image Export** | Confirm a local copy of a displayed avatar or cover. Protected windows are excluded. |
 | **Voice Note Mic Gain &amp; Noise Gate DSP** | Adds pure-Java 16-bit PCM mic gain boost (1.0x-3.0x) with soft-knee limiter and configurable noise-gate threshold. |
+| **Wristwatch Video Speaker Routing** | Prefer the phone speaker when the only external call route is an identified watch. |
 | **Zalo Core &amp; Aurora Hub** | [11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios &amp; Undo • 1-Tap Safe Mode • Live Hook Health &amp; Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu<br><sub>Options: Feedback gateway URL</sub> |
 | **Zalo custom app name** | [Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package<br><sub>Options: Launcher app name</sub> |
 | **Zero-Telemetry, Background Trackers &amp; QoS Blocker** | Strips Advertising ID &amp; Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints. |

@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the actual Morphe catalog and archive before staging a dev preview."""
+"""Check the actual Morphe catalog and archive in the regular release build."""
 import hashlib
 import json
 from pathlib import Path
-import shutil
-import subprocess
 import zipfile
 
 
@@ -25,16 +23,14 @@ def verify_catalog(catalog):
         "Offline Chat Image Text Search",
         "Personal Maps SDK Credential",
     }
-    original = json.loads(subprocess.check_output(["git", "show", "HEAD:patches-list.json"]))
-    baseline = {p["name"]: p["default"] for p in original["patches"]
-                if any(c["packageName"] == "com.zing.zalo" for c in p["compatiblePackages"])}
-    if len(baseline) != 65 or sum(baseline.values()) != 60 or extra.intersection(baseline):
-        raise ValueError("Unexpected base catalog or duplicate research entry")
-    opt_in = {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential"}
-    expected = {**baseline, **{name: name not in opt_in for name in extra}}
     zalo = [p for p in catalog["patches"] if any(c["packageName"] == "com.zing.zalo" for c in p["compatiblePackages"])]
-    if len(zalo) != 79 or {p["name"]: p["default"] for p in zalo} != expected:
-        raise ValueError("Incomplete 26.12.01 research catalog or changed defaults")
+    names = {p["name"] for p in zalo}
+    if len(zalo) != 79 or len(names) != 79 or not extra <= names:
+        raise ValueError("Missing or duplicate Zalo research entries")
+    opt_in = {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential", "True-Black OLED Static Theme",
+              "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
+    if {p["name"] for p in zalo if not p["default"]} != opt_in:
+        raise ValueError("Unexpected Zalo defaults")
     for patch in zalo:
         package, = patch["compatiblePackages"]
         target, = package["targets"]
@@ -50,22 +46,15 @@ def main():
     with zipfile.ZipFile(source) as bundle:
         if bundle.testzip() or not {"classes.dex", "extensions/zalo.mpe"}.issubset(bundle.namelist()):
             raise ValueError("Missing Android DEX or Zalo extension")
-        if b"Zalo901PreviewKt" not in bundle.read("classes.dex"):
-            raise ValueError("Preview declaration missing from DEX")
+        if b"ZaloResearchLabKt" not in bundle.read("classes.dex"):
+            raise ValueError("Research declaration missing from DEX")
         extension = bundle.read("extensions/zalo.mpe")
         if not extension.startswith(b"dex\n") or not all(symbol in extension for symbol in (
             b"ChatCallWindow;", b"ChatGlassFinish;", b"SmartCallShield;", b"Blocklist only", b"Wave901;", b"ConversationTools;", b"Studio;", b"DeviceTools;",
             b"ArchiveTools;", b"ComposerTools;", b"Transparency;", b"LocalPolicy;",
         )):
-            raise ValueError("Missing preview code in Zalo extension")
-    out = Path("build/zalo-901-preview")
-    out.mkdir(parents=True, exist_ok=True)
-    target = out / "KazeXor-Zalo-26.12.01-preview.mpp"
-    shutil.copyfile(source, target)
-    shutil.copyfile(catalog, out / catalog.name)
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    (out / "SHA256SUMS").write_text(f"{digest}  {target.name}\n", encoding="ascii")
-    (out / "source-commit.txt").write_bytes(subprocess.check_output(["git", "rev-parse", "HEAD"]))
+            raise ValueError("Missing Lab code in Zalo extension")
+    print("Verified 79 Zalo entries and embedded Lab in", source.name, hashlib.sha256(source.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

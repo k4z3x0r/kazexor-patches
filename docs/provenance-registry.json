@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 4,
-    "totalPatches": 197,
+    "totalPatches": 211,
     "upstreamDerivedSourceFiles": 217,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -112,7 +112,7 @@
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
       "targetVersion": "26.12.01",
-      "patchCount": 65,
+      "patchCount": 79,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
@@ -7447,6 +7447,397 @@
         "https://github.com/semicoloncolonel/mobile-morphe-patches/blob/518bd7ff5904049cdbdfa7b1b8a26a24f313057c/patches/src/main/kotlin/semicoloncolonel/mobilestream/patches/netflix/bypass/BypassTamperProtectionPatch.kt"
       ],
       "modification": "The Android package now carries the project-built arm64 libkxguard.so from native/kxguard. The clone still exits on the test device."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Chat Attachment Audit and PDF Export",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 72,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Chat Attachment Audit and PDF Export\",",
+        "originalLine": 72
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ArchiveTools.java",
+          "line": 32,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "static void open(Activity a,String ac,String id,String action){",
+          "originalLine": 32
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/RichTextFormattingPatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Offline HTML/TXT Chat History Exporter"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Composer Translation and Checked Copy",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 102,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Composer Translation and Checked Copy\",",
+        "originalLine": 102
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ComposerTools.java",
+          "line": 68,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "static void translate(Activity a,String source,EditText editor,int start,int end){",
+          "originalLine": 68
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/MessageInputLinesPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/NotificationMarkAsReadPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/RichTextFormattingPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/UnlimitedQuickMessagesPatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Rich Text Toolbar, Inline VN Calculator & Quick Replies",
+        "Inline 8-Language Chat Translator & Smart Auto-Reply"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Confirm Calls in Floating Chats",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 22,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Confirm Calls in Floating Chats\",",
+        "originalLine": 22
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/ChatCallWindow.java",
+          "line": 39,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "static Dialog show(Object chat, boolean dark, String[] text, Runnable approved) {",
+          "originalLine": 39
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Call, Send & Sticker Confirmation Guards"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Conversation Notification Groups and Quiet Hours",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 42,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Conversation Notification Groups and Quiet Hours\",",
+        "originalLine": 42
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
+          "line": 51,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static Notification group(Notification n,Object model){",
+          "originalLine": 51
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/NotificationMarkAsReadPatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Recents Shield, Message Blur & Lockscreen Redactor"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Conversation Tints and Bubble Contrast",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 112,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Conversation Tints and Bubble Contrast\",",
+        "originalLine": 112
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/Studio.java",
+          "line": 165,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static boolean bubble(View v,Drawable drawable,Canvas canvas){",
+          "originalLine": 165
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAccentColorPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Dynamic Accent Colors, Bubble Text & Avatar Comet"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Draft Countdown and Text Attachments",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 62,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Draft Countdown and Text Attachments\",",
+        "originalLine": 62
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
+          "line": 174,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static boolean draft(Object host){",
+          "originalLine": 174
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Call, Send & Sticker Confirmation Guards"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Highlighted Chat Filter",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 52,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Highlighted Chat Filter\",",
+        "originalLine": 52
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
+          "line": 120,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static void bind(View v,Object model){",
+          "originalLine": 120
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/HideBusinessBoxPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/HideMediaBoxPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Glass Inbox Filter Chips, Tags & Work Labels",
+        "Inbox Privacy Declutter & Compact Layout"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Local OA List and Timed Chat Mute",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 82,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Local OA List and Timed Chat Mute\",",
+        "originalLine": 82
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
+          "line": 151,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static boolean blockAlert(Object profile,Object msg){",
+          "originalLine": 151
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/HideOfficialAccountsPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Official Accounts & zStyle Blocker"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Metered Network Photo Rules",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 92,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Metered Network Photo Rules\",",
+        "originalLine": 92
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/LocalPolicy.java",
+          "line": 43,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static String quality(Context c){",
+          "originalLine": 43
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/SendPhotoAsFilePatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Lossless Original Photos & Wall Picker"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Offline Chat Image Text Search",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 157,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Offline Chat Image Text Search\",",
+        "originalLine": 157
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ArchiveTools.java",
+          "line": 123,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "static String search(Context c,String ac,String id,List<File> files,String query){",
+          "originalLine": 123
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/RichTextFormattingPatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Offline HTML/TXT Chat History Exporter"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Personal Maps SDK Credential",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 214,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Personal Maps SDK Credential\",",
+        "originalLine": 214
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+          "line": 222,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "val key = personalMapsKey.value?.trim().orEmpty()",
+          "originalLine": 222
+        }
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Sculpted Glass Chat Controls",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 32,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Sculpted Glass Chat Controls\",",
+        "originalLine": 32
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/ChatGlassFinish.java",
+          "line": 29,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static void install(View view, float limit) {",
+          "originalLine": 29
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/LiquidGlassNavigationBarPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f",
+        "https://github.com/QWEA0/Liquid-Glass-Android/tree/09006632f03cd07eb5341a27b16175eee0fcd1ab"
+      ],
+      "permission": "GPL-3.0 with retained notices and MIT notice for QWEA0",
+      "sharedDependencies": [
+        "PrismGlass AGSL Nav Dock, Chat & Context Menu"
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Visible Profile Image Export",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 132,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Visible Profile Image Export\",",
+        "originalLine": 132
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
+          "line": 47,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static void avatar(ViewGroup host){attach(host,true);}",
+          "originalLine": 47
+        }
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Wristwatch Video Speaker Routing",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
+        "line": 122,
+        "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+        "anchor": "name = \"Wristwatch Video Speaker Routing\",",
+        "originalLine": 122
+      },
+      "implementation": [
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
+          "line": 125,
+          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "anchor": "public static void preferSpeaker(String reason, int attempt) {",
+          "originalLine": 125
+        }
+      ],
+      "upstream": [
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CallRecordingPatch.kt",
+        "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/FixVideoCallVolumePatch.kt"
+      ],
+      "permission": "GPL-3.0 with retained notices",
+      "sharedDependencies": [
+        "Video Call Speaker Volume Fix",
+        "Pure-Java 1:1 & Group Voice/Video Call Recorder"
+      ]
     }
   ]
 }

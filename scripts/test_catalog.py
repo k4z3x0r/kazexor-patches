@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
         expected = {'com.locket.Locket': 47, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 65}
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 79}
         names = set()
         counts = {}
         for patch in data["patches"]:
@@ -86,7 +86,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(allowed), 85)  # Historical candidate, before restoration.
         restored = {(e["packageName"], e["name"]) for e in entries
                     if e["decision"] == "QUARANTINED" and e["name"] != "Locket TLS Pinning & Integrity Guard"}
-        self.assertEqual(allowed | restored,
+        additions = json.loads((ROOT / "engineering/zalo-901-preview/selections.json").read_bytes())
+        research = {("com.zing.zalo", name) for name in additions}
+        self.assertEqual(len(research), 14)
+        self.assertFalse(research & (allowed | restored))
+        self.assertEqual(allowed | restored | research,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
