@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T11:09:43",
-  "description": "## [1.163.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.11...v1.163.0-dev.12) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** filter typed profile and compact message results by conversation owner ([f5074c0](https://github.com/k4z3x0r/kazexor-patches/commit/f5074c0088268f905facdb75c51aee962a319b79))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.12/patches-1.163.0-dev.12.mpp",
+  "created_at": "2026-12-23T11:26:14",
+  "description": "## [1.163.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.12...v1.163.0-dev.13) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** scope camera and pasted photo preferences to each conversation ([b8d3e08](https://github.com/k4z3x0r/kazexor-patches/commit/b8d3e086349b22750a70ec1d2b58b06ba51f6466))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.13/patches-1.163.0-dev.13.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.12"
+  "version": "1.163.0-dev.13"
 }
