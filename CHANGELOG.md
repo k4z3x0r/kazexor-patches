@@ -1,3 +1,9 @@
+## [1.163.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.14...v1.163.0-dev.15) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** route Personal list exits through filters and add scoped viewer speed ([9cdb4d4](https://github.com/k4z3x0r/kazexor-patches/commit/9cdb4d4cfabb3d72a5f23a172b2ffc29c784fbb0)), references [#397](https://github.com/k4z3x0r/kazexor-patches/issues/397)
+
 ## [1.163.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.13...v1.163.0-dev.14) (2026-12-23)
 
 ### ✨ New Features
