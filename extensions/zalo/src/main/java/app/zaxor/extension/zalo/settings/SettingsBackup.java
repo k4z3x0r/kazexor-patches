@@ -378,6 +378,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.ACCENT_HEADER_END,
             ZaxorPrefs.BACKUP_INTERVAL_HOURS,
             ZaxorPrefs.VIDEO_LIMIT_MBPS,
+            ZaxorPrefs.TEXT_BUBBLE_WIDTH,
+            ZaxorPrefs.TEXT_BUBBLE_SPACING,
             ZaxorPrefs.AVATAR_COMET_COLOR,
             ZaxorPrefs.NOTIFICATION_COOLDOWN_SEC,
             ZaxorPrefs.CHAT_TEXT_COLOR_OUT,
@@ -659,6 +661,8 @@ public final class SettingsBackup extends Fragment {
             return Math.max(0, Math.min(100, value));
         }
         if (ZaxorPrefs.VIDEO_LIMIT_MBPS.equals(key)) return ZaxorExtras.normalizeVideoLimit(value);
+        if (ZaxorPrefs.TEXT_BUBBLE_WIDTH.equals(key)) return TextBubbleLayout.normalize(value, true);
+        if (ZaxorPrefs.TEXT_BUBBLE_SPACING.equals(key)) return TextBubbleLayout.normalize(value, false);
         if (ZaxorPrefs.AVATAR_COMET_COLOR.equals(key)) {
             return Math.max(0, Math.min(6, value));
         }

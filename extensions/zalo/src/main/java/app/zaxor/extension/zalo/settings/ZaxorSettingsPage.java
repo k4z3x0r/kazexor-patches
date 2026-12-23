@@ -3148,6 +3148,7 @@ public final class ZaxorSettingsPage {
         if ((features2 & FEATURE2_CUSTOM_CHAT_TEXT_COLOR) != 0) {
             try {
                 ChatTextColorPage.addRows(list, context, darkMode, vietnamese);
+                TextBubbleLayout.addRows(list, context, darkMode);
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.e(Patch.CUSTOM_CHAT_TEXT_COLOR, "ZaxorSettingsPage", "chat text color rows failed", failure);
             }

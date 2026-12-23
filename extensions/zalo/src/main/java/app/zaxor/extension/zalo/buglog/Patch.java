@@ -158,7 +158,7 @@ public enum Patch {
         "extras.ZaxorExtras#isCallVolumeBoostUnlocked",
         "extras.ZaxorExtras#boostCallVolumeFlag"),
     CUSTOM_CHAT_TEXT_COLOR("custom-chat-text-color",
-        "appearance.ChatTextColor", "appearance.ChatTextColorPage"),
+        "appearance.ChatTextColor", "appearance.ChatTextColorPage", "settings.TextBubbleLayout"),
     HIGH_QUALITY_VOICE_MESSAGES("high-quality-voice-messages",
         "extras.ZaxorExtras#isHighQualityVoiceEnabled",
         "extras.ZaxorExtras#overrideVoiceBitRate",

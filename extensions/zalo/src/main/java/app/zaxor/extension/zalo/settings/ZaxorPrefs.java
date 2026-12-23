@@ -282,6 +282,9 @@ public final class ZaxorPrefs {
     public static final String CHAT_BUBBLE_COLOR_OUT = "chat_bubble_color_out";
     /** Custom incoming message bubble background color (opaque ARGB, 0 = Zalo default). */
     public static final String CHAT_BUBBLE_COLOR_IN = "chat_bubble_color_in";
+    /** Zero preserves the host measurement for each text row. */
+    public static final String TEXT_BUBBLE_WIDTH = "text_bubble_width_pct";
+    public static final String TEXT_BUBBLE_SPACING = "text_bubble_spacing_pct";
     /** Record AAC voice messages at 44.1 kHz / 128 kbps instead of 16 kHz / 64 kbps (opt-in); default off. */
     public static final String HIGH_QUALITY_VOICE = "high_quality_voice";
     /** Skip Zalo's built-in DoH URL setup so system/AdGuard/NextDNS DNS applies (opt-in); default off. */
