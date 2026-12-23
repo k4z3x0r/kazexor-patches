@@ -19,6 +19,7 @@ import static org.junit.Assert.*;
 @Config(sdk = {32, 35}, manifest = Config.NONE)
 public class SessionHealthTest {
     @Test public void pausedActivityCannotAuthorizeAnAsyncResult() {
+        ZaloEnv.ensureActivityTracking(new android.app.Application());
         ZaloEnv.ensureActivityTracking(RuntimeEnvironment.getApplication());
         var first = Robolectric.buildActivity(Activity.class).setup();
         Activity owner = first.get();

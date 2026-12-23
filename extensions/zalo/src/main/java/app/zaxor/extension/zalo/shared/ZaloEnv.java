@@ -25,7 +25,8 @@ public final class ZaloEnv {
 
     private static volatile WeakReference<Activity> topActivityRef = new WeakReference<>(null);
     private static volatile WeakReference<Activity> resumedActivityRef = new WeakReference<>(null);
-    private static volatile boolean lifecycleTrackerRegistered;
+    private static volatile WeakReference<Application> trackedApplication = new WeakReference<>(null);
+    private static Application.ActivityLifecycleCallbacks tracker;
     private static volatile long lastActivityPausedAtMs;
 
     /** Timestamp (epoch ms) of the most recent {@code onActivityPaused} observed by the tracker. */
@@ -35,17 +36,17 @@ public final class ZaloEnv {
 
     /** Ensures a lightweight Application.ActivityLifecycleCallbacks tracks the top resumed Activity. */
     public static void ensureActivityTracking(Context context) {
-        if (lifecycleTrackerRegistered || context == null) return;
+        if (context == null) return;
         Application app = context instanceof Application
             ? (Application) context
             : (context.getApplicationContext() instanceof Application
                 ? (Application) context.getApplicationContext()
                 : null);
-        if (app == null) return;
+        if (app == null || trackedApplication.get() == app) return;
         synchronized (ZaloEnv.class) {
-            if (lifecycleTrackerRegistered) return;
-            lifecycleTrackerRegistered = true;
-            app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            Application previous = trackedApplication.get();
+            if (previous == app) return;
+            Application.ActivityLifecycleCallbacks next = new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, Bundle b) { topActivityRef = new WeakReference<>(a); }
                 @Override public void onActivityStarted(Activity a) { topActivityRef = new WeakReference<>(a); }
                 @Override public void onActivityResumed(Activity a) {
@@ -68,7 +69,14 @@ public final class ZaloEnv {
                     if (topActivityRef.get() == a) topActivityRef = new WeakReference<>(null);
                     if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
                 }
-            });
+            };
+            app.registerActivityLifecycleCallbacks(next);
+            if (previous != null && tracker != null) previous.unregisterActivityLifecycleCallbacks(tracker);
+            topActivityRef = new WeakReference<>(null);
+            resumedActivityRef = new WeakReference<>(null);
+            lastActivityPausedAtMs = 0L;
+            tracker = next;
+            trackedApplication = new WeakReference<>(app);
         }
     }
 
