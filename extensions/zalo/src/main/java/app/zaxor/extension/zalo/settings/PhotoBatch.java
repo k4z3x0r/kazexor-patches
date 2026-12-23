@@ -8,7 +8,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.net.Uri;
 import android.provider.MediaStore;
 import android.view.WindowManager;
@@ -36,15 +40,18 @@ final class PhotoBatch {
         String key = ConversationTools.token(account, id);
         return key == null ? null : "Download/Zalo/Chat-" + key.substring(0, 16);
     }
-    private static final class Item {
+    static final class Item {
         final File file;
         final long size, modified;
         final String mime, caption;
+        final int width, height;
         Item(File file, BitmapFactory.Options info) {
             this.file = file;
             size = file.length();
             modified = file.lastModified();
             mime = info.outMimeType;
+            width = info.outWidth;
+            height = info.outHeight;
             caption = file.getName().replaceAll("[\\p{Cc}\\p{Cf}]", "") + " · " + info.outWidth + "×" + info.outHeight;
         }
         boolean unchanged() throws IOException {
@@ -79,6 +86,7 @@ final class PhotoBatch {
         boolean[] selected = new boolean[names.length];
         AlertDialog picker = new AlertDialog.Builder(a).setTitle(Studio.title(a, ACTION))
             .setMultiChoiceItems(names, selected, (d, i, value) -> selected[i] = value)
+            .setNeutralButton(label(a, "Compare two photos", "So sánh hai ảnh"), null)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok, (d, which) -> {
                 ArrayList<Item> batch = new ArrayList<>();
@@ -87,6 +95,98 @@ final class PhotoBatch {
             }).create();
         if (picker.getWindow() != null) picker.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         picker.show();
+        android.widget.Button compare = picker.getButton(AlertDialog.BUTTON_NEUTRAL);
+        compare.setOnClickListener(button -> {
+            if (!ArchiveTools.visible(a, ac, id, ACTION) || !picker.isShowing()) return;
+            ArrayList<Item> pair = new ArrayList<>();
+            for (int i = 0; i < selected.length; i++) if (selected[i]) pair.add(items.get(i));
+            if (pair.size() != 2) {
+                Wave901.note(a, label(a, "Select exactly two photos", "Chọn đúng hai ảnh"));
+                return;
+            }
+            compare.setEnabled(false);
+            ArchiveTools.workers.execute(() -> {
+                Bitmap[] images = new Bitmap[2];
+                try {
+                    for (int i = 0; i < 2 && allowed(a, ac, id); i++) {
+                        images[i] = preview(pair.get(i));
+                        if (images[i] == null) break;
+                    }
+                } catch (IOException | RuntimeException | OutOfMemoryError unavailable) {
+                    images[1] = null;
+                }
+                Wave901.main.post(() -> {
+                    compare.setEnabled(true);
+                    if (!picker.isShowing() || !ArchiveTools.visible(a, ac, id, ACTION)) return;
+                    for (int i = 0; i < selected.length; i++) if (selected[i] != pair.contains(items.get(i))) return;
+                    if (images[0] == null || images[1] == null) {
+                        Wave901.note(a, label(a, "Cannot preview these files", "Không thể xem trước hai tệp này"));
+                        return;
+                    }
+                    showPair(a, ac, id, pair, images);
+                });
+            });
+        });
+    }
+
+    static int sample(int width, int height) {
+        int edge = Math.max(width, height);
+        if (width <= 0 || height <= 0 || edge > 32768 || (long) width * height > 100_000_000L) return 0;
+        int step = 1;
+        while (edge > 768 * step) step *= 2;
+        return step;
+    }
+
+    static Bitmap preview(Item item) throws IOException {
+        int step = sample(item.width, item.height);
+        if (step == 0 || suffix(item.mime) == null || !item.unchanged()) return null;
+        try (FileInputStream input = new FileInputStream(item.file)) {
+            BitmapFactory.Options info = new BitmapFactory.Options();
+            info.inJustDecodeBounds = true;
+            BitmapFactory.decodeStream(input, null, info);
+            if (item.width != info.outWidth || item.height != info.outHeight || !item.mime.equals(info.outMimeType)) return null;
+            input.getChannel().position(0);
+            info.inJustDecodeBounds = false;
+            info.inSampleSize = step;
+            info.inScaled = false;
+            Bitmap result = BitmapFactory.decodeStream(input, null, info);
+            return item.unchanged() ? result : null;
+        }
+    }
+
+    private static void showPair(Activity a, String ac, String id, List<Item> pair, Bitmap[] images) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        int height = Math.max(1, a.getResources().getDisplayMetrics().heightPixels / 3);
+        for (int i = 0; i < 2; i++) {
+            LinearLayout column = new LinearLayout(a);
+            column.setOrientation(LinearLayout.VERTICAL);
+            ImageView image = new ImageView(a);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            image.setImageBitmap(images[i]);
+            column.addView(image, new LinearLayout.LayoutParams(-1, height));
+            Item item = pair.get(i);
+            TextView text = new TextView(a);
+            text.setGravity(android.view.Gravity.CENTER);
+            text.setText((i == 0 ? "A" : "B") + " · " + item.mime.substring(6).toUpperCase(Locale.ROOT)
+                + "\n" + item.width + " × " + item.height + "\n" + android.text.format.Formatter.formatFileSize(a, item.size));
+            column.addView(text);
+            row.addView(column, new LinearLayout.LayoutParams(0, -2, 1f));
+        }
+        AlertDialog dialog = new AlertDialog.Builder(a).setTitle(label(a, "Local previews", "Ảnh xem trước trên máy"))
+            .setView(row).setPositiveButton(android.R.string.ok, null).create();
+        if (dialog.getWindow() == null) return;
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        Runnable check = new Runnable() {
+            public void run() {
+                if (!dialog.isShowing()) return;
+                if (!ArchiveTools.visible(a, ac, id, ACTION) || !row.hasWindowFocus()) dialog.dismiss();
+                else row.postDelayed(this, 500);
+            }
+        };
+        dialog.setOnDismissListener(d -> row.removeCallbacks(check));
+        dialog.show();
+        row.postDelayed(check, 500);
     }
     private static void confirm(Activity a, String ac, String id, List<Item> batch) {
         String path = folder(ac, id);

@@ -73,6 +73,21 @@ public class ResearchLabTest {
         assertEquals(50, Studio.setting("contacttab@max_speed_dial", 7, true));
         assertEquals(80, Studio.setting("contacttab@max_speed_dial", 80, true));
     }
+    @Test public void localPhotoComparisonBoundsDecodeWork() {
+        assertEquals(0, PhotoBatch.sample(0, 1));
+        assertEquals(0, PhotoBatch.sample(Integer.MAX_VALUE, 2));
+        assertEquals(0, PhotoBatch.sample(12000, 12000));
+        assertEquals(1, PhotoBatch.sample(768, 768));
+        assertEquals(2, PhotoBatch.sample(769, 1));
+        assertEquals(8, PhotoBatch.sample(3024, 4032));
+        for (int edge = 1; edge <= 32768; edge++) {
+            int step = PhotoBatch.sample(edge, 1);
+            assertEquals(step, PhotoBatch.sample(1, edge));
+            assertEquals(1, Integer.bitCount(step));
+            assertTrue(edge <= step * 768);
+            assertTrue(step == 1 || edge > step * 384);
+        }
+    }
     @Test public void photoExportLimitsAndConversationIsolation() {
         assertFalse(LabRequirements.supports("lab901d_photos", Collections.emptySet()));
         assertTrue(LabRequirements.supports("lab901d_photos", Collections.singleton("offline-chat-exporter")));
