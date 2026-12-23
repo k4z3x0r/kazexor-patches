@@ -1,3 +1,9 @@
+## [1.163.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.16...v1.163.0-dev.17) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** compare and save a chosen JPEG or WebP encode without modifying the source ([236ad23](https://github.com/k4z3x0r/kazexor-patches/commit/236ad23edb74c961869d4c0d4cc5eeb5e9de516c))
+
 ## [1.163.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.15...v1.163.0-dev.16) (2026-12-23)
 
 ### 🐛 Bug Fixes
