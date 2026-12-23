@@ -24,6 +24,18 @@ public final class AuroraTrDictionary {
     static {
         HashMap<String, String> m = new HashMap<>(256);
 
+        m.put("Camera zoom stops", "Kamera yakınlaştırma kademeleri");
+        m.put("Cycle through available zoom ratios when tapping the zoom button.",
+                "Yakınlaştırma düğmesine dokunarak kullanılabilir oranlar arasında geçiş yapın.");
+        m.put("Zoom to", "Şu orana yakınlaştır");
+        m.put("Widget Image Styling", "Widget görseli biçimi");
+        m.put("Round the widget photo corners and reduce brightness at night on the next update.",
+                "Bir sonraki güncellemede widget fotoğrafının köşelerini yuvarlayın ve gece parlaklığını azaltın.");
+        m.put("Applies on the next widget update", "Bir sonraki widget güncellemesinde uygulanır");
+        m.put("Corner radius (0–25% of the short side)", "Köşe yarıçapı (kısa kenarın %0–25’i)");
+        m.put("Dimming from 22:00 to 07:00 (0–75%)", "22.00–07.00 arasında karartma (%0–75)");
+        m.put("Enter a value in range", "Aralık içinde bir değer girin");
+
         // --- Core Hub Controls, Actions & Navigation ---
         m.put("Close", "Kapat");
         m.put("Cancel", "İptal");

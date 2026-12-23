@@ -26,8 +26,10 @@
 
 The Photos launcher alias implementation also credits [Nezumi](https://github.com/Nezumi-2711/morphe-patches). See [implementation evidence](PROVENANCE_AUDIT.md).
 
-### Locket Widget (2.6.2 and 2.6.0, 47 patches, VERIFIED_UPSTREAM_DERIVED)
+### Locket Widget (2.6.2 and 2.6.0, 49 source patches, VERIFIED_UPSTREAM_DERIVED)
 - Earlier releases contain work from toidicakhia and RyuuseiAkira. See [historical credits and scope](LOCKET_PROVENANCE.md). The [current feature lookup](../engineering/2026-12-20-locket-current-lineage.md) retains code from RyuuseiAkira under GPLv3.
+
+- **KazeXor changes for 688:** Camera zoom stops and widget image styling use the stock camera and widget paths. The update also extends the local media Studio and revises PIN, JPEG and notification handling. See the [688 engineering checkpoint](../engineering/locket-688-dev-integration.md).
 
 ### Netflix (Android 15 clone launch failure reported, `com.netflix.mediaclient` · `9.96.1 build 16 74920` · 50 patches · `VERIFIED_UPSTREAM_DERIVED`)
 - **Provenance Summary:** 10 playback/tamper/category patch & extension files derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0); native/kxguard/ (libkxguard.so), kazexor_genre_catalog.json, and player studios are original KazeXor implementations.

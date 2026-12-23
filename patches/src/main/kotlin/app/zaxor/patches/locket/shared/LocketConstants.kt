@@ -50,6 +50,7 @@ internal object LocketFeatureId {
     const val SILENT_SHUTTER = "lk_kx_silent_shutter"
     const val REAR_UNMIRROR = "lk_kx_rear_unmirror"
     const val ZOOM_BAR = "lk_kx_zoom_bar"
+    const val ZOOM_TAP_STOPS = "lk_kx_zoom_tap_stops"
     const val EXPOSURE_FOCUS = "lk_kx_exposure_focus"
     const val GRID_HORIZON = "lk_kx_grid_horizon"
     const val SELFIE_FLASH = "lk_kx_selfie_flash"
@@ -96,6 +97,7 @@ internal object LocketFeatureId {
 
     // 07 · Widget & Packaging (4)
     const val WIDGET_BATTERY = "lk_kx_widget_battery"
+    const val WIDGET_IMAGE_STYLE = "lk_kx_widget_image_style"
     const val WIDGET_PRIVACY = "lk_kx_widget_privacy"
     const val QUICK_TILE = "lk_kx_quick_tile"
     const val PLAY_SHIELD = "lk_kx_play_shield"

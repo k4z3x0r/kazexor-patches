@@ -12,7 +12,7 @@ import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
-import app.zaxor.patches.locket.shared.installJpegCompressionAndExifHook
+import app.zaxor.patches.locket.shared.jpegEncodingPolicy
 import app.zaxor.patches.locket.shared.installNotificationPrivacyHook
 import app.zaxor.patches.locket.shared.installOkHttpPinningBypassHook
 import app.zaxor.patches.locket.shared.installTelemetryShieldHooks
@@ -77,6 +77,11 @@ val locketBiometricPinLockPatch = bytecodePatch(
     }
 }
 
+private val notificationDelivery = bytecodePatch {
+    dependsOn(locketAuroraHubPatch)
+    execute { installNotificationPrivacyHook() }
+}
+
 @Suppress("unused")
 val locketRecentsPushPrivacyPatch = bytecodePatch(
     name = "Locket Screen and Notification Privacy",
@@ -85,10 +90,9 @@ val locketRecentsPushPrivacyPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(notificationDelivery)
     execute {
         markLocketFeatureApplied(LocketFeatureId.RECENTS_PUSH)
-        installNotificationPrivacyHook()
     }
 }
 
@@ -100,10 +104,9 @@ val locketExifGpsScrubberPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(jpegEncodingPolicy)
     execute {
         markLocketFeatureApplied(LocketFeatureId.EXIF_SCRUBBER)
-        installJpegCompressionAndExifHook()
     }
 }
 
@@ -115,9 +118,8 @@ val locketFriendMuteQuietDndPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(notificationDelivery)
     execute {
         markLocketFeatureApplied(LocketFeatureId.FRIEND_DND)
-        installNotificationPrivacyHook()
     }
 }

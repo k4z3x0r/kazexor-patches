@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.39** (`dev`) · **213 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.39** (`dev`) · **215 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -76,6 +76,7 @@
 | **Locket Aurora Control Hub** | Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF). |
 | **Locket Black System Bars** | Request black status and navigation bars where Android allows it. |
 | **Locket Camera Grid and Level** | Show a rule-of-thirds grid and a tilt indicator. |
+| **Locket Camera Zoom Stops** | Cycle through configured zoom ratios within the camera's available range. |
 | **Locket Caption Templates** | Choose a preset caption to copy to the clipboard. |
 | **Locket Copy Current Time** | Add the current time with seconds to the caption menu. |
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
@@ -117,6 +118,7 @@
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Key Countdown** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
+| **Locket Widget Image Styling** | Round widget photo corners or dim photos at night on their next update. |
 | **Locket Widget Refresh &amp; Battery Guard** | Limit repeated updates separately for each home widget while battery saver is active. |
 
 ---

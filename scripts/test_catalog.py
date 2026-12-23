@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
-        expected = {'com.locket.Locket': 47, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 49, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 79, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
@@ -54,6 +54,11 @@ class CatalogTests(unittest.TestCase):
             if key == "com.zing.zalo":
                 self.assertEqual([(t["version"], t["minSdk"], t["isExperimental"]) for t in package["targets"]],
                                  [("26.12.01", 32, False)])
+            if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops"}:
+                target, = package["targets"]
+                self.assertEqual(target["version"], "2.6.2")
+                self.assertEqual(target["versionCodes"], {"ARM64_V8A": 688})
+                self.assertEqual(target["minSdk"], 32)
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
@@ -107,7 +112,12 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(research & (allowed | restored))
         capcut = {("com.lemon.lvoverseas", name) for name in
                   ("CapCut Creator Accessibility", "CapCut Isolated Workspace")}
-        self.assertEqual(allowed | restored | research | capcut,
+        locket_additions = set()
+        for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops"):
+            addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
+            self.assertEqual(addition["classification"], "ORIGINAL")
+            locket_additions.add((addition["package"], addition["patch"]))
+        self.assertEqual(allowed | restored | research | capcut | locket_additions,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]

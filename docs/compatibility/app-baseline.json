@@ -5,7 +5,7 @@
   "catalogVersion": "1.161.0",
   "summary": {
     "totalApps": 5,
-    "totalPatches": 213,
+    "totalPatches": 215,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 5,
     "deviceVerifiedApps": 0,
@@ -56,16 +56,16 @@
         "versionName": "2.6.2",
         "versionCode": 688,
         "minSdk": 32,
-        "targetSdk": null,
+        "targetSdk": 36,
         "baseApkSha256": "1b7b2868c935472312e6373013adf2e58762a803b83b8cb4d7a33c2793972c47",
         "splitCount": 3,
-        "totalDexCount": null,
+        "totalDexCount": 3,
         "abis": [
           "arm64-v8a"
         ]
       },
       "patchRegistry": {
-        "patchCount": 47,
+        "patchCount": 49,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"

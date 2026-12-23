@@ -3215,6 +3215,35 @@
       "options": []
     },
     {
+      "name": "Locket Camera Zoom Stops",
+      "description": "Cycle through configured zoom ratios within the camera's available range.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": {
+                "ARM64_V8A": 688
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Caption Templates",
       "description": "Choose a preset caption to copy to the clipboard.",
       "default": true,
@@ -4620,6 +4649,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Widget Image Styling",
+      "description": "Round widget photo corners or dim photos at night on their next update.",
+      "default": true,
+      "category": "07 · Widget & Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": {
+                "ARM64_V8A": 688
+              },
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]

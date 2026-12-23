@@ -104,6 +104,15 @@ public enum LocketPatchFeature {
             "Hiện lựa chọn ống kính góc siêu rộng nếu máy hỗ trợ.",
             false
     ),
+    ZOOM_TAP_STOPS(
+            "lk_kx_zoom_tap_stops",
+            Section.CAMERA_CAPTURE,
+            "Camera zoom stops",
+            "Các mức thu phóng camera",
+            "Cycle through available zoom ratios when tapping the zoom button.",
+            "Bấm nút thu phóng để chuyển qua các mức camera hỗ trợ.",
+            false
+    ),
     EXPOSURE_FOCUS(
             "lk_kx_exposure_focus",
             Section.CAMERA_CAPTURE,
@@ -436,6 +445,15 @@ public enum LocketPatchFeature {
             "Giãn cập nhật tiện ích",
             "Limit repeated widget updates in battery saver mode.",
             "Giãn cách cập nhật từng tiện ích khi máy bật tiết kiệm pin.",
+            false
+    ),
+    WIDGET_IMAGE_STYLE(
+            "lk_kx_widget_image_style",
+            Section.WIDGET_PACKAGING,
+            "Widget Image Styling",
+            "Kiểu ảnh tiện ích",
+            "Round the widget photo corners and reduce brightness at night on the next update.",
+            "Bo góc và giảm sáng ảnh tiện ích vào ban đêm ở lần cập nhật tiếp theo.",
             false
     ),
     WIDGET_PRIVACY(
