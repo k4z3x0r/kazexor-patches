@@ -33,14 +33,9 @@ on:
       - 'THIRD_PARTY_NOTICES.md'
       - 'AGENTS.md'
   workflow_dispatch:
-    inputs:
-      zalo_preview:
-        description: Build the separate Zalo 26.12.01 research MPP on dev
-        type: boolean
-        default: false
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ (inputs.zalo_preview || contains(github.event.head_commit.message, '[zalo-901-preview]')) && 'zalo-preview' || 'standard' }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -155,6 +150,7 @@ jobs:
           python3 scripts/test_check_locket_credits.py
           python3 scripts/check_locket_credits.py
           python3 scripts/test_catalog.py
+          python3 engineering/zalo-901-preview/verify.py
           python3 scripts/provenance_attribution_gate.py --root . --strict
 
       - name: Run Artifact-Dependent Performance Gate
@@ -219,38 +215,3 @@ jobs:
               with open(summary_path, "a", encoding="utf-8") as sf:
                   sf.write("\n".join(summary) + "\n")
           PY
-
-  zalo-901-preview:
-    if: >-
-      github.ref == 'refs/heads/dev' &&
-      ((github.event_name == 'push' && contains(github.event.head_commit.message, '[zalo-901-preview]')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.zalo_preview))
-    needs: [fast-gates, verify]
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
-        with:
-          cache-read-only: true
-      - name: Build and verify the separate Zalo 26.12.01 preview
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cp engineering/zalo-901-preview/Zalo901Preview.kt patches/src/main/kotlin/app/zaxor/patches/zalo/
-          ./gradlew :patches:generatePatchesList :patches:checkAndroidApi --no-daemon --console=plain
-          ./gradlew :patches:buildAndroid --no-daemon --console=plain
-          python3 engineering/zalo-901-preview/verify.py
-      - uses: actions/upload-artifact@v7
-        with:
-          name: zalo-26.12.01-preview-${{ github.run_id }}
-          path: build/zalo-901-preview/
-          if-no-files-found: error
-          retention-days: 7

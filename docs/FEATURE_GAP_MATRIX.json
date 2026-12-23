@@ -5,7 +5,7 @@
   "repositories_probed": 400,
   "active_external_providers": 21,
   "portfolio_apps_count": 4,
-  "total_live_kazexor_patches": 197,
+  "total_live_kazexor_patches": 211,
   "total_unique_external_candidates": 269,
   "global_status_counts": {
     "EXCLUDED": 105,
@@ -2234,7 +2234,7 @@
       "target_version": "26.12.01",
       "target_version_code": 261201901,
       "apk_sha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
-      "our_patch_count": 65,
+      "our_patch_count": 79,
       "external_providers_count": 6,
       "external_providers": [
         {

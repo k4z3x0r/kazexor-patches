@@ -163,7 +163,9 @@ class ZaloExtensionSyncTest {
             "changePhotosPickerPackagePatch",
             "clonePackagePatch",
             "fixVideoCallVolumePatch",
-        ) + if (File(patchesRoot, "Zalo901Preview.kt").isFile) setOf("labAudio", "labMaps") else emptySet()
+            "labAudio",
+            "labMaps",
+        )
         val patchDeclRe = Regex("""val\s+(\w+)\s*=\s*patch\s*\(([\s\S]*?)\)\s*\{""")
         val nameRe = Regex("""name\s*=\s*"([^"]+)"""")
         val defaultRe = Regex("""default\s*=\s*(true|false)""")
@@ -182,12 +184,10 @@ class ZaloExtensionSyncTest {
                 }
             }
         }
-        val preview = File(patchesRoot, "Zalo901Preview.kt")
-        val expected = if (preview.isFile) {
-            val declarations = patchDeclRe.findAll(preview.readText()).map { it.groupValues[1] }.toList()
-            assertTrue(declarations == listOf("bubbleCallPreview", "chatRimPreview", "labAlerts", "labInbox", "labDrafts", "labArchive", "labOA", "labNetwork", "labComposer", "labColors", "labAudio", "labProfile", "labOcr", "labMaps"), "Unexpected Zalo preview declarations")
-            79
-        } else 65
+        val research = File(patchesRoot, "ZaloResearchLab.kt")
+        val declarations = patchDeclRe.findAll(research.readText()).map { it.groupValues[1] }.toList()
+        assertTrue(declarations == listOf("floatingCallWindowPatch", "glassRimPatch", "labAlerts", "labInbox", "labDrafts", "labArchive", "labOA", "labNetwork", "labComposer", "labColors", "labAudio", "labProfile", "labOcr", "labMaps"), "Unexpected Zalo research declarations")
+        val expected = 79
         assertTrue(totalNamed == expected, "Expected $expected Zalo patches, found $totalNamed")
         assertTrue(
             foundOff == allowedOptInVars,

@@ -1,5 +1,7 @@
 # Restored catalog
 
+The standard catalog has 211 entries, including 79 for Zalo 26.12.01. The [14 Lab selections](../engineering/zalo-901-preview/README.md) reuse existing project modules. The [registry](provenance-registry.json) records their implementation sites and shared dependencies.
+
 The [restoration record](../engineering/2026-12-23-restored-catalog.md) covers 197 listings across four apps. See the [current registry](provenance-registry.json) for source and permission details. The decision ledger and device results below describe the earlier review only.
 
 ## Historical review of the 85-entry candidate (2026-12-22)
