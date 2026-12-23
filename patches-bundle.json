@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T12:16:16",
-  "description": "## [1.163.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.16...v1.163.0-dev.17) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** compare and save a chosen JPEG or WebP encode without modifying the source ([236ad23](https://github.com/k4z3x0r/kazexor-patches/commit/236ad23edb74c961869d4c0d4cc5eeb5e9de516c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.17/patches-1.163.0-dev.17.mpp",
+  "created_at": "2026-12-23T12:31:23",
+  "description": "## [1.163.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.17...v1.163.0-dev.18) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** bind activity tracking to the current application instance ([d881bbf](https://github.com/k4z3x0r/kazexor-patches/commit/d881bbfe7ea25570aa33e88e6e0b427f42813695))\n* **zalo:** reject background dialog owners and summarize startup and recent app exits ([50aee66](https://github.com/k4z3x0r/kazexor-patches/commit/50aee66c7b1887baeab37f42b236a2cd828a7f8f))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.18/patches-1.163.0-dev.18.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.17"
+  "version": "1.163.0-dev.18"
 }
