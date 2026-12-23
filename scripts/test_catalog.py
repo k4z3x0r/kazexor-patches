@@ -58,7 +58,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(counts, expected)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
-                          for a in baseline["apps"]}, expected)
+                          for a in baseline["apps"]}, {**expected, "com.lemon.lvoverseas": 0})
+        capcut = next(a for a in baseline["apps"] if a["slug"] == "capcut")
+        self.assertEqual(capcut["activeBaseline"]["versionCode"], 20800100)
+        self.assertFalse(capcut["verification"]["deviceTested"])
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchCount"] for a in registry["applications"]}, expected)
 
