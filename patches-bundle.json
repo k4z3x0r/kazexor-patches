@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T09:48:23",
-  "description": "## [1.163.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.4...v1.163.0-dev.5) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **catalog:** distinguish the verified restoration from historical holds ([6e4e422](https://github.com/k4z3x0r/kazexor-patches/commit/6e4e4229b5f44d0ed6334268d1bc61eb7e775482))\n* **zalo:** resolve inbox rows once, attach standalone tag pills and guard paused bookmarks ([166e91c](https://github.com/k4z3x0r/kazexor-patches/commit/166e91c855218e7a42a2ab4bf2de4efd57de1923))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.5/patches-1.163.0-dev.5.mpp",
+  "created_at": "2026-12-23T09:57:37",
+  "description": "## [1.163.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.5...v1.163.0-dev.6) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** export selected chat photos and control JPEG capture time retention ([4f50dd2](https://github.com/k4z3x0r/kazexor-patches/commit/4f50dd231e2554970faa0c2bfd45d98095a46310))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.6/patches-1.163.0-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.5"
+  "version": "1.163.0-dev.6"
 }
