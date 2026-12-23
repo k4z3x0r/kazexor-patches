@@ -1,3 +1,9 @@
+## [1.163.0-dev.34](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.33...v1.163.0-dev.34) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** request microphone mute once for listed direct calls after connection ([f3c8a7e](https://github.com/k4z3x0r/kazexor-patches/commit/f3c8a7ef97376554442be1fb601444fdfb9f59f0))
+
 ## [1.163.0-dev.33](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.32...v1.163.0-dev.33) (2026-12-23)
 
 ### ✨ New Features

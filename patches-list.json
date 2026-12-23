@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.33",
+  "version": "1.163.0-dev.34",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -5451,7 +5451,7 @@
     },
     {
       "name": "Per-Contact Call Auto-Record & Auto-Mute",
-      "description": "Filter one-to-one automatic recording by contact and confirm consent on each call. Automatic microphone muting is unavailable.",
+      "description": "Confirm recording by contact. Optionally request mute after connection for listed foreground voice or video calls. Initial audio may be heard.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [
