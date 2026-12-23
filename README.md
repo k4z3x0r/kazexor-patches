@@ -9,7 +9,7 @@
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
 
-[Tiếng Việt](#tieng-viet) · [English](#english) · [Danh mục / Catalog](PATCHES.md) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
+[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
 
 </div>
 
