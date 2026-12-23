@@ -1,3 +1,14 @@
+## [1.163.0-dev.39](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.38...v1.163.0-dev.39) (2026-12-23)
+
+### ✨ New Features
+
+* **capcut:** add creator accessibility and isolated workspace for 20.8.0 ([e7e82b7](https://github.com/k4z3x0r/kazexor-patches/commit/e7e82b7d27eeaf542168680a3c2f7417d387d777))
+
+### 🐛 Bug Fixes
+
+* **capcut:** align catalog, provenance and audit with both 20.8.0 patches ([7dfd57b](https://github.com/k4z3x0r/kazexor-patches/commit/7dfd57b4b216a7fe12105e7cf70fd245f56030db))
+* **capcut:** register Google Play version source for compatibility reports ([7ef61c4](https://github.com/k4z3x0r/kazexor-patches/commit/7ef61c4de5ef028fd86da146ecdf030988412b9b))
+
 ## [1.163.0-dev.38](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.37...v1.163.0-dev.38) (2026-12-23)
 
 ### ✨ New Features
