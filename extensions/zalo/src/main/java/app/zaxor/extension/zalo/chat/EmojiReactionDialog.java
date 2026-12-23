@@ -206,6 +206,15 @@ public final class EmojiReactionDialog {
     }
 
     public static void show(Context context, boolean darkMode, boolean vietnamese, Callback callback) {
+        show(context, darkMode, vietnamese, callback, null);
+    }
+
+    static void showAnchored(View owner, boolean darkMode, boolean vietnamese, Callback callback) {
+        if (owner == null || !owner.isAttachedToWindow() || owner.getWindowToken() == null) return;
+        show(owner.getContext(), darkMode, vietnamese, callback, owner);
+    }
+
+    private static void show(Context context, boolean darkMode, boolean vietnamese, Callback callback, View owner) {
         if (context == null || callback == null) return;
         Activity hostActivity = resolveHostActivity(context);
         Context uiContext = hostActivity != null ? hostActivity : context;
@@ -313,7 +322,12 @@ public final class EmojiReactionDialog {
             applyLightBackdrop(preWin);
             // Chat heads draw from Zalo's service: with no Activity behind them an ordinary
             // dialog has no window token and Android refuses it (issue #252).
-            if (hostActivity == null && Build.VERSION.SDK_INT >= 26 && Settings.canDrawOverlays(uiContext)) {
+            if (hostActivity == null && owner != null && owner.getApplicationWindowToken() != null) {
+                WindowManager.LayoutParams attrs = preWin.getAttributes();
+                attrs.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
+                attrs.token = owner.getApplicationWindowToken();
+                preWin.setAttributes(attrs);
+            } else if (hostActivity == null && Build.VERSION.SDK_INT >= 26 && Settings.canDrawOverlays(uiContext)) {
                 preWin.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
             }
         }
@@ -384,6 +398,18 @@ public final class EmojiReactionDialog {
 
         renderGrid.run();
         dialog.show();
+        if (owner != null) {
+            View.OnAttachStateChangeListener guard = new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View view) { }
+                @Override public void onViewDetachedFromWindow(View view) {
+                    view.removeOnAttachStateChangeListener(this);
+                    dialog.dismiss();
+                }
+            };
+            owner.addOnAttachStateChangeListener(guard);
+            dialog.setOnDismissListener(d -> owner.removeOnAttachStateChangeListener(guard));
+            if (!owner.isAttachedToWindow()) { dialog.dismiss(); return; }
+        }
         Window win = dialog.getWindow();
         if (win != null) {
             win.setBackgroundDrawableResource(android.R.color.transparent);
