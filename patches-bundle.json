@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T07:32:34",
-  "description": "## [1.162.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.161.0...v1.162.0) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** restore 26.12.01 Lab integrations and research catalog [zalo-901-preview] ([cb1a588](https://github.com/k4z3x0r/kazexor-patches/commit/cb1a5884f9f6508e2ba39c112cd47020f8057914))\n\n### 🐛 Bug Fixes\n\n* restore four-app catalog, credit Locket sources and target Zalo 26.12.01 ([ec51f34](https://github.com/k4z3x0r/kazexor-patches/commit/ec51f34f7518e318a46a3140f6af83056e126e36))\n* **zalo:** verify 65 restored patches and 14 research selections [zalo-901-preview] ([d4f51db](https://github.com/k4z3x0r/kazexor-patches/commit/d4f51db25d61e069cde883b8c20a69f126a39070))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.162.0/patches-1.162.0.mpp",
+  "created_at": "2026-12-23T07:46:37",
+  "description": "## [1.163.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.162.0...v1.163.0-dev.1) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** include all 14 Lab selections in the standard 26.12.01 bundle ([71cc45c](https://github.com/k4z3x0r/kazexor-patches/commit/71cc45cd51ac8f8ef5296ee625c23f16c6217c83))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.1/patches-1.163.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.162.0"
+  "version": "1.163.0-dev.1"
 }
