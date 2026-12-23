@@ -42,6 +42,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         {"dupes","Find duplicate photos and videos","Tìm ảnh và video trùng lặp"},
         {"pdf","Export recent messages to PDF","Xuất tin nhắn gần đây ra PDF"},
         {"translate","Translate drafts and messages","Dịch bản nháp và tin nhắn"},
+        {"chatphoto","Camera and pasted photos by chat","Ảnh chụp và ảnh dán theo hội thoại"},
         {"tint","Per-chat bubble colors","Màu bong bóng theo hội thoại"},
         {"adaptive","Reduce preloading on battery saver or thermal stress","Giảm tải trước khi tiết kiệm pin hoặc máy nóng"},
         {"eco","Reduce autoplay and feed preloading","Tiết kiệm pin và dữ liệu khi xem bảng tin"},
@@ -58,7 +59,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     static final String[] VI={"Dịch bản nháp","Chèn ngày giờ","Gạch đầu dòng","Viết hoa","Viết thường","Đếm ký tự"};
     static final Studio MENU=new Studio();
     static final int ITEM=0x5a4c4432;
-    static final String[] ACTIONS={"calendar","size","photos","dupes","ocr","pdf","tint","quiet","translate","profile"};
+    static final String[] ACTIONS={"calendar","size","photos","dupes","ocr","pdf","tint","quiet","translate","profile","chatphoto"};
     static boolean enabled(Context c,String id){return id.equals("profile")?LocalPolicy.onHere(c,id):on(c,PREFIX+id);}
     static String title(Context c,String id){if(id.equals("profile"))return Transparency.name(c,LocalPolicy.P+id);for(String[] o:OPTIONS)if(o[0].equals(id))return label(c,o[1],o[2]);return id;}
     static void button(LinearLayout box,Context c,boolean dark,String name,Runnable action){
@@ -157,6 +158,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         for(String action:ACTIONS)if(enabled(c,action)){actions.add(action);names.add(title(a,action));}
         new AlertDialog.Builder(a).setTitle(label(a,"Chat tools","Công cụ chat")).setItems(names.toArray(new String[0]),(d,i)->{
             String action=actions.get(i);if(!accessible(a,ac,id)||!enabled(a,action))return;
+            if (action.equals("chatphoto")) { ChatPhotoPolicy.choose(a, ac, id); return; }
             Transparency.hit(action);if(action.equals("profile"))LocalPolicy.configure(a,ac,id);else if(action.equals("quiet")||action.equals("tint"))choose(a,ac,id,action);else ArchiveTools.open(a,ac,id,action);
         }).show();return true;
     }

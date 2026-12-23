@@ -21,6 +21,30 @@ public class ResearchLabTest {
         assertFalse(LabRequirements.supports("lab901_unknown", ids));
         assertFalse(LabRequirements.supports("lab901_watch_audio", Collections.singleton("call-recording")));
     }
+    @Test public void chatPhotoPolicyRequiresBothBindingsAndRejectsUnrelatedSources() {
+        HashSet<String> ids = new HashSet<>();
+        String key = "lab901d_chatphoto";
+        assertFalse(LabRequirements.supports(key, ids));
+        ids.add("send-photos-in-original-quality");
+        assertFalse(LabRequirements.supports(key, ids));
+        ids.add("local-message-reminders");
+        assertTrue(LabRequirements.supports(key, ids));
+        ids.remove("send-photos-in-original-quality");
+        assertFalse(LabRequirements.supports(key, ids));
+        assertEquals(0, ChatPhotoPolicy.camera("chat", "ms_msg_photo_full"));
+        assertEquals(0, ChatPhotoPolicy.camera("chat", null));
+        assertEquals(0, ChatPhotoPolicy.paste(null, 50));
+        assertEquals(0, ChatPhotoPolicy.paste(new Object(), 49));
+        assertEquals(0, ChatPhotoPolicy.mode(-1));
+        assertEquals(0, ChatPhotoPolicy.mode(3));
+        assertEquals(1, ChatPhotoPolicy.mode(1));
+        assertEquals(2, ChatPhotoPolicy.mode(2));
+        String first = Studio.key("chatphoto", "one", "a");
+        assertNotNull(first);
+        assertNotEquals(first, Studio.key("chatphoto", "two", "a"));
+        assertNotEquals(first, Studio.key("chatphoto", "one", "b"));
+        assertNull(Studio.key("chatphoto", "0", "a"));
+    }
     @Test public void midnightAndMeteredFallback() {
         assertTrue(LocalPolicy.hours(22, 22, 7));
         assertTrue(LocalPolicy.hours(6, 22, 7));
