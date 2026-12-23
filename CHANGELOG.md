@@ -1,3 +1,14 @@
+## [1.162.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.161.0...v1.162.0-dev.1) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** restore 26.12.01 Lab integrations and research catalog [zalo-901-preview] ([cb1a588](https://github.com/k4z3x0r/kazexor-patches/commit/cb1a5884f9f6508e2ba39c112cd47020f8057914))
+
+### 🐛 Bug Fixes
+
+* restore four-app catalog, credit Locket sources and target Zalo 26.12.01 ([ec51f34](https://github.com/k4z3x0r/kazexor-patches/commit/ec51f34f7518e318a46a3140f6af83056e126e36))
+* **zalo:** verify 65 restored patches and 14 research selections [zalo-901-preview] ([d4f51db](https://github.com/k4z3x0r/kazexor-patches/commit/d4f51db25d61e069cde883b8c20a69f126a39070))
+
 ## [1.161.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0...v1.161.0) (2026-12-23)
 
 ### ✨ New Features
