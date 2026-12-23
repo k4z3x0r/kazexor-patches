@@ -1,3 +1,18 @@
+## [1.161.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0...v1.161.0) (2026-12-23)
+
+### ✨ New Features
+
+* **photos:** localize PhotosI18n labels in zh-CN ([6edadab](https://github.com/k4z3x0r/kazexor-patches/commit/6edadab9c14238bfd0ffb1d4db134cab9dd54050))
+
+### 🐛 Bug Fixes
+
+* credit and quarantine two launcher edits and verify the 85-patch catalog ([25c1d9b](https://github.com/k4z3x0r/kazexor-patches/commit/25c1d9b861767b5df2b23eefda3dd6c49ed55439))
+* narrow the Morphe catalog and quarantine unverified patches ([214b85f](https://github.com/k4z3x0r/kazexor-patches/commit/214b85f9e482b3dabde08234aa21ef4fcf1ee667))
+* **photos:** align remaining zh-CN product terms ([9f7114c](https://github.com/k4z3x0r/kazexor-patches/commit/9f7114c68aabedef83f3677534926b9ad4cf878d))
+* **photos:** resolve zh-CN translation review findings ([d715635](https://github.com/k4z3x0r/kazexor-patches/commit/d7156359af9a167b8057dd3219d2bbd0ee67fd79))
+* verify patch provenance and device launches, correct Photos 8.4 minimum SDK ([31a2ef1](https://github.com/k4z3x0r/kazexor-patches/commit/31a2ef14f841f9407ace7de56dd3d51d8590fc28))
+* **zalo:** bind call prompts to floating chats and refine call filtering and glass [zalo-901-preview] ([573c8b4](https://github.com/k4z3x0r/kazexor-patches/commit/573c8b4c48cb6cce87ef7c702b7d30f977deabe2))
+
 ## [1.161.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.4...v1.161.0-dev.1) (2026-12-23)
 
 ### ✨ New Features
