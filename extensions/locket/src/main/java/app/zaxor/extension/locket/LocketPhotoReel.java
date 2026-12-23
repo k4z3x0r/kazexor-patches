@@ -242,13 +242,20 @@ final class LocketPhotoReel {
         if (rowWidth > rowStride || (long) start + (height - 1L) * rowStride + rowWidth > target.limit()) {
             throw new IOException("Encoder image plane is too small");
         }
-        for (int row = 0; row < height; row++) {
-            checkInterrupted();
-            int at = start + row * rowStride;
-            if (pixelStride == 1) target.position(at).put(pixels, row * width, width);
-            else for (int col = 0; col < width; col++) target.put(at + col * pixelStride, pixels[row * width + col]);
+        try {
+            for (int row = 0; row < height; row++) {
+                checkInterrupted();
+                int at = start + row * rowStride;
+                if (pixelStride == 1) {
+                    target.position(at);
+                    target.put(pixels, row * width, width);
+                } else {
+                    for (int col = 0; col < width; col++) target.put(at + col * pixelStride, pixels[row * width + col]);
+                }
+            }
+        } finally {
+            target.position(start);
         }
-        target.position(start);
     }
 
     private static void checkInterrupted() throws InterruptedIOException {

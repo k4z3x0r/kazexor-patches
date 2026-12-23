@@ -50,4 +50,16 @@ public class LocketPhotoReelTest {
         assertThrows(IOException.class,
                 () -> LocketPhotoReel.writePlane(new byte[]{1, 2, 3, 4}, 2, 2, ByteBuffer.allocate(5), 4, 2));
     }
+
+    @Test public void contiguousPixelsKeepRowPaddingAndBufferPosition() throws Exception {
+        ByteBuffer target = ByteBuffer.allocateDirect(12);
+        target.position(2);
+        LocketPhotoReel.writePlane(new byte[]{10, 20, 30, 40}, 2, 2, target, 5, 1);
+        assertEquals(2, target.position());
+        assertEquals(10, target.get(2));
+        assertEquals(20, target.get(3));
+        assertEquals(0, target.get(4));
+        assertEquals(30, target.get(7));
+        assertEquals(40, target.get(8));
+    }
 }
