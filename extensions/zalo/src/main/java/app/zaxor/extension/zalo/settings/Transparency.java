@@ -32,6 +32,8 @@ public final class Transparency {
         {"bytes","Check file size before sending","Kiểm tra dung lượng trước khi gửi tệp","Shows unknown when local file details are unavailable","Báo chưa xác định nếu thiếu thông tin tệp cục bộ"},
         {"network","Photo quality by network","Chất lượng ảnh theo mạng","Original on unmetered Wi-Fi, app default on mobile or metered Wi-Fi","Ảnh gốc trên Wi-Fi không tính phí, mặc định Zalo khi dùng dữ liệu di động hoặc Wi-Fi tính phí"},
         {"contrast","Bubble contrast","Độ tương phản bong bóng","Lighten in light mode, darken in dark mode","Tăng sáng ở giao diện sáng, giảm sáng ở giao diện tối"},
+        {"paste_hint","Hide clipboard link suggestions","Ẩn gợi ý liên kết từ bộ nhớ tạm","Disables supported automatic prompts, including group posts. Manual paste stays available.","Tắt lời nhắc tự động ở nơi có hỗ trợ, gồm bài đăng nhóm. Vẫn có thể dán thủ công."},
+        {"strip","Hide chat photo thumbnails","Ẩn dải ảnh thu nhỏ trong chat","Reopen the photo viewer after changing this option. Swipe to browse.","Mở lại trình xem ảnh sau khi đổi. Vuốt để chuyển ảnh."},
         {"video","Viewer playback speed","Tốc độ xem video","Supported Zalo viewer only. Starts at 1.25×. Excludes stories, editor and live streams.","Chỉ áp dụng cho trình xem Zalo được hỗ trợ. Ban đầu 1,25×. Không áp dụng cho Story, chỉnh sửa và phát trực tiếp."},
         {"vision","Large Lab controls","Chữ lớn và nút dễ chạm trong Lab","Reopen the Lab to apply","Mở lại Lab để áp dụng"}
     };
@@ -152,6 +154,8 @@ public final class Transparency {
         case "tint","contrast"->"Studio.java + LocalPolicy.java · ChatTextColor";
         case "quiet"->"Studio.java · OfficialAccounts";
         case "guard","recipient","bytes","profile"->"LocalPolicy.java + Studio.java · ConfirmSendGuard";
+        case "paste_hint"->"LocalPolicy.java · ZaloRemoteConfig / GroupPostComposeViewV2";
+        case "strip"->"LocalPolicy.java · ZaloRemoteConfig / BaseChatImageViewer";
         case "video"->"ViewerSpeed.java · ZMediaPlayer";
         case "network"->"LocalPolicy.java · ChatOptions / ConnectivityManager";
         case "night"->"LocalPolicy.java · NotificationPrivacyShield";

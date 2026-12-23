@@ -23,6 +23,29 @@ import static app.zaxor.extension.zalo.settings.ConversationTools.label;
 public final class LocalPolicy {
     static final String P="lab901e_";
     static boolean onHere(Context c,String name){return on(c,P+name);}
+    static String hintOption(String key) {
+        return switch (key) {
+            case "ENABLE_CHAT_PHOTO_SLIDER" -> "strip";
+            case "ENABLE_PASTEBOARD_SUGGESTION" -> "paste_hint";
+            default -> null;
+        };
+    }
+
+    static boolean retainHint(boolean original, boolean optedIn, boolean paused) {
+        return original && (!optedIn || paused);
+    }
+
+    public static boolean showNativeHint(String key, boolean original) {
+        String option = hintOption(key);
+        if (!original || option == null || !available(P + option)) return original;
+        Context context = ctx();
+        if (context == null) return original;
+        boolean show = retainHint(original, ZaxorPrefs.bool(context, P + option, false),
+            ZaxorPrefs.isMasterPaused(context));
+        if (!show) Transparency.hit(option);
+        return show;
+    }
+
     static boolean hours(int h,int start,int end){
         if(h<0||h>=24||start<0||start>=24||end<0||end>=24||start==end)return false;
         return start<end?h>=start&&h<end:h>=start||h<end;

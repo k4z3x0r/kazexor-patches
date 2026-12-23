@@ -45,6 +45,29 @@ public class ResearchLabTest {
         assertNotEquals(first, Studio.key("chatphoto", "one", "b"));
         assertNull(Studio.key("chatphoto", "0", "a"));
     }
+    @Test public void thumbnailStripOnlyHidesWhenExplicitlyEnabledAndActive() {
+        assertFalse(LabRequirements.supports("lab901e_strip", Collections.emptySet()));
+        assertTrue(LabRequirements.supports("lab901e_strip", Collections.singleton("hidden-zalo-features")));
+        for (boolean original : new boolean[]{true, false}) {
+            assertEquals(original, LocalPolicy.retainHint(original, false, false));
+            assertEquals(original, LocalPolicy.retainHint(original, true, true));
+            assertFalse(LocalPolicy.retainHint(original, true, false));
+            assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(
+                "ENABLE_CHAT_PHOTO_SLIDER", original));
+            assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(
+                "ENABLE_CHAT_PHOTO_SLIDER_EXTRA", original));
+        }
+    }
+    @Test public void pasteSuggestionsAndViewerUseIndependentExactKeys() {
+        assertEquals("strip", LocalPolicy.hintOption("ENABLE_CHAT_PHOTO_SLIDER"));
+        assertEquals("paste_hint", LocalPolicy.hintOption("ENABLE_PASTEBOARD_SUGGESTION"));
+        assertNull(LocalPolicy.hintOption("ENABLE_PASTEBOARD_SUGGESTION_EXTRA"));
+        assertNull(LocalPolicy.hintOption("ENABLE_PARSE_LINK_PREVIEW_CLIENT"));
+        assertFalse(LabRequirements.supports("lab901e_paste_hint", Collections.emptySet()));
+        assertTrue(LabRequirements.supports("lab901e_paste_hint", Collections.singleton("hidden-zalo-features")));
+        assertTrue(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", true));
+        assertFalse(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", false));
+    }
     @Test public void midnightAndMeteredFallback() {
         assertTrue(LocalPolicy.hours(22, 22, 7));
         assertTrue(LocalPolicy.hours(6, 22, 7));

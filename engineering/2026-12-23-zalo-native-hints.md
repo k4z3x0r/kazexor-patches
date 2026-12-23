@@ -1,0 +1,7 @@
+# Zalo 26.12.01 · chat photo strip and clipboard link prompts
+
+Static evidence from modified sample `00d400e7…` only. The chat photo viewer checks `ENABLE_CHAT_PHOTO_SLIDER` during initialization and list replacement, combines it with a list of more than one image and uses the field for indicator visibility and selection. The group post dialog checks `ENABLE_PASTEBOARD_SUGGESTION` before its clipboard link suggestion branch. Other clipboard suggestion callers are limited to API 30 or earlier. The existing legacy boolean hook covers both paths in this sample. No APK or third-party implementation is copied.
+
+Two separate Lab switches default off. Both require the Lab capability and registration. Suppression can only turn a native true result into false. Missing context, pause, an unsupported option or an exception preserves the Zalo result. No new clipboard access, permissions, content reads, preference writes to Zalo or network calls. The switches participate in the Lab status, change history and settings backup. The link prompt switch does not prevent other clipboard use or disable URL preview processing.
+
+Focused JVM suite PASS (117). On device use a synthetic URL, check manual paste and cancel without posting. Open a single photo then a multi-photo chat, swipe in both directions, rotate and reopen after changing the option. Verify defaults, independent switches, pause and absence without the Lab. Verify the status only reflects an actual changed result. Stock APK validation and device behavior pending. Rollback point dev.32.

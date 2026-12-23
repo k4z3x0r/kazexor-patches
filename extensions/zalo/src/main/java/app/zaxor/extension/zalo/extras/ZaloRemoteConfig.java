@@ -347,6 +347,11 @@ public final class ZaloRemoteConfig {
     public static boolean filterLegacyBool(String key, boolean original) {
         if (key == null || key.isEmpty()) return original;
         try {
+            if ("ENABLE_CHAT_PHOTO_SLIDER".equals(key) || "ENABLE_PASTEBOARD_SUGGESTION".equals(key)) {
+                boolean show = app.zaxor.extension.zalo.settings.LocalPolicy.showNativeHint(key, original);
+                if (original && !show) markHiddenHit();
+                return show;
+            }
             if (!isHiddenLegacyBoolKey(key)
                     && !"ENABLE_SUGGEST_PROMOTION".equals(key)
                     && !"ENABLE_SUBMIT_TRACKING_LOG_STICKER_PANEL".equals(key)
