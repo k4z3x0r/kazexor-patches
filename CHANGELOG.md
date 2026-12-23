@@ -1,3 +1,9 @@
+## [1.163.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.10...v1.163.0-dev.11) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** compose glass, contrast and custom bubble colors in one draw ([b48081c](https://github.com/k4z3x0r/kazexor-patches/commit/b48081c6d239b952e19f6312c6193ed0d2edd384))
+
 ## [1.163.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.9...v1.163.0-dev.10) (2026-12-23)
 
 ### 🐛 Bug Fixes
