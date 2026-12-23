@@ -1,3 +1,13 @@
+## [1.163.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.27...v1.163.0-dev.28) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** limit outgoing transcode bitrate manually, on metered networks or under heat ([1fd2e6c](https://github.com/k4z3x0r/kazexor-patches/commit/1fd2e6ce3fcca67ebfcb33364ebdf71189de7fd1))
+
+### 🐛 Bug Fixes
+
+* **zalo:** attribute outgoing video controls to their diagnostic owner ([beaa71d](https://github.com/k4z3x0r/kazexor-patches/commit/beaa71db1cadd5ec03605de96170f68b30d59d83))
+
 ## [1.163.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.26...v1.163.0-dev.27) (2026-12-23)
 
 ### 🐛 Bug Fixes
