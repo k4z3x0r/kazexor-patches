@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.11",
+  "version": "1.163.0-dev.12",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -7021,7 +7021,7 @@
     },
     {
       "name": "Stealth Hidden Chat Search & Biometric Shield",
-      "description": "Authenticate before opening bookmarks and hide locked contacts from recent search suggestions. Typed results are unchanged.",
+      "description": "Authenticate before opening bookmarks. Hide locked conversations in recent suggestions, contact results and compact message results.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [

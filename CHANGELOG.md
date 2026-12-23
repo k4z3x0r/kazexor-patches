@@ -1,3 +1,9 @@
+## [1.163.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.11...v1.163.0-dev.12) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** filter typed profile and compact message results by conversation owner ([f5074c0](https://github.com/k4z3x0r/kazexor-patches/commit/f5074c0088268f905facdb75c51aee962a319b79))
+
 ## [1.163.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.10...v1.163.0-dev.11) (2026-12-23)
 
 ### 🐛 Bug Fixes
