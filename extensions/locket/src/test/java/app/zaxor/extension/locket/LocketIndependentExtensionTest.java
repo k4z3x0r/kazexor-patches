@@ -32,6 +32,13 @@ public class LocketIndependentExtensionTest {
             LocketSettings.setEnabled(feature, true);
         }
         assertFalse(LocketSettings.hasLiveControl(null));
+        for (LocketPatchFeature restored : new LocketPatchFeature[] {
+                LocketPatchFeature.EMAIL_LOGIN, LocketPatchFeature.UPDATE_BYPASS,
+                LocketPatchFeature.GOLD_SUITE, LocketPatchFeature.RECALL_VAULT, LocketPatchFeature.GHOST_MODE}) {
+            assertTrue(LocketSettings.hasLiveControl(restored));
+            assertFalse(restored.defaultEnabled);
+        }
+        assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.TLS_INTEGRITY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GALLERY_IMPORT));
         assertFalse(LocketSettings.hasLiveControl(LocketPatchFeature.MULTI_WINDOW));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.FLAG_LAB));
@@ -42,11 +49,11 @@ public class LocketIndependentExtensionTest {
         assertFalse(LocketSettings.isActiveById("lk_kx_screenshot_pii"));
         assertFalse(LocketSettings.isActiveById("lk_kx_torch_mic"));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(36, LocketSettings.liveControlCount());
-        assertEquals(36, LocketSettings.activeCount());
+        assertEquals(41, LocketSettings.liveControlCount());
+        assertEquals(41, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertEquals(0, LocketSettings.activeCount());
-        assertEquals(36, LocketSettings.liveControlCount());
+        assertEquals(41, LocketSettings.liveControlCount());
     }
 
     @Test

@@ -37,7 +37,7 @@ public enum LocketPatchFeature {
             "Bỏ qua ép cập nhật",
             "Dismisses mandatory update walls on patched builds so Locket keeps launching smoothly.",
             "Bỏ qua màn hình bắt buộc cập nhật trên bản đã vá để Locket mở mượt mà.",
-            true
+            false
     ),
     EMAIL_LOGIN(
             "lk_kx_email_login",
@@ -46,7 +46,7 @@ public enum LocketPatchFeature {
             "Mở khóa đăng nhập Email",
             "Always exposes direct Email sign-in alongside phone authentication.",
             "Luôn hiển thị tùy chọn đăng nhập trực tiếp bằng Email song song với số điện thoại.",
-            true
+            false
     ),
     FLAG_LAB(
             "lk_kx_flag_lab",
@@ -241,7 +241,7 @@ public enum LocketPatchFeature {
             "Mở khóa Gold cục bộ & ẩn mời nâng cấp",
             "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
             "Bật tiện ích giao diện Gold cục bộ cùng huy hiệu sao và ẩn biểu ngữ mời mua gói.",
-            true
+            false
     ),
     AD_SHIELD(
             "lk_kx_ad_shield",

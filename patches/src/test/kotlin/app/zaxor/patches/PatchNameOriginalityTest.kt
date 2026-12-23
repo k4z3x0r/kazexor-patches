@@ -107,7 +107,7 @@ class PatchNameOriginalityTest {
             assertEquals(listOf("Confirm Calls in Floating Chats", "Sculpted Glass Chat Controls", "Conversation Notification Groups and Quiet Hours", "Highlighted Chat Filter", "Draft Countdown and Text Attachments", "Chat Attachment Audit and PDF Export", "Local OA List and Timed Chat Mute", "Metered Network Photo Rules", "Composer Translation and Checked Copy", "Conversation Tints and Bubble Contrast", "Wristwatch Video Speaker Routing", "Visible Profile Image Export", "Offline Chat Image Text Search", "Personal Maps SDK Credential"), names)
             14
         } else 0
-        assertEquals(mapOf("photos" to 17, "netflix" to 50, "locket" to 42, "zalo" to (26 + extra)), perAppNames.mapValues { it.value.size })
+        assertEquals(mapOf("photos" to 35, "netflix" to 50, "locket" to 47, "zalo" to (65 + extra)), perAppNames.mapValues { it.value.size })
     }
 
     @Test

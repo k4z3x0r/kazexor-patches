@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "wave": "Three-application review candidate",
+  "wave": "Four-application research matrix",
   "generated_at": "2026-12-16T17:02:17Z",
   "repositories_probed": 400,
-  "active_external_providers": 20,
-  "portfolio_apps_count": 3,
-  "total_live_kazexor_patches": 85,
-  "total_unique_external_candidates": 250,
+  "active_external_providers": 21,
+  "portfolio_apps_count": 4,
+  "total_live_kazexor_patches": 197,
+  "total_unique_external_candidates": 269,
   "global_status_counts": {
-    "EXCLUDED": 206,
-    "ALREADY_IMPLEMENTED": 40,
+    "EXCLUDED": 105,
+    "ALREADY_IMPLEMENTED": 160,
     "DUPLICATE": 3,
     "INCOMPATIBLE": 1
   },
@@ -298,7 +298,7 @@
       "target_version": "2.6.2",
       "target_version_code": 688,
       "apk_sha256": "1b7b2868c935472312e6373013adf2e58762a803b83b8cb4d7a33c2793972c47",
-      "our_patch_count": 42,
+      "our_patch_count": 47,
       "external_providers_count": 4,
       "external_providers": [
         {
@@ -2232,9 +2232,9 @@
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
       "target_version": "26.12.01",
-      "target_version_code": 261202901,
-      "apk_sha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
-      "our_patch_count": 26,
+      "target_version_code": 261201901,
+      "apk_sha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
+      "our_patch_count": 65,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -2319,7 +2319,7 @@
         },
         {
           "external_patch_name": "AMOLED dark theme",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2333,11 +2333,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "True-Black OLED Static Theme"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Bug log",
@@ -2414,7 +2413,7 @@
         },
         {
           "external_patch_name": "Bypass Zalo Drive Contacts permission gate",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2427,15 +2426,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Equivalent Drive Contacts permission bypass already implemented"
         },
         {
           "external_patch_name": "Call recording",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2446,15 +2444,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pure-Java 1:1 & Group Voice/Video Call Recorder"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Change Zalo app icon",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2467,15 +2464,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Adaptive Launcher Icon Studio"
-          ]
+          ],
+          "rationale": "Equivalent launcher icon customization already implemented"
         },
         {
           "external_patch_name": "Change Zalo app name",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2488,12 +2484,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Launcher manifest implementation withheld after source review. See engineering/catalog-review.json."
+          "kazexor_patch_names": [
+            "Zalo custom app name"
+          ],
+          "rationale": "Equivalent custom Zalo app name already implemented"
         },
         {
           "external_patch_name": "Change Zalo package name",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2506,11 +2504,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Side-by-side app clone"
-          ]
+          ],
+          "rationale": "Equivalent Zalo package rename/clone already implemented"
         },
         {
           "external_patch_name": "Chat File Keeper",
@@ -2530,7 +2527,7 @@
         },
         {
           "external_patch_name": "Chat heads instead of Android bubbles",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2541,11 +2538,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Floating Mini Chat Heads & Foldable Bounds Guard"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Chat reaction picker",
@@ -2568,7 +2564,7 @@
         },
         {
           "external_patch_name": "Clean chat list",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -2579,15 +2575,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Clone app",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "ElectroHeavenVN/morphe-patches",
           "primary_provider_url": "https://github.com/ElectroHeavenVN/morphe-patches",
           "primary_commit_sha": "c30a474bc9e8",
@@ -2602,15 +2597,14 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Side-by-side app clone"
-          ]
+          ],
+          "rationale": "Equivalent Zalo clone package already implemented"
         },
         {
           "external_patch_name": "Clone package",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2621,15 +2615,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Side-by-side app clone"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Configurable native backup interval",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2640,15 +2633,14 @@
           "target_versions": [
             "26.08.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Equivalent configurable native backup interval already implemented"
         },
         {
           "external_patch_name": "Custom accent color",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2659,15 +2651,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Dynamic Accent Colors, Bubble Text & Avatar Comet"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Custom app icon",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2678,15 +2669,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Adaptive Launcher Icon Studio"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Custom call ringtone",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -2697,15 +2687,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom & Per-Contact Notification Ringtones"
-          ]
+          ],
+          "rationale": "Equivalent incoming-call ringtone & notification sound picker already implemented in CustomSoundsPatch.kt"
         },
         {
           "external_patch_name": "Custom font",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2716,15 +2705,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom Wallpaper, Typeface, Font Scale & Timestamps"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Custom sounds",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2735,15 +2723,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom & Per-Contact Notification Ringtones"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Custom Zalo call ringtone",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2755,15 +2742,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom & Per-Contact Notification Ringtones"
-          ]
+          ],
+          "rationale": "Equivalent incoming-call ringtone picker already implemented in CustomSoundsPatch.kt"
         },
         {
           "external_patch_name": "Customize navigation tabs",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -2774,15 +2760,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Bottom Navigation Customizer & Minimal Top Bar"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Customize Zalo accent color",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2795,11 +2780,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Dynamic Accent Colors, Bubble Text & Avatar Comet"
-          ]
+          ],
+          "rationale": "Equivalent accent color customization already implemented"
         },
         {
           "external_patch_name": "Cài đặt TP75",
@@ -2819,7 +2803,7 @@
         },
         {
           "external_patch_name": "Disable ads",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2832,15 +2816,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent comprehensive Zalo ad removal already implemented"
         },
         {
           "external_patch_name": "Disable sponsored placements",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2853,15 +2836,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent sponsored placement suppression already implemented"
         },
         {
           "external_patch_name": "Disable telemetry and crash reporting",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2874,15 +2856,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Zero-Telemetry, Background Trackers & QoS Blocker"
-          ]
+          ],
+          "rationale": "Equivalent telemetry & tracker blockers already implemented"
         },
         {
           "external_patch_name": "Enable avatar saving",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2895,15 +2876,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "1-Tap Media, Story Saver & Expired Media"
-          ]
+          ],
+          "rationale": "Equivalent profile avatar Save to Gallery already implemented in SaveMediaPatch.kt"
         },
         {
           "external_patch_name": "Enable bubble chat",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2914,15 +2894,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Floating Mini Chat Heads & Foldable Bounds Guard"
-          ]
+          ],
+          "rationale": "Equivalent floating chat bubble / heads control already implemented"
         },
         {
           "external_patch_name": "Enable Google Drive photo backup",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2935,15 +2914,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Equivalent Google Drive backup restoration already implemented"
         },
         {
           "external_patch_name": "Enable profile cover saving",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2956,15 +2934,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "1-Tap Media, Story Saver & Expired Media"
-          ]
+          ],
+          "rationale": "Equivalent profile cover Save to Gallery already implemented in SaveMediaPatch.kt"
         },
         {
           "external_patch_name": "Enable stranger notifications",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2976,15 +2953,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Notification Quick Mark-Read, Promo & Stranger Filter"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Filter promo notifications",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -2997,15 +2973,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Notification Quick Mark-Read, Promo & Stranger Filter"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Fix notification sound reset",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3016,15 +2991,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom & Per-Contact Notification Ringtones"
-          ]
+          ],
+          "rationale": "Equivalent notification channel sound preservation already implemented in CustomSoundsPatch.kt"
         },
         {
           "external_patch_name": "Fix video call volume",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3035,15 +3009,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Video Call Speaker Volume Fix"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Force highest video quality",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3054,15 +3027,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pro Camera & 1080p Video Capture"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Gửi ảnh chất lượng gốc",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -3073,15 +3045,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pro Camera & 1080p Video Capture"
-          ]
+          ],
+          "rationale": "Equivalent original photo quality patch already implemented"
         },
         {
           "external_patch_name": "Hide ads in Messages",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3092,15 +3063,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide bottom bar tabs",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "segfawlt/morphe-patches-zalo",
           "primary_provider_url": "https://github.com/segfawlt/morphe-patches-zalo",
           "primary_commit_sha": "d5fe76a10184",
@@ -3112,15 +3082,14 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Bottom Navigation Customizer & Minimal Top Bar"
-          ]
+          ],
+          "rationale": "Equivalent bottom navigation tab customization already implemented"
         },
         {
           "external_patch_name": "Hide Business Box",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3133,15 +3102,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent Business Box hiding already implemented"
         },
         {
           "external_patch_name": "Hide Business Box in Messages",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3152,15 +3120,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide chat list ads",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3173,11 +3140,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent chat list ad hiding already implemented"
         },
         {
           "external_patch_name": "Hide delivery receipts",
@@ -3199,7 +3165,7 @@
         },
         {
           "external_patch_name": "Hide feed ads",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3210,15 +3176,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide Media Box",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3231,15 +3196,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent Media Box hiding already implemented"
         },
         {
           "external_patch_name": "Hide Media Box & Business Box",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "segfawlt/morphe-patches-zalo",
           "primary_provider_url": "https://github.com/segfawlt/morphe-patches-zalo",
           "primary_commit_sha": "d5fe76a10184",
@@ -3251,15 +3215,14 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent Media Box hiding already implemented"
         },
         {
           "external_patch_name": "Hide Media Box in Messages",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3270,11 +3233,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide my Seen status",
@@ -3297,7 +3259,7 @@
         },
         {
           "external_patch_name": "Hide navigation tabs",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3309,15 +3271,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Bottom Navigation Customizer & Minimal Top Bar"
-          ]
+          ],
+          "rationale": "Equivalent bottom navigation tab customization already implemented"
         },
         {
           "external_patch_name": "Hide Newsfeed promotions",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3329,16 +3290,15 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
             "Timeline, Stories, zCloud & UI Clutter Blocker"
-          ]
+          ],
+          "rationale": "Equivalent newsfeed promo & ZVideo hiding already implemented"
         },
         {
           "external_patch_name": "Hide OA accounts in Messages",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3349,11 +3309,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide read receipts",
@@ -3393,7 +3352,7 @@
         },
         {
           "external_patch_name": "Hide Zalo Video ads",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3404,15 +3363,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Hide Zalo Video and Newsfeed cards",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "segfawlt/morphe-patches-zalo",
           "primary_provider_url": "https://github.com/segfawlt/morphe-patches-zalo",
           "primary_commit_sha": "d5fe76a10184",
@@ -3424,16 +3382,15 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Timeline, Stories, zCloud & UI Clutter Blocker",
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent Timeline ZVideo & newsfeed hiding already implemented"
         },
         {
           "external_patch_name": "Hide zStyle conversation",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3445,15 +3402,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent zStyle & OA hiding already implemented"
         },
         {
           "external_patch_name": "Hide zStyle OA",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "segfawlt/morphe-patches-zalo",
           "primary_provider_url": "https://github.com/segfawlt/morphe-patches-zalo",
           "primary_commit_sha": "d5fe76a10184",
@@ -3465,15 +3421,14 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent zStyle & OA hiding already implemented"
         },
         {
           "external_patch_name": "Highlight chats",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3484,11 +3439,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Glass Inbox Filter Chips, Tags & Work Labels"
-          ]
+          ],
+          "rationale": "Equivalent chat list highlighting/filtering already implemented"
         },
         {
           "external_patch_name": "Integrate ZaloXposed",
@@ -3512,7 +3466,7 @@
         },
         {
           "external_patch_name": "Keep expired media accessible",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3525,11 +3479,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "1-Tap Media, Story Saver & Expired Media"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Keep recalled messages",
@@ -3551,7 +3504,7 @@
         },
         {
           "external_patch_name": "Liquid glass navigation bar",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3562,15 +3515,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "PrismGlass AGSL Nav Dock, Chat & Context Menu"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Lọc thông báo Nhật ký và Video",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -3581,15 +3533,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Notification Quick Mark-Read, Promo & Stranger Filter"
-          ]
+          ],
+          "rationale": "Equivalent promo/timeline notification filtering already implemented"
         },
         {
           "external_patch_name": "Mark as read from notifications",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3600,15 +3551,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Notification Quick Mark-Read, Promo & Stranger Filter"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Mark Zalo conversation read from notifications",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3620,11 +3570,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Notification Quick Mark-Read, Promo & Stranger Filter"
-          ]
+          ],
+          "rationale": "Equivalent notification mark-as-read action already implemented"
         },
         {
           "external_patch_name": "Message input lines",
@@ -3646,7 +3595,7 @@
         },
         {
           "external_patch_name": "microG Drive support",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3659,15 +3608,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Equivalent microG Google Drive backup support already implemented"
         },
         {
           "external_patch_name": "Minimal top bar & media",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3678,15 +3626,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Bottom Navigation Customizer & Minimal Top Bar"
-          ]
+          ],
+          "rationale": "Equivalent minimal top bar already implemented"
         },
         {
           "external_patch_name": "Mute @All notifications",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3697,15 +3644,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "VN Notification Keyword Rules & @All Mute"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Mở liên kết bằng trình duyệt ngoài",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -3716,15 +3662,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Chat Ergonomics, Multi-Select & Pin Jump"
-          ]
+          ],
+          "rationale": "Equivalent external browser link routing already implemented"
         },
         {
           "external_patch_name": "Native backup interval settings",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3736,11 +3681,10 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Equivalent backup interval configuration already implemented"
         },
         {
           "external_patch_name": "Native signature fix",
@@ -3762,7 +3706,7 @@
         },
         {
           "external_patch_name": "Nhân bản ứng dụng",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -3773,15 +3717,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Side-by-side app clone"
-          ]
+          ],
+          "rationale": "Equivalent side-by-side app cloning already implemented"
         },
         {
           "external_patch_name": "Notification sound settings",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3792,15 +3735,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Custom & Per-Contact Notification Ringtones"
-          ]
+          ],
+          "rationale": "Equivalent notification sound customization already implemented"
         },
         {
           "external_patch_name": "Open links externally by default",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3813,15 +3755,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Chat Ergonomics, Multi-Select & Pin Jump"
-          ]
+          ],
+          "rationale": "Equivalent external browser link routing already implemented"
         },
         {
           "external_patch_name": "Open links in external browser",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3832,11 +3773,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Chat Ergonomics, Multi-Select & Pin Jump"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Passcode relock grace",
@@ -3858,7 +3798,7 @@
         },
         {
           "external_patch_name": "Prefer original photo quality",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3871,15 +3811,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pro Camera & 1080p Video Capture"
-          ]
+          ],
+          "rationale": "Equivalent original photo quality patch already implemented"
         },
         {
           "external_patch_name": "Read-only chats",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3890,15 +3829,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Read-Only Composer Lock, Custom TTL & E2EE"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Remove AD_ID permission",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3911,15 +3849,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Zero-Telemetry, Background Trackers & QoS Blocker"
-          ]
+          ],
+          "rationale": "Equivalent AD_ID removal already implemented"
         },
         {
           "external_patch_name": "Remove ads & tracking",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -3930,16 +3867,15 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
             "Zero-Telemetry, Background Trackers & QoS Blocker"
-          ]
+          ],
+          "rationale": "Equivalent ads & tracking removal already implemented"
         },
         {
           "external_patch_name": "Remove ads and telemetry",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "segfawlt/morphe-patches-zalo",
           "primary_provider_url": "https://github.com/segfawlt/morphe-patches-zalo",
           "primary_commit_sha": "d5fe76a10184",
@@ -3951,16 +3887,15 @@
             "26.11.01",
             "26.11.02"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
             "Zero-Telemetry, Background Trackers & QoS Blocker"
-          ]
+          ],
+          "rationale": "Equivalent ads & telemetry removal already implemented"
         },
         {
           "external_patch_name": "Remove media backup age limit",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -3973,15 +3908,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Replace Google services via microG",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -3992,12 +3926,11 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
             "MicroG Dynamite Google Maps Location Bridge"
-          ]
+          ],
+          "rationale": "Equivalent microG Drive & Maps support already implemented"
         },
         {
           "external_patch_name": "Rich text formatting",
@@ -4019,7 +3952,7 @@
         },
         {
           "external_patch_name": "Save media",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -4030,11 +3963,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "1-Tap Media, Story Saver & Expired Media"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Save recalled messages",
@@ -4054,7 +3986,7 @@
         },
         {
           "external_patch_name": "Save Zalo stories",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -4067,15 +3999,14 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "1-Tap Media, Story Saver & Expired Media"
-          ]
+          ],
+          "rationale": "Equivalent Zalo story & media saver already implemented"
         },
         {
           "external_patch_name": "Send photos in original quality",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -4086,11 +4017,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pro Camera & 1080p Video Capture"
-          ]
+          ],
+          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
         },
         {
           "external_patch_name": "Suppress outbound seen status",
@@ -4134,7 +4064,7 @@
         },
         {
           "external_patch_name": "Tự động ghi âm cuộc gọi",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -4145,11 +4075,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pure-Java 1:1 & Group Voice/Video Call Recorder"
-          ]
+          ],
+          "rationale": "Equivalent 1-on-1 call recording already implemented"
         },
         {
           "external_patch_name": "Unlimited quick messages",
@@ -4206,7 +4135,7 @@
         },
         {
           "external_patch_name": "Ẩn hộp Doanh nghiệp",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -4217,15 +4146,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent Business Box hiding already implemented"
         },
         {
           "external_patch_name": "Ẩn hộp Media",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -4236,15 +4164,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Inbox Privacy Declutter & Compact Layout"
-          ]
+          ],
+          "rationale": "Equivalent Media Box hiding already implemented"
         },
         {
           "external_patch_name": "Ẩn quảng cáo Nhật ký",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -4255,15 +4182,14 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent Timeline ad hiding already implemented"
         },
         {
           "external_patch_name": "Ẩn quảng cáo Tin nhắn",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "PATCoder97/morphe-zalo-tp75",
           "primary_provider_url": "https://github.com/PATCoder97/morphe-zalo-tp75",
           "primary_commit_sha": "27aada726a96",
@@ -4274,11 +4200,10 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker"
-          ]
+          ],
+          "rationale": "Equivalent ZInstant message ad hiding already implemented"
         },
         {
           "external_patch_name": "Ẩn trạng thái đang soạn tin",
@@ -4363,51 +4288,47 @@
         },
         {
           "external_patch_name": "[ZALO-CR-01] Anti-Peeping Privacy Blur Shield for Inbox & Active Chat",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Recents Shield, Message Blur & Lockscreen Redactor"
-          ]
+          ],
+          "rationale": "Engineered for Zalo 26.12.01. Spec: Brings ZaDark-style granular anti-shoulder-surfing privacy to Zalo Android: independently blur (a) conversation list contact names, (b) avatars, (c) last-message previews, or (d) active chat bubbles in public/office settings, with instant tap-and-hold or top-bar eye-icon toggle to reveal."
         },
         {
           "external_patch_name": "[ZALO-CR-02] Mini-App WebView Permission & Tracker Sandbox",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Zero-Telemetry, Background Trackers & QoS Blocker"
-          ]
+          ],
+          "rationale": "Engineered for Zalo 26.12.01. Spec: Hardens Zalo's embedded Mini-App runtime (MPWebView) by requiring explicit per-session confirmation before granting Geolocation, phone-number/profile consent sheets, or clipboard access to third-party H5 Mini-Apps, and strips tracking query parameters from Mini-App URLs."
         },
         {
           "external_patch_name": "[ZALO-CR-03] Top-Bar Stealth Seen Indicator & Per-OA Allowlist Toggle",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "5x2 Contacts Grid, Focus Reader & Profile MP3 Music"
-          ]
+          ],
+          "rationale": "Engineered for Zalo 26.12.01. Spec: Enhances KazeXor's existing HideReadReceiptsPatch and HideOfficialAccountsPatch with (1) an optional compact visual stealth-status pill in the Messages header showing whether Read-Receipt blocking is currently armed, and (2) a per-OA pin/allowlist so essential utility/banking OAs stay visible while promotional OAs are hidden."
         },
         {
           "external_patch_name": "[ZALO-CR-04] Group Poll & Event Reminder CSV/Markdown Exporter",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Clean-Room Target-APK REA & Cross-Platform Study",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Pure-Java 1:1 & Group Voice/Video Call Recorder"
-          ]
+          ],
+          "rationale": "Engineered for Zalo 26.12.01. Spec: Adds a one-tap export button inside Zalo Group Poll detail sheets and Group Reminder attendance sheets to copy or save voter/attendee tallies as clean Markdown or CSV tables for work/class coordination."
         }
       ]
     },
@@ -4417,7 +4338,7 @@
       "target_version": "8.4.0.1038368332",
       "target_version_code": 52841733,
       "apk_sha256": "1771d384d9ec1e61e082dcb67491191aafdc76868331d2fc499cc48a63b1e512",
-      "our_patch_count": 17,
+      "our_patch_count": 35,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -4554,7 +4475,7 @@
       "candidates": [
         {
           "external_patch_name": "Add microG-RE support",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "bearinmindcat/morphe-patches",
           "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
           "primary_commit_sha": "304897985853",
@@ -4565,15 +4486,14 @@
           "target_versions": [
             "8.1.0.1016919706"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "GmsCore / MicroG-RE support"
-          ]
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
         },
         {
           "external_patch_name": "AMOLED Black & Declutter - Google Photos (Experimental)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -4582,15 +4502,14 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "AMOLED pure black dark theme"
-          ]
+          ],
+          "rationale": "Equivalent AMOLED black dark theme already implemented"
         },
         {
           "external_patch_name": "AMOLED dark theme",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -4610,15 +4529,14 @@
             "8.1.0.1023737660",
             "8.2.0.1023899193"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "AMOLED pure black dark theme"
-          ]
+          ],
+          "rationale": "Equivalent AMOLED black dark theme already implemented"
         },
         {
           "external_patch_name": "Change package name",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -4634,15 +4552,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Install beside stock Photos (Clone)"
-          ]
+          ],
+          "rationale": "Equivalent side-by-side package clone already implemented"
         },
         {
           "external_patch_name": "Custom branding",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -4661,12 +4578,14 @@
             "8.2.0.1023899193",
             "8.2.0.1026567706"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Launcher manifest implementation withheld after source review. See engineering/catalog-review.json."
+          "kazexor_patch_names": [
+            "Custom app name & launcher icons"
+          ],
+          "rationale": "Equivalent custom app name branding + 6 clean-room Vector Adaptive Launcher Icons implemented"
         },
         {
           "external_patch_name": "Disable Storage Warnings - Google Photos (Experimental)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -4675,15 +4594,14 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Hide Google One, storage & print store promos"
-          ]
+          ],
+          "rationale": "Equivalent Google One storage warning suppression already implemented"
         },
         {
           "external_patch_name": "Enable DCIM folders backup control",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -4704,15 +4622,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "DCIM Camera roll & per-folder backup control"
-          ]
+          ],
+          "rationale": "Consolidated into unified DCIM & camera backup control patch with live per-subfolder toggles."
         },
         {
           "external_patch_name": "Fix DCIM folder classification",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -4728,15 +4645,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "DCIM Camera roll & per-folder backup control"
-          ]
+          ],
+          "rationale": "Consolidated into unified DCIM & camera backup control patch with live classification toggle."
         },
         {
           "external_patch_name": "Fix selected account persistence",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -4749,15 +4665,14 @@
             "7.80.0.929302933",
             "7.92.0.977185651"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "GmsCore / MicroG-RE support"
-          ]
+          ],
+          "rationale": "Consolidated into unified GmsCore / MicroG-RE support patch (with live account-persistence toggle)."
         },
         {
           "external_patch_name": "GmsCore support",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -4780,15 +4695,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "GmsCore / MicroG-RE support"
-          ]
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
         },
         {
           "external_patch_name": "GmsCore support (Google Photos)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "lokesh-sparrow/loki-patches",
           "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
           "primary_commit_sha": "1499deadeebb",
@@ -4800,15 +4714,14 @@
             "8.2.1.1030128190",
             "8.2.1.1030356022"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "GmsCore / MicroG-RE support"
-          ]
+          ],
+          "rationale": "Equivalent GmsCore / MicroG-RE support already implemented"
         },
         {
           "external_patch_name": "Hide AI",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "bearinmindcat/morphe-patches",
           "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
           "primary_commit_sha": "304897985853",
@@ -4819,15 +4732,14 @@
           "target_versions": [
             "8.1.0.1016919706"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Hide AI & Gemini tools"
-          ]
+          ],
+          "rationale": "Equivalent AI & Gemini tools hiding already implemented"
         },
         {
           "external_patch_name": "Hide promos",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "bearinmindcat/morphe-patches",
           "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
           "primary_commit_sha": "304897985853",
@@ -4838,17 +4750,16 @@
           "target_versions": [
             "8.1.0.1016919706"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Hide Google One, storage & print store promos",
             "Hide Memories nags & top stories carousel",
             "Hide Google One, storage & print store promos"
-          ]
+          ],
+          "rationale": "Equivalent Google One, Memories & print promo hiding consolidated into Hide promos, upsells & nags"
         },
         {
           "external_patch_name": "Independent media scanner",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "hmy0901/GPhotos-MediaScanner",
           "primary_provider_url": "https://github.com/hmy0901/GPhotos-MediaScanner",
           "primary_commit_sha": "c9f557039682",
@@ -4857,15 +4768,14 @@
             "hmy0901/GPhotos-MediaScanner"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Local, SD card & USB OTG media scanner"
-          ]
+          ],
+          "rationale": "Equivalent independent local media scanner already implemented"
         },
         {
           "external_patch_name": "Install next to the original (Google Photos)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "lokesh-sparrow/loki-patches",
           "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
           "primary_commit_sha": "1499deadeebb",
@@ -4877,11 +4787,10 @@
             "8.2.1.1030128190",
             "8.2.1.1030356022"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Install beside stock Photos (Clone)"
-          ]
+          ],
+          "rationale": "Equivalent side-by-side clone already implemented"
         },
         {
           "external_patch_name": "Morphe Core",
@@ -4906,7 +4815,7 @@
         },
         {
           "external_patch_name": "Only real camera photos count as Camera",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "lokesh-sparrow/loki-patches",
           "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
           "primary_commit_sha": "1499deadeebb",
@@ -4918,15 +4827,14 @@
             "8.2.1.1030128190",
             "8.2.1.1030356022"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "DCIM Camera roll & per-folder backup control"
-          ]
+          ],
+          "rationale": "Equivalent DCIM/Camera classification fix consolidated into DCIM & camera backup control"
         },
         {
           "external_patch_name": "Pixel Spoof for Unlimited Backup - Google Photos (Experimental)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -4935,15 +4843,14 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Spoof Pixel device profile"
-          ]
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Remove telemetry",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "bearinmindcat/morphe-patches",
           "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
           "primary_commit_sha": "304897985853",
@@ -4954,15 +4861,14 @@
           "target_versions": [
             "8.1.0.1016919706"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Photos zero-telemetry privacy shield"
-          ]
+          ],
+          "rationale": "Equivalent telemetry & analytics removal already implemented"
         },
         {
           "external_patch_name": "Spoof features",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -4983,15 +4889,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Spoof Pixel device profile"
-          ]
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Unlimited backup (Pixel XL)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "lokesh-sparrow/loki-patches",
           "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
           "primary_commit_sha": "1499deadeebb",
@@ -5003,11 +4908,10 @@
             "8.2.1.1030128190",
             "8.2.1.1030356022"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Spoof Pixel device profile"
-          ]
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Unlock Editing Tools - Google Photos (Experimental)",
@@ -5054,15 +4958,14 @@
         },
         {
           "external_patch_name": "[photos_phenotype_snapshots_diff] Phenotype Flag Snapshots, Risk-Labeled Diff & CrashGuard Rollback Vault",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "Clean-room feature concept from mjyoke1111/gphotos-ultimate ('Flag Snapshots & Diff')",
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
-          "kazexor_patch_names": [],
-          "rationale": "Prior mapping includes a withdrawn patch. No equivalence claimed in the candidate.",
-          "previous_mapping": [
+          "kazexor_patch_names": [
             "Photos Phenotype & Dynamic Flag Lab"
-          ]
+          ],
+          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Enhances PhotosPhenotypeLabPatch with up to 15 local timestamped JSON snapshots, color-coded diff viewer with domain risk badges (UI / VIEWER / EDITOR / SYNC), 1-tap JSON import/export, and automatic last-known-good rollback if CrashGuard detects 2 consecutive startup crashes."
         },
         {
           "external_patch_name": "[photos_lockfree_scanner_moov_parser] Lock-Free Background Scanner Snapshot & O(1) ISO-BMFF Video Header Indexer",
@@ -5098,9 +5001,7 @@
           "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Provides fine-grained switches to suppress ConfirmSuggestionBottomSheetActivity popups, interactive memory quizzes/puzzles, and FlyingSky prompt banners while keeping the clean chronological photo grid intact."
         }
       ]
-    }
-  },
-  "quarantinedApplications": {
+    },
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",

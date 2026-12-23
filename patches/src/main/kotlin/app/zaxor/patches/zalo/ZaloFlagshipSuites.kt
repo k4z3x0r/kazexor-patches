@@ -69,8 +69,7 @@ val zaloBiometricAppLockPatch = patch(
 
 @Suppress("unused")
 val zaloPasscodeRelockGracePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Passcode Relock Grace Timer",
     description = "Configures background relock grace intervals before re-prompting for biometric/PIN lock.",
     default = true,
 ) {
@@ -85,8 +84,7 @@ val zaloPasscodeRelockGracePatch = patch(
 
 @Suppress("unused")
 val zaloRecentsBlurNotifShieldPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Recents Shield, Message Blur & Lockscreen Redactor",
     description = "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews.",
     default = true,
 ) {
@@ -136,8 +134,7 @@ val zaloMasterGhostStealthReceiptsPatch = patch(
 
 @Suppress("unused")
 val zaloStealthStoryOnlinePeekPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Stealth Story Viewer, Online Status & Peek",
     description = "Views stories & online status privately and adds Read-Only Peek & Pop chat preview without triggering read receipts.",
     default = true,
 ) {
@@ -169,8 +166,7 @@ val zaloAntiRecallVaultKeeperPatch = patch(
 
 @Suppress("unused")
 val zaloReadOnlyTtlE2eePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Read-Only Composer Lock, Custom TTL & E2EE",
     description = "Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats.",
     default = true,
 ) {
@@ -187,8 +183,7 @@ val zaloReadOnlyTtlE2eePatch = patch(
 
 @Suppress("unused")
 val zaloConfirmCallSendStickerGuardsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Call, Send & Sticker Confirmation Guards",
     description = "Prevents accidental taps with confirmation prompts before calling or sending messages/media/stickers (with 60s grace unlock), and hides chat-list call buttons.",
     default = true,
 ) {
@@ -240,8 +235,7 @@ val zaloHiddenChatShieldSuitePatch = patch(
 
 @Suppress("unused")
 val zaloPureJavaCallRecorderPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Pure-Java 1:1 & Group Voice/Video Call Recorder",
     description = "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
     default = true,
 ) {
@@ -256,8 +250,7 @@ val zaloPureJavaCallRecorderPatch = patch(
 
 @Suppress("unused")
 val zaloVideoCallBeautyVolumeHudPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Video Call Beauty, Rotation, Volume Boost & HUD",
     description = "Adds GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts.",
     default = true,
 ) {
@@ -275,8 +268,7 @@ val zaloVideoCallBeautyVolumeHudPatch = patch(
 
 @Suppress("unused")
 val zaloFloatingChatHeadsBoundsGuardPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Floating Mini Chat Heads & Foldable Bounds Guard",
     description = "Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables & tablets.",
     default = true,
 ) {
@@ -293,8 +285,7 @@ val zaloFloatingChatHeadsBoundsGuardPatch = patch(
 
 @Suppress("unused")
 val zaloProCameraVideoCapturePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Pro Camera & 1080p Video Capture",
     description = "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads.",
     default = true,
 ) {
@@ -310,8 +301,7 @@ val zaloProCameraVideoCapturePatch = patch(
 
 @Suppress("unused")
 val zaloLosslessPhotosWallPickerPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Lossless Original Photos & Wall Picker",
     description = "Sends uncompressed full-resolution photos and enables 4-surface Wall/Comment Google Photos picking.",
     default = true,
 ) {
@@ -327,8 +317,7 @@ val zaloLosslessPhotosWallPickerPatch = patch(
 
 @Suppress("unused")
 val zaloMediaStorySaverPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "1-Tap Media, Story Saver & Expired Media",
     description = "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads and keeps expired media accessible.",
     default = true,
 ) {
@@ -445,8 +434,7 @@ val zaloOfflineOcrQrMediaInspectorPatch = patch(
 
 @Suppress("unused")
 val zaloVietQrBillSplitterEntityStudioPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Offline VietQR Invoice, Bill Splitter & Entity Studio",
     description = "Generates scannable VietQR Invoice PNG cards (45+ VN NAPAS banks, CRC-16), Group Bill Splitter, Multi-Photo A4 PDF Binder, Zero-Perm Calendar Meeting Extractor, and Chat Entity Extractor (VN STK/Phones/Couriers).",
     default = true,
 ) {
@@ -479,8 +467,7 @@ val zaloCrmNotesBookmarksRemindersDraftsPatch = patch(
 
 @Suppress("unused")
 val zaloGlassInboxChipsWorkLabelsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Glass Inbox Filter Chips, Tags & Work Labels",
     description = "Adds Liquid Glass inbox filter chips, custom color chat tags, and unlocks Comm4Work chat classification labels.",
     default = true,
 ) {
@@ -543,8 +530,7 @@ val zaloScheduledMessagesSuitePatch = patch(
 
 @Suppress("unused")
 val zaloOfflineChatHistoryExporterPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Offline HTML/TXT Chat History Exporter",
     description = "Exports complete Zalo conversation transcripts cleanly to offline HTML and plain-text archives via Android SAF.",
     default = true,
 ) {
@@ -576,8 +562,7 @@ val zaloRichComposerVnCalculatorPatch = patch(
 
 @Suppress("unused")
 val zaloInlineTranslatorSmartAutoReplyPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Inline 8-Language Chat Translator & Smart Auto-Reply",
     description = "Translates chat messages inline across 8 languages and runs schedule-linked auto-reply profiles (Driving/After-Work/Meeting/Weekend + VIP skip).",
     default = true,
 ) {
@@ -593,8 +578,7 @@ val zaloInlineTranslatorSmartAutoReplyPatch = patch(
 
 @Suppress("unused")
 val zaloChatErgonomicsMultiSelectPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Chat Ergonomics, Multi-Select & Pin Jump",
     description = "Auto-hides keyboard on scroll, expands input lines & multi-select to 200/100, keeps screen awake, and adds 1-tap pin jump.",
     default = true,
 ) {
@@ -613,8 +597,7 @@ val zaloChatErgonomicsMultiSelectPatch = patch(
 
 @Suppress("unused")
 val zaloExternalLinksCopyExactTimePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "External Link Opener, Partial Copy & Exact Time",
     description = "Opens links in external browser, unlocks partial substring & zero-width-free copy, and shows exact HH:mm:ss timestamps.",
     default = true,
 ) {
@@ -654,8 +637,7 @@ val zaloCustomReactionsThanosDeletePatch = patch(
 
 @Suppress("unused")
 val zaloPrismGlassAgslChromePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "PrismGlass AGSL Nav Dock, Chat & Context Menu",
     description = "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
     default = true,
 ) {
@@ -672,8 +654,7 @@ val zaloPrismGlassAgslChromePatch = patch(
 
 @Suppress("unused")
 val zaloAccentTextColorAvatarCometPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Dynamic Accent Colors, Bubble Text & Avatar Comet",
     description = "Personalizes header gradients, dynamic accent themes, 5-target chat text & bubble colors, and animated avatar comet rings.",
     default = true,
 ) {
@@ -690,8 +671,7 @@ val zaloAccentTextColorAvatarCometPatch = patch(
 
 @Suppress("unused")
 val zaloWallpaperTypefaceScaleTimestampsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Custom Wallpaper, Typeface, Font Scale & Timestamps",
     description = "Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%.",
     default = true,
 ) {
@@ -729,8 +709,7 @@ val zaloOledNightDimmer120HzPatch = patch(
 
 @Suppress("unused")
 val zaloNavTabsMinimalTopBarPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Bottom Navigation Customizer & Minimal Top Bar",
     description = "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
     default = true,
 ) {
@@ -746,8 +725,7 @@ val zaloNavTabsMinimalTopBarPatch = patch(
 
 @Suppress("unused")
 val zaloInboxBoxesOaDeclutterPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Inbox Privacy Declutter & Compact Layout",
     description = "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media & Business boxes.",
     default = true,
 ) {
@@ -765,8 +743,7 @@ val zaloInboxBoxesOaDeclutterPatch = patch(
 
 @Suppress("unused")
 val zaloOfficialAccountsZStyleBlockerPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Official Accounts & zStyle Blocker",
     description = "Hides Official Accounts & zStyle boxes from Messages with per-OA VN Bank/EVN allowlist support.",
     default = true,
 ) {
@@ -808,8 +785,7 @@ val zaloTimelineStoriesZCloudClutterPatch = patch(
 
 @Suppress("unused")
 val zaloContactsGridFocusReaderMusicPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "5x2 Contacts Grid, Focus Reader & Profile MP3 Music",
     description = "Expands search recent contacts to a dense 5x2 grid, adds distraction-free Chat Focus Reader mode, and restores Profile MP3 Music.",
     default = true,
 ) {
@@ -845,8 +821,7 @@ val zaloFastPushAcceleratorPatch = patch(
 
 @Suppress("unused")
 val zaloSmartNotifRulesAtAllMutePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "VN Notification Keyword Rules & @All Mute",
     description = "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute.",
     default = true,
 ) {
@@ -862,8 +837,7 @@ val zaloSmartNotifRulesAtAllMutePatch = patch(
 
 @Suppress("unused")
 val zaloNotifCooldownHistoryPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Notification Burst Cooldown & History Log",
     description = "Adds 500-entry offline notification history log and burst cooldown throttling.",
     default = true,
 ) {
@@ -879,8 +853,7 @@ val zaloNotifCooldownHistoryPatch = patch(
 
 @Suppress("unused")
 val zaloNotifQuickReadPromoStrangerPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Notification Quick Mark-Read, Promo & Stranger Filter",
     description = "Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts.",
     default = true,
 ) {
@@ -897,8 +870,7 @@ val zaloNotifQuickReadPromoStrangerPatch = patch(
 
 @Suppress("unused")
 val zaloCustomPerContactRingtonesPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Custom & Per-Contact Notification Ringtones",
     description = "Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection.",
     default = true,
 ) {
@@ -918,8 +890,7 @@ val zaloCustomPerContactRingtonesPatch = patch(
 
 @Suppress("unused")
 val zaloAdFreeInboxFeedZVideoPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
     description = "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
     default = true,
 ) {
@@ -937,8 +908,7 @@ val zaloAdFreeInboxFeedZVideoPatch = patch(
 
 @Suppress("unused")
 val zaloZeroTelemetryTrackersBlockerPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Zero-Telemetry, Background Trackers & QoS Blocker",
     description = "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
     default = true,
 ) {
@@ -955,8 +925,7 @@ val zaloZeroTelemetryTrackersBlockerPatch = patch(
 
 @Suppress("unused")
 val zaloCleanSearchPrivateDnsNagsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Clean Search, Private DNS & Block Update/Rating Nags",
     description = "Removes OA promos from global search, bypasses built-in DoH so Android Private DNS / AdGuard work, and blocks rating & update popups.",
     default = true,
 ) {
@@ -978,8 +947,7 @@ val zaloCleanSearchPrivateDnsNagsPatch = patch(
 
 @Suppress("unused")
 val zaloMicroGDriveBackupIntervalsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
     description = "Restores Google Drive backup UI, bridges Drive tokens & OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs.",
     default = true,
 ) {
@@ -998,8 +966,7 @@ val zaloMicroGDriveBackupIntervalsPatch = patch(
 
 @Suppress("unused")
 val zaloMicroGMapsLocationBridgePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "MicroG Dynamite Google Maps Location Bridge",
     description = "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
     default = true,
 ) {

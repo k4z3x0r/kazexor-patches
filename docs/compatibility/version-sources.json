@@ -21,6 +21,14 @@
       "url": "https://play.google.com/store/apps/details?id=com.locket.Locket&hl=en&gl=us"
     },
     {
+      "packageName": "com.netflix.mediaclient",
+      "appName": "Netflix",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=en&gl=us"
+    },
+    {
       "packageName": "com.zing.zalo",
       "appName": "Zalo",
       "sourceType": "google-play",

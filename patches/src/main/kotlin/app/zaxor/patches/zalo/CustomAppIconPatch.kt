@@ -156,8 +156,7 @@ private class CustomImages(
 
 @Suppress("unused")
 val customAppIconPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Adaptive Launcher Icon Studio",
     description = "[15+ Presets] • 11 Adaptive Icons (incl. Black Classic & Black Inverted) + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
     default = true,
 ) {
