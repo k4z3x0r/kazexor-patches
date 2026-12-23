@@ -1,0 +1,7 @@
+# Zalo 26.12.01 research recovery
+
+The shared target is com.zing.zalo 261201901, API 32 or newer. The standard catalog retains 26 reviewed selections. The separate CI research MPP has 40 selections, with 38 recommended. Watch audio routing and an owner-provided Maps credential require explicit selection. The device-specific QA APK, keys, and account data are excluded. The 39 quarantined declarations remain in the historical review ledger. No new permission to redistribute their original standalone entries is presumed.
+
+The Lab now includes client flags, composer safeguards, per-chat tools, watch alerts, local OA filtering, settings history, and offline diagnostics from the local research sources. Runtime controls default off and require the Lab capability and the corresponding installed hooks. Profile export and offline recognition additionally require successful structural resolution. OA filtering is local. Long drafts require a recipient selection. A watch needs notification mirroring. Local snapshots cover settings only, with no Zen format support. No paid entitlement changes.
+
+Focused Java compilation PASS with the API 36 SDK and existing project dependency classes. APK validation BLOCKED pending stock 26.12.01. Real-device verification NOT_RUN for this revision. Historical device results do not cover this bundle. Keep the current installation until a validated replacement is available. Roll back the patch source by selecting the previous published bundle before patching a fresh input.

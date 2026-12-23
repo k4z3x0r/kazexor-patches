@@ -49,6 +49,11 @@ class CatalogTests(unittest.TestCase):
             names.add(name)
             package, = patch["compatiblePackages"]
             key = package["packageName"]
+            if key == "com.zing.zalo":
+                self.assertEqual(
+                    [(t["version"], t["minSdk"], t["isExperimental"]) for t in package["targets"]],
+                    [("26.12.01", 32, False)], name,
+                )
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())

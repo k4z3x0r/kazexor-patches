@@ -2231,7 +2231,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "target_version": "26.12.02",
+      "target_version": "26.12.01",
       "target_version_code": 261202901,
       "apk_sha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
       "our_patch_count": 26,

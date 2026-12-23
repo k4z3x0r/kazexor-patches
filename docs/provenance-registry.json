@@ -111,7 +111,7 @@
       "slug": "zalo",
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
-      "targetVersion": "26.12.02",
+      "targetVersion": "26.12.01",
       "patchCount": 26,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
@@ -3724,14 +3724,14 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaloRemoteConfig.java",
-          "line": 218,
+          "line": 229,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "public static boolean filterBool(String key, boolean original) {",
           "originalLine": 198
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloRemoteConfigPatch.kt",
-          "line": 424,
+          "line": 463,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "attachZaxorSettings(\"attachHiddenZaloFeatures\")",
           "originalLine": 425
