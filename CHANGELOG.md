@@ -1,3 +1,9 @@
+## [1.163.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.15...v1.163.0-dev.16) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep emoji dialogs and reactions bound to their originating window ([b5cc2f2](https://github.com/k4z3x0r/kazexor-patches/commit/b5cc2f21ba6f1a3247b1a4b5cae0d66907a274c4)), references [#252](https://github.com/k4z3x0r/kazexor-patches/issues/252)
+
 ## [1.163.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.14...v1.163.0-dev.15) (2026-12-23)
 
 ### 🐛 Bug Fixes
