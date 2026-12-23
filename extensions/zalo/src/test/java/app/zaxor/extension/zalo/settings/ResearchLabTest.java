@@ -68,6 +68,41 @@ public class ResearchLabTest {
         assertTrue(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", true));
         assertFalse(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", false));
     }
+    @Test public void birthdayDecorationsDoNotControlContactsOrReminders() {
+        String prefix = "contacttab@birthdayhub@enable_";
+        assertEquals("birthday_banner", LocalPolicy.birthdayOption(prefix + "banner_tab_chat"));
+        assertEquals("birthday_badge", LocalPolicy.birthdayOption(prefix + "icon_bd_tab_chat"));
+        assertNull(LocalPolicy.birthdayOption(prefix + "reddot_tab_contacts"));
+        assertNull(LocalPolicy.birthdayOption(prefix + "banner_tab_chat_extra"));
+        assertNull(LocalPolicy.birthdayOption("features@contacttab@enable_birthday_hub"));
+        for (String suffix : new String[]{"banner_tab_chat", "icon_bd_tab_chat"}) {
+            for (int host : new int[]{-1, 0, 1, 2}) {
+                assertEquals(host, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterInt(prefix + suffix, host));
+            }
+        }
+    }
+
+    @Test public void galleryAndCameraMotionUseSeparateNativePreferences() {
+        String gallery = "ENABLE_GALLERY_PICKER_WHEN_OPENING_CAMERA_CHAT";
+        String motion = "ENABLE_ANIM_JUMP_CAMERA_ICON";
+        assertEquals("camera_gallery", LocalPolicy.cameraOption(gallery));
+        assertEquals("camera_motion", LocalPolicy.cameraOption(motion));
+        assertNull(LocalPolicy.cameraOption(gallery + "_EXTRA"));
+        assertNull(LocalPolicy.cameraOption("ENABLE_CAMERA_IMMERSIVE_STICKY_MODE"));
+        for (boolean host : new boolean[]{true, false}) {
+            assertTrue(LocalPolicy.cameraResult(LocalPolicy.cameraOption(gallery), host, true));
+            assertFalse(LocalPolicy.cameraResult(LocalPolicy.cameraOption(motion), host, true));
+            for (String key : new String[]{gallery, motion}) {
+                assertEquals(host, LocalPolicy.cameraResult(LocalPolicy.cameraOption(key), host, false));
+                assertEquals(host, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(key, host));
+            }
+        }
+        for (String id : new String[]{"camera_gallery", "camera_motion", "birthday_banner", "birthday_badge"}) {
+            assertFalse(LabRequirements.supports("lab901e_" + id, Collections.emptySet()));
+            assertTrue(LabRequirements.supports("lab901e_" + id, Collections.singleton("hidden-zalo-features")));
+        }
+    }
+
     @Test public void notificationPreviewControlsAreIndependentAndSuppressionOnly() {
         String[] kinds = {"PICTURE", "VIDEO", "STICKER"};
         String[] options = {"hide_picture", "hide_video", "hide_sticker"};

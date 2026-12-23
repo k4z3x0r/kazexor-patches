@@ -34,6 +34,10 @@ public final class Transparency {
         {"contrast","Bubble contrast","Độ tương phản bong bóng","Lighten in light mode, darken in dark mode","Tăng sáng ở giao diện sáng, giảm sáng ở giao diện tối"},
         {"blur_brush","Show the blur brush in photo editors","Hiện bút làm mờ khi sửa ảnh","Reopen the camera or gallery editor. Review the result before sharing. Blur can leave text readable.","Mở lại trình sửa ảnh từ camera hoặc thư viện. Kiểm tra trước khi gửi vì chữ mờ vẫn có thể đọc được."},
         {"no_adjacent","Skip nearby photo details in the feed","Không tải trước chi tiết ảnh kế bên trong Nhật ký","Reopen the viewer. Details load as you browse. This does not block image downloads.","Mở lại trình xem. Chi tiết được tải khi bạn chuyển ảnh. Ảnh vẫn có thể được tải xuống."},
+        {"birthday_banner","Hide the birthday banner in Messages","Ẩn banner sinh nhật trong Tin nhắn","Reopen Messages. Birthday reminders and Contacts keep their own settings.","Mở lại Tin nhắn. Lời nhắc sinh nhật và Danh bạ vẫn dùng cài đặt riêng."},
+        {"birthday_badge","Hide birthday icons in the chat list","Ẩn biểu tượng sinh nhật trong danh sách chat","Applies when rows refresh. The birthday banner has its own switch.","Áp dụng khi danh sách làm mới. Banner sinh nhật có công tắc riêng."},
+        {"camera_gallery","Show the gallery button in chat camera","Hiện nút thư viện trong camera chat","Reopen the camera from chat. Zalo still checks media permissions.","Mở lại camera từ chat. Zalo vẫn kiểm tra quyền truy cập ảnh và video."},
+        {"camera_motion","Keep the camera icon still in the media picker","Tắt hiệu ứng nhảy của nút camera trong bảng chọn ảnh","Zalo may already stop this animation after the first tap.","Zalo có thể đã tắt hiệu ứng này sau lần nhấn đầu tiên."},
         {"story_motion","Reduce Story animations","Giảm hiệu ứng khi xem Story","Reopen the Story viewer to apply. Videos still play.","Mở lại trình xem Story để áp dụng. Video vẫn phát."},
         {"hide_picture","Hide photo previews in notifications","Ẩn ảnh xem trước trong thông báo","Applies to new notifications. Text privacy settings stay in effect.","Áp dụng cho thông báo mới. Giữ nguyên cài đặt ẩn nội dung chữ."},
         {"hide_video","Hide video thumbnails in notifications","Ẩn hình thu nhỏ video trong thông báo","Applies to new notifications. Photo and sticker previews have separate switches.","Áp dụng cho thông báo mới. Ảnh và sticker có công tắc riêng."},
@@ -162,6 +166,10 @@ public final class Transparency {
         case "guard","recipient","bytes","profile"->"LocalPolicy.java + Studio.java · ConfirmSendGuard";
         case "blur_brush"->"LocalPolicy.java · CameraEditorController / LandingPhotoView";
         case "no_adjacent"->"LocalPolicy.java · FeedImageViewer";
+        case "birthday_banner"->"LocalPolicy.java · ZaloRemoteConfig / FixedBannerView";
+        case "birthday_badge"->"LocalPolicy.java · ZaloRemoteConfig / NormalMsgModuleView";
+        case "camera_gallery"->"LocalPolicy.java · ZaloRemoteConfig / CameraPreviewController";
+        case "camera_motion"->"LocalPolicy.java · ZaloRemoteConfig / MediaPickerCameraView";
         case "story_motion"->"LocalPolicy.java · ZaloRemoteConfig / StoryDetailsView";
         case "hide_picture","hide_video","hide_sticker"->"LocalPolicy.java · ZaloRemoteConfig / Notification previews";
         case "paste_hint"->"LocalPolicy.java · ZaloRemoteConfig / GroupPostComposeViewV2";

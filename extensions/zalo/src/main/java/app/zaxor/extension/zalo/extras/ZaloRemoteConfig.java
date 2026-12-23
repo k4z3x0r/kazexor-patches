@@ -193,6 +193,12 @@ public final class ZaloRemoteConfig {
         original = app.zaxor.extension.zalo.settings.Studio.config(key, original);
         if (key == null || key.isEmpty()) return original;
         try {
+            if (original == 1 && ("contacttab@birthdayhub@enable_banner_tab_chat".equals(key)
+                    || "contacttab@birthdayhub@enable_icon_bd_tab_chat".equals(key))) {
+                int result = app.zaxor.extension.zalo.settings.LocalPolicy.birthdayDecoration(key, original);
+                if (result != original) markHiddenHit();
+                return result;
+            }
             String k = normalizeKey(key);
             if (!isManagedIntKey(k)) return original;
             int flags = loadLiveFlags();
@@ -347,6 +353,12 @@ public final class ZaloRemoteConfig {
     public static boolean filterLegacyBool(String key, boolean original) {
         if (key == null || key.isEmpty()) return original;
         try {
+            if ("ENABLE_GALLERY_PICKER_WHEN_OPENING_CAMERA_CHAT".equals(key)
+                    || "ENABLE_ANIM_JUMP_CAMERA_ICON".equals(key)) {
+                boolean result = app.zaxor.extension.zalo.settings.LocalPolicy.cameraPreference(key, original);
+                if (result != original) markHiddenHit();
+                return result;
+            }
             if (key.startsWith("ENABLE_PHOTO_EDIT_DOODLE_BLUR_")
                     || key.startsWith("ENABLE_PRELOAD_PHOTO_DETAILS_VIEWFULL_")) {
                 boolean value = app.zaxor.extension.zalo.settings.LocalPolicy.photoEditorOrFeed(key, original);

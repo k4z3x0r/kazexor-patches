@@ -11,6 +11,7 @@ final class LabRequirements {
     static boolean supports(String key, Set<String> ids) {
         return switch (key) {
             case "lab901e_strip", "lab901e_paste_hint", "lab901e_blur_brush", "lab901e_no_adjacent",
+                 "lab901e_birthday_banner", "lab901e_birthday_badge", "lab901e_camera_gallery", "lab901e_camera_motion",
                  "lab901e_story_motion", "lab901e_hide_picture", "lab901e_hide_video", "lab901e_hide_sticker" -> ids.contains("hidden-zalo-features");
             case "lab901_group_messages", "lab901e_night" -> ids.contains("notification-privacy-shield");
             case "lab901_mark_rows" -> ids.contains("compact-inbox-layout");

@@ -215,6 +215,45 @@ public final class LocalPolicy {
         if(view instanceof ViewGroup g)for(int i=0;i<g.getChildCount();i++)enlarge(g.getChildAt(i));
     }
 
+    static String birthdayOption(String key) {
+        return switch (key) {
+            case "contacttab@birthdayhub@enable_banner_tab_chat" -> "birthday_banner";
+            case "contacttab@birthdayhub@enable_icon_bd_tab_chat" -> "birthday_badge";
+            default -> null;
+        };
+    }
+
+    public static int birthdayDecoration(String key, int original) {
+        if (original != 1) return original;
+        String option = birthdayOption(key);
+        if (option == null || !onHere(ctx(), option)) return original;
+        Transparency.hit(option);
+        return 0;
+    }
+
+    static String cameraOption(String key) {
+        return switch (key) {
+            case "ENABLE_GALLERY_PICKER_WHEN_OPENING_CAMERA_CHAT" -> "camera_gallery";
+            case "ENABLE_ANIM_JUMP_CAMERA_ICON" -> "camera_motion";
+            default -> null;
+        };
+    }
+
+    static boolean cameraResult(String option, boolean original, boolean enabled) {
+        if (!enabled) return original;
+        if ("camera_gallery".equals(option)) return true;
+        if ("camera_motion".equals(option)) return false;
+        return original;
+    }
+
+    public static boolean cameraPreference(String key, boolean original) {
+        String option = cameraOption(key);
+        if (option == null || cameraResult(option, original, true) == original) return original;
+        boolean result = cameraResult(option, original, onHere(ctx(), option));
+        if (result != original) Transparency.hit(option);
+        return result;
+    }
+
     static String previewOption(String key) {
         return switch (key) {
             case "ENABLE_SHOW_PREVIEW_PICTURE_NOTI" -> "hide_picture";
