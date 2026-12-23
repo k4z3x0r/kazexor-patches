@@ -1,3 +1,26 @@
+## [1.160.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.0-dev.2...v1.160.0-dev.3) (2026-12-23)
+
+### ✨ New Features
+
+* **photos:** localize PhotosI18n labels in zh-CN ([ba67d90](https://github.com/k4z3x0r/kazexor-patches/commit/ba67d9072fa4a278534b24f0852891fad90d48f3))
+* restore Google Photos and Netflix with four-app attribution and opt-in controls ([ed53db1](https://github.com/k4z3x0r/kazexor-patches/commit/ed53db18354c85eb3ccac14e51956375a9621568))
+* **zalo:** include all 14 Lab selections in the standard 26.12.01 bundle ([5f8a317](https://github.com/k4z3x0r/kazexor-patches/commit/5f8a31735e1c3a340513d5a8649f8d1cbac8c8ac))
+* **zalo:** restore 26.12.01 Lab integrations and research catalog [zalo-901-preview] ([9c20bf7](https://github.com/k4z3x0r/kazexor-patches/commit/9c20bf7bdeea2c9d44c43bcc20882534fe4bddcb))
+
+### 🐛 Bug Fixes
+
+* credit and quarantine two launcher edits and verify the 85-patch catalog ([43d9127](https://github.com/k4z3x0r/kazexor-patches/commit/43d9127dec75b92d3a2aad2ae9153f179b85beea))
+* narrow the Morphe catalog and quarantine unverified patches ([d09ba3c](https://github.com/k4z3x0r/kazexor-patches/commit/d09ba3c57dc7c0c01c2bd4293159f429c2320ec7))
+* **photos:** align remaining zh-CN product terms ([9df9b6e](https://github.com/k4z3x0r/kazexor-patches/commit/9df9b6e1eb4d2ae3f02b03a91a43af1109b8d14c))
+* **photos:** resolve zh-CN translation review findings ([fc2b491](https://github.com/k4z3x0r/kazexor-patches/commit/fc2b491030d2d527c18827f513392df40fc6368e))
+* restore four-app catalog, credit Locket sources and target Zalo 26.12.01 ([23c3a28](https://github.com/k4z3x0r/kazexor-patches/commit/23c3a2822ba87dd1a6c69d8ac3a863d1efc0475c))
+* **tests:** exercise opt-in Photos and Zalo settings explicitly ([2b52c9b](https://github.com/k4z3x0r/kazexor-patches/commit/2b52c9b2322964778da64cc12a73f94d7bc8d778))
+* verify patch provenance and device launches, correct Photos 8.4 minimum SDK ([6adc797](https://github.com/k4z3x0r/kazexor-patches/commit/6adc7972b76dff863c73af3e1479a0f515f2d756))
+* **zalo:** bind call prompts to floating chats and refine call filtering and glass [zalo-901-preview] ([1c5aa82](https://github.com/k4z3x0r/kazexor-patches/commit/1c5aa824260707ae31b37e2e57bfbf3d5c72122b))
+* **zalo:** connect scheduled drafts, consent prompts, cache review and patch diagnostics ([2b7ae0a](https://github.com/k4z3x0r/kazexor-patches/commit/2b7ae0ab4e23e795983b87b949859ddbdb997a43))
+* **zalo:** open emoji picker from chat heads, brighten sheet, add "All" tab ([#252](https://github.com/k4z3x0r/kazexor-patches/issues/252)) ([9e4d425](https://github.com/k4z3x0r/kazexor-patches/commit/9e4d42503ef4bfccad6ea8a8d13c33002d37ee29))
+* **zalo:** verify 65 restored patches and 14 research selections [zalo-901-preview] ([fcc2d05](https://github.com/k4z3x0r/kazexor-patches/commit/fcc2d05bb270719dafd3d5bf0a011e1c5eae6429))
+
 ## [1.163.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.162.0...v1.163.0-dev.1) (2026-12-23)
 
 ### ✨ New Features
