@@ -38,7 +38,7 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 
 ## 5. Branching & Release Governance
 
-23. **All development targets `dev`** (or short-lived branches targeting `dev`); never develop directly on `main`.
+23. **Commit and push all development and automated updates directly to `dev`.** Use only `dev` and `main` for repository work. Do not create feature, fix, temporary, or bot branches for updates. When the current checkout has unrelated changes, prepare the commit in a detached worktree based on `origin/dev` and push it to `dev` without force. Reserve `main` for the stable promotion in rule 28.
 24. **Never force push `main`** or rewrite public `main` / release tag history.
 25. **Never unnecessarily repeat the initial `dev` reset** once legitimate `dev` development has resumed.
 26. **Publish development releases through validated workflows** (`.github/workflows/ci.yml` and `.github/workflows/release.yml`) and verify actual remote Actions results and asset SHA-256 checksums.
@@ -57,6 +57,10 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 36. **Maintain release manifests and rollback procedures** linking source revisions, artifacts, hashes, and verified issues.
 37. **Continue independent original research and development** across accessibility, localization, reliability, UX, and developer tooling.
 38. **Prioritize quality, originality, reliability, and community value over patch counts.**
+
+## Build and device workflow for every app
+
+Push patch source directly to `dev` and let GitHub Actions build the `.mpp`. For a development candidate without a release, run Canary & Rollback Artifact on `dev` in canary mode. Verify the bundle checksum and source commit before testing. Apply the verified bundle with Morphe on the designated rooted Android test device and use the isolated test package where required. Use the Windows workstation for editing, static checks and transferring verified inputs. Keep Gradle builds and APK patching off the Windows workstation.
 
 ## Technical Safety Invariants
 
