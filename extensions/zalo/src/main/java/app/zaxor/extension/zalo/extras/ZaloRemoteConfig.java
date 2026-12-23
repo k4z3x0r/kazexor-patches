@@ -347,6 +347,12 @@ public final class ZaloRemoteConfig {
     public static boolean filterLegacyBool(String key, boolean original) {
         if (key == null || key.isEmpty()) return original;
         try {
+            if (key.startsWith("ENABLE_PHOTO_EDIT_DOODLE_BLUR_")
+                    || key.startsWith("ENABLE_PRELOAD_PHOTO_DETAILS_VIEWFULL_")) {
+                boolean value = app.zaxor.extension.zalo.settings.LocalPolicy.photoEditorOrFeed(key, original);
+                if (value != original) markHiddenHit();
+                return value;
+            }
             if ("ENABLE_CHAT_PHOTO_SLIDER".equals(key) || "ENABLE_PASTEBOARD_SUGGESTION".equals(key)) {
                 boolean show = app.zaxor.extension.zalo.settings.LocalPolicy.showNativeHint(key, original);
                 if (original && !show) markHiddenHit();

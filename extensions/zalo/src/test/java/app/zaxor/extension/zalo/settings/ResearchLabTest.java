@@ -68,6 +68,30 @@ public class ResearchLabTest {
         assertTrue(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", true));
         assertFalse(app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool("ENABLE_PASTEBOARD_SUGGESTION", false));
     }
+    @Test public void editorAndFeedOnlyAcceptTheExactCurrentAccount() {
+        String brush = "ENABLE_PHOTO_EDIT_DOODLE_BLUR_123";
+        String feed = "ENABLE_PRELOAD_PHOTO_DETAILS_VIEWFULL_123";
+        assertEquals("blur_brush", LocalPolicy.photoOption(brush, "123"));
+        assertEquals("no_adjacent", LocalPolicy.photoOption(feed, "123"));
+        for (String owner : new String[]{null, "", "0", "12", "0123", "%s", "1234", " 123"}) {
+            assertNull(LocalPolicy.photoOption(brush, owner));
+            assertNull(LocalPolicy.photoOption(feed, owner));
+        }
+        assertNull(LocalPolicy.photoOption(brush + "_other", "123"));
+        assertNull(LocalPolicy.photoOption("ENABLE_PHOTO_EDIT_DOODLE_BLUR_%s", "%s"));
+        for (boolean original : new boolean[]{false, true}) {
+            assertTrue(LocalPolicy.photoResult("blur_brush", original, true));
+            assertFalse(LocalPolicy.photoResult("no_adjacent", original, true));
+            assertEquals(original, LocalPolicy.photoResult(null, original, true));
+            for (String option : new String[]{"blur_brush", "no_adjacent"}) {
+                assertEquals(original, LocalPolicy.photoResult(option, original, false));
+                assertFalse(LabRequirements.supports("lab901e_" + option, Collections.emptySet()));
+                assertTrue(LabRequirements.supports("lab901e_" + option, Collections.singleton("hidden-zalo-features")));
+            }
+            assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(brush, original));
+            assertEquals(original, app.zaxor.extension.zalo.extras.ZaloRemoteConfig.filterLegacyBool(feed, original));
+        }
+    }
     @Test public void midnightAndMeteredFallback() {
         assertTrue(LocalPolicy.hours(22, 22, 7));
         assertTrue(LocalPolicy.hours(6, 22, 7));

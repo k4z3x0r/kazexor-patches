@@ -213,4 +213,32 @@ public final class LocalPolicy {
         if(view.isClickable())view.setMinimumHeight(Math.max(view.getMinimumHeight(),(int)(56*density)));
         if(view instanceof ViewGroup g)for(int i=0;i<g.getChildCount();i++)enlarge(g.getChildAt(i));
     }
+
+    static String photoOption(String key, String owner) {
+        if (owner == null || owner.isEmpty() || owner.length() > 19 || owner.charAt(0) == '0') return null;
+        for (int i = 0; i < owner.length(); i++) {
+            char c = owner.charAt(i);
+            if (c < '0' || c > '9') return null;
+        }
+        if (("ENABLE_PHOTO_EDIT_DOODLE_BLUR_" + owner).equals(key)) return "blur_brush";
+        if (("ENABLE_PRELOAD_PHOTO_DETAILS_VIEWFULL_" + owner).equals(key)) return "no_adjacent";
+        return null;
+    }
+
+    static boolean photoResult(String option, boolean original, boolean enabled) {
+        if (!enabled) return original;
+        if ("blur_brush".equals(option)) return true;
+        if ("no_adjacent".equals(option)) return false;
+        return original;
+    }
+
+    public static boolean photoEditorOrFeed(String key, boolean original) {
+        if (!installed("hidden-zalo-features")) return original;
+        String owner = account();
+        String option = photoOption(key, owner);
+        if (option == null || !onHere(ctx(), option) || !owner.equals(account())) return original;
+        boolean result = photoResult(option, original, true);
+        if (result != original) Transparency.hit(option);
+        return result;
+    }
 }
