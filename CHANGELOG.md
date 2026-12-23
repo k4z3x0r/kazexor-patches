@@ -1,3 +1,9 @@
+## [1.163.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.24...v1.163.0-dev.25) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** align avatar switches, preview all colors and respect reduced motion ([c8f0504](https://github.com/k4z3x0r/kazexor-patches/commit/c8f0504c288c334590486f47cffb5a8093c74686))
+
 ## [1.163.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.23...v1.163.0-dev.24) (2026-12-23)
 
 ### 🐛 Bug Fixes
