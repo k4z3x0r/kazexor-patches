@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.19** (`dev`) · **211 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.20** (`dev`) · **211 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -251,7 +251,7 @@
 | **Video Call Beauty, Rotation, Volume Boost &amp; HUD** | Adds GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts. |
 | **Video Call Speaker Volume Fix** | [Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume |
 | **Visible Profile Image Export** | Confirm a local copy of a displayed avatar or cover. Protected windows are excluded. |
-| **Voice Note Mic Gain &amp; Noise Gate DSP** | Includes high-quality voice recording. Live gain and noise filtering are unavailable until the recorder input is verified. |
+| **Voice Note Mic Gain &amp; Noise Gate DSP** | Trim downloaded voice notes, adjust gain, gate quiet samples and preview a 16 kHz AAC copy before saving. Does not process the live microphone. |
 | **Wristwatch Video Speaker Routing** | Prefer the phone speaker when the only external call route is an identified watch. |
 | **Zalo Core &amp; Aurora Hub** | [11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios &amp; Undo • 1-Tap Safe Mode • Live Hook Health &amp; Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu<br><sub>Options: Feedback gateway URL</sub> |
 | **Zalo custom app name** | [Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package<br><sub>Options: Launcher app name</sub> |

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.19",
+  "version": "1.163.0-dev.20",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -7669,7 +7669,7 @@
     },
     {
       "name": "Voice Note Mic Gain & Noise Gate DSP",
-      "description": "Includes high-quality voice recording. Live gain and noise filtering are unavailable until the recorder input is verified.",
+      "description": "Trim downloaded voice notes, adjust gain, gate quiet samples and preview a 16 kHz AAC copy before saving. Does not process the live microphone.",
       "default": true,
       "category": "02 · Calls & Media",
       "compatiblePackages": [

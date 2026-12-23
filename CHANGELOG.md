@@ -1,3 +1,9 @@
+## [1.163.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.19...v1.163.0-dev.20) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** trim, normalize and preview a private AAC voice copy before saving ([281b60d](https://github.com/k4z3x0r/kazexor-patches/commit/281b60d1466787779ef985ab597f97ce08f6d3fb))
+
 ## [1.163.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.18...v1.163.0-dev.19) (2026-12-23)
 
 ## [1.163.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.17...v1.163.0-dev.18) (2026-12-23)
