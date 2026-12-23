@@ -714,6 +714,7 @@ public final class SettingsBackup extends Fragment {
         if (ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT.equals(key)) {
             return (value == 100 || value == 125 || value == 150 || value == 200) ? value : 100;
         }
+        if (ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key) && value == 2) return 2;
         if (ZaxorPrefs.CALL_SHIELD_MODE.equals(key) || ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key)) {
             return Math.max(0, Math.min(1, value));
         }
