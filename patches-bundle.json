@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T06:03:31",
-  "description": "## [1.160.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.2...v1.160.1-dev.3) (2026-12-23)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.160.1-dev.3/patches-1.160.1-dev.3.mpp",
+  "created_at": "2026-12-23T06:31:30",
+  "description": "## [1.160.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.3...v1.160.1-dev.4) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** bind call prompts to floating chats and refine call filtering and glass [zalo-901-preview] ([573c8b4](https://github.com/k4z3x0r/kazexor-patches/commit/573c8b4c48cb6cce87ef7c702b7d30f977deabe2))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.160.1-dev.4/patches-1.160.1-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.160.1-dev.3"
+  "version": "1.160.1-dev.4"
 }
