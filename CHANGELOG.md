@@ -1,3 +1,9 @@
+## [1.160.1-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.3...v1.160.1-dev.4) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** bind call prompts to floating chats and refine call filtering and glass [zalo-901-preview] ([573c8b4](https://github.com/k4z3x0r/kazexor-patches/commit/573c8b4c48cb6cce87ef7c702b7d30f977deabe2))
+
 ## [1.160.1-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.2...v1.160.1-dev.3) (2026-12-23)
 
 ## [1.160.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.160.1-dev.1...v1.160.1-dev.2) (2026-12-22)
