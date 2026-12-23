@@ -157,7 +157,13 @@ class ZaloExtensionSyncTest {
     fun `Zalo Recommended defaults bundle all safe runtime features and reserve default-false strictly for opt-in packaging, static, hardware, or experimental patches`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val patchesRoot = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo")
-        val allowedOptInVars = emptySet<String>()
+        val allowedOptInVars = setOf(
+            "amoledThemePatch",
+            "changeAppNamePatch",
+            "changePhotosPickerPackagePatch",
+            "clonePackagePatch",
+            "fixVideoCallVolumePatch",
+        ) + if (File(patchesRoot, "Zalo901Preview.kt").isFile) setOf("labAudio", "labMaps") else emptySet()
         val patchDeclRe = Regex("""val\s+(\w+)\s*=\s*patch\s*\(([\s\S]*?)\)\s*\{""")
         val nameRe = Regex("""name\s*=\s*"([^"]+)"""")
         val defaultRe = Regex("""default\s*=\s*(true|false)""")
@@ -179,10 +185,10 @@ class ZaloExtensionSyncTest {
         val preview = File(patchesRoot, "Zalo901Preview.kt")
         val expected = if (preview.isFile) {
             val declarations = patchDeclRe.findAll(preview.readText()).map { it.groupValues[1] }.toList()
-            assertTrue(declarations == listOf("bubbleCallPreview", "chatRimPreview"), "Unexpected Zalo preview declarations")
-            28
-        } else 26
-        assertTrue(totalNamed == expected, "Expected $expected Zalo patches (all default ON), found $totalNamed")
+            assertTrue(declarations == listOf("bubbleCallPreview", "chatRimPreview", "labAlerts", "labInbox", "labDrafts", "labArchive", "labOA", "labNetwork", "labComposer", "labColors", "labAudio", "labProfile", "labOcr", "labMaps"), "Unexpected Zalo preview declarations")
+            79
+        } else 65
+        assertTrue(totalNamed == expected, "Expected $expected Zalo patches, found $totalNamed")
         assertTrue(
             foundOff == allowedOptInVars,
             "Zalo default=false patches drifted! Expected $allowedOptInVars, found $foundOff",

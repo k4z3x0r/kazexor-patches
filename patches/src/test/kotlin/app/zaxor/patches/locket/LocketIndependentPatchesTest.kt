@@ -98,14 +98,14 @@ class LocketIndependentPatchesTest {
     }
 
     @Test
-    fun `Exactly 42 public Locket patches are declared`() {
+    fun `Exactly 47 public Locket patches are declared`() {
         val root = locateRepoRoot()
         val dir = File(root, "patches/src/main/kotlin/app/zaxor/patches/locket")
         val regex = Regex("""val\s+\w+\s*=\s*(?:bytecodePatch|resourcePatch|patch)\s*\(\s*name\s*=\s*"([^"]+)"""")
         val names = dir.walkTopDown().filter { it.isFile && it.extension == "kt" }
             .flatMap { f -> regex.findAll(f.readText()).map { it.groupValues[1] } }
             .toList()
-        assertEquals(42, names.size, "Expected 42 public Locket patches, found ${names.size}")
-        assertTrue(names.toSet().size == 42, "All 42 Locket patch names must be unique")
+        assertEquals(47, names.size, "Expected 47 public Locket patches, found ${names.size}")
+        assertTrue(names.toSet().size == 47, "All 47 Locket patch names must be unique")
     }
 }

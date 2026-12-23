@@ -1,4 +1,8 @@
-# Development catalog review
+# Restored catalog
+
+The [restoration record](../engineering/2026-12-23-restored-catalog.md) covers 197 listings across four apps. See the [current registry](provenance-registry.json) for source and permission details. The decision ledger and device results below describe the earlier review only.
+
+## Historical review of the 85-entry candidate (2026-12-22)
 
 The [200-entry baseline](https://github.com/k4z3x0r/kazexor-patches/blob/31a2ef14f841f9407ace7de56dd3d51d8590fc28/docs/PROVENANCE_AUDIT.md) remains available. The [decision ledger](../engineering/catalog-review.json) links each prior entry to implementation anchors, comparison results and its disposition. The [registry](provenance-registry.json) retains 217 file credits, including sources outside the candidate.
 
@@ -16,7 +20,7 @@ The candidate carries forward 79 local implementation labels and six substantial
 
 ## Launcher code held after tracing earlier imports
 
-Two baseline ORIGINAL labels are disputed. The ledger preserves the historical labels and records the revised decisions separately. Neither patch is selectable.
+Two baseline ORIGINAL labels are disputed. The ledger preserves the historical labels and records the revised decisions separately. Both were withheld in the 85-entry candidate. The restored catalog credits Nezumi for both as UPSTREAM_PERMITTED.
 
 - Photos launcher icons follow the [Nezumi alias loop](https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/CustomAppIconPatch.kt#L422), including shortcut metadata cloning and ordered insertion. Photos discovers the target dynamically and handles missing icon resources.
 - Zalo launcher naming follows the [Nezumi launcher filter](https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/ClonePackagePatch.kt#L121). The standalone patch adds label validation and reports missing targets.

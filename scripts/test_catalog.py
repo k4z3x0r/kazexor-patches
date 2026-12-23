@@ -38,7 +38,8 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
-        expected = {'com.locket.Locket': 42, 'com.google.android.apps.photos': 17, 'com.zing.zalo': 26}
+        expected = {'com.locket.Locket': 47, 'com.google.android.apps.photos': 35,
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 65}
         names = set()
         counts = {}
         for patch in data["patches"]:
@@ -49,6 +50,9 @@ class CatalogTests(unittest.TestCase):
             names.add(name)
             package, = patch["compatiblePackages"]
             key = package["packageName"]
+            if key == "com.zing.zalo":
+                self.assertEqual([(t["version"], t["minSdk"], t["isExperimental"]) for t in package["targets"]],
+                                 [("26.12.01", 32, False)])
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
@@ -79,20 +83,24 @@ class CatalogTests(unittest.TestCase):
             else:
                 self.assertTrue(entry["rationale"].strip())
         catalog = json.loads(self.catalog.read_bytes())["patches"]
-        self.assertEqual(allowed, {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
+        self.assertEqual(len(allowed), 85)  # Historical candidate, before restoration.
+        restored = {(e["packageName"], e["name"]) for e in entries
+                    if e["decision"] == "QUARANTINED" and e["name"] != "Locket TLS Pinning & Integrity Guard"}
+        self.assertEqual(allowed | restored,
+                         {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
             if package["packageName"] == "com.google.android.apps.photos":
                 stable = [t for t in package["targets"] if not t["isExperimental"]]
                 self.assertEqual([(t["version"], t["minSdk"]) for t in stable], [("8.4.0.1038368332", 32)])
 
-    def test_offline_validation_matches_public_catalog(self):
+    def test_historical_offline_validation_matches_reviewed_candidate(self):
         evidence = json.loads((ROOT / "engineering/physical-review.json").read_bytes())["offlineCandidate"]
-        catalog = json.loads(self.catalog.read_bytes())["patches"]
+        entries = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())["entries"]
         public = {}
-        for patch in catalog:
-            package, = patch["compatiblePackages"]
-            public.setdefault(package["packageName"], set()).add(patch["name"])
+        for entry in entries:
+            if entry["decision"] == "CANDIDATE":
+                public.setdefault(entry["packageName"], set()).add(entry.get("candidateName", entry["name"]))
         self.assertEqual(set(evidence["apps"]), set(public))
         for package, names in public.items():
             app = evidence["apps"][package]

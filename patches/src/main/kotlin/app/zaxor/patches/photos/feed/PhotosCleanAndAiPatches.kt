@@ -190,8 +190,7 @@ private const val ANCHOR_IMMEDIATE_FUTURE = "com.google.common.util.concurrent.I
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosHideAiToolsPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Hide AI & Gemini tools",
     description = "[6 Features] • Live Toggleable Hiding of Ask Photos • Gemini Integration • Help Me Edit • Magic Editor • Remix & Photo-to-Video • Generative Create Tools",
     default = true,
 ) {
@@ -398,8 +397,7 @@ val photosHideAiToolsPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosHideStoragePromosPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Hide Google One, storage & print store promos",
     description = "Hides Google One upgrade banners, backup nags, winback offers, account storage upsells, and photo-book/print store promotional cards while preserving real storage-full and legal notices.",
     default = true,
 ) {
@@ -449,8 +447,7 @@ val photosHideStoragePromosPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosHideMemoriesCarouselPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Hide Memories nags & top stories carousel",
     description = "Suppresses 'Try this' launch cards, Creations promo tips, and optionally hides the top Memories stories carousel on the main photo grid.",
     default = true,
 ) {
@@ -496,8 +493,7 @@ private val hideUpdatesTabOption = booleanOption(
 
 @Suppress("unused")
 val photosCustomizeBottomNavPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Customize bottom nav, floating dock & Story fonts",
     description = "[5 Tabs + Dock + Fonts] • Selectively Hide Ask, Create, Updates, Collections, or Search Tabs • Native FloatingTabBarLayout pill styling & StoryViewActivity custom typography live",
     default = true,
 ) {
@@ -536,8 +532,7 @@ val photosCustomizeBottomNavPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosRemoveTelemetryPatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Photos zero-telemetry privacy shield",
     description = "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
     default = true,
 ) {
