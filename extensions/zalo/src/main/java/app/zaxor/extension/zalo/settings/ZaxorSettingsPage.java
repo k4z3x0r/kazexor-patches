@@ -4414,7 +4414,7 @@ public final class ZaxorSettingsPage {
     private static void addAvatarCometRows(LinearLayout list, Context context, SharedPreferences prefs,
             boolean darkMode, boolean vietnamese) {
         LinearLayout group = ZaloUi.linkedRows(list, context, darkMode);
-        View[] children = new View[3];
+        View[] children = new View[4];
         boolean master = prefs.getBoolean(ZaxorPrefs.AVATAR_COMET_ENABLED, false);
         String masterLabel = vietnamese ? "Viền sao băng cho ảnh đại diện" : "Avatar comet border";
         String masterNote = vietnamese
@@ -4438,6 +4438,9 @@ public final class ZaxorSettingsPage {
             prefs.getBoolean(ZaxorPrefs.AVATAR_COMET_LIST, false), darkMode,
             (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.AVATAR_COMET_LIST, checked).apply());
 
+        children[3] = ChatAvatarComet.preview(context);
+        group.addView(children[3], new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         String colorTitle = vietnamese ? "Màu sao băng" : "Comet color";
         View colorRow = ZaloUi.row(context, colorTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
         TextView colorLabel = ZaloUi.rowTitle(colorRow);
@@ -4456,6 +4459,7 @@ public final class ZaxorSettingsPage {
                 vietnamese ? "Chọn màu dải sao băng quay quanh ảnh đại diện" : "Pick comet glow trail color",
                 colorLabels, current, which -> {
                     prefs.edit().putInt(ZaxorPrefs.AVATAR_COMET_COLOR, which).apply();
+                    children[3].invalidate();
                     updateColorNote.run();
                 });
         });
