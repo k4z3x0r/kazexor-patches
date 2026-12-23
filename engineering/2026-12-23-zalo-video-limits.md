@@ -9,3 +9,9 @@ Focused Java compilation and 107 JUnit tests PASS after correcting a test which 
 Separate voice research found AudioRecord reads in video capture and WebRTC. The two observed voice recorder starts use MediaRecorder. No live voice-note PCM gain point established. Leave those capture paths intact.
 
 CI 51360396351 and Release 51360396499 failed at PatchTest.ownerLookup. Register the six video helpers under FORCE_HIGHEST_VIDEO_QUALITY. Focused suite including PatchTest PASS (113 tests from the extension module working directory). No bundle was published by the failed run.
+
+## Verified development release
+
+Source `1fd2e6ce` and diagnostic fix `beaa71db`. CI 51361583818, CodeQL 51361583608 and Release 51361583617 PASS. Tag `v1.163.0-dev.28` at `5da03f2e`, feed `63722ded`. Downloaded `patches-1.163.0-dev.28.mpp` SHA-256 `8c8897f12ea55ea6c007323589dbf6919819bb94b658dcc63f651e372a72c622` matches GitHub asset digest and verified attestation. All three video preference keys and the bitrate row title are present in the Zalo extension. Verified 79 unique Morphe titles, 72 recommended, 7 optional, 40 source commit references and 10 issue scenarios in the local checklist. No phone install or live transmission. Rollback via the verified dev.27 bundle on a fresh authorized stock input.
+
+Two additional findings from the patched sample have been saved to kzx. The native mic command updates state before resolving either a one-to-one or group peer, so a UI toggle cannot establish actual mute. The native message jump requires a MessageId that Calendar currently does not retain. Its click wrapper also updates UI and sends analytics. Neither research finding is exposed as a working option.
