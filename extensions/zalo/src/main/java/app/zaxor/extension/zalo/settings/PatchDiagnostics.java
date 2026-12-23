@@ -42,8 +42,9 @@ final class PatchDiagnostics {
         if (ZaxorPrefs.isMasterPaused(a)) rows.add(label(a, "Master pause enabled", "Đang tạm dừng chung"));
         for (Patch patch : Patch.values()) {
             if (patch == Patch.CORE) continue;
-            boolean connected = patch != Patch.VOICE_NOTE_DSP && patch != Patch.HIDDEN_CHAT_SHIELD;
+            boolean connected = patch != Patch.VOICE_NOTE_DSP && (patch != Patch.HIDDEN_CHAT_SHIELD || Wave901.installed("message-bookmarks"));
             boolean disabled = switch (patch) {
+                case HIDDEN_CHAT_SHIELD -> !app.zaxor.extension.zalo.passcode.ZaloHiddenChatShield.isEnabled(a);
                 case CALL_AUTOMATION -> !ZaxorPrefs.bool(a, ZaxorPrefs.CALL_AUTOMATION_ENABLED, false)
                     || !ZaxorPrefs.bool(a, ZaxorPrefs.CALL_RECORDING_AUTO, false);
                 case SCHEDULED_MESSAGES -> !app.zaxor.extension.zalo.chat.ZaloScheduledMessages.isEnabled(a);

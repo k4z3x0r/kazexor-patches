@@ -46,6 +46,16 @@ final class ChatCalendar {
         return days;
     }
 
+    static boolean needsReply(List<Record> rows) {
+        Record last = null;
+        for (Record row : rows) {
+            if (row == null || row.timestamp <= 0) continue;
+            if (last == null || row.timestamp > last.timestamp || (row.timestamp == last.timestamp && row.outgoing)) last = row;
+        }
+        return last != null && !last.outgoing && !last.sender.trim().isEmpty();
+    }
+
+    private final boolean unanswered;
     private final Activity activity;
     private final String account, chat;
     private final Map<Integer, Day> days;
@@ -55,6 +65,7 @@ final class ChatCalendar {
         this.account = account;
         this.chat = chat;
         days = index(rows, Calendar.getInstance());
+        unanswered = needsReply(rows);
     }
 
     private boolean visible() { return ArchiveTools.visible(activity, account, chat, "calendar"); }
@@ -79,7 +90,7 @@ final class ChatCalendar {
                 + (day.rows.size() - day.sent) + t(" received · ", " tin đến · ") + day.sent + t(" sent · ", " tin đi · ")
                 + day.attachments + t(" local media paths", " đường dẫn media");
         }
-        display(new AlertDialog.Builder(activity).setTitle(t("Recent messages by day", "Tin gần đây theo ngày"))
+        AlertDialog.Builder summary = new AlertDialog.Builder(activity).setTitle(t("Recent messages by day", "Tin gần đây theo ngày"))
             .setItems(titles, (d, i) -> open(ordered.get(i)))
             .setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(t("Pick date", "Chọn ngày"), (d, i) -> {
@@ -88,7 +99,16 @@ final class ChatCalendar {
                 latest.setTimeInMillis(ordered.get(0).rows.get(0).timestamp);
                 new DatePickerDialog(activity, (picker, y, m, day) -> open(days.get(dateKey(y, m, day))),
                     latest.get(Calendar.YEAR), latest.get(Calendar.MONTH), latest.get(Calendar.DAY_OF_MONTH)).show();
-            }));
+            });
+        if (unanswered && Wave901.installed("local-message-reminders")
+                && app.zaxor.extension.zalo.chat.MessageReminders.isEnabled(activity)) {
+            summary.setPositiveButton(t("Remind me to reply", "Nhắc tôi trả lời"), (dialog, which) -> {
+                if (visible() && app.zaxor.extension.zalo.chat.MessageReminders.isEnabled(activity))
+                    app.zaxor.extension.zalo.chat.MessageReminders.showScheduleDialog(activity, chat,
+                        t("Reply reminder", "Nhắc trả lời"), null);
+            });
+        }
+        display(summary);
     }
 
     private void open(Day day) {

@@ -7550,7 +7550,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
-          "line": 51,
+          "line": 52,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static Notification group(Notification n,Object model){",
           "originalLine": 51
@@ -7607,7 +7607,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
-          "line": 174,
+          "line": 205,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean draft(Object host){",
           "originalLine": 174
@@ -7635,7 +7635,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ConversationTools.java",
-          "line": 120,
+          "line": 151,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static void bind(View v,Object model){",
           "originalLine": 120

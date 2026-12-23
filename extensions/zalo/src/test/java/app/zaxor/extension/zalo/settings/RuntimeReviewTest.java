@@ -8,6 +8,7 @@ import app.zaxor.extension.zalo.chat.ZaloScheduledMessages;
 import app.zaxor.extension.zalo.chat.ZaloScheduledMessages.Entry;
 import app.zaxor.extension.zalo.media.ZaloMediaAutoPurge;
 import java.io.File;
+import app.zaxor.extension.zalo.chat.MessageBookmarks;
 import app.zaxor.extension.zalo.chat.ChatExporter.Record;
 import java.util.Arrays;
 import java.util.Map;
@@ -127,5 +128,34 @@ public class RuntimeReviewTest {
             assertFalse(app.zaxor.extension.zalo.navigation.GlassPresetCode.readInto(bad, draft));
             assertEquals(code, app.zaxor.extension.zalo.navigation.GlassPresetCode.encode(draft));
         }
+    }
+
+    @Test public void bookmarkNotesKeepOldDataReadableAndSearchable() {
+        MessageBookmarks.Entry old = new MessageBookmarks.Entry("m1", "c", "", "hello", 1L, 2L);
+        MessageBookmarks.Entry marked = new MessageBookmarks.Entry("m2", "c", "", "hello", 3L, 4L, "Meeting", 3);
+        java.util.List<MessageBookmarks.Entry> list = MessageBookmarks.parseEntries(MessageBookmarks.serializeEntries(Arrays.asList(old, marked)));
+        assertEquals(2, list.size());
+        assertEquals(0, list.get(0).color);
+        assertEquals("", list.get(0).note);
+        assertEquals(3, list.get(1).color);
+        assertEquals("m2", MessageBookmarks.filterEntries(list, "c", "MEETING").get(0).key);
+        assertEquals(0, MessageBookmarks.filterEntries(list, "other", "meeting").size());
+        assertEquals(0, new MessageBookmarks.Entry("m3", "c", "", "text", 1, 2, "", 99).color);
+    }
+
+    @Test public void groupsPreserveLegacyFavoritesAndSeparateAccounts() {
+        assertEquals(ConversationTools.store("a"), ConversationTools.groupStore("a", 0));
+        assertEquals(ConversationTools.store("a"), ConversationTools.groupStore("a", 99));
+        assertNotEquals(ConversationTools.groupStore("a", 1), ConversationTools.groupStore("a", 2));
+        assertNotEquals(ConversationTools.groupStore("a", 1), ConversationTools.groupStore("b", 1));
+    }
+
+    @Test public void replyPromptRequiresAnIdentifiableLatestIncomingRecord() {
+        Record incoming = new Record("A", false, 8L, "hello");
+        assertTrue(ChatCalendar.needsReply(Arrays.asList(incoming, new Record("me", true, 7L, "hi"))));
+        assertFalse(ChatCalendar.needsReply(Arrays.asList(incoming, new Record("me", true, 8L, "ok"))));
+        assertFalse(ChatCalendar.needsReply(Arrays.asList(incoming, new Record("me", true, 9L, "ok"))));
+        assertFalse(ChatCalendar.needsReply(Collections.singletonList(new Record("", false, 10L, ""))));
+        assertFalse(ChatCalendar.needsReply(Collections.emptyList()));
     }
 }

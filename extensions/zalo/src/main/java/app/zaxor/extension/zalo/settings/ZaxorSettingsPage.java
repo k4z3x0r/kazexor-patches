@@ -1315,6 +1315,32 @@ public final class ZaxorSettingsPage {
                 if (act != null) app.zaxor.extension.zalo.call.ZaloCallAutomation.openRulesDialog(act);
             });
         }
+        if ((features3 & FEATURE3_HIDDEN_CHAT_SHIELD) != 0 && Wave901.installed("message-bookmarks")) {
+            String title = ConversationTools.label(context, "Authenticate before searching bookmarks", "Xác thực trước khi tìm trong kho đánh dấu");
+            boolean[] restoring = {false};
+            View shield = ZaloUi.toggleRow(list, context, title, "lock",
+                prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, false), darkMode,
+                (button, checked) -> {
+                    if (restoring[0]) return;
+                    android.app.Activity host = ZaloEnv.topActivity(context);
+                    Runnable restore = () -> {
+                        restoring[0] = true;
+                        try { button.setChecked(prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, false)); }
+                        finally { restoring[0] = false; button.setEnabled(true); }
+                    };
+                    if (host == null || !app.zaxor.extension.zalo.passcode.BiometricLock.isDeviceSecure(context)) {
+                        restore.run();
+                        Wave901.note(context, ConversationTools.label(context, "Set a screen lock first", "Cần đặt khóa màn hình trước"));
+                        return;
+                    }
+                    button.setEnabled(false);
+                    app.zaxor.extension.zalo.passcode.BiometricLock.authenticate(host, title, () -> {
+                        prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, checked).apply();
+                        restore.run();
+                    }, restore);
+                });
+            SettingsSearch.tagKeywords(shield, "bookmark shield authentication bao ve danh dau");
+        }
         if ((features3 & FEATURE3_MEDIA_AUTO_PURGE) != 0) {
             String autoPurgeLabel = vietnamese ? "Cho phép dọn bộ nhớ đệm cũ" : "Allow old cache cleanup";
             View autoPurgeRow = ZaloUi.toggleRow(list, context, autoPurgeLabel, "delete",
