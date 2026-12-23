@@ -1,4 +1,5 @@
 """Regression tests for the release catalog, issue forms and offline Markdown checks."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -63,6 +64,16 @@ class CatalogTests(unittest.TestCase):
 
     def test_review_decisions_match_generated_catalog(self):
         review = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())
+        restored_now = set()
+        for row in review["entries"]:
+            if row["decision"] == "RESTORED":
+                self.assertEqual(row.pop("restorationCommit"), "23c3a2822ba87dd1a6c69d8ac3a863d1efc0475c")
+                self.assertEqual(row["reviewDecision"], "QUARANTINED")
+                restored_now.add((row["packageName"], row["name"]))
+                row["decision"] = row.pop("reviewDecision")
+        # Reconstruct the complete original ledger including every historical hold and rationale.
+        historic = (json.dumps(review, indent=2, ensure_ascii=False) + "\n").encode()
+        self.assertEqual(hashlib.sha256(historic).hexdigest(), "3931183b7ac4fc5e9c12872c4da092ffa014d13434bf140c01711d507cddeba9")
         entries = review["entries"]
         self.assertEqual(len(entries), 200)
         self.assertEqual(len({(e["packageName"], e["name"]) for e in entries}), 200)
@@ -86,6 +97,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(allowed), 85)  # Historical candidate, before restoration.
         restored = {(e["packageName"], e["name"]) for e in entries
                     if e["decision"] == "QUARANTINED" and e["name"] != "Locket TLS Pinning & Integrity Guard"}
+        self.assertEqual(restored_now, restored)
         additions = json.loads((ROOT / "engineering/zalo-901-preview/selections.json").read_bytes())
         research = {("com.zing.zalo", name) for name in additions}
         self.assertEqual(len(research), 14)
