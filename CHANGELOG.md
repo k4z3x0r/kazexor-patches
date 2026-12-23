@@ -1,3 +1,9 @@
+## [1.163.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.25...v1.163.0-dev.26) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** add reversible AMOLED surfaces to the live OLED controls ([56a9bef](https://github.com/k4z3x0r/kazexor-patches/commit/56a9befb00b7f541fedb5a6385aa614147a95170))
+
 ## [1.163.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.24...v1.163.0-dev.25) (2026-12-23)
 
 ### 🐛 Bug Fixes
