@@ -278,6 +278,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CHAT_ENTITY_EXTRACTOR,
             ZaxorPrefs.IMAGE_OCR_ENABLED,
             ZaxorPrefs.IMAGE_OCR_VIEWER_BUTTON,
+            ZaxorPrefs.LIVE_BLACK,
             ZaxorPrefs.OLED_DIMMER_ENABLED,
             ZaxorPrefs.OLED_DIMMER_AUTO_NIGHT,
             ZaxorPrefs.RECALLED_MESSAGE_VAULT,

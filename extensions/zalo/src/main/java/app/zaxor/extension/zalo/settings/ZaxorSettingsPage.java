@@ -5138,6 +5138,16 @@ public final class ZaxorSettingsPage {
     private static void addOledNightDimmerRows(LinearLayout list, Context context, SharedPreferences prefs,
             boolean darkMode, boolean vietnamese) {
         LinearLayout group = ZaloUi.linkedRows(list, context, darkMode);
+        String title = ConversationTools.label(context, "Live AMOLED backgrounds", "Nền đen AMOLED trực tiếp");
+        View live = ZaloUi.toggleRow(group, context, title, "settings",
+            prefs.getBoolean(ZaxorPrefs.LIVE_BLACK, false), darkMode, (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.LIVE_BLACK, checked).apply();
+                app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(live), title, ConversationTools.label(context,
+            "Turn large dark gray backgrounds black in dark mode. Keeps wallpapers and custom colors.",
+            "Đổi nền xám đậm diện tích lớn sang đen khi dùng giao diện tối. Giữ ảnh nền và màu riêng."), darkMode);
+        SettingsSearch.tagKeywords(live, "AMOLED OLED live black dark nền đen trực tiếp");
         boolean enabled = ZaxorPrefs.rawBool(context, ZaxorPrefs.OLED_DIMMER_ENABLED, false);
         View[] children = new View[3];
 

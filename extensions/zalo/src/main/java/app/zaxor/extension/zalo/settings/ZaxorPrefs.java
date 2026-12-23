@@ -503,6 +503,7 @@ public final class ZaxorPrefs {
     /** Child of {@link #IMAGE_OCR_ENABLED}: show quick OCR pill inside full-screen image viewer; default on. */
     public static final String IMAGE_OCR_VIEWER_BUTTON = "image_ocr_viewer_button";
     /** Per-app OLED night dimmer & warm amber blue-light filter (opt-in); default off. */
+    public static final String LIVE_BLACK = "oled_live_black";
     public static final String OLED_DIMMER_ENABLED = "oled_dimmer_enabled";
     /** OLED dimmer black-veil opacity percentage (0-75); default 35. */
     public static final String OLED_DIMMER_INTENSITY = "oled_dimmer_intensity";
