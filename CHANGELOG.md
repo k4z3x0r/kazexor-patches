@@ -1,3 +1,10 @@
+## [1.163.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.4...v1.163.0-dev.5) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **catalog:** distinguish the verified restoration from historical holds ([6e4e422](https://github.com/k4z3x0r/kazexor-patches/commit/6e4e4229b5f44d0ed6334268d1bc61eb7e775482))
+* **zalo:** resolve inbox rows once, attach standalone tag pills and guard paused bookmarks ([166e91c](https://github.com/k4z3x0r/kazexor-patches/commit/166e91c855218e7a42a2ab4bf2de4efd57de1923))
+
 ## [1.163.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.3...v1.163.0-dev.4) (2026-12-23)
 
 ### ✨ New Features
