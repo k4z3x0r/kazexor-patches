@@ -253,6 +253,39 @@ public final class ZaxorExtras {
         return instanceFields == 1 && singleIntField;
     }
 
+    // Zinstant campaigns rotate copy independently of the app. Match a whole brand token
+    // in this card payload only, including JSON-escaped Unicode and URL-encoded separators.
+    private static final java.util.regex.Pattern STYLE_BRAND = java.util.regex.Pattern.compile(
+            "(?i)(?<![a-z0-9])z[\\s_\\-\\p{Zs}]*style(?![a-z0-9])");
+
+    static boolean isStylePromotion(String payload) {
+        if (payload == null || payload.length() > 262144) return false;
+        String decoded = payload;
+        if (payload.contains("\\u") || payload.contains("%")) {
+            StringBuilder out = new StringBuilder(payload.length());
+            for (int i = 0; i < payload.length(); i++) {
+                int digits = payload.startsWith("\\u", i) ? 4 : payload.charAt(i) == '%' ? 2 : 0;
+                int start = i + (digits == 4 ? 2 : 1);
+                if (digits != 0 && start + digits <= payload.length()) {
+                    int code = 0;
+                    for (int j = start; j < start + digits; j++) {
+                        int d = Character.digit(payload.charAt(j), 16);
+                        if (d < 0) { code = -1; break; }
+                        code = code * 16 + d;
+                    }
+                    if (code >= 0) {
+                        out.append((char) code);
+                        i = start + digits - 1;
+                        continue;
+                    }
+                }
+                out.append(payload.charAt(i));
+            }
+            decoded = out.toString();
+        }
+        return STYLE_BRAND.matcher(decoded).find();
+    }
+
     private static boolean isPersonalHiddenRow(Object row, boolean hideZStyle,
             boolean hideQrWallet, boolean hideZCloud, boolean hideBusinessTools) {
         if (row == null) return false;
@@ -282,15 +315,11 @@ public final class ZaxorExtras {
                 Object inner = bField != null ? bField.get(cValue) : null;
                 if (inner != null) {
                     for (Method m : inner.getClass().getDeclaredMethods()) {
-                        if (m.getParameterTypes().length == 0 && m.getReturnType() == JSONObject.class) {
+                        if (!Modifier.isStatic(m.getModifiers()) && m.getParameterTypes().length == 0 && m.getReturnType() == JSONObject.class) {
                             m.setAccessible(true);
                             Object json = m.invoke(inner);
                             if (json != null) {
-                                String lower = json.toString().toLowerCase(Locale.ROOT);
-                                if (lower.contains("zstyle") && (lower.contains("n\u1ed5i b\u1eadt tr\u00ean zalo")
-                                    || lower.contains("nh\u1ea1c cho cu\u1ed9c g\u1ecdi zalo"))) {
-                                    return true;
-                                }
+                                if (isStylePromotion(json.toString())) return true;
                             }
                             break;
                         }

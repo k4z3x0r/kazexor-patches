@@ -351,4 +351,14 @@ public class ZaxorExtrasTest {
         assertEquals(0L, ZaxorExtras.overrideDisappearingTtlMs(0L));
         assertEquals(86_400_000L, ZaxorExtras.overrideDisappearingTtlMs(86_400_000L));
     }
+
+    @Test public void seasonalZinstantBrandDoesNotRequireOldCampaignCopy() {
+        assertTrue(ZaxorExtras.isStylePromotion("zStyle - Nổi bật trên Zalo"));
+        assertTrue(ZaxorExtras.isStylePromotion("{\"zinstantdata\":{\"title\":\"Z Style • Christmas\"}}"));
+        assertTrue(ZaxorExtras.isStylePromotion("https%3A%2F%2Fzstyle.zalo.me"));
+        assertTrue(ZaxorExtras.isStylePromotion("\\u007aStyle - Winter"));
+        assertFalse(ZaxorExtras.isStylePromotion("My Documents / zCloud / Privacy"));
+        assertFalse(ZaxorExtras.isStylePromotion("buzzstyle mystyle zstyles"));
+        assertFalse(ZaxorExtras.isStylePromotion("%zz invalid"));
+    }
 }

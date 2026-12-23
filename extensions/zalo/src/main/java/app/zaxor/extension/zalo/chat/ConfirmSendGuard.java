@@ -36,6 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import app.zaxor.extension.zalo.buglog.Hits;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
+import app.zaxor.extension.zalo.settings.PhotoTextReview;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
@@ -248,7 +249,7 @@ public final class ConfirmSendGuard {
             String dialogBody = wrongGroupAlert && wrongGroupReason != null
                 ? (wrongGroupReason + "\n\n" + (vi ? "Nội dung: \"" : "Message: \"") + snippet + "\"")
                 : (vi ? "Nội dung: \"" + snippet + "\"" : "Message: \"" + snippet + "\"");
-            postConfirmDialog(activity, convId, () -> extractConvId(presenter),
+            postConfirmDialog(activity, convId, null, () -> extractConvId(presenter),
                 dialogTitle,
                 dialogBody,
                 () -> invokeOriginalSend(presenter));
@@ -274,7 +275,7 @@ public final class ConfirmSendGuard {
             Hits.confirmSendGuard();
             boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
             String desc = app.zaxor.extension.zalo.settings.LocalPolicy.fileInfo(describeMediaPayload("file", count, firstPath, vi), filePayload);
-            postConfirmDialog(activity, convId, () -> extractConvId(presenter),
+            postConfirmDialog(activity, convId, null, () -> extractConvId(presenter),
                 vi ? "Xác nhận gửi tệp đính kèm?" : "Confirm sending file?",
                 desc,
                 () -> {
@@ -303,7 +304,7 @@ public final class ConfirmSendGuard {
             Hits.confirmSendGuard();
             boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
             String desc = reviewMedia(snapshot, firstName, vi);
-            postConfirmDialog(activity, convId, () -> extractConvId(presenter),
+            postConfirmDialog(activity, convId, snapshot.size() == 1 ? firstName : null, () -> extractConvId(presenter),
                 vi ? "Xác nhận gửi ảnh / video?" : "Confirm sending media?",
                 desc,
                 () -> {
@@ -331,7 +332,7 @@ public final class ConfirmSendGuard {
             Hits.confirmSendGuard();
             boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
             String desc = needsReview(firstName) ? reviewWarning(vi) : describeMediaPayload("camera", 1, firstName, vi);
-            postConfirmDialog(activity, convId, () -> extractConvId(presenter),
+            postConfirmDialog(activity, convId, firstName, () -> extractConvId(presenter),
                 vi ? "Xác nhận gửi ảnh / video từ Camera?" : "Confirm sending camera media?",
                 desc,
                 () -> {
@@ -358,7 +359,7 @@ public final class ConfirmSendGuard {
             Hits.confirmSendGuard();
             boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
             String desc = describeMediaPayload("voice", 1, voicePath, vi);
-            postConfirmDialog(activity, convId, () -> extractConvIdFromNr4(nr4),
+            postConfirmDialog(activity, convId, null, () -> extractConvIdFromNr4(nr4),
                 vi ? "Xác nhận gửi tin nhắn thoại?" : "Confirm sending voice note?",
                 desc,
                 () -> {
@@ -387,7 +388,7 @@ public final class ConfirmSendGuard {
             Hits.confirmSendGuard();
             boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
             String desc = reviewMedia(snapshot, firstName, vi);
-            postConfirmDialog(activity, convId, () -> extractConvIdFromNr4(nr4),
+            postConfirmDialog(activity, convId, snapshot.size() == 1 ? firstName : null, () -> extractConvIdFromNr4(nr4),
                 vi ? "Xác nhận gửi ảnh / video?" : "Confirm sending media?",
                 desc,
                 () -> {
@@ -453,7 +454,7 @@ public final class ConfirmSendGuard {
                 && chat != null && !chat.isEmpty() && chat.equals(target);
     }
 
-    private static void postConfirmDialog(Activity activity, String convId, java.util.function.Supplier<String> target,
+    private static void postConfirmDialog(Activity activity, String convId, String photo, java.util.function.Supplier<String> target,
             String dialogTitle, String detailLine, Runnable onConfirmed) {
         String account = ZaloEnv.currentAccount(Patch.CONFIRM_SEND_GUARD);
         java.util.function.BooleanSupplier valid = () -> !activity.isFinishing() && !activity.isDestroyed()
@@ -469,14 +470,14 @@ public final class ConfirmSendGuard {
                 }
                 return false;
             };
-            if (check.getAsBoolean()) showConfirmDialog(activity, account + ":" + convId, dialogTitle,
+            if (check.getAsBoolean()) showConfirmDialog(activity, account, convId, photo, dialogTitle,
                     detailLine, check, onConfirmed);
         };
         if (Looper.myLooper() == Looper.getMainLooper()) show.run();
         else new Handler(Looper.getMainLooper()).post(show);
     }
 
-    private static void showConfirmDialog(Activity activity, String recipientKey, String dialogTitle,
+    private static void showConfirmDialog(Activity activity, String account, String convId, String photo, String dialogTitle,
             String detailLine, java.util.function.BooleanSupplier valid, Runnable onConfirmed) {
         boolean darkMode = ZaloUi.isDarkMode(activity,
             activity.getWindow() == null ? null : activity.getWindow().getDecorView());
@@ -511,6 +512,11 @@ public final class ConfirmSendGuard {
         body.setPadding(0, ZaloUi.px(activity, 8), 0, ZaloUi.px(activity, 14));
         box.addView(body);
 
+        if (PhotoTextReview.available(activity, account, convId, photo)) {
+            addDialogButton(activity, box, darkMode, vi ? "Kiểm tra chữ trên ảnh" : "Check photo text",
+                    ZaloUi.primaryText(activity, darkMode),
+                    () -> PhotoTextReview.scan(activity, dialog, body, account, convId, photo, valid, vi, msg));
+        }
         final boolean[] acted = { false };
         addDialogButton(activity, box, darkMode, vi ? "Gửi ngay mục này" : "Send this now",
             ZaloUi.accentColor(darkMode), () -> {
@@ -525,7 +531,7 @@ public final class ConfirmSendGuard {
                 acted[0] = true;
                 dialog.dismiss();
                 if (!valid.getAsBoolean()) return;
-                TEMP_UNLOCKED_UNTIL.put(recipientKey, SystemClock.elapsedRealtime() + TEMP_UNLOCK_MS);
+                TEMP_UNLOCKED_UNTIL.put(account + ":" + convId, SystemClock.elapsedRealtime() + TEMP_UNLOCK_MS);
                 onConfirmed.run();
             });
         addDialogButton(activity, box, darkMode, vi ? "Hủy (không gửi)" : "Cancel (do not send)",
@@ -534,7 +540,9 @@ public final class ConfirmSendGuard {
                 dialog.dismiss();
             });
 
-        dialog.setContentView(box);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(activity);
+        scroll.addView(box);
+        dialog.setContentView(scroll);
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             int width = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.88f);
