@@ -1,4 +1,4 @@
-## [1.162.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.161.0...v1.162.0-dev.1) (2026-12-23)
+## [1.162.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.161.0...v1.162.0) (2026-12-23)
 
 ### ✨ New Features
 
