@@ -1,3 +1,9 @@
+## [1.163.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.21...v1.163.0-dev.22) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preserve native pane bounds and add opt-in background diagnostics ([7295a10](https://github.com/k4z3x0r/kazexor-patches/commit/7295a10a93e01b99a7fcbe49484820a2387c77ac))
+
 ## [1.163.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.20...v1.163.0-dev.21) (2026-12-23)
 
 ### 🐛 Bug Fixes
