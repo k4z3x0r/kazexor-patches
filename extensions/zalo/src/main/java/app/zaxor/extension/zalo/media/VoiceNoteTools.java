@@ -56,6 +56,8 @@ public final class VoiceNoteTools {
 
     private VoiceNoteTools() { }
 
+    static java.util.concurrent.Executor voiceWorker() { return IO_EXECUTOR; }
+
     public static float normalizeSpeed(float raw) {
         if (!Float.isFinite(raw) || raw < 0.75f) return 1.0f;
         float best = 1.0f;

@@ -27,8 +27,8 @@ import app.zaxor.extension.zalo.voice.ZaloVoiceDspStudio;
 import java.io.File;
 import java.util.concurrent.Executor;
 
-/** One foreground selection. Never replaces a recording or dispatches a message. */
-final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
+/** A private copy. Only a guarded recording can expose an explicit dispatch action. */
+public final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
     static final int ID = 0x5A585643;
     private final Activity a;
     private final String account, chat, lang;
@@ -38,6 +38,23 @@ final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
     private volatile boolean closed;
     private MediaPlayer player;
     private File preview;
+    private java.util.function.BooleanSupplier recipient;
+    private java.util.function.BiPredicate<File, Integer> send;
+
+    public static boolean canEditRecording(Activity a, String chat) {
+        return Wave901.installed("voice-note-dsp") && ZaloVoiceDspStudio.isEnabled(a)
+                && allowed(a, ZaloEnv.currentAccount(Patch.VOICE_NOTE_DSP), chat);
+    }
+
+    public static void recording(Activity a, String chat, String path, java.util.function.BooleanSupplier recipient,
+            java.util.function.BiPredicate<File, Integer> send) {
+        if (!canEditRecording(a, chat) || !recipient.getAsBoolean()) return;
+        VoiceCopyEditor editor = new VoiceCopyEditor(a, chat, VoiceNoteTools.voiceWorker());
+        editor.recipient = recipient;
+        editor.send = send;
+        try { if (editor.current()) editor.load(path); }
+        catch (RuntimeException unavailable) { editor.fail(); }
+    }
 
     static boolean available(Context c, Object message, Object session) {
         return c != null && Wave901.installed("voice-note-dsp") && MessageMenuRegistry.isVoiceNotePatchApplied()
@@ -76,7 +93,7 @@ final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
 
     private String t(String en, String vi) { return AuroraI18n.selectEnViOrTr(lang, en, vi); }
     private boolean current() {
-        return !closed && a == ZaloEnv.resumedActivity(a) && ZaloVoiceDspStudio.isEnabled(a)
+        return !closed && (recipient == null || recipient.getAsBoolean()) && a == ZaloEnv.resumedActivity(a) && ZaloVoiceDspStudio.isEnabled(a)
             && allowed(a, account, chat) && account.equals(ZaloEnv.currentAccount(Patch.VOICE_NOTE_DSP));
     }
     private TextView text(String value) {
@@ -93,7 +110,9 @@ final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
         return b;
     }
     private void fail() {
-        if (current()) Toast.makeText(a, t("Could not edit this note. Download it first and check codec support.",
+        if (current() && send != null) Toast.makeText(a, t("Recording unavailable. Nothing was sent.",
+                "Không đọc được bản ghi. Chưa gửi tin thoại."), Toast.LENGTH_LONG).show();
+        else if (current()) Toast.makeText(a, t("Could not edit this note. Download it first and check codec support.",
             "Không chỉnh được tin này. Hãy tải tin trước và kiểm tra bộ mã hóa."), Toast.LENGTH_LONG).show();
         close();
     }
@@ -108,6 +127,10 @@ final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
                 if (stale != null) for (File old : stale) {
                     if (old.getName().startsWith("clip-") && old.getName().endsWith(".m4a")
                             && old.lastModified() < System.currentTimeMillis() - 3600000L) old.delete();
+                }
+                if (stale != null) for (File old : stale) {
+                    if (old.getName().startsWith("outgoing-") && old.getName().endsWith(".m4a")
+                            && old.lastModified() < System.currentTimeMillis() - 86400000L) old.delete();
                 }
                 File src = VoiceNoteTools.resolveSafeVoiceFile(a, path);
                 if (closed || src == null) { a.runOnUiThread(this::fail); return; }
@@ -186,6 +209,24 @@ final class VoiceCopyEditor implements Application.ActivityLifecycleCallbacks {
                     try { if (mp.isPlaying()) mp.pause(); else mp.start(); } catch (RuntimeException e) { fail(); }
                 });
                 button(t("Edit again", "Chỉnh lại"), () -> { discard(); edit(pcm, dir); });
+                if (send != null) {
+                    button(t("Send edited voice note", "Gửi tin thoại đã chỉnh"), () -> {
+                        if (preview != file || !file.isFile() || file.length() == 0) { fail(); return; }
+                        int ms;
+                        try { ms = mp.getDuration(); }
+                        catch (IllegalStateException unavailable) { fail(); return; }
+                        if (ms < 100 || ms > 91000) { fail(); return; }
+                        File outgoing = new File(dir, "outgoing-" + java.util.UUID.randomUUID() + ".m4a");
+                        if (!file.renameTo(outgoing)) { fail(); return; }
+                        preview = null;
+                        close();
+                        if (!recipient.getAsBoolean() || !canEditRecording(a, chat) || !send.test(outgoing, ms)) {
+                            outgoing.delete();
+                            Toast.makeText(a, t("Could not hand off the clip to Zalo.", "Không chuyển được đoạn ghi âm cho Zalo."), Toast.LENGTH_LONG).show();
+                        }
+                    });
+                    return;
+                }
                 button(t("Save copy to Music/ZaloVoiceNotes", "Lưu bản sao vào Music/ZaloVoiceNotes"), () -> {
                     preview = null;
                     close();

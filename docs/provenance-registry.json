@@ -2181,7 +2181,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/VoiceNoteTools.java",
-          "line": 99,
+          "line": 101,
           "commit": "cffadd13857ca1367808c9ccf057fe40062883bb",
           "anchor": "public static float resolveRememberedVoiceSpeedPure(",
           "originalLine": 126
@@ -2738,7 +2738,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConfirmSendGuardPatch.kt",
-          "line": 211,
+          "line": 214,
           "commit": "3de004e285d74596f953d5c0bc79886e1f741e3e",
           "anchor": "method.addInstructionsWithLabels(",
           "originalLine": 222

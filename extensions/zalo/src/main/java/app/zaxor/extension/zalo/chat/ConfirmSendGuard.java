@@ -36,6 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import app.zaxor.extension.zalo.buglog.Hits;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
+import app.zaxor.extension.zalo.media.VoiceCopyEditor;
 import app.zaxor.extension.zalo.settings.PhotoTextReview;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
@@ -365,7 +366,7 @@ public final class ConfirmSendGuard {
                 () -> {
                     markInFlight(convId);
                     invokeWithBypass(nr4, bakedVoiceSendMethodName(), new Object[] { voicePath });
-                });
+                }, voicePath, nr4);
             return true;
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CONFIRM_SEND_GUARD, TAG, "interceptVoiceSend failed", failure);
@@ -454,8 +455,30 @@ public final class ConfirmSendGuard {
                 && chat != null && !chat.isEmpty() && chat.equals(target);
     }
 
+    private static final ThreadLocal<Integer> EDITED_MS = new ThreadLocal<>();
+    public static String voiceEditBinding() { return ""; }
+    public static int editedDuration(int original) {
+        Integer duration = EDITED_MS.get();
+        return duration == null ? original : duration;
+    }
+    public static List<?> editedWaveform(List<?> original) {
+        // The board samples describe the untrimmed recording. Zalo accepts an empty list when no board exists.
+        return EDITED_MS.get() == null ? original : new ArrayList<>();
+    }
+    static boolean withEditedDuration(int ms, java.util.function.BooleanSupplier dispatch) {
+        if (ms < 100 || ms > 91000 || EDITED_MS.get() != null) return false;
+        EDITED_MS.set(ms);
+        try { return dispatch.getAsBoolean(); }
+        finally { EDITED_MS.remove(); }
+    }
+
     private static void postConfirmDialog(Activity activity, String convId, String photo, java.util.function.Supplier<String> target,
             String dialogTitle, String detailLine, Runnable onConfirmed) {
+        postConfirmDialog(activity, convId, photo, target, dialogTitle, detailLine, onConfirmed, null, null);
+    }
+
+    private static void postConfirmDialog(Activity activity, String convId, String photo, java.util.function.Supplier<String> target,
+            String dialogTitle, String detailLine, Runnable onConfirmed, String recording, Object voiceOwner) {
         String account = ZaloEnv.currentAccount(Patch.CONFIRM_SEND_GUARD);
         java.util.function.BooleanSupplier valid = () -> !activity.isFinishing() && !activity.isDestroyed()
                 && ZaloEnv.resumedActivity(activity.getApplicationContext()) == activity
@@ -471,14 +494,14 @@ public final class ConfirmSendGuard {
                 return false;
             };
             if (check.getAsBoolean()) showConfirmDialog(activity, account, convId, photo, dialogTitle,
-                    detailLine, check, onConfirmed);
+                    detailLine, check, onConfirmed, recording, voiceOwner);
         };
         if (Looper.myLooper() == Looper.getMainLooper()) show.run();
         else new Handler(Looper.getMainLooper()).post(show);
     }
 
     private static void showConfirmDialog(Activity activity, String account, String convId, String photo, String dialogTitle,
-            String detailLine, java.util.function.BooleanSupplier valid, Runnable onConfirmed) {
+            String detailLine, java.util.function.BooleanSupplier valid, Runnable onConfirmed, String recording, Object voiceOwner) {
         boolean darkMode = ZaloUi.isDarkMode(activity,
             activity.getWindow() == null ? null : activity.getWindow().getDecorView());
         boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_SEND_GUARD, activity);
@@ -518,6 +541,18 @@ public final class ConfirmSendGuard {
                     () -> PhotoTextReview.scan(activity, dialog, body, account, convId, photo, valid, vi, msg));
         }
         final boolean[] acted = { false };
+        if (recording != null && voiceOwner != null && "ready".equals(voiceEditBinding())
+                && VoiceCopyEditor.canEditRecording(activity, convId)) {
+            addDialogButton(activity, box, darkMode, vi ? "Cắt và nghe thử trước khi gửi" : "Trim and preview before sending",
+                    ZaloUi.primaryText(activity, darkMode), () -> {
+                        if (acted[0] || !valid.getAsBoolean()) return;
+                        acted[0] = true;
+                        dialog.dismiss();
+                        VoiceCopyEditor.recording(activity, convId, recording, valid, (file, ms) ->
+                            withEditedDuration(ms, () -> invokeWithBypass(voiceOwner, bakedVoiceSendMethodName(),
+                                new Object[] { file.getAbsolutePath() })));
+                    });
+        }
         addDialogButton(activity, box, darkMode, vi ? "Gửi ngay mục này" : "Send this now",
             ZaloUi.accentColor(darkMode), () -> {
                 if (acted[0]) return;
@@ -641,19 +676,21 @@ public final class ConfirmSendGuard {
         invokeWithBypass(presenter, bakedSendMethodName(), new Object[0]);
     }
 
-    private static void invokeWithBypass(Object target, String methodName, Object[] args) {
-        if (target == null || methodName == null) return;
+    private static boolean invokeWithBypass(Object target, String methodName, Object[] args) {
+        if (target == null || methodName == null) return false;
         BYPASS_ONCE.set(Boolean.TRUE);
         try {
             Method m = findMethodByArity(target.getClass(), methodName, args);
             if (m == null) {
                 ZaxorLog.w(Patch.CONFIRM_SEND_GUARD, TAG, "re-dispatch target missing: "
                     + target.getClass().getName() + "." + methodName);
-                return;
+                return false;
             }
             m.invoke(target, args);
+            return true;
         } catch (Throwable failure) {
             ZaxorLog.e(Patch.CONFIRM_SEND_GUARD, TAG, "re-dispatch " + methodName + " failed", failure);
+            return false;
         } finally {
             BYPASS_ONCE.remove();
         }

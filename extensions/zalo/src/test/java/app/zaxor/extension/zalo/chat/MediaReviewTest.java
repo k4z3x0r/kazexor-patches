@@ -32,4 +32,31 @@ public class MediaReviewTest {
         assertFalse(ConfirmSendGuard.sameRecipient(null, null, "b", "b"));
         assertFalse(ConfirmSendGuard.sameRecipient("a", "a", "", ""));
     }
+
+    @Test public void editedDurationIsConfinedToOneSynchronousDispatch() {
+        java.util.List<Integer> board = Arrays.asList(7, 11, 13);
+        assertEquals(5000, ConfirmSendGuard.editedDuration(5000));
+        assertSame(board, ConfirmSendGuard.editedWaveform(board));
+        assertTrue(ConfirmSendGuard.withEditedDuration(1350, () -> {
+            assertEquals(1350, ConfirmSendGuard.editedDuration(5000));
+            assertTrue(ConfirmSendGuard.editedWaveform(board).isEmpty());
+            assertFalse(ConfirmSendGuard.withEditedDuration(1500, () -> true));
+            return true;
+        }));
+        assertSame(board, ConfirmSendGuard.editedWaveform(board));
+        assertEquals(5000, ConfirmSendGuard.editedDuration(5000));
+        assertEquals(3, board.size());
+    }
+
+    @Test public void invalidOrFailedClipCannotChangeNextNote() {
+        assertFalse(ConfirmSendGuard.withEditedDuration(99, () -> { throw new AssertionError(); }));
+        assertFalse(ConfirmSendGuard.withEditedDuration(91001, () -> { throw new AssertionError(); }));
+        assertFalse(ConfirmSendGuard.withEditedDuration(100, () -> false));
+        try {
+            ConfirmSendGuard.withEditedDuration(2200, () -> { throw new IllegalStateException(); });
+            fail();
+        } catch (IllegalStateException expected) { /* dispatch failed */ }
+        assertEquals(4300, ConfirmSendGuard.editedDuration(4300));
+        assertNull(ConfirmSendGuard.editedWaveform(null));
+    }
 }
