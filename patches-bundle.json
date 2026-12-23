@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T09:34:00",
-  "description": "## [1.163.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.3...v1.163.0-dev.4) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** protect bookmark search and add notes, highlight groups and reply reminders ([665255a](https://github.com/k4z3x0r/kazexor-patches/commit/665255a75aaa86790f554736db275aaae10ba939))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.4/patches-1.163.0-dev.4.mpp",
+  "created_at": "2026-12-23T09:48:23",
+  "description": "## [1.163.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.4...v1.163.0-dev.5) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **catalog:** distinguish the verified restoration from historical holds ([6e4e422](https://github.com/k4z3x0r/kazexor-patches/commit/6e4e4229b5f44d0ed6334268d1bc61eb7e775482))\n* **zalo:** resolve inbox rows once, attach standalone tag pills and guard paused bookmarks ([166e91c](https://github.com/k4z3x0r/kazexor-patches/commit/166e91c855218e7a42a2ab4bf2de4efd57de1923))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.5/patches-1.163.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.4"
+  "version": "1.163.0-dev.5"
 }
