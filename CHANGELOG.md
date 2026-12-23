@@ -1,3 +1,10 @@
+## [1.163.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.17...v1.163.0-dev.18) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** bind activity tracking to the current application instance ([d881bbf](https://github.com/k4z3x0r/kazexor-patches/commit/d881bbfe7ea25570aa33e88e6e0b427f42813695))
+* **zalo:** reject background dialog owners and summarize startup and recent app exits ([50aee66](https://github.com/k4z3x0r/kazexor-patches/commit/50aee66c7b1887baeab37f42b236a2cd828a7f8f))
+
 ## [1.163.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.16...v1.163.0-dev.17) (2026-12-23)
 
 ### ✨ New Features
