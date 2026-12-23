@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T22:31:13",
-  "description": "## [1.163.0-dev.39](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.38...v1.163.0-dev.39) (2026-12-23)\n\n### ✨ New Features\n\n* **capcut:** add creator accessibility and isolated workspace for 20.8.0 ([e7e82b7](https://github.com/k4z3x0r/kazexor-patches/commit/e7e82b7d27eeaf542168680a3c2f7417d387d777))\n\n### 🐛 Bug Fixes\n\n* **capcut:** align catalog, provenance and audit with both 20.8.0 patches ([7dfd57b](https://github.com/k4z3x0r/kazexor-patches/commit/7dfd57b4b216a7fe12105e7cf70fd245f56030db))\n* **capcut:** register Google Play version source for compatibility reports ([7ef61c4](https://github.com/k4z3x0r/kazexor-patches/commit/7ef61c4de5ef028fd86da146ecdf030988412b9b))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.39/patches-1.163.0-dev.39.mpp",
+  "created_at": "2026-12-23T23:02:13",
+  "description": "## [1.163.0-dev.40](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.39...v1.163.0-dev.40) (2026-12-23)\n\n### ✨ New Features\n\n* **locket:** integrate camera and media improvements for build 688 ([4509fe1](https://github.com/k4z3x0r/kazexor-patches/commit/4509fe12344008c80ec49b6ad3de6d804e4de371))\n\n### 🐛 Bug Fixes\n\n* **locket:** preserve Java 8 compatibility when writing reel frames ([cb15350](https://github.com/k4z3x0r/kazexor-patches/commit/cb15350744843fdc72cb88d3bd1ad9b73c91f12a))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.40/patches-1.163.0-dev.40.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.39"
+  "version": "1.163.0-dev.40"
 }
