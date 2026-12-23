@@ -1292,22 +1292,22 @@ public final class ZaxorSettingsPage {
                 prefs.getBoolean(ZaxorPrefs.SCHEDULED_MESSAGES_ENABLED, false), darkMode,
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SCHEDULED_MESSAGES_ENABLED, checked).apply());
             SettingsSearch.tagKeywords(schedRow, "scheduled message queue birthday hen gio gui tin nhan");
-            View schedOpen = ZaloUi.row(context, vietnamese ? "Mở hàng đợi tin nhắn hẹn giờ" : "Open Scheduled Queue Studio",
+            View schedOpen = ZaloUi.row(context, vietnamese ? "Cách hẹn giờ bằng /hen" : "Schedule drafts with /hen",
                 ZaloUi.zdsIcon(context, "clock", darkMode), true, darkMode, null);
             schedGroup.addView(schedOpen);
             schedOpen.setOnClickListener(v -> {
                 android.app.Activity act = ZaloEnv.topActivity(context);
-                if (act != null) app.zaxor.extension.zalo.chat.ZaloScheduledMessages.openStudioDialog(act, darkMode);
+                if (act != null) ScheduledDrafts.instructions(act);
             });
         }
         if ((features3 & FEATURE3_CALL_AUTOMATION) != 0) {
             LinearLayout callAutoGroup = ZaloUi.linkedRows(list, context, darkMode);
-            String callAutoLabel = vietnamese ? "Tự động ghi âm & tắt mic theo liên hệ" : "Per-Contact Call Auto-Record & Auto-Mute";
+            String callAutoLabel = vietnamese ? "Xác nhận ghi âm theo liên hệ" : "Confirm recording by contact";
             View callAutoRow = ZaloUi.toggleRow(callAutoGroup, context, callAutoLabel, "phone",
                 prefs.getBoolean(ZaxorPrefs.CALL_AUTOMATION_ENABLED, false), darkMode,
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CALL_AUTOMATION_ENABLED, checked).apply());
-            SettingsSearch.tagKeywords(callAutoRow, "call auto record mute mic whitelist cuoc goi tu dong");
-            View callAutoCfg = ZaloUi.row(context, vietnamese ? "Cấu hình danh sách UID & tắt mic" : "Configure UID Whitelist & Auto-Mute",
+            SettingsSearch.tagKeywords(callAutoRow, "call auto record consent whitelist cuoc goi tu dong");
+            View callAutoCfg = ZaloUi.row(context, vietnamese ? "Chọn liên hệ cần xác nhận ghi âm" : "Choose contacts for recording prompts",
                 ZaloUi.zdsIcon(context, "phone", darkMode), true, darkMode, null);
             callAutoGroup.addView(callAutoCfg);
             callAutoCfg.setOnClickListener(v -> {
@@ -1315,26 +1315,16 @@ public final class ZaxorSettingsPage {
                 if (act != null) app.zaxor.extension.zalo.call.ZaloCallAutomation.openRulesDialog(act);
             });
         }
-        if ((features3 & FEATURE3_VOICE_NOTE_DSP) != 0) {
-            String dspLabel = vietnamese ? "Kích âm & lọc ồn tin nhắn thoại (DSP)" : "Voice Note Mic Gain & Noise Gate DSP";
-            View dspRow = ZaloUi.toggleRow(list, context, dspLabel, "mic",
-                prefs.getBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, false), darkMode,
-                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, checked).apply());
-            SettingsSearch.tagKeywords(dspRow, "voice note dsp mic gain noise gate loc on tin nhan thoai");
-        }
         if ((features3 & FEATURE3_MEDIA_AUTO_PURGE) != 0) {
-            String autoPurgeLabel = vietnamese ? "Tự động dọn rác Media & Cache cũ (>30 ngày)" : "Smart Media & Cache Auto-Purge (>30d)";
+            String autoPurgeLabel = vietnamese ? "Cho phép dọn bộ nhớ đệm cũ" : "Allow old cache cleanup";
             View autoPurgeRow = ZaloUi.toggleRow(list, context, autoPurgeLabel, "delete",
                 prefs.getBoolean(ZaxorPrefs.MEDIA_AUTO_PURGE_ENABLED, false), darkMode,
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.MEDIA_AUTO_PURGE_ENABLED, checked).apply());
             SettingsSearch.tagKeywords(autoPurgeRow, "smart media cache auto purge don rac tu dong");
-        }
-        if ((features3 & FEATURE3_HIDDEN_CHAT_SHIELD) != 0) {
-            String shieldLabel = vietnamese ? "Tàng hình chat ẩn khỏi tìm kiếm (Biometric Shield)" : "Stealth Hidden Chat Search Shield";
-            View shieldRow = ZaloUi.toggleRow(list, context, shieldLabel, "lock",
-                prefs.getBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, false), darkMode,
-                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED, checked).apply());
-            SettingsSearch.tagKeywords(shieldRow, "stealth hidden chat search shield tang hinh tim kiem");
+            View review = ZaloUi.row(context, ConversationTools.label(context, "Review cache size", "Xem dung lượng trước khi dọn"),
+                ZaloUi.zdsIcon(context, "delete", darkMode), true, darkMode, null);
+            review.setOnClickListener(v -> CacheReview.open(ZaloEnv.topActivity(context)));
+            list.addView(review);
         }
         if ((features2 & FEATURE2_STRIP_PHOTO_EXIF) != 0) {
             String exifLabel = vietnamese ? "Cạo sạch GPS / EXIF ảnh trước khi gửi" : "Strip photo EXIF & GPS metadata";
@@ -5196,6 +5186,11 @@ public final class ZaxorSettingsPage {
             SettingsSearch.tagKeywords(devRow, "dev tools developer about debug menu cong cu nha phat trien");
         }
         if ((features & FEATURE_BUG_LOG) == 0 || !ZaxorLog.isAvailable()) return;
+        View diagnostics = ZaloUi.row(context, ConversationTools.label(context, "Patch diagnostics", "Chẩn đoán bản vá"),
+            ZaloUi.zdsIcon(context, "warning", darkMode), true, darkMode, null);
+        diagnostics.setOnClickListener(v -> PatchDiagnostics.show(ZaloEnv.topActivity(context)));
+        SettingsSearch.tagKeywords(diagnostics, "diagnostics status runtime chan doan trang thai ban va");
+        list.addView(diagnostics);
         String feedbackTitle = vietnamese ? "Gửi phản hồi & báo lỗi" : "Send feedback & bug report";
         String feedbackNote = vietnamese
             ? "Gửi nhanh 1 chạm kèm nhật ký lỗi ẩn danh về cho nhà phát triển"

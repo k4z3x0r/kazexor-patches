@@ -32,6 +32,7 @@ public final class Wave901 {
     static final Handler main = new Handler(Looper.getMainLooper());
     public static String applied() { return ""; }
     private static final Set<String> installed = new HashSet<>(Arrays.asList(applied().split(",")));
+    public static boolean installed(String id) { return installed.contains(id); }
     static Context ctx() { return ZaloEnv.appContext(Patch.HIDDEN_ZALO_FEATURES); }
     static String account() { return ZaloEnv.currentAccount(Patch.HIDDEN_ZALO_FEATURES); }
     static String tr(String lang, String en, String vi) { return AuroraI18n.selectEnViOrTr(lang, en, vi); }

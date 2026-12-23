@@ -52,6 +52,7 @@ def main():
         if not extension.startswith(b"dex\n") or not all(symbol in extension for symbol in (
             b"ChatCallWindow;", b"ChatGlassFinish;", b"SmartCallShield;", b"Blocklist only", b"Wave901;", b"ConversationTools;", b"Studio;", b"DeviceTools;",
             b"ArchiveTools;", b"ComposerTools;", b"Transparency;", b"LocalPolicy;",
+            b"ScheduledDrafts;", b"CacheReview;", b"PatchDiagnostics;",
         )):
             raise ValueError("Missing Lab code in Zalo extension")
     print("Verified 79 Zalo entries and embedded Lab in", source.name, hashlib.sha256(source.read_bytes()).hexdigest())

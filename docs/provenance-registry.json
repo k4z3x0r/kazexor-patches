@@ -6633,7 +6633,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/ZaloMediaAutoPurge.java",
-          "line": 48,
+          "line": 97,
           "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
           "anchor": "public static PurgeReport scanOrPurge(File rootDir, int retentionDays, long nowEpochMs, boolean dryRun) {",
           "originalLine": 52

@@ -74,6 +74,7 @@ public final class CallRecorder {
     private static boolean nextOutgoing;
     /** The current call already had its one auto-start chance (or was recorded by hand). */
     private static boolean autoHandled;
+    private static volatile long callGeneration;
 
     /** Delay before the auto-start check, so vsv.onCallState has refreshed the call model. */
     private static final long AUTO_START_DELAY_MS = 300;
@@ -180,6 +181,7 @@ public final class CallRecorder {
     }
 
     private static synchronized void resetAuto() {
+        callGeneration++;
         autoHandled = false;
         MAIN.removeCallbacks(AUTO_START);
     }
@@ -209,6 +211,34 @@ public final class CallRecorder {
             synchronized (CallRecorder.class) {
                 if (autoHandled || recording) return;
                 autoHandled = true;
+            }
+            if (app.zaxor.extension.zalo.settings.Wave901.installed("call-automation")
+                    && ZaxorPrefs.of(context).getBoolean(ZaxorPrefs.CALL_AUTOMATION_ENABLED, false)) {
+                long generation = callGeneration;
+                long uid = callPeerUid();
+                android.app.Activity screen = CallScreen.currentActivity();
+                if (uid <= 0 || screen == null || !CallScreen.isForeground(context)
+                        || !ZaloCallAutomation.shouldAutoRecord(context, Long.toString(uid))) return;
+                app.zaxor.extension.zalo.buglog.Hits.callAutomation();
+                new android.app.AlertDialog.Builder(screen)
+                    .setTitle(text("Ghi âm cuộc gọi này?", "Record this call?"))
+                    .setMessage(text("Chỉ tiếp tục khi mọi người đã đồng ý ghi âm hoặc ghi hình.",
+                            "Continue only after everyone has agreed to audio or video recording."))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(text("Đã đồng ý", "Everyone agreed"), (dialog, which) -> {
+                        try {
+                            if (generation != callGeneration || screen != CallScreen.currentActivity()
+                                    || !CallScreen.isForeground(context) || GroupCallRecorder.inGroupCall()
+                                    || !connectedStrict() || isRecording() || uid != callPeerUid()
+                                    || !ZaxorPrefs.bool(context, ZaxorPrefs.CALL_RECORDING_AUTO, false)
+                                    || !autoRecordsThisCallType(context)
+                                    || !ZaloCallAutomation.shouldAutoRecord(context, Long.toString(uid))) return;
+                            start(context);
+                        } catch (RuntimeException | LinkageError failure) {
+                            ZaxorLog.swallowedOnce(Patch.CALL_AUTOMATION, TAG, "record confirmation failed", failure);
+                        }
+                    }).show();
+                return;
             }
             ZaxorLog.i(Patch.CALL_RECORDING, TAG, "auto-record start");
             start(context);

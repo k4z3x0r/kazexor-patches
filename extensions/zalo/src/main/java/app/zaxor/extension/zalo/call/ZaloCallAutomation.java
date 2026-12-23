@@ -78,14 +78,9 @@ public final class ZaloCallAutomation {
         box.setPadding(pad, pad, pad, pad);
 
         CheckBox wlBox = new CheckBox(activity);
-        wlBox.setText(vi ? "Chỉ tự ghi âm các UID trong danh sách ưu tiên" : "Auto-record only whitelisted contact UIDs");
+        wlBox.setText(vi ? "Chỉ hỏi xác nhận ghi âm với UID trong danh sách" : "Ask for recording consent only for listed contacts");
         wlBox.setChecked(ZaxorPrefs.bool(activity, ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_ONLY, false));
         box.addView(wlBox);
-
-        CheckBox muteBox = new CheckBox(activity);
-        muteBox.setText(vi ? "Tự tắt mic khi vừa nhận/vào cuộc gọi" : "Auto-mute microphone on call join");
-        muteBox.setChecked(ZaxorPrefs.bool(activity, ZaxorPrefs.CALL_AUTO_MUTE_MIC, false));
-        box.addView(muteBox);
 
         EditText csvInput = new EditText(activity);
         csvInput.setHint(vi ? "Danh sách UID cách nhau bằng dấu phẩy" : "Comma-separated contact UIDs");
@@ -94,11 +89,11 @@ public final class ZaloCallAutomation {
 
         new AlertDialog.Builder(activity)
             .setTitle(vi ? "Tự Động Hóa Cuộc Gọi" : "Call Automation Rules")
+            .setMessage(vi ? "Cần bật tự ghi âm cuộc gọi cá nhân. Mỗi lần ghi cần xác nhận đồng ý." : "Requires automatic one-to-one recording. Each call needs consent confirmation.")
             .setView(box)
             .setPositiveButton(vi ? "Lưu" : "Save", (d, w) -> {
                 ZaxorPrefs.of(activity).edit()
                     .putBoolean(ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_ONLY, wlBox.isChecked())
-                    .putBoolean(ZaxorPrefs.CALL_AUTO_MUTE_MIC, muteBox.isChecked())
                     .putString(ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_CSV,
                         serializeUidSet(parseUidSet(csvInput.getText().toString())))
                     .apply();

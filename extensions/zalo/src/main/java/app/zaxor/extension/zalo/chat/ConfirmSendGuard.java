@@ -204,6 +204,7 @@ public final class ConfirmSendGuard {
     public static boolean interceptSend(Object presenter) {
         if (presenter == null) return false;
         if (Boolean.TRUE.equals(BYPASS_ONCE.get())) return false;
+        if (app.zaxor.extension.zalo.settings.ScheduledDrafts.intercept(presenter)) return true;
         if (app.zaxor.extension.zalo.settings.ComposerTools.delay(presenter) || app.zaxor.extension.zalo.settings.ConversationTools.draft(presenter)) return true;
         try {
             Context appContext = ZaloEnv.appContext(Patch.CONFIRM_SEND_GUARD);

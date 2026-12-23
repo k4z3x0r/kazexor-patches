@@ -217,7 +217,7 @@ val zaloConfirmUnfriendLeaveGuardPatch = patch(
 @Suppress("unused")
 val zaloHiddenChatShieldSuitePatch = patch(
     name = "Stealth Hidden Chat Search & Biometric Shield",
-    description = "Hides protected conversation UIDs from local search suggestions and requires biometric unlock before revealing stealth threads.",
+    description = "Includes biometric app lock. Search filtering is unavailable on this build. Do not rely on it to hide results.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -350,7 +350,7 @@ val zaloFileKeeperMediaPurgePatch = patch(
 @Suppress("unused")
 val zaloCallAutomationSuitePatch = patch(
     name = "Per-Contact Call Auto-Record & Auto-Mute",
-    description = "Adds per-contact UID whitelist rules for automatic call recording and opt-in auto-mute microphone on call join.",
+    description = "Filter one-to-one automatic recording by contact and confirm consent on each call. Automatic microphone muting is unavailable.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -365,7 +365,7 @@ val zaloCallAutomationSuitePatch = patch(
 @Suppress("unused")
 val zaloVoiceNoteDspSuitePatch = patch(
     name = "Voice Note Mic Gain & Noise Gate DSP",
-    description = "Adds pure-Java 16-bit PCM mic gain boost (1.0x-3.0x) with soft-knee limiter and configurable noise-gate threshold.",
+    description = "Includes high-quality voice recording. Live gain and noise filtering are unavailable until the recorder input is verified.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -516,7 +516,7 @@ val zaloGroupNicknamesQuickRenamePatch = patch(
 @Suppress("unused")
 val zaloScheduledMessagesSuitePatch = patch(
     name = "Scheduled Message Queue & Birthday Auto-Sender",
-    description = "Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios.",
+    description = "Type /hen followed by text to schedule a local draft once, daily or yearly. Review with /hen in the same chat and send manually.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -993,7 +993,7 @@ val zaloMicroGMapsLocationBridgePatch = patch(
 @Suppress("unused")
 val zaloMediaAutoPurgeSuitePatch = patch(
     name = "Smart Media & Cache Auto-Purge",
-    description = "Reclaims stale Zalo cache & media files older than 7-90 days while strictly protecting .kxv encrypted vaults and databases.",
+    description = "Review old internal cache files and their size before confirming deletion. No unattended deletion.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

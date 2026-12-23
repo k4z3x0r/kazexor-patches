@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.patch
 
 internal val scheduledMessagesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(nativeSignaturePatch, bugLogPatch)
+    dependsOn(nativeSignaturePatch, bugLogPatch, confirmSendGuardPatch, localMessageReminderPatch)
     extendWith(ZALO_EXTENSION_FILE)
     execute {
         registerApplied(PatchId.SCHEDULED_MESSAGES, selfReportedHook = true)
