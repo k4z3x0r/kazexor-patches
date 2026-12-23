@@ -1,3 +1,9 @@
+## [1.163.0-dev.32](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.31...v1.163.0-dev.32) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** review Morphe selections, provenance and manual session results offline ([bdb7f65](https://github.com/k4z3x0r/kazexor-patches/commit/bdb7f65300ef77556f00b2d3d6ef8405c8d9544c))
+
 ## [1.163.0-dev.31](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.30...v1.163.0-dev.31) (2026-12-23)
 
 ### ✨ New Features
