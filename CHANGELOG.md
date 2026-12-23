@@ -1,3 +1,9 @@
+## [1.163.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.12...v1.163.0-dev.13) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** scope camera and pasted photo preferences to each conversation ([b8d3e08](https://github.com/k4z3x0r/kazexor-patches/commit/b8d3e086349b22750a70ec1d2b58b06ba51f6466))
+
 ## [1.163.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.11...v1.163.0-dev.12) (2026-12-23)
 
 ### 🐛 Bug Fixes
