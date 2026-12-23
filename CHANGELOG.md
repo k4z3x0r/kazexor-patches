@@ -1,3 +1,9 @@
+## [1.163.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.6...v1.163.0-dev.7) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** scope voice exports to the selected message and report local operation outcomes ([e35f685](https://github.com/k4z3x0r/kazexor-patches/commit/e35f685a11a182e598f76d420d8e1588790a84d3))
+
 ## [1.163.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.5...v1.163.0-dev.6) (2026-12-23)
 
 ### ✨ New Features
