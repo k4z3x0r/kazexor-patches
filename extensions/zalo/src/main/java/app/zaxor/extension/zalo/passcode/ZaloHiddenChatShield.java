@@ -15,8 +15,8 @@ import java.util.Set;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Stealth Hidden Chat Search Shield: suppresses protected conversation UIDs from global/local
- * search suggestions unless explicitly revealed via biometric unlock.
+ * Controls bookmark authentication and recent contact filtering.
+ * Typed queries are outside this scope.
  */
 public final class ZaloHiddenChatShield {
     private ZaloHiddenChatShield() { }

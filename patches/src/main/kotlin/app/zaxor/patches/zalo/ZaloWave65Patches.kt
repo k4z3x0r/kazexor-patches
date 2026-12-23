@@ -51,7 +51,7 @@ internal val mediaAutoPurgePatch = patch {
 
 internal val hiddenChatShieldPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(nativeSignaturePatch, bugLogPatch, biometricAppLockPatch, messageBookmarksPatch)
+    dependsOn(nativeSignaturePatch, bugLogPatch, biometricAppLockPatch, messageBookmarksPatch, recentSearchFilterPatch)
     extendWith(ZALO_EXTENSION_FILE)
     execute {
         registerApplied(PatchId.HIDDEN_CHAT_SHIELD, selfReportedHook = true)

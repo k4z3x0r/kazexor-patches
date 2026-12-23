@@ -1340,7 +1340,10 @@ public final class ZaxorSettingsPage {
                         restore.run();
                     }, restore);
                 });
-            SettingsSearch.tagKeywords(shield, "bookmark shield authentication bao ve danh dau");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(shield), title, ConversationTools.label(context,
+                "Also hide locked contacts when recent searches reload. Typed search results are unchanged.",
+                "Ẩn liên hệ đã khóa khi tải lại mục tìm gần đây. Kết quả tìm theo từ khóa vẫn giữ nguyên."), darkMode);
+            SettingsSearch.tagKeywords(shield, "bookmark shield authentication bao ve danh dau tim gan day recent search");
         }
         if ((features3 & FEATURE3_MEDIA_AUTO_PURGE) != 0) {
             String autoPurgeLabel = vietnamese ? "Cho phép dọn bộ nhớ đệm cũ" : "Allow old cache cleanup";
