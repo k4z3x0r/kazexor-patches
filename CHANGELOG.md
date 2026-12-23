@@ -1,3 +1,9 @@
+## [1.163.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.20...v1.163.0-dev.21) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** require explicit peek receipts and expire only opted-in checked copies ([30b6395](https://github.com/k4z3x0r/kazexor-patches/commit/30b6395fe0971b3b6188b538a6b62014da276d22))
+
 ## [1.163.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.19...v1.163.0-dev.20) (2026-12-23)
 
 ### ✨ New Features
