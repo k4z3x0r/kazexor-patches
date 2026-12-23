@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T09:25:23",
-  "description": "## [1.163.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.2...v1.163.0-dev.3) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** preview portable glass styles and measure adaptive performance ([b78852a](https://github.com/k4z3x0r/kazexor-patches/commit/b78852afbfdf19814a4713b5d5df491314d882df))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.3/patches-1.163.0-dev.3.mpp",
+  "created_at": "2026-12-23T09:34:00",
+  "description": "## [1.163.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.3...v1.163.0-dev.4) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** protect bookmark search and add notes, highlight groups and reply reminders ([665255a](https://github.com/k4z3x0r/kazexor-patches/commit/665255a75aaa86790f554736db275aaae10ba939))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.4/patches-1.163.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.3"
+  "version": "1.163.0-dev.4"
 }
