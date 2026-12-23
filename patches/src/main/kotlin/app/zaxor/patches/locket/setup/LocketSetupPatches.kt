@@ -19,7 +19,8 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val locketUpdateBypassPatch = bytecodePatch(
-    name = "Locket Forced-Update Bypass",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
     default = true,
 ) {
@@ -33,7 +34,8 @@ val locketUpdateBypassPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketEmailLoginUnlockerPatch = bytecodePatch(
-    name = "Locket Email Sign-In Unlocker",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Keeps direct Email sign-in visible alongside phone authentication on Locket login screens.",
     default = true,
 ) {
@@ -80,8 +82,8 @@ private val locketMultiWindowManifestPatch = resourcePatch {
 
 @Suppress("unused")
 val locketMultiWindowModePatch = bytecodePatch(
-    name = "Locket Multi-Window & Foldable Mode",
-    description = "Enables Android split-screen, freeform windows, and compact foldable layouts across all Locket activities.",
+    name = "Locket Multi-Window Support",
+    description = "Requests resizable activities and removes the maximum aspect ratio constraint.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)

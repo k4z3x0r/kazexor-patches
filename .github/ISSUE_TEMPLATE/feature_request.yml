@@ -19,7 +19,6 @@ body:
         # catalog:start
         - "Google Photos (com.google.android.apps.photos)"
         - "Locket Widget (com.locket.Locket)"
-        - "Netflix (com.netflix.mediaclient)"
         - "Zalo (com.zing.zalo)"
         # catalog:end
         - "Toàn hệ sinh thái / All Apps (Aurora X0R v5.1 / Localization / Support Center)"

@@ -57,6 +57,27 @@ import org.xml.sax.InputSource
 
 class PhotosExtensionSyncTest {
 
+    private val quarantined = setOf(
+        photosCustomAppNameAndIconsPatch,
+        photosAmoledDarkThemePatch,
+        photosCustomizeBottomNavPatch,
+        photosDcimBackupControlPatch,
+        photosGmsCoreSupportPatch,
+        photosHideAiToolsPatch,
+        photosHideStoragePromosPatch,
+        photosHideMemoriesCarouselPatch,
+        photosChangePackageNamePatch,
+        photosLift200MbCapPatch,
+        photosIndependentMediaScannerPatch,
+        photosPhenotypeLabPatch,
+        photosRemoveTelemetryPatch,
+        photosProactiveAiModelPrefetchPatch,
+        photosRestoreCreationsArchivePatch,
+        photosVideoUploadCapAndFilterPatch,
+        photosDeviceProfileSpoofPatch,
+        photosTimelineFolderFilterPatch,
+    )
+
     private val allPatches = listOf(
         // Settings & Hygiene (3)
         photosSettingsMenuPatch,
@@ -99,11 +120,9 @@ class PhotosExtensionSyncTest {
         photosChangePackageNamePatch,
         photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
-    )
+    ).filterNot { it in quarantined }
 
     private val optInPatches = setOf(
-        photosChangePackageNamePatch,
-        photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
     )
 
@@ -128,10 +147,13 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(35, allPatches.size, "Expected 35 consolidated Google Photos Studio & Feature patches (32 default ON + 3 opt-in OFF).")
-        assertEquals(35, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(17, allPatches.size, "Expected 17 Google Photos patches (16 default ON + 1 opt-in OFF).")
+        assertEquals(17, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
+        assertEquals(18, quarantined.size)
+        assertTrue(quarantined.all { it.name == null })
         for (patch in allPatches) {
+            assertTrue(patch.dependencies.none { it in quarantined })
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
             assertFalse(patch.name!!.contains("X0R", ignoreCase = true), "Patch name must not contain X0R prefix: ${patch.name}")
             assertFalse(patch.description.isNullOrBlank(), "Patch ${patch.name} missing description.")
@@ -318,24 +340,24 @@ class PhotosExtensionSyncTest {
         assertFalse(PhotosPatchKernel.isBuildSpoofExcludedClass("Laab;"))
 
         // Flagship patch options & safe defaults
-        assertEquals("Spoof Pixel device profile", photosDeviceProfileSpoofPatch.name)
+        assertEquals(null, photosDeviceProfileSpoofPatch.name)
         assertTrue(photosDeviceProfileSpoofPatch.default)
         assertEquals("auto", photosDeviceProfileSpoofPatch.options["deviceProfile"].default)
         assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("hybrid_4k_ai") == true)
         assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("pixel_10_pro_xl") == true)
 
-        assertEquals("Smart 4K upload cap, grace window & power guard", photosVideoUploadCapAndFilterPatch.name)
+        assertEquals(null, photosVideoUploadCapAndFilterPatch.name)
         assertTrue(photosVideoUploadCapAndFilterPatch.default)
         assertEquals("-1", photosVideoUploadCapAndFilterPatch.options["videoBackupCapMb"].default)
 
-        assertEquals("Custom app name & launcher icons", photosCustomAppNameAndIconsPatch.name)
+        assertEquals(null, photosCustomAppNameAndIconsPatch.name)
         assertFalse(photosCustomAppNameAndIconsPatch.default)
         assertEquals("stock", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
 
         assertEquals("Clean share, EXIF scrub, link sanitizer & profiles", photosCleanSharePrivacyPatch.name)
         assertTrue(photosCleanSharePrivacyPatch.default)
 
-        assertEquals("Customize bottom nav, floating dock & Story fonts", photosCustomizeBottomNavPatch.name)
+        assertEquals(null, photosCustomizeBottomNavPatch.name)
         assertTrue(photosCustomizeBottomNavPatch.default)
         assertEquals(true, photosCustomizeBottomNavPatch.options["hideAskTab"].default)
 

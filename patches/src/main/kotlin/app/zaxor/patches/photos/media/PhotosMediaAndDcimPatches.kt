@@ -71,7 +71,8 @@ private val SQLITE_RAW_QUERY_OVERLOADS = setOf(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosDcimBackupControlPatch = patch(
-    name = "DCIM Camera roll & per-folder backup control",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Keeps Screenshots and third-party DCIM subfolders out of mandatory Camera backup, unlocks individual cloud backup toggles for every subfolder inside DCIM, and fixes LocalMedia inCameraFolder classification.",
     default = true,
 ) {
@@ -124,7 +125,8 @@ val photosDcimBackupControlPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosIndependentMediaScannerPatch = patch(
-    name = "Local, SD card & USB OTG media scanner",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + zero-root 2-phase SAF scanner",
     default = true,
 ) {
@@ -196,7 +198,8 @@ private val photosVideoBackupCapOption = stringOption(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosLift200MbCapPatch = patch(
-    name = "Lift 200 MiB media cap to 10 GiB (4K)",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Raises legacy 200 MiB client-side media size thresholds to 10 GiB so large 4K/60fps local videos back up smoothly.",
     default = true,
 ) {
@@ -248,7 +251,8 @@ val photosLift200MbCapPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosVideoUploadCapAndFilterPatch = patch(
-    name = "Smart 4K upload cap, grace window & power guard",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "Live Smart Video Backup Cap (Unlimited, <50/200/500 MB, Photos-Only), Backup Grace Window (15m/1h/6h/24h hold for culling new shots), plus Charging-Only, Battery & Anti-Roaming backup guard.",
     default = true,
 ) {
@@ -275,7 +279,8 @@ val photosVideoUploadCapAndFilterPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosTimelineFolderFilterPatch = patch(
-    name = "Timeline folder filter & filename EXIF date restorer",
+    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
+    name = null,
     description = "[4 Features] • Live MediaStore Folder Auto-Discovery • Blocklist & Allowlist SQLite Tokenizer Rewriter • Restores EXIF dates from Zalo/Messenger/FB/Pixel/Screenshot filenames",
     default = true,
 ) {
