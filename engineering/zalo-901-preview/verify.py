@@ -39,6 +39,9 @@ def verify_catalog(catalog):
 
 
 def main():
+    from catalog import OUT, generate
+    if OUT.read_text(encoding='utf-8') != generate():
+        raise ValueError('Stale Zalo diagnostics. Run engineering/zalo-901-preview/catalog.py')
     catalog = Path("patches-list.json")
     verify_catalog(json.loads(catalog.read_bytes()))
     source, = [p for p in Path("patches/build/libs").glob("patches-*.mpp")

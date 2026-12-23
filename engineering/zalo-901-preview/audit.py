@@ -32,6 +32,22 @@ def declarations():
     return nodes
 
 
+def registrations(nodes, symbol):
+    pending = [symbol]
+    seen, ids = set(), set()
+    while pending:
+        dep = pending.pop()
+        if dep in seen:
+            continue
+        seen.add(dep)
+        if dep not in nodes:
+            ids.add('unresolved/' + dep)
+            continue
+        pending.extend(nodes[dep][1])
+        ids.update(nodes[dep][2])
+    return ids
+
+
 def main():
     catalog = json.loads((ROOT / 'patches-list.json').read_bytes())
     verify_catalog(catalog)
@@ -46,18 +62,7 @@ def main():
             continue
         name = item['name']
         symbol = by_name[name]
-        pending = [symbol]
-        seen, ids = set(), set()
-        while pending:
-            dep = pending.pop()
-            if dep in seen:
-                continue
-            seen.add(dep)
-            if dep not in nodes:
-                ids.add('unresolved/' + dep)
-                continue
-            pending.extend(nodes[dep][1])
-            ids.update(nodes[dep][2])
+        ids = registrations(nodes, symbol)
         direct = ', '.join(nodes[symbol][1]) or 'inline'
         labels = ', '.join(sorted(ids)) or '—'
         rows.append(f"| {name} | {'on' if item['default'] else 'off'} | {direct} | {labels} | NOT_RUN |")
