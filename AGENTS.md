@@ -21,6 +21,12 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 12. **Develop original features through requirements-first design** with explicit acceptance tests and security boundaries.
 13. **Review every retained application independently** rather than copying identical feature templates across apps.
 
+### Attribution and KazeXor contributions for every app
+
+- For every reused file, code fragment, or asset, record the upstream author or project, the original path and revision when verifiable, the applicable license, and the specific material reused. Keep upstream copyright and license notices intact. Apply the same rule to material carried through an earlier KazeXor version or an intermediate repository, and record each verified source in that chain.
+- For every modified or extended upstream feature, describe what KazeXor changed or added in the provenance registry and the public audit. Name the affected behavior or implementation. When a change only ports existing behavior or updates compatibility, describe that work as a port or compatibility update.
+- Keep source headers, the provenance registry, and the distributed notices in sync. For inspiration, cite the reference and describe its actual influence. For unresolved lineage, record what is known and what still needs verification before distribution.
+
 ## 3. Rigorous Testing & Cryptographic Signing
 
 14. **Validate every distributed patch** through compilation, unit/sync tests, `AnimalSniffer` API 26 checks, CI gates (`scripts/provenance_attribution_gate.py --strict` and all portfolio/localization/bytecode gates), and Morphe CLI `--validate` where authorized stock APKs exist.
