@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedUtc": "2026-12-22T01:30:37.487480+00:00",
+  "generatedUtc": "2026-12-23T07:00:53.405184+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "catalogVersion": "1.160.1-dev.1",
+  "catalogVersion": "1.161.0",
   "summary": {
-    "totalApps": 3,
-    "totalPatches": 85,
+    "totalApps": 4,
+    "totalPatches": 197,
     "singleTargetPerAppEnforced": false,
-    "reaVerifiedApps": 3,
+    "reaVerifiedApps": 4,
     "deviceVerifiedApps": 0,
-    "deviceTestedApps": 1,
-    "deviceLaunchPassedApps": 1
+    "deviceTestedApps": 0,
+    "deviceLaunchPassedApps": 0
   },
   "apps": [
     {
@@ -31,7 +31,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 17,
+        "patchCount": 35,
         "declaredStableVersions": [
           "8.4.0.1038368332"
         ],
@@ -40,7 +40,7 @@
       "verification": {
         "status": "REAL_DEVICE_TEST_REQUIRED",
         "deviceTested": false,
-        "note": "Candidate not installed. Prior clone launch evidence is separate in engineering/physical-review.json."
+        "note": "Restored bundle has not been device tested."
       },
       "historicalVersions": [
         "8.3.0.1035852144"
@@ -65,7 +65,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 42,
+        "patchCount": 47,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"
@@ -73,9 +73,9 @@
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt"
       },
       "verification": {
-        "status": "MANUAL_TEST_REQUIRED",
-        "deviceTested": true,
-        "note": "Locket 2.6.2 diagnostic package launched and the Hub pill changed OFF to ON to OFF on API 35. Sign-in and non-root behavior untested. See engineering/physical-review.json diagnostic85."
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Restored bundle has not been device tested."
       },
       "historicalVersions": [
         "2.4.1",
@@ -85,25 +85,56 @@
     },
     {
       "id": 3,
-      "slug": "zalo",
-      "appName": "Zalo",
-      "packageName": "com.zing.zalo",
+      "slug": "netflix",
+      "appName": "Netflix",
+      "packageName": "com.netflix.mediaclient",
       "activeBaseline": {
-        "versionName": "26.12.02",
-        "versionCode": 261202901,
-        "minSdk": 32,
+        "versionName": "9.96.1 build 16 74920",
+        "versionCode": 74920,
+        "minSdk": 28,
         "targetSdk": 37,
-        "baseApkSha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
-        "splitCount": 2,
-        "totalDexCount": 7,
+        "baseApkSha256": "f0511d591cec4b6662aaf171505997027a39c5f4e9204e840b3695b455f1fb56",
+        "splitCount": 3,
+        "totalDexCount": 6,
         "abis": [
           "arm64-v8a"
         ]
       },
       "patchRegistry": {
-        "patchCount": 26,
+        "patchCount": 50,
         "declaredStableVersions": [
-          "26.12.02",
+          "9.96.1 build 16 74920"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/netflix/shared/NetflixConstants.kt"
+      },
+      "verification": {
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Restored bundle has not been device tested. Earlier Netflix clone failed on Android 15."
+      },
+      "historicalVersions": [],
+      "researchPath": "research/apps/netflix"
+    },
+    {
+      "id": 4,
+      "slug": "zalo",
+      "appName": "Zalo",
+      "packageName": "com.zing.zalo",
+      "activeBaseline": {
+        "versionName": "26.12.01",
+        "versionCode": 261201901,
+        "minSdk": 32,
+        "targetSdk": 37,
+        "baseApkSha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
+        "splitCount": 2,
+        "totalDexCount": 6,
+        "abis": [
+          "arm64-v8a"
+        ]
+      },
+      "patchRegistry": {
+        "patchCount": 65,
+        "declaredStableVersions": [
           "26.12.01"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt"
@@ -111,7 +142,7 @@
       "verification": {
         "status": "REAL_DEVICE_TEST_REQUIRED",
         "deviceTested": false,
-        "note": "Candidate not installed. Prior clone launch evidence is separate in engineering/physical-review.json."
+        "note": "Restored bundle has not been device tested."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/zalo"

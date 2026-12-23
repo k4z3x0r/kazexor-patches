@@ -15,7 +15,7 @@ group = "app.zaxor.patches"
 patches {
     about {
         name = "KazeXor Patches"
-        description = "Non-root Android patch bundle compatible with Morphe (Google Photos, Locket Widget and Zalo). Includes modified Mobile Morphe Patches (author = semicoloncolonel, source = https://github.com/semicoloncolonel/mobile-morphe-patches)"
+        description = "Non-root Android patch bundle compatible with Morphe (4 apps: Google Photos, Locket Widget, Netflix and Zalo). Includes modified Mobile Morphe Patches (author = semicoloncolonel, source = https://github.com/semicoloncolonel/mobile-morphe-patches)"
         source = "https://github.com/K4Z3X0R/kazexor-patches"
         author = "K4Z3X0R"
         contact = "https://github.com/K4Z3X0R/kazexor-patches/issues"
@@ -48,8 +48,6 @@ animalsniffer {
 
 tasks {
     jar {
-        // Keep Netflix sources and tests available while excluding the failing runtime from D8 and releases.
-        exclude("app/zaxor/patches/netflix/**", "extensions/netflix.mpe", "netflix/**")
         into("META-INF") {
             from(rootProject.projectDir) {
                 include("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/Liquid-Glass-Android-MIT.txt",

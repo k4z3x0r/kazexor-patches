@@ -19,8 +19,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 @Suppress("unused")
 val photosPhenotypeLabPatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Photos Phenotype & Dynamic Flag Lab",
     description = "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
     default = true,
 ) {

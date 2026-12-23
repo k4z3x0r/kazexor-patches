@@ -51,8 +51,7 @@ val locketTlsIntegrityGuardPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketStealthGhostModePatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Locket Stealth Moment & Chat Ghost",
     description = "Suppresses moment view and typing beacons and supports private Only-Me journal posting.",
     default = true,
 ) {

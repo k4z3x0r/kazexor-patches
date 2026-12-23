@@ -32,8 +32,7 @@ import java.io.File
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosAmoledDarkThemePatch = patch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "AMOLED pure black dark theme",
     description = "Dynamic semantic-luminance pure #000000 dark surfaces, bars, and gallery backdrops while leaving Light Mode untouched.",
     default = true,
 ) {

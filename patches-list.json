@@ -18,24 +18,75 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1-Tap Media, Story Saver & Expired Media",
+      "description": "Adds 1-tap avatar, cover, Story, ZVideo, and HLS media downloads and keeps expired media accessible.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "120Hz Refresh, Thermal Governor & Browse Typography",
+      "description": "Locks 120Hz refresh rate with thermal throttling governor, late-night grayscale browse filter, and custom browse typography scale.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -84,6 +135,44 @@
       "options": []
     },
     {
+      "name": "382 Hidden Genre Codes & IMDb/TMDB",
+      "description": "Explores 382 secret Netflix micro-genre category codes offline with Surprise Me randomizer and 1-tap IMDb/TMDB/SubDL lookup.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
       "description": "Upgrades voice messages to crisp 44.1kHz studio audio with persistent playback speed control, on-device voice-to-text transcript, and 1-tap .m4a audio export.",
       "default": true,
@@ -99,15 +188,68 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "5x2 Contacts Grid, Focus Reader & Profile MP3 Music",
+      "description": "Expands search recent contacts to a dense 5x2 grid, adds distraction-free Chat Focus Reader mode, and restores Profile MP3 Music.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AMOLED pure black dark theme",
+      "description": "Dynamic semantic-luminance pure #000000 dark surfaces, bars, and gallery backdrops while leaving Light Mode untouched.",
+      "default": true,
+      "category": "02 · Viewer & Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -117,6 +259,275 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "AV1, HDR10 & Dolby Vision Unlocker",
+      "description": "Unlocks hardware AV1, HDR10, Dolby Vision, and AV1 HDR10+ profiles, plus 1-tap Force SDR and Cinema Stats HUD.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "forceAv1",
+          "title": "Enable AV1 codec",
+          "description": "Force DeviceConfigData.isAV1Enabled to true.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "forceHdr10",
+          "title": "Enable HDR10",
+          "description": "Force DeviceConfigData.isHdr10Enabled to true.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "forceDolbyVision",
+          "title": "Enable Dolby Vision",
+          "description": "Force DeviceConfigData.isDolbyVisionEnabled to true.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "forceAv1Hdr10Plus",
+          "title": "Enable AV1 HDR10+",
+          "description": "Force DeviceConfigData.isAV1Hdr10PlusEnabled to true.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "forceSdr",
+          "title": "Force SDR (Disable HDR)",
+          "description": "Disable HDR10, Dolby Vision, and AV1 HDR10+ for brighter SDR playback on dim displays.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
+      "description": "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
+      "default": true,
+      "category": "07 · Ads & Telemetry",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Ad-Free Video & Ad Break Skipper",
+      "description": "Skips pre-roll, mid-roll, and post-roll video ad breaks cleanly.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Adaptive Launcher Icon Studio",
+      "description": "[15+ Presets] • 11 Adaptive Icons (incl. Black Classic & Black Inverted) + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
+      "default": true,
+      "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "customForeground",
+          "title": "Custom icon: foreground",
+          "description": "Adaptive icon foreground layer, 432x432 (108dp at xxxhdpi). Keep the art inside the centre 288x288.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "customMonochrome",
+          "title": "Custom icon: monochrome",
+          "description": "Themed-icon silhouette (Android 13+), 432x432, white on transparent.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "customNotification",
+          "title": "Custom icon: notification",
+          "description": "Status-bar notification icon, 96x96, white on transparent.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "customBackgroundImage",
+          "title": "Custom icon: background image",
+          "description": "Adaptive icon background layer, 432x432. Set this or the background color, not both.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "customBackgroundColor",
+          "title": "Custom icon: background color",
+          "description": "Solid adaptive icon background. Set this or the background image, not both.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "alternateAppName",
+          "title": "Disguise alias: alternate app name",
+          "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside Aurora Settings without re-patching.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Always-On Picture-in-Picture (PiP)",
+      "description": "Forces Picture-in-Picture mode to remain available across all titles and plans.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -140,24 +551,134 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Artwork Cache Cleaner & Error 12001 Fix",
+      "description": "Symlink-safe artwork cache cleaner preserving DRM & offline downloads, plus 1-tap Soft Reload for Error 12001.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Auto-Select Default Profile",
+      "description": "Automatically selects your saved Netflix profile on app launch.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "coldLaunchOnly",
+          "title": "Cold launch only",
+          "description": "Only auto-select on the first profile gate after launch so manual Switch Profile still works.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Background Audio Playback",
+      "description": "Keeps audio playing in the background with optional Auto-Pause on Screen Off.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -221,24 +742,161 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Promotional Push Alerts",
+      "description": "Blocks promotional push notifications and notification permission nag dialogs.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block UMA Promo & Upsell Popups",
+      "description": "Suppresses server-pushed UMA promotional dialogs and subscription upsell popups.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blockCriticalBlockingUma",
+          "title": "Also block critical/blocking UMAs",
+          "description": "When off (recommended), only non-blocking promo/upsell UMAs are suppressed.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Bottom Navigation Customizer & Minimal Top Bar",
+      "description": "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass Forced Version Updates",
+      "description": "Bypasses forced version-upgrade walls and app expiration lockouts on patched builds.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -262,24 +920,64 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Call, Send & Sticker Confirmation Guards",
+      "description": "Prevents accidental taps with confirmation prompts before calling or sending messages/media/stickers (with 60s grace unlock), and hides chat-list call buttons.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Chat Ergonomics, Multi-Select & Pin Jump",
+      "description": "Auto-hides keyboard on scroll, expands input lines & multi-select to 200/100, keeps screen awake, and adds 1-tap pin jump.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -303,24 +1001,103 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Cinema Loudness Boost, 5-Band EQ & Channel Balance",
+      "description": "Hardware LoudnessEnhancer (+3..+15 dB), 5-Band Cinema EQ, Night DRC, stereo L/R balance, per-device DSP profiles, and Ear Health Guard.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultAudioBoostDb",
+          "title": "Default volume boost gain (dB)",
+          "description": "Initial LoudnessEnhancer boost level (0–15 dB).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 6,
+          "values": null
+        },
+        {
+          "key": "defaultAudioDspPreset",
+          "title": "Default Cinema DSP preset",
+          "description": "Initial EQ/DRC preset (off, night, dialogue, bass).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "off",
+          "values": null
+        },
+        {
+          "key": "defaultAudioBalancePct",
+          "title": "Default stereo balance (%)",
+          "description": "Initial Left/Right channel bias (-100 to +100).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 0,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Clean Search, Private DNS & Block Update/Rating Nags",
+      "description": "Removes OA promos from global search, bypasses built-in DoH so Android Private DNS / AdGuard work, and blocks rating & update popups.",
+      "default": true,
+      "category": "07 · Ads & Telemetry",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -369,6 +1146,33 @@
       "options": []
     },
     {
+      "name": "Custom & Per-Contact Notification Ringtones",
+      "description": "Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection.",
+      "default": true,
+      "category": "06 · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Custom Reactions, Thanos Delete & Disable Chat FX",
       "description": "Unlocks custom & native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects.",
       "default": true,
@@ -384,15 +1188,165 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom Subtitle Studio & Dual Subs",
+      "description": "External .srt/.vtt and Dual Subtitles studio, [CC/SDH] noise cleaner, HyperOS anti-dim guard, and custom font/size/opacity.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultSubtitleColor",
+          "title": "Default subtitle color",
+          "description": "Initial subtitle text color when enabled (changeable live in Settings).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "white",
+          "values": {
+            "White": "white",
+            "Yellow": "yellow",
+            "Cyan": "cyan",
+            "Lime": "lime"
+          }
+        },
+        {
+          "key": "defaultSubtitleSizePercent",
+          "title": "Default subtitle font size (%)",
+          "description": "Initial subtitle size percentage when enabled (changeable live in Settings).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 125,
+          "values": {
+            "75%": 75,
+            "100%": 100,
+            "125%": 125,
+            "150%": 150,
+            "175%": 175
+          }
+        },
+        {
+          "key": "defaultSubtitleBottomMarginPct",
+          "title": "Default subtitle vertical bottom margin (%)",
+          "description": "Initial bottom padding fraction for subtitles (live-adjustable in Settings).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 8,
+          "values": {
+            "2% (Low)": 2,
+            "5%": 5,
+            "8% (Default)": 8,
+            "14% (Raised)": 14,
+            "22% (High)": 22
+          }
+        },
+        {
+          "key": "defaultSubtitleFontFamily",
+          "title": "Default subtitle font family",
+          "description": "Initial subtitle typeface when enabled (live-adjustable in Settings).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "default",
+          "values": {
+            "Default Sans": "default",
+            "Bold Sans": "bold",
+            "Serif": "serif",
+            "Monospace": "mono"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom Wallpaper, Typeface, Font Scale & Timestamps",
+      "description": "Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%.",
+      "default": true,
+      "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Custom app name & launcher icons",
+      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
+      "default": false,
+      "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -402,6 +1356,384 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appName",
+          "title": "Custom application label",
+          "description": "Display name shown on the launcher and Android Recents.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Photos Aurora",
+          "values": null
+        },
+        {
+          "key": "iconPreset",
+          "title": "Initial launcher icon preset",
+          "description": "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "stock",
+          "values": {
+            "Stock Pinwheel (Default)": "stock",
+            "KazeXor Prism Aperture": "prism",
+            "AMOLED Pure Black": "amoled",
+            "Emerald Optical": "emerald",
+            "Cyber Indigo": "indigo",
+            "Stealth Gallery": "stealth"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customize bottom nav, floating dock & Story fonts",
+      "description": "[5 Tabs + Dock + Fonts] • Selectively Hide Ask, Create, Updates, Collections, or Search Tabs • Native FloatingTabBarLayout pill styling & StoryViewActivity custom typography live",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideAskTab",
+          "title": "Hide 'Ask' (AI) tab",
+          "description": "Hides the Ask Photos AI tab from the bottom navigation bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideCreateTab",
+          "title": "Hide 'Create' tab",
+          "description": "Hides the Create tab from the bottom navigation bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideUpdatesTab",
+          "title": "Hide 'Updates / Sharing' tab",
+          "description": "Hides the Updates/Sharing tab from the bottom navigation bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "DCIM Camera roll & per-folder backup control",
+      "description": "Keeps Screenshots and third-party DCIM subfolders out of mandatory Camera backup, unlocks individual cloud backup toggles for every subfolder inside DCIM, and fixes LocalMedia inCameraFolder classification.",
+      "default": true,
+      "category": "01 · Camera & Local Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Declutter Home Feed & Anti-Spoiler Blur",
+      "description": "Filters noisy Home feed rows (Podcasts, Vertical Clips, Top 10/Coming Soon), deduplicates rows, applies local keyword blacklists, and adds Anti-Spoiler episode blur.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideBillboard",
+          "title": "Hide top Billboard hero banner",
+          "description": "Hide the large top promo Billboard row on Home.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideComingSoon",
+          "title": "Hide Coming Soon / Reminders / Trailers",
+          "description": "Hide upcoming promo rows, reminders, and trailer carousels.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideTopTen",
+          "title": "Hide Top 10 rows",
+          "description": "Hide Top 10 (mostWatched) ranking rows.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideTrendingClips",
+          "title": "Hide Clips / Trending / Behind-the-Scenes",
+          "description": "Hide verticalClipSingleModule, verticalClipGallery, fastLaughs, trendingNow, and behind-the-scenes promo rows.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hidePodcasts",
+          "title": "Hide 2026 Podcasts rows",
+          "description": "Hide Netflix Podcasts / PinotCuratedPodcast / PinotTimelyPodcast rows from Home.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Default Fill-Screen Video Zoom",
+      "description": "Sets granular default video zoom (100%–135% and Fill-Screen crop-to-fill).",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Player Pause Timeout",
+      "description": "Prevents the player from exiting back to browse after being paused for a long time.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Trailer & Episode Autoplay",
+      "description": "Prevents automatic trailer and next-episode autoplay across browse and playback.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "disablePreviews",
+          "title": "Stop preview autoplay",
+          "description": "Stops preview trailers from auto-playing while browsing.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableNextEpisode",
+          "title": "Stop next-episode autoplay",
+          "description": "Stops the next episode from starting automatically when one ends.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Dynamic Accent Colors, Bubble Text & Avatar Comet",
+      "description": "Personalizes header gradients, dynamic accent themes, 5-target chat text & bubble colors, and animated avatar comet rings.",
+      "default": true,
+      "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -425,15 +1757,175 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "External Link Opener, Partial Copy & Exact Time",
+      "description": "Opens links in external browser, unlocks partial substring & zero-width-free copy, and shows exact HH:mm:ss timestamps.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fail-Closed Biometric & PIN Lock",
+      "description": "Secures Netflix profiles and watch history behind fail-closed BiometricPrompt and device PIN.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appLockTimeoutSec",
+          "title": "App Lock re-lock timeout",
+          "description": "Seconds in background before Netflix requires Biometric or Device PIN authentication.",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 60,
+          "values": {
+            "Immediate (0s)": 0,
+            "1 minute": 60,
+            "5 minutes": 300,
+            "15 minutes": 900
+          }
+        }
+      ]
+    },
+    {
+      "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
+      "description": "Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables & tablets.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Glass Inbox Filter Chips, Tags & Work Labels",
+      "description": "Adds Liquid Glass inbox filter chips, custom color chat tags, and unlocks Comm4Work chat classification labels.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "GmsCore / MicroG-RE support",
+      "description": "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
+      "default": true,
+      "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -448,7 +1940,58 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microgVariant",
+          "title": "MicroG runtime variant",
+          "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "microg_re",
+          "values": {
+            "MicroG-RE / ReVanced GmsCore (Non-Root — Recommended)": "microg_re",
+            "Morphe GmsCore (app.morphe.android.gms)": "morphe_gms",
+            "Original MicroG ROM (Signature-Spoofing ROMs)": "original_microg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Google Photos Picker Redirect",
+      "description": "[Opt-In] • Redirects Zalo's built-in Google Photos media picker & queries manifest to a patched/cloned Google Photos package",
+      "default": false,
+      "category": "08 · Backup & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "photosPackage",
+          "title": "Photos package name",
+          "description": "Package name of your patched Google Photos app. Its provider authority is derived as <package>.contentprovider.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "app.morphe.android.apps.photos",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Group Member Nicknames & Quick Header Rename",
@@ -466,24 +2009,48 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Headphone Disconnect Auto-Pause",
+      "description": "Automatically pauses playback cleanly when wired or Bluetooth headphones disconnect.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -493,7 +2060,7 @@
     },
     {
       "name": "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
-      "description": "Adds 7 opt-in live toggles unlocking 40 verified hidden Zalo client flags: 10s Undo Delete, Floating Date, Realtime Inbox Preview, In-Chat Audio Player, MiniApp PDF, Native View Origin, HTTP/3 (QUIC), Modern CameraX, MediaPipe Face FX, Story Beauty, Friend Cleanup, E2EE Incognito, Clone Group, Account Data Export, Native TTS/STT (incl. E2EE), AI Vision OCR, CallStyle, and JPEG XL/HEIC.",
+      "description": "Adds opt-in controls for partial quotes, pinned messages, GIF search, voice messages, media search, profile shortcuts and one-tap build information alongside the existing client labs. Some features require Zalo services or downloaded modules.",
       "default": true,
       "category": "10 · Experimental Labs",
       "compatiblePackages": [
@@ -507,15 +2074,41 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide AI & Gemini tools",
+      "description": "[6 Features] • Live Toggleable Hiding of Ask Photos • Gemini Integration • Help Me Edit • Magic Editor • Remix & Photo-to-Video • Generative Create Tools",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": "26.12.01",
-              "versionCodes": null,
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -533,10 +2126,499 @@
       "options": []
     },
     {
+      "name": "Hide Cluttered Player Buttons",
+      "description": "Selectively hides player overlay buttons (Moments, Cast, Lock, Report, Next Episode, Key Plays).",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideMomentsButton",
+          "title": "Hide Moments button",
+          "description": "Remove the Moments clip button from the player bottom bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideCastButton",
+          "title": "Hide Cast / Altcast button",
+          "description": "Remove the Cast icon from the top bar and Altcast from the bottom bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideLockButton",
+          "title": "Hide Lock button",
+          "description": "Remove the screen Lock button from the player top bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideReportButton",
+          "title": "Hide Report a Problem button",
+          "description": "Remove the Report a Problem button from the player top bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Hide Google One, storage & print store promos",
+      "description": "Hides Google One upgrade banners, backup nags, winback offers, account storage upsells, and photo-book/print store promotional cards while preserving real storage-full and legal notices.",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Household Verification Prompts",
+      "description": "Suppresses Netflix Household, misdetection, and travel verification prompts across CLCS interstitials and UMA alerts.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Memories nags & top stories carousel",
+      "description": "Suppresses 'Try this' launch cards, Creations promo tips, and optionally hides the top Memories stories carousel on the main photo grid.",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Netflix Games Rows",
+      "description": "Removes Netflix Games promotional shelves and cards from the Home feed.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Pause-Screen Ads",
+      "description": "Suppresses advertisements displayed when video playback is paused.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Play Store Rating Prompts",
+      "description": "Suppresses in-app Play Store review and rating prompt dialogs.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Immich and WebDAV Configuration Preview",
       "description": "Checks the saved endpoint format and selects Immich or WebDAV locally. This preview does not upload or back up photos.",
       "default": true,
       "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Inbox Privacy Declutter & Compact Layout",
+      "description": "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media & Business boxes.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Inline 8-Language Chat Translator & Smart Auto-Reply",
+      "description": "Translates chat messages inline across 8 languages and runs schedule-linked auto-reply profiles (Driving/After-Work/Meeting/Weekend + VIP skip).",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Install beside stock Photos (Clone)",
+      "description": "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
+      "default": false,
+      "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "clonePackageName",
+          "title": "Clone package name",
+          "description": "Target Android package name for side-by-side install alongside preinstalled stock Google Photos.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.google.android.apps.photos.x0r",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Keep Screen Awake, Brightness & Controls Timeout",
+      "description": "Sleep timer & keep-awake, preserve system brightness, cinema night filter, custom controls timeout, and hide content advisory.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Lift 200 MiB media cap to 10 GiB (4K)",
+      "description": "Raises legacy 200 MiB client-side media size thresholds to 10 GiB so large 4K/60fps local videos back up smoothly.",
+      "default": true,
+      "category": "01 · Camera & Local Media",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -615,6 +2697,46 @@
     {
       "name": "Local face clustering & private album filters",
       "description": "Enables on-device local face clustering, private & shared album face filtering, union cluster filters, and auto-crop face detection directly on device. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "01 · Camera & Local Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Local, SD card & USB OTG media scanner",
+      "description": "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + zero-root 2-phase SAF scanner",
       "default": true,
       "category": "01 · Camera & Local Media",
       "compatiblePackages": [
@@ -978,10 +3100,78 @@
       "options": []
     },
     {
+      "name": "Locket Email Sign-In Unlocker",
+      "description": "Keeps direct Email sign-in visible alongside phone authentication on Locket login screens.",
+      "default": true,
+      "category": "01 · Core & Aurora Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Film Tones",
       "description": "Apply warm film or monochrome tones to a photo copy.",
       "default": true,
       "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Forced-Update Bypass",
+      "description": "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
+      "default": true,
+      "category": "01 · Core & Aurora Hub",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -1284,6 +3474,40 @@
       "options": []
     },
     {
+      "name": "Locket Local Gold & Upsell Blocker",
+      "description": "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
+      "default": true,
+      "category": "04 · Feed, Captions & Gold",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Local PIN Prompt",
       "description": "Ask for the configured PIN when returning to Locket.",
       "default": true,
@@ -1322,6 +3546,40 @@
       "description": "Adds a button to clear temporary cache files from Locket settings.",
       "default": true,
       "category": "06 · Appearance & Speed",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Moment Recall & Deleted Vault",
+      "description": "Archives recalled moments and unsent chat messages locally so deleted memories stay viewable.",
+      "default": true,
+      "category": "04 · Feed, Captions & Gold",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
@@ -1896,6 +4154,40 @@
       "options": []
     },
     {
+      "name": "Locket Stealth Moment & Chat Ghost",
+      "description": "Suppresses moment view and typing beacons and supports private Only-Me journal posting.",
+      "default": true,
+      "category": "05 · Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Text Size",
       "description": "Apply the text scale selected in advanced settings.",
       "default": true,
@@ -2100,6 +4392,71 @@
       "options": []
     },
     {
+      "name": "Lossless Original Photos & Wall Picker",
+      "description": "Sends uncompressed full-resolution photos and enables 4-surface Wall/Comment Google Photos picking.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "MX Brightness/Volume Swipes, Seek & Touch Lock",
+      "description": "Vertical brightness/volume swipes, horizontal swipe-to-seek, custom double-tap & volume-key seek, and 1-tap child touch lock.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "MX-style edge brightness & volume viewer gestures",
       "description": "Vertical drag along the outer-left edge adjusts brightness and outer-right edge adjusts volume in full-screen viewer without conflicting with zoom or swipe.",
       "default": true,
@@ -2140,6 +4497,228 @@
       "options": []
     },
     {
+      "name": "Mask Device IDs, VPN & Bluetooth",
+      "description": "Masks Android ID, WiFi MAC/SSID, carrier identifiers, VPN flags, and Bluetooth scan results.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "spoofAndroidId",
+          "title": "Spoof Android ID",
+          "description": "Return a zeroed android_id to Netflix SDKs.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "zeroAdvertisingId",
+          "title": "Zero Google Advertising ID (GAID)",
+          "description": "Return 00000000-0000-0000-0000-000000000000 with limitAdTracking=true.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "minimizeNetworkFingerprint",
+          "title": "Minimize local network fingerprint",
+          "description": "Blank local LAN IP, gateway address, Wi-Fi networkId, and Wi-Fi SSID.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideCarrier",
+          "title": "Hide carrier & SIM metadata",
+          "description": "Blank or spoof TelephonyManager / SubscriptionInfo operator name, MCC/MNC, carrier ID, and SIM info JSON.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "customCarrierName",
+          "title": "Spoofed carrier name (optional)",
+          "description": "Leave blank to hide carrier completely, or specify a custom carrier name when Hide carrier is enabled.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "hideVpn",
+          "title": "Hide VPN status",
+          "description": "Hide TRANSPORT_VPN in NetworkCapabilities.hasTransport(4).",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "spoofWifi",
+          "title": "Spoof Wi-Fi connection",
+          "description": "Report TRANSPORT_WIFI and unmetered Wi-Fi across NetworkCapabilities, ConnectivityManager, and nf_net.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockBluetoothScan",
+          "title": "Block Bluetooth / BLE scanning",
+          "description": "Prevents background Bluetooth/BLE beacon discovery and hides paired device lists without affecting audio output.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "stripBackgroundLocation",
+          "title": "Strip background location permission",
+          "description": "Removes android.permission.ACCESS_BACKGROUND_LOCATION from AndroidManifest.xml if declared.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "MicroG Dynamite Google Maps Location Bridge",
+      "description": "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
+      "default": true,
+      "category": "08 · Backup & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "mapsApiKey",
+          "title": "Custom Google Maps API key",
+          "description": "Optional Google Maps SDK API key to inject into com.google.android.geo.API_KEY in AndroidManifest.xml (enables Maps directly without MicroG).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
+      "description": "Restores Google Drive backup UI, bridges Drive tokens & OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs.",
+      "default": true,
+      "category": "08 · Backup & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Mute Browse & Home Trailers",
+      "description": "Keeps autoplaying browse and Home preview trailers muted by default.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
       "description": "Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, and pins favorite chats at top of Share/Forward sheet.",
       "default": true,
@@ -2155,30 +4734,207 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
         }
       ],
       "options": []
+    },
+    {
+      "name": "Netflix A/B Experiments & Flag Lab",
+      "description": "Adds a Widevine-L1-safe, privacy-guarded FastProperty / A/B test in-memory hook bridge, flag scanner, override studio, curated playback/UI experiment presets, and internal Activity launcher inside Netflix X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Netflix Aurora Settings Hub",
+      "description": "Injects the Aurora v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultLanguage",
+          "title": "Default settings language",
+          "description": "Initial language for the Netflix Aurora in-app settings hub (switchable live anytime).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "auto",
+          "values": {
+            "Auto (Follow System)": "auto",
+            "Tiếng Việt": "vi",
+            "Türkçe": "tr",
+            "English": "en"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Netflix Play Store update shield",
+      "description": "[Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK",
+      "default": false,
+      "category": "05 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "versionCodeOffset",
+          "title": "versionCode offset",
+          "description": "Amount added to AndroidManifest android:versionCode (capped at Int.MAX_VALUE).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 10000000,
+          "values": {
+            "+10,000,000 (Recommended)": 10000000,
+            "+100,000,000": 100000000,
+            "Max (2,147,483,647)": 2147483647
+          }
+        }
+      ]
+    },
+    {
+      "name": "Netflix custom app name",
+      "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix Aurora) at patch time",
+      "default": false,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Custom application label shown in the Android launcher.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Netflix Aurora",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Non-Root Fast Push Accelerator & Keep-Alive",
@@ -2196,24 +4952,64 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Notification Burst Cooldown & History Log",
+      "description": "Adds 500-entry offline notification history log and burst cooldown throttling.",
+      "default": true,
+      "category": "06 · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Notification Quick Mark-Read, Promo & Stranger Filter",
+      "description": "Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts.",
+      "default": true,
+      "category": "06 · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2237,24 +5033,91 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Official Accounts & zStyle Blocker",
+      "description": "Hides Official Accounts & zStyle boxes from Messages with per-OA VN Bank/EVN allowlist support.",
+      "default": true,
+      "category": "05 · Layout & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Offline HTML/TXT Chat History Exporter",
+      "description": "Exports complete Zalo conversation transcripts cleanly to offline HTML and plain-text archives via Android SAF.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Offline VietQR Invoice, Bill Splitter & Entity Studio",
+      "description": "Generates scannable VietQR Invoice PNG cards (45+ VN NAPAS banks, CRC-16), Group Bill Splitter, Multi-Photo A4 PDF Binder, Zero-Perm Calendar Meeting Extractor, and Chat Entity Extractor (VN STK/Phones/Couriers).",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2278,24 +5141,37 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Passcode Relock Grace Timer",
+      "description": "Configures background relock grace intervals before re-prompting for biometric/PIN lock.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2319,30 +5195,141 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
         }
       ],
       "options": []
+    },
+    {
+      "name": "Per-app SOCKS5 / HTTP proxy",
+      "description": "[1 Feature] • Routes Netflix OkHttp & HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultProxyType",
+          "title": "Proxy protocol",
+          "description": "Protocol used when Per-app Proxy is enabled.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "socks",
+          "values": {
+            "SOCKS5": "socks",
+            "HTTP": "http"
+          }
+        },
+        {
+          "key": "defaultProxyHost",
+          "title": "Proxy host (optional)",
+          "description": "Initial proxy hostname or IP (e.g. 127.0.0.1 for Orbot/Tor; configurable live in Settings).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "defaultProxyPort",
+          "title": "Proxy port (optional)",
+          "description": "Initial proxy port (e.g. 9050 for Tor SOCKS5; 0 = configure in Settings).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 0,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Persistent 3.0x Playback Speed",
+      "description": "Expands playback speed range up to 3.0x and remembers your speed across episodes.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultPersistentSpeedX100",
+          "title": "Default persistent playback speed",
+          "description": "Initial saved playback speed when enabled (automatically updated when you change speed in player).",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 125,
+          "values": {
+            "1.0x": 100,
+            "1.25x": 125,
+            "1.5x": 150,
+            "1.75x": 175,
+            "2.0x": 200,
+            "2.5x": 250,
+            "3.0x": 300
+          }
+        }
+      ]
     },
     {
       "name": "Photos Aurora Settings Hub",
@@ -2400,6 +5387,46 @@
       ]
     },
     {
+      "name": "Photos Phenotype & Dynamic Flag Lab",
+      "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "00 · Core Settings Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Photos Play Store update shield",
       "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos Aurora builds",
       "default": false,
@@ -2440,10 +5467,293 @@
       "options": []
     },
     {
+      "name": "Photos zero-telemetry privacy shield",
+      "description": "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Player Orientation & System Rotation Lock",
+      "description": "Customizes player orientation lock (landscape/portrait/sensor) and respects Android system auto-rotate lock.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Player Toolbox, A-B Loop, Bookmarks & Downloads",
+      "description": "In-player Studio Toolbox with A-B loop, Anki export, scene timestamp bookmarks, surround offline downloads, and Smart Downloads blocker.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Preferred Audio & Clean Non-SDH Subs",
+      "description": "Persists your preferred audio and subtitle languages with automatic Clean Non-SDH track selection.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultAudioLanguage",
+          "title": "Preferred audio language",
+          "description": "Initial preferred audio track when enabled (changeable live in Settings).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "original",
+          "values": {
+            "Default (Netflix)": "default",
+            "Original Audio": "original",
+            "English (en)": "en",
+            "Japanese (ja)": "ja",
+            "Korean (ko)": "ko",
+            "Vietnamese (vi)": "vi",
+            "Chinese (zh)": "zh"
+          }
+        },
+        {
+          "key": "defaultSubtitleLanguage",
+          "title": "Preferred subtitle language",
+          "description": "Initial preferred subtitle track when enabled (changeable live in Settings).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "default",
+          "values": {
+            "Default (Netflix)": "default",
+            "Vietnamese (vi)": "vi",
+            "English (en)": "en",
+            "Japanese (ja)": "ja",
+            "Korean (ko)": "ko",
+            "Chinese (zh)": "zh",
+            "Off (None)": "off"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PrismGlass AGSL Nav Dock, Chat & Context Menu",
+      "description": "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
+      "default": true,
+      "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Pro AI video boost, stabilization & relighting",
       "description": "Unlocks hidden Pro editor pipelines including Video Boost, Spotlight HDRNet/Kalman smoothing, Portrait Relighting high-res EPI, Sky native decrypt, Best Take face-count bypass, and cancellable video stabilization. [Off by default, toggle live in Aurora X0R]",
       "default": true,
       "category": "02 · Viewer & Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pro Camera & 1080p Video Capture",
+      "description": "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Proactive on-device AI & MDD prefetcher",
+      "description": "Enables eager background pre-fetching of on-device AI editor models (Magic Eraser v3, Unblur, HDRify, Audio Eraser, Segmentation) while suppressing MDD schedule delays and low-tier model pruning. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "05 · MicroG & System",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -2495,24 +5805,10 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -2536,24 +5832,37 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
+      "description": "Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu & Chat Info filtered by direction and time.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2602,10 +5911,188 @@
       "options": []
     },
     {
+      "name": "Read-Only Composer Lock, Custom TTL & E2EE",
+      "description": "Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+      "description": "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Recents thumbnail & capture privacy shield",
       "description": "Independently blanks Google Photos previews in Android Recents and guards windows with owned FLAG_SECURE protection.",
       "default": true,
       "category": "04 · Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Unwanted Bottom Nav Tabs",
+      "description": "Hides unwanted bottom navigation bar tabs for a cleaner browse layout.",
+      "default": true,
+      "category": "02 · Ads & Declutter",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideClips",
+          "title": "Hide Clips / Fast Laughs tab",
+          "description": "Hide the VerticalVideoFeed / Clips tab when present.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideUpNext",
+          "title": "Hide New & Hot / Up Next tab",
+          "description": "Hide the UpNext (New & Hot) tab.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideSearch",
+          "title": "Hide Search tab",
+          "description": "Hide the Search tab from the bottom navigation bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideMyNetflix",
+          "title": "Hide My Netflix tab",
+          "description": "Hide the My Netflix profile tab from the bottom navigation bar.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hideGamesTab",
+          "title": "Hide Games tab",
+          "description": "Hide the Games tab from the bottom navigation bar when present.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Restore Creations & Made-for-You archive",
+      "description": "Re-enables classic Made-for-You Creations cards, saved creations buttons, and raw creation downloads, paired with an offline Creations Archive exporter inside Aurora Hub. [Off by default, toggle live in Aurora X0R]",
+      "default": true,
+      "category": "03 · Clean, AI & Promos",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
@@ -2657,24 +6144,10 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -2723,6 +6196,54 @@
       "options": []
     },
     {
+      "name": "Sanitize Shared Tracking Links",
+      "description": "Strips trkid, shareUuid, and vlang tracking parameters from shared Netflix URLs.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "stripLocalePrefix",
+          "title": "Strip 2-letter locale path prefix",
+          "description": "Shorten /vn/title/ID or /us/title/ID to /title/ID.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Scheduled Message Queue & Birthday Auto-Sender",
       "description": "Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios.",
       "default": true,
@@ -2738,15 +6259,211 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Side-by-Side Netflix Clone Package",
+      "description": "[Opt-In] • Renames package ID (default: com.netflix.mediaclient.x0r) so patched Netflix installs beside stock Netflix.",
+      "default": false,
+      "category": "05 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "clonePackageName",
+          "title": "Clone package name",
+          "description": "Target Android applicationId for side-by-side installation.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.netflix.mediaclient.x0r",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Side-by-side app clone",
+      "description": "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo",
+      "default": false,
+      "category": "09 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
               "version": "26.12.01",
               "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Clone package name",
+          "description": "Unique Android package for this clone. Do not select the stock package.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "com.zing.zalo.clone",
+          "values": null
+        },
+        {
+          "key": "appName",
+          "title": "Clone app name",
+          "description": "Name displayed in the launcher and Android app settings.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Zalo Aurora",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Skip 'Are You Still Watching?'",
+      "description": "Automatically dismisses 'Are you still watching?' idle prompts during binge sessions.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip Startup Splash & Tudum",
+      "description": "Skips the loud Netflix startup splash animation and Tudum intro sound.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Smart 4K upload cap, grace window & power guard",
+      "description": "Live Smart Video Backup Cap (Unlimited, <50/200/500 MB, Photos-Only), Backup Grace Window (15m/1h/6h/24h hold for culling new shots), plus Charging-Only, Battery & Anti-Roaming backup guard.",
+      "default": true,
+      "category": "01 · Camera & Local Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -2761,7 +6478,89 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "videoBackupCapMb",
+          "title": "Default video backup size cap",
+          "description": "Initial smart video backup limit (adjustable live in Photos Aurora without restarting).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "-1",
+          "values": {
+            "Unlimited (Up to 10 GiB 4K — Default)": "-1",
+            "Skip videos > 50 MB": "50",
+            "Skip videos > 200 MB": "200",
+            "Skip videos > 500 MB": "500",
+            "Photos Only (Skip all videos)": "0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Smart Auto-Skip Intros & Recaps",
+      "description": "Automatically taps Skip Intro, Skip Recap, and Skip Credits buttons during playback.",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "skipIntros",
+          "title": "Skip intros",
+          "description": "Automatically tap Skip Intro.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "skipRecaps",
+          "title": "Skip recaps",
+          "description": "Automatically tap Skip Recap.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "autoNextEpisode",
+          "title": "Auto-play Next Episode immediately",
+          "description": "Automatically tap Next Episode as soon as the Post-Play CTA appears (skips countdown).",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Smart Media & Cache Auto-Purge",
@@ -2779,15 +6578,79 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
+              "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Split-Screen, Double-Back Exit & Watchlist Notes",
+      "description": "Enables split-screen multi-window, double-back exit guard, haptic feedback silencer, and offline watchlist/episode notes.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
             },
             {
-              "version": "26.12.01",
+              "version": null,
               "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof Pixel device profile",
+      "description": "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
+      "default": true,
+      "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
               "isExperimental": false,
               "minSdk": 32,
               "description": null
@@ -2802,7 +6665,25 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "deviceProfile",
+          "title": "Initial Pixel device profile",
+          "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos Aurora).",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "auto",
+          "values": {
+            "Auto — Pixel XL 4K Unlimited Original (Recommended)": "auto",
+            "Hybrid — Pixel XL 4K Unlimited + Pixel 10 Pro XL AI (1 App)": "hybrid_4k_ai",
+            "Pixel XL (4K Unlimited Original Quality)": "pixel_xl",
+            "Pixel 5 (Unlimited Storage Saver)": "pixel_5",
+            "Pixel 9 Pro XL (Modern Pixel Editor & AI)": "pixel_9_pro_xl",
+            "Pixel 10 Pro XL (Max AI 2025-2027 Studio — Keep Backup OFF)": "pixel_10_pro_xl",
+            "Stock (Real Device — Passthrough)": "stock"
+          }
+        }
+      ]
     },
     {
       "name": "Stealth Hidden Chat Search & Biometric Shield",
@@ -2820,24 +6701,37 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
               "description": null
-            },
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Stealth Story Viewer, Online Status & Peek",
+      "description": "Views stories & online status privately and adds Read-Only Peek & Pop chat preview without triggering read receipts.",
+      "default": true,
+      "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
             {
-              "version": null,
+              "version": "26.12.01",
               "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -2861,24 +6755,10 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -2967,6 +6847,46 @@
       "options": []
     },
     {
+      "name": "Timeline folder filter & filename EXIF date restorer",
+      "description": "[4 Features] • Live MediaStore Folder Auto-Discovery • Blocklist & Allowlist SQLite Tokenizer Rewriter • Restores EXIF dates from Zalo/Messenger/FB/Pixel/Screenshot filenames",
+      "default": true,
+      "category": "01 · Camera & Local Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Timeline, Stories, zCloud & UI Clutter Blocker",
       "description": "Hides Stories bar, Feed Video & ZVideo tab, disables video autoplay & precache reload, holds stories at end, stops auto-sharing profile updates, and strips friend cards, tooltips, zCloud prompts, Birthday Hub & Discovery dots.",
       "default": true,
@@ -2982,24 +6902,123 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "True-Black OLED Cinema Theme",
+      "description": "Remaps Netflix surfaces to true-black #000000 OLED backgrounds to save battery and eliminate gray glow.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "elevatedSurfaces",
+          "title": "Keep subtle elevated card contrast",
+          "description": "Use #0E0E0E on elevated cards/sheets instead of flattening everything to #000000.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "True-Black OLED Static Theme",
+      "description": "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
+      "default": false,
+      "category": "04 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Uncapped Cellular Streaming Bitrate",
+      "description": "Removes the restrictive 600 kbps cellular bitrate ceiling with an optional manual cap (0.5–15 Mbps).",
+      "default": true,
+      "category": "01 · Playback & Cinema Controls",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -3023,24 +7042,148 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Regional Catalog Languages",
+      "description": "Unlocks hidden regional audio and subtitle catalog tracks without requiring a VPN.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             },
             {
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": 26,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "defaultCatalogLocale",
+          "title": "Default catalog locale",
+          "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix Aurora.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "en-US",
+          "values": {
+            "English (US)": "en-US",
+            "English (UK)": "en-GB",
+            "Japanese (ja)": "ja",
+            "Korean (ko)": "ko",
+            "Traditional Chinese (zh-Hant)": "zh-Hant",
+            "French (fr)": "fr",
+            "Spanish (es)": "es",
+            "German (de)": "de"
+          }
+        }
+      ]
+    },
+    {
+      "name": "VN Notification Keyword Rules & @All Mute",
+      "description": "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute.",
+      "default": true,
+      "category": "06 · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Video Call Beauty, Rotation, Volume Boost & HUD",
+      "description": "Adds GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Video Call Speaker Volume Fix",
+      "description": "[Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume",
+      "default": false,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -3179,30 +7322,70 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
         }
       ],
       "options": []
+    },
+    {
+      "name": "Watch-Time Binge Guard & Sparkline",
+      "description": "Tracks local 7-day watch-time sparklines and provides gentle binge-session and bedtime pacer alerts.",
+      "default": true,
+      "category": "03 · Appearance & Categories",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "watchGuardIntervalMinutes",
+          "title": "Watch-time reminder interval",
+          "description": "Continuous playback minutes before showing a gentle local break reminder.",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 60,
+          "values": {
+            "30 min": 30,
+            "45 min": 45,
+            "60 min": 60,
+            "90 min": 90,
+            "120 min": 120
+          }
+        }
+      ]
     },
     {
       "name": "Zalo Core & Aurora Hub",
@@ -3220,24 +7403,10 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.12.02",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.12.01",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -3254,6 +7423,156 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Zalo custom app name",
+      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
+      "default": false,
+      "category": "09 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appName",
+          "title": "Launcher app name",
+          "description": "Custom home-screen display name for Zalo.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Zalo Aurora",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Zero-Telemetry & Analytics Blocker",
+      "description": "Blocks Netflix telemetry beacons, AD_ID tracking, and background analytics.",
+      "default": true,
+      "category": "04 · Privacy & Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "stripAdId",
+          "title": "Strip AD_ID & Install Referrer permissions",
+          "description": "Removes com.google.android.gms.permission.AD_ID and Play Install Referrer permissions from AndroidManifest.xml.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Zero-Telemetry, Background Trackers & QoS Blocker",
+      "description": "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
+      "default": true,
+      "category": "07 · Ads & Telemetry",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "libkxguard.so Native Launch Guard",
+      "description": "Widevine-L1-safe native tamper bypass and 16 KB BTI/PAC launch guard.",
+      "default": true,
+      "category": "05 · Setup & Coexistence",
+      "compatiblePackages": [
+        {
+          "packageName": "com.netflix.mediaclient",
+          "name": "Netflix",
+          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
+          "apkFileType": "APKM",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
+            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.96.1 build 16 74920",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     }
   ]
 }

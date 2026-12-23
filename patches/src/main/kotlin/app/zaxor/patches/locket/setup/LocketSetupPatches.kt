@@ -19,8 +19,7 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val locketUpdateBypassPatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Locket Forced-Update Bypass",
     description = "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
     default = true,
 ) {
@@ -34,8 +33,7 @@ val locketUpdateBypassPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketEmailLoginUnlockerPatch = bytecodePatch(
-    // Quarantined from Morphe discovery. See engineering/catalog-review.json.
-    name = null,
+    name = "Locket Email Sign-In Unlocker",
     description = "Keeps direct Email sign-in visible alongside phone authentication on Locket login screens.",
     default = true,
 ) {
