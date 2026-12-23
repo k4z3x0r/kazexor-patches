@@ -44,6 +44,11 @@ public final class ArchiveTools {
                 @SuppressWarnings("unchecked") List<Record> rows=(List<Record>)read.invoke(null,a,id,500,true);
                 if(rows==null||rows.isEmpty())throw new IOException();
                 if(!accessible(a,ac,id)||!enabled(a,action))return;
+                if(action.equals("calendar")) {
+                    ChatCalendar calendar = new ChatCalendar(a, ac, id, rows);
+                    main.post(calendar::show);
+                    return;
+                }
                 if(action.equals("translate")){
                     ArrayList<String> texts=new ArrayList<>();for(int j=rows.size()-1;j>=0&&texts.size()<30;j--){Record r=rows.get(j);if(!r.outgoing&&!r.body.trim().isEmpty())texts.add(r.body);}
                     main.post(()->{if(!visible(a,ac,id,action))return;if(texts.isEmpty()){note(a,label(a,"No incoming text","Không có tin chữ đến"));return;}

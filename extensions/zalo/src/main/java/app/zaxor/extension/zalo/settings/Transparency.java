@@ -28,7 +28,7 @@ public final class Transparency {
         {"profile","Chat confirmation profiles","Cấu hình xác nhận từng hội thoại","Long press a chat and open Chat tools","Nhấn giữ hội thoại rồi mở Công cụ chat"},
         {"night","Scheduled notification privacy","Ẩn nội dung thông báo theo giờ","New alerts only, local time, initially 22–07","Chỉ thông báo mới, giờ địa phương, ban đầu 22–07"},
         {"recipient","Confirm text recipient","Xác nhận người nhận tin chữ","Uses the existing send dialog, including its temporary unlock","Dùng hộp xác nhận sẵn có, tôn trọng thời gian mở khóa tạm"},
-        {"copy","Checked copy in composer","Sao chép có cảnh báo khi soạn tin","Use Checked copy in the composer toolbar. No clipboard reads.","Chọn Sao chép có kiểm tra ở thanh soạn tin. Không đọc bộ nhớ tạm."},
+        {"copy","Checked copy in composer","Sao chép có cảnh báo khi soạn tin","Clear only a matching checked copy. Only clipboard metadata is checked.","Chỉ xóa bản sao có dấu khớp. Không đọc nội dung bộ nhớ tạm."},
         {"bytes","Check file size before sending","Kiểm tra dung lượng trước khi gửi tệp","Shows unknown when local file details are unavailable","Báo chưa xác định nếu thiếu thông tin tệp cục bộ"},
         {"network","Photo quality by network","Chất lượng ảnh theo mạng","Original on unmetered Wi-Fi, app default on mobile or metered Wi-Fi","Ảnh gốc trên Wi-Fi không tính phí, mặc định Zalo khi dùng dữ liệu di động hoặc Wi-Fi tính phí"},
         {"contrast","Bubble contrast","Độ tương phản bong bóng","Lighten in light mode, darken in dark mode","Tăng sáng ở giao diện sáng, giảm sáng ở giao diện tối"},
@@ -139,6 +139,8 @@ public final class Transparency {
     }
     static void info(Activity a,String title,String text){new AlertDialog.Builder(a).setTitle(title).setMessage(text).setPositiveButton(android.R.string.ok,null).show();}
     static String source(String id){return switch(id){
+        case "shelf"->"DraftShelf.java · MessageReminders / RichTextToolbar";
+        case "calendar"->"ChatCalendar.java · ChatExporter";
         case "ocr","dupes","pdf","size","backup"->"ArchiveTools.java · ChatExporter / SettingsBackup";
         case "translate"->"ComposerTools.java + ArchiveTools.java · MessageTranslator / Google Translate";
         case "undo","toolbar"->"ComposerTools.java · ConfirmSendGuard / RichTextToolbar";
@@ -162,6 +164,8 @@ public final class Transparency {
         case "translate"->label(c,"Selected text to Google only after approval.","Gửi chữ đã chọn đến Google sau khi xác nhận.");
         case "network"->"ACCESS_NETWORK_STATE · Wi-Fi / mobile";
         case "copy"->label(c,"Writes selected text after confirmation.","Ghi đoạn đã chọn vào bộ nhớ tạm sau xác nhận.");
+        case "shelf"->label(c,"Drafts stay in private app storage until deleted.","Bản nháp được lưu trong dữ liệu riêng của ứng dụng đến khi xóa.");
+        case "calendar"->label(c,"Up to 500 recent local records. No automatic export.","Tối đa 500 tin gần đây trên máy. Không tự xuất tệp.");
         case "pdf"->label(c,"Unencrypted export in Downloads.","PDF không mã hóa ở Tải xuống.");
         case "ocr","size","dupes"->label(c,"Local files from recent records.","Tệp cục bộ từ các tin gần đây.");
         case "backup"->label(c,"App-private settings only.","Cài đặt riêng của ứng dụng.");
@@ -173,6 +177,8 @@ public final class Transparency {
     static void rows(LinearLayout box,Context c,SharedPreferences prefs,boolean dark,String lang){
         journal.attach(prefs);ZaloUi.addGroup(box,c,tr(lang,"Privacy and accessibility","Quyền riêng tư và trợ năng"),dark);
         for(String[] o:OPTIONS)row(box,c,prefs,dark,lang,P+o[0],o[1],o[2],o[3],o[4]);
+        if (available("lab901e_copy") && android.os.Build.VERSION.SDK_INT >= 28)
+            action(box,c,dark,tr(lang,"Clear my last checked copy","Xóa đoạn sao chép có kiểm tra gần nhất"),LocalPolicy::clearOwnCopy);
         if(available("lab901e_night")) action(box,c,dark,tr(lang,"Choose privacy hours","Chọn giờ riêng tư"),Transparency::pickHours);
         if(available("lab901e_contrast")) action(box,c,dark,tr(lang,"Choose bubble contrast","Chọn độ tương phản"),a->new AlertDialog.Builder(a).setTitle(label(a,"Contrast","Độ tương phản")).setItems(new String[]{"20%","40%","60%"},(d,i)->ZaxorPrefs.of(a).edit().putInt(P+"strength",i+1).apply()).show());
         ZaloUi.addGroup(box,c,tr(lang,"X0R Transparency Center","Trung tâm minh bạch X0R"),dark);

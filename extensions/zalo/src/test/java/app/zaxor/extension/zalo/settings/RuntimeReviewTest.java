@@ -8,6 +8,10 @@ import app.zaxor.extension.zalo.chat.ZaloScheduledMessages;
 import app.zaxor.extension.zalo.chat.ZaloScheduledMessages.Entry;
 import app.zaxor.extension.zalo.media.ZaloMediaAutoPurge;
 import java.io.File;
+import app.zaxor.extension.zalo.chat.ChatExporter.Record;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.TimeZone;
 import java.nio.file.Files;
 import java.util.Calendar;
 import java.util.Collections;
@@ -69,5 +73,40 @@ public class RuntimeReviewTest {
         assertFalse(stale.exists());
         assertTrue(changed.exists() && vault.exists() && later.exists());
         assertEquals(0, plan.deleteApproved().filesDeleted);
+    }
+
+    @Test public void calendarUsesLocalMidnightAndOrdersRecords() {
+        Calendar clock = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+        clock.clear();
+        clock.set(2026, Calendar.DECEMBER, 23, 0, 0);
+        long midnight = clock.getTimeInMillis();
+        Map<Integer, ChatCalendar.Day> days = ChatCalendar.index(Arrays.asList(
+            new Record("", true, midnight + 1, "", "/file"), new Record("", false, midnight - 1, ""),
+            new Record("", false, midnight, ""), new Record("", false, 0, "")), clock);
+        assertEquals(2, days.size());
+        assertEquals(Integer.valueOf(20261223), days.keySet().iterator().next());
+        assertEquals(1, days.get(20261223).sent);
+        assertEquals(1, days.get(20261223).attachments);
+        assertEquals(midnight, days.get(20261223).rows.get(0).timestamp);
+        assertEquals(1, days.get(20261222).rows.size());
+    }
+
+    @Test public void templateExpandsOnlyTheOriginalPlaceholders() {
+        assertEquals("Hi {date} 23/12 08:30", DraftShelf.expand("Hi {name} {date} {time}", "{date}", "23/12", "08:30"));
+        assertFalse(LabRequirements.supports("lab901d_shelf", Collections.singleton("rich-text-formatting")));
+        assertTrue(LabRequirements.supports("lab901d_shelf", new java.util.HashSet<>(Arrays.asList("rich-text-formatting", "local-message-reminders"))));
+        assertFalse(LabRequirements.supports("lab901d_calendar", Collections.emptySet()));
+        assertTrue(LabRequirements.supports("lab901d_calendar", Collections.singleton("offline-chat-exporter")));
+    }
+
+    @Test public void copyWarnsAboutInvisibleDirectionButAllowsNormalMultilingualText() {
+        assertTrue(LocalPolicy.misleadingDirection("abc\u202etxt"));
+        assertTrue(LocalPolicy.misleadingDirection("a\u200bb"));
+        assertFalse(LocalPolicy.misleadingDirection("Xin chào שלום 👩‍💻"));
+        assertTrue(LocalPolicy.sensitive("otp 123456"));
+        assertFalse(LocalPolicy.ownsClip(null, null));
+        assertFalse(LocalPolicy.ownsClip("", ""));
+        assertFalse(LocalPolicy.ownsClip("old", "replacement"));
+        assertTrue(LocalPolicy.ownsClip("mine", "mine"));
     }
 }

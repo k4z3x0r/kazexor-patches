@@ -90,17 +90,57 @@ public final class LocalPolicy {
         }catch(RuntimeException|LinkageError ignored){return original;}
     }
     static final Pattern PRIVATE=Pattern.compile("(?iu)(?:\\b(?:otp|password|passcode|mật khẩu|mã xác (?:minh|thực)|token|bearer)\\b|(?<!\\d)\\d{4,8}(?!\\d)|(?:\\d[ -]?){12,19}|[\\w.+-]+@[\\w.-]+\\.[a-z]{2,})");
-    static boolean sensitive(String s){return s!=null&&(s.length()>8192||PRIVATE.matcher(s).find());}
+    static boolean misleadingDirection(String text) {
+        if (text == null) return false;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c >= 0x202a && c <= 0x202e) || (c >= 0x2066 && c <= 0x2069) || c == 0x200b || c == 0xfeff) return true;
+        }
+        return false;
+    }
+    static boolean sensitive(String s){return s!=null&&(s.length()>8192||misleadingDirection(s)||PRIVATE.matcher(s).find());}
+    private static final String OWNER = "app.zaxor.checked_copy";
+    private static String lastToken;
+
+    static boolean ownsClip(String token, String actual) {
+        return token != null && !token.isEmpty() && token.equals(actual);
+    }
+
+    private static final class ClipboardApi28 {
+        @android.annotation.TargetApi(28)
+        static void clear(ClipboardManager manager) { manager.clearPrimaryClip(); }
+    }
+
+    static void clearOwnCopy(Activity a) {
+        if (!onHere(a, "copy") || Build.VERSION.SDK_INT < 28 || a != ZaloEnv.topActivity(a)) return;
+        try {
+            ClipboardManager manager = a.getSystemService(ClipboardManager.class);
+            ClipDescription description = manager.getPrimaryClipDescription();
+            PersistableBundle extras = description == null ? null : description.getExtras();
+            if (extras != null && ownsClip(lastToken, extras.getString(OWNER))) {
+                ClipboardApi28.clear(manager);
+                lastToken = null;
+                note(a, label(a, "Checked copy cleared", "Đã xóa đoạn sao chép có kiểm tra"));
+                return;
+            }
+        } catch (RuntimeException ignored) { /* Leave unknown clips alone. */ }
+        note(a, label(a, "Clipboard left unchanged", "Giữ nguyên bộ nhớ tạm"));
+    }
+
     static void copy(Activity a,EditText e,int left,int right){
         if(left>=right||!onHere(a,"copy"))return;
         String original=e.getText().toString(),part=original.substring(left,right),ac=account();
         boolean risk=sensitive(part);Transparency.hit("copy");
         new AlertDialog.Builder(a).setTitle(label(a,"Copy selected text?","Sao chép đoạn đã chọn?"))
-            .setMessage(risk?label(a,"Possible private data. Other apps may read it.","Có thể chứa dữ liệu nhạy cảm. Ứng dụng khác có thể đọc được."):label(a,"Copy to the system clipboard?","Ghi vào bộ nhớ tạm của hệ thống?"))
+            .setMessage(misleadingDirection(part) ? label(a,"Invisible or directional characters may change how this text appears. Copy anyway?","Ký tự ẩn hoặc đổi chiều có thể làm chữ hiển thị sai. Vẫn sao chép?") : risk?label(a,"Possible private data. Other apps may read it.","Có thể chứa dữ liệu nhạy cảm. Ứng dụng khác có thể đọc được."):label(a,"Copy to the system clipboard?","Ghi vào bộ nhớ tạm của hệ thống?"))
             .setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.copy,(d,i)->{
                 if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.topActivity(a)||!onHere(a,"copy")||!e.isShown()||!e.isAttachedToWindow()||!Objects.equals(ac,account())||!original.contentEquals(e.getText()))return;
-                try{ClipData clip=ClipData.newPlainText("Text",part);PersistableBundle extras=new PersistableBundle();extras.putBoolean("android.content.extra.IS_SENSITIVE",true);clip.getDescription().setExtras(extras);
+                try{ClipData clip=ClipData.newPlainText("Text",part);PersistableBundle extras=new PersistableBundle();extras.putBoolean("android.content.extra.IS_SENSITIVE",true);
+                    String token = UUID.randomUUID().toString();
+                    extras.putString(OWNER, token);
+                    clip.getDescription().setExtras(extras);
                     a.getSystemService(ClipboardManager.class).setPrimaryClip(clip);
+                    lastToken = token;
                 }catch(RuntimeException ex){note(a,label(a,"Copy unavailable","Không thể sao chép"));}
             }).show();
     }

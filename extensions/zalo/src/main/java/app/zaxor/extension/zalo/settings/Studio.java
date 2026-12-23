@@ -44,8 +44,10 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         {"translate","Translate drafts and messages","Dịch bản nháp và tin nhắn"},
         {"tint","Per-chat bubble colors","Màu bong bóng theo hội thoại"},
         {"eco","Reduce autoplay and feed preloading","Tiết kiệm pin và dữ liệu khi xem bảng tin"},
+        {"calendar","Message calendar and daily counts","Lịch và thống kê tin theo ngày"},
         {"size","Measure recent chat attachments","Thống kê tệp gần đây theo hội thoại"},
         {"quiet","Timed chat notification mute","Hẹn giờ tắt thông báo từng nhóm"},
+        {"shelf","Five drafts per chat and reply templates","Năm bản nháp mỗi chat và mẫu trả lời"},
         {"toolbar","Custom composer shortcuts","Thanh công cụ soạn tin tùy chỉnh"},
         {"guard","Confirm photo and file sends in every chat","Xác nhận gửi ảnh và tệp trong mọi hội thoại"},
         {"backup","Daily private X0R settings snapshot","Sao lưu cài đặt X0R hằng ngày trên máy"}
@@ -55,7 +57,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     static final String[] VI={"Dịch bản nháp","Chèn ngày giờ","Gạch đầu dòng","Viết hoa","Viết thường","Đếm ký tự"};
     static final Studio MENU=new Studio();
     static final int ITEM=0x5a4c4432;
-    static final String[] ACTIONS={"size","dupes","ocr","pdf","tint","quiet","translate","profile"};
+    static final String[] ACTIONS={"calendar","size","dupes","ocr","pdf","tint","quiet","translate","profile"};
     static boolean enabled(Context c,String id){return id.equals("profile")?LocalPolicy.onHere(c,id):on(c,PREFIX+id);}
     static String title(Context c,String id){if(id.equals("profile"))return Transparency.name(c,LocalPolicy.P+id);for(String[] o:OPTIONS)if(o[0].equals(id))return label(c,o[1],o[2]);return id;}
     static void button(LinearLayout box,Context c,boolean dark,String name,Runnable action){
@@ -71,6 +73,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
             switch(o[0]){
                 case "undo": en="Cancel from the countdown. Keep this chat open.";vi="Có thể hủy trong lúc đếm ngược. Giữ nguyên màn hình chat.";break;
                 case "translate":en="Confirm before sending selected text to Google Translate.";vi="Xác nhận trước khi gửi nội dung cần dịch tới Google Dịch.";break;
+                case "shelf": en="Open composer shortcuts. Use {name}, {date} and {time}.";vi="Mở công cụ soạn tin. Dùng {name}, {date} và {time}.";break;
                 case "toolbar":en="Choose actions below, then reopen the chat.";vi="Chọn thao tác bên dưới rồi mở lại chat.";break;
                 case "guard":en="Uses the existing attachment confirmation dialog.";vi="Dùng hộp thoại xác nhận tệp đính kèm có sẵn.";break;
                 case "backup":en="At startup, keep three snapshots in app storage. Uninstalling removes them.";vi="Khi mở ứng dụng, giữ ba bản trong dữ liệu riêng. Gỡ ứng dụng sẽ mất chúng.";break;
@@ -146,6 +149,13 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         }).show();
     }
     private static final WeakHashMap<View,WeakReference<Object>> chats=new WeakHashMap<>();
+    static Object chatOwner(View child) {
+        for (View v = child; v != null; v = v.getParent() instanceof View parent ? parent : null) {
+            WeakReference<Object> ref = chats.get(v);
+            if (ref != null) return ref.get();
+        }
+        return null;
+    }
     public static void chat(Object chat,View root){if(chat!=null&&root!=null)chats.put(root,new WeakReference<>(chat));}
     static final int[] LIGHT={0,0xffc9e6ff,0xffc8f3e1,0xffe5d7ff,0xffffdec6},DARK={0,0xff21445f,0xff164a3b,0xff463260,0xff603b29};
     static int shade(int n,boolean dark){return n<1||n>=LIGHT.length?0:(dark?DARK:LIGHT)[n];}
