@@ -1,3 +1,9 @@
+## [1.163.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.13...v1.163.0-dev.14) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** compare two local chat photos privately before export ([f597fe9](https://github.com/k4z3x0r/kazexor-patches/commit/f597fe9418fa353ebda201d1c572cb313374b1c5))
+
 ## [1.163.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.12...v1.163.0-dev.13) (2026-12-23)
 
 ### ✨ New Features
