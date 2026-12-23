@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.1** (`dev`) · **211 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.2** (`dev`) · **211 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -227,7 +227,7 @@
 | **Offline VietQR Invoice, Bill Splitter &amp; Entity Studio** | Generates scannable VietQR Invoice PNG cards (45+ VN NAPAS banks, CRC-16), Group Bill Splitter, Multi-Photo A4 PDF Binder, Zero-Perm Calendar Meeting Extractor, and Chat Entity Extractor (VN STK/Phones/Couriers). |
 | **On-Device Image OCR, QR Scanner &amp; Media Inspector** | Extracts Vietnamese/English text and scans QR/VietQR codes offline from chat images, and inspects resolution, file size, EXIF camera metadata, and GPS risk live on photos &amp; videos. |
 | **Passcode Relock Grace Timer** | Configures background relock grace intervals before re-prompting for biometric/PIN lock. |
-| **Per-Contact Call Auto-Record &amp; Auto-Mute** | Adds per-contact UID whitelist rules for automatic call recording and opt-in auto-mute microphone on call join. |
+| **Per-Contact Call Auto-Record &amp; Auto-Mute** | Filter one-to-one automatic recording by contact and confirm consent on each call. Automatic microphone muting is unavailable. |
 | **Personal Maps SDK Credential** | Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK.<br><sub>Options: Android-restricted Maps SDK key</sub> |
 | **PrismGlass AGSL Nav Dock, Chat &amp; Context Menu** | Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode. |
 | **Pro Camera &amp; 1080p Video Capture** | Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads. |
@@ -237,11 +237,11 @@
 | **Read-Only Composer Lock, Custom TTL &amp; E2EE** | Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats. |
 | **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
-| **Scheduled Message Queue &amp; Birthday Auto-Sender** | Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios. |
+| **Scheduled Message Queue &amp; Birthday Auto-Sender** | Type /hen followed by text to schedule a local draft once, daily or yearly. Review with /hen in the same chat and send manually. |
 | **Sculpted Glass Chat Controls** | Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo<br><sub>Options: Clone package name, Clone app name</sub> |
-| **Smart Media &amp; Cache Auto-Purge** | Reclaims stale Zalo cache &amp; media files older than 7-90 days while strictly protecting .kxv encrypted vaults and databases. |
-| **Stealth Hidden Chat Search &amp; Biometric Shield** | Hides protected conversation UIDs from local search suggestions and requires biometric unlock before revealing stealth threads. |
+| **Smart Media &amp; Cache Auto-Purge** | Review old internal cache files and their size before confirming deletion. No unattended deletion. |
+| **Stealth Hidden Chat Search &amp; Biometric Shield** | Includes biometric app lock. Search filtering is unavailable on this build. Do not rely on it to hide results. |
 | **Stealth Story Viewer, Online Status &amp; Peek** | Views stories &amp; online status privately and adds Read-Only Peek &amp; Pop chat preview without triggering read receipts. |
 | **Sticker/GIF Saver, Hidden Packs &amp; Compact Tray** | Saves stickers &amp; GIFs, shares hidden sticker packs, disables sticker autoplay &amp; suggestion clutter, and compacts the sticker tray. |
 | **Timeline, Stories, zCloud &amp; UI Clutter Blocker** | Hides Stories bar, Feed Video &amp; ZVideo tab, disables video autoplay &amp; precache reload, holds stories at end, stops auto-sharing profile updates, and strips friend cards, tooltips, zCloud prompts, Birthday Hub &amp; Discovery dots. |
@@ -251,7 +251,7 @@
 | **Video Call Beauty, Rotation, Volume Boost &amp; HUD** | Adds GPU Bilateral Video Call Beauty Studio (6 presets, 5 sliders), smooth landscape rotation, live Wi-Fi/4G/5G call network quality HUD, earpiece/speaker volume boost, and silences Call-Ended toasts. |
 | **Video Call Speaker Volume Fix** | [Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume |
 | **Visible Profile Image Export** | Confirm a local copy of a displayed avatar or cover. Protected windows are excluded. |
-| **Voice Note Mic Gain &amp; Noise Gate DSP** | Adds pure-Java 16-bit PCM mic gain boost (1.0x-3.0x) with soft-knee limiter and configurable noise-gate threshold. |
+| **Voice Note Mic Gain &amp; Noise Gate DSP** | Includes high-quality voice recording. Live gain and noise filtering are unavailable until the recorder input is verified. |
 | **Wristwatch Video Speaker Routing** | Prefer the phone speaker when the only external call route is an identified watch. |
 | **Zalo Core &amp; Aurora Hub** | [11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios &amp; Undo • 1-Tap Safe Mode • Live Hook Health &amp; Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu<br><sub>Options: Feedback gateway URL</sub> |
 | **Zalo custom app name** | [Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package<br><sub>Options: Launcher app name</sub> |
