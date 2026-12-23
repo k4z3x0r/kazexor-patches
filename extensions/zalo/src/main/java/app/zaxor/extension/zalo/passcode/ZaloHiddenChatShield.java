@@ -15,8 +15,8 @@ import java.util.Set;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 /**
- * Controls bookmark authentication and recent contact filtering.
- * Typed queries are outside this scope.
+ * Controls bookmark authentication and recent and typed contact filtering.
+ * Compact message results are matched by conversation owner.
  */
 public final class ZaloHiddenChatShield {
     private ZaloHiddenChatShield() { }

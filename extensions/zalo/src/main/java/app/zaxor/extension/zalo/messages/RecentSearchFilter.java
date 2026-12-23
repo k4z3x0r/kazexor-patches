@@ -19,6 +19,7 @@ import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 import app.zaxor.extension.zalo.buglog.Patch;
+import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.passcode.BiometricLock;
 import app.zaxor.extension.zalo.passcode.ZaloHiddenChatShield;
 import app.zaxor.extension.zalo.settings.Wave901;
@@ -26,9 +27,60 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
-/** Filters only the transient recent-search lists. Never writes to the history store. */
+/** Filters transient profile lists in recent and typed search. Never writes to the history store. */
 public final class RecentSearchFilter {
     private RecentSearchFilter() { }
+
+    private static volatile boolean loggedContacts, loggedAccounts;
+    public static String messageOwnerPath() { return ""; }
+
+    public static List<?> typedMessages(List<?> rows) {
+        if (rows == null || rows.isEmpty() || !Wave901.installed("hidden-chat-shield")) return rows;
+        Context context = ZaloEnv.appContext(Patch.CORE);
+        if (context == null || !ZaloHiddenChatShield.isEnabled(context)) return rows;
+        try {
+            String account = ZaloEnv.currentAccount(Patch.CORE);
+            Map<String, ?> snapshot = ZaxorPrefs.of(context).getAll();
+            String[] path = messageOwnerPath().split(",");
+            return select(rows, true, false, (row, uid) -> false,
+                uid -> BiometricLock.isConvLockedInPrefsMap(snapshot, account, account, uid),
+                row -> ownerId(row, path));
+        } catch (RuntimeException | LinkageError unavailable) {
+            return Collections.emptyList();
+        }
+    }
+
+    static String ownerId(Object row, String[] path) {
+        if (path.length != 3) return null;
+        try {
+            Object value = row;
+            for (String part : path) {
+                if (value == null || part.isEmpty()) return null;
+                Field field = ZaloReflectCache.findField(value.getClass(), part);
+                if (field == null || Modifier.isStatic(field.getModifiers())) return null;
+                value = field.get(value);
+            }
+            return value instanceof String ? (String) value : null;
+        } catch (IllegalAccessException | RuntimeException failure) {
+            return null;
+        }
+    }
+
+    public static String profileNameField() { return ""; }
+    public static List<?> typedContacts(List<?> rows) { return typed(rows, false); }
+    public static List<?> typedAccounts(List<?> rows) { return typed(rows, true); }
+
+    private static List<?> typed(List<?> rows, boolean accounts) {
+        List<?> result = filter(rows, accounts);
+        if (result != rows && accounts && !loggedAccounts) {
+            loggedAccounts = true;
+            ZaxorLog.i(Patch.CORE, "SearchFilter", "typed OA filter applied");
+        } else if (result != rows && !accounts && !loggedContacts) {
+            loggedContacts = true;
+            ZaxorLog.i(Patch.CORE, "SearchFilter", "typed profile filter applied");
+        }
+        return result;
+    }
 
     public static String profileUidField() { return ""; }
     public static List<?> contacts(List<?> rows) { return filter(rows, false); }
@@ -81,44 +133,57 @@ public final class RecentSearchFilter {
         return visible.size() == rows.size() ? rows : visible;
     }
 
-    // Resolve once per list, never cache a row, profile or account across searches.
-    private static final class ProfileReader implements Function<Object, String> {
-        private Field profile;
-        private Field uid;
-        private Field label;
+    // A sorted list may alternate group, friend and stranger wrappers. Resolve fields
+    // for the current wrapper only. Never retain a profile, query or UID across calls.
+    static final class ProfileReader implements Function<Object, String> {
+        private final String typeName, uidName, titleName;
+        private Class<?> owner;
+        private Field profile, uid, title;
+
+        ProfileReader() {
+            this("com.zing.zalo.control.ContactProfile", profileUidField(), profileNameField());
+        }
+
+        ProfileReader(String typeName, String uidName, String titleName) {
+            this.typeName = typeName;
+            this.uidName = uidName;
+            this.titleName = titleName;
+        }
+
+        private Object value(Object row) throws IllegalAccessException {
+            if (row == null) return null;
+            if (row.getClass() != owner) {
+                owner = null;
+                Field match = null;
+                for (Field candidate : row.getClass().getDeclaredFields()) {
+                    if (Modifier.isStatic(candidate.getModifiers()) || !candidate.getType().getName().equals(typeName)) continue;
+                    if (match != null) return null;
+                    match = candidate;
+                }
+                if (match == null) return null;
+                match.setAccessible(true);
+                profile = match;
+                uid = ZaloReflectCache.findField(match.getType(), uidName);
+                title = ZaloReflectCache.findField(match.getType(), titleName);
+                owner = row.getClass();
+            }
+            return profile.get(row);
+        }
 
         String title(Object row) {
             try {
-                Object text = label == null ? null : label.get(row);
-                return text == null ? null : text.toString();
+                Object contact = value(row);
+                return contact == null || title == null ? null : (String) title.get(contact);
             } catch (IllegalAccessException | RuntimeException unavailable) {
                 return null;
             }
         }
 
         @Override public String apply(Object row) {
-            if (row == null) return null;
             try {
-                if (profile == null) {
-                    Field match = null;
-                    for (Field candidate : row.getClass().getDeclaredFields()) {
-                        if (Modifier.isStatic(candidate.getModifiers())) continue;
-                        if (candidate.getType() == CharSequence.class) {
-                            candidate.setAccessible(true);
-                            label = candidate;
-                        }
-                        if (!candidate.getType().getName().equals("com.zing.zalo.control.ContactProfile")) continue;
-                        if (match != null) return null;
-                        match = candidate;
-                    }
-                    if (match == null) return null;
-                    match.setAccessible(true);
-                    uid = ZaloReflectCache.findField(match.getType(), profileUidField());
-                    profile = match;
-                }
-                Object value = profile.get(row);
-                return value == null || uid == null ? null : (String) uid.get(value);
-            } catch (ReflectiveOperationException | RuntimeException failure) {
+                Object contact = value(row);
+                return contact == null || uid == null ? null : (String) uid.get(contact);
+            } catch (IllegalAccessException | RuntimeException unavailable) {
                 return null;
             }
         }

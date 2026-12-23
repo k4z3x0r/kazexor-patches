@@ -1341,8 +1341,8 @@ public final class ZaxorSettingsPage {
                     }, restore);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(shield), title, ConversationTools.label(context,
-                "Also hide locked contacts when recent searches reload. Typed search results are unchanged.",
-                "Ẩn liên hệ đã khóa khi tải lại mục tìm gần đây. Kết quả tìm theo từ khóa vẫn giữ nguyên."), darkMode);
+                "Hide locked contacts in recent suggestions, contact results and compact message results.",
+                "Ẩn hội thoại đã khóa trong gợi ý gần đây, kết quả liên hệ và tin nhắn thu gọn."), darkMode);
             SettingsSearch.tagKeywords(shield, "bookmark shield authentication bao ve danh dau tim gan day recent search");
         }
         if ((features3 & FEATURE3_MEDIA_AUTO_PURGE) != 0) {

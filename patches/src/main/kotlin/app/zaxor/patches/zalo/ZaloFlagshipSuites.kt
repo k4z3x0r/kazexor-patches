@@ -217,7 +217,7 @@ val zaloConfirmUnfriendLeaveGuardPatch = patch(
 @Suppress("unused")
 val zaloHiddenChatShieldSuitePatch = patch(
     name = "Stealth Hidden Chat Search & Biometric Shield",
-    description = "Authenticate before opening bookmarks and hide locked contacts from recent search suggestions. Typed results are unchanged.",
+    description = "Authenticate before opening bookmarks. Hide locked conversations in recent suggestions, contact results and compact message results.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
