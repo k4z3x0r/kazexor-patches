@@ -1,8 +1,27 @@
 # Restored catalog
 
-The standard catalog has 211 entries, including 79 for Zalo 26.12.01. The [14 Lab selections](../engineering/zalo-901-preview/README.md) reuse existing project modules. The [registry](provenance-registry.json) records their implementation sites and shared dependencies.
+The [registry](provenance-registry.json) records the current catalog, implementation sites and shared dependencies. The [14 Zalo Lab selections](../engineering/zalo-901-preview/README.md) reuse existing project modules.
 
 The [restoration record](../engineering/2026-12-23-restored-catalog.md) covers 197 listings across four apps. See the [current registry](provenance-registry.json) for source and permission details. The decision ledger and device results below describe the earlier review only.
+
+## Zalo source and modification notes
+
+| File | Upstream contribution | Changes in KazeXor |
+|---|---|---|
+| `ChatBubbleGlass.java` | [MrZen287, `2f24ba8`](https://github.com/MrZen287/zensetting-patches/commit/2f24ba8042180b69402e8298d830068fab5c98f8). Drawable discovery, field traversal, wrapping and restoration. | Bubble size filtering and avatar exclusions, separate fill and rim colors, optional tint, frosted rendering and targeted row redraw. |
+| `VietnameseLunarCalendar.java` | [MrZen287, `59664c4`](https://github.com/MrZen287/zensetting-patches/commit/59664c4cf172b0c0a1c2979282a7f3743f675703). `LunarDate`, formatting, month range and solar-to-lunar conversion. Astronomical algorithm credited to Hồ Ngọc Đức and Jean Meeus. | Interactive month dialog with previous and next navigation, solar and lunar labels, highlighting of key lunar dates, theme and language options, and a settings toggle. |
+
+The [historical comparison](../engineering/2026-12-20-zalo-lineage.md) identifies the first KazeXor revision and the upstream comparison points. Comparing those upstream files with current code found contiguous runs of 25 and 54 normalized code lines respectively. The calendar also shares a 31-line `fromSolar` run and a 15-line `LunarDate` run. These are observations for the cited revisions. The exact original distribution of the astronomical source remains unresolved. The pinned MrZen287 repository license is GPL v3, and its [upstream notice](../licenses/upstream-MrZen287-zensetting-patches.txt) is preserved.
+
+Both KazeXor files previously carried this SPDX declaration, preserved here for the historical source record.
+
+```text
+SPDX-License-Identifier: GPL-3.0-or-later
+```
+
+The current headers describe the combined files as `GPL-3.0-only`. The repository license and the prior grants on KazeXor-authored material retain their existing terms.
+
+The lineage report also tracks remaining candidates with inconclusive source evidence. The Locket [historical bundle review](LOCKET_PROVENANCE.md) tracks earlier releases separately from the current source tree.
 
 ## Historical review of the 85-entry candidate (2026-12-22)
 

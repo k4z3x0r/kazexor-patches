@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 5,
     "totalPatches": 213,
-    "upstreamDerivedSourceFiles": 217,
+    "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -1803,6 +1803,24 @@
       "upstreamRepos": [
         "https://github.com/Nezumi-2711/morphe-patches"
       ]
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/ChatBubbleGlass.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "upstreamRepos": [
+        "https://github.com/MrZen287/zensetting-patches"
+      ],
+      "evidence": "Shared drawable discovery, wrapping and restoration at upstream 2f24ba8042180b69402e8298d830068fab5c98f8. KazeXor adds bubble sizing and exclusion checks, tint and rim controls, and frosted rendering."
+    },
+    {
+      "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/VietnameseLunarCalendar.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-only",
+      "upstreamRepos": [
+        "https://github.com/MrZen287/zensetting-patches"
+      ],
+      "evidence": "Shared LunarDate representation, labels and conversion at upstream 59664c4cf172b0c0a1c2979282a7f3743f675703. The astronomical algorithm credits Ho Ngoc Duc and Jean Meeus. KazeXor adds the navigable month dialog, highlighting and settings integration."
     },
     {
       "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/JavaAudioCaptureSession.java",

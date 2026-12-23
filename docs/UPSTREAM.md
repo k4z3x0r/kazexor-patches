@@ -2,7 +2,7 @@
 
 > 2026-12-20 · See [component notices](MORPHE_NOTICES.md) and the [Locket review](LOCKET_PROVENANCE.md) for the current scope. Earlier assessments do not establish release clearance.
 
-> **Scope:** Historical inventory. See the [current registry](provenance-registry.json) for the four active applications and 211 patches.
+> **Scope:** Historical inventory. See the [current registry](provenance-registry.json) for the active catalog.
 > **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE_AUDIT.md`](PROVENANCE_AUDIT.md) · [`docs/LICENSE_COMPLIANCE.md`](LICENSE_COMPLIANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 ## 1. Framework & Shared Ecosystem Infrastructure
@@ -36,6 +36,8 @@ The Photos launcher alias implementation also credits [Nezumi](https://github.co
 ### Zalo (`com.zing.zalo` · `26.12.01` · 79 patches · `VERIFIED_UPSTREAM_DERIVED`)
 - **Provenance Summary:** Core Zalo foundation and MicroG/Drive/LiquidGlass components derived from GPL-3.0/MIT community repositories (commit efc20d2c, ef7fd346) combined with original KazeXor Vietnamese studios (VietQR, Bill Splitter, Local AES-256-GCM .kxv Vault, Privacy Mosaic, Aurora Hub). The Java audio capture session and portions of the recalled-message implementation retain Nezumi-2711 lineage through the initial Zalo import.
 - **Attributed Upstream Repositories:** [Nezumi-2711/morphe-patches](https://github.com/Nezumi-2711/morphe-patches), [zeldrisho/morphe-patches](https://github.com/zeldrisho/morphe-patches), [QWEA0/Liquid-Glass-Android](https://github.com/QWEA0/Liquid-Glass-Android), [PATCoder97/morphe-zalo-tp75](https://github.com/PATCoder97/morphe-zalo-tp75), [segfawlt/morphe-patches-zalo](https://github.com/segfawlt/morphe-patches-zalo), [MrZen287/zensetting-patches](https://github.com/MrZen287/zensetting-patches), [rustybrozen/anhpan-patches](https://github.com/rustybrozen/anhpan-patches), [mnhqngl/quang-patches](https://github.com/mnhqngl/quang-patches), [ElectroHeavenVN/morphe-patches](https://github.com/ElectroHeavenVN/morphe-patches)
+
+- [File-level Zalo source and modification notes](PROVENANCE_AUDIT.md#zalo-source-and-modification-notes) identify the parts credited to MrZen287, Hồ Ngọc Đức and Jean Meeus and the changes made by KazeXor.
 
 ## 3. Historical Attributions (Removed Applications)
 

@@ -110,6 +110,6 @@ Copyright © 2026 [k4z3x0r](https://github.com/k4z3x0r/kazexor-patches) and resp
 - **Google Photos** — [Akash-Sriram/morphe-google-photos](https://github.com/Akash-Sriram/morphe-google-photos), [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches), [lokesh-sparrow/loki-patches](https://github.com/lokesh-sparrow/loki-patches), [rushiforai/morphe-patches](https://github.com/rushiforai/morphe-patches), [RookieEnough/De-Vanced](https://github.com/RookieEnough/De-Vanced), [hmy0901/GPhotos-MediaScanner](https://github.com/hmy0901/GPhotos-MediaScanner), [MorpheApp/MicroG-RE](https://github.com/MorpheApp/MicroG-RE). The launcher changes also credit [Nezumi](https://github.com/Nezumi-2711/morphe-patches).
 - **Netflix** — [semicoloncolonel/mobile-morphe-patches](https://github.com/semicoloncolonel/mobile-morphe-patches), [ajstrick81/morphe-androidtv-patches](https://github.com/ajstrick81/morphe-androidtv-patches)
 
-[Upstream projects](docs/UPSTREAM.md) · [Provenance audit](docs/PROVENANCE_AUDIT.md) · [Release history and checksums](engineering/release-source-inventory.tsv)
+[Upstream projects](docs/UPSTREAM.md) · [Zalo credits and KazeXor changes](docs/PROVENANCE_AUDIT.md#zalo-source-and-modification-notes) · [Provenance audit](docs/PROVENANCE_AUDIT.md) · [Release history and checksums](engineering/release-source-inventory.tsv)
 
 </details>

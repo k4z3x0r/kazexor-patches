@@ -1,6 +1,9 @@
 /*
+ * Portions derived from https://github.com/MrZen287/zensetting-patches (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches on 2026-12-10 and later.
+ * Upstream comparison: 2f24ba8042180b69402e8298d830068fab5c98f8.
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
- * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-License-Identifier: GPL-3.0-only
  */
 package app.zaxor.extension.zalo.navigation;
 
