@@ -1045,13 +1045,14 @@ val zaloMediaAutoPurgeSuitePatch = patch(
 @Suppress("unused")
 val zaloHiddenFeaturesLabPatch = patch(
     name = "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
-    description = "Adds 7 opt-in live toggles unlocking 40 verified hidden Zalo client flags: 10s Undo Delete, Floating Date, Realtime Inbox Preview, In-Chat Audio Player, MiniApp PDF, Native View Origin, HTTP/3 (QUIC), Modern CameraX, MediaPipe Face FX, Story Beauty, Friend Cleanup, E2EE Incognito, Clone Group, Account Data Export, Native TTS/STT (incl. E2EE), AI Vision OCR, CallStyle, and JPEG XL/HEIC.",
+    description = "Adds opt-in controls for partial quotes, pinned messages, GIF search, voice messages, media search, profile shortcuts and one-tap build information alongside the existing client labs. Some features require Zalo services or downloaded modules.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("10 · Experimental Labs")
     dependsOn(
         nativeSignaturePatch,
+        bugLogPatch,
         hiddenZaloFeaturesPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

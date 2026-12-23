@@ -89,13 +89,13 @@
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
       "activeBaseline": {
-        "versionName": "26.12.02",
-        "versionCode": 261202901,
+        "versionName": "26.12.01",
+        "versionCode": 261201901,
         "minSdk": 32,
         "targetSdk": 37,
-        "baseApkSha256": "ec910259f89f1aa1c57da2f5d14742c29a8a3b8efd3d230a88ec52389f992f96",
+        "baseApkSha256": "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
         "splitCount": 2,
-        "totalDexCount": 7,
+        "totalDexCount": 6,
         "abis": [
           "arm64-v8a"
         ]
@@ -103,7 +103,6 @@
       "patchRegistry": {
         "patchCount": 26,
         "declaredStableVersions": [
-          "26.12.02",
           "26.12.01"
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt"

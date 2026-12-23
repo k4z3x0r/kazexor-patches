@@ -9,15 +9,17 @@ import zipfile
 
 
 def verify_catalog(catalog):
-    for name in ("Confirm Calls in Floating Chats", "Sculpted Glass Chat Controls",
-                 "Per-Contact Call Auto-Record & Auto-Mute"):
-        patch, = [p for p in catalog["patches"] if p["name"] == name]
+    expected = ['Confirm Calls in Floating Chats', 'Sculpted Glass Chat Controls', 'Conversation Notification Groups and Quiet Hours', 'Highlighted Chat Filter', 'Draft Countdown and Text Attachments', 'Chat Attachment Audit and PDF Export', 'Local OA List and Timed Chat Mute', 'Metered Network Photo Rules', 'Composer Translation and Checked Copy', 'Conversation Tints and Bubble Contrast', 'Wristwatch Video Speaker Routing', 'Visible Profile Image Export', 'Offline Chat Image Text Search', 'Personal Maps SDK Credential']
+    zalo = [p for p in catalog["patches"] if any(c["packageName"] == "com.zing.zalo" for c in p["compatiblePackages"])]
+    if len(zalo) != 40 or not set(expected).issubset({p["name"] for p in zalo}):
+        raise ValueError("Incomplete 26.12.01 research catalog")
+    for patch in zalo:
         package, = patch["compatiblePackages"]
-        versions = [target["version"] for target in package["targets"]]
-        if package["packageName"] != "com.zing.zalo" or not patch["default"] or "26.12.01" not in versions:
-            raise ValueError(f"Missing recommended Zalo 26.12.01 entry for {name}")
-        if not name.startswith("Per-Contact") and versions != ["26.12.01"]:
-            raise ValueError(f"Unexpected preview target for {name}")
+        target, = package["targets"]
+        if (target["version"], target["minSdk"], target["isExperimental"]) != ("26.12.01", 32, False):
+            raise ValueError(patch["name"])
+        if patch["default"] != (patch["name"] not in {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential"}):
+            raise ValueError(patch["name"])
 
 
 def main():
@@ -32,7 +34,8 @@ def main():
             raise ValueError("Preview declaration missing from DEX")
         extension = bundle.read("extensions/zalo.mpe")
         if not extension.startswith(b"dex\n") or not all(symbol in extension for symbol in (
-            b"ChatCallWindow;", b"ChatGlassFinish;", b"SmartCallShield;", b"Blocklist only",
+            b"ChatCallWindow;", b"ChatGlassFinish;", b"SmartCallShield;", b"Blocklist only", b"Wave901;", b"ConversationTools;", b"Studio;", b"DeviceTools;",
+            b"ArchiveTools;", b"ComposerTools;", b"Transparency;", b"LocalPolicy;",
         )):
             raise ValueError("Missing preview code in Zalo extension")
     out = Path("build/zalo-901-preview")
