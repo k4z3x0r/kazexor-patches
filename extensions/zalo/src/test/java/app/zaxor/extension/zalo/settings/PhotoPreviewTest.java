@@ -22,6 +22,38 @@ import static org.junit.Assert.*;
 public class PhotoPreviewTest {
     @Rule public TemporaryFolder folder = new TemporaryFolder();
 
+    @Test public void encodeBothFormatsWithoutChangingOriginal() {
+        Bitmap input = Bitmap.createBitmap(1024, 256, Bitmap.Config.ARGB_8888);
+        input.eraseColor(0xff459977);
+        input.setHasAlpha(false);
+        for (boolean webp : new boolean[]{false, true}) {
+            for (int quality : new int[]{50, 85, 100}) {
+                PhotoEncoding.Result result = PhotoEncoding.encode(input, webp, quality);
+                assertNotNull(result);
+                assertEquals(quality, result.quality);
+                assertEquals(webp ? "image/webp" : "image/jpeg", result.mime);
+                assertEquals(result.before.getWidth(), result.after.getWidth());
+                assertEquals(512, result.after.getWidth());
+                Bitmap saved = BitmapFactory.decodeByteArray(result.bytes, 0, result.bytes.length);
+                assertEquals(1024, saved.getWidth());
+                assertEquals(256, saved.getHeight());
+                assertEquals(0xff459977, input.getPixel(0, 0));
+            }
+        }
+    }
+    @Test public void doNotFlattenTransparencyOrAcceptUnsafeBounds() {
+        Bitmap input = Bitmap.createBitmap(24, 24, Bitmap.Config.ARGB_8888);
+        assertNull(PhotoEncoding.encode(input, false, 85));
+        assertNull(PhotoEncoding.encode(input, true, 0));
+        assertNull(PhotoEncoding.encode(input, true, 101));
+        PhotoEncoding.Result webp = PhotoEncoding.encode(input, true, 85);
+        assertNotNull(webp);
+        assertEquals(0, webp.after.getPixel(0, 0) >>> 24);
+        assertTrue(PhotoEncoding.fits(4000, 4000));
+        assertFalse(PhotoEncoding.fits(4001, 4000));
+        assertFalse(PhotoEncoding.fits(Integer.MAX_VALUE, 2));
+        assertFalse(PhotoEncoding.fits(0, 1));
+    }
     @Test public void sampleLocalImageAndRejectChangedSelection() throws Exception {
         File file = folder.newFile("sample.png").getCanonicalFile();
         try (FileOutputStream stream = new FileOutputStream(file)) {

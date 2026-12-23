@@ -72,7 +72,7 @@ final class PhotoBatch {
         }
         Wave901.main.post(() -> choose(a, ac, id, items));
     }
-    private static boolean allowed(Activity a, String ac, String id) {
+    static boolean allowed(Activity a, String ac, String id) {
         return !a.isFinishing() && !a.isDestroyed() && Studio.enabled(a, ACTION) && Studio.accessible(a, ac, id);
     }
     private static void choose(Activity a, String ac, String id, List<Item> items) {
@@ -86,7 +86,7 @@ final class PhotoBatch {
         boolean[] selected = new boolean[names.length];
         AlertDialog picker = new AlertDialog.Builder(a).setTitle(Studio.title(a, ACTION))
             .setMultiChoiceItems(names, selected, (d, i, value) -> selected[i] = value)
-            .setNeutralButton(label(a, "Compare two photos", "So sánh hai ảnh"), null)
+            .setNeutralButton(label(a, "Compare / compress", "So sánh / nén"), null)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok, (d, which) -> {
                 ArrayList<Item> batch = new ArrayList<>();
@@ -100,8 +100,16 @@ final class PhotoBatch {
             if (!ArchiveTools.visible(a, ac, id, ACTION) || !picker.isShowing()) return;
             ArrayList<Item> pair = new ArrayList<>();
             for (int i = 0; i < selected.length; i++) if (selected[i]) pair.add(items.get(i));
+            if (pair.size() == 1) {
+                PhotoEncoding.choose(a, ac, id, pair.get(0), compare, () -> {
+                    if (!picker.isShowing() || !ArchiveTools.visible(a, ac, id, ACTION)) return false;
+                    for (int i = 0; i < selected.length; i++) if (selected[i] != (pair.get(0) == items.get(i))) return false;
+                    return true;
+                });
+                return;
+            }
             if (pair.size() != 2) {
-                Wave901.note(a, label(a, "Select exactly two photos", "Chọn đúng hai ảnh"));
+                Wave901.note(a, label(a, "Select one photo to compress or two to compare", "Chọn một ảnh để nén hoặc hai ảnh để so sánh"));
                 return;
             }
             compare.setEnabled(false);
@@ -155,6 +163,12 @@ final class PhotoBatch {
     }
 
     private static void showPair(Activity a, String ac, String id, List<Item> pair, Bitmap[] images) {
+        compare(a, ac, id, pair, images, null);
+    }
+    static void showEncoding(Activity a, String ac, String id, Item item, PhotoEncoding.Result result) {
+        compare(a, ac, id, Collections.singletonList(item), new Bitmap[]{result.before, result.after}, result);
+    }
+    private static void compare(Activity a, String ac, String id, List<Item> pair, Bitmap[] images, PhotoEncoding.Result result) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         int height = Math.max(1, a.getResources().getDisplayMetrics().heightPixels / 3);
@@ -165,16 +179,24 @@ final class PhotoBatch {
             image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             image.setImageBitmap(images[i]);
             column.addView(image, new LinearLayout.LayoutParams(-1, height));
-            Item item = pair.get(i);
+            Item item = pair.get(result == null ? i : 0);
+            boolean output = result != null && i == 1;
+            String mime = output ? result.mime : item.mime;
+            long size = output ? result.bytes.length : item.size;
+            String title = result == null ? (i == 0 ? "A" : "B") : output ? result.quality + "%" : label(a, "Original", "Gốc");
+            int width = result == null ? item.width : result.width, h = result == null ? item.height : result.height;
             TextView text = new TextView(a);
             text.setGravity(android.view.Gravity.CENTER);
-            text.setText((i == 0 ? "A" : "B") + " · " + item.mime.substring(6).toUpperCase(Locale.ROOT)
-                + "\n" + item.width + " × " + item.height + "\n" + android.text.format.Formatter.formatFileSize(a, item.size));
+            text.setText(title + " · " + mime.substring(6).toUpperCase(Locale.ROOT)
+                + "\n" + width + " × " + h + "\n" + android.text.format.Formatter.formatFileSize(a, size));
             column.addView(text);
             row.addView(column, new LinearLayout.LayoutParams(0, -2, 1f));
         }
-        AlertDialog dialog = new AlertDialog.Builder(a).setTitle(label(a, "Local previews", "Ảnh xem trước trên máy"))
-            .setView(row).setPositiveButton(android.R.string.ok, null).create();
+        AlertDialog.Builder builder = new AlertDialog.Builder(a).setTitle(label(a, "Local previews", "Ảnh xem trước trên máy"))
+            .setView(row).setNegativeButton(android.R.string.cancel, null);
+        if (result != null) builder.setPositiveButton(label(a, "Save copy…", "Lưu bản sao…"), (d, i) ->
+            confirm(a, ac, id, pair, result));
+        AlertDialog dialog = builder.create();
         if (dialog.getWindow() == null) return;
         dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         Runnable check = new Runnable() {
@@ -189,14 +211,19 @@ final class PhotoBatch {
         row.postDelayed(check, 500);
     }
     private static void confirm(Activity a, String ac, String id, List<Item> batch) {
+        confirm(a, ac, id, batch, null);
+    }
+    private static void confirm(Activity a, String ac, String id, List<Item> batch, PhotoEncoding.Result result) {
         String path = folder(ac, id);
         if (path == null || !ArchiveTools.visible(a, ac, id, ACTION)) return;
         long bytes = 0;
-        for (Item item : batch) bytes += item.size;
+        for (Item item : batch) bytes += result == null ? item.size : result.bytes.length;
         new AlertDialog.Builder(a).setTitle(label(a, "Export selected photos", "Xuất ảnh đã chọn"))
             .setMessage(batch.size() + " · " + android.text.format.Formatter.formatFileSize(a, bytes) + "\n" + path + "\n\n" +
+                (result != null ? label(a, "Save the displayed compressed copy in public Downloads? The original stays unchanged.",
+                    "Lưu bản nén vừa xem vào thư mục Tải xuống công khai? Ảnh gốc được giữ nguyên.") :
                 label(a, "Public copies include original metadata, possibly GPS. No files will be deleted.",
-                    "Bản sao công khai giữ siêu dữ liệu gốc, có thể gồm GPS. Không xóa tệp nào."))
+                    "Bản sao công khai giữ siêu dữ liệu gốc, có thể gồm GPS. Không xóa tệp nào.")))
             .setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok, (d, i) -> {
                 if (!ArchiveTools.visible(a, ac, id, ACTION)) return;
                 ArchiveTools.workers.execute(() -> {
@@ -204,7 +231,7 @@ final class PhotoBatch {
                     for (Item item : batch) {
                         try {
                             if (!allowed(a, ac, id)) break;
-                            if (Api29.publish(a, ac, id, path, item)) saved++;
+                            if (Api29.publish(a, ac, id, path, item, result)) saved++;
                         } catch (IOException | RuntimeException unavailable) { /* Count only published files. */ }
                     }
                     SessionResults.record(SessionResults.Operation.PHOTOS, SessionResults.files(saved, batch.size()));
@@ -218,22 +245,23 @@ final class PhotoBatch {
     }
     @android.annotation.TargetApi(29)
     private static final class Api29 {
-        private static boolean publish(Activity a, String ac, String id, String path, Item item) throws IOException {
+        private static boolean publish(Activity a, String ac, String id, String path, Item item, PhotoEncoding.Result result) throws IOException {
             if (!item.unchanged()) return false;
             ContentResolver resolver = a.getContentResolver();
             ContentValues values = new ContentValues();
-            values.put("_display_name", "Photo-" + UUID.randomUUID() + suffix(item.mime));
-            values.put("mime_type", item.mime);
+            String mime = result == null ? item.mime : result.mime;
+            values.put("_display_name", "Photo-" + UUID.randomUUID() + suffix(mime));
+            values.put("mime_type", mime);
             values.put("relative_path", path);
             values.put("is_pending", 1);
             Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
             if (uri == null) return false;
             boolean done = false;
             try {
-                try (InputStream in = new FileInputStream(item.file); OutputStream out = resolver.openOutputStream(uri)) {
+                try (InputStream in = result == null ? new FileInputStream(item.file) : new ByteArrayInputStream(result.bytes); OutputStream out = resolver.openOutputStream(uri)) {
                     if (out == null) return false;
                     byte[] buffer = new byte[65536];
-                    long remaining = item.size;
+                    long remaining = result == null ? item.size : result.bytes.length;
                     while (remaining > 0) {
                         int n = in.read(buffer, 0, (int) Math.min(remaining, buffer.length));
                         if (n <= 0) return false;
