@@ -1,3 +1,9 @@
+## [1.163.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.2...v1.163.0-dev.3) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** preview portable glass styles and measure adaptive performance ([b78852a](https://github.com/k4z3x0r/kazexor-patches/commit/b78852afbfdf19814a4713b5d5df491314d882df))
+
 ## [1.163.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.1...v1.163.0-dev.2) (2026-12-23)
 
 ### ✨ New Features
