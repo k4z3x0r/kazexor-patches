@@ -1,3 +1,9 @@
+## [1.163.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.8...v1.163.0-dev.9) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** filter locked contacts and blocked OAs from recent search on reload ([358571e](https://github.com/k4z3x0r/kazexor-patches/commit/358571eabe2ee012dd64ed07a927bc2aa63ee77b))
+
 ## [1.163.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.7...v1.163.0-dev.8) (2026-12-23)
 
 ### 🐛 Bug Fixes
