@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T10:56:42",
-  "description": "## [1.163.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.10...v1.163.0-dev.11) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** compose glass, contrast and custom bubble colors in one draw ([b48081c](https://github.com/k4z3x0r/kazexor-patches/commit/b48081c6d239b952e19f6312c6193ed0d2edd384))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.11/patches-1.163.0-dev.11.mpp",
+  "created_at": "2026-12-23T11:09:43",
+  "description": "## [1.163.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.11...v1.163.0-dev.12) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** filter typed profile and compact message results by conversation owner ([f5074c0](https://github.com/k4z3x0r/kazexor-patches/commit/f5074c0088268f905facdb75c51aee962a319b79))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.12/patches-1.163.0-dev.12.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.11"
+  "version": "1.163.0-dev.12"
 }
