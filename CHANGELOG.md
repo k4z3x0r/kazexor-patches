@@ -1,3 +1,9 @@
+## [1.163.0-dev.36](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.35...v1.163.0-dev.36) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** offer the native photo blur brush and limit feed detail preloading ([fa51ac6](https://github.com/k4z3x0r/kazexor-patches/commit/fa51ac6542a6785203b316b8b6be555669ebdc89))
+
 ## [1.163.0-dev.35](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.34...v1.163.0-dev.35) (2026-12-23)
 
 ### 🐛 Bug Fixes
