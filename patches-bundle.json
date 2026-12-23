@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T15:01:05",
-  "description": "## [1.163.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.27...v1.163.0-dev.28) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** limit outgoing transcode bitrate manually, on metered networks or under heat ([1fd2e6c](https://github.com/k4z3x0r/kazexor-patches/commit/1fd2e6ce3fcca67ebfcb33364ebdf71189de7fd1))\n\n### 🐛 Bug Fixes\n\n* **zalo:** attribute outgoing video controls to their diagnostic owner ([beaa71d](https://github.com/k4z3x0r/kazexor-patches/commit/beaa71db1cadd5ec03605de96170f68b30d59d83))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.28/patches-1.163.0-dev.28.mpp",
+  "created_at": "2026-12-23T15:16:20",
+  "description": "## [1.163.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.28...v1.163.0-dev.29) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **zalo:** open the expanded emoji sheet before native menu dismissal ([#399](https://github.com/k4z3x0r/kazexor-patches/issues/399)) ([acc956d](https://github.com/k4z3x0r/kazexor-patches/commit/acc956d5b24b4f717e0024dcc49f2e52a95754d9))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.29/patches-1.163.0-dev.29.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.28"
+  "version": "1.163.0-dev.29"
 }
