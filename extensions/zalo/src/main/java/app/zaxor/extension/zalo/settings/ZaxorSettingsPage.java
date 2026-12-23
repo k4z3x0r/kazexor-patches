@@ -747,6 +747,7 @@ public final class ZaxorSettingsPage {
                         }
                         if ((finalF2 & FEATURE2_STRIP_PHOTO_EXIF) != 0) {
                             ed.putBoolean(ZaxorPrefs.STRIP_PHOTO_EXIF, true);
+                            ed.putBoolean(ZaxorPrefs.EXIF_KEEP_CAPTURE_TIME, false);
                             changed++;
                         }
                         if ((finalF1 & FEATURE_HIDE_IN_RECENTS) != 0) {
@@ -1353,15 +1354,27 @@ public final class ZaxorSettingsPage {
             list.addView(review);
         }
         if ((features2 & FEATURE2_STRIP_PHOTO_EXIF) != 0) {
-            String exifLabel = vietnamese ? "Cạo sạch GPS / EXIF ảnh trước khi gửi" : "Strip photo EXIF & GPS metadata";
-            String exifNote = vietnamese
-                ? "Tự động xóa tọa độ GPS, tên máy và giờ chụp khỏi ảnh gửi đi mà không nén giảm chất lượng ảnh"
-                : "Losslessly removes GPS coordinates, camera model, and timestamps from outgoing photos";
-            View exifRow = ZaloUi.toggleRow(list, context, exifLabel, "shield",
-                prefs.getBoolean(ZaxorPrefs.STRIP_PHOTO_EXIF, false), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.STRIP_PHOTO_EXIF, checked).apply());
+            String exifLabel = ConversationTools.label(context, "Remove JPEG metadata", "Xóa siêu dữ liệu JPEG");
+            String exifNote = ConversationTools.label(context,
+                "Cleans a copy up to 40 MiB. Unsupported files or errors may send the original. Motion clips are removed.",
+                "Làm sạch bản sao tối đa 40 MiB và bỏ video đính kèm. Khi lỗi hoặc tệp không hỗ trợ, Zalo có thể gửi bản gốc.");
+            View[] keep = new View[1];
+            boolean scrub = prefs.getBoolean(ZaxorPrefs.STRIP_PHOTO_EXIF, false);
+            View exifRow = ZaloUi.toggleRow(list, context, exifLabel, "shield", scrub, darkMode, (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.STRIP_PHOTO_EXIF, checked).apply();
+                if (keep[0] != null) ZaloUi.setChildRowVisible(list, keep[0], checked, true);
+            });
             ZaloUi.setRowNote(ZaloUi.rowTitle(exifRow), exifLabel, exifNote, darkMode);
             SettingsSearch.tagKeywords(exifRow, "exif gps metadata privacy photo strip cao sach toa do anh");
+            String timeLabel = ConversationTools.label(context, "Keep capture date and time", "Giữ ngày giờ chụp");
+            keep[0] = ZaloUi.toggleRow(list, context, timeLabel, "clock",
+                prefs.getBoolean(ZaxorPrefs.EXIF_KEEP_CAPTURE_TIME, false), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.EXIF_KEEP_CAPTURE_TIME, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(keep[0]), timeLabel, ConversationTools.label(context,
+                "Recipients may see when the photo was taken. GPS and camera details are still removed.",
+                "Người nhận có thể xem thời điểm chụp. Vẫn xóa GPS và thông tin máy ảnh."), darkMode);
+            SettingsSearch.tagKeywords(keep[0], "exif datetimeoriginal capture date ngay gio chup");
+            ZaloUi.setChildRowVisible(list, keep[0], scrub, false);
         }
         if ((features & FEATURE_HIGH_VIDEO_QUALITY) != 0) {
             LinearLayout videoQualGroup = ZaloUi.linkedRows(list, context, darkMode);

@@ -39,6 +39,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
         {"cache","Limit sticker cache to 10%","Giới hạn bộ nhớ đệm sticker ở 10%"},
         {"undo","Delay text sends by 7 seconds","Chờ 7 giây trước khi gửi chữ"},
         {"ocr","Search recent chat images offline","Tìm chữ trong ảnh gần đây trên máy"},
+        {"photos","Export recent photos by chat","Xuất ảnh gần đây theo hội thoại"},
         {"dupes","Find duplicate photos and videos","Tìm ảnh và video trùng lặp"},
         {"pdf","Export recent messages to PDF","Xuất tin nhắn gần đây ra PDF"},
         {"translate","Translate drafts and messages","Dịch bản nháp và tin nhắn"},
@@ -58,7 +59,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     static final String[] VI={"Dịch bản nháp","Chèn ngày giờ","Gạch đầu dòng","Viết hoa","Viết thường","Đếm ký tự"};
     static final Studio MENU=new Studio();
     static final int ITEM=0x5a4c4432;
-    static final String[] ACTIONS={"calendar","size","dupes","ocr","pdf","tint","quiet","translate","profile"};
+    static final String[] ACTIONS={"calendar","size","photos","dupes","ocr","pdf","tint","quiet","translate","profile"};
     static boolean enabled(Context c,String id){return id.equals("profile")?LocalPolicy.onHere(c,id):on(c,PREFIX+id);}
     static String title(Context c,String id){if(id.equals("profile"))return Transparency.name(c,LocalPolicy.P+id);for(String[] o:OPTIONS)if(o[0].equals(id))return label(c,o[1],o[2]);return id;}
     static void button(LinearLayout box,Context c,boolean dark,String name,Runnable action){

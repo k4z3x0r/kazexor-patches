@@ -54,6 +54,10 @@ public final class ArchiveTools {
                     main.post(()->{if(!visible(a,ac,id,action))return;if(texts.isEmpty()){note(a,label(a,"No incoming text","Không có tin chữ đến"));return;}
                         new AlertDialog.Builder(a).setTitle(label(a,"Select a message","Chọn tin cần dịch")).setItems(texts.toArray(new String[0]),(dialog,i)->{if(visible(a,ac,id,action))ComposerTools.translate(a,texts.get(i),null,0,0);}).show();});return;
                 }
+                if (action.equals("photos")) {
+                    PhotoBatch.prepare(a, ac, id, media(a, rows));
+                    return;
+                }
                 String result;
                 if(action.equals("pdf")){byte[] bytes=pdf(rows);if(!accessible(a,ac,id)||!enabled(a,action))return;publish(a,bytes);result=label(a,"Saved under Downloads/Zalo","Đã lưu trong Download/Zalo");}
                 else{List<File> files=media(a,rows);if(action.equals("ocr"))result=search(a,ac,id,files,query);else result=summary(a,files,action.equals("dupes"));}

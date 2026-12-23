@@ -243,6 +243,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.FAST_NOTIFICATIONS_ENABLED,
             ZaxorPrefs.FAST_NOTIFICATIONS_KEEP_ALIVE,
             ZaxorPrefs.STRIP_PHOTO_EXIF,
+            ZaxorPrefs.EXIF_KEEP_CAPTURE_TIME,
             ZaxorPrefs.INLINE_TRANSLATOR,
             ZaxorPrefs.MESSAGE_BOOKMARKS,
             ZaxorPrefs.CONTACT_NOTES,

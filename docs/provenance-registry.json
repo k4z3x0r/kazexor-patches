@@ -3300,7 +3300,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/ExifStripper.java",
-          "line": 273,
+          "line": 281,
           "commit": "d11c270e10abbb106b007facf418d0cbf69bf6d4",
           "anchor": "public static byte[] stripJpegMetadataSegments(byte[] jpeg) {",
           "originalLine": 269
@@ -7578,7 +7578,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/Studio.java",
-          "line": 197,
+          "line": 198,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean bubble(View v,Drawable drawable,Canvas canvas){",
           "originalLine": 165
@@ -7723,7 +7723,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ArchiveTools.java",
-          "line": 128,
+          "line": 132,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "static String search(Context c,String ac,String id,List<File> files,String query){",
           "originalLine": 123

@@ -408,6 +408,7 @@ public final class ZaxorPrefs {
     /** Preferred outgoing photo quality mode ("original", "hd", "default"); absent falls back to SEND_ORIGINAL_PHOTOS. */
     public static final String DEFAULT_PHOTO_QUALITY = "default_photo_quality";
     /** Strip sensitive GPS & camera EXIF metadata from outgoing photos; default on. */
+    public static final String EXIF_KEEP_CAPTURE_TIME = "exif_keep_capture_time";
     public static final String STRIP_PHOTO_EXIF = "strip_photo_exif";
     /** Enable Inline Message Translator in message long-press menu; default on. */
     public static final String INLINE_TRANSLATOR = "inline_translator";

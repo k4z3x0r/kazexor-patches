@@ -24,7 +24,7 @@ final class LabRequirements {
             case "lab901d_tint", "lab901e_contrast" -> ids.contains("custom-chat-text-color") && ids.contains("local-message-reminders");
             case "lab901d_adaptive", "lab901d_eco" -> ids.contains("disable-timeline-video-autoplay") && ids.contains("disable-animated-sticker-autoplay") && ids.contains("disable-timeline-precache-and-reload");
             case "lab901d_translate" -> ids.contains("inline-message-translator") && ids.contains("offline-chat-exporter") && ids.contains("rich-text-formatting");
-            case "lab901d_calendar", "lab901d_pdf", "lab901d_size", "lab901d_dupes" -> ids.contains("offline-chat-exporter");
+            case "lab901d_photos", "lab901d_calendar", "lab901d_pdf", "lab901d_size", "lab901d_dupes" -> ids.contains("offline-chat-exporter");
             case "lab901d_backup" -> ids.contains("media-auto-purge");
             case "lab901d_dial", "lab901d_gif", "lab901d_oa", "lab901d_stranger", "lab901d_skip", "lab901d_grid",
                  "lab901d_font", "lab901d_birthday", "lab901d_cache", "lab901e_history", "lab901e_vision" -> true;

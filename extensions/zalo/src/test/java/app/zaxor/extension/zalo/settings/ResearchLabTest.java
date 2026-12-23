@@ -49,4 +49,17 @@ public class ResearchLabTest {
         assertEquals(50, Studio.setting("contacttab@max_speed_dial", 7, true));
         assertEquals(80, Studio.setting("contacttab@max_speed_dial", 80, true));
     }
+    @Test public void photoExportLimitsAndConversationIsolation() {
+        assertFalse(LabRequirements.supports("lab901d_photos", Collections.emptySet()));
+        assertTrue(LabRequirements.supports("lab901d_photos", Collections.singleton("offline-chat-exporter")));
+        assertNull(PhotoBatch.folder("", "chat"));
+        assertNotEquals(PhotoBatch.folder("a", "b"), PhotoBatch.folder("b", "a"));
+        assertTrue(PhotoBatch.folder("a", "../../private").matches("Download/Zalo/Chat-[a-zA-Z0-9_-]{16}"));
+        assertEquals(".jpg", PhotoBatch.suffix("image/jpeg"));
+        assertNull(PhotoBatch.suffix("text/plain"));
+        assertNull(PhotoBatch.suffix(null));
+        assertFalse(PhotoBatch.validSize(0));
+        assertTrue(PhotoBatch.validSize(40L * 1024 * 1024));
+        assertFalse(PhotoBatch.validSize(40L * 1024 * 1024 + 1));
+    }
 }

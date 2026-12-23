@@ -142,6 +142,7 @@ public final class Transparency {
         case "adaptive"->"Studio.java · AuroraPerformanceGovernor";
         case "shelf"->"DraftShelf.java · MessageReminders / RichTextToolbar";
         case "calendar"->"ChatCalendar.java · ChatExporter";
+        case "photos"->"PhotoBatch.java · MediaStore";
         case "ocr","dupes","pdf","size","backup"->"ArchiveTools.java · ChatExporter / SettingsBackup";
         case "translate"->"ComposerTools.java + ArchiveTools.java · MessageTranslator / Google Translate";
         case "undo","toolbar"->"ComposerTools.java · ConfirmSendGuard / RichTextToolbar";
@@ -167,6 +168,7 @@ public final class Transparency {
         case "copy"->label(c,"Writes selected text after confirmation.","Ghi đoạn đã chọn vào bộ nhớ tạm sau xác nhận.");
         case "shelf"->label(c,"Drafts stay in private app storage until deleted.","Bản nháp được lưu trong dữ liệu riêng của ứng dụng đến khi xóa.");
         case "calendar"->label(c,"Up to 500 recent local records. No automatic export.","Tối đa 500 tin gần đây trên máy. Không tự xuất tệp.");
+        case "photos"->label(c,"Select up to 20 photos. Public copies keep metadata.","Chọn tối đa 20 ảnh. Bản sao công khai giữ siêu dữ liệu.");
         case "pdf"->label(c,"Unencrypted export in Downloads.","PDF không mã hóa ở Tải xuống.");
         case "ocr","size","dupes"->label(c,"Local files from recent records.","Tệp cục bộ từ các tin gần đây.");
         case "backup"->label(c,"App-private settings only.","Cài đặt riêng của ứng dụng.");
