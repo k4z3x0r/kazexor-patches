@@ -112,7 +112,7 @@ public final class LocalPolicy {
     }
 
     static void clearOwnCopy(Activity a) {
-        if (!onHere(a, "copy") || Build.VERSION.SDK_INT < 28 || a != ZaloEnv.topActivity(a)) return;
+        if (!onHere(a, "copy") || Build.VERSION.SDK_INT < 28 || a != ZaloEnv.resumedActivity(a)) return;
         try {
             ClipboardManager manager = a.getSystemService(ClipboardManager.class);
             ClipDescription description = manager.getPrimaryClipDescription();
@@ -134,7 +134,7 @@ public final class LocalPolicy {
         new AlertDialog.Builder(a).setTitle(label(a,"Copy selected text?","Sao chép đoạn đã chọn?"))
             .setMessage(misleadingDirection(part) ? label(a,"Invisible or directional characters may change how this text appears. Copy anyway?","Ký tự ẩn hoặc đổi chiều có thể làm chữ hiển thị sai. Vẫn sao chép?") : risk?label(a,"Possible private data. Other apps may read it.","Có thể chứa dữ liệu nhạy cảm. Ứng dụng khác có thể đọc được."):label(a,"Copy to the system clipboard?","Ghi vào bộ nhớ tạm của hệ thống?"))
             .setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.copy,(d,i)->{
-                if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.topActivity(a)||!onHere(a,"copy")||!e.isShown()||!e.isAttachedToWindow()||!Objects.equals(ac,account())||!original.contentEquals(e.getText()))return;
+                if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.resumedActivity(a)||!onHere(a,"copy")||!e.isShown()||!e.isAttachedToWindow()||!Objects.equals(ac,account())||!original.contentEquals(e.getText()))return;
                 try{ClipData clip=ClipData.newPlainText("Text",part);PersistableBundle extras=new PersistableBundle();extras.putBoolean("android.content.extra.IS_SENSITIVE",true);
                     String token = UUID.randomUUID().toString();
                     extras.putString(OWNER, token);

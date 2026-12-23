@@ -53,6 +53,6 @@ final class RuntimeSample {
     }
 
     private static boolean visible(Activity a) {
-        return !a.isFinishing() && !a.isDestroyed() && a == ZaloEnv.topActivity(a);
+        return !a.isFinishing() && !a.isDestroyed() && a == ZaloEnv.resumedActivity(a);
     }
 }

@@ -10,6 +10,7 @@ import app.zaxor.extension.zalo.messages.ZaloDynamicIsland;
 import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
+import app.zaxor.extension.zalo.settings.SessionHealth;
 
 import java.lang.ref.WeakReference;
 
@@ -50,6 +51,7 @@ public final class ZaloEnv {
                 @Override public void onActivityResumed(Activity a) {
                     topActivityRef = new WeakReference<>(a);
                     resumedActivityRef = new WeakReference<>(a);
+                    SessionHealth.resumed(a);
                     VoiceModeAccessibility.attachToActivity(a);
                     CallConfirmation.attachContactsCallGuard(a);
                 }

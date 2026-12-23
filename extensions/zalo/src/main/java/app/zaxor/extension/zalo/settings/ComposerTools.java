@@ -75,7 +75,7 @@ public final class ComposerTools {
                 io.execute(()->{try{Method m=MessageTranslator.class.getDeclaredMethod("fetchTranslation",String.class,String.class);m.setAccessible(true);
                     MessageTranslator.TranslationResult result=(MessageTranslator.TranslationResult)m.invoke(null,source,langs[i]);
                     if(result==null||result.text==null||result.text.isEmpty())throw new IllegalStateException();
-                    main.post(()->{if(a.isFinishing()||a.isDestroyed()||!enabled(a,"translate")||!Objects.equals(ac,account())||a!=ZaloEnv.topActivity(a))return;
+                    main.post(()->{if(a.isFinishing()||a.isDestroyed()||!enabled(a,"translate")||!Objects.equals(ac,account())||a!=ZaloEnv.resumedActivity(a))return;
                         if(editor!=null&&(!editor.isAttachedToWindow()||!editor.isShown()||!original.contentEquals(editor.getText())))return;
                         AlertDialog.Builder preview=new AlertDialog.Builder(a).setTitle(label(a,"Translation","Bản dịch")).setMessage(result.text).setNegativeButton(android.R.string.cancel,null);
                         if(editor!=null)preview.setPositiveButton(label(a,"Insert into draft","Thay đoạn đã chọn"),(p,w)->{

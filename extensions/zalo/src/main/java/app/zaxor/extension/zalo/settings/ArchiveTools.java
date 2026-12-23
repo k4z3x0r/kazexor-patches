@@ -28,7 +28,7 @@ import static app.zaxor.extension.zalo.settings.Studio.*;
 
 public final class ArchiveTools {
     static final java.util.concurrent.ExecutorService workers=java.util.concurrent.Executors.newFixedThreadPool(2);
-    static boolean visible(Activity a,String ac,String id,String action){return !a.isFinishing()&&!a.isDestroyed()&&a==ZaloEnv.topActivity(a)&&accessible(a,ac,id)&&enabled(a,action);}
+    static boolean visible(Activity a,String ac,String id,String action){return !a.isFinishing()&&!a.isDestroyed()&&a==ZaloEnv.resumedActivity(a)&&accessible(a,ac,id)&&enabled(a,action);}
     static void open(Activity a,String ac,String id,String action){
         AlertDialog.Builder prompt=new AlertDialog.Builder(a).setTitle(title(a,action)).setNegativeButton(android.R.string.cancel,null);
         EditText input=new EditText(a);

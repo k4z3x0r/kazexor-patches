@@ -16,7 +16,7 @@ import static app.zaxor.extension.zalo.settings.Wave901.*;
 
 final class CacheReview {
     private static boolean ready(Activity a) {
-        return !a.isFinishing() && !a.isDestroyed() && a == ZaloEnv.topActivity(a)
+        return !a.isFinishing() && !a.isDestroyed() && a == ZaloEnv.resumedActivity(a)
             && installed("media-auto-purge") && ZaloMediaAutoPurge.isEnabled(a);
     }
 

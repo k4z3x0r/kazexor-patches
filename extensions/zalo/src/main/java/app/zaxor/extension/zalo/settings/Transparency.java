@@ -107,11 +107,11 @@ public final class Transparency {
             if(file.length()>2097152)throw new IOException();String data=new String(java.nio.file.Files.readAllBytes(file.toPath()),java.nio.charset.StandardCharsets.UTF_8);
             SharedPreferences p=ZaxorPrefs.of(a);Map<String,?> before=p.getAll();Map<String,Object> diff=changes(before,data);StringBuilder text=new StringBuilder();
             for(String k:diff.keySet()){text.append(name(a,k));if(k.startsWith(P)&&diff.get(k) instanceof Integer n)text.append(" → ").append(n);if(diff.get(k) instanceof Boolean b)text.append(" → ").append(b?label(a,"On","Bật"):label(a,"Off","Tắt"));text.append('\n');}
-            main.post(()->{if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.topActivity(a)||!ac.equals(account())||ZaxorPrefs.isMasterPaused(a))return;
+            main.post(()->{if(a.isFinishing()||a.isDestroyed()||a!=ZaloEnv.resumedActivity(a)||!ac.equals(account())||ZaxorPrefs.isMasterPaused(a))return;
                 if(diff.isEmpty()){note(a,label(a,"No differences","Không có thay đổi"));return;}
                 new AlertDialog.Builder(a).setTitle(label(a,"Changes to restore · ","Thay đổi khi khôi phục · ")+diff.size()).setMessage(text.toString()).setNegativeButton(android.R.string.cancel,null)
                   .setPositiveButton(label(a,"Restore","Khôi phục"),(d,i)->{try{
-                    if(!ac.equals(account())||a!=ZaloEnv.topActivity(a)||ZaxorPrefs.isMasterPaused(a)||!before.equals(p.getAll()))throw new IOException();
+                    if(!ac.equals(account())||a!=ZaloEnv.resumedActivity(a)||ZaxorPrefs.isMasterPaused(a)||!before.equals(p.getAll()))throw new IOException();
                     ArchiveTools.restore(p,data);note(a,label(a,"Restored. Restart Zalo.","Đã khôi phục. Mở lại Zalo."));
                   }catch(Exception ex){note(a,label(a,"Cannot restore. Check settings again.","Không thể khôi phục. Kiểm tra lại cài đặt."));}}).show();});
         }catch(Exception ex){note(a,label(a,"Cannot read snapshot","Không đọc được bản sao lưu"));}});
@@ -194,9 +194,10 @@ public final class Transparency {
         action(box,c,dark,tr(lang,"Check overlaps","Kiểm tra xung đột"),a->info(a,label(a,"Overlaps","Thiết lập chồng nhau"),conflicts(a)));
         if (SessionResults.available()) action(box,c,dark,tr(lang,"Session results","Kết quả trong phiên"),SessionResults::show);
         action(box,c,dark,tr(lang,"Status and source","Trạng thái và nguồn mã"),Transparency::status);
+        if (SessionHealth.installed()) action(box,c,dark,tr(lang,"Startup and app exits","Khởi động và lịch sử dừng ứng dụng"),SessionHealth::show);
         action(box,c,dark,tr(lang,"Measure frame timing and memory","Đo thời gian khung hình và bộ nhớ"),RuntimeSample::measure);
         action(box,c,dark,tr(lang,"Preview offline report","Xem trước báo cáo ngoại tuyến"),Transparency::report);
-        action(box,c,dark,"SHA-256 · APK 26.12.01",a->io.execute(()->{try{String hash=sha(new File(a.getApplicationInfo().sourceDir));main.post(()->{if(!a.isDestroyed()&&!a.isFinishing()&&a==ZaloEnv.topActivity(a))info(a,"SHA-256 · APK",hash);});}catch(Exception ex){note(a,label(a,"Read failed","Không đọc được APK"));}}));
+        action(box,c,dark,"SHA-256 · APK 26.12.01",a->io.execute(()->{try{String hash=sha(new File(a.getApplicationInfo().sourceDir));main.post(()->{if(!a.isDestroyed()&&!a.isFinishing()&&a==ZaloEnv.resumedActivity(a))info(a,"SHA-256 · APK",hash);});}catch(Exception ex){note(a,label(a,"Read failed","Không đọc được APK"));}}));
         if(onHere(c,"vision")){hit("vision");box.post(()->enlarge(box));}
     }
 }

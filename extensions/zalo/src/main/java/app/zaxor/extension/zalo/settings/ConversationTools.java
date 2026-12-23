@@ -197,7 +197,7 @@ public final class ConversationTools implements ConversationMenuRegistry.Contrib
             for(File f:files)if(f.getName().startsWith("Zalo-")&&f.getName().endsWith(".txt")&&System.currentTimeMillis()-f.lastModified()>3600000L)f.delete();});
     }
     static boolean current(Activity a,Object host,EditText e,String raw,String ac,String id){
-        try{return !a.isFinishing()&&!a.isDestroyed()&&e.isAttachedToWindow()&&e.isShown()&&on(a,TEXT)&&a==ZaloEnv.topActivity(a)
+        try{return !a.isFinishing()&&!a.isDestroyed()&&e.isAttachedToWindow()&&e.isShown()&&on(a,TEXT)&&a==ZaloEnv.resumedActivity(a)
                 &&ac.equals(account())&&id.equals(conv(host))&&editor(host)==e&&raw.contentEquals(e.getText())&&!BiometricLock.isChatCurrentlyLocked(a,id);}
         catch(Exception ignored){return false;}
     }
