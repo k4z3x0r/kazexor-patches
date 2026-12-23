@@ -176,7 +176,13 @@ class ZaloExtensionSyncTest {
                 }
             }
         }
-        assertTrue(totalNamed == 26, "Expected 26 Zalo patches (all default ON), found $totalNamed")
+        val preview = File(patchesRoot, "Zalo901Preview.kt")
+        val expected = if (preview.isFile) {
+            val declarations = patchDeclRe.findAll(preview.readText()).map { it.groupValues[1] }.toList()
+            assertTrue(declarations == listOf("bubbleCallPreview", "chatRimPreview"), "Unexpected Zalo preview declarations")
+            28
+        } else 26
+        assertTrue(totalNamed == expected, "Expected $expected Zalo patches (all default ON), found $totalNamed")
         assertTrue(
             foundOff == allowedOptInVars,
             "Zalo default=false patches drifted! Expected $allowedOptInVars, found $foundOff",

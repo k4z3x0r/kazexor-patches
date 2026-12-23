@@ -101,7 +101,13 @@ class PatchNameOriginalityTest {
         val crossAppDups = globalNames.filterValues { it.size > 1 }
         assertEquals(emptyMap(), crossAppDups, "Duplicate cross-app patch names across KazeXor portfolio: $crossAppDups")
         assertTrue(globalNames.keys.none { it.startsWith("x0r") })
-        assertEquals(mapOf("photos" to 17, "netflix" to 50, "locket" to 42, "zalo" to 26), perAppNames.mapValues { it.value.size })
+        val preview = File(patchesDir, "zalo/Zalo901Preview.kt")
+        val extra = if (preview.isFile) {
+            val names = patchNameRegex.findAll(preview.readText()).map { it.groupValues[1].trim() }.toList()
+            assertEquals(listOf("Confirm Calls in Floating Chats", "Sculpted Glass Chat Controls"), names)
+            2
+        } else 0
+        assertEquals(mapOf("photos" to 17, "netflix" to 50, "locket" to 42, "zalo" to (26 + extra)), perAppNames.mapValues { it.value.size })
     }
 
     @Test
