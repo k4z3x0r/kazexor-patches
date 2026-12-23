@@ -759,15 +759,14 @@ public final class InboxFilter {
         if (!enabled && (activeMode != Mode.ALL || activeTagId != null)) {
             activeMode = Mode.ALL;
             activeTagId = null;
-            MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
         } else if (enabled && !defaultApplied) {
             defaultApplied = true;
             Mode def = defaultMode(context);
             if (def != Mode.ALL && activeMode != def && activeTagId == null) {
                 activeMode = def;
-                MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
             }
         }
+        MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
         refreshAllBars(false);
     }
 

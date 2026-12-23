@@ -7,6 +7,7 @@ package app.zaxor.extension.zalo.chat;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.ClipData;
+import android.content.SharedPreferences;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -481,7 +482,10 @@ public final class MessageBookmarks {
     public static void showVaultPage(Context context, boolean darkMode, boolean vi,
             String convIdFilter, String chatTitle, Runnable onDismiss) {
         Activity activity = ZaloEnv.topActivity(context);
-        if (activity == null) return;
+        if (activity == null || ZaxorPrefs.isMasterPaused(activity)) {
+            if (onDismiss != null) onDismiss.run();
+            return;
+        }
         String owner = accountSuffix();
         if ("default".equals(owner)) {
             Toast.makeText(activity, vi ? "Chưa xác định được tài khoản" : "Account unavailable", Toast.LENGTH_SHORT).show();
@@ -491,7 +495,7 @@ public final class MessageBookmarks {
             Hits.hiddenChatShield();
             BiometricLock.authenticate(activity, vi ? "Mở kho đánh dấu" : "Unlock bookmarks",
                 () -> activity.runOnUiThread(() -> {
-                    if (owner.equals(accountSuffix()) && !activity.isFinishing() && !activity.isDestroyed()
+                    if (!ZaxorPrefs.isMasterPaused(activity) && owner.equals(accountSuffix()) && !activity.isFinishing() && !activity.isDestroyed()
                             && ZaloHiddenChatShield.isEnabled(activity))
                         openVault(activity, darkMode, vi, convIdFilter, chatTitle, onDismiss, owner);
                 }), () -> { if (onDismiss != null) onDismiss.run(); });
@@ -501,7 +505,7 @@ public final class MessageBookmarks {
     }
 
     private static boolean readable(Activity activity, String owner, Entry e) {
-        return owner.equals(accountSuffix()) && !e.convId.isEmpty() && !BiometricLock.isChatLocked(activity, e.convId)
+        return !ZaxorPrefs.isMasterPaused(activity) && owner.equals(accountSuffix()) && !e.convId.isEmpty() && !BiometricLock.isChatLocked(activity, e.convId)
             && !BiometricLock.isChatCurrentlyLocked(activity, owner, e.convId);
     }
 
@@ -524,7 +528,13 @@ public final class MessageBookmarks {
             @Override public void onActivitySaveInstanceState(Activity a, android.os.Bundle state) { }
             @Override public void onActivityDestroyed(Activity a) { }
         };
+        SharedPreferences prefs = ZaxorPrefs.of(activity);
+        SharedPreferences.OnSharedPreferenceChangeListener privacy = (store, key) -> {
+            if (key == null || ZaxorPrefs.MASTER_PAUSE.equals(key)
+                    || ZaxorPrefs.HIDDEN_CHAT_SHIELD_ENABLED.equals(key)) page.dismiss();
+        };
         page.setOnDismissListener(d -> {
+            prefs.unregisterOnSharedPreferenceChangeListener(privacy);
             activity.getApplication().unregisterActivityLifecycleCallbacks(lifecycle);
             if (annotationDialog[0] != null) annotationDialog[0].dismiss();
             if (onDismiss != null) onDismiss.run();
@@ -561,7 +571,7 @@ public final class MessageBookmarks {
         Runnable[] renderRef = new Runnable[1];
         renderRef[0] = () -> {
             results.removeAllViews();
-            if (!owner.equals(accountSuffix())) { page.dismiss(); return; }
+            if (ZaxorPrefs.isMasterPaused(activity) || !owner.equals(accountSuffix())) { page.dismiss(); return; }
             List<Entry> visible = loadAll(activity);
             if (BiometricLock.isChatCurrentlyLocked(activity, owner, null)) { page.dismiss(); return; }
             java.util.Set<String> locked = BiometricLock.lockedChats(activity);
@@ -716,9 +726,11 @@ public final class MessageBookmarks {
             @Override public void afterTextChanged(Editable s) { }
         });
 
-        if (BiometricLock.isChatCurrentlyLocked(activity, owner, null)) return;
+        if (ZaxorPrefs.isMasterPaused(activity) || !owner.equals(accountSuffix())
+                || BiometricLock.isChatCurrentlyLocked(activity, owner, null)) return;
         renderRef[0].run();
         page.show();
+        prefs.registerOnSharedPreferenceChangeListener(privacy);
         activity.getApplication().registerActivityLifecycleCallbacks(lifecycle);
         if (page.getWindow() != null) {
             page.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);

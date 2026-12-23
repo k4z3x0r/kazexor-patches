@@ -3811,14 +3811,14 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CleanChatListPatch.kt",
-          "line": 124,
+          "line": 71,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "hl.addInstructionsWithLabels(",
           "originalLine": 231
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CompactInboxLayoutPatch.kt",
-          "line": 95,
+          "line": 62,
           "commit": "3ea9e5a2f32221a5719a060110dd3b20f12d311a",
           "anchor": "attachZaxorSettings(\"attachCompactInboxLayout\")",
           "originalLine": 99
