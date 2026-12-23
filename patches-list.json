@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.162.0",
+  "version": "1.163.0-dev.1",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -959,6 +959,33 @@
       "options": []
     },
     {
+      "name": "Chat Attachment Audit and PDF Export",
+      "description": "Measure recent attachments, find duplicates and export a local PDF from the chat menu.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Chat Ergonomics, Multi-Select & Pin Jump",
       "description": "Auto-hides keyboard on scroll, expands input lines & multi-select to 200/100, keeps screen awake, and adds 1-tap pin jump.",
       "default": true,
@@ -1138,6 +1165,114 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Composer Translation and Checked Copy",
+      "description": "Choose formatting shortcuts and confirm external translation or sensitive clipboard writes.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Confirm Calls in Floating Chats",
+      "description": "Confirm outgoing calls inside the originating chat window. Closing the window cancels the prompt.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Conversation Notification Groups and Quiet Hours",
+      "description": "Group ungrouped messages by account and chat, with scheduled redaction.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Conversation Tints and Bubble Contrast",
+      "description": "Choose chat-specific bubble colors and tune their contrast.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -1713,6 +1848,33 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Draft Countdown and Text Attachments",
+      "description": "Delay text sends, check the recipient and share long drafts as UTF-8 files after confirmation.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Dynamic Accent Colors, Bubble Text & Avatar Comet",
@@ -2433,6 +2595,33 @@
       "options": []
     },
     {
+      "name": "Highlighted Chat Filter",
+      "description": "Highlight individual conversations and filter the inbox to saved marks.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Immich and WebDAV Configuration Preview",
       "description": "Checks the saved endpoint format and selects Immich or WebDAV locally. This preview does not upload or back up photos.",
       "default": true,
@@ -2687,6 +2876,33 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Local OA List and Timed Chat Mute",
+      "description": "Filter blocked IDs in inbox and alerts, and set per-chat mute deadlines.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -4617,6 +4833,33 @@
       ]
     },
     {
+      "name": "Metered Network Photo Rules",
+      "description": "Prefer original photos on unmetered Wi-Fi and restore app defaults on cellular.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "MicroG Dynamite Google Maps Location Bridge",
       "description": "Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).",
       "default": true,
@@ -5072,6 +5315,33 @@
       "options": []
     },
     {
+      "name": "Offline Chat Image Text Search",
+      "description": "Search recent chat images with the installed recognition engine and optional additional scripts.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Offline HTML/TXT Chat History Exporter",
       "description": "Exports complete Zalo conversation transcripts cleanly to offline HTML and plain-text archives via Android SAF.",
       "default": true,
@@ -5328,6 +5598,43 @@
             "2.5x": 250,
             "3.0x": 300
           }
+        }
+      ]
+    },
+    {
+      "name": "Personal Maps SDK Credential",
+      "description": "Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "personalMapsKey",
+          "title": "Android-restricted Maps SDK key",
+          "description": "This key is embedded in the APK. Restrict it to your signed application.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": null,
+          "values": null
         }
       ]
     },
@@ -6248,6 +6555,33 @@
       "description": "Adds a local scheduled message queue with once/daily/yearly repeat scheduling inside Aurora Studios.",
       "default": true,
       "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sculpted Glass Chat Controls",
+      "description": "Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies.",
+      "default": true,
+      "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",
@@ -7307,6 +7641,33 @@
       "options": []
     },
     {
+      "name": "Visible Profile Image Export",
+      "description": "Confirm a local copy of a displayed avatar or cover. Protected windows are excluded.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Voice Note Mic Gain & Noise Gate DSP",
       "description": "Adds pure-Java 16-bit PCM mic gain boost (1.0x-3.0x) with soft-knee limiter and configurable noise-gate threshold.",
       "default": true,
@@ -7386,6 +7747,33 @@
           }
         }
       ]
+    },
+    {
+      "name": "Wristwatch Video Speaker Routing",
+      "description": "Prefer the phone speaker when the only external call route is an identified watch.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Zalo Core & Aurora Hub",
