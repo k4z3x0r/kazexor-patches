@@ -158,4 +158,17 @@ public class RuntimeReviewTest {
         assertFalse(ChatCalendar.needsReply(Collections.singletonList(new Record("", false, 10L, ""))));
         assertFalse(ChatCalendar.needsReply(Collections.emptyList()));
     }
+    @Test public void sessionResultsRequireAnOutcomeAndCanBeCleared() {
+        SessionResults.clear();
+        assertEquals(SessionResults.Result.UNTESTED, SessionResults.latest(SessionResults.Operation.PDF));
+        assertEquals(SessionResults.Result.UNTESTED, SessionResults.files(0, 0));
+        assertEquals(SessionResults.Result.FAILED, SessionResults.files(0, 3));
+        assertEquals(SessionResults.Result.PARTIAL, SessionResults.files(2, 3));
+        assertEquals(SessionResults.Result.SAVED, SessionResults.files(3, 3));
+        SessionResults.record(SessionResults.Operation.PDF, SessionResults.Result.SAVED);
+        assertEquals(SessionResults.Result.SAVED, SessionResults.latest(SessionResults.Operation.PDF));
+        assertEquals(SessionResults.Result.UNTESTED, SessionResults.latest(SessionResults.Operation.COVER));
+        SessionResults.clear();
+        assertEquals(SessionResults.Result.UNTESTED, SessionResults.latest(SessionResults.Operation.PDF));
+    }
 }

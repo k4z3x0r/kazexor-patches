@@ -22,7 +22,6 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -36,23 +35,18 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.chat.MessageMenuRegistry;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
-import app.zaxor.extension.zalo.shared.ZaloReflectCache;
-import java.lang.ref.WeakReference;
 
 /**
- * Voice note playback speed multiplier (1.0x / 1.25x / 1.5x / 2.0x) and 1-tap voice note saver
+ * Voice note playback speed multiplier (0.75x–2.0x) and 1-tap voice note saver
  * to Music/ZaloVoiceNotes via MediaStore (zero storage permission needed on Android 10+).
  */
 public final class VoiceNoteTools {
     private static final String TAG = "VoiceNoteTools";
     public static final int MENU_ITEM_ID = 0x5A58564E; // "ZXVN"
     public static final int TYPE_VOICE_MESSAGE = 6;
-    public static final float[] SPEED_STEPS = { 1.0f, 1.25f, 1.5f, 2.0f };
+    public static final float[] SPEED_STEPS = { 0.75f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f };
     private static final long MAX_VOICE_BYTES = 50L * 1024L * 1024L;
 
-    private static volatile String lastPlayedVoicePath;
-    private static volatile float lastNonDefaultVoiceSpeed = 1.0f;
-    private static final ThreadLocal<WeakReference<Object>> ACTIVE_SOUND_MANAGER = new ThreadLocal<>();
 
     private static final ExecutorService IO_EXECUTOR = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "zaxor-voice-save");
@@ -62,12 +56,8 @@ public final class VoiceNoteTools {
 
     private VoiceNoteTools() { }
 
-    /** Baked by {@code VoiceNoteToolsPatch}: path String field name on {@code Lepo}. */
-    public static String bakedPlayerPathField() {
-        return "b";
-    }
-
     public static float normalizeSpeed(float raw) {
+        if (!Float.isFinite(raw) || raw < 0.75f) return 1.0f;
         float best = 1.0f;
         float bestDiff = Float.MAX_VALUE;
         for (float step : SPEED_STEPS) {
@@ -89,9 +79,6 @@ public final class VoiceNoteTools {
     public static void setPlaybackSpeed(Context context, float speed) {
         if (context == null) return;
         float norm = normalizeSpeed(speed);
-        if (norm > 1.05f) {
-            lastNonDefaultVoiceSpeed = norm;
-        }
         int pct = Math.round(norm * 100f);
         ZaxorPrefs.of(context).edit().putInt(ZaxorPrefs.VOICE_PLAYBACK_SPEED_PCT, pct).apply();
     }
@@ -100,26 +87,13 @@ public final class VoiceNoteTools {
         return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, false);
     }
 
-    /**
-     * Remembers the last non-default voice speed (1.25x / 1.5x / 2.0x) across sessions and supplies
-     * it whenever the player resets back to 1.0x.
-     */
+    /** The saved setting is authoritative, including an explicit reset to normal speed. */
     public static float resolveRememberedVoiceSpeed(Context context, float requestedSpeed) {
         float norm = normalizeSpeed(requestedSpeed);
-        if (!isVoiceSpeedMemoryEnabled(context)) {
-            return norm;
-        }
-        if (norm > 1.05f) {
-            lastNonDefaultVoiceSpeed = norm;
-            setPlaybackSpeed(context, norm);
-            return norm;
-        }
+        if (!isVoiceSpeedMemoryEnabled(context)) return norm;
         float persisted = playbackSpeed(context);
-        if (persisted > 1.05f) {
-            lastNonDefaultVoiceSpeed = persisted;
-            return persisted;
-        }
-        return lastNonDefaultVoiceSpeed > 1.05f ? lastNonDefaultVoiceSpeed : 1.0f;
+        if (norm != 1.0f && norm != persisted) setPlaybackSpeed(context, norm);
+        return resolveRememberedVoiceSpeedPure(true, norm, persisted);
     }
 
     public static float resolveRememberedVoiceSpeedPure(
@@ -129,50 +103,22 @@ public final class VoiceNoteTools {
     ) {
         float normReq = normalizeSpeed(requestedSpeed);
         if (!featureEnabled) return normReq;
-        if (normReq > 1.05f) return normReq;
-        float normStored = normalizeSpeed(storedSpeed);
-        return normStored > 1.05f ? normStored : 1.0f;
+        if (normReq != 1.0f) return normReq;
+        return normalizeSpeed(storedSpeed);
     }
 
     public static String formatSpeed(float speed) {
-        float norm = normalizeSpeed(speed);
-        if (Math.abs(norm - 1.0f) < 0.01f) return "1.0x";
-        if (Math.abs(norm - 1.25f) < 0.01f) return "1.25x";
-        if (Math.abs(norm - 1.5f) < 0.01f) return "1.5x";
-        return "2.0x";
+        return Float.toString(normalizeSpeed(speed)) + "x";
     }
 
-    /** Captures the active SoundManager at {@code start()} entry so high-register frames never pass {@code p0}. */
-    public static void beginVoiceStart(Object soundManager) {
-        if (soundManager == null) {
-            ACTIVE_SOUND_MANAGER.remove();
-        } else {
-            ACTIVE_SOUND_MANAGER.set(new WeakReference<>(soundManager));
-        }
-    }
-
-    /** High-register-safe hook invoked right after {@code MediaPlayer.start()}. */
+    /** The player register is still live directly after MediaPlayer.start(). */
     public static void onActiveVoicePlayerStart(MediaPlayer player) {
-        WeakReference<Object> ref = ACTIVE_SOUND_MANAGER.get();
-        ACTIVE_SOUND_MANAGER.remove();
-        onVoicePlayerStart(player, ref == null ? null : ref.get());
-    }
-
-    /** Hooked right after {@code MediaPlayer.start()} in {@code SoundManager.start()}. */
-    public static void onVoicePlayerStart(MediaPlayer player, Object soundManager) {
         try {
-            if (soundManager != null) {
-                try {
-                    Field f = ZaloReflectCache.findField(soundManager.getClass(), bakedPlayerPathField());
-                    Object val = f != null ? f.get(soundManager) : null;
-                    if (val instanceof String && !((String) val).isEmpty()) {
-                        lastPlayedVoicePath = (String) val;
-                    }
-                } catch (Throwable ignored) { }
-            }
             if (player == null) return;
             Context context = ZaloEnv.appContext(Patch.VOICE_NOTE_TOOLS);
+            if (context == null || ZaxorPrefs.isMasterPaused(context)) return;
             float speed = resolveRememberedVoiceSpeed(context, playbackSpeed(context));
+            if (speed == 1.0f && !ZaxorPrefs.of(context).contains(ZaxorPrefs.VOICE_PLAYBACK_SPEED_PCT)) return;
             PlaybackParams params = player.getPlaybackParams();
             if (params == null) params = new PlaybackParams();
             float currentSpeed = params.getSpeed();
@@ -180,15 +126,11 @@ public final class VoiceNoteTools {
             if (params.getPitch() <= 0f) params.setPitch(1.0f);
             params.setSpeed(speed);
             player.setPlaybackParams(params);
-            if (speed > 1.01f) Hits.voiceNoteTools();
+            if (speed != 1.0f) Hits.voiceNoteTools();
             ZaxorLog.d(Patch.VOICE_NOTE_TOOLS, TAG, "applied voice playback speed=" + formatSpeed(speed));
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.VOICE_NOTE_TOOLS, TAG, "apply playback speed failed", failure);
         }
-    }
-
-    public static String lastPlayedPath() {
-        return lastPlayedVoicePath;
     }
 
     public static boolean isVoiceMessage(Object message) {
@@ -286,15 +228,6 @@ public final class VoiceNoteTools {
                 if (itemId != MENU_ITEM_ID) return false;
                 if (context != null) {
                     String path = MessageMenuRegistry.extractLocalMediaPath(message);
-                    if ((path == null || !new File(path).isFile()) && lastPlayedVoicePath != null) {
-                        // Only match lastPlayedVoicePath if its filename/path correlates to this message key
-                        // so we never silently export an unrelated previously played voice note.
-                        String msgKey = MessageMenuRegistry.extractMessageKey(message);
-                        if (msgKey != null && msgKey.length() >= 4 && lastPlayedVoicePath.contains(msgKey)) {
-                            File last = new File(lastPlayedVoicePath);
-                            if (last.isFile()) path = last.getAbsolutePath();
-                        }
-                    }
                     saveVoiceFileAsync(context.getApplicationContext(), path);
                 }
                 return true;

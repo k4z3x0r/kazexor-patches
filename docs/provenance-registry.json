@@ -2181,14 +2181,14 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/VoiceNoteTools.java",
-          "line": 125,
+          "line": 99,
           "commit": "cffadd13857ca1367808c9ccf057fe40062883bb",
           "anchor": "public static float resolveRememberedVoiceSpeedPure(",
           "originalLine": 126
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/VoiceNoteToolsPatch.kt",
-          "line": 73,
+          "line": 65,
           "commit": "24ebad41cdbe6e484310b71b06a233eddc440bbe",
           "anchor": "startMethod.replaceInstruction(mpStartIdx, \"invoke-virtual/range {v$mpReg .. v$mpReg}, $mpStartRef\")",
           "originalLine": 82
@@ -7666,7 +7666,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 151,
+          "line": 158,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean blockAlert(Object profile,Object msg){",
           "originalLine": 151
@@ -7823,7 +7823,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 125,
+          "line": 129,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static void preferSpeaker(String reason, int attempt) {",
           "originalLine": 125

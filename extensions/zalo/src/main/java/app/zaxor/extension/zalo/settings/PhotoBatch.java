@@ -107,6 +107,7 @@ final class PhotoBatch {
                             if (Api29.publish(a, ac, id, path, item)) saved++;
                         } catch (IOException | RuntimeException unavailable) { /* Count only published files. */ }
                     }
+                    SessionResults.record(SessionResults.Operation.PHOTOS, SessionResults.files(saved, batch.size()));
                     int count = saved;
                     Wave901.main.post(() -> {
                         if (ArchiveTools.visible(a, ac, id, ACTION)) Wave901.note(a,

@@ -59,10 +59,10 @@ public final class ArchiveTools {
                     return;
                 }
                 String result;
-                if(action.equals("pdf")){byte[] bytes=pdf(rows);if(!accessible(a,ac,id)||!enabled(a,action))return;publish(a,bytes);result=label(a,"Saved under Downloads/Zalo","Đã lưu trong Download/Zalo");}
+                if(action.equals("pdf")){byte[] bytes=pdf(rows);if(!accessible(a,ac,id)||!enabled(a,action))return;publish(a,bytes);SessionResults.record(SessionResults.Operation.PDF, SessionResults.Result.SAVED);result=label(a,"Saved under Downloads/Zalo","Đã lưu trong Download/Zalo");}
                 else{List<File> files=media(a,rows);if(action.equals("ocr"))result=search(a,ac,id,files,query);else result=summary(a,files,action.equals("dupes"));}
                 String text=result;main.post(()->{if(visible(a,ac,id,action))new AlertDialog.Builder(a).setTitle(title(a,action)).setMessage(text).setPositiveButton(android.R.string.ok,null).show();});
-            }catch(Exception|LinkageError|OutOfMemoryError ex){note(a,label(a,"No readable data or operation unavailable","Chưa có dữ liệu đọc được hoặc không thể xử lý"));}});
+            }catch(Exception|LinkageError|OutOfMemoryError ex){if(action.equals("pdf"))SessionResults.record(SessionResults.Operation.PDF, SessionResults.Result.FAILED);note(a,label(a,"No readable data or operation unavailable","Chưa có dữ liệu đọc được hoặc không thể xử lý"));}});
         }).show();
     }
     static List<File> media(Context c,List<Record> rows)throws IOException{

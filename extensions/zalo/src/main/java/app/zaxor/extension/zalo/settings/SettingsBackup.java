@@ -690,7 +690,7 @@ public final class SettingsBackup extends Fragment {
             return Math.max(0, Math.min(2_592_000, value));
         }
         if (ZaxorPrefs.VOICE_PLAYBACK_SPEED_PCT.equals(key)) {
-            return (value == 100 || value == 125 || value == 150 || value == 200) ? value : 100;
+            return (value == 75 || value == 100 || value == 125 || value == 150 || value == 175 || value == 200) ? value : 100;
         }
         if (ZaxorPrefs.AUTO_REPLY_COOLDOWN_MIN.equals(key)) {
             return Math.max(1, Math.min(180, value));
@@ -718,7 +718,7 @@ public final class SettingsBackup extends Fragment {
             return (value == 30 || value == 60 || value == 90) ? value : 0;
         }
         if (ZaxorPrefs.CALL_RECORDING_PLAYBACK_SPEED_PCT.equals(key)) {
-            return (value == 100 || value == 125 || value == 150 || value == 200) ? value : 100;
+            return (value == 75 || value == 100 || value == 125 || value == 150 || value == 175 || value == 200) ? value : 100;
         }
         if (ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key) && value == 2) return 2;
         if (ZaxorPrefs.CALL_SHIELD_MODE.equals(key) || ZaxorPrefs.CALL_SHIELD_SCOPE.equals(key)) {

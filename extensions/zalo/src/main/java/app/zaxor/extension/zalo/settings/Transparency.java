@@ -126,7 +126,7 @@ public final class Transparency {
         case "eco"->label(c,"Data saver already stops GIF autoplay.","Tiết kiệm dữ liệu đã tắt tự phát GIF.");
         default->label(c,"Global media confirmation covers chat profiles.","Xác nhận ảnh và tệp toàn cục đã bao gồm từng hội thoại.");}).append("\n\n");
         return out.length()==0?label(c,"No overlaps in four tested rules","Không trùng trong 4 quy tắc đã kiểm tra"):out.toString();}
-    static String diagnostics(int api,int active,int count,boolean paused){return AuroraRedactor.redact("Zalo 26.12.01 · Lab E\nAndroid API "+api+"\nLab switches on = "+active+"\nOverlaps = "+count+"\nPause = "+paused+"\nEnd-to-end = MANUAL_TEST_REQUIRED");}
+    static String diagnostics(int api,int active,int count,boolean paused){return AuroraRedactor.redact("Zalo 26.12.01 · Morphe " + ZaxorBuildInfo.version() + "\nAndroid API "+api+"\nLab switches on = "+active+"\nOverlaps = "+count+"\nPause = "+paused+"\nEnd-to-end = MANUAL_TEST_REQUIRED");}
     static void report(Activity a){
         SharedPreferences p=ZaxorPrefs.of(a);int n=0;for(String k:catalog.keySet())if(available(k)&&p.getBoolean(k,false))n++;
         String text=diagnostics(Build.VERSION.SDK_INT,n,overlaps(p.getAll()).size(),ZaxorPrefs.isMasterPaused(a));
@@ -187,6 +187,7 @@ public final class Transparency {
         ZaloUi.addGroup(box,c,tr(lang,"X0R Transparency Center","Trung tâm minh bạch X0R"),dark);
         action(box,c,dark,tr(lang,"History and undo","Nhật ký và hoàn tác"),Transparency::history);
         action(box,c,dark,tr(lang,"Check overlaps","Kiểm tra xung đột"),a->info(a,label(a,"Overlaps","Thiết lập chồng nhau"),conflicts(a)));
+        if (SessionResults.available()) action(box,c,dark,tr(lang,"Session results","Kết quả trong phiên"),SessionResults::show);
         action(box,c,dark,tr(lang,"Status and source","Trạng thái và nguồn mã"),Transparency::status);
         action(box,c,dark,tr(lang,"Measure frame timing and memory","Đo thời gian khung hình và bộ nhớ"),RuntimeSample::measure);
         action(box,c,dark,tr(lang,"Preview offline report","Xem trước báo cáo ngoại tuyến"),Transparency::report);

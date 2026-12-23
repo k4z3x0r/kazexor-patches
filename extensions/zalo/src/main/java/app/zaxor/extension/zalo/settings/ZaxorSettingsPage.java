@@ -5365,8 +5365,8 @@ public final class ZaxorSettingsPage {
             String spd = app.zaxor.extension.zalo.media.VoiceNoteTools.formatSpeed(
                 app.zaxor.extension.zalo.media.VoiceNoteTools.playbackSpeed(context));
             String note = vietnamese
-                ? "Tốc độ hiện tại: " + spd + " (chạm để đổi 1.0x / 1.25x / 1.5x / 2.0x) • Nhấn giữ tin thoại để tải file"
-                : "Speed: " + spd + " (tap to cycle 1.0x–2.0x) • Long-press any voice note to save";
+                ? "Tốc độ hiện tại: " + spd + " (chạm để đổi 0.75x–2.0x) • Nhấn giữ tin thoại để tải file"
+                : "Speed: " + spd + " (tap to cycle 0.75x–2.0x) • Long-press any voice note to save";
             ZaloUi.setRowNote(label, title, note, darkMode);
         };
         update.run();
@@ -5383,7 +5383,7 @@ public final class ZaxorSettingsPage {
             app.zaxor.extension.zalo.media.VoiceNoteTools.setPlaybackSpeed(context, steps[nextIdx]);
             update.run();
         });
-        SettingsSearch.tagKeywords(row, "voice note speed 1.25x 1.5x 2x download save m4a toc do phat tin nhan thoai tai");
+        SettingsSearch.tagKeywords(row, "voice note speed 0.75x 1.25x 1.5x 1.75x 2x download save m4a toc do phat tin nhan thoai tai");
         list.addView(row);
     }
 

@@ -159,13 +159,6 @@ public final class VoiceTranscriptTool {
         if (itemId != MENU_ITEM_TRANSCRIPT_ID) return false;
         if (context == null) return true;
         String path = MessageMenuRegistry.extractLocalMediaPath(message);
-        if ((path == null || !new File(path).isFile()) && VoiceNoteTools.lastPlayedPath() != null) {
-            String msgKey = MessageMenuRegistry.extractMessageKey(message);
-            String last = VoiceNoteTools.lastPlayedPath();
-            if (msgKey != null && msgKey.length() >= 4 && last.contains(msgKey) && new File(last).isFile()) {
-                path = last;
-            }
-        }
         transcribeFile(context, path);
         return true;
     }
