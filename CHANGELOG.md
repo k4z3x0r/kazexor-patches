@@ -1,3 +1,9 @@
+## [1.163.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.9...v1.163.0-dev.10) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** target the opposite voice mode segment for TalkBack ([47c896f](https://github.com/k4z3x0r/kazexor-patches/commit/47c896fe7e826937d1f45c284227f969c61ca1bb))
+
 ## [1.163.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.8...v1.163.0-dev.9) (2026-12-23)
 
 ### 🐛 Bug Fixes
