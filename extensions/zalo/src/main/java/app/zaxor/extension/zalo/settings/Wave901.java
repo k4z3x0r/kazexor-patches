@@ -59,6 +59,7 @@ public final class Wave901 {
     public static String profileHooks() { return ""; }
     static boolean available(String key) {
         if ((ZaloRemoteConfig.bakedCapabilities() & ZaloRemoteConfig.CAP_HIDDEN_LAB) == 0) return false;
+        if (key.equals(ViewerSpeed.KEY)) return ViewerSpeed.available();
         if (key.equals(DeviceTools.AV) || key.equals(DeviceTools.COVER)) return "ready".equals(profileHooks());
         if (key.equals("lab901d_ocr") || key.equals("lab901d_scripts"))
             return installed.contains("offline-chat-exporter") && !ArchiveTools.engine().isEmpty();

@@ -148,7 +148,7 @@ public final class ArchiveTools {
         if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException();String json=SettingsBackup.exportToJson(prefs,"26.12.01");if(!SettingsBackup.parseBackupJson(json).isOk())throw new IOException();
         JSONObject local=new JSONObject();for(String k:Transparency.catalog.keySet()){if(prefs.get(k) instanceof Boolean b)local.put(k,b);}
         for(int i=0;i<SHORTCUTS.length;i++){String k=PREFIX+"button_"+i;if(prefs.get(k) instanceof Boolean b)local.put(k,b);}
-        for(String key:new String[]{LocalPolicy.P+"from",LocalPolicy.P+"to",LocalPolicy.P+"strength"})if(prefs.get(key) instanceof Integer n)local.put(key,n);
+        for(String key:new String[]{LocalPolicy.P+"from",LocalPolicy.P+"to",LocalPolicy.P+"strength",ViewerSpeed.RATE})if(prefs.get(key) instanceof Integer n)local.put(key,n);
         byte[] data=new JSONObject().put("portable",new JSONObject(json)).put("studio",local).toString().getBytes(StandardCharsets.UTF_8);
         File temp=File.createTempFile("snapshot-",".part",dir),dest=new File(dir,now+".json");try{
             try(FileOutputStream stream=new FileOutputStream(temp)){stream.write(data);stream.getFD().sync();}

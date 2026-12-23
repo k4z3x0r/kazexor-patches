@@ -32,6 +32,7 @@ public final class Transparency {
         {"bytes","Check file size before sending","Kiểm tra dung lượng trước khi gửi tệp","Shows unknown when local file details are unavailable","Báo chưa xác định nếu thiếu thông tin tệp cục bộ"},
         {"network","Photo quality by network","Chất lượng ảnh theo mạng","Original on unmetered Wi-Fi, app default on mobile or metered Wi-Fi","Ảnh gốc trên Wi-Fi không tính phí, mặc định Zalo khi dùng dữ liệu di động hoặc Wi-Fi tính phí"},
         {"contrast","Bubble contrast","Độ tương phản bong bóng","Lighten in light mode, darken in dark mode","Tăng sáng ở giao diện sáng, giảm sáng ở giao diện tối"},
+        {"video","Viewer playback speed","Tốc độ xem video","Supported Zalo viewer only. Starts at 1.25×. Excludes stories, editor and live streams.","Chỉ áp dụng cho trình xem Zalo được hỗ trợ. Ban đầu 1,25×. Không áp dụng cho Story, chỉnh sửa và phát trực tiếp."},
         {"vision","Large Lab controls","Chữ lớn và nút dễ chạm trong Lab","Reopen the Lab to apply","Mở lại Lab để áp dụng"}
     };
     static final Set<String> seen=ConcurrentHashMap.newKeySet();
@@ -44,6 +45,7 @@ public final class Transparency {
     static String name(Context c,String key){
         if(key.equals(P+"from"))return label(c,"Start hour","Giờ bắt đầu");
         if(key.equals(P+"to"))return label(c,"End hour","Giờ kết thúc");
+        if(key.equals(ViewerSpeed.RATE))return label(c,"Video speed (%)","Tốc độ video (%)");
         if(key.equals(P+"strength"))return label(c,"Contrast level","Mức tương phản");
         String[] o=catalog.get(key);return o==null?key:label(c,o[1],o[2]);}
     static final class Change {
@@ -85,6 +87,7 @@ public final class Transparency {
     }
     static Map<String,Integer> numeric(JSONObject local){
         Map<String,Integer> values=new HashMap<>();
+        if(local.opt(ViewerSpeed.RATE) instanceof Integer rate && ViewerSpeed.index(rate)>=0)values.put(ViewerSpeed.RATE,rate);
         if(local.opt(P+"strength") instanceof Integer s&&s>=1&&s<=3)values.put(P+"strength",s);
         if(local.opt(P+"from") instanceof Integer f&&local.opt(P+"to") instanceof Integer t&&hours(f,f,t)){
             values.put(P+"from",f);values.put(P+"to",t);
@@ -149,6 +152,7 @@ public final class Transparency {
         case "tint","contrast"->"Studio.java + LocalPolicy.java · ChatTextColor";
         case "quiet"->"Studio.java · OfficialAccounts";
         case "guard","recipient","bytes","profile"->"LocalPolicy.java + Studio.java · ConfirmSendGuard";
+        case "video"->"ViewerSpeed.java · ZMediaPlayer";
         case "network"->"LocalPolicy.java · ChatOptions / ConnectivityManager";
         case "night"->"LocalPolicy.java · NotificationPrivacyShield";
         case "vision"->"LocalPolicy.java · Android UI";
@@ -182,6 +186,7 @@ public final class Transparency {
         for(String[] o:OPTIONS)row(box,c,prefs,dark,lang,P+o[0],o[1],o[2],o[3],o[4]);
         if (available("lab901e_copy") && android.os.Build.VERSION.SDK_INT >= 28)
             action(box,c,dark,tr(lang,"Clear my last checked copy","Xóa đoạn sao chép có kiểm tra gần nhất"),LocalPolicy::clearOwnCopy);
+        if(available(ViewerSpeed.KEY)) action(box,c,dark,tr(lang,"Choose video speed","Chọn tốc độ video"),ViewerSpeed::choose);
         if(available("lab901e_night")) action(box,c,dark,tr(lang,"Choose privacy hours","Chọn giờ riêng tư"),Transparency::pickHours);
         if(available("lab901e_contrast")) action(box,c,dark,tr(lang,"Choose bubble contrast","Chọn độ tương phản"),a->new AlertDialog.Builder(a).setTitle(label(a,"Contrast","Độ tương phản")).setItems(new String[]{"20%","40%","60%"},(d,i)->ZaxorPrefs.of(a).edit().putInt(P+"strength",i+1).apply()).show());
         ZaloUi.addGroup(box,c,tr(lang,"X0R Transparency Center","Trung tâm minh bạch X0R"),dark);

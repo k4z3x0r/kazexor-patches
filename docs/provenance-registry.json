@@ -3580,7 +3580,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloRemoteConfigPatch.kt",
-          "line": 463,
+          "line": 464,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "attachZaxorSettings(\"attachHiddenZaloFeatures\")",
           "originalLine": 425
@@ -5627,7 +5627,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZStyleBusinessPatch.kt",
-          "line": 61,
+          "line": 58,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "chatMethod.addInstructionsWithLabels(0, \"\"\"",
           "originalLine": 69
