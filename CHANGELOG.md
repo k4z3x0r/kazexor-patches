@@ -1,3 +1,9 @@
+## [1.163.0-dev.31](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.30...v1.163.0-dev.31) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** customize text bubble width and vertical spacing independently ([dac00d6](https://github.com/k4z3x0r/kazexor-patches/commit/dac00d659603569cc298f81e2337acc1793937b8))
+
 ## [1.163.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.29...v1.163.0-dev.30) (2026-12-23)
 
 ### ✨ New Features
