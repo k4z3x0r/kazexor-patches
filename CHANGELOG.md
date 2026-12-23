@@ -1,3 +1,9 @@
+## [1.163.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.29...v1.163.0-dev.30) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** open an exact original message from the local calendar ([479bc40](https://github.com/k4z3x0r/kazexor-patches/commit/479bc40bade5709e5971d0dda3147c65a2c215b9))
+
 ## [1.163.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.28...v1.163.0-dev.29) (2026-12-23)
 
 ### 🐛 Bug Fixes
