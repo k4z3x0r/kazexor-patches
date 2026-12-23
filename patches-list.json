@@ -959,6 +959,60 @@
       "options": []
     },
     {
+      "name": "CapCut Creator Accessibility",
+      "description": "Highlight timeline and audio playheads, emphasize export progress, warn about low storage on export screens, and keep the export screen awake. Each option starts off.",
+      "default": true,
+      "category": "01 · Editing accessibility",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Isolated Workspace",
+      "description": "Install as CapCut X0R with separate app storage beside the original CapCut installation.",
+      "default": false,
+      "category": "02 · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Chat Attachment Audit and PDF Export",
       "description": "Measure recent attachments, find duplicates and export a local PDF from the chat menu.",
       "default": true,

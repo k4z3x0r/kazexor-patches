@@ -5,8 +5,8 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 4,
-    "totalPatches": 211,
+    "totalApplications": 5,
+    "totalPatches": 213,
     "upstreamDerivedSourceFiles": 217,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -161,6 +161,17 @@
         "https://github.com/ajstrick81/morphe-androidtv-patches"
       ],
       "evidence": "10 playback/tamper/category patch & extension files derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0); native/kxguard/ (libkxguard.so), kazexor_genre_catalog.json, and player studios are original KazeXor implementations."
+    },
+    {
+      "slug": "capcut",
+      "appName": "CapCut",
+      "packageName": "com.lemon.lvoverseas",
+      "targetVersion": "20.8.0",
+      "patchCount": 2,
+      "classification": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [],
+      "evidence": "See engineering/2026-12-24-capcut-208-baseline.md and engineering/capcut-208/hooks.json for the inspected stock methods and provider authorities."
     }
   ],
   "removedComponents": [
@@ -7837,6 +7848,62 @@
       "sharedDependencies": [
         "Video Call Speaker Volume Fix",
         "Pure-Java 1:1 & Group Voice/Video Call Recorder"
+      ]
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Creator Accessibility",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPatches.kt",
+        "line": 62,
+        "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+        "anchor": "name = \"CapCut Creator Accessibility\",",
+        "originalLine": 62
+      },
+      "implementation": [
+        {
+          "path": "extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java",
+          "line": 112,
+          "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+          "anchor": "public static void timeline(View root) { schedule(root, Option.TIMELINE, \"ivPlayHead\"); }",
+          "originalLine": 112
+        },
+        {
+          "path": "extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java",
+          "line": 113,
+          "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+          "anchor": "public static void audio(View root) { schedule(root, Option.AUDIO, \"music_playhead\"); }",
+          "originalLine": 113
+        },
+        {
+          "path": "extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java",
+          "line": 166,
+          "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+          "anchor": "public static void progress(Object view) {",
+          "originalLine": 166
+        }
+      ]
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Isolated Workspace",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPatches.kt",
+        "line": 114,
+        "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+        "anchor": "name = \"CapCut Isolated Workspace\",",
+        "originalLine": 114
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPatches.kt",
+          "line": 146,
+          "commit": "e7e82b7d27eeaf542168680a3c2f7417d387d777",
+          "anchor": "internal fun isolateCapCut(doc: Document) {",
+          "originalLine": 146
+        }
       ]
     }
   ]

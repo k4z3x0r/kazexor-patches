@@ -1,6 +1,19 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.38** (`dev`) · **211 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.38** (`dev`) · **213 patches** across **5 apps** · back to [README](README.md)
+
+---
+
+## CapCut (com.lemon.lvoverseas)
+
+<img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
+
+**Supported versions:** `20.8.0`
+
+| Patch | Details |
+|---|---|
+| **CapCut Creator Accessibility** | Highlight timeline and audio playheads, emphasize export progress, warn about low storage on export screens, and keep the export screen awake. Each option starts off. |
+| **CapCut Isolated Workspace** | Install as CapCut X0R with separate app storage beside the original CapCut installation. |
 
 ---
 

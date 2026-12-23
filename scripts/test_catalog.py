@@ -40,7 +40,7 @@ class CatalogTests(unittest.TestCase):
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
         expected = {'com.locket.Locket': 47, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 79}
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 79, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
         for patch in data["patches"]:
@@ -58,7 +58,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(counts, expected)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
-                          for a in baseline["apps"]}, {**expected, "com.lemon.lvoverseas": 0})
+                          for a in baseline["apps"]}, expected)
         capcut = next(a for a in baseline["apps"] if a["slug"] == "capcut")
         self.assertEqual(capcut["activeBaseline"]["versionCode"], 20800100)
         self.assertFalse(capcut["verification"]["deviceTested"])
@@ -105,7 +105,9 @@ class CatalogTests(unittest.TestCase):
         research = {("com.zing.zalo", name) for name in additions}
         self.assertEqual(len(research), 14)
         self.assertFalse(research & (allowed | restored))
-        self.assertEqual(allowed | restored | research,
+        capcut = {("com.lemon.lvoverseas", name) for name in
+                  ("CapCut Creator Accessibility", "CapCut Isolated Workspace")}
+        self.assertEqual(allowed | restored | research | capcut,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]

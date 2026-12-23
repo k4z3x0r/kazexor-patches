@@ -5,7 +5,7 @@
   "catalogVersion": "1.161.0",
   "summary": {
     "totalApps": 5,
-    "totalPatches": 211,
+    "totalPatches": 213,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 5,
     "deviceVerifiedApps": 0,
@@ -172,14 +172,16 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 0,
-        "declaredStableVersions": [],
+        "patchCount": 2,
+        "declaredStableVersions": [
+          "20.8.0"
+        ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPatches.kt"
       },
       "verification": {
         "status": "REAL_DEVICE_TEST_REQUIRED",
         "deviceTested": false,
-        "note": "Morphe validation passed locally for standard, combined and isolated-only selections. Not in released inventory."
+        "note": "Morphe validation passed locally for standard, combined and isolated-only selections."
       },
       "historicalVersions": [
         "20.5.0",
