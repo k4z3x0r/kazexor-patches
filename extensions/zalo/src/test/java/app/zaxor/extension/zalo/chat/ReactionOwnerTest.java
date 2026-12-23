@@ -7,6 +7,7 @@ package app.zaxor.extension.zalo.chat;
 import android.app.Activity;
 import android.app.Dialog;
 import android.widget.LinearLayout;
+import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -59,6 +60,34 @@ public class ReactionOwnerTest {
         assertSame(picker.getApplicationWindowToken(), attrs.token);
         dialog.dismiss();
     }
+    @Test public void nativeTapDefersDismissOnlyWhileSheetIsAvailable() {
+        Activity a = Robolectric.buildActivity(Activity.class).setup().get();
+        Picker picker = new Picker(a);
+        a.setContentView(picker);
+        ReactionControls.remember(picker);
+        android.content.SharedPreferences prefs = ZaxorPrefs.of(a);
+        String key = ZaxorPrefs.UNLOCK_NATIVE_EXPAND_REACTION;
+        prefs.edit().clear().commit();
+        assertFalse(ReactionControls.tryOpenNativeEmoji(picker, picker.listener));
+        prefs.edit().putBoolean(key, true).commit();
+        prefs.edit().putBoolean(ZaxorPrefs.MASTER_PAUSE, true).commit();
+        assertFalse(ReactionControls.tryOpenNativeEmoji(picker, picker.listener));
+        prefs.edit().putBoolean(ZaxorPrefs.MASTER_PAUSE, false).commit();
+        assertFalse(ReactionControls.tryOpenNativeEmoji(picker, new Object()));
+        assertTrue(ReactionControls.tryOpenNativeEmoji(picker, picker.listener));
+        Dialog first = ShadowDialog.getLatestDialog();
+        assertTrue(first.isShowing());
+        first.cancel();
+        assertFalse(first.isShowing());
+        assertTrue(ReactionControls.tryOpenNativeEmoji(picker, picker.listener));
+        Dialog second = ShadowDialog.getLatestDialog();
+        assertNotSame(first, second);
+        a.setContentView(new LinearLayout(a));
+        assertFalse(second.isShowing());
+        assertFalse(ReactionControls.tryOpenNativeEmoji(picker, picker.listener));
+        prefs.edit().clear().commit();
+    }
+
     @Test public void removingOwnerDismissesWithoutReaction() {
         Activity a = Robolectric.buildActivity(Activity.class).setup().get();
         LinearLayout root = new LinearLayout(a);

@@ -209,13 +209,13 @@ public final class EmojiReactionDialog {
         show(context, darkMode, vietnamese, callback, null);
     }
 
-    static void showAnchored(View owner, boolean darkMode, boolean vietnamese, Callback callback) {
-        if (owner == null || !owner.isAttachedToWindow() || owner.getWindowToken() == null) return;
-        show(owner.getContext(), darkMode, vietnamese, callback, owner);
+    static boolean showAnchored(View owner, boolean darkMode, boolean vietnamese, Callback callback) {
+        if (owner == null || !owner.isAttachedToWindow() || owner.getWindowToken() == null) return false;
+        return show(owner.getContext(), darkMode, vietnamese, callback, owner);
     }
 
-    private static void show(Context context, boolean darkMode, boolean vietnamese, Callback callback, View owner) {
-        if (context == null || callback == null) return;
+    private static boolean show(Context context, boolean darkMode, boolean vietnamese, Callback callback, View owner) {
+        if (context == null || callback == null) return false;
         Activity hostActivity = resolveHostActivity(context);
         Context uiContext = hostActivity != null ? hostActivity : context;
         LinearLayout root = new LinearLayout(uiContext);
@@ -408,7 +408,7 @@ public final class EmojiReactionDialog {
             };
             owner.addOnAttachStateChangeListener(guard);
             dialog.setOnDismissListener(d -> owner.removeOnAttachStateChangeListener(guard));
-            if (!owner.isAttachedToWindow()) { dialog.dismiss(); return; }
+            if (!owner.isAttachedToWindow()) { dialog.dismiss(); return false; }
         }
         Window win = dialog.getWindow();
         if (win != null) {
@@ -416,6 +416,7 @@ public final class EmojiReactionDialog {
             // Again after show(): the dialog theme sets its own dim and blur when the window is laid out.
             applyLightBackdrop(win);
         }
+        return dialog.isShowing();
     }
 
     /** No blur (HyperOS tints it dark, leaving the chat murky) and a light dim instead of the theme's 0.6. */
