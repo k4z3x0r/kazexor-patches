@@ -1,3 +1,9 @@
+## [1.163.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.7...v1.163.0-dev.8) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** dispatch message actions from the native item tap callback ([b18a97d](https://github.com/k4z3x0r/kazexor-patches/commit/b18a97dfcb996d76a68ce30a49937130dc2c5364))
+
 ## [1.163.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.6...v1.163.0-dev.7) (2026-12-23)
 
 ### 🐛 Bug Fixes
