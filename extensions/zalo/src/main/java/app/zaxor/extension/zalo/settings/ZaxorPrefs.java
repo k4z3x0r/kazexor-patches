@@ -583,6 +583,10 @@ public final class ZaxorPrefs {
     public static final String GUARD_NOTIF_SOUND_RESET = "guard_notif_sound_reset";
     /** Opt-in remote-only video call recording (omits self PiP overlay); default off. */
     public static final String CALL_RECORDING_REMOTE_ONLY = "call_recording_remote_only";
+    /** Optional limits for outgoing native transcodes. Zero leaves the manual limit unset. */
+    public static final String VIDEO_LIMIT_MBPS = "video_limit_mbps";
+    public static final String VIDEO_LIMIT_METERED = "video_limit_metered";
+    public static final String VIDEO_LIMIT_HOT = "video_limit_hot";
     /** Opt-in skip video re-encode / 25 Mbps ultrafast 500 MB pass-through ceiling; default off. */
     public static final String VIDEO_SKIP_REENCODE = "video_skip_reencode";
     /** Automated media cache janitor retention days (0=off, 30, 60, 90); default 0. */

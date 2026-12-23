@@ -12,6 +12,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class SettingsBackupTest {
+    @Test public void videoRateUsesMbpsAndRejectsUnlistedValues() {
+        Map<String, Object> values = new LinkedHashMap<>();
+        values.put(ZaxorPrefs.VIDEO_LIMIT_METERED, true);
+        values.put(ZaxorPrefs.VIDEO_LIMIT_HOT, false);
+        for (int rate : new int[]{0, 1, 6, 25, -1, 5, 26, Integer.MAX_VALUE}) {
+            values.put(ZaxorPrefs.VIDEO_LIMIT_MBPS, rate);
+            SettingsBackup.ParseResult restored = SettingsBackup.parseBackupJson(SettingsBackup.exportToJson(values, "2.5.0"));
+            assertTrue(restored.isOk());
+            assertEquals(true, restored.entries.get(ZaxorPrefs.VIDEO_LIMIT_METERED));
+            assertEquals(false, restored.entries.get(ZaxorPrefs.VIDEO_LIMIT_HOT));
+            assertEquals(rate == 1 || rate == 6 || rate == 25 ? rate : 0, restored.entries.get(ZaxorPrefs.VIDEO_LIMIT_MBPS));
+        }
+    }
+
     @Test
     public void roundTripAllowlistedTypesAndFiltersPrivateOrDeviceLocalKeys() {
         Map<String, Object> input = new LinkedHashMap<>();

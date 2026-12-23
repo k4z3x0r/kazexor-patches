@@ -5,6 +5,8 @@
  */
 package app.zaxor.extension.zalo.settings;
 
+import app.zaxor.extension.zalo.extras.ZaxorExtras;
+
 import android.app.Activity;
 import android.app.Fragment;
 import android.content.ActivityNotFoundException;
@@ -308,6 +310,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.GUARD_NOTIF_SOUND_RESET,
             ZaxorPrefs.CALL_RECORDING_REMOTE_ONLY,
             ZaxorPrefs.VIDEO_SKIP_REENCODE,
+            ZaxorPrefs.VIDEO_LIMIT_METERED,
+            ZaxorPrefs.VIDEO_LIMIT_HOT,
             ZaxorPrefs.RECALLED_MEDIA_ARCHIVE,
             ZaxorPrefs.CALL_SHIELD_ENABLED,
             ZaxorPrefs.CALL_SHIELD_QUIET_ONLY,
@@ -373,6 +377,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.ACCENT_COLOR,
             ZaxorPrefs.ACCENT_HEADER_END,
             ZaxorPrefs.BACKUP_INTERVAL_HOURS,
+            ZaxorPrefs.VIDEO_LIMIT_MBPS,
             ZaxorPrefs.AVATAR_COMET_COLOR,
             ZaxorPrefs.NOTIFICATION_COOLDOWN_SEC,
             ZaxorPrefs.CHAT_TEXT_COLOR_OUT,
@@ -653,6 +658,7 @@ public final class SettingsBackup extends Fragment {
         if (ZaxorPrefs.LIQUID_GLASS_DISPERSION.equals(key)) {
             return Math.max(0, Math.min(100, value));
         }
+        if (ZaxorPrefs.VIDEO_LIMIT_MBPS.equals(key)) return ZaxorExtras.normalizeVideoLimit(value);
         if (ZaxorPrefs.AVATAR_COMET_COLOR.equals(key)) {
             return Math.max(0, Math.min(6, value));
         }

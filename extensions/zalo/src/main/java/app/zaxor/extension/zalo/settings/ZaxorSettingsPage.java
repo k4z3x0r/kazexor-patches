@@ -1401,6 +1401,19 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VIDEO_SKIP_REENCODE, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(skipEncodeRow), skipEncodeLabel, skipEncodeNote, darkMode);
             SettingsSearch.tagKeywords(skipEncodeRow, "skip reencode passthrough video bitrate 25mbps 500mb ultrafast goc khong nen");
+            addVideoLimitRow(videoQualGroup, context, prefs, darkMode);
+            View metered = ZaloUi.toggleRow(videoQualGroup, context, ConversationTools.label(context,
+                "Limit video to 2 Mbps on metered networks", "Giới hạn video ở 2 Mbps khi dùng mạng tính phí"), "video",
+                ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_LIMIT_METERED, false), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VIDEO_LIMIT_METERED, checked).apply());
+            SettingsSearch.tagKeywords(metered, "video metered mobile data 4g 5g tiet kiem du lieu");
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                View thermal = ZaloUi.toggleRow(videoQualGroup, context, ConversationTools.label(context,
+                    "Limit video to 2 Mbps when the phone gets hot", "Giới hạn video ở 2 Mbps khi máy nóng"), "video",
+                    ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_LIMIT_HOT, false), darkMode,
+                    (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.VIDEO_LIMIT_HOT, checked).apply());
+                SettingsSearch.tagKeywords(thermal, "video thermal temperature nhiet do may nong");
+            }
         }
         if ((features2 & FEATURE2_HIGH_QUALITY_VOICE) != 0) {
             String hdVoiceLabel = vietnamese ? "Gửi tin nhắn thoại chất lượng cao (HD)" : "High-quality voice messages (HD)";
@@ -4466,6 +4479,31 @@ public final class ZaxorSettingsPage {
         group.addView(colorRow);
         children[2] = colorRow;
         for (View child : children) child.setVisibility(master ? View.VISIBLE : View.GONE);
+    }
+
+    private static void addVideoLimitRow(LinearLayout group, Context context, SharedPreferences prefs, boolean darkMode) {
+        String title = ConversationTools.label(context, "Outgoing video bitrate limit", "Giới hạn bitrate video gửi đi");
+        String note = ConversationTools.label(context,
+            "Applies only when Zalo compresses video. This limit takes priority over both quality options above.",
+            "Chỉ áp dụng khi Zalo nén video. Giới hạn này được ưu tiên hơn cả hai tùy chọn chất lượng ở trên.");
+        int[] rates = ZaxorExtras.videoLimitsMbps();
+        String[] labels = new String[rates.length];
+        labels[0] = ConversationTools.label(context, "Automatic", "Tự động");
+        for (int i = 1; i < rates.length; i++) labels[i] = rates[i] + " Mbps";
+        View row = ZaloUi.row(context, title, ZaloUi.zdsIcon(context, "video", darkMode), true, darkMode, null);
+        TextView label = ZaloUi.rowTitle(row);
+        java.util.function.IntSupplier selection = () -> java.util.Arrays.binarySearch(rates,
+            ZaxorExtras.normalizeVideoLimit(ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_LIMIT_MBPS, 0)));
+        Runnable refresh = () -> ZaloUi.setRowNote(label, title, labels[selection.getAsInt()], darkMode);
+        refresh.run();
+        row.setOnClickListener(view -> ZaloUi.showGlassSingleChoice(context, title, note, labels,
+            selection.getAsInt(), which -> {
+                if (which < 0 || which >= rates.length) return;
+                prefs.edit().putInt(ZaxorPrefs.VIDEO_LIMIT_MBPS, rates[which]).apply();
+                refresh.run();
+            }));
+        SettingsSearch.tagKeywords(row, "video bitrate mbps limit data gioi han toc do bit tiet kiem dung luong");
+        group.addView(row);
     }
 
     private static void addNotificationCooldownRow(LinearLayout list, Context context, SharedPreferences prefs,

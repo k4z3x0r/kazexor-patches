@@ -6,7 +6,11 @@
 package app.zaxor.extension.zalo.extras;
 
 import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.view.View;
+
+import app.zaxor.aurora.AuroraPerformanceGovernor;
 
 import org.json.JSONObject;
 
@@ -46,7 +50,7 @@ public final class ZaxorExtras {
     /** Force highest video quality (1080p, 8 Mbps, 60 fps) when compressing outgoing videos. */
     public static boolean isHighVideoQualityForced() {
         Context context = ZaloEnv.appContext(Patch.FORCE_HIGHEST_VIDEO_QUALITY);
-        return context == null || ZaxorPrefs.bool(context, ZaxorPrefs.FORCE_HIGH_VIDEO_QUALITY, false);
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.FORCE_HIGH_VIDEO_QUALITY, false);
     }
 
     /** Opt-in Skip Video Re-Encode / near-lossless pass-through ceiling (25 Mbps, 500 MB, ultrafast). */
@@ -84,7 +88,48 @@ public final class ZaxorExtras {
     }
 
     public static int videoBitrateCap(int original) {
-        return videoBitrateCap(original, isHighVideoQualityForced(), isVideoSkipReencodeEnabled());
+        return outgoingBitrate(ZaloEnv.appContext(Patch.FORCE_HIGHEST_VIDEO_QUALITY), original);
+    }
+
+    private static final int[] VIDEO_LIMITS = {0, 1, 2, 3, 4, 6, 8, 12, 16, 20, 25};
+
+    public static int[] videoLimitsMbps() {
+        return VIDEO_LIMITS.clone();
+    }
+
+    public static int normalizeVideoLimit(int mbps) {
+        for (int rate : VIDEO_LIMITS) if (rate == mbps) return rate;
+        return 0;
+    }
+
+    // Apply only at the native encoder setter. A reused config must not retain a previous cap.
+    static int outgoingBitrate(Context context, int original) {
+        if (context == null || original <= 0 || ZaxorPrefs.isMasterPaused(context)) return original;
+        int requested = videoBitrateCap(original,
+            ZaxorPrefs.bool(context, ZaxorPrefs.FORCE_HIGH_VIDEO_QUALITY, false),
+            ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_SKIP_REENCODE, false));
+        int limit = normalizeVideoLimit(ZaxorPrefs.integer(context, ZaxorPrefs.VIDEO_LIMIT_MBPS, 0));
+        boolean metered = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_LIMIT_METERED, false) && meteredNetwork(context);
+        boolean hot = ZaxorPrefs.bool(context, ZaxorPrefs.VIDEO_LIMIT_HOT, false)
+            && AuroraPerformanceGovernor.queryThermalStatus(context) >= AuroraPerformanceGovernor.THERMAL_MODERATE;
+        return limitOutgoingRate(requested, limit, metered, hot);
+    }
+
+    static int limitOutgoingRate(int requested, int limit, boolean metered, boolean hot) {
+        int manual = limit == 0 ? requested : Math.min(requested, limit * 1_000_000);
+        return metered || hot ? Math.min(manual, 2_000_000) : manual;
+    }
+
+    private static boolean meteredNetwork(Context context) {
+        try {
+            ConnectivityManager cm = context.getSystemService(ConnectivityManager.class);
+            if (cm == null) return false;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                && !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+        } catch (RuntimeException unavailable) {
+            return false;
+        }
     }
 
     /** Pure-JVM helper switching encoder preset to {@code "ultrafast"} when Skip Re-Encode is enabled. */
@@ -103,9 +148,11 @@ public final class ZaxorExtras {
      * (or 25 Mbps / ultrafast when Skip Re-Encode mode is enabled).
      */
     public static void applyHighVideoQuality(Object config) {
-        if (config == null) return;
-        boolean skipReencode = isVideoSkipReencodeEnabled();
-        if (!skipReencode && !isHighVideoQualityForced()) return;
+        configureVideoQuality(config, isHighVideoQualityForced(), isVideoSkipReencodeEnabled());
+    }
+
+    static void configureVideoQuality(Object config, boolean forceHigh, boolean skipReencode) {
+        if (config == null || (!skipReencode && !forceHigh)) return;
         try {
             Class<?> cls = config.getClass();
             cls.getField("a").set(config, "1080p");

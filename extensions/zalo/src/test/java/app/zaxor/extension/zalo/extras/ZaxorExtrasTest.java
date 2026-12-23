@@ -44,6 +44,14 @@ public class ZaxorExtrasTest {
         FakePromoCard(FakeInner c) { this.c = c; }
     }
 
+    @Test public void adaptiveCeilingsOnlyReduceRequestedRate() {
+        assertEquals(8_000_000, ZaxorExtras.limitOutgoingRate(8_000_000, 0, false, false));
+        assertEquals(2_000_000, ZaxorExtras.limitOutgoingRate(8_000_000, 0, true, false));
+        assertEquals(2_000_000, ZaxorExtras.limitOutgoingRate(8_000_000, 6, false, true));
+        assertEquals(1_000_000, ZaxorExtras.limitOutgoingRate(8_000_000, 1, true, true));
+        assertEquals(600_000, ZaxorExtras.limitOutgoingRate(600_000, 1, true, true));
+    }
+
     static final class FakeVideoConfig {
         public String a = "480p";
         public String b = "1300000";
@@ -53,9 +61,21 @@ public class ZaxorExtrasTest {
     }
 
     @Test
-    public void highVideoQualityUpgradesAllFiveFields() {
+    public void missingContextPreservesVideoDefaults() {
         FakeVideoConfig cfg = new FakeVideoConfig();
         ZaxorExtras.applyHighVideoQuality(cfg);
+        assertEquals("480p", cfg.a);
+        assertEquals("1300000", cfg.b);
+        assertEquals("1300000", cfg.c);
+        assertEquals("30", cfg.d);
+        assertEquals("baseline", cfg.e);
+        assertEquals(1_300_000, ZaxorExtras.videoBitrateCap(1_300_000));
+    }
+
+    @Test
+    public void highVideoQualityUpgradesAllFiveFields() {
+        FakeVideoConfig cfg = new FakeVideoConfig();
+        ZaxorExtras.configureVideoQuality(cfg, true, false);
         assertEquals("1080p", cfg.a);
         assertEquals("8000000", cfg.b);
         assertEquals("8000000", cfg.c);
