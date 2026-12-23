@@ -1,3 +1,9 @@
+## [1.163.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.5...v1.163.0-dev.6) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** export selected chat photos and control JPEG capture time retention ([4f50dd2](https://github.com/k4z3x0r/kazexor-patches/commit/4f50dd231e2554970faa0c2bfd45d98095a46310))
+
 ## [1.163.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.4...v1.163.0-dev.5) (2026-12-23)
 
 ### 🐛 Bug Fixes
