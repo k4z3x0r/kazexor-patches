@@ -55,12 +55,15 @@ final class ChatCalendar {
         return last != null && !last.outgoing && !last.sender.trim().isEmpty();
     }
 
+    private final long pausedAt = app.zaxor.extension.zalo.shared.ZaloEnv.lastActivityPausedAtMs();
+    private final CalendarJump jump;
     private final boolean unanswered;
     private final Activity activity;
     private final String account, chat;
     private final Map<Integer, Day> days;
 
-    ChatCalendar(Activity activity, String account, String chat, List<Record> rows) {
+    ChatCalendar(Activity activity, String account, String chat, List<Record> rows, CalendarJump jump) {
+        this.jump = jump;
         this.activity = activity;
         this.account = account;
         this.chat = chat;
@@ -68,7 +71,11 @@ final class ChatCalendar {
         unanswered = needsReply(rows);
     }
 
-    private boolean visible() { return ArchiveTools.visible(activity, account, chat, "calendar"); }
+    private boolean visible() {
+        return pausedAt == app.zaxor.extension.zalo.shared.ZaloEnv.lastActivityPausedAtMs()
+            && !app.zaxor.extension.zalo.passcode.BiometricLock.isLockOverlayShowing()
+            && ArchiveTools.visible(activity, account, chat, "calendar");
+    }
     private String t(String en, String vi) { return label(activity, en, vi); }
 
     private void display(AlertDialog.Builder builder) {
@@ -130,7 +137,18 @@ final class ChatCalendar {
                 text.setPadding(32, 16, 32, 16);
                 android.widget.ScrollView scroll = new android.widget.ScrollView(activity);
                 scroll.addView(text);
-                display(new AlertDialog.Builder(activity).setView(scroll).setPositiveButton(android.R.string.ok, null));
+                Record selected = day.rows.get(i);
+                AlertDialog.Builder detail = new AlertDialog.Builder(activity).setView(scroll)
+                    .setPositiveButton(android.R.string.ok, null);
+                if (jump != null && jump.available(activity, selected)) {
+                    detail.setTitle(t("Opening the chat may mark messages as read", "Mở chat có thể đánh dấu tin đã đọc"));
+                    detail.setNeutralButton(t("Open original message", "Mở tin gốc"), (dialog, which) -> {
+                        if (visible() && !jump.open(activity, selected)) {
+                            Wave901.note(activity, t("Message unavailable", "Không thể mở tin gốc"));
+                        }
+                    });
+                }
+                display(detail);
             }).setNeutralButton(t("Calendar", "Lịch"), (d, i) -> show()));
     }
 }

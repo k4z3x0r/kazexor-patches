@@ -154,12 +154,17 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     }
     public boolean handleClick(int item,Object menu,Context c,String id,Object model){
         if(item!=ITEM)return false;Activity a=ZaloEnv.topActivity(c);String ac=account();if(a==null||!accessible(a,ac,id))return true;
+        CalendarJump jump = enabled(a, "calendar") ? CalendarJump.capture(a, menu, ac, id) : null;
         ArrayList<String> actions=new ArrayList<>(),names=new ArrayList<>();
         for(String action:ACTIONS)if(enabled(c,action)){actions.add(action);names.add(title(a,action));}
         new AlertDialog.Builder(a).setTitle(label(a,"Chat tools","Công cụ chat")).setItems(names.toArray(new String[0]),(d,i)->{
             String action=actions.get(i);if(!accessible(a,ac,id)||!enabled(a,action))return;
             if (action.equals("chatphoto")) { ChatPhotoPolicy.choose(a, ac, id); return; }
-            Transparency.hit(action);if(action.equals("profile"))LocalPolicy.configure(a,ac,id);else if(action.equals("quiet")||action.equals("tint"))choose(a,ac,id,action);else ArchiveTools.open(a,ac,id,action);
+            Transparency.hit(action);
+            if (action.equals("profile")) LocalPolicy.configure(a, ac, id);
+            else if (action.equals("quiet") || action.equals("tint")) choose(a, ac, id, action);
+            else if (action.equals("calendar")) ArchiveTools.open(a, ac, id, action, jump);
+            else ArchiveTools.open(a, ac, id, action);
         }).show();return true;
     }
     static void choose(Activity a,String ac,String id,String action){

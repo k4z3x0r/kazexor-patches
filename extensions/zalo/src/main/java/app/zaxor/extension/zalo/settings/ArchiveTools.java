@@ -30,6 +30,9 @@ public final class ArchiveTools {
     static final java.util.concurrent.ExecutorService workers=java.util.concurrent.Executors.newFixedThreadPool(2);
     static boolean visible(Activity a,String ac,String id,String action){return !a.isFinishing()&&!a.isDestroyed()&&a==ZaloEnv.resumedActivity(a)&&accessible(a,ac,id)&&enabled(a,action);}
     static void open(Activity a,String ac,String id,String action){
+        open(a, ac, id, action, null);
+    }
+    static void open(Activity a, String ac, String id, String action, CalendarJump jump) {
         AlertDialog.Builder prompt=new AlertDialog.Builder(a).setTitle(title(a,action)).setNegativeButton(android.R.string.cancel,null);
         EditText input=new EditText(a);
         if(action.equals("ocr")){input.setHint(label(a,"Find text in up to 20 recent images","Tìm chữ trong tối đa 20 ảnh gần nhất"));prompt.setView(input);}
@@ -40,12 +43,11 @@ public final class ArchiveTools {
             if(!visible(a,ac,id,action))return;note(a,label(a,"Processing on this device…","Đang xử lý trên máy…"));
             workers.execute(()->{try{
                 if(!accessible(a,ac,id))return;
-                Method read=ChatExporter.class.getDeclaredMethod("loadRecordsFromZaloStore",Context.class,String.class,int.class,boolean.class);read.setAccessible(true);
-                @SuppressWarnings("unchecked") List<Record> rows=(List<Record>)read.invoke(null,a,id,500,true);
+                List<Record> rows = ChatExporter.loadForTools(a, id, true, jump == null ? null : jump::remember);
                 if(rows==null||rows.isEmpty())throw new IOException();
                 if(!accessible(a,ac,id)||!enabled(a,action))return;
                 if(action.equals("calendar")) {
-                    ChatCalendar calendar = new ChatCalendar(a, ac, id, rows);
+                    ChatCalendar calendar = new ChatCalendar(a, ac, id, rows, jump);
                     main.post(calendar::show);
                     return;
                 }
