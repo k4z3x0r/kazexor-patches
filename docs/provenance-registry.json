@@ -6640,7 +6640,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWave65Patches.kt",
-          "line": 48,
+          "line": 50,
           "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
           "anchor": "attachZaxorSettings(\"attachMediaAutoPurge\")",
           "originalLine": 52
@@ -6714,7 +6714,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWave65Patches.kt",
-          "line": 58,
+          "line": 60,
           "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
           "anchor": "attachZaxorSettings(\"attachHiddenChatShield\")",
           "originalLine": 62
@@ -7263,7 +7263,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWave65Patches.kt",
-          "line": 38,
+          "line": 40,
           "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
           "anchor": "attachZaxorSettings(\"attachVoiceNoteDsp\")",
           "originalLine": 42

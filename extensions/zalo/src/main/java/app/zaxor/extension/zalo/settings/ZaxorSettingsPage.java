@@ -1311,6 +1311,7 @@ public final class ZaxorSettingsPage {
             View callAutoCfg = ZaloUi.row(context, vietnamese ? "Chọn liên hệ cần xác nhận ghi âm" : "Choose contacts for recording prompts",
                 ZaloUi.zdsIcon(context, "phone", darkMode), true, darkMode, null);
             callAutoGroup.addView(callAutoCfg);
+            CallMuteSettings.add(callAutoGroup, context, darkMode);
             callAutoCfg.setOnClickListener(v -> {
                 android.app.Activity act = ZaloEnv.topActivity(context);
                 if (act != null) app.zaxor.extension.zalo.call.ZaloCallAutomation.openRulesDialog(act);

@@ -350,7 +350,7 @@ val zaloFileKeeperMediaPurgePatch = patch(
 @Suppress("unused")
 val zaloCallAutomationSuitePatch = patch(
     name = "Per-Contact Call Auto-Record & Auto-Mute",
-    description = "Filter one-to-one automatic recording by contact and confirm consent on each call. Automatic microphone muting is unavailable.",
+    description = "Confirm recording by contact. Optionally request mute after connection for listed foreground voice or video calls. Initial audio may be heard.",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

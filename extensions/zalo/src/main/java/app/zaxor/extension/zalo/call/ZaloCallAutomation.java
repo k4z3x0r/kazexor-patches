@@ -21,7 +21,7 @@ import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Per-contact call automation rules: selective auto-record whitelist &amp; auto-mute mic on call join.
+ * Per-contact recording prompts. Microphone rules are independent and live in CallMute.
  */
 public final class ZaloCallAutomation {
     private ZaloCallAutomation() { }
@@ -60,13 +60,6 @@ public final class ZaloCallAutomation {
         boolean whitelistOnly = ZaxorPrefs.bool(context, ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_ONLY, false);
         String csv = ZaxorPrefs.of(context).getString(ZaxorPrefs.CALL_AUTO_RECORD_WHITELIST_CSV, "");
         return shouldAutoRecordContact(csv, whitelistOnly, contactUid);
-    }
-
-    public static boolean shouldAutoMuteMicOnJoin(Context context) {
-        return context != null
-            && !ZaxorPrefs.isMasterPaused(context)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.CALL_AUTOMATION_ENABLED, false)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.CALL_AUTO_MUTE_MIC, false);
     }
 
     public static void openRulesDialog(Activity activity) {

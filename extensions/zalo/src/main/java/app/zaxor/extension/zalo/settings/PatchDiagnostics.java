@@ -52,8 +52,9 @@ final class PatchDiagnostics {
             boolean disabled = switch (patch) {
                 case VOICE_NOTE_DSP -> !app.zaxor.extension.zalo.voice.ZaloVoiceDspStudio.isEnabled(a);
                 case HIDDEN_CHAT_SHIELD -> !app.zaxor.extension.zalo.passcode.ZaloHiddenChatShield.isEnabled(a);
-                case CALL_AUTOMATION -> !ZaxorPrefs.bool(a, ZaxorPrefs.CALL_AUTOMATION_ENABLED, false)
-                    || !ZaxorPrefs.bool(a, ZaxorPrefs.CALL_RECORDING_AUTO, false);
+                case CALL_AUTOMATION -> !app.zaxor.extension.zalo.call.CallMute.configured(a)
+                    && (!ZaxorPrefs.bool(a, ZaxorPrefs.CALL_AUTOMATION_ENABLED, false)
+                        || !ZaxorPrefs.bool(a, ZaxorPrefs.CALL_RECORDING_AUTO, false));
                 case SCHEDULED_MESSAGES -> !app.zaxor.extension.zalo.chat.ZaloScheduledMessages.isEnabled(a);
                 case MEDIA_AUTO_PURGE -> !app.zaxor.extension.zalo.media.ZaloMediaAutoPurge.isEnabled(a);
                 default -> false;

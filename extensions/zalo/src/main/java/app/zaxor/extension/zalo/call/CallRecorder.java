@@ -105,7 +105,9 @@ public final class CallRecorder {
         if (state == 6 || state == 5) {
             SmartCallShield.onCallTerminatedOrAnswered();
         }
+        if (state == 5) CallMute.connected(MAIN);
         if (state == 6) {
+            CallMute.reset(false);
             stop();
             resetAuto();
             RecordingProgressUi.onCallEnded();
@@ -192,6 +194,7 @@ public final class CallRecorder {
      */
     private static void newCallStarting() {
         if (isRecording() || connectedStrict()) return;
+        CallMute.reset(true);
         resetAuto();
     }
 
@@ -261,7 +264,7 @@ public final class CallRecorder {
     }
 
     /** ums.v(): the call is (or was switched to) a video call; null when the model cannot be read. */
-    private static Boolean isVideoCall() {
+    static Boolean isVideoCall() {
         try {
             Object model = callModel();
             if (model == null) return null;
@@ -482,7 +485,7 @@ public final class CallRecorder {
 
     // ---- Zalo bridge (reflection) ----
 
-    private static Object peerHandle() {
+    static Object peerHandle() {
         try {
             Object holder = Class.forName(bakedPeerHolderClass()).getMethod(bakedPeerHolderGetter()).invoke(null);
             if (holder == null) return null;
@@ -494,7 +497,7 @@ public final class CallRecorder {
         }
     }
 
-    private static Object callModel() throws Exception {
+    static Object callModel() throws ReflectiveOperationException {
         Object callback = Class.forName(bakedCallCallbackClass()).getMethod("d").invoke(null);
         return callback == null ? null : callback.getClass().getMethod("c").invoke(callback);
     }
@@ -510,7 +513,7 @@ public final class CallRecorder {
     }
 
     /** Like {@link #isConnected()} but false when the model cannot be read (auto-record must not guess). */
-    private static boolean connectedStrict() {
+    static boolean connectedStrict() {
         try {
             Object model = callModel();
             return model != null && (Boolean) model.getClass().getMethod(CALL_MODEL_CONNECTED).invoke(model);

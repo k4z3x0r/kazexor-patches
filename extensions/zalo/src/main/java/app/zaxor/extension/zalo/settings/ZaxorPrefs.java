@@ -655,8 +655,6 @@ public final class ZaxorPrefs {
     public static final String CALL_AUTO_RECORD_WHITELIST_ONLY = "call_auto_record_whitelist_only";
     /** Wave 65: Comma-separated contact UIDs for call auto-record whitelist. */
     public static final String CALL_AUTO_RECORD_WHITELIST_CSV = "call_auto_record_whitelist_csv";
-    /** Wave 65: Auto-mute microphone on call join. */
-    public static final String CALL_AUTO_MUTE_MIC = "call_auto_mute_mic";
     /** Wave 65: Voice note mic gain & noise gate DSP toggle; opt-in default off. */
     public static final String VOICE_DSP_ENABLED = "voice_dsp_enabled";
     /** Wave 65: Voice note mic gain percentage (100-300). */
