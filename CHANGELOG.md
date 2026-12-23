@@ -1,3 +1,9 @@
+## [1.163.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.22...v1.163.0-dev.23) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** recheck guarded recipients and flag sensitive media filenames ([f2e2be2](https://github.com/k4z3x0r/kazexor-patches/commit/f2e2be288cac9f87a1c21157cd573de6057824c2))
+
 ## [1.163.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.21...v1.163.0-dev.22) (2026-12-23)
 
 ### 🐛 Bug Fixes
