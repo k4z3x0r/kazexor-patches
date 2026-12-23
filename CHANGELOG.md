@@ -1,3 +1,13 @@
+## [1.163.0-dev.40](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.39...v1.163.0-dev.40) (2026-12-23)
+
+### ✨ New Features
+
+* **locket:** integrate camera and media improvements for build 688 ([4509fe1](https://github.com/k4z3x0r/kazexor-patches/commit/4509fe12344008c80ec49b6ad3de6d804e4de371))
+
+### 🐛 Bug Fixes
+
+* **locket:** preserve Java 8 compatibility when writing reel frames ([cb15350](https://github.com/k4z3x0r/kazexor-patches/commit/cb15350744843fdc72cb88d3bd1ad9b73c91f12a))
+
 ## [1.163.0-dev.39](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.38...v1.163.0-dev.39) (2026-12-23)
 
 ### ✨ New Features
