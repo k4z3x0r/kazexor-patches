@@ -1,3 +1,9 @@
+## [1.163.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.23...v1.163.0-dev.24) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** review selected photo text locally and match seasonal Personal cards ([41cff92](https://github.com/k4z3x0r/kazexor-patches/commit/41cff92a9337c040c2b4d19566544d840a217655))
+
 ## [1.163.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.22...v1.163.0-dev.23) (2026-12-23)
 
 ### 🐛 Bug Fixes
