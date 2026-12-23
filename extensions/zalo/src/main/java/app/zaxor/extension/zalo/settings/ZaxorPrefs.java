@@ -772,6 +772,7 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+            app.zaxor.extension.zalo.ui.DualPaneFoldableLayout.refreshAll();
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.messages.ChatTags.invalidateCache();

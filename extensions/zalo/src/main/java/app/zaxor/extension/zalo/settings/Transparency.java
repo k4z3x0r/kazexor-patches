@@ -195,6 +195,7 @@ public final class Transparency {
         if (SessionResults.available()) action(box,c,dark,tr(lang,"Session results","Kết quả trong phiên"),SessionResults::show);
         action(box,c,dark,tr(lang,"Status and source","Trạng thái và nguồn mã"),Transparency::status);
         if (SessionHealth.installed()) action(box,c,dark,tr(lang,"Startup and app exits","Khởi động và lịch sử dừng ứng dụng"),SessionHealth::show);
+        if (SessionHealth.installed()) action(box,c,dark,tr(lang,"Background sample","Đo hoạt động nền"),BackgroundSample::show);
         action(box,c,dark,tr(lang,"Measure frame timing and memory","Đo thời gian khung hình và bộ nhớ"),RuntimeSample::measure);
         action(box,c,dark,tr(lang,"Preview offline report","Xem trước báo cáo ngoại tuyến"),Transparency::report);
         action(box,c,dark,"SHA-256 · APK 26.12.01",a->io.execute(()->{try{String hash=sha(new File(a.getApplicationInfo().sourceDir));main.post(()->{if(!a.isDestroyed()&&!a.isFinishing()&&a==ZaloEnv.resumedActivity(a))info(a,"SHA-256 · APK",hash);});}catch(Exception ex){note(a,label(a,"Read failed","Không đọc được APK"));}}));

@@ -34,6 +34,16 @@ public class SessionHealthTest {
         assertSame(owner, ZaloEnv.resumedActivity(owner));
         first.pause().stop().destroy();
     }
+    @Test public void backgroundIntervalRequiresTwoValidReadings() {
+        BackgroundSample.Point start = new BackgroundSample.Point(100, 25, 81);
+        assertFalse(BackgroundSample.usable(null, start));
+        assertFalse(BackgroundSample.usable(start, new BackgroundSample.Point(30099, 45, 80)));
+        assertFalse(BackgroundSample.usable(start, new BackgroundSample.Point(30100, 24, 80)));
+        BackgroundSample.Point unknown = new BackgroundSample.Point(30100, 25, Integer.MIN_VALUE);
+        assertEquals(-1, unknown.percent);
+        assertTrue(BackgroundSample.usable(start, unknown));
+        assertTrue(BackgroundSample.usable(start, new BackgroundSample.Point(90100, 150, 85)));
+    }
     @Test public void exitCountsDoNotClassifyUnknownReasonsAsCrashes() {
         SessionHealth.Counts counts = new SessionHealth.Counts();
         counts.add(ApplicationExitInfo.REASON_ANR);

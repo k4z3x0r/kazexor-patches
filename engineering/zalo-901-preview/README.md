@@ -1,5 +1,7 @@
 # Zalo 26.12.01 Lab in the regular Morphe bundle
 
+[Selection evidence](selection-evidence.md) lists implementation references, license categories, direct Android permission references and device status. Regenerate it from the repository root with `python engineering/zalo-901-preview/evidence.py`.
+
 The standard catalog includes all 14 research selections alongside the previous 65. Use one current bundle with a clean `com.zing.zalo` 26.12.01 input on API 32 or newer. Recommended selects 72 of 79. Leave cloning off for the primary package. Enable desired switches in Hidden Zalo Client Features Lab after patching.
 
 Eleven selections group existing hooks and shared Lab code. Profile image export and offline OCR add host integrations. The standalone Maps selection writes a user-supplied credential. The public slot count does not represent 79 independent runtime implementations.

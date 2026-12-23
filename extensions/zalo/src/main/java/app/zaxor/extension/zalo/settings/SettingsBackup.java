@@ -966,6 +966,7 @@ public final class SettingsBackup extends Fragment {
                             app.zaxor.extension.zalo.ui.RecentsPrivacy.refreshAll();
                             app.zaxor.extension.zalo.ui.HighRefreshRate.refreshAll();
                             app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+                            app.zaxor.extension.zalo.ui.DualPaneFoldableLayout.refreshAll();
                             app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
                             app.zaxor.extension.zalo.appearance.ChatWallpaper.refreshAll();
                             app.zaxor.extension.zalo.messages.ChatTags.invalidateCache();
