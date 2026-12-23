@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T17:51:28",
-  "description": "## [1.163.0-dev.38](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.37...v1.163.0-dev.38) (2026-12-23)\n\n### ✨ New Features\n\n* **zalo:** separate inbox birthday decorations and chat camera controls ([d2f2cc8](https://github.com/k4z3x0r/kazexor-patches/commit/d2f2cc88685d064ec4383d3774fabdd61e3fb4ec))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.38/patches-1.163.0-dev.38.mpp",
+  "created_at": "2026-12-23T22:31:13",
+  "description": "## [1.163.0-dev.39](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.38...v1.163.0-dev.39) (2026-12-23)\n\n### ✨ New Features\n\n* **capcut:** add creator accessibility and isolated workspace for 20.8.0 ([e7e82b7](https://github.com/k4z3x0r/kazexor-patches/commit/e7e82b7d27eeaf542168680a3c2f7417d387d777))\n\n### 🐛 Bug Fixes\n\n* **capcut:** align catalog, provenance and audit with both 20.8.0 patches ([7dfd57b](https://github.com/k4z3x0r/kazexor-patches/commit/7dfd57b4b216a7fe12105e7cf70fd245f56030db))\n* **capcut:** register Google Play version source for compatibility reports ([7ef61c4](https://github.com/k4z3x0r/kazexor-patches/commit/7ef61c4de5ef028fd86da146ecdf030988412b9b))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.39/patches-1.163.0-dev.39.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.38"
+  "version": "1.163.0-dev.39"
 }
