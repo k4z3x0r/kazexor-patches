@@ -398,7 +398,7 @@ public final class MessageBookmarks {
                 if (itemId != MENU_ITEM_ID) return false;
                 Context safeCtx = context != null ? context : ZaloEnv.topActivity(null);
                 if (safeCtx == null) safeCtx = ZaloEnv.appContext(Patch.MESSAGE_BOOKMARKS);
-                if (safeCtx != null) {
+                if (safeCtx != null && isEnabled(safeCtx)) {
                     String text = MessageMenuRegistry.extractText(message);
                     if (text != null && !text.trim().isEmpty()) {
                         String key = MessageMenuRegistry.extractMessageKey(message);
