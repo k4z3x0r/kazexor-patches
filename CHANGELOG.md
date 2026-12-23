@@ -1,3 +1,9 @@
+## [1.163.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.26...v1.163.0-dev.27) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** trim and preview guarded voice notes before explicit send ([2142c53](https://github.com/k4z3x0r/kazexor-patches/commit/2142c535e071186033fa0e414e59ed58f3b39f23))
+
 ## [1.163.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.25...v1.163.0-dev.26) (2026-12-23)
 
 ### 🐛 Bug Fixes
