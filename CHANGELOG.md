@@ -1,3 +1,9 @@
+## [1.163.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.28...v1.163.0-dev.29) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **zalo:** open the expanded emoji sheet before native menu dismissal ([#399](https://github.com/k4z3x0r/kazexor-patches/issues/399)) ([acc956d](https://github.com/k4z3x0r/kazexor-patches/commit/acc956d5b24b4f717e0024dcc49f2e52a95754d9))
+
 ## [1.163.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.27...v1.163.0-dev.28) (2026-12-23)
 
 ### ✨ New Features
