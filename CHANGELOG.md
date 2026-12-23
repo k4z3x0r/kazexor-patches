@@ -1,3 +1,9 @@
+## [1.163.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.3...v1.163.0-dev.4) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** protect bookmark search and add notes, highlight groups and reply reminders ([665255a](https://github.com/k4z3x0r/kazexor-patches/commit/665255a75aaa86790f554736db275aaae10ba939))
+
 ## [1.163.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.2...v1.163.0-dev.3) (2026-12-23)
 
 ### ✨ New Features

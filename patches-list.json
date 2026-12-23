@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.3",
+  "version": "1.163.0-dev.4",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -7021,7 +7021,7 @@
     },
     {
       "name": "Stealth Hidden Chat Search & Biometric Shield",
-      "description": "Includes biometric app lock. Search filtering is unavailable on this build. Do not rely on it to hide results.",
+      "description": "Authenticate before opening bookmark search. Locked conversations are excluded. Native global search is not filtered.",
       "default": true,
       "category": "01 · Security & Privacy",
       "compatiblePackages": [
