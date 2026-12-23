@@ -1,3 +1,9 @@
+## [1.163.0-dev.38](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.37...v1.163.0-dev.38) (2026-12-23)
+
+### ✨ New Features
+
+* **zalo:** separate inbox birthday decorations and chat camera controls ([d2f2cc8](https://github.com/k4z3x0r/kazexor-patches/commit/d2f2cc88685d064ec4383d3774fabdd61e3fb4ec))
+
 ## [1.163.0-dev.37](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.36...v1.163.0-dev.37) (2026-12-23)
 
 ### ✨ New Features
