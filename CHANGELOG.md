@@ -1,3 +1,9 @@
+## [1.163.0-dev.51](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.50...v1.163.0-dev.51) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* require granted audio documents and bound portrait rows ([19c5262](https://github.com/k4z3x0r/kazexor-patches/commit/19c5262514774a71fc9693ee44bde4287469a9a9))
+
 ## [1.163.0-dev.50](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.49...v1.163.0-dev.50) (2026-12-24)
 
 ### 🐛 Bug Fixes
