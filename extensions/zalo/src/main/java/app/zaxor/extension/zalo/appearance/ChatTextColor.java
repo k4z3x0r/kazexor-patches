@@ -19,7 +19,6 @@ import java.util.Locale;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.ChatBubbleGlass;
-import app.zaxor.extension.zalo.navigation.LiquidGlassNav;
 import app.zaxor.extension.zalo.settings.Studio;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloReflectCache;
@@ -84,7 +83,6 @@ public final class ChatTextColor {
                     || ZaxorPrefs.CHAT_BUBBLE_COLOR_IN.equals(key)
                     || "lab901d_tint".equals(key) || "lab901e_contrast".equals(key)
                     || ZaxorPrefs.CHAT_BUBBLE_GLASS.equals(key)
-                    || ZaxorPrefs.LIQUID_GLASS_NAV.equals(key)
                     || ZaxorPrefs.MASTER_PAUSE.equals(key)) {
                 syncCacheFrom(prefs);
             }
@@ -430,9 +428,7 @@ public final class ChatTextColor {
         boolean paused = readBool(prefs, ZaxorPrefs.MASTER_PAUSE, false);
         cachedEnabled = !paused && readBool(prefs, ZaxorPrefs.CHAT_TEXT_COLOR_ENABLED, false);
         cachedLocalStyle = !paused && (readBool(prefs, "lab901d_tint", false) || readBool(prefs, "lab901e_contrast", false));
-        cachedBubbleGlassEnabled = !paused
-            && readBool(prefs, ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled())
-            && readBool(prefs, ZaxorPrefs.CHAT_BUBBLE_GLASS, ChatBubbleGlass.defaultEnabled());
+        cachedBubbleGlassEnabled = ChatBubbleGlass.isEnabledFromPrefs(prefs);
         cachedOutColor = readInt(prefs, ZaxorPrefs.CHAT_TEXT_COLOR_OUT);
         cachedInColor = readInt(prefs, ZaxorPrefs.CHAT_TEXT_COLOR_IN);
         cachedLinkColor = readInt(prefs, ZaxorPrefs.CHAT_TEXT_COLOR_LINK);

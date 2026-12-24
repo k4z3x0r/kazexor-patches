@@ -139,7 +139,14 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertFalse(LiquidGlassNav.isDockX0rShortcutEnabled(activity));
         assertFalse(ChatBubbleGlass.isEnabled(activity));
 
-        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, true)
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, true).commit());
+        ChatTextColor.syncFromPrefs(activity);
+        assertFalse("An imported preference must not activate an unhooked patch",
+            ChatTextColor.isBubbleGlassCachedEnabled());
+        assertFalse(ChatBubbleGlass.isEnabled(activity));
+
+        ChatScreenGlass.attachChat(new View(activity));
+        assertTrue(prefs.edit()
             .putBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, false)
             .putBoolean(ZaxorPrefs.MASTER_PAUSE, true).commit());
         assertFalse(LiquidGlassNav.isFullBleedEnabled(activity));
@@ -153,7 +160,7 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertTrue(LiquidGlassNav.isEnabled(activity));
         assertFalse(LiquidGlassNav.isFullBleedEnabled(activity));
         assertTrue(prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false).commit());
-        assertFalse(ChatBubbleGlass.isEnabled(activity));
+        assertTrue(ChatBubbleGlass.isEnabled(activity));
         assertFalse(ChatScreenGlass.isChatScreenGlassEnabled(activity));
     }
 
@@ -244,7 +251,7 @@ public class ChatScreenGlassElevationRobolectricTest {
     @Test
     public void deferredAttachChatRootAppliesBubbleGlassImmediatelyWithoutRotation() {
         ZaxorPrefs.of(activity).edit()
-            .putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false)
             .putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, true)
             .commit();
 
@@ -280,7 +287,7 @@ public class ChatScreenGlassElevationRobolectricTest {
     @Test
     public void togglingBubbleGlassLiveUpdatesOpenChatAndNeverStaysStuckFrosted() {
         ZaxorPrefs.of(activity).edit()
-            .putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false)
             .putBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, false)
             .putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, false)
             .commit();

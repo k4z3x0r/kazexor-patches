@@ -9,6 +9,7 @@ package app.zaxor.extension.zalo.navigation;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -56,6 +57,7 @@ public final class ChatBubbleGlass {
     private static final Map<Class<?>, Field[]> MODULE_CONTAINER_FIELDS = new ConcurrentHashMap<>();
     private static final ThreadLocal<FrostedBubblePainter> DIRECT_PAINTER = new ThreadLocal<>();
     private static volatile boolean lastKnownEnabled;
+    private static volatile boolean chatHookSeen;
 
     private ChatBubbleGlass() { }
 
@@ -64,10 +66,27 @@ public final class ChatBubbleGlass {
         return false;
     }
 
+    static void onChatHook() {
+        chatHookSeen = true;
+    }
+
+    /** Used by both bubble renderers. Imported prefs cannot enable an unhooked renderer. */
+    public static boolean isEnabledFromPrefs(SharedPreferences prefs) {
+        if (!chatHookSeen) return false;
+        return !readBoolean(prefs, ZaxorPrefs.MASTER_PAUSE, false)
+            && readBoolean(prefs, ZaxorPrefs.CHAT_BUBBLE_GLASS, defaultEnabled());
+    }
+
+    private static boolean readBoolean(SharedPreferences prefs, String key, boolean fallback) {
+        try {
+            return prefs.getBoolean(key, fallback);
+        } catch (ClassCastException wrongType) {
+            return fallback;
+        }
+    }
+
     public static boolean isEnabled(Context context) {
-        boolean on = !ZaxorPrefs.bool(context, ZaxorPrefs.MASTER_PAUSE, false)
-            && LiquidGlassNav.isEnabled(context)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.CHAT_BUBBLE_GLASS, defaultEnabled());
+        boolean on = context != null && isEnabledFromPrefs(ZaxorPrefs.of(context));
         lastKnownEnabled = on;
         return on;
     }

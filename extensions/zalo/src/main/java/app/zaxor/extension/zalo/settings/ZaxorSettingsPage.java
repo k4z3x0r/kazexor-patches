@@ -2426,14 +2426,14 @@ public final class ZaxorSettingsPage {
                 String bubbleGlassNote = vietnamese
                     ? "Biến khung bóng tin nhắn thành kính mờ viền sáng (hiển thị nổi bật trên cả hình nền chat và nền đen AMOLED, không làm mờ avatar; áp dụng tức thì)"
                     : "Translucent frosted-glass message bubbles with luminous bevel & rim across both wallpapers and pure AMOLED dark themes (never blurs avatars; instant apply)";
-                screenGlassChildren[4] = ZaloUi.toggleRow(glassGroup, context, bubbleGlassLabel, "chat",
+                View bubbleGlassRow = ZaloUi.toggleRow(glassGroup, context, bubbleGlassLabel, "chat",
                     ZaxorPrefs.rawBool(context, ZaxorPrefs.CHAT_BUBBLE_GLASS, ChatBubbleGlass.defaultEnabled()), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, checked).apply();
                         ChatScreenGlass.refreshAll(context);
                     });
-                ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[4]), bubbleGlassLabel, bubbleGlassNote, darkMode);
-                SettingsSearch.tagKeywords(screenGlassChildren[4], "bubble glass chat frosted nen glass bong bong kinh mo hinh nen");
+                ZaloUi.setRowNote(ZaloUi.rowTitle(bubbleGlassRow), bubbleGlassLabel, bubbleGlassNote, darkMode);
+                SettingsSearch.tagKeywords(bubbleGlassRow, "bubble glass chat frosted nen glass bong bong kinh mo hinh nen");
 
                 String glowLabel = vietnamese ? "Hào quang nhấp nháy tab có tin chưa đọc" : "Pulsing unread glow on glass dock";
                 String glowNote = vietnamese
@@ -2451,7 +2451,6 @@ public final class ZaxorSettingsPage {
                 screenGlassChildren[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
                 screenGlassChildren[1].setVisibility((glassOn && chatGlassOn) ? View.VISIBLE : View.GONE);
                 screenGlassChildren[2].setVisibility(glassOn ? View.VISIBLE : View.GONE);
-                screenGlassChildren[4].setVisibility(glassOn ? View.VISIBLE : View.GONE);
                 screenGlassChildren[5].setVisibility((glassOn && chatGlassOn) ? View.VISIBLE : View.GONE);
             }
         }
