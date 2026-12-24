@@ -47,7 +47,8 @@ class CatalogTests(unittest.TestCase):
         audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
                         "Readable Mention Jump Buttons"}
         followup_zalo = {"Readable Photo Selection Count", "Quiet Reaction Picker",
-                         "Compact Close-Friend Birthday Cards", "Zalo custom app name"}
+                         "Compact Close-Friend Birthday Cards", "Zalo custom app name",
+                         "True-Black OLED Static Theme"}
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())

@@ -38,13 +38,18 @@ class ZaloUiResourceExecutionTest {
         verify(File(checkNotNull(path)), preview = true, rename = false)
     }
 
-    @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() {
+    @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() = verifyPreviewOled(includeBehavior = false)
+
+    @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
+
+    private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
         val apk = File(checkNotNull(path))
         verifyDigest(apk, preview = true)
-        val readback = patch(name = "Zalo OLED resource-only test readback") {
-            dependsOn(amoledThemeResourcePatch)
+        val selection = if (includeBehavior) amoledThemePatch else amoledThemeResourcePatch
+        val readback = patch(name = "Zalo OLED test readback") {
+            dependsOn(selection)
             execute {
                 document("res/values/colors.xml").use { doc ->
                     assertEquals("#ff000000", doc.documentElement.named("color", "Dark_PrimaryBackgroundColor").textContent)
@@ -62,11 +67,12 @@ class ZaloUiResourceExecutionTest {
         val scratch = Files.createTempDirectory("zalo-oled-resource-test-").toFile()
         try {
             Patcher(PatcherConfig(apk, scratch)).use { patcher ->
-                patcher += setOf(amoledThemeResourcePatch, readback)
+                patcher += setOf(selection, readback)
                 val results = runBlocking { patcher().toList() }
-                assertEquals(setOf(amoledThemeResourcePatch, readback), results.map { it.patch }.toSet())
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
                 results.forEach { result ->
-                    result.exception?.let { throw AssertionError("OLED resource-only application failed", it) }
+                    result.exception?.let { throw AssertionError("OLED application failed", it) }
                 }
             }
         } finally {

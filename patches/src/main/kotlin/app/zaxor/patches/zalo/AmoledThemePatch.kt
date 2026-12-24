@@ -205,12 +205,16 @@ val amoledThemePatch = patch(
     description = "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("04 · Appearance")
-    dependsOn(nativeSignaturePatch, amoledThemeResourcePatch)
+    dependsOn(amoledThemeResourcePatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
+        check(ZinstantBackgroundUpdateFingerprint.matchAll(1..1).size == 1)
+        check(ZinstantBackgroundZarcelFingerprint.matchAll(1..1).size == 1)
+        check(ZmInCallOnCreateFingerprint.matchAll(1..1).size == 1)
+        check(GroupCallOnCreateFingerprint.matchAll(1..1).size == 1)
         registerApplied(PatchId.AMOLED_DARK_THEME)
         // updateData(II...): p1 = color, p2 = pressed color. The method has no
         // spare locals, so remap the parameters in place before they are stored.
