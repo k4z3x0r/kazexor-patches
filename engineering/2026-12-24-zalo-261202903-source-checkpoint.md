@@ -335,3 +335,20 @@ predicate only and was not run. The bundled original-photo selection also
 forces separate subscription/configuration predicates; that override
 is not part of this port. Neither that selection nor Metered Network
 Photo Rules was enabled on 261202903.
+
+## Video Call Beauty — Camera1 mirror preparation
+
+The existing mirror path treated unknown facing as front and retained
+facing after camera teardown. The source now defaults to stock matrices.
+It installs facing tracking only when Camera1 start and stop sites and
+the camera-info field can be resolved together. It records the owner
+after the preview-start invocation; stopping an old session cannot
+clear its replacement's state. If no binding is installed the studio
+does not show a mirror switch. This does not establish Camera2 or
+concurrent-capture routing.
+
+The unit case for unknown facing, current teardown and stale teardown
+was authored but not run. Test front/rear switching, restarting calls,
+missing bindings, and both hardware and software encoder paths on the
+actual APK. This change does not alter native rollout flags or mark the
+Beauty/Rotation/Volume/HUD suite compatible with 261202903.

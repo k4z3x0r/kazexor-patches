@@ -30,6 +30,8 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
 import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -259,7 +261,9 @@ public final class VideoCallBeautyFilter {
     private static volatile UniformUploader uniformUploader = GLES_UNIFORM_UPLOADER;
     private static volatile Config cachedConfig;
     private static volatile long cachedAtMs;
-    private static volatile boolean frontCameraActive = true;
+    private static final Object CAMERA_LOCK = new Object();
+    private static final Object TEST_CAMERA_SESSION = new Object();
+    private static volatile WeakReference<Object> frontCameraSession = new WeakReference<>(null);
 
     static void setShaderCompilerForTest(ShaderCompiler compiler) {
         shaderCompiler = compiler != null ? compiler : GLES_SHADER_COMPILER;
@@ -281,22 +285,46 @@ public final class VideoCallBeautyFilter {
         PENDING_USE_SHADER.remove();
         shaderCompiler = GLES_SHADER_COMPILER;
         uniformUploader = GLES_UNIFORM_UPLOADER;
-        frontCameraActive = true;
+        frontCameraSession = new WeakReference<>(null);
         invalidateCache();
     }
 
     static void setFrontCameraActiveForTest(boolean front) {
-        frontCameraActive = front;
+        recordCameraFacing(TEST_CAMERA_SESSION, front);
     }
 
     /**
-     * Hooked at entry of {@code org.webrtc.Camera1Session.startCapturing()} so outgoing mirror
-     * applies strictly to the front selfie camera and leaves the rear camera unmirrored.
+     * Called after a bound Camera1 preview starts. Unknown facing must not enable mirroring.
      */
     @SuppressWarnings("deprecation")
-    public static void onCameraStarted(android.hardware.Camera.CameraInfo info) {
-        if (info != null) {
-            frontCameraActive = info.facing == android.hardware.Camera.CameraInfo.CAMERA_FACING_FRONT;
+    public static void onCameraStarted(Object session) {
+        boolean front = false;
+        if (session != null) {
+            try {
+                Field field = app.zaxor.extension.zalo.shared.ZaloReflectCache.findField(
+                    session.getClass(), bakedCameraInfoField());
+                Object info = field == null ? null : field.get(session);
+                front = info instanceof android.hardware.Camera.CameraInfo &&
+                    ((android.hardware.Camera.CameraInfo) info).facing ==
+                        android.hardware.Camera.CameraInfo.CAMERA_FACING_FRONT;
+            } catch (IllegalAccessException | RuntimeException | LinkageError ignored) { }
+        }
+        recordCameraFacing(session, front);
+    }
+
+    private static String bakedCameraInfoField() { return ""; }
+
+    static void recordCameraFacing(Object session, boolean front) {
+        synchronized (CAMERA_LOCK) {
+            frontCameraSession = new WeakReference<>(front ? session : null);
+        }
+    }
+
+    public static void onCameraStopped(Object session) {
+        synchronized (CAMERA_LOCK) {
+            if (session != null && frontCameraSession.get() == session) {
+                frontCameraSession = new WeakReference<>(null);
+            }
         }
     }
 
@@ -312,12 +340,13 @@ public final class VideoCallBeautyFilter {
         if (matrix == null || matrix.length != 16) {
             return matrix;
         }
-        if (!frontCameraActive) {
+        Object session = frontCameraSession.get();
+        if (session == null) {
             return matrix;
         }
         try {
             Config cfg = readCachedConfig();
-            if (!cfg.mirrorOutgoing) {
+            if (!cfg.mirrorOutgoing || frontCameraSession.get() != session) {
                 return matrix;
             }
             return multiplyHorizontalFlip(matrix);
@@ -920,16 +949,17 @@ public final class VideoCallBeautyFilter {
                 persistLive.run();
             });
 
-        // Outgoing Mirror Selfie switch
-        addDialogSwitch(body, activity,
-            vi ? "L\u1eadt g\u01b0\u01a1ng camera g\u1eedi \u0111i (Selfie qua g\u01b0\u01a1ng)" : "Mirror outgoing selfie video",
-            vi ? "\u0110\u1ea3o ngang h\u00ecnh g\u1eedi sang m\u00e1y \u0111\u1ed1i ph\u01b0\u01a1ng cho kh\u1edbp h\u01b0\u1edbng g\u01b0\u01a1ng b\u1ea1n th\u1ea5y (ho\u1ea1t \u0111\u1ed9ng k\u1ec3 c\u1ea3 khi t\u1eaft l\u00e0m \u0111\u1eb9p)"
-               : "Flips outgoing front-camera video horizontally so the remote caller sees the same mirrored selfie view you see",
-            draftMirrorOutgoing[0], dark, subColor, checked -> {
-                if (binding[0]) return;
-                draftMirrorOutgoing[0] = checked;
-                persistLive.run();
-            });
+        if (!bakedCameraInfoField().isEmpty()) {
+            addDialogSwitch(body, activity,
+                vi ? "Lật gương camera gửi đi" : "Mirror outgoing selfie video",
+                vi ? "Chỉ lật ngang hình gửi đi khi nhận diện được camera trước."
+                   : "Flips outgoing video only when the front camera is identified.",
+                draftMirrorOutgoing[0], dark, subColor, checked -> {
+                    if (binding[0]) return;
+                    draftMirrorOutgoing[0] = checked;
+                    persistLive.run();
+                });
+        }
 
         // Preset strip
         TextView presetHeader = ZaloUi.text(activity,
