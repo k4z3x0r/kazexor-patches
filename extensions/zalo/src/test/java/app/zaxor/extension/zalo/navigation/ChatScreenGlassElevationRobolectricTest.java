@@ -149,6 +149,9 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertTrue(prefs.edit().putBoolean(ZaxorPrefs.MASTER_PAUSE, false).commit());
         assertTrue(ChatBubbleGlass.isEnabled(activity));
         assertFalse(InboxFilter.isGlassBarEnabled(activity));
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false).commit());
+        assertTrue(LiquidGlassNav.isEnabled(activity));
+        assertFalse(LiquidGlassNav.isFullBleedEnabled(activity));
         assertTrue(prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false).commit());
         assertFalse(ChatBubbleGlass.isEnabled(activity));
         assertFalse(ChatScreenGlass.isChatScreenGlassEnabled(activity));
