@@ -1,3 +1,14 @@
+## [1.163.0-dev.68](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.67...v1.163.0-dev.68) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** restore search header backgrounds after glass ([5fddfea](https://github.com/k4z3x0r/kazexor-patches/commit/5fddfea1a81640878fed5ac7e92c983b89fcde4d))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.68/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.68/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.68/NOTICE)
+
 ## [1.163.0-dev.67](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.66...v1.163.0-dev.67) (2026-12-24)
 
 ### 🐛 Bug Fixes
