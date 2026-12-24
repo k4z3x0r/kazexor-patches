@@ -185,6 +185,13 @@ public final class LocketStudioActivity extends Activity {
         Sample sample = new Sample(this);
         form.addView(sample, new LinearLayout.LayoutParams(-1, getResources().getDisplayMetrics().heightPixels / 4));
         form.addView(input);
+        if (isActive(CAPTION_PHRASES)) {
+            Button translate = new Button(this);
+            translate.setAllCaps(false);
+            translate.setText(CAPTION_PHRASES.getTitle());
+            translate.setOnClickListener(v -> LocketCaptionPhrases.show(this, input.getText().toString(), input::setText));
+            form.addView(translate);
+        }
         form.addView(glass);
         input.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}

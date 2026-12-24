@@ -134,6 +134,7 @@ public final class LocketSettings {
             case CAMERA_JPEG_LIMIT:
             case HQ_MEDIA:
             case AD_SHIELD:
+            case CAPTION_PHRASES:
             case CAPTION_PACKS:
             case TIMESTAMPS_COPY:
             case TELEMETRY_SHIELD:

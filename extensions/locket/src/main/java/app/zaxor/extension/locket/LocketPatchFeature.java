@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 55 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 56 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -304,6 +304,15 @@ public enum LocketPatchFeature {
             "Mẫu chú thích",
             "Choose a preset caption to copy to the clipboard.",
             "Chọn một mẫu chú thích để sao chép vào bộ nhớ tạm.",
+            false
+    ),
+    CAPTION_PHRASES(
+            "lk_kx_caption_phrases",
+            Section.FEED_GOLD,
+            "Offline Caption Phrases",
+            "Dịch cụm từ chú thích ngoại tuyến",
+            "Translate common captions between English and Vietnamese.",
+            "Dịch chú thích thông dụng giữa tiếng Anh và tiếng Việt.",
             false
     ),
     TIMESTAMPS_COPY(

@@ -489,6 +489,11 @@ public final class LocketSettingsDialog {
                     LocketSettings.getQuickReactions().replace(",", " "), vi ? "Biểu cảm" : "Reactions",
                     "›", v -> LocketStudioSheets.editReactions(activity, rebuildAll)));
         }
+        if (LocketSettings.isActive(LocketPatchFeature.CAPTION_PHRASES)) {
+            LocketPatchFeature phrases = LocketPatchFeature.CAPTION_PHRASES;
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.CHAT, p.accent,
+                    phrases.getTitle(), phrases.getDescription(), "›", v -> LocketCaptionPhrases.show(activity, null, null)));
+        }
         boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
         boolean stamps = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
         if (captions || stamps) {

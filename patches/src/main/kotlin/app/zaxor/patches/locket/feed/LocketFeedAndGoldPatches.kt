@@ -156,3 +156,17 @@ val locketMonthlyZipPatch = bytecodePatch(
         markLocketFeatureApplied(LocketFeatureId.MONTHLY_ZIP)
     }
 }
+
+@Suppress("unused")
+val locketCaptionPhrasesPatch = bytecodePatch(
+    name = "Locket Offline Caption Phrases",
+    description = "Translate common captions between English and Vietnamese.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_GOLD)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.CAPTION_PHRASES)
+    }
+}

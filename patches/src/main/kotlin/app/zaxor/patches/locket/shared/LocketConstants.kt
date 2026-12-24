@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 55 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 56 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -75,6 +75,7 @@ internal object LocketFeatureId {
     const val GOLD_SUITE = "lk_kx_gold_suite"
     const val AD_SHIELD = "lk_kx_ad_shield"
     const val CAPTIONS_OVERLAYS = "lk_kx_captions_overlays"
+    const val CAPTION_PHRASES = "lk_kx_caption_phrases"
     const val CAPTION_PACKS = "lk_kx_caption_packs"
     const val TIMESTAMPS_COPY = "lk_kx_timestamps_copy"
     const val QUICK_REACTIONS = "lk_kx_quick_reactions"
