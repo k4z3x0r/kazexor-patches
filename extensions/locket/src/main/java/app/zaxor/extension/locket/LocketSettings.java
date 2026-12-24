@@ -131,6 +131,7 @@ public final class LocketSettings {
             case SILENT_SHUTTER:
             case GRID_HORIZON:
             case SELFIE_FLASH:
+            case POCKET_SHUTTER:
             case CAMERA_JPEG_LIMIT:
             case HQ_MEDIA:
             case AD_SHIELD:
@@ -178,6 +179,7 @@ public final class LocketSettings {
 
     public static void setMasterPaused(boolean paused) {
         setBool(KEY_MASTER_PAUSE, paused);
+        if (appContext != null) LocketPocketShutter.syncForeground();
     }
 
     /** Floating X0R pill strictly defaults to OFF (false) on fresh installs per KazeXor constitution. */
@@ -197,6 +199,9 @@ public final class LocketSettings {
     public static void setEnabled(LocketPatchFeature feature, boolean enabled) {
         if (feature == null) return;
         setBool("feat_" + feature.id, enabled);
+        if (appContext != null && feature == LocketPatchFeature.POCKET_SHUTTER) {
+            LocketPocketShutter.syncForeground();
+        }
     }
 
     public static boolean isActive(LocketPatchFeature feature) {

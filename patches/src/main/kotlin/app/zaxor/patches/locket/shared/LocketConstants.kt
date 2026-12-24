@@ -57,6 +57,7 @@ internal object LocketFeatureId {
     const val VOLUME_TIMER = "lk_kx_volume_timer"
     const val LANDSCAPE_POCKET = "lk_kx_landscape_pocket"
     const val HQ_MEDIA = "lk_kx_hq_media"
+    const val POCKET_SHUTTER = "lk_kx_pocket_shutter"
     const val CAMERA_JPEG_LIMIT = "lk_kx_camera_jpeg_limit"
     const val GALLERY_IMPORT = "lk_kx_gallery_import"
 

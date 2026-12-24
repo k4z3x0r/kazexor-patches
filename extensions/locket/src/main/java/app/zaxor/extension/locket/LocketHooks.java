@@ -43,6 +43,12 @@ public final class LocketHooks {
         return LocketSettings.isActiveById(featureId);
     }
 
+    public static boolean shouldBlockPocketShutter(Object source) {
+        if (!LocketPocketShutter.shouldBlock(source)) return false;
+        AuroraHookHealth.recordHookHit("locket_pocket_shutter");
+        return true;
+    }
+
     public static boolean shouldBlockAds() {
         boolean active = LocketSettings.isActive(LocketPatchFeature.AD_SHIELD);
         if (active) AuroraHookHealth.recordHookHit("locket_ad_shield");

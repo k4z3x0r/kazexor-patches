@@ -225,3 +225,27 @@ val locketCameraJpegLimitPatch = bytecodePatch(
         markLocketFeatureApplied(LocketFeatureId.CAMERA_JPEG_LIMIT)
     }
 }
+
+@Suppress("unused")
+val locketPocketShutterPatch = bytecodePatch(
+    name = "Locket Pocket Shutter Protection",
+    description = "Block camera taps when the proximity sensor detects a cover.",
+    default = true,
+) {
+    compatibleWith(Compatibility(
+        name = "Locket Widget",
+        packageName = PACKAGE_LOCKET,
+        appIconColor = 0xFFB800,
+        targets = listOf(AppTarget(
+            version = "2.6.2",
+            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 688),
+            minSdk = 32,
+        )),
+    ))
+    category(CATEGORY_CAMERA)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        installLocketPocketShutter()
+        markLocketFeatureApplied(LocketFeatureId.POCKET_SHUTTER)
+    }
+}

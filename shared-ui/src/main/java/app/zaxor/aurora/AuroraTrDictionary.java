@@ -30,6 +30,8 @@ public final class AuroraTrDictionary {
         m.put("Zoom to", "Şu orana yakınlaştır");
         m.put("Offline Caption Phrases", "Çevrimdışı altyazı ifadeleri");
         m.put("Translate common captions between English and Vietnamese.", "Yaygın altyazıları İngilizce ve Vietnamca arasında çevirin.");
+        m.put("Pocket Shutter Protection", "Cep deklanşör koruması");
+        m.put("Block camera taps when the proximity sensor detects a cover.", "Yakınlık sensörü kapalıyken ekrandaki deklanşöre dokunmayı engelle.");
         m.put("Camera JPEG Size Limit", "Kamera JPEG boyut sınırı");
         m.put("Limit camera JPEGs to 1600 pixels on the longest side.", "Kamera JPEG görüntülerinin en uzun kenarını 1600 pikselle sınırlayın.");
         m.put("Profile Contact Mask", "Profil iletişim bilgilerini gizleme");

@@ -167,6 +167,15 @@ public enum LocketPatchFeature {
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
             false
     ),
+    POCKET_SHUTTER(
+            "lk_kx_pocket_shutter",
+            Section.CAMERA_CAPTURE,
+            "Pocket Shutter Protection",
+            "Chống chạm nhầm nút chụp",
+            "Block camera taps when the proximity sensor detects a cover.",
+            "Chặn thao tác chạm nút chụp khi cảm biến tiệm cận phát hiện vật che.",
+            false
+    ),
     CAMERA_JPEG_LIMIT(
             "lk_kx_camera_jpeg_limit",
             Section.CAMERA_CAPTURE,
