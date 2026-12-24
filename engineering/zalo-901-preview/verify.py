@@ -20,6 +20,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Visible Profile Image Export",
     "PrismGlass AGSL Nav Dock, Chat & Context Menu",
     "Sculpted Glass Chat Controls",
+    "Punycode Anti-Phishing & Link Redirect Sandbox",
     "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",

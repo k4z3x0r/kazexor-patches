@@ -6506,7 +6506,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/PhishingLinkGuard.java",
-          "line": 345,
+          "line": 342,
           "commit": "083bd914c8c07ac853c28fd79b3543f56173d2a1",
           "anchor": "public static boolean hasHomoglyphScriptRisk(String host) {",
           "originalLine": 341

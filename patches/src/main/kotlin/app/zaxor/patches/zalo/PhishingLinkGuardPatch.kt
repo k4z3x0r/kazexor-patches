@@ -90,7 +90,7 @@ private fun MutableMethod.injectEntryLinkGuard(invokeSmali: String, labelName: S
 }
 
 internal val phishingLinkGuardPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
     dependsOn(browserQueriesPatch)
     extendWith(ZALO_EXTENSION_FILE)

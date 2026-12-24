@@ -28,7 +28,7 @@ val zaloPhishingLinkSandboxPatch = patch(
     description = "Detects Punycode/IDN/VNeID/VN-Bank lookalike scam links with SSRF-safe HEAD preview, interactive redirect chain sandbox, and URL tracker stripping.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("01 · Security & Privacy")
     dependsOn(
         // URL analysis and warning UI do not alter signing checks.
