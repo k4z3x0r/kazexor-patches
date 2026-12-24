@@ -1,3 +1,9 @@
+## [1.163.0-dev.42](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.41...v1.163.0-dev.42) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** restore monthly media ZIP export ([1ccd222](https://github.com/k4z3x0r/kazexor-patches/commit/1ccd2226aaa21f5b6cf8a69cc64454c83c1cc1d8))
+
 ## [1.163.0-dev.41](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.40...v1.163.0-dev.41) (2026-12-24)
 
 ### ✨ New Features
