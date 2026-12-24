@@ -10,6 +10,8 @@ The [Locket port record](../engineering/locket-688-legacy-ports.md) documents th
 
 Legacy monthly ZIP export was reimplemented using user-selected Android folders. The port adds month matching, count preview and bounded output. The original fixed-folder writer is recorded in the [port record](../engineering/locket-688-legacy-ports.md).
 
+The Profile Contact Mask uses independently resolved copy-only display hooks for the two profile contact rows in archived build 688. See the [port record](../engineering/locket-688-legacy-ports.md) for scope and verification limits.
+
 ## Zalo source and modification notes
 
 | File | Upstream contribution | Changes in KazeXor |

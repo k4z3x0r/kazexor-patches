@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 218,
+    "totalPatches": 219,
     "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 52,
+      "patchCount": 53,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -4478,7 +4478,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 101,
+        "line": 105,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket JPEG Metadata Cleanup\",",
         "originalLine": 96,
@@ -4526,7 +4526,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 23,
+        "line": 27,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Limit Analytics\",",
         "originalLine": 23,
@@ -4618,7 +4618,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 68,
+        "line": 72,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Local PIN Prompt\",",
         "originalLine": 67,
@@ -4822,7 +4822,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 115,
+        "line": 119,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Notification Quiet Hours\",",
         "originalLine": 125,
@@ -4957,6 +4957,35 @@
     },
     {
       "packageName": "com.locket.Locket",
+      "name": "Locket Profile Contact Mask",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
+        "line": 133,
+        "commit": "6550b0aeaaf95d2aeddd985fda1005c6ea4dd974",
+        "anchor": "name = \"Locket Profile Contact Mask\",",
+        "originalLine": 133
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketContactMaskPatch.kt",
+          "line": 41,
+          "commit": "6550b0aeaaf95d2aeddd985fda1005c6ea4dd974",
+          "anchor": "internal fun BytecodePatchContext.installLocketContactMask() {",
+          "originalLine": 41
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketContactMask.java",
+          "line": 11,
+          "commit": "6550b0aeaaf95d2aeddd985fda1005c6ea4dd974",
+          "anchor": "public static String display(String value) {",
+          "originalLine": 11
+        }
+      ],
+      "scope": "Restores the legacy contact privacy request using new DEX analysis on build 688. Patches only two Compose display call sites via a bridge with private argument copies. The editor and account data retain the original values."
+    },
+    {
+      "packageName": "com.locket.Locket",
       "name": "Locket Quick Tile & Shortcut Launcher",
       "classification": "ORIGINAL",
       "declaration": {
@@ -5033,7 +5062,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 87,
+        "line": 91,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Screen and Notification Privacy\",",
         "originalLine": 81,
@@ -5102,7 +5131,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 54,
+        "line": 58,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Stealth Moment & Chat Ghost\",",
         "originalLine": 53

@@ -91,7 +91,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 90,Recents Thumbnail & Lockscreen Push Shield,Giữ phần hiện có,Locket Screen and Notification Privacy,Bảo vệ cửa sổ và thông báo công khai.,NOT_RUN
 91,Retro Film Date Stamp & EXIF Signature,Giữ phần hiện có,Locket Local Date Stamp,"Đóng ngày trên ảnh, không sửa EXIF.",NOT_RUN
 92,Selfie Screen Flash & Viewfinder Brightness,Giữ phần hiện có,Locket Screen Fill Light,"Ánh sáng ấm quanh viền, chưa chỉnh độ sáng tự động.",NOT_RUN
-93,Settings Contact & PII Masker,Không nhập,,Chưa có điểm che đúng trường mà không ảnh hưởng nhập liệu.,NOT_RUN
+93,Settings Contact & PII Masker,Mở rộng lần này,Locket Profile Contact Mask,"Che số điện thoại và email hiển thị trong hồ sơ 688. Không sửa giá trị tài khoản, màn chỉnh sửa hoặc dữ liệu chẩn đoán.",NOT_RUN
 94,Silent Shutter & Mechanical Shutter Sounds,Giữ phần hiện có,Locket Mute Camera Sounds,Tắt âm camera theo hook hiện có.,NOT_RUN
 95,Smart Gallery Video Trimmer & Compressor,Mở rộng lần này,Locket Silent Video Copy,Cắt MP4 theo khung khóa kế tiếp và giữ AAC. Chưa có nén lại hoặc kiểm thiết bị.,NOT_RUN
 96,Smart Locket Storage Quota & Auto-Cleaner,Giữ phần hiện có,Locket Manual Cache Cleanup,Dọn bộ nhớ đệm thủ công.,NOT_RUN
