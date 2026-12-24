@@ -444,6 +444,35 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun findsEveryPhishingEntryPointOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val fixture = patch(name = "Zalo read-only phishing entry-point fixture") {
+            execute {
+                val (jump, board, feed) = resolvePhishingLinkEntryPoints()
+                // Register pairs corresponding to host+URL, Context+URL, and URL+Context.
+                assertEquals(listOf(6, 3, 2), listOf(jump, board, feed).map { it.parameterTypes.size })
+                assertEquals(listOf(12, 10, 14), listOf(jump, board, feed).map {
+                    checkNotNull(it.implementation).registerCount
+                })
+                assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_STATIC, Opcode.IF_EQZ),
+                    listOf(jump, board, feed).map { checkNotNull(it.implementation).instructions.first().opcode })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-phishing-entry-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(fixture)
+                val result = runBlocking { patcher().toList() }.single { it.patch == fixture }
+                result.exception?.let { throw AssertionError("Phishing entry-point fixture failed", it) }
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun appliesBothNightDisplayHooksToPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

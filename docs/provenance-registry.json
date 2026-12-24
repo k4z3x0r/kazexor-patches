@@ -6513,7 +6513,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/PhishingLinkGuardPatch.kt",
-          "line": 98,
+          "line": 110,
           "commit": "083bd914c8c07ac853c28fd79b3543f56173d2a1",
           "anchor": "flagMethod.replaceInstruction(0, \"const/4 v0, 0x1\")",
           "originalLine": 112

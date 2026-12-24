@@ -31,7 +31,7 @@ val zaloPhishingLinkSandboxPatch = patch(
     compatibleWith(ZALO_COMPATIBILITY)
     category("01 · Security & Privacy")
     dependsOn(
-        nativeSignaturePatch,
+        // URL analysis and warning UI do not alter signing checks.
         phishingLinkGuardPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
