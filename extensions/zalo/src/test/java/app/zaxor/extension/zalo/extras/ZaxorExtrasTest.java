@@ -52,7 +52,7 @@ public class ZaxorExtrasTest {
         assertEquals(600_000, ZaxorExtras.limitOutgoingRate(600_000, 1, true, true));
     }
 
-    static final class FakeVideoConfig {
+    public static final class FakeVideoConfig {
         public String a = "480p";
         public String b = "1300000";
         public String c = "1300000";
@@ -81,6 +81,17 @@ public class ZaxorExtrasTest {
         assertEquals("8000000", cfg.c);
         assertEquals("60", cfg.d);
         assertEquals("high", cfg.e);
+    }
+
+    @Test
+    public void unsupportedSkipReencodePresetDoesNotMutateEarlierFields() {
+        FakeVideoConfig cfg = new FakeVideoConfig();
+        ZaxorExtras.configureVideoQuality(cfg, true, true);
+        assertEquals("480p", cfg.a);
+        assertEquals("1300000", cfg.b);
+        assertEquals("1300000", cfg.c);
+        assertEquals("30", cfg.d);
+        assertEquals("baseline", cfg.e);
     }
 
     @Test

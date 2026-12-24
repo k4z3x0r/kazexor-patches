@@ -281,3 +281,19 @@ the existing best-effort fallback; the patch does not guarantee metadata
 removal in those cases. Test Mosaic/CCCD on a synthetic image and verify
 that an incorrect or decoy PIN cannot open the primary vault. No device,
 Morphe or Java fixture was run for this source preview.
+
+## Pro Camera & 1080p Video Capture — source preparation
+
+The camera JSON hook now distinguishes the static parameter from the
+instance receiver and verifies the destination register width before
+writing the returned string. This does not change the camera mode or JSON
+policy. The video configuration helper now validates all target fields
+needed for the selected mode before its first write; an absent or
+incompatible preset no longer leaves resolution, bitrate and frame rate
+partially overwritten. Added a regression case for a missing preset.
+
+Keep this suite off preview until the JPEG register flow, JSON layout,
+stock video config fields and native encoder inputs have been checked on
+the pinned build. On device, check all options off, JPEG High/Pro, normal
+video vs. video quality override, and a separate Skip Re-Encode test on
+supported hardware. The new regression was authored but not run.

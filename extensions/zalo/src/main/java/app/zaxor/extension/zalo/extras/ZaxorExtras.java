@@ -155,14 +155,22 @@ public final class ZaxorExtras {
         if (config == null || (!skipReencode && !forceHigh)) return;
         try {
             Class<?> cls = config.getClass();
-            cls.getField("a").set(config, "1080p");
             String bitrate = skipReencode ? String.valueOf(SKIP_REENCODE_BITRATE) : "8000000";
-            cls.getField("b").set(config, bitrate);
-            cls.getField("c").set(config, bitrate);
-            cls.getField("d").set(config, "60");
-            cls.getField("e").set(config, "high");
-            if (skipReencode) {
-                cls.getField("f").set(config, "ultrafast");
+            String[] names = {"a", "b", "c", "d", "e", "f"};
+            String[] values = {"1080p", bitrate, bitrate, "60", "high", "ultrafast"};
+            Field[] fields = new Field[skipReencode ? names.length : names.length - 1];
+            for (int i = 0; i < fields.length; i++) {
+                Field field = cls.getField(names[i]);
+                int modifiers = field.getModifiers();
+                if (field.getType() != String.class || Modifier.isStatic(modifiers)
+                        || Modifier.isFinal(modifiers) || !Modifier.isPublic(field.getDeclaringClass().getModifiers())) {
+                    throw new IllegalAccessException("Unexpected video config field contract");
+                }
+                fields[i] = field;
+            }
+            // A moved or incompatible field must not leave the model half-overridden.
+            for (int i = 0; i < fields.length; i++) {
+                fields[i].set(config, values[i]);
             }
         } catch (ReflectiveOperationException | RuntimeException failure) {
             ZaxorLog.swallowedOnce(Patch.FORCE_HIGHEST_VIDEO_QUALITY, TAG,

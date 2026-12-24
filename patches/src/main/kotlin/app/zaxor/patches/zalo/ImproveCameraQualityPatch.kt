@@ -95,11 +95,14 @@ internal val improveCameraQualityPatch = patch {
         // 2. Global photo & in-app camera JPEG quality config parser upgrade.
         check(PhotoQualityJsonConfigFingerprint.matchAll(1..1).size == 1)
         val cfgMethod = PhotoQualityJsonConfigFingerprint.method
+        val jsonParam = if (com.android.tools.smali.dexlib2.AccessFlags.STATIC.isSet(cfgMethod.accessFlags)) "p0" else "p1"
+        val jsonRegister = checkNotNull(cfgMethod.implementation).registerCount - 1
+        check(jsonRegister in 0..255) { "Camera config parameter cannot hold move-result-object" }
         cfgMethod.addInstructions(
             0,
             """
-                invoke-static/range {p0 .. p0}, $CAMERA_QUALITY_ENGINE->upgradeQualityConfigJson(Ljava/lang/String;)Ljava/lang/String;
-                move-result-object p0
+                invoke-static/range {$jsonParam .. $jsonParam}, $CAMERA_QUALITY_ENGINE->upgradeQualityConfigJson(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object $jsonParam
             """.trimIndent(),
         )
 
