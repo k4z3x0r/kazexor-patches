@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T09:18:23",
-  "description": "## [1.163.0-dev.51](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.50...v1.163.0-dev.51) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* require granted audio documents and bound portrait rows ([19c5262](https://github.com/k4z3x0r/kazexor-patches/commit/19c5262514774a71fc9693ee44bde4287469a9a9))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.51/patches-1.163.0-dev.51.mpp",
+  "created_at": "2026-12-24T11:32:18",
+  "description": "## [1.163.0-dev.52](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.51...v1.163.0-dev.52) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** preserve contact search rows with aliased profiles ([9931664](https://github.com/k4z3x0r/kazexor-patches/commit/9931664a85c7774f6f766d9bec8dd8a1230a691e))\n* **zalo:** restore default optical liquid glass surfaces ([7272471](https://github.com/k4z3x0r/kazexor-patches/commit/7272471fc504a227c542f4697ee41c230fcca236))\n* **zalo:** use shared chat bubble glass descriptor ([e956ba5](https://github.com/k4z3x0r/kazexor-patches/commit/e956ba5b2cc84baa4fd29c7c6bd5a7e469475fa0))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.52/patches-1.163.0-dev.52.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.51"
+  "version": "1.163.0-dev.52"
 }
