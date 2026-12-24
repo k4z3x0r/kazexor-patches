@@ -606,3 +606,21 @@ promoted. The original native actions, dispatch and eligibility remain
 unchanged. The interleaved-menu regression is authored but not run;
 Morphe application, device QA and the requested new bulk actions remain
 outstanding. No new preview selection was declared.
+
+### Notification quick-read: account and delivery guards
+
+The pinned 261202903 manifest lists `ZaloReceiver` as enabled and not
+exported. The decoration and custom-action entry now require that
+receiver configuration at runtime. A quick-read action must match the
+current account and only operate on visible direct/group message alerts
+eligible in the same local process session. The notification marker is
+an opaque token, not an account ID. Untagged, locked, call and system
+notifications are excluded. A missing session after process death
+requires a fresh eligible notification.
+
+Removed the local unconditional notification cancellation: an old
+account action or failed/async native invocation must not look like
+successful mark-read. This does not migrate the old native use-case
+binding or the promo and stranger components. Issue #398 also reports
+regular and floating chat behavior, which this change does not cover.
+The new Java test was authored but not run. Preview count is unchanged.
