@@ -7,11 +7,13 @@ package app.zaxor.patches.zalo
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -45,6 +47,60 @@ class ZaloUiResourceExecutionTest {
     @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() = verifyPreviewOled(includeBehavior = false)
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
+
+    @Test fun appliesBothMainNavigationFeaturesToPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = zaloNavTabsMinimalTopBarPatch
+        val readback = patch(name = "Zalo main navigation hook readback") {
+            dependsOn(selection)
+            execute {
+                fun baked(owner: String, name: String): String {
+                    val method = mutableClassDefBy(owner).methods.single { it.name == name }
+                    return method.implementation!!.instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? StringReference
+                    }.single().string
+                }
+                fun calls(owner: String, method: String): List<String> =
+                    mutableClassDefBy(owner).methods.single { it.name == method }
+                        .implementation!!.instructions.mapNotNull {
+                            (it as? ReferenceInstruction)?.reference?.toString()
+                        }
+
+                assertEquals("svf", baked(NAVIGATION_TABS, "bakedConfigurationOwner"))
+                assertEquals("h", baked(NAVIGATION_TABS, "bakedConfigurationProvider"))
+                assertEquals("p", baked(NAVIGATION_TABS, "bakedConfigurationRebuild"))
+                val builder = calls("Lsvf;", "p")
+                val apply = builder.indexOf("$NAVIGATION_TABS->applyTabConfig(Ljava/util/List;)V")
+                assertTrue(apply >= 0)
+                assertEquals("Ljava/util/ArrayList;->size()I", builder[apply + 1])
+                assertEquals("o2", baked(ZAXOR_EXTRAS, "bakedTopBarQrFields"))
+                assertEquals(setOf("n2", "r2", "l2"),
+                    baked(ZAXOR_EXTRAS, "bakedTopBarPlusFields").split(',').toSet())
+                val mainTab = "Lcom/zing/zalo/ui/maintab/MainTabView;"
+                assertTrue("$NAVIGATION_TABS->startTabIndex()I" in calls(mainTab, "E5"))
+                for (method in listOf("o5", "L6")) {
+                    assertTrue("$ZAXOR_EXTRAS->applyMinimalTopBarPending()V" in calls(mainTab, method))
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-main-navigation-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Main navigation application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
 
     @Test fun glassViewHooksKeepEveryOriginalReturnRegisterOnPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")

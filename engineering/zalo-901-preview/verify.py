@@ -15,7 +15,10 @@ UI_SELECTIONS = {
 }
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
-DEFAULT_PREVIEW_SELECTIONS = {"OLED Night Comfort Dimmer & 120Hz Refresh Lock"}
+DEFAULT_PREVIEW_SELECTIONS = {
+    "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
+    "Bottom Navigation Customizer & Minimal Top Bar",
+}
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
     "Zalo custom app name",
     "True-Black OLED Static Theme",

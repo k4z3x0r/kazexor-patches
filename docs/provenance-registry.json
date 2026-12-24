@@ -2659,7 +2659,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MinimalTopBarPatch.kt",
-          "line": 97,
+          "line": 99,
           "commit": "50c3fbab77f5eeb8e2eb9f1493de95dff2d39614",
           "anchor": "target.addInstruction(",
           "originalLine": 108

@@ -713,10 +713,10 @@ val zaloNavTabsMinimalTopBarPatch = patch(
     description = "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("05 · Layout & Declutter")
     dependsOn(
-        nativeSignaturePatch,
+        // The tab builder and top bar integration are independent of native patches.
         customizeNavigationTabsPatch,
         minimalTopBarPatch,
     )
