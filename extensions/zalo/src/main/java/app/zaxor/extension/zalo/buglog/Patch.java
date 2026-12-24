@@ -256,6 +256,7 @@ public enum Patch {
         "extras.ZaxorExtras#customDisappearingTtlSeconds",
         "extras.ZaxorExtras#overrideDisappearingTtlMs"),
     CHANGE_APP_NAME("change-app-name"),
+    PERSONAL_MAPS_SDK_CREDENTIAL("personal-maps-sdk-credential"),
     FAST_NOTIFICATIONS("fast-notifications",
         "messages.FastNotifications", "messages.FastPushKeepAliveService"),
     STRIP_PHOTO_EXIF("strip-photo-exif", "media.ExifStripper"),

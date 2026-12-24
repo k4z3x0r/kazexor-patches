@@ -23,6 +23,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Recents Shield, Message Blur & Lockscreen Redactor",
 }
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
+    "Personal Maps SDK Credential",
     "Zalo custom app name",
     "True-Black OLED Static Theme",
 } | DEFAULT_PREVIEW_SELECTIONS

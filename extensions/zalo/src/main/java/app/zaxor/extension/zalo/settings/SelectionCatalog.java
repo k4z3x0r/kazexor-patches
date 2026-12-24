@@ -117,7 +117,7 @@ final class SelectionCatalog {
         new SelectionReview("Per-Contact Call Auto-Record & Auto-Mute", true, "eca75f51", "",
             SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED, Patch.BUG_LOG, Patch.CALL_AUTOMATION, Patch.CALL_RECORDING, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Personal Maps SDK Credential", false, "71cc45cd", "",
-            SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.ORIGINAL, Patch.PERSONAL_MAPS_SDK_CREDENTIAL),
         new SelectionReview("PrismGlass AGSL Nav Dock, Chat & Context Menu", true, "c9c28a0c, d38e3d33, efc20d2c", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CHAT_SCREEN_GLASS, Patch.CONVERSATION_GLASS_MENU, Patch.CUSTOM_CHAT_TEXT_COLOR, Patch.LIQUID_GLASS_NAVIGATION_BAR),
         new SelectionReview("Pro Camera & 1080p Video Capture", true, "3acb20d2, 5f61326b", "",

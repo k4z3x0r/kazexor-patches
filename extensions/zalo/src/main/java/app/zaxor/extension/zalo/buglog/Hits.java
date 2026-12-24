@@ -467,6 +467,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.CHANGE_APP_NAME);
     }
 
+    public static void personalMapsSdkCredential() {
+        ZaxorLog.hit(Patch.PERSONAL_MAPS_SDK_CREDENTIAL);
+    }
+
     public static void fastNotifications() {
         ZaxorLog.hit(Patch.FAST_NOTIFICATIONS);
     }
