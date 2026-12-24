@@ -1,3 +1,10 @@
+## [1.163.0-dev.54](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.53...v1.163.0-dev.54) (2026-12-24)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.54/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.54/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.54/NOTICE)
+
 ## [1.163.0-dev.53](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.52...v1.163.0-dev.53) (2026-12-24)
 
 ### 🐛 Bug Fixes
