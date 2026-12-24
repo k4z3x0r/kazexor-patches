@@ -20,6 +20,7 @@ import android.view.ViewTreeObserver;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -96,12 +97,14 @@ public final class SearchScreenGlass {
             private final SearchBackgrounds backgrounds = new SearchBackgrounds();
             private final SearchTextColors headerColors = new SearchTextColors();
             private final SearchTextColors tabColors = new SearchTextColors();
+            private final ChatScreenGlass.HeaderGlassStyle buttonColors = new ChatScreenGlass.HeaderGlassStyle();
 
             private void resetHeader() {
                 strip.hide();
                 backgrounds.restore();
                 headerColors.restore();
                 tabColors.restore();
+                buttonColors.restore();
                 dark = null;
             }
 
@@ -162,12 +165,11 @@ public final class SearchScreenGlass {
                         headerColors.setHint(editor, isDark ? 0xFFB8CCE6 : LiquidGlassNav.LIGHT_HEADER_HINT);
                     }
                     if (isDark) tabColors.restore();
-                    tintButton(back, iconFg);
-                    tintButton(qr, iconFg);
+                    tintButton(back, iconFg, buttonColors);
+                    tintButton(qr, iconFg, buttonColors);
                     dark = isDark;
                 }
                 if (!isDark) {
-                    LiquidGlassNav.ensureAccentSearchIcons(headerRef, false);
                     if (editor != null && editor.getCurrentTextColor() != LiquidGlassNav.LIGHT_HEADER_INK) {
                         headerColors.setText(editor, LiquidGlassNav.LIGHT_HEADER_INK);
                     }
@@ -212,16 +214,9 @@ public final class SearchScreenGlass {
         return true;
     }
 
-    static void tintButton(View button, int color) {
-        if (!(button instanceof TextView)) return;
-        ColorStateList list = ColorStateList.valueOf(color);
-        ((TextView) button).setCompoundDrawableTintList(list);
-        try {
-            Method force = button.getClass().getMethod("setForceTintSupportiveIcon", boolean.class);
-            force.invoke(button, Boolean.TRUE);
-            Method tint = button.getClass().getMethod("setSupportiveIconTintColor", ColorStateList.class);
-            tint.invoke(button, list);
-        } catch (ReflectiveOperationException | RuntimeException ignored) { }
+    private static void tintButton(View button, int color, ChatScreenGlass.HeaderGlassStyle style) {
+        if (button instanceof ImageView image) style.tint(image, color);
+        else if (button instanceof TextView text) style.tint(text, color);
     }
 
     private static void tintTabLabels(View view, SearchTextColors colors) {
@@ -264,9 +259,6 @@ public final class SearchScreenGlass {
         FrameLayout container = (FrameLayout) row.getParent();
         if (container.findViewWithTag(TAG_SEARCH_TABS_GLASS) != null) return null;
 
-        View indicator = ChatScreenGlass.find(tabBar, "indicator");
-        View divider = ChatScreenGlass.find(root, "divider");
-
         SearchTabPieces pieces = new SearchTabPieces((ViewGroup) row, backdrop);
         int marginH = Math.round(6f * tabBar.getResources().getDisplayMetrics().density);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
@@ -275,13 +267,9 @@ public final class SearchScreenGlass {
         TabStyle style = new TabStyle(container, pieces);
         try {
             container.addView(pieces, 0, lp);
-            style.hide(indicator);
-            style.hide(divider);
+            // Keep the native selection indicator and sizing; account/search mode can add tabs.
             style.clearBackground(tabBar);
             style.clearBackground(row);
-            style.disableOverscroll(tabBar);
-            style.resize(tabBar);
-            style.resize(container);
             return style;
         } catch (RuntimeException failure) {
             style.restore();
@@ -482,29 +470,47 @@ public final class SearchScreenGlass {
 
     // ==================== V3 floating glass tab pills ====================
 
-    private static final class SearchTabPieces extends FrameLayout implements ViewTreeObserver.OnPreDrawListener {
+    static final class SearchTabPieces extends FrameLayout implements ViewTreeObserver.OnPreDrawListener {
+        private static final class Piece {
+            final LiquidGlassView view;
+            final GradientDrawable rim = new GradientDrawable();
+            int color = Integer.MIN_VALUE;
+
+            Piece(LiquidGlassView view) {
+                this.view = view;
+                view.setForeground(rim);
+            }
+        }
+
         private final ViewGroup row;
-        private final LiquidGlassView[] pieces = new LiquidGlassView[2];
-        private final GradientDrawable[] rims = new GradientDrawable[2];
+        private final View backdrop;
+        private final List<Piece> pieces = new ArrayList<>();
         private final int[] origin = new int[2];
         private final int[] location = new int[2];
-        private final int[] colors = new int[] { Integer.MIN_VALUE, Integer.MIN_VALUE };
 
         SearchTabPieces(ViewGroup row, View backdrop) {
             super(row.getContext());
             this.row = row;
+            this.backdrop = backdrop;
             setTag(TAG_SEARCH_TABS_GLASS);
             setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-            for (int i = 0; i < pieces.length; i++) {
+            syncPieces();
+        }
+
+        private void syncPieces() {
+            final int count = row.getChildCount();
+            for (int i = pieces.size() - 1; i >= count; i--) {
+                removeView(pieces.remove(i).view);
+            }
+            while (pieces.size() < count) {
                 LiquidGlassView piece = new LiquidGlassView(getContext());
                 piece.setBackdropSource(backdrop);
                 piece.setSampleBelowSource(false);
                 piece.setSampleNearestSourceEdge(false);
                 piece.setCornerRadius(999f);
                 piece.setDynamicBackground(true);
-                pieces[i] = piece;
-                rims[i] = new GradientDrawable();
-                piece.setForeground(rims[i]);
+                piece.setVisibility(View.INVISIBLE);
+                pieces.add(new Piece(piece));
                 addView(piece, new FrameLayout.LayoutParams(0, 0));
                 LiquidGlassNav.registerHeader(piece);
             }
@@ -532,6 +538,7 @@ public final class SearchScreenGlass {
         @Override
         public boolean onPreDraw() {
             if (getWidth() <= 0 || getHeight() <= 0) return true;
+            syncPieces();
             getLocationInWindow(origin);
             boolean dark = ZaloUi.isDarkMode(getContext(), this);
             float density = getResources().getDisplayMetrics().density;
@@ -539,9 +546,10 @@ public final class SearchScreenGlass {
             int padV = Math.round(2f * density);
             int h = getHeight() - padV * 2;
 
-            for (int i = 0; i < pieces.length; i++) {
+            for (int i = 0; i < pieces.size(); i++) {
                 View tab = row.getChildAt(i);
-                LiquidGlassView piece = pieces[i];
+                Piece visual = pieces.get(i);
+                LiquidGlassView piece = visual.view;
                 if (tab == null || !tab.isShown() || tab.getWidth() <= padH * 2 || h <= 0) {
                     if (piece.getVisibility() != View.INVISIBLE) piece.setVisibility(View.INVISIBLE);
                     continue;
@@ -559,11 +567,11 @@ public final class SearchScreenGlass {
                 int tint = tab.isSelected()
                     ? LiquidGlassNav.withAlpha(accent, dark ? 0xA8 : 0x28)
                     : (dark ? 0x16FFFFFF : 0x60EEF5FF);
-                if (colors[i] != tint || piece.getHeight() != h) {
-                    colors[i] = tint;
-                    rims[i].setColor(tint);
-                    rims[i].setCornerRadius(h / 2f);
-                    rims[i].setStroke(Math.max(1, Math.round(density * (tab.isSelected() ? 1.2f : 0.9f))),
+                if (visual.color != tint || piece.getHeight() != h) {
+                    visual.color = tint;
+                    visual.rim.setColor(tint);
+                    visual.rim.setCornerRadius(h / 2f);
+                    visual.rim.setStroke(Math.max(1, Math.round(density * (tab.isSelected() ? 1.2f : 0.9f))),
                         LiquidGlassNav.withAlpha(accent, tab.isSelected() ? (dark ? 0xC4 : 0x80) : (dark ? 0x42 : 0x36)));
                 }
                 int w = right - left;

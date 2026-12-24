@@ -309,6 +309,35 @@ public class ChatScreenGlassElevationRobolectricTest {
     }
 
     @Test
+    public void v3SearchGlassTracksAllTabsWithoutReplacingHostActions() {
+        FrameLayout host = new FrameLayout(activity);
+        LinearLayout row = new LinearLayout(activity);
+        host.addView(row);
+        for (int i = 0; i < 4; i++) row.addView(new View(activity));
+        SearchScreenGlass.SearchTabPieces pieces = new SearchScreenGlass.SearchTabPieces(row, host);
+        host.addView(pieces, 0);
+        assertEquals(4, pieces.getChildCount());
+
+        View contacts = new View(activity);
+        row.addView(contacts);
+        int[] clicks = {0};
+        contacts.setOnClickListener(view -> clicks[0]++);
+        contacts.setSelected(true);
+        pieces.layout(0, 0, 400, 64);
+        pieces.onPreDraw();
+        assertEquals(5, pieces.getChildCount());
+        assertSame(row, contacts.getParent());
+        assertTrue(contacts.isSelected());
+        assertTrue(contacts.performClick());
+        assertEquals(1, clicks[0]);
+
+        row.removeViewAt(0);
+        pieces.onPreDraw();
+        assertEquals(4, pieces.getChildCount());
+        assertEquals(4, row.getChildCount());
+    }
+
+    @Test
     public void searchTextRestoresStatefulColorsWithoutOverwritingHostTheme() {
         TextView editor = new TextView(activity);
         ColorStateList stockText = new ColorStateList(
