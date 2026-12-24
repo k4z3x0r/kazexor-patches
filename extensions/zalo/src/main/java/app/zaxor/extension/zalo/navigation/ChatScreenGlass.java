@@ -1503,6 +1503,7 @@ public final class ChatScreenGlass {
         ViewGroup vg = (ViewGroup) target;
         LiquidGlassView existing = findUnderlay(vg);
         if (existing != null) {
+            ChatGlassFinish.remove(existing);
             existing.setBackdropSource(null);
             vg.removeView(existing);
         }
