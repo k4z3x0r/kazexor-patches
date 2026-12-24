@@ -86,3 +86,21 @@ Added a pinned-input fixture for the menu and ringtone binding. Static
 source and APK observations do not establish successful Morphe application
 or actual playback; fixtures are unrun. On a device, test global tones, two
 distinct contact tones, silence, locked chats, calls, and both menu entries.
+
+## Shared Wave V lifecycle — selection isolation
+
+The existing lifecycle sweep is shared by nine components. Previously it
+could enable an omitted component from a restored preference; the unfriend /
+leave guard could even run by default when a sibling alone was selected.
+Each patch now bakes its own applied flag and each runtime predicate
+requires that flag as well as its preference. The relationship guard is
+opt-in in the UI and runtime. The unrun Robolectric fixture covers restored
+preferences without selected components. This is source preparation for
+all parent suites using the shared sweep, not an additional preview target.
+
+On stock 261202903, the action strings `str_contact_menu_unfriend` and
+`context_menu_item_leave_group` exist in Vietnamese and English. This
+does not establish that the old Activity text sweep reaches the native
+popover and all Chat Info variants, or preserves native touch handling.
+Keep the unfriend/leave selection off the preview allowlist until those
+paths are resolved and a confirmation cannot act on a recycled row.

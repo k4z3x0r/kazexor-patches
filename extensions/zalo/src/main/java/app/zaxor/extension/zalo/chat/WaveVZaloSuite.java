@@ -225,7 +225,7 @@ public final class WaveVZaloSuite {
     // ── 1. Confirm Unfriend / Leave Group ───────────────────────────────────
 
     public static boolean isConfirmUnfriendLeaveEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, true);
+        return bakedRelationshipGuard() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, false);
     }
 
     public static boolean isDestructiveRelationshipAction(CharSequence rawLabel) {
@@ -267,7 +267,7 @@ public final class WaveVZaloSuite {
     // ── 2. Auto-Save Chat Drafts ────────────────────────────────────────────
 
     public static boolean isAutoSaveDraftsEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_AUTO_SAVE_DRAFTS, false);
+        return bakedDrafts() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_AUTO_SAVE_DRAFTS, false);
     }
 
     public static void saveDraft(String chatKey, String text) {
@@ -506,7 +506,7 @@ public final class WaveVZaloSuite {
     // ── 4. Clean Text Quick Copy ────────────────────────────────────────────
 
     public static boolean isCleanTextCopyEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CLEAN_TEXT_COPY, false);
+        return bakedClipboard() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CLEAN_TEXT_COPY, false);
     }
 
     /**
@@ -695,7 +695,7 @@ public final class WaveVZaloSuite {
     // ── 5. Quick Jump Pinned Messages ───────────────────────────────────────
 
     public static boolean isQuickJumpPinnedEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_QUICK_JUMP_PINNED, false);
+        return bakedPinnedJump() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_QUICK_JUMP_PINNED, false);
     }
 
     public static boolean isPinnedBannerCandidate(String resName, CharSequence text) {
@@ -711,7 +711,7 @@ public final class WaveVZaloSuite {
     // ── 6. Compact Sticker Picker Bar ───────────────────────────────────────
 
     public static boolean isCompactStickerBarEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_COMPACT_STICKER_BAR, false);
+        return bakedCompactStickers() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_COMPACT_STICKER_BAR, false);
     }
 
     public static int computeCompactTrayHeightPx(int currentHeightPx, float density, boolean enabled) {
@@ -723,7 +723,7 @@ public final class WaveVZaloSuite {
     // ── 7. Call Network Quality HUD ─────────────────────────────────────────
 
     public static boolean isCallNetworkHudEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CALL_NETWORK_HUD, false);
+        return bakedCallHud() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CALL_NETWORK_HUD, false);
     }
 
     public static String classifyCallNetworkLabel(boolean isWifi, boolean isCellular, int downKbps, boolean metered) {
@@ -762,7 +762,7 @@ public final class WaveVZaloSuite {
     // ── 8. Chat Media Cache Breakdown ───────────────────────────────────────
 
     public static boolean isCacheBreakdownEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CACHE_BREAKDOWN, false);
+        return bakedCacheBreakdown() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_CACHE_BREAKDOWN, false);
     }
 
     public static CacheBreakdown computeCacheBreakdown(File... roots) {
@@ -846,7 +846,7 @@ public final class WaveVZaloSuite {
     // ── 9. High-Contrast Chat Timestamps ────────────────────────────────────
 
     public static boolean isHighContrastTimestampsEnabled(Context ctx) {
-        return ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_HIGH_CONTRAST_TIMESTAMPS, false);
+        return bakedTimestamps() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_HIGH_CONTRAST_TIMESTAMPS, false);
     }
 
     public static boolean isTimestampCandidate(String resName, CharSequence text) {
@@ -862,8 +862,18 @@ public final class WaveVZaloSuite {
     // ── 10. Mini Chat Bounds & Rotation Guard ───────────────────────────────
 
     public static boolean isMiniChatBoundsGuardEnabled(Context ctx) {
-        return ctx == null || ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_MINICHAT_BOUNDS_GUARD, true);
+        return bakedMiniChatBounds() && ctx != null && ZaxorPrefs.bool(ctx, ZaxorPrefs.WAVE_V_MINICHAT_BOUNDS_GUARD, true);
     }
+
+    private static boolean bakedRelationshipGuard() { return false; }
+    private static boolean bakedDrafts() { return false; }
+    private static boolean bakedClipboard() { return false; }
+    private static boolean bakedPinnedJump() { return false; }
+    private static boolean bakedCompactStickers() { return false; }
+    private static boolean bakedCallHud() { return false; }
+    private static boolean bakedCacheBreakdown() { return false; }
+    private static boolean bakedTimestamps() { return false; }
+    private static boolean bakedMiniChatBounds() { return false; }
 
     /**
      * Clamps floating Mini Chat coordinates inside current screen dimensions using default

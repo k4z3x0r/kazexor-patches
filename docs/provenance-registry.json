@@ -2733,7 +2733,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 49,
+          "line": 53,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachAutoSaveChatDrafts\")",
           "originalLine": 86
@@ -2828,7 +2828,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 71,
+          "line": 75,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachQuickJumpPinned\")",
           "originalLine": 118
@@ -3081,7 +3081,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 115,
+          "line": 119,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachHighContrastTimestamps\")",
           "originalLine": 182
@@ -3373,7 +3373,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 60,
+          "line": 64,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachCleanTextQuickCopy\")",
           "originalLine": 102
@@ -3441,7 +3441,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 126,
+          "line": 130,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachMiniChatBoundsGuard\")",
           "originalLine": 198
@@ -7172,7 +7172,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 82,
+          "line": 86,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachCompactStickerBar\")",
           "originalLine": 134
@@ -7430,7 +7430,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 38,
+          "line": 42,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachConfirmUnfriendLeave\")",
           "originalLine": 54
@@ -7519,7 +7519,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 93,
+          "line": 97,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachCallNetworkHud\")",
           "originalLine": 150
@@ -7688,7 +7688,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWaveVPatches.kt",
-          "line": 104,
+          "line": 108,
           "commit": "b2730a8e84437450544db2b4864def8eb60e4395",
           "anchor": "attachZaxorSettings(\"attachChatMediaCacheBreakdown\")",
           "originalLine": 166

@@ -1685,7 +1685,7 @@ public final class ZaxorSettingsPage {
                 ? "Yêu cầu bấm xác nhận 2 lần khi thực hiện thao tác hủy kết bạn, rời nhóm hoặc xóa lịch sử trò chuyện"
                 : "Requires two-tap confirmation before unfriend, leave group, or chat wipe actions";
             View row = ZaloUi.toggleRow(list, context, lbl, "shield",
-                prefs.getBoolean(ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, true), darkMode,
+                prefs.getBoolean(ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, false), darkMode,
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(row), lbl, note, darkMode);
             SettingsSearch.tagKeywords(row, "confirm unfriend leave group xac nhan huy ket ban roi nhom");
