@@ -384,3 +384,24 @@ Do not infer membership from a newly delivered notification or an inbox
 row after initial sync. A separate verified event identifying the active
 user, group and successful new join is required before changing any mute
 state. Added unrun tests for account scoping and override precedence.
+
+On 261202903, the stock `JoinGroupSuccess` event can be emitted both for
+an immediate join and for a pending approval. In `classes5.dex`, the
+producer at `0x3d0900` reads `isPendingList` and stores membership state
+before emitting the event. In `classes3.dex`, the consumer at `0x339fd0`
+branches on that state before opening the chat. Neither branch proves the
+account was not already a member. No auto-mute hook was added.
+
+## Inbox row tag badges — independent of filter tabs
+
+For issue #404, the row badge toggle stays visible whenever the tag feature
+is included. Disabling the filter bar or tag-management toggle leaves the
+row badge preference alone. The row renderer uses only the badge preference,
+applied flag and master pause, keeps the existing biometric-redaction branch,
+and resolves displayed assignments from an identified account. It checks the
+account again before decorating the preview.
+
+This is a shared source fix. The full Glass Inbox Filter Chips, Tags & Work
+Labels selection is still not declared for 261202903. No build, patched
+output or device run was performed. QA must test both toggles independently,
+account changes, locked and untagged chats, and recycled inbox rows.

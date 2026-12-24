@@ -2687,7 +2687,7 @@ public final class ZaxorSettingsPage {
                 : "Floating Liquid Glass tab dock replacing Priority/Other: All · Custom colored tabs · Priority · Other · Unread · Groups · Strangers · OA, 1-tap + quick add & direct inline top editor";
             boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, false);
             boolean tagsOn = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, false);
-            View[] chipChildren = new View[9];
+            View[] chipChildren = new View[8];
             View chipRow = ZaloUi.toggleRow(chipGroup, context, chipLabel, "grid_view",
                 chipMasterOn, darkMode,
                 (button, checked) -> {
@@ -2774,7 +2774,6 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> {
                     ChatTags.setEnabled(context, checked);
                     if (chipChildren[7] != null) ZaloUi.setChildRowVisible(list, chipChildren[7], checked, true);
-                    if (chipChildren[8] != null) ZaloUi.setChildRowVisible(list, chipChildren[8], checked, true);
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[6]), tagLabel, tagNote, darkMode);
             SettingsSearch.tagKeywords(chipChildren[6], "chat tag tem chat phan loai nhan mau custom local business");
@@ -2783,11 +2782,11 @@ public final class ZaxorSettingsPage {
             String badgeNote = vietnamese
                 ? "Gắn viên thuốc tem màu nhỏ gọn đầu dòng xem trước tin nhắn trong danh sách hội thoại"
                 : "Displays compact colored tag pills at the start of each tagged conversation preview row";
-            chipChildren[7] = ZaloUi.toggleRow(chipGroup, context, badgeLabel, "chat",
+            View badgeRow = ZaloUi.toggleRow(chipGroup, context, badgeLabel, "chat",
                 prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_SHOW_ROW_BADGE, false), darkMode,
                 (button, checked) -> ChatTags.setRowBadgeEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[7]), badgeLabel, badgeNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[7], "tem chat badge pill row preview nhan mau dong chat");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(badgeRow), badgeLabel, badgeNote, darkMode);
+            SettingsSearch.tagKeywords(badgeRow, "tem chat badge pill row preview nhan mau dong chat");
 
             String manageTitle = vietnamese ? "Quản lý tab phân loại (Sửa tên / Kéo sắp xếp / Đổi màu)" : "Manage custom tabs (Rename / Reorder / Color)";
             View manageRow = ZaloUi.row(context, manageTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
@@ -2806,7 +2805,7 @@ public final class ZaxorSettingsPage {
             }));
             SettingsSearch.tagKeywords(manageRow, "manage chat tags tem chat tao sua xoa mau phan loai");
             chipGroup.addView(manageRow);
-            chipChildren[8] = manageRow;
+            chipChildren[7] = manageRow;
 
             for (int idx = 0; idx < chipChildren.length; idx++) {
                 boolean show = chipMasterOn && (idx < 7 || tagsOn);

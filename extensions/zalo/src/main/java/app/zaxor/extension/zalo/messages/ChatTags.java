@@ -605,7 +605,10 @@ public final class ChatTags {
 
     public static List<String> getAssignedTagIds(Context context, String convId) {
         if (context == null || convId == null || convId.isEmpty()) return Collections.emptyList();
-        String suffix = acctSuffix();
+        return getAssignedTagIds(context, convId, acctSuffix());
+    }
+
+    private static List<String> getAssignedTagIds(Context context, String convId, String suffix) {
         synchronized (CACHE_LOCK) {
             ensureAssignmentsLoadedLocked(context, suffix);
             List<String> ids = cachedAssignments.get(convId);
@@ -617,7 +620,11 @@ public final class ChatTags {
         if (context == null || convId == null || convId.isEmpty() || !isEnabled(context)) {
             return Collections.emptyList();
         }
-        List<String> assigned = getAssignedTagIds(context, convId);
+        return findAssignedTags(context, convId, acctSuffix());
+    }
+
+    private static List<Tag> findAssignedTags(Context context, String convId, String account) {
+        List<String> assigned = getAssignedTagIds(context, convId, account);
         if (assigned.isEmpty()) return Collections.emptyList();
         List<Tag> all = getTags(context);
         List<Tag> result = new ArrayList<>(assigned.size());
@@ -678,11 +685,13 @@ public final class ChatTags {
      */
     public static CharSequence decoratePreviewWithTags(Context context, String convId, CharSequence preview, boolean dark) {
         if (context == null || convId == null || convId.isEmpty()
-                || !isEnabled(context) || !isRowBadgeEnabled(context)) {
+                || !ConversationMenuRegistry.isChatTagsPatchApplied() || !isRowBadgeEnabled(context)) {
             return preview;
         }
-        List<Tag> tags = getTagsForConversation(context, convId);
-        if (tags.isEmpty()) return preview;
+        String account = ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS);
+        if (account == null || account.isEmpty()) return preview;
+        List<Tag> tags = findAssignedTags(context, convId, account);
+        if (tags.isEmpty() || !account.equals(ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS))) return preview;
         if (preview instanceof Spanned) {
             TagPillSpan[] existing = ((Spanned) preview).getSpans(0, preview.length(), TagPillSpan.class);
             if (existing != null && existing.length > 0) return preview;
