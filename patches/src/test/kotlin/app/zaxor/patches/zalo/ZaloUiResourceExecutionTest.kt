@@ -32,10 +32,16 @@ class ZaloUiResourceExecutionTest {
         verify(File(checkNotNull(path)), preview = true)
     }
 
+    @Test fun previewKeepsStockLauncherNameWithoutRenameSelection() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        verify(File(checkNotNull(path)), preview = true, rename = false)
+    }
+
     companion object {
         @JvmStatic fun main(args: Array<String>) = verify(File(args.single()), preview = false)
 
-        private fun verify(apk: File, preview: Boolean) {
+        private fun verify(apk: File, preview: Boolean, rename: Boolean = true) {
             val digest = MessageDigest.getInstance("SHA-256")
             apk.inputStream().use { input ->
                 val buffer = ByteArray(64 * 1024)
@@ -50,14 +56,14 @@ class ZaloUiResourceExecutionTest {
             assertEquals(expectedSha, digest.digest().joinToString("") { "%02x".format(it) })
             val selected = setOf(accessibleShareActionsPatch, readableChatResumePatch,
                 readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch,
-                compactBirthdayCardsPatch, changeAppNamePatch)
+                compactBirthdayCardsPatch).let { if (rename) it + changeAppNamePatch else it }
             val readback = patch(name = "Zalo resource execution test readback") {
                 dependsOn(*selected.toTypedArray())
                 finalize {
                     document("AndroidManifest.xml").use { doc ->
                         assertEquals("com.zing.zalo", doc.documentElement.getAttribute("package"))
                         val application = doc.getElementsByTagName("application").item(0) as Element
-                        assertEquals("Zalo Aurora", application.attr("label"))
+                        assertEquals(if (rename) "Zalo Aurora" else "@string/app_name", application.attr("label"))
                         val aliases = doc.getElementsByTagName("activity-alias")
                         val launchers = (0 until aliases.length).map { aliases.item(it) as Element }
                             .filter { alias ->
@@ -67,7 +73,14 @@ class ZaloUiResourceExecutionTest {
                                 }
                             }
                         assertTrue(launchers.isNotEmpty())
-                        launchers.forEach { assertEquals("Zalo Aurora", it.attr("label")) }
+                        if (rename) {
+                            launchers.forEach { assertEquals("Zalo Aurora", it.attr("label")) }
+                        } else {
+                            val stockLauncher = launchers.single {
+                                it.attr("name") == "com.zing.zalo.ui.SplashActivity"
+                            }
+                            assertEquals("@string/app_name", stockLauncher.attr("label"))
+                        }
                     }
                 }
                 execute {
