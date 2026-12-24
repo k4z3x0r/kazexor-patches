@@ -1,3 +1,16 @@
+## [1.163.0-dev.49](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.48...v1.163.0-dev.49) (2026-12-24)
+
+### ✨ New Features
+
+* **zalo:** add six opt-in accessibility and appearance patches ([132fdff](https://github.com/k4z3x0r/kazexor-patches/commit/132fdffc5d4698b12958ad6cb11e1bf54d428393))
+* **zalo:** reuse gallery preview and harden locale fallback ([5225af9](https://github.com/k4z3x0r/kazexor-patches/commit/5225af90d3227f67890b72af5ba490e2a2c4f782))
+
+### 🐛 Bug Fixes
+
+* **zalo:** add coroutine API to stock fixture test classpath ([a615bae](https://github.com/k4z3x0r/kazexor-patches/commit/a615bae530c34c62f8516b07bd7cb426689065c0))
+* **zalo:** restore chat tone access and refine reaction and mention controls ([404df08](https://github.com/k4z3x0r/kazexor-patches/commit/404df084de0f8b2aac8fc291cfd6e64098c1b025))
+* **zalo:** synchronize catalog and diagnostics for dev release ([6772c5c](https://github.com/k4z3x0r/kazexor-patches/commit/6772c5c51392b896b6a3b552bc64aa79eaaa6a4c))
+
 ## [1.163.0-dev.48](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.47...v1.163.0-dev.48) (2026-12-24)
 
 ### ✨ New Features
