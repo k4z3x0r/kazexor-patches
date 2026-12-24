@@ -41,11 +41,21 @@ def verify_catalog(catalog):
               "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
     if {p["name"] for p in zalo if not p["default"]} != (opt_in | UI_SELECTIONS.keys()):
         raise ValueError("Unexpected Zalo defaults")
+    preview_patches = UI_SELECTIONS.keys() - {"Compact Close-Friend Birthday Cards"}
     for patch in zalo:
+        name = patch["name"]
         package, = patch["compatiblePackages"]
-        target, = package["targets"]
-        if (target["version"], target["minSdk"], target["isExperimental"]) != ("26.12.01", 32, False):
-            raise ValueError(patch["name"])
+        targets = package["targets"]
+        if not targets:
+            raise ValueError(f"Missing stable Zalo target for {name}")
+        stable, *preview = targets
+        if (stable["version"], stable["minSdk"], stable["isExperimental"]) != ("26.12.01", 32, False):
+            raise ValueError(f"Unexpected stable Zalo target for {name}")
+        if preview:
+            expected = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
+            actual = [(t["version"], t["minSdk"], t["isExperimental"], t.get("versionCodes")) for t in preview]
+            if name not in preview_patches or actual != [expected]:
+                raise ValueError(f"Unexpected experimental Zalo target for {name}")
 
 
 def main():
