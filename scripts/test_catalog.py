@@ -45,7 +45,8 @@ class CatalogTests(unittest.TestCase):
         counts = {}
         audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
                         "Readable Mention Jump Buttons"}
-        followup_zalo = {"Readable Photo Selection Count", "Quiet Reaction Picker"}
+        followup_zalo = {"Readable Photo Selection Count", "Quiet Reaction Picker",
+                         "Compact Close-Friend Birthday Cards"}
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())

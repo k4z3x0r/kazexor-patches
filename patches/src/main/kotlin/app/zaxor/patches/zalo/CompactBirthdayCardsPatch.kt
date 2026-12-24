@@ -165,7 +165,7 @@ val compactBirthdayCardsPatch = patch(
     description = "Experimental. Hides the illustration on close-friend birthday cards. Keeps names, badges and actions. Select when patching.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
 
     execute {

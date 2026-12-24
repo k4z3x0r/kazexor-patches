@@ -48,9 +48,9 @@ class ZaloUiResourceExecutionTest {
             val expectedSha = if (preview) "2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444"
                 else "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20"
             assertEquals(expectedSha, digest.digest().joinToString("") { "%02x".format(it) })
-            val common = setOf(accessibleShareActionsPatch, readableChatResumePatch,
-                readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch)
-            val selected = if (preview) common else common + compactBirthdayCardsPatch
+            val selected = setOf(accessibleShareActionsPatch, readableChatResumePatch,
+                readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch,
+                compactBirthdayCardsPatch)
             val readback = patch(name = "Zalo resource execution test readback") {
                 dependsOn(*selected.toTypedArray())
                 execute {
