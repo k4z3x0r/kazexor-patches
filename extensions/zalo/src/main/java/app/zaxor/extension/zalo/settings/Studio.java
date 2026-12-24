@@ -177,34 +177,59 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
             ed.apply();note(a,label(a,"Saved. Reopen the chat.","Đã lưu. Mở lại hội thoại."));
         }).show();
     }
-    private static final WeakHashMap<View,WeakReference<Object>> chats=new WeakHashMap<>();
+    private static final class ChatBinding {
+        final WeakReference<Object> owner;
+        final String account;
+        ChatBinding(Object owner, String account) {
+            this.owner = new WeakReference<>(owner);
+            this.account = account;
+        }
+    }
+    private static final WeakHashMap<View, ChatBinding> chats = new WeakHashMap<>();
     static Object chatOwner(View child) {
+        return chatOwner(child, account());
+    }
+    static Object chatOwner(View child, String activeAccount) {
+        if (!knownAccount(activeAccount)) return null;
         for (View v = child; v != null; v = v.getParent() instanceof View parent ? parent : null) {
-            WeakReference<Object> ref = chats.get(v);
-            if (ref != null) return ref.get();
+            ChatBinding binding = chats.get(v);
+            // A stale nested chat must not fall back to an outer window's owner.
+            if (binding != null) return binding.account.equals(activeAccount) ? binding.owner.get() : null;
         }
         return null;
     }
-    public static void chat(Object chat,View root){if(chat!=null&&root!=null)chats.put(root,new WeakReference<>(chat));}
+    private static boolean knownAccount(String account) {
+        return ConversationTools.valid(account) && !"default".equals(account);
+    }
+    public static void chat(Object chat, View root) {
+        bindChat(chat, root, account());
+    }
+    static void bindChat(Object chat, View root, String account) {
+        if (root == null) return;
+        // Record a boundary even for unidentified sessions, so a recycled nested chat
+        // cannot inherit identity from the enclosing activity.
+        chats.put(root, new ChatBinding(chat, knownAccount(account) ? account : ""));
+    }
     static final int[] LIGHT={0,0xffc9e6ff,0xffc8f3e1,0xffe5d7ff,0xffffdec6},DARK={0,0xff21445f,0xff164a3b,0xff463260,0xff603b29};
     static int shade(int n,boolean dark){return n<1||n>=LIGHT.length?0:(dark?DARK:LIGHT)[n];}
     /** Supply a color to the shared renderer without drawing or mutating pooled drawables. */
     public static int bubbleColor(View row, int original, int sideColor, boolean dark) {
         try {
-            if (chats.isEmpty()) return sideColor;
+            if (chats.isEmpty() || !row.isAttachedToWindow()) return sideColor;
             Context context = row.getContext();
             boolean tint = enabled(context, "tint");
             boolean contrast = LocalPolicy.onHere(context, "contrast");
             if (!tint && !contrast) return sideColor;
-            Object owner = chatOwner(row);
-            if (owner == null) return sideColor;
             String ac = account();
+            Object owner = chatOwner(row, ac);
+            if (owner == null) return sideColor;
             String id = MessageReminders.extractConvIdFromChatView(owner);
             if (!accessible(context, ac, id)) return sideColor;
             SharedPreferences prefs = ZaxorPrefs.of(context);
             int local = tint ? shade(prefs.getInt(key("tint", ac, id), 0), dark) : 0;
             int strength = contrast ? prefs.getInt(LocalPolicy.P + "strength", 2) : 0;
             int result = composeBubbleColor(original, sideColor, local, dark, strength);
+            if (!ac.equals(account()) || owner != chatOwner(row, ac)) return sideColor;
             if (contrast) Transparency.hit("contrast");
             return result;
         } catch (RuntimeException | LinkageError unavailable) {

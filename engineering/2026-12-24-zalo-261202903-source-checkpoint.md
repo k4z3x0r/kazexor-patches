@@ -635,3 +635,15 @@ stock authentication checks, timeout values, or in-call exception.
 The 261202903 resource arrays, lock-state binding and lifecycle still
 need to be verified independently before enabling this selection. The
 process-name test is authored but not run. Preview count is unchanged.
+
+### Conversation tints: bind each rendered chat to its account
+
+The shared chat-root binding now remembers its originating account.
+Per-chat rendering rejects an unattached row, an unknown account, and a
+stale nested chat without falling back to an enclosing chat. Unknown
+roots keep the native/independent global style. The same owner lookup
+also backs the draft shelf, so stale roots cannot expose another
+account's slots. Test normal and floating chat, account switch, locked
+chat and view replacement. The regression was authored but not run.
+The existing caption/bubble anchors alone do not prove sender, fill or
+chat-lifecycle bindings. The full selection remains unlisted on preview.

@@ -9,6 +9,7 @@ import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
 import app.zaxor.extension.zalo.appearance.ChatTextColor;
 import app.zaxor.extension.zalo.navigation.ChatBubbleGlass;
 import org.junit.After;
@@ -53,6 +54,24 @@ public class BubbleCompositionTest {
                     Studio.composeBubbleColor(original, 0, 0, dark, strength));
             }
         }
+    }
+
+    @Test public void staleNestedChatDoesNotFallBackToAnotherAccountsOuterRoot() {
+        FrameLayout outer = new FrameLayout(RuntimeEnvironment.getApplication());
+        FrameLayout nested = new FrameLayout(outer.getContext());
+        View row = new View(outer.getContext());
+        outer.addView(nested);
+        nested.addView(row);
+        Object outerChat = new Object(), oldChat = new Object(), newChat = new Object();
+        Studio.bindChat(outerChat, outer, "qa-two");
+        Studio.bindChat(oldChat, nested, "qa-one");
+        assertSame(oldChat, Studio.chatOwner(row, "qa-one"));
+        assertNull(Studio.chatOwner(row, "qa-two"));
+        Studio.bindChat(oldChat, nested, null);
+        assertNull(Studio.chatOwner(row, "qa-two"));
+        Studio.bindChat(newChat, nested, "qa-two");
+        assertSame(newChat, Studio.chatOwner(row, "qa-two"));
+        assertNull(Studio.chatOwner(row, "default"));
     }
 
     public static class Bubble extends Drawable {
