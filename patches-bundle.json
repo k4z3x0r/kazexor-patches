@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T08:52:48",
-  "description": "## [1.163.0-dev.49](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.48...v1.163.0-dev.49) (2026-12-24)\n\n### ✨ New Features\n\n* **zalo:** add six opt-in accessibility and appearance patches ([132fdff](https://github.com/k4z3x0r/kazexor-patches/commit/132fdffc5d4698b12958ad6cb11e1bf54d428393))\n* **zalo:** reuse gallery preview and harden locale fallback ([5225af9](https://github.com/k4z3x0r/kazexor-patches/commit/5225af90d3227f67890b72af5ba490e2a2c4f782))\n\n### 🐛 Bug Fixes\n\n* **zalo:** add coroutine API to stock fixture test classpath ([a615bae](https://github.com/k4z3x0r/kazexor-patches/commit/a615bae530c34c62f8516b07bd7cb426689065c0))\n* **zalo:** restore chat tone access and refine reaction and mention controls ([404df08](https://github.com/k4z3x0r/kazexor-patches/commit/404df084de0f8b2aac8fc291cfd6e64098c1b025))\n* **zalo:** synchronize catalog and diagnostics for dev release ([6772c5c](https://github.com/k4z3x0r/kazexor-patches/commit/6772c5c51392b896b6a3b552bc64aa79eaaa6a4c))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.49/patches-1.163.0-dev.49.mpp",
+  "created_at": "2026-12-24T09:08:21",
+  "description": "## [1.163.0-dev.50](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.49...v1.163.0-dev.50) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** regenerate diagnostics and check before Android build ([4f2d020](https://github.com/k4z3x0r/kazexor-patches/commit/4f2d020044d7cc9860d5485f251e126825651fdc))\n* **zalo:** verify all 85 catalog rows in diagnostics tests ([6dd2992](https://github.com/k4z3x0r/kazexor-patches/commit/6dd2992e900a74051b997e8d51e5b0f25d8000b2))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.50/patches-1.163.0-dev.50.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.49"
+  "version": "1.163.0-dev.50"
 }
