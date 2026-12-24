@@ -47,7 +47,7 @@ val accessibleShareActionsPatch = patch(
     description = "Experimental. Labels Send and Retry for screen readers and scales the Continue label with Android font size. Select when patching.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
     execute {
         document("res/layout/share_view.xml").use { xml -> labelShareActions(xml.documentElement) }

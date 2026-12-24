@@ -45,7 +45,7 @@ val readableChatResumePatch = patch(
     description = "Experimental. Gives the native chat resume action a larger touch area and room for larger text. Select when patching.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
     execute {
         document("res/layout/chat_btn_jump_where_left.xml").use { document ->

@@ -43,6 +43,9 @@ class CatalogTests(unittest.TestCase):
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
+        audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
+                        "Readable Mention Jump Buttons"}
+        preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())
             name = patch["name"].strip().casefold()
@@ -52,8 +55,17 @@ class CatalogTests(unittest.TestCase):
             package, = patch["compatiblePackages"]
             key = package["packageName"]
             if key == "com.zing.zalo":
-                self.assertEqual([(t["version"], t["minSdk"], t["isExperimental"]) for t in package["targets"]],
-                                 [("26.12.01", 32, False)])
+                old, *extra = package["targets"]
+                self.assertEqual((old["version"], old["minSdk"], old["isExperimental"]),
+                                 ("26.12.01", 32, False))
+                if extra:
+                    self.assertIn(patch["name"], audited_zalo)
+                    self.assertFalse(patch["default"])
+                    preview, = extra
+                    self.assertEqual((preview["version"], preview["minSdk"], preview["isExperimental"]),
+                                     ("26.12.02", 29, True))
+                    self.assertEqual(preview["versionCodes"], {"ARM64_V8A": 261202903})
+                    preview_zalo.add(patch["name"])
             if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops", "Locket Profile Contact Mask",
                                  "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size", "Locket Photo Upload Size"}:
                 target, = package["targets"]
@@ -62,6 +74,10 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(target["minSdk"], 32)
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
+        # The checked-in release snapshot predates the preview; once generated,
+        # all three audited resources must agree on the exact additional build.
+        if preview_zalo:
+            self.assertEqual(preview_zalo, audited_zalo)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
                           for a in baseline["apps"]}, expected)

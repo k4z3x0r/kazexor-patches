@@ -35,7 +35,7 @@ val readableMentionJumpPatch = patch(
     description = "Makes the existing mention jump buttons easier to read and tap. Select when patching.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
     execute {
         document("res/layout/chat_btn_jump_mention_up.xml").use { up ->
