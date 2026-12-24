@@ -1,3 +1,9 @@
+## [1.163.0-dev.45](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.44...v1.163.0-dev.45) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** restore offline bilingual caption lookup ([2a9b633](https://github.com/k4z3x0r/kazexor-patches/commit/2a9b6332e08993ed9f674a037fe196cad3bbbe46))
+
 ## [1.163.0-dev.44](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.43...v1.163.0-dev.44) (2026-12-24)
 
 ### ✨ New Features
