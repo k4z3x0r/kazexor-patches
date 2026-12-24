@@ -66,6 +66,7 @@ internal object LocketFeatureId {
     const val LUT_GRADING = "lk_kx_lut_grading"
     const val DUAL_PHOTOBOOTH = "lk_kx_dual_photobooth"
     const val FILM_STRIP = "lk_kx_film_strip"
+    const val LOCAL_JPEG_MODEL = "lk_kx_local_jpeg_model"
     const val STUDIO_SHARE = "lk_kx_studio_share"
     const val DATE_STAMP = "lk_kx_date_stamp"
     const val DOODLE_STICKER = "lk_kx_doodle_sticker"

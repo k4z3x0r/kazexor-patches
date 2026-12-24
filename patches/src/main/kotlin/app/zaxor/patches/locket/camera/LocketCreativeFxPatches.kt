@@ -139,3 +139,17 @@ val locketStudioSharePatch = bytecodePatch(
         markLocketFeatureApplied(LocketFeatureId.STUDIO_SHARE)
     }
 }
+
+@Suppress("unused")
+val locketLocalJpegModelPatch = bytecodePatch(
+    name = "Locket Camera Model for JPEG Copies",
+    description = "Add a camera model label to a new JPEG copy from Studio.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CREATIVE)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.LOCAL_JPEG_MODEL)
+    }
+}

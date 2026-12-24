@@ -232,6 +232,15 @@ public enum LocketPatchFeature {
             "Xếp từ 2 đến 4 ảnh đã chọn thành dải phim dọc.",
             false
     ),
+    LOCAL_JPEG_MODEL(
+            "lk_kx_local_jpeg_model",
+            Section.CAMERA_CAPTURE,
+            "Camera Model for JPEG Copies",
+            "Model máy ảnh cho bản sao JPEG",
+            "Add a camera model label to a new JPEG copy from Studio.",
+            "Thêm nhãn model máy ảnh vào bản sao JPEG mới từ Studio.",
+            false
+    ),
     STUDIO_SHARE(
             "lk_kx_studio_share",
             Section.CREATIVE_LAB,

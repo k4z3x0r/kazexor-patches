@@ -25,7 +25,7 @@ public final class LocketStudioActivity extends Activity {
     private static final int PICK = 1, SECOND = 2, LUT = 3, SAVE = 4, VIDEO = 5, MUTE = 6;
     private static final LocketPatchFeature[] TOOLS = { GALLERY_IMPORT, REAR_UNMIRROR, EXPOSURE_FOCUS,
             FILM_FILTERS, LUT_GRADING, DUAL_PHOTOBOOTH, DATE_STAMP, DOODLE_STICKER, DRAFTS_VAULT,
-            FILM_STRIP, STUDIO_SHARE };
+            FILM_STRIP, STUDIO_SHARE, LOCAL_JPEG_MODEL };
     private ImageView preview;
     private LinearLayout controls;
     private TextView status;
@@ -33,7 +33,8 @@ public final class LocketStudioActivity extends Activity {
     private Uri video;
     private Thread worker;
     private boolean vi, draw, mosaic;
-    private static final int GRID = 7, INSET = 8, STICKER = 9, FILM_STRIP_PICK = 17, SHARE_JPEG = 18;
+    private static final int GRID = 7, INSET = 8, STICKER = 9, FILM_STRIP_PICK = 17, SHARE_JPEG = 18, MODEL_JPEG = 19;
+    private String pendingCameraModel;
     static final String WIDGET_FRAMES = "app.zaxor.extension.locket.WIDGET_FRAMES";
     private static final int FRAME_PNG = 10, MOTION_PICK = 11, MOTION_EXPORT = 12, ANNIVERSARY_FOLDER = 13, TRIM_PICK = 14, LYRICS_AUDIO = 15, PHOTO_REEL = 16;
     private android.app.AlertDialog lyricsDialog;
@@ -257,6 +258,7 @@ public final class LocketStudioActivity extends Activity {
         }
         if (image == null || !photos()) return;
         button(vi ? "Lưu bản sao JPEG" : "Save JPEG copy", () -> create(SAVE, "image/jpeg", ".jpg"));
+        if (canLabelJpeg()) button(LOCAL_JPEG_MODEL.getTitle(), this::chooseCameraModel);
         if (isActive(STUDIO_SHARE)) {
             button(AuroraI18n.localize("Save and share JPEG", "Lưu và chia sẻ JPEG"),
                     () -> create(SHARE_JPEG, "image/jpeg", ".jpg"));
@@ -383,6 +385,38 @@ public final class LocketStudioActivity extends Activity {
                 .setType(mime).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, code == GRID || code == PHOTO_REEL || code == FILM_STRIP_PICK), code);
     }
 
+    private boolean canLabelJpeg() {
+        return !widgetFrameMode && isActive(LOCAL_JPEG_MODEL) && !isActive(EXIF_SCRUBBER);
+    }
+
+    private void chooseCameraModel() {
+        if (!canLabelJpeg() || image == null || worker != null || pendingCameraModel != null) return;
+        EditText input = new EditText(this);
+        input.setSingleLine();
+        input.setHint("ASCII · 1–64");
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(64)});
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setTitle(LOCAL_JPEG_MODEL.getTitle()).setView(input)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, null).show();
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (!canLabelJpeg() || worker != null || image == null) { dialog.dismiss(); return; }
+            String model = LocketLocalJpegModel.normalize(input.getText().toString());
+            if (model == null) {
+                input.setError("ASCII · 1–64");
+                return;
+            }
+            dialog.dismiss();
+            pendingCameraModel = model;
+            try {
+                create(MODEL_JPEG, "image/jpeg", ".jpg");
+            } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+                pendingCameraModel = null;
+                status.setText(android.R.string.cancel);
+            }
+        });
+    }
+
     private void create(int code, String mime, String suffix) {
         startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(mime).putExtra(Intent.EXTRA_TITLE, "Locket-" + System.currentTimeMillis() + suffix), code);
@@ -390,6 +424,21 @@ public final class LocketStudioActivity extends Activity {
 
     @Override protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
+        if (code == MODEL_JPEG) {
+            String model = pendingCameraModel;
+            pendingCameraModel = null;
+            Uri target = data == null ? null : data.getData();
+            Bitmap source = image;
+            if (result == RESULT_OK && worker == null && model != null && source != null && canLabelJpeg()
+                    && target != null && "content".equals(target.getScheme())
+                    && android.provider.DocumentsContract.isDocumentUri(this, target)) {
+                work(LOCAL_JPEG_MODEL, () -> {
+                    LocketLocalJpegModel.export(this, source, target, model, this::canLabelJpeg);
+                    return source;
+                }, AuroraI18n.localize("JPEG copy saved", "Đã lưu bản sao JPEG"));
+            }
+            return;
+        }
         if (code == ANNIVERSARY_FOLDER) {
             Uri folder = data == null ? null : data.getData();
             if (result == RESULT_OK && !widgetFrameMode && worker == null && isActive(GALLERY_IMPORT)
