@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -47,6 +48,64 @@ class ZaloUiResourceExecutionTest {
     @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() = verifyPreviewOled(includeBehavior = false)
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
+
+    @Test fun notificationHooksSkipStaleAccountOnPinnedPreview() = verifyNotificationAccountGate(preview = true)
+
+    @Test fun notificationHooksSkipStaleAccountOnPinnedStable() = verifyNotificationAccountGate(preview = false)
+
+    private fun verifyNotificationAccountGate(preview: Boolean) {
+        val variable = if (preview) "KZX_ZALO_PREVIEW_STOCK_APK" else "KZX_ZALO_STOCK_APK"
+        val path = System.getenv(variable)
+        assumeTrue(!path.isNullOrBlank(), "Set $variable to pinned stock base APK")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview)
+        val selection = zaloNotifCooldownHistoryPatch
+        val readback = patch(name = "Zalo accepted notification hooks readback") {
+            dependsOn(selection)
+            execute {
+                val owner = if (preview) "Lciv;" else "Lpzu;"
+                val post = mutableClassDefBy(owner).methods.single {
+                    it.name == "f" && it.parameterTypes.size == 3 && it.parameterTypes[1] == "Landroid/app/Notification;"
+                }
+                val implementation = checkNotNull(post.implementation)
+                val code = implementation.instructions.toList()
+                val history = "$NOTIFICATION_HISTORY->record(ILandroid/app/Notification;Ljava/lang/Object;)V"
+                val cooldown = "$NOTIFICATION_COOLDOWN->apply(ILandroid/app/Notification;)V"
+                val positions = listOf(history to 3, cooldown to 2).map { (ref, registers) ->
+                    val index = code.indices.single {
+                        (code[it] as? ReferenceInstruction)?.reference?.toString() == ref
+                    }
+                    val call = code[index] as RegisterRangeInstruction
+                    assertEquals(registers, call.registerCount)
+                    assertEquals(implementation.registerCount - 3, call.startRegister)
+                    index
+                }.sorted()
+                val entry = positions.first()
+                assertEquals(entry + 1, positions.last())
+                assertEquals(Opcode.RETURN_VOID, code[entry - 2].opcode)
+                val addresses = IntArray(code.size)
+                for (index in 1 until code.size) addresses[index] = addresses[index - 1] + code[index - 1].codeUnits
+                assertTrue((0 until entry).any {
+                    code[it].opcode == Opcode.IF_NEZ &&
+                        addresses[it] + (code[it] as OffsetInstruction).codeOffset == addresses[entry]
+                })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-notification-account-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Notification hook application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
 
     @Test fun appliesBothMainNavigationFeaturesToPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")

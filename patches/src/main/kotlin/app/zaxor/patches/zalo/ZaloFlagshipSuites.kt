@@ -841,10 +841,10 @@ val zaloNotifCooldownHistoryPatch = patch(
     description = "Adds 500-entry offline notification history log and burst cooldown throttling.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("06 · Notifications")
     dependsOn(
-        nativeSignaturePatch,
+        // Shares only the account-validated notification poster and Settings hooks.
         notificationHistoryPatch,
         notificationCooldownPatch,
     )

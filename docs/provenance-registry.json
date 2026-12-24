@@ -5874,16 +5874,16 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationHistoryPatch.kt",
-          "line": 55,
+          "line": 100,
           "commit": "d4101502a329855f17abdd969c7932f4b5b835b8",
-          "anchor": "post.addInstruction(",
+          "anchor": "insertAcceptedNotificationHook(",
           "originalLine": 66
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationCooldownPatch.kt",
-          "line": 37,
+          "line": 36,
           "commit": "8f36e02b2631e9dd40268a49e106ffd01ea0a86a",
-          "anchor": "post.addInstruction(",
+          "anchor": "insertAcceptedNotificationHook(",
           "originalLine": 48
         }
       ],

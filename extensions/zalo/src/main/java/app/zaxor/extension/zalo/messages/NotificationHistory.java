@@ -153,7 +153,7 @@ public final class NotificationHistory {
         return NotificationPrivacyShield.extractCidViaGetter(model, bakedCidGetter());
     }
 
-    /** Hooked at entry of Zalo's central notification poster before {@code NotificationManager.notify}. */
+    /** Hooked after the central notification poster accepts the notification's account. */
     public static void record(int notificationId, Notification notification) {
         record(notificationId, notification, null);
     }
