@@ -26,6 +26,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",
     "Conversation Notification Groups and Quiet Hours",
+    "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
     "Non-Root Fast Push Accelerator & Keep-Alive",
     "Custom & Per-Contact Notification Ringtones",
     "Inbox Privacy Declutter & Compact Layout",

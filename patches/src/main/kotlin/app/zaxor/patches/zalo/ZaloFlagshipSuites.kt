@@ -43,10 +43,10 @@ val zaloExifCccdVaultPatch = patch(
     description = "Losslessly strips GPS/camera EXIF from shared photos, adds Privacy Mosaic & CCCD Anti-Fraud Watermark Studio, and unlocks the Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("01 · Security & Privacy")
     dependsOn(
-        nativeSignaturePatch,
+        // The upload hook also exposes the local studios; no signing dependency.
         stripPhotoExifPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

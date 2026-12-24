@@ -3338,7 +3338,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/StripPhotoExifPatch.kt",
-          "line": 42,
+          "line": 58,
           "commit": "d11c270e10abbb106b007facf418d0cbf69bf6d4",
           "anchor": "upload.addInstructions(",
           "originalLine": 53

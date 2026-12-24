@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 25 named selections explicitly declare the experimental
-  ARM64 target; the remaining 60 do not declare it. The `dev.71` catalog
+- Source candidate: 26 named selections explicitly declare the experimental
+  ARM64 target; the remaining 59 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -254,3 +254,30 @@ unrun unit cases for mixed direct/wrapped rows, rejection of locked rows,
 and static or wrong-type fields. Reproduce on stock and with the filter on
 and off before calling the reported missing-contacts bug fixed. Neither
 search-related suite gained a new compatibility target in this change.
+
+## EXIF Scrubber, CCCD Mosaic & Local .kxv Vault
+
+Read-only scan of both pinned stock bases (SHA-256 checked) found one
+static builder with the eight expected parameters and original/HD enum
+fields on each input. In `classes5.dex` the preview code item is
+`0x5740e0` and the stable one is `0x5991d8`. Both use 24 registers with
+nine incoming words. The source image string in `v17` supplies the suffix
+lookup at code-unit `0x2b` and is copied into `v8` on the branch paths
+(`0x66`, `0x83`, `0x87`), reaching the upload descriptor constructor at
+`0xc1`. The extension rewrites only that parameter, without a scratch
+register or modifications to the quality-selection branches.
+
+The EXIF selection now exposes both existing local studios without
+requiring the separate app-lock selection. Vault access still requires its
+own PIN; encryption and unlocking code were not modified. No primary
+item count is shown on the tile before unlock. No signing intervention is
+required by this source target.
+
+Acceptance: send a JPEG with test GPS/camera metadata, orientation and
+capture time through normal and original/HD paths. Verify that the source
+file is unchanged, the optional capture-time switch only retains the date,
+and EXIF-off sends the original. Unsupported files and failures keep
+the existing best-effort fallback; the patch does not guarantee metadata
+removal in those cases. Test Mosaic/CCCD on a synthetic image and verify
+that an incorrect or decoy PIN cannot open the primary vault. No device,
+Morphe or Java fixture was run for this source preview.

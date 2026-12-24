@@ -49,6 +49,47 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
 
+    @Test fun readsBackExifSourcePathOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo EXIF upload source readback") {
+            dependsOn(zaloExifCccdVaultPatch)
+            execute {
+                val upload = mutableClassDefBy("Lcjs;").methods.single {
+                    it.name == "c" && it.returnType == "Lyjs;" && it.parameterTypes.size == 8
+                }
+                val body = upload.implementation!!.instructions
+                assertEquals("$EXIF_STRIPPER->sanitizePhotoPath(Ljava/lang/String;)Ljava/lang/String;",
+                    (body[0] as ReferenceInstruction).reference.toString())
+                val call = body[0] as RegisterRangeInstruction
+                assertEquals(1, call.registerCount)
+                assertEquals(17, call.startRegister)
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, body[1].opcode)
+                assertEquals(17, (body[1] as OneRegisterInstruction).registerA)
+                assertEquals(1, ZaloSettingsFingerprint.method.implementation!!.instructions.count {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$ZAXOR_SETTINGS->attachStripPhotoExif(Landroid/view/View;Landroid/view/View;)V"
+                })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-exif-source-readback-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("EXIF source-path hook failed", it) }
+                }
+                assertTrue(results.any { it.patch == zaloExifCccdVaultPatch })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun readsBackNotificationToolsWithoutHiddenLabOnPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
