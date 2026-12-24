@@ -5,7 +5,7 @@ import argparse
 import json
 from audit import ROOT, declarations, registrations
 from evidence import LABELS, PERMISSION
-from verify import verify_catalog
+from verify import verify_catalog, verify_preview_dependencies
 
 OUT = ROOT / 'extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/SelectionCatalog.java'
 
@@ -14,6 +14,7 @@ def generate():
     catalog = json.loads((ROOT / 'patches-list.json').read_bytes())
     verify_catalog(catalog)
     nodes = declarations()
+    verify_preview_dependencies(nodes)
     symbols = {node[0]: key for key, node in nodes.items() if node[0]}
     registry = json.loads((ROOT / 'docs/provenance-registry.json').read_bytes())
     sources = {p['name']: p for p in registry['patches'] if p['packageName'] == 'com.zing.zalo'}

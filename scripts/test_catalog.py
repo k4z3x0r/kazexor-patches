@@ -115,6 +115,17 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid preview target"):
             verifier.verify_catalog(catalog, require_preview=True)
 
+        nodes = {str(i): (name, [], [], "fixture.kt")
+                 for i, name in enumerate(sorted(verifier.PREVIEW_SELECTIONS))}
+        verifier.verify_preview_dependencies(nodes)
+        nodes["0"][1].append("shared")
+        with self.assertRaisesRegex(ValueError, "Unresolved preview dependency"):
+            verifier.verify_preview_dependencies(nodes)
+        nodes["shared"] = (None, ["nativeSignaturePatch"], [], "fixture.kt")
+        nodes["nativeSignaturePatch"] = (None, [], [], "fixture.kt")
+        with self.assertRaisesRegex(ValueError, "Legacy protection dependency"):
+            verifier.verify_preview_dependencies(nodes)
+
     def test_review_decisions_match_generated_catalog(self):
         review = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())
         restored_now = set()

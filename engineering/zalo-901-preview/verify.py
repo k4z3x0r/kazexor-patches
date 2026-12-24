@@ -18,6 +18,26 @@ PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {"Zalo custom app name"}
 
 
+def verify_preview_dependencies(nodes):
+    """Reject unknown edges or legacy protection dependencies on the preview path."""
+    for name in sorted(PREVIEW_SELECTIONS):
+        roots = [symbol for symbol, node in nodes.items() if node[0] == name]
+        if len(roots) != 1:
+            raise ValueError(f"Missing or ambiguous preview declaration: {name}")
+        pending = roots
+        seen = set()
+        while pending:
+            symbol = pending.pop()
+            if symbol in seen:
+                continue
+            seen.add(symbol)
+            if symbol == "nativeSignaturePatch":
+                raise ValueError(f"Legacy protection dependency on preview: {name}")
+            if symbol not in nodes:
+                raise ValueError(f"Unresolved preview dependency for {name}: {symbol}")
+            pending.extend(nodes[symbol][1])
+
+
 def verify_catalog(catalog, *, require_preview=False):
     extra = {
         "Confirm Calls in Floating Chats",
