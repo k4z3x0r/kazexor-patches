@@ -170,3 +170,28 @@ Removed the signing dependency without changing protections.
 Added an unrun fixture for row hook order, both box guards, and the bound
 refresh owner. Device acceptance includes row recycling, restoring each
 toggle, and exercising both boxes independently; it has not run.
+
+## Inbox Filter Chips & Work Labels — partial static audit
+
+The local DEX reader found one public final `ArrayList -> List` method with
+`LatestMention`, `ArrayList.add` and literal 45: `classes.dex` `0x2cbf0c`.
+It has three object returns. At code-unit offset `0x209` the producer
+constructs the common inbox row type with the integer discriminator 45 for
+an empty-state row. A cast to that common type is therefore insufficient to
+identify real conversations. The mention path at `0x145` explicitly tests
+the conversation subclass before reading conversation-specific data.
+
+The subclass constructor is in `classes3.dex` at `0x298650`; it stores the
+`Conversation` parameter. The ID getter at `0x2985d8` directly reads that
+object's string ID, and the time getters at `0x298610` and `0x298630` both
+forward to the same `Conversation` long getter. The boolean getter at
+`0x2984a8` delegates to a keyed store, so its name alone does not establish
+that it is the unread predicate. The current `InboxFilter` also names the
+old row class and guesses timestamp fields. Do not carry those assumptions
+into the preview target, or classify an empty-state row as a conversation.
+
+Keep this suite and Highlighted Chat Filter off the preview allowlist.
+Local filters still need checked metadata and acceptance for system rows,
+personal/group/OA and unread/pinned/stranger cases. The work-label
+configuration override is separate from local chips and tags and is not
+part of the preview. No new selection was enabled by this audit.
