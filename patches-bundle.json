@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T18:33:08",
-  "description": "## [1.163.0-dev.64](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.63...v1.163.0-dev.64) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** expose notification mutations to release audit ([095cf7a](https://github.com/k4z3x0r/kazexor-patches/commit/095cf7ad1a4da98dbecc268897ab9803d434df43))\n* **zalo:** redact notification history when chat lock is active ([d5570dc](https://github.com/k4z3x0r/kazexor-patches/commit/d5570dc10bcf4b38a622ea3e0ae2ccbae08f01ba))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.64/patches-1.163.0-dev.64.mpp",
+  "created_at": "2026-12-24T18:41:07",
+  "description": "## [1.163.0-dev.65](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.64...v1.163.0-dev.65) (2026-12-24)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.65/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.65/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.65/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.65/patches-1.163.0-dev.65.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.64"
+  "version": "1.163.0-dev.65"
 }
