@@ -88,8 +88,9 @@ val locketPhotoUploadSizePatch = bytecodePatch(
 }
 
 /** Require the file URI to flow directly into the MP4 enqueue call in the same basic block. */
-internal fun localVideoUriCall(code: List<Instruction>): Pair<Int, Int>? =
-    videoUploadCall(code)?.let { it.index to it.file }
+internal fun localVideoUriCall(code: List<Instruction>): Pair<Int, Int>? {
+    return videoUploadCall(code)?.let { it.index to it.file }
+}
 
 private data class VideoUploadCall(val index: Int, val file: Int, val target: MethodReference)
 
