@@ -39,9 +39,9 @@ public class SelectionReviewTest {
             if (row.origin == SelectionReview.Origin.ORIGINAL) original++;
             if (row.origin == SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED) modified++;
         }
-        assertEquals(79, names.size());
+        assertEquals(85, names.size());
         assertEquals(72, recommended);
-        assertEquals(23, original);
+        assertEquals(29, original);
         assertEquals(5, modified);
     }
 
@@ -84,7 +84,7 @@ public class SelectionReviewTest {
             View root = dialog.getWindow().getDecorView();
             EditText search = find(root, EditText.class);
             ListView list = find(root, ListView.class);
-            assertEquals(79, list.getCount());
+            assertEquals(SelectionCatalog.ALL.length, list.getCount());
             search.setText(" no such row ");
             assertEquals(0, list.getCount());
             search.setText("  aURora hUB ");
@@ -96,7 +96,7 @@ public class SelectionReviewTest {
             assertEquals(View.GONE, detail.getButton(AlertDialog.BUTTON_POSITIVE).getVisibility());
             detail.dismiss();
             search.setText("");
-            assertEquals(79, list.getCount());
+            assertEquals(SelectionCatalog.ALL.length, list.getCount());
             dialog.dismiss();
         }
     }
