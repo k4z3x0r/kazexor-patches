@@ -6364,7 +6364,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatScreenGlassPatch.kt",
-          "line": 63,
+          "line": 70,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "m.replaceInstruction(",
           "originalLine": 66

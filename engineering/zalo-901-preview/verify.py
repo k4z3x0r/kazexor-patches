@@ -15,11 +15,11 @@ UI_SELECTIONS = {
 }
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
+DEFAULT_PREVIEW_SELECTIONS = {"OLED Night Comfort Dimmer & 120Hz Refresh Lock"}
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
     "Zalo custom app name",
     "True-Black OLED Static Theme",
-    "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
-}
+} | DEFAULT_PREVIEW_SELECTIONS
 
 
 def verify_preview_dependencies(nodes):
@@ -82,6 +82,8 @@ def verify_catalog(catalog, *, require_preview=False):
             actual = [(t["version"], t["minSdk"], t["isExperimental"], t.get("versionCodes")) for t in preview]
             if name not in PREVIEW_SELECTIONS or actual != [PREVIEW_TARGET]:
                 raise ValueError(f"Invalid preview target: {name}")
+            if patch["default"] != (name in DEFAULT_PREVIEW_SELECTIONS):
+                raise ValueError(f"Unexpected preview selection default: {name}")
             preview_names.add(name)
     # The checked-in release snapshot may predate the port; a fresh bundle must
     # advertise every statically audited opt-in patch on the exact new build.

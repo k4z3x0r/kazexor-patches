@@ -8,7 +8,10 @@ import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -42,6 +45,53 @@ class ZaloUiResourceExecutionTest {
     @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() = verifyPreviewOled(includeBehavior = false)
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
+
+    @Test fun glassViewHooksKeepEveryOriginalReturnRegisterOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val expected = mapOf(
+            "Lcom/zing/zalo/ui/chat/ChatView;" to ("attachChat" to listOf(0)),
+            "Lcom/zing/zalo/ui/searchglobal/SearchGlobalView;" to ("attachSearch" to listOf(4)),
+            "Lcom/zing/zalo/globalsearch/view/GlobalSearchViewV3;" to ("attachSearch" to listOf(10, 9, 9)),
+        )
+        val fixture = patch(name = "Zalo glass view return fixture") {
+            extendWith(ZALO_EXTENSION_FILE)
+            execute {
+                val methods = insertChatGlassViewReturnHooks()
+                assertEquals(expected.keys, methods.map { it.definingClass }.toSet())
+                for (method in methods) {
+                    val (callback, stockRegisters) = expected.getValue(method.definingClass)
+                    val reference = "$CHAT_SCREEN_GLASS->$callback(Landroid/view/View;)V"
+                    val code = checkNotNull(method.implementation).instructions.toList()
+                    assertEquals(stockRegisters.size, code.count {
+                        (it as? ReferenceInstruction)?.reference?.toString() == reference
+                    })
+                    val returns = code.indices.filter { code[it].opcode == Opcode.RETURN_OBJECT }
+                    assertEquals(stockRegisters, returns.map { (code[it] as OneRegisterInstruction).registerA })
+                    for (index in returns) {
+                        val invocation = code[index - 1]
+                        assertEquals(Opcode.INVOKE_STATIC_RANGE, invocation.opcode)
+                        assertEquals(reference, (invocation as ReferenceInstruction).reference.toString())
+                        val range = invocation as RegisterRangeInstruction
+                        assertEquals(1, range.registerCount)
+                        assertEquals((code[index] as OneRegisterInstruction).registerA, range.startRegister)
+                    }
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-glass-return-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(fixture)
+                val result = runBlocking { patcher().toList() }.single { it.patch == fixture }
+                result.exception?.let { throw AssertionError("Glass view return fixture failed", it) }
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
 
     @Test fun appliesBothNightDisplayHooksToPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")

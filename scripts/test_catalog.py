@@ -17,6 +17,14 @@ GENERATOR = ROOT / ".github/scripts/generate_patches_readme.py"
 REPO = "k4z3x0r/kazexor-patches"
 
 
+def load_zalo_preview_verifier():
+    spec = importlib.util.spec_from_file_location(
+        "zalo_preview_verifier", ROOT / "engineering/zalo-901-preview/verify.py")
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    return verifier
+
+
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -40,15 +48,16 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
+        self.assert_candidate_catalog_and_baseline(data)
+
+    def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 59, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
         audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
                         "Readable Mention Jump Buttons"}
-        followup_zalo = {"Readable Photo Selection Count", "Quiet Reaction Picker",
-                         "Compact Close-Friend Birthday Cards", "Zalo custom app name",
-                         "True-Black OLED Static Theme"}
+        preview_contract = load_zalo_preview_verifier()
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())
@@ -63,8 +72,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual((old["version"], old["minSdk"], old["isExperimental"]),
                                  ("26.12.01", 32, False))
                 if extra:
-                    self.assertIn(patch["name"], audited_zalo | followup_zalo)
-                    self.assertFalse(patch["default"])
+                    self.assertIn(patch["name"], preview_contract.PREVIEW_SELECTIONS)
+                    self.assertEqual(patch["default"], patch["name"] in preview_contract.DEFAULT_PREVIEW_SELECTIONS)
                     preview, = extra
                     self.assertEqual((preview["version"], preview["minSdk"], preview["isExperimental"]),
                                      ("26.12.02", 29, True))
@@ -92,10 +101,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual({a["packageName"]: a["patchCount"] for a in registry["applications"]}, expected)
 
     def test_zalo_bundle_preview_verifier(self):
-        spec = importlib.util.spec_from_file_location(
-            "zalo_preview_verifier", ROOT / "engineering/zalo-901-preview/verify.py")
-        verifier = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(verifier)
+        verifier = load_zalo_preview_verifier()
         catalog = json.loads(self.catalog.read_bytes())
         candidates = []
         for patch in catalog["patches"]:
@@ -112,6 +118,8 @@ class CatalogTests(unittest.TestCase):
             package["targets"].append({"version": "26.12.02", "minSdk": 29, "isExperimental": True,
                                        "versionCodes": {"ARM64_V8A": 261202903}})
         verifier.verify_catalog(catalog, require_preview=True)
+        # Exercise the post-build catalog path even if the checked-in release snapshot is older.
+        self.assert_candidate_catalog_and_baseline(catalog)
         candidates[0]["targets"][1]["versionCodes"]["ARM64_V8A"] += 1
         with self.assertRaisesRegex(ValueError, "Invalid preview target"):
             verifier.verify_catalog(catalog, require_preview=True)
