@@ -47,7 +47,7 @@ class CatalogTests(unittest.TestCase):
         audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
                         "Readable Mention Jump Buttons"}
         followup_zalo = {"Readable Photo Selection Count", "Quiet Reaction Picker",
-                         "Compact Close-Friend Birthday Cards"}
+                         "Compact Close-Friend Birthday Cards", "Zalo custom app name"}
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())
@@ -102,7 +102,7 @@ class CatalogTests(unittest.TestCase):
                 if package["packageName"] != "com.zing.zalo":
                     continue
                 del package["targets"][1:]
-                if patch["name"] in verifier.UI_SELECTIONS:
+                if patch["name"] in verifier.PREVIEW_SELECTIONS:
                     candidates.append(package)
         verifier.verify_catalog(catalog)
         with self.assertRaisesRegex(ValueError, "Missing preview targets"):

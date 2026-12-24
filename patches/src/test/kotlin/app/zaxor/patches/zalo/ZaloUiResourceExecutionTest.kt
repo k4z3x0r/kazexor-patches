@@ -50,9 +50,26 @@ class ZaloUiResourceExecutionTest {
             assertEquals(expectedSha, digest.digest().joinToString("") { "%02x".format(it) })
             val selected = setOf(accessibleShareActionsPatch, readableChatResumePatch,
                 readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch,
-                compactBirthdayCardsPatch)
+                compactBirthdayCardsPatch, changeAppNamePatch)
             val readback = patch(name = "Zalo resource execution test readback") {
                 dependsOn(*selected.toTypedArray())
+                finalize {
+                    document("AndroidManifest.xml").use { doc ->
+                        assertEquals("com.zing.zalo", doc.documentElement.getAttribute("package"))
+                        val application = doc.getElementsByTagName("application").item(0) as Element
+                        assertEquals("Zalo Aurora", application.attr("label"))
+                        val aliases = doc.getElementsByTagName("activity-alias")
+                        val launchers = (0 until aliases.length).map { aliases.item(it) as Element }
+                            .filter { alias ->
+                                val categories = alias.getElementsByTagName("category")
+                                (0 until categories.length).any {
+                                    (categories.item(it) as Element).attr("name") == "android.intent.category.LAUNCHER"
+                                }
+                            }
+                        assertTrue(launchers.isNotEmpty())
+                        launchers.forEach { assertEquals("Zalo Aurora", it.attr("label")) }
+                    }
+                }
                 execute {
                     document("res/layout/share_view.xml").use {
                         assertEquals("@string/str_send", it.documentElement.control("floating_btn_send").attr("contentDescription"))

@@ -15,6 +15,7 @@ UI_SELECTIONS = {
 }
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
+PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {"Zalo custom app name"}
 
 
 def verify_catalog(catalog, *, require_preview=False):
@@ -55,13 +56,13 @@ def verify_catalog(catalog, *, require_preview=False):
             raise ValueError(f"Unexpected stable Zalo target for {name}")
         if preview:
             actual = [(t["version"], t["minSdk"], t["isExperimental"], t.get("versionCodes")) for t in preview]
-            if name not in UI_SELECTIONS or actual != [PREVIEW_TARGET]:
+            if name not in PREVIEW_SELECTIONS or actual != [PREVIEW_TARGET]:
                 raise ValueError(f"Invalid preview target: {name}")
             preview_names.add(name)
     # The checked-in release snapshot may predate the port; a fresh bundle must
-    # advertise every statically audited opt-in UI patch on the exact new build.
-    if require_preview and preview_names != UI_SELECTIONS.keys():
-        raise ValueError(f"Missing preview targets: {sorted(UI_SELECTIONS.keys() - preview_names)}")
+    # advertise every statically audited opt-in patch on the exact new build.
+    if require_preview and preview_names != PREVIEW_SELECTIONS:
+        raise ValueError(f"Missing preview targets: {sorted(PREVIEW_SELECTIONS - preview_names)}")
 
 
 def main():
