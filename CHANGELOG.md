@@ -1,3 +1,14 @@
+## [1.163.0-dev.59](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.58...v1.163.0-dev.59) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preview full OLED theme on 261202903 ([d7d7204](https://github.com/k4z3x0r/kazexor-patches/commit/d7d7204a011ee2486460b9b2d11dec217ba3dae6))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/NOTICE)
+
 ## [1.163.0-dev.58](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.57...v1.163.0-dev.58) (2026-12-24)
 
 
