@@ -52,6 +52,31 @@ public class RecentSearchFilterTest {
         private final Profile first = new Profile("one", "First"), second = new Profile("two", "Second");
     }
 
+    private static final class StockSearchRow {
+        private final Profile contact, alias;
+        StockSearchRow(Profile contact, Profile alias) {
+            this.contact = contact;
+            this.alias = alias;
+        }
+    }
+
+    @Test public void stockSearchRowWithTwoReferencesKeepsOnlyUnlockedContacts() {
+        Profile publicContact = new Profile("friend", "Sample contact");
+        Profile lockedContact = new Profile("locked", "Locked contact");
+        StockSearchRow visible = new StockSearchRow(publicContact, publicContact);
+        StockSearchRow locked = new StockSearchRow(lockedContact, lockedContact);
+        StockSearchRow conflicting = new StockSearchRow(publicContact, lockedContact);
+        StockSearchRow partial = new StockSearchRow(publicContact, null);
+        List<StockSearchRow> rows = Arrays.asList(locked, conflicting, visible, partial);
+        RecentSearchFilter.ProfileReader reader = new RecentSearchFilter.ProfileReader(Profile.class.getName(), "id", "display");
+        assertEquals(Collections.singletonList(visible), RecentSearchFilter.select(rows, true, false,
+            (row, id) -> false, "locked"::equals, reader));
+        assertEquals("Sample contact", reader.title(visible));
+        assertNull(reader.apply(conflicting));
+        assertNull(reader.apply(partial));
+        assertEquals(4, rows.size());
+    }
+
     @Test public void mixedSortedResultsResolveEachProfileAndPreserveOrder() {
         RecentSearchFilter.ProfileReader reader = new RecentSearchFilter.ProfileReader(Profile.class.getName(), "id", "display");
         Friend friend = new Friend();

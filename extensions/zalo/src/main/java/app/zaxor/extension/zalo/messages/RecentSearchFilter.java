@@ -138,7 +138,8 @@ public final class RecentSearchFilter {
     static final class ProfileReader implements Function<Object, String> {
         private final String typeName, uidName, titleName;
         private Class<?> owner;
-        private Field profile, uid, title;
+        private Field[] profiles;
+        private Field uid, title;
 
         ProfileReader() {
             this("com.zing.zalo.control.ContactProfile", profileUidField(), profileNameField());
@@ -154,20 +155,26 @@ public final class RecentSearchFilter {
             if (row == null) return null;
             if (row.getClass() != owner) {
                 owner = null;
-                Field match = null;
+                List<Field> matches = new ArrayList<>();
                 for (Field candidate : row.getClass().getDeclaredFields()) {
                     if (Modifier.isStatic(candidate.getModifiers()) || !candidate.getType().getName().equals(typeName)) continue;
-                    if (match != null) return null;
-                    match = candidate;
+                    candidate.setAccessible(true);
+                    matches.add(candidate);
                 }
-                if (match == null) return null;
-                match.setAccessible(true);
-                profile = match;
-                uid = ZaloReflectCache.findField(match.getType(), uidName);
-                title = ZaloReflectCache.findField(match.getType(), titleName);
+                profiles = matches.toArray(new Field[0]);
+                Class<?> profileType = matches.isEmpty() ? null : matches.get(0).getType();
+                uid = ZaloReflectCache.findField(profileType, uidName);
+                title = ZaloReflectCache.findField(profileType, titleName);
                 owner = row.getClass();
             }
-            return profile.get(row);
+            if (profiles.length == 0) return null;
+            // Stock SearchedContact keeps the same profile in two fields. Only accept
+            // aliases of one object; conflicting or partially initialized rows fail closed.
+            Object profile = profiles[0].get(row);
+            for (int i = 1; i < profiles.length; i++) {
+                if (profiles[i].get(row) != profile) return null;
+            }
+            return profile;
         }
 
         String title(Object row) {
