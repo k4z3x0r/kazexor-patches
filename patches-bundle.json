@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T17:54:02",
-  "description": "## [1.163.0-dev.62](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.61...v1.163.0-dev.62) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** keep frosted chat bubbles independent of dock ([37d07ce](https://github.com/k4z3x0r/kazexor-patches/commit/37d07ce56169f2bf14c5326b881302846afef8c7))\n* **zalo:** verify generated preview catalog and glass hooks ([9209b2a](https://github.com/k4z3x0r/kazexor-patches/commit/9209b2a0995829f17f7cfae5abe10126dd232153))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.62/patches-1.163.0-dev.62.mpp",
+  "created_at": "2026-12-24T18:04:35",
+  "description": "## [1.163.0-dev.63](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.62...v1.163.0-dev.63) (2026-12-24)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.63/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.63/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.63/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.63/patches-1.163.0-dev.63.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.62"
+  "version": "1.163.0-dev.63"
 }
