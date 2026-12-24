@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T09:08:21",
-  "description": "## [1.163.0-dev.50](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.49...v1.163.0-dev.50) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** regenerate diagnostics and check before Android build ([4f2d020](https://github.com/k4z3x0r/kazexor-patches/commit/4f2d020044d7cc9860d5485f251e126825651fdc))\n* **zalo:** verify all 85 catalog rows in diagnostics tests ([6dd2992](https://github.com/k4z3x0r/kazexor-patches/commit/6dd2992e900a74051b997e8d51e5b0f25d8000b2))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.50/patches-1.163.0-dev.50.mpp",
+  "created_at": "2026-12-24T09:18:23",
+  "description": "## [1.163.0-dev.51](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.50...v1.163.0-dev.51) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* require granted audio documents and bound portrait rows ([19c5262](https://github.com/k4z3x0r/kazexor-patches/commit/19c5262514774a71fc9693ee44bde4287469a9a9))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.51/patches-1.163.0-dev.51.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.50"
+  "version": "1.163.0-dev.51"
 }
