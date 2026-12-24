@@ -167,6 +167,15 @@ public enum LocketPatchFeature {
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
             false
     ),
+    VIDEO_UPLOAD_SIZE(
+            "lk_kx_video_upload_size",
+            Section.CAMERA_CAPTURE,
+            "Video Upload Size",
+            "Dung lượng video tải lên",
+            "Show the local video size in bytes before a new upload.",
+            "Hiển thị số byte của video trên máy trước lượt tải lên mới.",
+            false
+    ),
     POCKET_SHUTTER(
             "lk_kx_pocket_shutter",
             Section.CAMERA_CAPTURE,

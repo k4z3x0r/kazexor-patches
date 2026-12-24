@@ -132,6 +132,7 @@ public final class LocketSettings {
             case SILENT_SHUTTER:
             case GRID_HORIZON:
             case SELFIE_FLASH:
+            case VIDEO_UPLOAD_SIZE:
             case POCKET_SHUTTER:
             case CAMERA_JPEG_LIMIT:
             case HQ_MEDIA:

@@ -13,10 +13,12 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.media.MediaActionSound;
+import android.net.Uri;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 
+import java.io.File;
 import java.io.OutputStream;
 import java.util.Calendar;
 import java.util.Map;
@@ -41,6 +43,30 @@ public final class LocketHooks {
 
     public static boolean isFeatureActive(String featureId) {
         return LocketSettings.isActiveById(featureId);
+    }
+
+    public static Uri videoUploadUri(File file) {
+        Uri uri = Uri.fromFile(file);
+        if (!LocketSettings.isActive(LocketPatchFeature.VIDEO_UPLOAD_SIZE)) return uri;
+        Activity owner = LocketRuntime.foregroundActivity();
+        if (owner == null || owner instanceof LocketSettingsActivity) return uri;
+        try {
+            long bytes = file.length();
+            if (bytes > 0) owner.runOnUiThread(() -> {
+                if (LocketRuntime.foregroundActivity() != owner || owner.isFinishing() || owner.isDestroyed()
+                        || !LocketSettings.isActive(LocketPatchFeature.VIDEO_UPLOAD_SIZE)) return;
+                try {
+                    String message = LocketPatchFeature.VIDEO_UPLOAD_SIZE.getTitle() + " · "
+                            + java.text.NumberFormat.getIntegerInstance().format(bytes) + " B";
+                    android.widget.Toast.makeText(owner, message, android.widget.Toast.LENGTH_SHORT).show();
+                } catch (RuntimeException noticeUnavailable) {
+                    // A display failure cannot interrupt the native upload.
+                }
+            });
+        } catch (RuntimeException sizeUnavailable) {
+            // Keep the original URI when the length is unavailable.
+        }
+        return uri;
     }
 
     public static boolean shouldBlockPocketShutter(Object source) {

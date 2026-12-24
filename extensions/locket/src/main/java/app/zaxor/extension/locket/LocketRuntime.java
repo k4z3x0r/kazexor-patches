@@ -40,7 +40,7 @@ public final class LocketRuntime {
     private static final int LOCKET_GOLD = 0xFFFFB800;
     private static final int LOCKET_AMBER = 0xFFFF7A00;
 
-    private static java.lang.ref.WeakReference<Activity> foreground = new java.lang.ref.WeakReference<>(null);
+    private static volatile java.lang.ref.WeakReference<Activity> foreground = new java.lang.ref.WeakReference<>(null);
     private static volatile boolean installed;
 
     static Activity foregroundActivity() { return foreground.get(); }
