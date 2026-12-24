@@ -56,3 +56,9 @@ Legacy #73 previously configured an upload diagnostic on an older implementation
 ## Other legacy research
 
 Legacy #9 still needs a manual Play action and a scope that excludes Journal and Group players. The History renderer's retry state cannot safely stand in for autoplay disabled. For #51, stock 688 has no declared microphone permission, and its CameraX recording model has audio disabled. A mute-only control has no behavior on this baseline. The LED portion needs its own viewfinder lifecycle design so it does not interfere with capture-managed flash.
+
+## Published video upload size and photo companion
+
+`v1.163.0-dev.47` contains 58 Locket patches, 56 Recommended. CI `51513358131` and Release `51513357984` passed. The MPP digest is `f1679e4b3b22e33a00a448510e4ac5d71cf73edeb6fdc6ebf11dab9de2f415ae`. The registered phone returned. Its installed clone predates these additions. No new APK was applied or installed.
+
+The still-photo follow-up to legacy #73 locates the actual prepared photo sent by the stock moment uploader. The upload's storage path calls it a thumbnail. Its format is selected by the stock upload model and can default to WebP. The new live control therefore reports the exact local bytes of the prepared photo regardless of format. The resolver restricts its scope using the photo upload marker, photo destination contract, stock image MIME fallback, and the transport signature confirmed by the video route. Both diagnostics preserve the original file URI. The new candidate has 59 Locket patches, 57 Recommended. No APK-level or real-device validation yet.

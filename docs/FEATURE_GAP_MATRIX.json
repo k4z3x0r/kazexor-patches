@@ -298,7 +298,7 @@
       "target_version": "2.6.2",
       "target_version_code": 688,
       "apk_sha256": "1b7b2868c935472312e6373013adf2e58762a803b83b8cb4d7a33c2793972c47",
-      "our_patch_count": 58,
+      "our_patch_count": 59,
       "external_providers_count": 4,
       "external_providers": [
         {
