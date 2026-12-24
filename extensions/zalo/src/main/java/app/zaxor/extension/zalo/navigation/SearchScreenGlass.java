@@ -25,6 +25,8 @@ import android.widget.TextView;
 
 import java.lang.reflect.Method;
 
+import app.zaxor.extension.zalo.buglog.Patch;
+import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
@@ -248,23 +250,15 @@ public final class SearchScreenGlass {
         container.addView(pieces, 0, lp);
     }
 
-    private static void installTabs(FrameLayout tabSection, View pager) {
+    static void installTabs(FrameLayout tabSection, View pager) {
         if (tabSection.findViewWithTag(TAG_SEARCH_TABS_GLASS) != null) return;
         try {
             Object rawLabels = tabSection.getClass().getField("c").get(tabSection);
             Object rawIndicator = tabSection.getClass().getField("k").get(tabSection);
-            if (!(rawLabels instanceof TextView[]) || !(rawIndicator instanceof View)) return;
-
-            ((View) rawIndicator).setAlpha(0f);
             Object bg = tabSection.getClass().getField("e").get(tabSection);
-            ChatScreenGlass.clearBackground(tabSection);
-            if (bg instanceof View) ChatScreenGlass.clearBackground((View) bg);
             Object scroll = tabSection.getClass().getField("d").get(tabSection);
-            if (scroll instanceof View) {
-                ChatScreenGlass.clearBackground((View) scroll);
-                ((View) scroll).setOverScrollMode(View.OVER_SCROLL_NEVER);
-            }
-            setTabHeight(tabSection);
+            if (!(rawLabels instanceof TextView[]) || !(rawIndicator instanceof View)) return;
+            if ((bg != null && !(bg instanceof View)) || (scroll != null && !(scroll instanceof View))) return;
 
             SearchTabLens lens = new SearchTabLens(tabSection, pager, (TextView[]) rawLabels, null);
             int marginH = Math.round(6f * tabSection.getResources().getDisplayMetrics().density);
@@ -272,7 +266,16 @@ public final class SearchScreenGlass {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             lp.setMargins(marginH, 0, marginH, 0);
             tabSection.addView(lens, 0, lp);
+            ((View) rawIndicator).setAlpha(0f);
+            ChatScreenGlass.clearBackground(tabSection);
+            if (bg instanceof View) ChatScreenGlass.clearBackground((View) bg);
+            if (scroll instanceof View) {
+                ChatScreenGlass.clearBackground((View) scroll);
+                ((View) scroll).setOverScrollMode(View.OVER_SCROLL_NEVER);
+            }
+            setTabHeight(tabSection);
             LiquidGlassNav.registerHeader(lens);
+            ZaxorLog.i(Patch.CHAT_SCREEN_GLASS, "SearchScreenGlass", "classic search tab lens attached");
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             // Obfuscated classic tab fields changed on a newer Zalo build — degrade silently.
         }

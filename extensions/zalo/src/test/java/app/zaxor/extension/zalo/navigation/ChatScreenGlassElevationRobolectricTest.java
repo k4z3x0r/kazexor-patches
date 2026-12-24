@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import app.zaxor.extension.zalo.appearance.ChatTextColor;
 import app.zaxor.extension.zalo.messages.InboxFilter;
@@ -57,6 +58,28 @@ public class ChatScreenGlassElevationRobolectricTest {
         public ChatInputBar(Context context) { super(context); }
     }
 
+    public static class ClassicTabs extends FrameLayout {
+        public final TextView[] c;
+        public final View k;
+        public final View e;
+
+        public ClassicTabs(Context context) {
+            super(context);
+            c = new TextView[] { new TextView(context) };
+            k = new View(context);
+            e = new View(context);
+        }
+    }
+
+    public static final class ClassicTabsWithScroll extends ClassicTabs {
+        public final View d;
+
+        public ClassicTabsWithScroll(Context context) {
+            super(context);
+            d = new View(context);
+        }
+    }
+
     private ActivityController<Activity> controller;
     private Activity activity;
     private ViewGroup root;
@@ -65,6 +88,38 @@ public class ChatScreenGlassElevationRobolectricTest {
     private Drawable headerBackground;
     private Drawable composerBackground;
     private float zaloHeaderElevation;
+
+    @Test
+    public void classicSearchKeepsNativeTabsWhenScrollFieldIsMissing() {
+        ClassicTabs tabs = new ClassicTabs(activity);
+        ColorDrawable tabsBackground = new ColorDrawable(0xFF112233);
+        ColorDrawable rowBackground = new ColorDrawable(0xFF445566);
+        tabs.setBackground(tabsBackground);
+        tabs.e.setBackground(rowBackground);
+        tabs.k.setAlpha(0.8f);
+        tabs.setLayoutParams(new FrameLayout.LayoutParams(320, 92));
+
+        SearchScreenGlass.installTabs(tabs, new View(activity));
+
+        assertEquals(0.8f, tabs.k.getAlpha(), 0f);
+        assertSame(tabsBackground, tabs.getBackground());
+        assertSame(rowBackground, tabs.e.getBackground());
+        assertEquals(92, tabs.getLayoutParams().height);
+        assertEquals(0, tabs.getChildCount());
+    }
+
+    @Test
+    public void compatibleClassicSearchInstallsOneLens() {
+        ClassicTabsWithScroll tabs = new ClassicTabsWithScroll(activity);
+        View pager = new View(activity);
+
+        SearchScreenGlass.installTabs(tabs, pager);
+        SearchScreenGlass.installTabs(tabs, pager);
+
+        assertEquals(0f, tabs.k.getAlpha(), 0f);
+        assertEquals(View.OVER_SCROLL_NEVER, tabs.d.getOverScrollMode());
+        assertEquals(1, tabs.getChildCount());
+    }
 
     @Before
     public void setUp() {
