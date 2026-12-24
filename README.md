@@ -10,7 +10,7 @@
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
 
-[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [Ghi công](#credits) · [Credits](#credits-en) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
+[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [Ghi công](#credits) · [KazeXor tự phát triển](#kazexor-work) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
 
 </div>
 
@@ -71,11 +71,29 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 [Nguồn Zalo ghi công ở cấp ứng dụng](docs/UPSTREAM.md) · [Hồ sơ nguồn theo tệp](docs/provenance-registry.json)
 
+<a id="kazexor-work"></a>
+
+### KazeXor tự phát triển và nghiên cứu
+
+| Ứng dụng | Phần KazeXor tự triển khai | Hồ sơ đối chiếu |
+|---|---|---|
+| **Locket Widget** | Nấc zoom tùy chỉnh dựa trên đường xử lý camera của app gốc. | [Hồ sơ tích hợp Locket 2.6.2](engineering/locket-688-dev-integration.md) · [Mã nấc zoom](patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketZoomTapInjection.kt) |
+| **Google Photos** | Bảng EXIF trong trình xem ảnh, hiển thị thông số camera và thông tin vị trí có trong ảnh. | [Mã bảng EXIF](extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosExifHudController.java) |
+| **Netflix** | Studio phụ đề, hỗ trợ chọn tệp phụ đề ngoài và hiển thị hai phụ đề. | [Mã chọn phụ đề](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitlePickerActivity.java) · [Mã xử lý phụ đề](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixExternalSubtitles.java) |
+| **Zalo** | Ghi chú theo liên hệ, đánh dấu và nhắc việc. | [Mã ghi chú liên hệ](extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ContactNotes.java) |
+| **CapCut** | Công cụ hỗ trợ quan sát vạch phát và tiến độ xuất, cùng tùy chọn cài CapCut X0R song song. | [Nghiên cứu APK gốc CapCut 20.8.0](engineering/2026-12-24-capcut-208-baseline.md) · [Mã tùy chọn hỗ trợ hiển thị](extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java) |
+
+**Nghiên cứu APK gốc.** Hồ sơ Locket ghi cách nối nấc zoom vào luồng camera có sẵn. Hồ sơ CapCut ghi phiên bản, SHA-256 của APK và các điểm đã đối chiếu cho thanh tiến độ, vạch phát và bản cài song song.
+
+[Hồ sơ đầy đủ theo bản vá](docs/provenance-registry.json)
+
 ---
 
 <a id="english"></a>
 
 ## English
+
+[Credits](#credits-en) · [KazeXor development and research](#kazexor-work-en)
 
 KazeXor adds features such as a recalled-message archive for Zalo, photo editing for Locket Widget, location metadata removal when sharing from Google Photos, and subtitle customization for Netflix. Patches with in-app switches can be toggled in **Aurora X0R** after you select them in Morphe.
 
@@ -143,6 +161,22 @@ The table reflects the current branch. For an older release, use the catalog at 
 </details>
 
 [Thông báo bản quyền / NOTICE](NOTICE) · [Hồ sơ theo tệp / File-level registry](docs/provenance-registry.json) · [Báo cáo nguồn mã / Provenance audit](docs/PROVENANCE_AUDIT.md) · [Lịch sử bản phát hành / Release inventory](engineering/release-source-inventory.tsv)
+
+<a id="kazexor-work-en"></a>
+
+### KazeXor's own development and research
+
+| App | KazeXor implementation | Evidence |
+|---|---|---|
+| **Locket Widget** | Configurable zoom stops built on the stock camera flow. | [Locket 2.6.2 integration notes](engineering/locket-688-dev-integration.md) · [Zoom implementation](patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketZoomTapInjection.kt) |
+| **Google Photos** | In-viewer EXIF panel showing camera settings and embedded location information. | [EXIF panel implementation](extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosExifHudController.java) |
+| **Netflix** | Subtitle studio with external subtitle selection and dual subtitles. | [Subtitle picker](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitlePickerActivity.java) · [Subtitle handling](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixExternalSubtitles.java) |
+| **Zalo** | Per-contact notes, bookmarks and reminders. | [Contact notes implementation](extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ContactNotes.java) |
+| **CapCut** | More visible playheads and export progress, plus a side-by-side CapCut X0R install option. | [Stock CapCut 20.8.0 research](engineering/2026-12-24-capcut-208-baseline.md) · [Accessibility settings implementation](extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java) |
+
+**Stock APK research.** The Locket notes document how the zoom stops attach to the existing camera flow. The CapCut notes record the APK version, SHA-256 and the findings used to implement the playhead, export progress and side-by-side installation changes.
+
+[Full patch-level provenance](docs/provenance-registry.json)
 
 ---
 

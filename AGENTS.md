@@ -23,6 +23,7 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 
 ### Attribution and KazeXor contributions for every app
 
+- Keep separate README sections for upstream credits and KazeXor development and research, with Vietnamese before English. For each app, state the scope of KazeXor-authored work and distinguish an implementation from an APK research finding. Link authored work to the source or provenance registry and research to the engineering record. Use the credit section for upstream reuse and the specific changes made to it.
 - For every reused file, code fragment, or asset, record the upstream author or project, the original path and revision when verifiable, the applicable license, and the specific material reused. Keep upstream copyright and license notices intact. Apply the same rule to material carried through an earlier KazeXor version or an intermediate repository, and record each verified source in that chain.
 - For every modified or extended upstream feature, describe what KazeXor changed or added in the provenance registry and the public audit. Name the affected behavior or implementation. When a change only ports existing behavior or updates compatibility, describe that work as a port or compatibility update.
 - Keep source headers, the provenance registry, and the distributed notices in sync. For inspiration, cite the reference and describe its actual influence. For unresolved lineage, record what is known and what still needs verification before distribution.
