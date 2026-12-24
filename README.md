@@ -10,7 +10,7 @@
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
 
-[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [Ghi công](#credits) · [KazeXor tự phát triển](#kazexor-work) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
+[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [KazeXor tự phát triển](#kazexor-work) · [Ghi công](#credits) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
 
 </div>
 
@@ -55,22 +55,6 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 [Kiểm tra tệp tải về](docs/PATCHES.md) · [Báo lỗi](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose)
 
-<a id="credits"></a>
-
-### Ghi công theo ứng dụng
-
-<a id="locket-credits"></a>
-
-| Ứng dụng | Nguồn và phần dùng lại | KazeXor sửa hoặc bổ sung |
-|---|---|---|
-| **Locket Widget** | [RyuuseiAkira](https://github.com/RyuuseiAkira/locket-patches) (Copyright (C) 2026 RyuuseiAkira) — bảng tra tính năng `BY_ID` và `fromId` đang dùng. [toidicakhia](https://github.com/toidicakhia/morphe-app-patches) (Copyright (C) 2026 toidicakhia) — header các bản cũ ghi nguồn ở mã màu giao diện và màu Gold, phông chữ, tra tên người dùng, nút zoom, caption ngày lễ, hiệu ứng reaction, đăng nhập email và sửa bundle Hermes. Bản giới hạn độ phân giải ảnh ghi toidicakhia là nguồn cảm hứng. Phạm vi theo từng bản cũ vẫn đang được đối chiếu. [Mã hiện hành](engineering/2026-12-20-locket-current-lineage.md) · [Lịch sử](docs/LOCKET_PROVENANCE.md) | Cập nhật danh mục, phân nhóm và bản dịch. Thêm nấc zoom tùy chỉnh, kiểu hiển thị và khung ảnh widget, ghép dải ảnh trên máy và xuất ảnh theo tháng vào thư mục người dùng chọn. [Tích hợp Locket 2.6.2](engineering/locket-688-dev-integration.md) · [Chuyển tính năng Studio](engineering/locket-688-legacy-ports.md) |
-| **Google Photos** | [Akash-Sriram](https://github.com/Akash-Sriram/morphe-google-photos) — sửa truy vấn timeline. [bearinmindcat](https://github.com/bearinmindcat/morphe-patches) — lọc feed. [RookieEnough](https://github.com/RookieEnough/De-Vanced), [hmy0901](https://github.com/hmy0901/GPhotos-MediaScanner), [lokesh-sparrow](https://github.com/lokesh-sparrow/loki-patches) và [rushiforai](https://github.com/rushiforai/morphe-patches) — nhóm xử lý media/DCIM. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — mẫu alias launcher. [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) — tích hợp đăng nhập. | Dọn thư viện ảnh, bảng EXIF trong trình xem và cử chỉ xem ảnh. Phần launcher tìm tài nguyên động và xử lý khi thiếu biểu tượng. [Hồ sơ Photos](docs/UPSTREAM.md) · [Đối chiếu launcher](docs/PROVENANCE_AUDIT.md#launcher-code-held-after-tracing-earlier-imports) |
-| **Netflix** | [semicoloncolonel](https://github.com/semicoloncolonel/mobile-morphe-patches) — bỏ qua intro, phát nền, điều khiển tự phát, PiP, giữ độ sáng, khóa xoay và danh mục ẩn. [ajstrick81](https://github.com/ajstrick81/morphe-androidtv-patches) — nguồn ghi công ở cấp ứng dụng. | Studio tùy chỉnh phụ đề và danh mục mã thể loại phim ngoại tuyến. [Hồ sơ Netflix](docs/UPSTREAM.md) |
-| **Zalo** | [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — hook thu hồi, đã đọc/đã nhận/đang nhập, ghi âm cuộc gọi, thanh định dạng và âm báo. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) và [zeldrisho](https://github.com/zeldrisho/morphe-patches) — sao lưu Drive qua MicroG. [QWEA0](https://github.com/QWEA0/Liquid-Glass-Android) — lớp hiệu ứng kính. [MrZen287](https://github.com/MrZen287/zensetting-patches) — nhận dạng bong bóng chat và quy đổi âm lịch, với thuật toán lịch ghi công Hồ Ngọc Đức và Jean Meeus. | Kho tin thu hồi có tìm kiếm, gộp công tắc đã đọc/đã nhận/đang nhập, tùy chọn cuộc gọi theo liên hệ, chèn kết quả tính vào ô chat và nghe thử âm báo. Thêm tùy chỉnh viền/nền bong bóng, loại trừ avatar và lịch có nút chuyển tháng, cùng VietQR, chia hóa đơn và che vùng ảnh. [Đối chiếu các phần sửa](docs/PROVENANCE_AUDIT.md#zalo-source-and-modification-notes) |
-| **CapCut** | Hồ sơ ghi hai bản vá là phần triển khai của KazeXor dựa trên đối chiếu APK gốc CapCut 20.8.0. | Làm rõ vạch phát và tiến độ xuất, cảnh báo thiếu dung lượng, giữ màn hình sáng khi xuất và thêm tùy chọn cài song song CapCut X0R. [Hồ sơ CapCut](engineering/2026-12-24-capcut-208-baseline.md) |
-
-[Nguồn Zalo ghi công ở cấp ứng dụng](docs/UPSTREAM.md) · [Hồ sơ nguồn theo tệp](docs/provenance-registry.json)
-
 <a id="kazexor-work"></a>
 
 ### KazeXor tự phát triển và nghiên cứu
@@ -87,6 +71,22 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 [Chi tiết từng bản vá, nguồn và dòng mã](docs/PATCH_CREDITS.md) · [Cách đối chiếu từng tệp](engineering/patch-credit-code-review.md) · [Hồ sơ KazeXor tự nghiên cứu](docs/PATCH_CREDITS.md#own-research)
 
+<a id="credits"></a>
+
+### Ghi công theo ứng dụng
+
+<a id="locket-credits"></a>
+
+| Ứng dụng | Nguồn và phần dùng lại | KazeXor sửa hoặc bổ sung |
+|---|---|---|
+| **Locket Widget** | [RyuuseiAkira](https://github.com/RyuuseiAkira/locket-patches) (Copyright (C) 2026 RyuuseiAkira) — bảng tra tính năng `BY_ID` và `fromId` đang dùng. [toidicakhia](https://github.com/toidicakhia/morphe-app-patches) (Copyright (C) 2026 toidicakhia) — header các bản cũ ghi nguồn ở mã màu giao diện và màu Gold, phông chữ, tra tên người dùng, nút zoom, caption ngày lễ, hiệu ứng reaction, đăng nhập email và sửa bundle Hermes. Bản giới hạn độ phân giải ảnh ghi toidicakhia là nguồn cảm hứng. Phạm vi theo từng bản cũ vẫn đang được đối chiếu. [Mã hiện hành](engineering/2026-12-20-locket-current-lineage.md) · [Lịch sử](docs/LOCKET_PROVENANCE.md) | Cập nhật danh mục, phân nhóm và bản dịch. Thêm nấc zoom tùy chỉnh, kiểu hiển thị và khung ảnh widget, ghép dải ảnh trên máy và xuất ảnh theo tháng vào thư mục người dùng chọn. [Tích hợp Locket 2.6.2](engineering/locket-688-dev-integration.md) · [Chuyển tính năng Studio](engineering/locket-688-legacy-ports.md) |
+| **Google Photos** | [Akash-Sriram](https://github.com/Akash-Sriram/morphe-google-photos) — sửa truy vấn timeline. [bearinmindcat](https://github.com/bearinmindcat/morphe-patches) — lọc feed. [RookieEnough](https://github.com/RookieEnough/De-Vanced), [hmy0901](https://github.com/hmy0901/GPhotos-MediaScanner), [lokesh-sparrow](https://github.com/lokesh-sparrow/loki-patches) và [rushiforai](https://github.com/rushiforai/morphe-patches) — nhóm xử lý media/DCIM. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — mẫu alias launcher. [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) — tích hợp đăng nhập. | Dọn thư viện ảnh, bảng EXIF trong trình xem và cử chỉ xem ảnh. Phần launcher tìm tài nguyên động và xử lý khi thiếu biểu tượng. [Hồ sơ Photos](docs/UPSTREAM.md) · [Đối chiếu launcher](docs/PROVENANCE_AUDIT.md#launcher-code-held-after-tracing-earlier-imports) |
+| **Netflix** | [semicoloncolonel](https://github.com/semicoloncolonel/mobile-morphe-patches) — bỏ qua intro, phát nền, điều khiển tự phát, PiP, giữ độ sáng, khóa xoay và danh mục ẩn. [ajstrick81](https://github.com/ajstrick81/morphe-androidtv-patches) — nguồn ghi công ở cấp ứng dụng. | Studio tùy chỉnh phụ đề và danh mục mã thể loại phim ngoại tuyến. [Hồ sơ Netflix](docs/UPSTREAM.md) |
+| **Zalo** | [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — hook thu hồi, đã đọc/đã nhận/đang nhập, ghi âm cuộc gọi, thanh định dạng và âm báo. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) và [zeldrisho](https://github.com/zeldrisho/morphe-patches) — sao lưu Drive qua MicroG. [QWEA0](https://github.com/QWEA0/Liquid-Glass-Android) — lớp hiệu ứng kính. [MrZen287](https://github.com/MrZen287/zensetting-patches) — nhận dạng bong bóng chat và quy đổi âm lịch, với thuật toán lịch ghi công Hồ Ngọc Đức và Jean Meeus. | Kho tin thu hồi có tìm kiếm, gộp công tắc đã đọc/đã nhận/đang nhập, tùy chọn cuộc gọi theo liên hệ, chèn kết quả tính vào ô chat và nghe thử âm báo. Thêm tùy chỉnh viền/nền bong bóng, loại trừ avatar và lịch có nút chuyển tháng, cùng VietQR, chia hóa đơn và che vùng ảnh. [Đối chiếu các phần sửa](docs/PROVENANCE_AUDIT.md#zalo-source-and-modification-notes) |
+| **CapCut** | Hồ sơ ghi hai bản vá là phần triển khai của KazeXor dựa trên đối chiếu APK gốc CapCut 20.8.0. | Làm rõ vạch phát và tiến độ xuất, cảnh báo thiếu dung lượng, giữ màn hình sáng khi xuất và thêm tùy chọn cài song song CapCut X0R. [Hồ sơ CapCut](engineering/2026-12-24-capcut-208-baseline.md) |
+
+[Nguồn Zalo ghi công ở cấp ứng dụng](docs/UPSTREAM.md) · [Hồ sơ nguồn theo tệp](docs/provenance-registry.json)
+
 [Báo sai hoặc thiếu ghi công](docs/PROVENANCE_AUDIT.md#attribution-corrections)
 
 ---
@@ -95,7 +95,7 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 ## English
 
-[Credits](#credits-en) · [KazeXor development and research](#kazexor-work-en)
+[KazeXor development and research](#kazexor-work-en) · [Credits](#credits-en)
 
 KazeXor adds features such as a recalled-message archive for Zalo, photo editing for Locket Widget, location metadata removal when sharing from Google Photos, and subtitle customization for Netflix. Patches with in-app switches can be toggled in **Aurora X0R** after you select them in Morphe.
 
@@ -143,6 +143,22 @@ The table reflects the current branch. For an older release, use the catalog at 
 
 ---
 
+<a id="kazexor-work-en"></a>
+
+### KazeXor's own development and research
+
+| App | KazeXor implementation | Evidence |
+|---|---|---|
+| **Locket Widget** | Configurable zoom stops built on the stock camera flow. | [Locket 2.6.2 integration notes](engineering/locket-688-dev-integration.md) · [Zoom implementation](patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketZoomTapInjection.kt) |
+| **Google Photos** | In-viewer EXIF panel showing camera settings and embedded location information. | [EXIF panel implementation](extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosExifHudController.java) |
+| **Netflix** | Subtitle studio with external subtitle selection and dual subtitles. | [Subtitle picker](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitlePickerActivity.java) · [Subtitle handling](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixExternalSubtitles.java) |
+| **Zalo** | Per-contact notes, bookmarks and reminders. | [Contact notes implementation](extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ContactNotes.java) |
+| **CapCut** | More visible playheads and export progress, plus a side-by-side CapCut X0R install option. | [Stock CapCut 20.8.0 research](engineering/2026-12-24-capcut-208-baseline.md) · [Accessibility settings implementation](extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java) |
+
+**Stock APK research.** The Locket notes document how the zoom stops attach to the existing camera flow. The CapCut notes record the APK version, SHA-256 and the findings used to implement the playhead, export progress and side-by-side installation changes.
+
+[Patch-by-patch credits with source lines](docs/PATCH_CREDITS.en.md) · [File comparison method](engineering/patch-credit-code-review.md#credited-file-comparison) · [KazeXor research records](docs/PATCH_CREDITS.en.md#own-research)
+
 <a id="credits-en"></a>
 
 ### Credits by app
@@ -163,22 +179,6 @@ The table reflects the current branch. For an older release, use the catalog at 
 </details>
 
 [Thông báo bản quyền / NOTICE](NOTICE) · [Hồ sơ theo tệp / File-level registry](docs/provenance-registry.json) · [Báo cáo nguồn mã / Provenance audit](docs/PROVENANCE_AUDIT.md) · [Lịch sử bản phát hành / Release inventory](engineering/release-source-inventory.tsv)
-
-<a id="kazexor-work-en"></a>
-
-### KazeXor's own development and research
-
-| App | KazeXor implementation | Evidence |
-|---|---|---|
-| **Locket Widget** | Configurable zoom stops built on the stock camera flow. | [Locket 2.6.2 integration notes](engineering/locket-688-dev-integration.md) · [Zoom implementation](patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketZoomTapInjection.kt) |
-| **Google Photos** | In-viewer EXIF panel showing camera settings and embedded location information. | [EXIF panel implementation](extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosExifHudController.java) |
-| **Netflix** | Subtitle studio with external subtitle selection and dual subtitles. | [Subtitle picker](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSubtitlePickerActivity.java) · [Subtitle handling](extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixExternalSubtitles.java) |
-| **Zalo** | Per-contact notes, bookmarks and reminders. | [Contact notes implementation](extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ContactNotes.java) |
-| **CapCut** | More visible playheads and export progress, plus a side-by-side CapCut X0R install option. | [Stock CapCut 20.8.0 research](engineering/2026-12-24-capcut-208-baseline.md) · [Accessibility settings implementation](extensions/capcut/src/main/java/app/zaxor/extension/capcut/CreatorSettings.java) |
-
-**Stock APK research.** The Locket notes document how the zoom stops attach to the existing camera flow. The CapCut notes record the APK version, SHA-256 and the findings used to implement the playhead, export progress and side-by-side installation changes.
-
-[Patch-by-patch credits with source lines](docs/PATCH_CREDITS.en.md) · [File comparison method](engineering/patch-credit-code-review.md#credited-file-comparison) · [KazeXor research records](docs/PATCH_CREDITS.en.md#own-research)
 
 [Report missing or incorrect attribution](docs/PROVENANCE_AUDIT.md#attribution-corrections)
 
