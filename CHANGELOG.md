@@ -1,3 +1,14 @@
+## [1.163.0-dev.41](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.40...v1.163.0-dev.41) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** restore local film strip and photo sharing ([0dfab82](https://github.com/k4z3x0r/kazexor-patches/commit/0dfab82b66265caf1fad0c8845bf3a309d42ef0f))
+
+### 🐛 Bug Fixes
+
+* **locket:** synchronize feature matrix with restored patches ([7682da8](https://github.com/k4z3x0r/kazexor-patches/commit/7682da841d5717c9186fa811486f4a435865ffa1))
+* **locket:** update portfolio patch count assertion ([36af603](https://github.com/k4z3x0r/kazexor-patches/commit/36af60351e60f9d877c1e3efe50d3b7efba39745))
+
 ## [1.163.0-dev.40](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.39...v1.163.0-dev.40) (2026-12-23)
 
 ### ✨ New Features
