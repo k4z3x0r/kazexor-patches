@@ -647,3 +647,15 @@ account's slots. Test normal and floating chat, account switch, locked
 chat and view replacement. The regression was authored but not run.
 The existing caption/bubble anchors alone do not prove sender, fill or
 chat-lifecycle bindings. The full selection remains unlisted on preview.
+
+### Inbox filter UI follows proven row capabilities
+
+The structural row binding can distinguish groups and explicit tag
+assignments but does not establish unread, stranger or OA status.
+When only that binding is present, the dock, swipe order and settings
+offer supported modes. Unsupported saved defaults fall back to All at
+runtime; preferences are not reset by that fallback. The visibility
+picker changes only modes it can display. Existing complete legacy
+classification keeps its choices. Unit regression added, not run.
+The native Work Labels flag override is unchanged and this does not
+enable the full suite on 261202903.

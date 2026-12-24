@@ -2712,7 +2712,7 @@ public final class ZaxorSettingsPage {
             TextView visibleTabsLabel = ZaloUi.rowTitle(visibleTabsRow);
             Runnable updateVisibleTabsNote = () -> {
                 String summary = InboxFilter.formatVisibleModesSummary(
-                    InboxFilter.getVisibleModes(context), vietnamese);
+                    InboxFilter.getEffectiveVisibleModes(context), vietnamese);
                 ZaloUi.setRowNote(visibleTabsLabel, visibleTabsTitle, summary, ZaloUi.secondaryText(darkMode));
             };
             updateVisibleTabsNote.run();
@@ -4665,7 +4665,7 @@ public final class ZaxorSettingsPage {
         String title = vietnamese ? "Bộ lọc mặc định khi mở Tin nhắn" : "Default inbox filter on launch";
         View row = ZaloUi.row(context, title, ZaloUi.zdsIcon(context, "grid_view", darkMode), true, darkMode, null);
         TextView label = ZaloUi.rowTitle(row);
-        InboxFilter.Mode[] modes = InboxFilter.Mode.values();
+        InboxFilter.Mode[] modes = InboxFilter.supportedModeOptions(true);
         String[] labels = new String[modes.length];
         for (int i = 0; i < modes.length; i++) {
             labels[i] = modes[i].label(vietnamese);

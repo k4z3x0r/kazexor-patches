@@ -1237,17 +1237,18 @@ public final class ChatTags {
         final Runnable[] rebuildBuiltInRef = new Runnable[1];
         rebuildBuiltInRef[0] = () -> {
             builtInGrid.removeAllViews();
-            Set<InboxFilter.Mode> visible = InboxFilter.getVisibleModes(activity);
+            Set<InboxFilter.Mode> visible = InboxFilter.getEffectiveVisibleModes(activity);
+            InboxFilter.Mode[] supportedModes = InboxFilter.supportedModeOptions(false);
             int accent = ZaloUi.accentColor(dark);
             int perRow = 4;
-            int total = InboxFilter.TOGGLEABLE_MODES.length;
+            int total = supportedModes.length;
             for (int start = 0; start < total; start += perRow) {
                 LinearLayout chipRow = new LinearLayout(activity);
                 chipRow.setOrientation(LinearLayout.HORIZONTAL);
                 chipRow.setGravity(Gravity.CENTER_VERTICAL);
                 int end = Math.min(total, start + perRow);
                 for (int idx = start; idx < end; idx++) {
-                    final InboxFilter.Mode mode = InboxFilter.TOGGLEABLE_MODES[idx];
+                    final InboxFilter.Mode mode = supportedModes[idx];
                     final boolean active = visible.contains(mode);
                     TextView pill = new TextView(activity);
                     pill.setText((active ? "\u2713 " : "") + mode.label(vi));

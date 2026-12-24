@@ -337,7 +337,7 @@ public final class InboxFilter {
         if (context == null) return Collections.singletonList(TabSlot.ofMode(Mode.ALL));
         boolean tagsEnabled = ChatTags.isEnabled(context);
         List<ChatTags.Tag> tags = tagsEnabled ? ChatTags.getTags(context) : Collections.emptyList();
-        return buildTabOrder(tagsEnabled, tags, getVisibleModes(context));
+        return buildTabOrder(tagsEnabled, tags, getEffectiveVisibleModes(context));
     }
 
     /** Pure check: should horizontal swipe hand off to the outer MainTab dock ViewPager? */
@@ -446,6 +446,29 @@ public final class InboxFilter {
         return parseVisibleModes(raw);
     }
 
+    private static boolean hasStatusBinding() {
+        String bound = bakedFilterRowType();
+        return bound.isEmpty() || LEGACY_FILTER_ROW_TYPE.equals(bound);
+    }
+
+    static Set<Mode> supportedModes(Set<Mode> modes, boolean hasStatus) {
+        Set<Mode> visible = EnumSet.noneOf(Mode.class);
+        for (Mode mode : modes) {
+            if (canApplyFilter(mode, false, hasStatus)) visible.add(mode);
+        }
+        return visible;
+    }
+
+    public static Set<Mode> getEffectiveVisibleModes(Context context) {
+        return supportedModes(getVisibleModes(context), hasStatusBinding());
+    }
+
+    public static Mode[] supportedModeOptions(boolean includeAll) {
+        Set<Mode> options = supportedModes(EnumSet.allOf(Mode.class), hasStatusBinding());
+        if (!includeAll) options.remove(Mode.ALL);
+        return options.toArray(new Mode[0]);
+    }
+
     public static boolean isModeVisible(Context context, Mode mode) {
         if (mode == null || mode == Mode.ALL) return true;
         return getVisibleModes(context).contains(mode);
@@ -530,11 +553,12 @@ public final class InboxFilter {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final Set<Mode> current = getVisibleModes(activity);
-        final CheckBox[] boxes = new CheckBox[TOGGLEABLE_MODES.length];
+        final Mode[] options = supportedModeOptions(false);
+        final CheckBox[] boxes = new CheckBox[options.length];
         final boolean[] syncing = { false };
 
-        for (int i = 0; i < TOGGLEABLE_MODES.length; i++) {
-            final Mode mode = TOGGLEABLE_MODES[i];
+        for (int i = 0; i < options.length; i++) {
+            final Mode mode = options[i];
             LinearLayout row = new LinearLayout(activity);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -572,8 +596,8 @@ public final class InboxFilter {
 
         Runnable applyPreset = () -> {
             syncing[0] = true;
-            for (int i = 0; i < TOGGLEABLE_MODES.length; i++) {
-                boxes[i].setChecked(current.contains(TOGGLEABLE_MODES[i]));
+            for (int i = 0; i < options.length; i++) {
+                boxes[i].setChecked(current.contains(options[i]));
             }
             syncing[0] = false;
             setVisibleModes(activity, current);
@@ -591,8 +615,10 @@ public final class InboxFilter {
         minimalBtn.setPadding(ZaloUi.px(activity, 4), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 8), ZaloUi.px(activity, 8));
         minimalBtn.setOnClickListener(v -> {
-            current.clear();
-            current.addAll(defaultVisibleModes());
+            for (Mode mode : options) {
+                if (defaultVisibleModes().contains(mode)) current.add(mode);
+                else current.remove(mode);
+            }
             applyPreset.run();
         });
         actions.addView(minimalBtn);
@@ -603,8 +629,7 @@ public final class InboxFilter {
         allBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 6), ZaloUi.px(activity, 8));
         allBtn.setOnClickListener(v -> {
-            current.clear();
-            current.addAll(allToggleableModes());
+            Collections.addAll(current, options);
             applyPreset.run();
         });
         actions.addView(allBtn);
@@ -615,7 +640,7 @@ public final class InboxFilter {
         noneBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 6), ZaloUi.px(activity, 8));
         noneBtn.setOnClickListener(v -> {
-            current.clear();
+            for (Mode mode : options) current.remove(mode);
             applyPreset.run();
         });
         actions.addView(noneBtn);
@@ -672,12 +697,14 @@ public final class InboxFilter {
 
     public static Mode defaultMode(Context context) {
         if (context == null) return Mode.ALL;
-        return parseMode(ZaxorPrefs.of(context).getString(ZaxorPrefs.DEFAULT_INBOX_FILTER, "ALL"));
+        Mode saved = parseMode(ZaxorPrefs.of(context).getString(ZaxorPrefs.DEFAULT_INBOX_FILTER, "ALL"));
+        return canApplyFilter(saved, false, hasStatusBinding()) ? saved : Mode.ALL;
     }
 
     public static void setDefaultMode(Context context, Mode mode) {
         if (context == null) return;
         Mode next = mode == null ? Mode.ALL : mode;
+        if (!canApplyFilter(next, false, hasStatusBinding())) return;
         ZaxorPrefs.of(context).edit().putString(ZaxorPrefs.DEFAULT_INBOX_FILTER, next.name()).apply();
         if (next != Mode.ALL && !isModeVisible(context, next)) {
             setModeVisible(context, next, true);
@@ -698,7 +725,7 @@ public final class InboxFilter {
     }
 
     public static void setActiveMode(Mode mode) {
-        Mode next = mode == null ? Mode.ALL : mode;
+        Mode next = mode == null || !canApplyFilter(mode, false, hasStatusBinding()) ? Mode.ALL : mode;
         defaultApplied = true;
         if (activeMode == next && activeTagId == null) return;
         activeMode = next;
@@ -864,8 +891,7 @@ public final class InboxFilter {
             tagFilter = null;
         }
         Mode mode = activeMode;
-        String boundType = bakedFilterRowType();
-        boolean hasLegacyStatus = boundType.isEmpty() || LEGACY_FILTER_ROW_TYPE.equals(boundType);
+        boolean hasLegacyStatus = hasStatusBinding();
         if (!canApplyFilter(mode, tagFilter != null, hasLegacyStatus)) {
             return items;
         }
@@ -1590,7 +1616,7 @@ public final class InboxFilter {
         View row = resolveNativeLabelRowRoot(bar, handle);
         if (row == null) return false;
 
-        Set<Mode> modes = getVisibleModes(ctx);
+        Set<Mode> modes = getEffectiveVisibleModes(ctx);
         boolean hideNativePriorityOther = barVisible
             && (isHideNativeTabsEnabled(ctx)
                 || (!modes.contains(Mode.PRIORITY) && !modes.contains(Mode.OTHER)));
@@ -1788,7 +1814,7 @@ public final class InboxFilter {
             boolean showCounts = isShowCountsEnabled(context);
             boolean tagsEnabled = ChatTags.isEnabled(context);
             List<ChatTags.Tag> tags = tagsEnabled ? ChatTags.getTags(context) : Collections.emptyList();
-            Set<Mode> visibleModes = getVisibleModes(context);
+            Set<Mode> visibleModes = getEffectiveVisibleModes(context);
             String scrollTarget = pendingScrollTagId;
             pendingScrollTagId = null;
 
