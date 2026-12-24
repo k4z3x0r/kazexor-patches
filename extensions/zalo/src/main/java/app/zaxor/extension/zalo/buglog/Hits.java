@@ -615,6 +615,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.HIGHLIGHTED_CHAT_FILTER);
     }
 
+    public static void localOaTimedMute() {
+        ZaxorLog.hit(Patch.LOCAL_OA_TIMED_MUTE);
+    }
+
     public static void hideQuickMediaButtons() {
         ZaxorLog.hit(Patch.HIDE_QUICK_MEDIA_BUTTONS);
     }

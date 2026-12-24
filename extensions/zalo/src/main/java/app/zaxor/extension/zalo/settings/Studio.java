@@ -82,7 +82,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
                 case "adaptive": en="Check system conditions when Zalo requests preload or autoplay.";vi="Kiểm tra trạng thái máy khi Zalo yêu cầu tải trước hoặc tự phát.";break;
                 case "eco":en="Stop feed video, GIF and sticker autoplay and reduce preloading.";vi="Tắt tự phát video, GIF, sticker và hạn chế tải trước bảng tin.";break;
             }
-            row(box,c,prefs,dark,lang,PREFIX+o[0],o[1],o[2],en,vi);
+            if (!LocalNotificationRules.isApplied() || !"quiet".equals(o[0])) row(box,c,prefs,dark,lang,PREFIX+o[0],o[1],o[2],en,vi);
         }
         if(available("lab901d_toolbar")) button(box,c,dark,tr(lang,"Choose composer shortcuts","Chọn nút soạn tin"),()->{
             Activity a=ZaloEnv.topActivity(c);if(a==null)return;
@@ -140,7 +140,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
     static String key(String kind,String ac,String id){String t=ConversationTools.token(ac,id);return t==null?null:PREFIX+kind+"_"+t;}
     static boolean quiet(long until,long now){return until>now&&until-now<=7L*86400000;}
     public static boolean muted(Object profile,Object message){
-        try{Context c=ctx();if(message==null||!enabled(c,"quiet"))return false;
+        try{Context c=ctx();if(LocalNotificationRules.isApplied()||message==null||!enabled(c,"quiet"))return false;
             Method m=OfficialAccounts.class.getDeclaredMethod("messageThreadUid",Object.class);m.setAccessible(true);
             String k=key("until",account(),(String)m.invoke(null,message));boolean active=k!=null&&quiet(ZaxorPrefs.of(c).getLong(k,0),System.currentTimeMillis());if(active)Transparency.hit("quiet");return active;
         }catch(Exception|LinkageError ignored){return false;}

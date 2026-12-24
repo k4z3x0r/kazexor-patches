@@ -98,6 +98,14 @@ public final class NotificationPrivacyShield {
      * the original (Mode 0 / Mode 1 / exempt) or a freshly built clean stealth {@link Notification} (Mode 2).
      */
     private static final ThreadLocal<java.lang.ref.WeakReference<Object>> POST_MODEL_CONTEXT = new ThreadLocal<>();
+    private static final ThreadLocal<Notification> SUPPRESSED_ORIGINAL = new ThreadLocal<>();
+
+    /** Called immediately on the skip path so later host bookkeeping retains its original input. */
+    public static Notification takeSuppressedOriginal() {
+        Notification original = SUPPRESSED_ORIGINAL.get();
+        SUPPRESSED_ORIGINAL.remove();
+        return original;
+    }
 
     /** Fallback entry hook when {@code p3} is a high register ({@code >= 16}) at dispatch site. */
     public static void enterPostContext(Object notifModel) {
@@ -141,6 +149,7 @@ public final class NotificationPrivacyShield {
 
     @SuppressWarnings("deprecation")
     public static Notification apply(int notificationId, Notification notification, Object notifModel) {
+        SUPPRESSED_ORIGINAL.remove();
         if (notification == null) return null;
         try {
             Context context = ZaloEnv.appContext(Patch.NOTIFICATION_PRIVACY_SHIELD);
@@ -156,6 +165,12 @@ public final class NotificationPrivacyShield {
             String channelId = Build.VERSION.SDK_INT >= 26 ? safe(notification.getChannelId()) : "";
             boolean exempt = shouldExempt(notification.flags, notification.category,
                     notification.fullScreenIntent != null, extraType, channelId);
+            if (!exempt && app.zaxor.extension.zalo.settings.LocalNotificationRules.isApplied()
+                    && app.zaxor.extension.zalo.settings.LocalNotificationRules.suppressMessageAlert(
+                        context, visibleConversationId(context, notification, notifModel))) {
+                SUPPRESSED_ORIGINAL.set(notification);
+                return null;
+            }
             if (!exempt && mode != MODE_STEALTH_ALL) {
                 notification = app.zaxor.extension.zalo.settings.ConversationTools.group(notification, notifModel);
             }

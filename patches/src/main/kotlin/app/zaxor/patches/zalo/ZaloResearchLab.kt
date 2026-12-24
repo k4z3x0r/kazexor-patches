@@ -101,8 +101,20 @@ val labOA = patch(
     description = "Filter blocked IDs in inbox and alerts, and set per-chat mute deadlines.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch, hideOfficialAccountsPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(notificationPrivacyShieldPatch)
+    extendWith(ZALO_EXTENSION_FILE)
+    execute {
+        registerApplied(PatchId.LOCAL_OA_TIMED_MUTE)
+        bindFilterRowAccess(requireBinding = true)
+        bindInboxRefresh()
+        installSharedConversationMenuHook(PatchId.LOCAL_OA_TIMED_MUTE)
+        val filter = ZaloMessagesViewAnchor.wrapMessagesListReturns(
+            "Lapp/zaxor/extension/zalo/settings/LocalNotificationRules;", "filterRows",
+        )
+        registerHooks(PatchId.LOCAL_OA_TIMED_MUTE, filter)
+        bakeStringStub("Lapp/zaxor/extension/zalo/settings/LocalNotificationRules;", "bakedBinding", "ready")
+    }
 }
 
 @Suppress("unused")

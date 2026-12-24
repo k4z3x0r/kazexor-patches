@@ -19,6 +19,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
     "Voice Note Mic Gain & Noise Gate DSP",
     "Highlighted Chat Filter",
+    "Local OA List and Timed Chat Mute",
     "Adaptive Launcher Icon Studio",
     "Confirm Calls in Floating Chats",
     "Visible Profile Image Export",

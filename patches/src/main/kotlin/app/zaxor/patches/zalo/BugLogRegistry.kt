@@ -188,6 +188,7 @@ internal object PatchId {
     const val DUAL_PANE_FOLDABLE_LAYOUT = "dual-pane-foldable-layout"
     const val COMPACT_INBOX_LAYOUT = "compact-inbox-layout"
     const val HIGHLIGHTED_CHAT_FILTER = "highlighted-chat-filter"
+    const val LOCAL_OA_TIMED_MUTE = "local-oa-timed-mute"
     const val HIDE_QUICK_MEDIA_BUTTONS = "hide-quick-media-buttons"
     const val HIDDEN_ZALO_FEATURES = "hidden-zalo-features"
     const val IMPROVE_CAMERA_CAPTURE_QUALITY = "improve-camera-capture-quality"

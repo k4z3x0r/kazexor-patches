@@ -150,7 +150,14 @@ internal val notificationPrivacyShieldPatch = patch {
                 dispatchIdx + 1,
                 """
                     move-result-object v$notifReg
+                    if-nez v$notifReg, :aurora_notify
+                    invoke-static {}, $NOTIFICATION_PRIVACY->takeSuppressedOriginal()Landroid/app/Notification;
+                    move-result-object v$notifReg
+                    goto :aurora_after_notify
+                    :aurora_notify
                     $originalInvoke
+                    :aurora_after_notify
+                    nop
                 """.trimIndent(),
             )
         }

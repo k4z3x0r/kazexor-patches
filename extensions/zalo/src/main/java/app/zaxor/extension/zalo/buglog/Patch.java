@@ -322,6 +322,7 @@ public enum Patch {
     DUAL_PANE_FOLDABLE_LAYOUT("dual-pane-foldable-layout", "ui.DualPaneFoldableLayout"),
     COMPACT_INBOX_LAYOUT("compact-inbox-layout", "messages.CompactInboxLayout"),
     HIGHLIGHTED_CHAT_FILTER("highlighted-chat-filter", "settings.ConversationTools"),
+    LOCAL_OA_TIMED_MUTE("local-oa-timed-mute", "settings.LocalNotificationRules"),
     HIDE_QUICK_MEDIA_BUTTONS("hide-quick-media-buttons", "chat.MinimalMediaButtons"),
     HIDDEN_ZALO_FEATURES("hidden-zalo-features", "extras.ZaloRemoteConfig"),
     IMPROVE_CAMERA_CAPTURE_QUALITY("improve-camera-capture-quality", "media.CameraQualityEngine"),

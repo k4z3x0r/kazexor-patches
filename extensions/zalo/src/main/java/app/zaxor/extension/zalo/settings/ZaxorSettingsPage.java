@@ -2950,6 +2950,8 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_NOTIFICATION_PRIVACY_SHIELD) != 0) {
             addNotificationPrivacyRow(list, context, prefs, darkMode, vietnamese);
+            if (LocalNotificationRules.isApplied()) LocalNotificationRules.rows(list, context, prefs, darkMode,
+                AuroraI18n.resolveForAurora(context, vietnamese));
             if (Wave901.standaloneNotificationTools()) {
                 String language = AuroraI18n.resolveForAurora(context, vietnamese);
                 ConversationTools.notificationGroupRow(list, context, prefs, darkMode, language);
@@ -5659,6 +5661,7 @@ public final class ZaxorSettingsPage {
                 prefs.edit().putBoolean(key, checked).apply();
                 ZaloRemoteConfig.invalidateCache();
                 if (Wave901.standaloneHighlightTools() && ConversationTools.isHighlightKey(key)) ConversationTools.refreshHighlights();
+                if (LocalNotificationRules.isApplied() && DeviceTools.OA.equals(key)) LocalNotificationRules.refresh();
             });
         ZaloUi.setRowNote(ZaloUi.rowTitle(row), label, AuroraI18n.selectEnViOrTr(language, noteEn, noteVi), dark);
         SettingsSearch.tagKeywords(row, en + " " + vi + " " + keywords);

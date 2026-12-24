@@ -83,7 +83,7 @@ final class SelectionCatalog {
         new SelectionReview("Inline 8-Language Chat Translator & Smart Auto-Reply", true, "d11c270e", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.INLINE_MESSAGE_TRANSLATOR, Patch.SMART_AUTO_REPLY),
         new SelectionReview("Local OA List and Timed Chat Mute", true, "71cc45cd", "BLUETOOTH_CONNECT",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.HIDE_OA_ACCOUNTS_IN_MESSAGES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.LOCAL_OA_TIMED_MUTE, Patch.NOTIFICATION_PRIVACY_SHIELD),
         new SelectionReview("Lossless Original Photos & Wall Picker", true, "5129dfd5, 8477dfd4", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.SEND_PHOTOS_IN_ORIGINAL_QUALITY, Patch.WALL_COMMENT_GOOGLE_PHOTOS_PICKER),
         new SelectionReview("Metered Network Photo Rules", true, "71cc45cd", "",

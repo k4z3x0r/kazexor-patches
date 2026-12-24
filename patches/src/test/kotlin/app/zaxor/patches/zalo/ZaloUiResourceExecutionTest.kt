@@ -178,9 +178,13 @@ class ZaloUiResourceExecutionTest {
                     (dispatchCode[it] as? ReferenceInstruction)?.reference?.toString() ==
                         "Ljji;->d(ILandroid/app/Notification;)V"
                 }
-                assertEquals(Opcode.MOVE_RESULT_OBJECT, dispatchCode[dispatch - 1].opcode)
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, dispatchCode[dispatch - 5].opcode)
                 assertEquals("$NOTIFICATION_PRIVACY->apply(ILandroid/app/Notification;)Landroid/app/Notification;",
-                    (dispatchCode[dispatch - 2] as ReferenceInstruction).reference.toString())
+                    (dispatchCode[dispatch - 6] as ReferenceInstruction).reference.toString())
+                assertEquals(Opcode.IF_NEZ, dispatchCode[dispatch - 4].opcode)
+                assertEquals("$NOTIFICATION_PRIVACY->takeSuppressedOriginal()Landroid/app/Notification;",
+                    (dispatchCode[dispatch - 3] as ReferenceInstruction).reference.toString())
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, dispatchCode[dispatch - 2].opcode)
             }
         }
         val scratch = Files.createTempDirectory("zalo-preview-privacy-hooks-").toFile()

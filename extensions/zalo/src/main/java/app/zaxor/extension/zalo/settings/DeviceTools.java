@@ -37,7 +37,7 @@ public final class DeviceTools {
             "Adds a generic phone alert for watch mirroring. Requires notifications. Disabled while Call Shield is on.","Thêm thông báo không có tên người gọi. Cần bật thông báo trên đồng hồ. Tạm dừng khi bật lá chắn cuộc gọi.");
         row(box,c,p,dark,lang,AUDIO,"Prefer speaker over watch for video","Ưu tiên loa ngoài khi gọi video với đồng hồ",
             "Only when the active audio device is a recognized watch. Other headsets take priority.","Chỉ khi âm thanh đang qua đồng hồ đã nhận diện và có quyền Bluetooth. Ưu tiên tai nghe khác.");
-        row(box,c,p,dark,lang,OA,"Strict local OA block list","Chặn OA theo danh sách trên máy",
+        if (!LocalNotificationRules.isApplied()) row(box,c,p,dark,lang,OA,"Strict local OA block list","Chặn OA theo danh sách trên máy",
             "Hide explicitly blocked IDs from the inbox and suppress alerts even before OA detection. No server changes.","Ẩn và tắt thông báo của OA trong danh sách chặn ngay cả khi chưa nhận diện được OA. Không đổi đăng ký trên máy chủ.");
     }
     static boolean allowedWindow(int flags){return (flags&WindowManager.LayoutParams.FLAG_SECURE)==0;}
@@ -183,13 +183,13 @@ public final class DeviceTools {
     }
     static boolean blocked(Context c,String id){return ConversationTools.valid(id)&&!id.startsWith("group_")&&!id.equals(account())&&OfficialAccounts.isUidBlocked(c,id);}
     public static boolean blockAlert(Object profile,Object msg){
-        try{Context c=ctx();if(!on(c,OA)||msg==null)return false;
+        try{Context c=ctx();if(LocalNotificationRules.isApplied()||!on(c,OA)||msg==null)return false;
             java.lang.reflect.Method m=OfficialAccounts.class.getDeclaredMethod("messageThreadUid",Object.class);m.setAccessible(true);
             return blocked(c,(String)m.invoke(null,msg));
         }catch(Exception | LinkageError ignored){return false;}
     }
     public static List<?> restrict(List<?> rows){
-        try{Context c=ctx();if(rows==null||rows.isEmpty()||!on(c,OA))return rows;
+        try{Context c=ctx();if(LocalNotificationRules.isApplied()||rows==null||rows.isEmpty()||!on(c,OA))return rows;
             ArrayList<Object> result=new ArrayList<>();for(Object item:rows)if(!blocked(c,ConversationTools.rowId(item)))result.add(item);
             return result.size()==rows.size()?rows:result;
         }catch(RuntimeException | LinkageError ignored){return rows;}

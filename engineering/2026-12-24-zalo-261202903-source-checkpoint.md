@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 30 named selections explicitly declare the experimental
-  ARM64 target; the remaining 55 do not declare it. The `dev.71` catalog
+- Source candidate: 31 named selections explicitly declare the experimental
+  ARM64 target; the remaining 54 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -535,4 +535,24 @@ still checks the OA predicate before reading `"menu"`. The matching
 notification routine at `0x256b04` now has a fifth argument. Its entry
 and the profile flag do not establish the complete row/profile identity
 or native mute state used by the current extension. No OA filter was
-enabled. The suite is not in the preview allowlist; count is unchanged.
+enabled by that audit. The broader OA and zStyle suite is not in the preview allowlist.
+
+### Local OA List and Timed Chat Mute enabled in experimental source
+
+The standalone selection reuses the audited inbox list and notification
+dispatcher on 261202903, and the native long-press menu for choosing a
+mute deadline. It does not call the OA early-processing hook with its
+shifted argument frame or write to the native mute repository. Explicit
+OA IDs are editable per account. Only identified, unlocked conversation
+rows and visible direct/group message notifications are eligible; calls,
+system notifications, missing model IDs and changed accounts retain stock
+behavior. A blocked ID alone is not a statement that the profile is an OA.
+
+The dispatch wrapper skips only the posting invocation, then restores
+the original notification register for subsequent host bookkeeping.
+A deadline equal to or earlier than now never suppresses a message.
+If installed alongside the Lab, its duplicate toggles and legacy local
+notification lookups are skipped. Test the exact OA notification types
+and mixed dispatch paths on-device; unrecognized notification types
+remain unchanged. Updated the pinned fixture and added source tests for
+exact list matching and timeout boundaries; these tests are NOT_RUN.
