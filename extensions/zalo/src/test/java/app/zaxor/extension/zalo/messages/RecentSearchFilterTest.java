@@ -99,6 +99,30 @@ public class RecentSearchFilterTest {
         assertSame(Collections.emptyList(), RecentSearchFilter.typedContacts(Collections.emptyList()));
     }
 
+    @Test public void directProfilesAndWrappersUseTheSameLockCheck() {
+        Profile visible = new Profile("visible", "Visible contact");
+        Profile locked = new Profile("locked", "Locked contact");
+        StockSearchRow wrapped = new StockSearchRow(visible, visible);
+        List<Object> rows = Arrays.asList(visible, locked, wrapped, new Object(), visible);
+        RecentSearchFilter.ProfileReader reader = new RecentSearchFilter.ProfileReader(Profile.class.getName(), "id", "display");
+        assertEquals(Arrays.asList(visible, wrapped, visible), RecentSearchFilter.select(rows, true, false,
+            (row, id) -> false, "locked"::equals, reader));
+        assertEquals("Visible contact", reader.title(visible));
+        assertEquals(5, rows.size());
+    }
+
+    private static final class InvalidProfile {
+        static final String id = "wrong-account";
+        final int display = 1;
+    }
+
+    @Test public void staticIdentityAndNonStringTitleAreNotAccepted() {
+        RecentSearchFilter.ProfileReader reader = new RecentSearchFilter.ProfileReader(
+            InvalidProfile.class.getName(), "id", "display");
+        assertNull(reader.apply(new InvalidProfile()));
+        assertNull(reader.title(new InvalidProfile()));
+    }
+
     private static final class Snippet { final Data data = new Data(); }
     private static final class Data { final Owner model = new Owner(); }
     private static final class Owner { final String sender = "friend", conversation = "group"; }

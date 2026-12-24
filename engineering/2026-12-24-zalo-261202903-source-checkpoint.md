@@ -236,3 +236,21 @@ chat, an incoming call and a notification missing its model. Set a window
 straddling midnight and check start/end boundaries; disable each control
 separately. The new type predicate unit case and existing patcher fixtures
 were not run in the source-only batch.
+
+## Typed search profile reader — partial fix
+
+The search filter previously required a wrapper containing a `ContactProfile`
+reference; a result supplied directly as `ContactProfile` was treated as
+unreadable and discarded with the hidden-chat shield active. The source now
+reads an exact profile object using the same patch-bound ID and name fields
+as wrapped results, and applies the same lock check. Static and non-string
+fields are rejected. Unrecognized rows and wrappers with conflicting
+profiles remain excluded while the shield is on. The host list is not
+modified, and disabling the filters preserves the stock result list.
+
+The existing DEX evidence identifies the typed contact model constructors,
+but does not establish which row shapes the failing query returned. Added
+unrun unit cases for mixed direct/wrapped rows, rejection of locked rows,
+and static or wrong-type fields. Reproduce on stock and with the filter on
+and off before calling the reported missing-contacts bug fixed. Neither
+search-related suite gained a new compatibility target in this change.

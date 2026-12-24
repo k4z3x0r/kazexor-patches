@@ -140,6 +140,7 @@ public final class RecentSearchFilter {
         private Class<?> owner;
         private Field[] profiles;
         private Field uid, title;
+        private boolean directProfile;
 
         ProfileReader() {
             this("com.zing.zalo.control.ContactProfile", profileUidField(), profileNameField());
@@ -155,18 +156,23 @@ public final class RecentSearchFilter {
             if (row == null) return null;
             if (row.getClass() != owner) {
                 owner = null;
+                directProfile = row.getClass().getName().equals(typeName);
                 List<Field> matches = new ArrayList<>();
-                for (Field candidate : row.getClass().getDeclaredFields()) {
-                    if (Modifier.isStatic(candidate.getModifiers()) || !candidate.getType().getName().equals(typeName)) continue;
-                    candidate.setAccessible(true);
-                    matches.add(candidate);
+                if (!directProfile) {
+                    for (Field candidate : row.getClass().getDeclaredFields()) {
+                        if (Modifier.isStatic(candidate.getModifiers()) || !candidate.getType().getName().equals(typeName)) continue;
+                        candidate.setAccessible(true);
+                        matches.add(candidate);
+                    }
                 }
                 profiles = matches.toArray(new Field[0]);
-                Class<?> profileType = matches.isEmpty() ? null : matches.get(0).getType();
-                uid = ZaloReflectCache.findField(profileType, uidName);
-                title = ZaloReflectCache.findField(profileType, titleName);
+                Class<?> profileType = directProfile ? row.getClass()
+                    : matches.isEmpty() ? null : matches.get(0).getType();
+                uid = stringField(profileType, uidName);
+                title = stringField(profileType, titleName);
                 owner = row.getClass();
             }
+            if (directProfile) return row;
             if (profiles.length == 0) return null;
             // Stock SearchedContact keeps the same profile in two fields. Only accept
             // aliases of one object; conflicting or partially initialized rows fail closed.
@@ -175,6 +181,12 @@ public final class RecentSearchFilter {
                 if (profiles[i].get(row) != profile) return null;
             }
             return profile;
+        }
+
+        private static Field stringField(Class<?> type, String name) {
+            Field field = ZaloReflectCache.findField(type, name);
+            return field != null && field.getType() == String.class && !Modifier.isStatic(field.getModifiers())
+                ? field : null;
         }
 
         String title(Object row) {
