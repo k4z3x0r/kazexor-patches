@@ -121,6 +121,32 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertEquals(1, tabs.getChildCount());
     }
 
+    @Test
+    public void classicSearchRestoresOwnedTabStylesAndLeavesHostUpdatesAlone() {
+        ClassicTabsWithScroll tabs = new ClassicTabsWithScroll(activity);
+        View pager = new View(activity);
+        Drawable original = new ColorDrawable(0xFF112233);
+        Drawable updated = new ColorDrawable(0xFF445566);
+        tabs.setBackground(original);
+        tabs.k.setAlpha(0.8f);
+        tabs.d.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+        tabs.setLayoutParams(new FrameLayout.LayoutParams(320, 92));
+
+        SearchScreenGlass.TabStyle style = SearchScreenGlass.installTabs(tabs, pager);
+        tabs.e.setBackground(updated);
+        style.restore();
+        style.restore();
+
+        assertSame(original, tabs.getBackground());
+        assertSame(updated, tabs.e.getBackground());
+        assertEquals(0.8f, tabs.k.getAlpha(), 0f);
+        assertEquals(View.OVER_SCROLL_ALWAYS, tabs.d.getOverScrollMode());
+        assertEquals(92, tabs.getLayoutParams().height);
+        assertEquals(0, tabs.getChildCount());
+        SearchScreenGlass.installTabs(tabs, pager);
+        assertEquals(1, tabs.getChildCount());
+    }
+
     @Before
     public void setUp() {
         // The simulated host hook is process-wide; Robolectric can reuse the sandbox.
