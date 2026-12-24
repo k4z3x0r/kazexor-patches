@@ -30,8 +30,10 @@ private object NotificationHistoryPostFingerprint : Fingerprint(
     ),
 )
 
-/** Keep both optional hooks on the branch that accepted the account, not at method entry. */
-internal fun insertAcceptedNotificationHook(post: MutableMethod, call: String) {
+internal const val NOTIFICATION_POST_CLOCK = "invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J"
+
+/** Find the clock call on the branch that accepted the account, not at method entry. */
+internal fun acceptedNotificationHookIndex(post: MutableMethod): Int {
     val implementation = checkNotNull(post.implementation)
     val code = implementation.instructions.toList()
     val skipped = code.indices.single {
@@ -64,9 +66,7 @@ internal fun insertAcceptedNotificationHook(post: MutableMethod, call: String) {
     val paramStart = implementation.registerCount - 4
     assertRegistersNotWritten(code.take(clock), intArrayOf(paramStart + 1, paramStart + 2, paramStart + 3),
         "Accepted notification arguments")
-    // Preserve branch labels on the first injected instruction and keep move-result-wide paired.
-    post.replaceInstruction(clock, call)
-    post.addInstruction(clock + 1, "invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J")
+    return clock
 }
 
 internal val notificationHistoryPatch = patch {
@@ -81,7 +81,7 @@ internal val notificationHistoryPatch = patch {
         val post = NotificationHistoryPostFingerprint.method
         check(post.parameters.map { it.type }.take(2) == listOf("I", "Landroid/app/Notification;"))
         val myuType = post.parameterTypes.getOrNull(2)?.toString()
-        if (myuType != null && myuType.startsWith("L")) {
+        val call = if (myuType != null && myuType.startsWith("L")) {
             val insns = post.implementation!!.instructions.toList()
             val cidCounts = insns.mapNotNull { ins ->
                 if (ins.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL &&
@@ -97,16 +97,14 @@ internal val notificationHistoryPatch = patch {
                 "NotificationHistory: ambiguous CID getter on $myuType: $cidCounts"
             }
             bakeStringStub(NOTIFICATION_HISTORY, "bakedCidGetter", cidCounts[0].key)
-            insertAcceptedNotificationHook(
-                post,
-                "invoke-static/range {p1 .. p3}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;Ljava/lang/Object;)V",
-            )
+            "invoke-static/range {p1 .. p3}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;Ljava/lang/Object;)V"
         } else {
-            insertAcceptedNotificationHook(
-                post,
-                "invoke-static/range {p1 .. p2}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;)V",
-            )
+            "invoke-static/range {p1 .. p2}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;)V"
         }
+        val clock = acceptedNotificationHookIndex(post)
+        // Preserve the accepted branch label and keep the original move-result-wide paired.
+        post.replaceInstruction(clock, call)
+        post.addInstruction(clock + 1, NOTIFICATION_POST_CLOCK)
         registerHooks(PatchId.NOTIFICATION_HISTORY, post)
         attachZaxorSettings("attachNotificationHistory")
     }

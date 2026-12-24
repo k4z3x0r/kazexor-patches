@@ -20,3 +20,15 @@ APK xác định bằng SHA-256. CI thường không có hai APK này. Nghiệm 
 đổi tài khoản khi có thông báo đến chậm, thử cooldown trong cùng hội thoại,
 thử hai hội thoại khác nhau và cuộc gọi, rồi tắt cả hai tùy chọn để xác nhận
 không ghi thêm lịch sử và nhịp chuông trở về như gốc.
+
+Lượt `51640299017` đã dừng ở `omega_deep_patch_audit.py --strict`: scanner
+không theo lệnh chèn qua helper nhận `MutableMethod` và chuỗi smali. Phần
+xác định điểm chèn vẫn dùng chung; hai patch gọi thao tác sửa DEX trực
+tiếp trong `execute`, không thêm ngoại lệ vào audit. Fixture trên APK
+gốc vẫn cần chạy riêng.
+
+Chưa đủ chứng cứ để kết luận getter chuỗi thường gặp nhất trong poster
+là CID: trên bản mới, getter thường gặp còn được truyền vào đường
+phân loại notification. Cần thử kịch bản khóa riêng và xác minh rằng CID
+đúng hoặc dữ liệu notification extras đủ để che nội dung. Kết quả build
+không chứng minh điều này.
