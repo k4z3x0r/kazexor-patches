@@ -10,6 +10,7 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -737,12 +738,19 @@ class ZaloUiResourceExecutionTest {
                 val type = baked(PER_CONTACT_SOUNDS, "bakedTypeGetter")
                 assertTrue(model.isNotEmpty() && cid != type)
                 val menu = ZaloConversationMenuAnchor.resolveMenuCreateMethod()
-                val calls = menu.implementation!!.instructions.mapNotNull {
+                val body = menu.implementation!!
+                val calls = body.instructions.mapNotNull {
                     (it as? ReferenceInstruction)?.reference?.toString()
                 }
                 assertEquals(1, calls.count {
                     it == "$CONVERSATION_MENU_REGISTRY->appendAll(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)V"
                 })
+                val slide = body.instructions.single {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$CONVERSATION_MENU_REGISTRY->shouldEnableSlideToSelect(ZLjava/lang/Object;)Z"
+                } as FiveRegisterInstruction
+                assertEquals(2, slide.registerCount)
+                assertEquals(body.registerCount - 2, slide.registerD) // p0: the originating menu
                 val menuClass = ZaloConversationMenuAnchor.MenuCreateFingerprint.originalClassDef
                 val rowField = baked(CONVERSATION_MENU_REGISTRY, "bakedRowField")
                 assertEquals(menu.parameterTypes.single().toString(), menuClass.fields.single { it.name == rowField }.type)

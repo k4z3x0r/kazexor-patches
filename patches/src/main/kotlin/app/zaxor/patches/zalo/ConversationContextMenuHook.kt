@@ -20,7 +20,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val MENU_APPEND_REF =
     "$CONVERSATION_MENU_REGISTRY->appendAll(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)V"
 private const val MENU_SLIDE_SELECT_REF =
-    "$CONVERSATION_MENU_REGISTRY->shouldEnableSlideToSelect(Z)Z"
+    "$CONVERSATION_MENU_REGISTRY->shouldEnableSlideToSelect(ZLjava/lang/Object;)Z"
 private const val MENU_CLICK_REF =
     "$CONVERSATION_MENU_REGISTRY->handleClick(Ljava/lang/Object;)Z"
 
@@ -120,7 +120,7 @@ internal fun installSharedConversationMenuHook(patchId: String) {
             menuCreate.addInstructions(
                 popoverCfgInitIdx,
                 """
-                    invoke-static {v$slideSelectReg}, $MENU_SLIDE_SELECT_REF
+                    invoke-static {v$slideSelectReg, p0}, $MENU_SLIDE_SELECT_REF
                     move-result v$slideSelectReg
                 """.trimIndent(),
             )

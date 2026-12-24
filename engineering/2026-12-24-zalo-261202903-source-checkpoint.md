@@ -595,3 +595,14 @@ OA blocking still runs independently. This addresses a source-level
 false suppression case, but does not establish the root cause of the
 reported APK's missing contacts. No new preview target was declared.
 Java tests and on-device reproduction remain NOT_RUN.
+
+### Isolate long-press slide policy per popover
+
+The shared menu hook now supplies the same menu receiver to both the
+append stage and the subsequent popover-config read. The decision no
+longer comes from a process-wide last-menu flag; it is consumed for that
+receiver only. Null lists reset that menu, and a stock false is never
+promoted. The original native actions, dispatch and eligibility remain
+unchanged. The interleaved-menu regression is authored but not run;
+Morphe application, device QA and the requested new bulk actions remain
+outstanding. No new preview selection was declared.
