@@ -1,3 +1,16 @@
+## [1.163.0-dev.52](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.51...v1.163.0-dev.52) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preserve contact search rows with aliased profiles ([9931664](https://github.com/k4z3x0r/kazexor-patches/commit/9931664a85c7774f6f766d9bec8dd8a1230a691e))
+* **zalo:** restore default optical liquid glass surfaces ([7272471](https://github.com/k4z3x0r/kazexor-patches/commit/7272471fc504a227c542f4697ee41c230fcca236))
+* **zalo:** use shared chat bubble glass descriptor ([e956ba5](https://github.com/k4z3x0r/kazexor-patches/commit/e956ba5b2cc84baa4fd29c7c6bd5a7e469475fa0))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.52/NOTICE)
+
 ## [1.163.0-dev.51](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.50...v1.163.0-dev.51) (2026-12-24)
 
 ### 🐛 Bug Fixes
