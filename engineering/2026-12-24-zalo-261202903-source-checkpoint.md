@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 22 named selections explicitly declare the experimental
-  ARM64 target; the remaining 63 do not declare it. The `dev.71` catalog
+- Source candidate: 23 named selections explicitly declare the experimental
+  ARM64 target; the remaining 62 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -104,3 +104,24 @@ does not establish that the old Activity text sweep reaches the native
 popover and all Chat Info variants, or preserves native touch handling.
 Keep the unfriend/leave selection off the preview allowlist until those
 paths are resolved and a confirmation cannot act on a recycled row.
+
+## Adaptive Launcher Icon Studio
+
+The pinned stock manifest has one MAIN/LAUNCHER category on `SplashActivity`,
+which targets `ZaloLauncherActivity` and carries `android.app.shortcuts`.
+The application has both icon attributes. The stock resource table contains
+the original and round icons, one `splash_window_background` XML, the
+compat `ThemeDefault.Splash` icon, and the v31 platform splash styles.
+
+The DEX scan found the badge suffix write at `classes.dex` `0x2e6c10`
+(register 11) and the shortcut alias constructor at `classes5.dex`
+`0x91322c` (alias in register 2). The notification template/builder
+(`classes2.dex` `0x31501c`) has one Notification field and five registers;
+its compat constructor (`0x5ba3c8`) reads the same builder's int color
+immediately before `setColor`. Kept the existing structural selectors
+and removed the signing dependency without changing signing code.
+
+The fixture checks a sole enabled original alias, preset aliases, label
+inheritance and stock launcher-category removal. It has not run. Device
+acceptance includes switching back to the original icon, pinned shortcut,
+badge, cold splash, user-provided assets and omitted-patch behavior.

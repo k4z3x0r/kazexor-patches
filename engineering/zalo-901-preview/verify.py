@@ -16,6 +16,7 @@ UI_SELECTIONS = {
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
 DEFAULT_PREVIEW_SELECTIONS = {
+    "Adaptive Launcher Icon Studio",
     "Confirm Calls in Floating Chats",
     "Visible Profile Image Export",
     "PrismGlass AGSL Nav Dock, Chat & Context Menu",

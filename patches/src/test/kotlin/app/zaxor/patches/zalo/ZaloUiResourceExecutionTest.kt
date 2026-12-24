@@ -686,6 +686,52 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackLauncherIconAliasesOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = customAppIconPatch
+        val readback = patch(name = "Zalo adaptive launcher icon readback") {
+            dependsOn(selection)
+            execute {
+                document("AndroidManifest.xml").use { doc ->
+                    val list = doc.getElementsByTagName("activity-alias")
+                    val aliases = (0 until list.length).map { list.item(it) as Element }
+                    fun isLauncher(alias: Element): Boolean {
+                        val categories = alias.getElementsByTagName("category")
+                        return (0 until categories.length).any {
+                            (categories.item(it) as Element).attr("name") == "android.intent.category.LAUNCHER"
+                        }
+                    }
+                    val stock = aliases.single { it.attr("name") == "com.zing.zalo.ui.SplashActivity" }
+                    val presets = aliases.filter { it.attr("name").startsWith("com.zing.zalo.zaxor.icon.") }
+                    assertEquals(14, presets.size)
+                    assertTrue(!isLauncher(stock))
+                    assertTrue(presets.all { isLauncher(it) && it.attr("targetActivity") == stock.attr("targetActivity") })
+                    val enabled = presets.single { it.attr("enabled") == "true" }
+                    assertTrue(enabled.attr("name").endsWith(".Original"))
+                    assertEquals("@mipmap/ic_launcher", enabled.attr("icon"))
+                    assertEquals(stock.attr("label"), enabled.attr("label"))
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-launcher-icons-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Launcher icon application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
