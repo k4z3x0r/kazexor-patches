@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 20 named selections explicitly declare the experimental
-  ARM64 target; the remaining 65 do not declare it. The `dev.71` catalog
+- Source candidate: 21 named selections explicitly declare the experimental
+  ARM64 target; the remaining 64 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -34,3 +34,23 @@ video upgrade and stock routing without the patch. Handle matching is a
 guard, not proof of native peer lifetime. The separate wristwatch routing
 selection is unchanged. Added a pinned-input hook-readback fixture; it was
 not executed in this source-only batch.
+
+## Non-Root Fast Push Accelerator & Keep-Alive
+
+Targeted scan across all seven stock DEX files found one match for each
+hook. In `classes.dex`, FCM receiver `0x37a894` takes `RemoteMessage`,
+reconnect scheduler `0x186680` takes `Context,int` and passes the delay into
+`Calendar.add` with field 14 (milliseconds), and the reconnect checker
+`0x186528` is on the same socket class with one static singleton field.
+`MainApplication.attachBaseContext` begins at `0x16d4dc` with the superclass
+call. The manifest declares Zalo's FCM service for `MESSAGING_EVENT`.
+
+Keep the original feature and separate, off-by-default Keep-Alive settings;
+the injected service remains non-exported. The source candidate uses the
+existing structural fingerprints and no longer depends on the signing
+intervention. A pinned-input fixture covers the three inserted calls,
+resolved socket bindings and service declaration; it has not run.
+Device acceptance still needs repeated FCM, offline/online reconnect,
+service start/stop and omitted-patch control cases. No delivery-latency
+improvement has been measured. The old `x8s.b` warning already has a
+configuration-locale fallback; it does not establish a Fast Push crash.

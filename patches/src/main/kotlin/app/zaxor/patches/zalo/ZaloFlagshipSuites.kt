@@ -807,13 +807,13 @@ val zaloContactsGridFocusReaderMusicPatch = patch(
 @Suppress("unused")
 val zaloFastPushAcceleratorPatch = patch(
     name = "Non-Root Fast Push Accelerator & Keep-Alive",
-    description = "Eliminates delayed Zalo messages on aggressive OEM ROMs with rate-budgeted FCM WakeLock, 15s reconnect cap, and clean Keep-Alive.",
+    description = "Optional FCM wake budget, bounded reconnect delay, and a separately controlled Keep-Alive service.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("06 · Notifications")
     dependsOn(
-        nativeSignaturePatch,
+        // The app lifecycle, FCM and reconnect hooks do not require a signing dependency.
         fastNotificationsPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

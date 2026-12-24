@@ -562,6 +562,80 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackFastPushHooksAndPrivateServiceOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = zaloFastPushAcceleratorPatch
+        val readback = patch(name = "Zalo fast push test readback") {
+            dependsOn(selection)
+            execute {
+                val attach = mainApplicationAttachBaseContext()
+                val fcm = FastNotifFcmMessageFingerprint.method
+                val reconnect = FastNotifSocketReconnectFingerprint.method
+                val checkReconnect = FastNotifSocketCheckReconnectFingerprint.method
+                val cases = listOf(
+                    attach to "install(Landroid/content/Context;)V",
+                    fcm to "onFcmMessageReceived(Landroid/content/Context;)V",
+                    reconnect to "clampReconnectDelayMs(Landroid/content/Context;I)I",
+                )
+                for ((method, target) in cases) {
+                    val code = method.implementation!!.instructions.toList()
+                    val index = code.indices.single {
+                        (code[it] as? ReferenceInstruction)?.reference?.toString() ==
+                            "$FAST_NOTIFICATIONS->$target"
+                    }
+                    if (method == attach) {
+                        assertTrue(index > attachBaseContextSuperIndex(attach))
+                    } else {
+                        assertEquals(0, index)
+                        assertEquals(Opcode.INVOKE_STATIC_RANGE, code[index].opcode)
+                    }
+                    if (method == reconnect) {
+                        assertEquals(Opcode.MOVE_RESULT, code[index + 1].opcode)
+                        assertEquals(method.implementation!!.registerCount - 1,
+                            (code[index + 1] as OneRegisterInstruction).registerA)
+                    }
+                }
+                val socket = FastNotifSocketReconnectFingerprint.classDef
+                val expected = mapOf(
+                    "bakedSocketClass" to socket.type.removePrefix("L").removeSuffix(";").replace('/', '.'),
+                    "bakedSocketInstanceField" to socket.staticFields.single { it.type == socket.type }.name,
+                    "bakedSocketReconnectMethod" to checkReconnect.name,
+                )
+                val extension = mutableClassDefBy(FAST_NOTIFICATIONS)
+                for ((name, value) in expected) {
+                    val body = extension.methods.single { it.name == name }.implementation!!.instructions
+                    assertEquals(value, body.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? StringReference
+                    }.single().string)
+                }
+                document("AndroidManifest.xml").use { manifest ->
+                    val services = manifest.getElementsByTagName("service")
+                    val service = (0 until services.length).map { services.item(it) as Element }
+                        .single { it.attr("name") == FAST_PUSH_KEEP_ALIVE_SERVICE_CLASS }
+                    assertEquals("false", service.attr("exported"))
+                    assertEquals("specialUse", service.attr("foregroundServiceType"))
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-fast-push-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Fast push application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
