@@ -27,8 +27,11 @@ xác định điểm chèn vẫn dùng chung; hai patch gọi thao tác sửa DE
 tiếp trong `execute`, không thêm ngoại lệ vào audit. Fixture trên APK
 gốc vẫn cần chạy riêng.
 
-Chưa đủ chứng cứ để kết luận getter chuỗi thường gặp nhất trong poster
-là CID: trên bản mới, getter thường gặp còn được truyền vào đường
-phân loại notification. Cần thử kịch bản khóa riêng và xác minh rằng CID
-đúng hoặc dữ liệu notification extras đủ để che nội dung. Kết quả build
-không chứng minh điều này.
+Getter thường gặp nhất không phải điểm gắn đáng tin cho CID:
+`civ.f` tại `0x3301c0` lấy `zgv.Q()` để ghi trường `type`, còn
+`agv.i(Notification)` trong `classes2.dex` tại `0x3c8818` thực sự đọc
+channel ID. Không còn truyền model vào hook lịch sử hoặc đoán CID.
+Trong khi bật khóa hội thoại, che tất cả nội dung mới trước khi lưu,
+và che nội dung cũ khi hiển thị hoặc xuất. Không sửa dữ liệu cũ trên
+đĩa; khi tắt khóa, nội dung được lưu từ trước có thể xem lại. Cần thử
+kịch bản khóa riêng trên máy, kể cả xuất lịch sử sau khi bật khóa.

@@ -69,14 +69,14 @@ class ZaloUiResourceExecutionTest {
                 }
                 val implementation = checkNotNull(post.implementation)
                 val code = implementation.instructions.toList()
-                val history = "$NOTIFICATION_HISTORY->record(ILandroid/app/Notification;Ljava/lang/Object;)V"
+                val history = "$NOTIFICATION_HISTORY->record(ILandroid/app/Notification;)V"
                 val cooldown = "$NOTIFICATION_COOLDOWN->apply(ILandroid/app/Notification;)V"
-                val positions = listOf(history to 3, cooldown to 2).map { (ref, registers) ->
+                val positions = listOf(history, cooldown).map { ref ->
                     val index = code.indices.single {
                         (code[it] as? ReferenceInstruction)?.reference?.toString() == ref
                     }
                     val call = code[index] as RegisterRangeInstruction
-                    assertEquals(registers, call.registerCount)
+                    assertEquals(2, call.registerCount)
                     assertEquals(implementation.registerCount - 3, call.startRegister)
                     index
                 }.sorted()

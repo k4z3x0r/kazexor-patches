@@ -5874,7 +5874,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationHistoryPatch.kt",
-          "line": 106,
+          "line": 86,
           "commit": "d4101502a329855f17abdd969c7932f4b5b835b8",
           "anchor": "post.replaceInstruction(clock, call)",
           "originalLine": 66

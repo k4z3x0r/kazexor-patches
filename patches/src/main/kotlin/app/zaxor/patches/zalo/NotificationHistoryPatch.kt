@@ -80,27 +80,7 @@ internal val notificationHistoryPatch = patch {
         check(NotificationHistoryPostFingerprint.matchAll(1..1).size == 1)
         val post = NotificationHistoryPostFingerprint.method
         check(post.parameters.map { it.type }.take(2) == listOf("I", "Landroid/app/Notification;"))
-        val myuType = post.parameterTypes.getOrNull(2)?.toString()
-        val call = if (myuType != null && myuType.startsWith("L")) {
-            val insns = post.implementation!!.instructions.toList()
-            val cidCounts = insns.mapNotNull { ins ->
-                if (ins.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL &&
-                    ins.opcode != com.android.tools.smali.dexlib2.Opcode.INVOKE_VIRTUAL_RANGE
-                ) return@mapNotNull null
-                ((ins as com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction).reference as?
-                    com.android.tools.smali.dexlib2.iface.reference.MethodReference)?.takeIf {
-                    it.definingClass == myuType && it.parameterTypes.isEmpty() &&
-                        it.returnType == "Ljava/lang/String;" && it.name != "toString"
-                }?.name
-            }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
-            check(cidCounts.isNotEmpty() && (cidCounts.size == 1 || cidCounts[0].value > cidCounts[1].value)) {
-                "NotificationHistory: ambiguous CID getter on $myuType: $cidCounts"
-            }
-            bakeStringStub(NOTIFICATION_HISTORY, "bakedCidGetter", cidCounts[0].key)
-            "invoke-static/range {p1 .. p3}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;Ljava/lang/Object;)V"
-        } else {
-            "invoke-static/range {p1 .. p2}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;)V"
-        }
+        val call = "invoke-static/range {p1 .. p2}, $NOTIFICATION_HISTORY->record(ILandroid/app/Notification;)V"
         val clock = acceptedNotificationHookIndex(post)
         // Preserve the accepted branch label and keep the original move-result-wide paired.
         post.replaceInstruction(clock, call)
