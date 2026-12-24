@@ -14,8 +14,10 @@ UI_SELECTIONS = {
     "Readable Photo Selection Count": b"ReadablePhotoSelectionCountPatchKt",
 }
 
+PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
 
-def verify_catalog(catalog):
+
+def verify_catalog(catalog, *, require_preview=False):
     extra = {
         "Confirm Calls in Floating Chats",
         "Sculpted Glass Chat Controls",
@@ -41,7 +43,7 @@ def verify_catalog(catalog):
               "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
     if {p["name"] for p in zalo if not p["default"]} != (opt_in | UI_SELECTIONS.keys()):
         raise ValueError("Unexpected Zalo defaults")
-    preview_patches = UI_SELECTIONS.keys() - {"Compact Close-Friend Birthday Cards"}
+    preview_names = set()
     for patch in zalo:
         name = patch["name"]
         package, = patch["compatiblePackages"]
@@ -52,10 +54,14 @@ def verify_catalog(catalog):
         if (stable["version"], stable["minSdk"], stable["isExperimental"]) != ("26.12.01", 32, False):
             raise ValueError(f"Unexpected stable Zalo target for {name}")
         if preview:
-            expected = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
             actual = [(t["version"], t["minSdk"], t["isExperimental"], t.get("versionCodes")) for t in preview]
-            if name not in preview_patches or actual != [expected]:
-                raise ValueError(f"Unexpected experimental Zalo target for {name}")
+            if name not in UI_SELECTIONS or actual != [PREVIEW_TARGET]:
+                raise ValueError(f"Invalid preview target: {name}")
+            preview_names.add(name)
+    # The checked-in release snapshot may predate the port; a fresh bundle must
+    # advertise every statically audited opt-in UI patch on the exact new build.
+    if require_preview and preview_names != UI_SELECTIONS.keys():
+        raise ValueError(f"Missing preview targets: {sorted(UI_SELECTIONS.keys() - preview_names)}")
 
 
 def main():
@@ -63,7 +69,7 @@ def main():
     if OUT.read_text(encoding='utf-8') != generate():
         raise ValueError('Stale Zalo diagnostics. Run engineering/zalo-901-preview/catalog.py')
     catalog = Path("patches-list.json")
-    verify_catalog(json.loads(catalog.read_bytes()))
+    verify_catalog(json.loads(catalog.read_bytes()), require_preview=True)
     source, = [p for p in Path("patches/build/libs").glob("patches-*.mpp")
                if not p.name.endswith(("-sources.mpp", "-javadoc.mpp"))]
     with zipfile.ZipFile(source) as bundle:

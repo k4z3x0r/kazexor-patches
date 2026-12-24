@@ -1,5 +1,6 @@
 """Regression tests for the release catalog, issue forms and offline Markdown checks."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -88,6 +89,31 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(capcut["verification"]["deviceTested"])
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchCount"] for a in registry["applications"]}, expected)
+
+    def test_zalo_bundle_preview_verifier(self):
+        spec = importlib.util.spec_from_file_location(
+            "zalo_preview_verifier", ROOT / "engineering/zalo-901-preview/verify.py")
+        verifier = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(verifier)
+        catalog = json.loads(self.catalog.read_bytes())
+        candidates = []
+        for patch in catalog["patches"]:
+            for package in patch["compatiblePackages"]:
+                if package["packageName"] != "com.zing.zalo":
+                    continue
+                del package["targets"][1:]
+                if patch["name"] in verifier.UI_SELECTIONS:
+                    candidates.append(package)
+        verifier.verify_catalog(catalog)
+        with self.assertRaisesRegex(ValueError, "Missing preview targets"):
+            verifier.verify_catalog(catalog, require_preview=True)
+        for package in candidates:
+            package["targets"].append({"version": "26.12.02", "minSdk": 29, "isExperimental": True,
+                                       "versionCodes": {"ARM64_V8A": 261202903}})
+        verifier.verify_catalog(catalog, require_preview=True)
+        candidates[0]["targets"][1]["versionCodes"]["ARM64_V8A"] += 1
+        with self.assertRaisesRegex(ValueError, "Invalid preview target"):
+            verifier.verify_catalog(catalog, require_preview=True)
 
     def test_review_decisions_match_generated_catalog(self):
         review = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())
