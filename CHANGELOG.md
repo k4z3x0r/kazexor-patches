@@ -1,3 +1,15 @@
+## [1.163.0-dev.64](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.63...v1.163.0-dev.64) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** expose notification mutations to release audit ([095cf7a](https://github.com/k4z3x0r/kazexor-patches/commit/095cf7ad1a4da98dbecc268897ab9803d434df43))
+* **zalo:** redact notification history when chat lock is active ([d5570dc](https://github.com/k4z3x0r/kazexor-patches/commit/d5570dc10bcf4b38a622ea3e0ae2ccbae08f01ba))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.64/NOTICE)
+
 ## [1.163.0-dev.63](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.62...v1.163.0-dev.63) (2026-12-24)
 
 
