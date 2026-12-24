@@ -123,6 +123,72 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun notificationHooksSkipStaleAccountOnPinnedPreview() = verifyNotificationAccountGate(preview = true)
 
+    @Test fun readsBackFloatingCallHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = floatingCallWindowPatch
+        val readback = patch(name = "Zalo floating call confirmation readback") {
+            dependsOn(selection)
+            execute {
+                val chat = ZaloChatViewAnchor.OnViewCreatedFingerprint.method
+                val chatImpl = checkNotNull(chat.implementation)
+                val body = chatImpl.instructions
+                val bind = body.indices.single {
+                    (body[it] as? ReferenceInstruction)?.reference?.toString() ==
+                        "Lapp/zaxor/extension/zalo/call/ChatCallWindow;->bind(Ljava/lang/Object;Landroid/view/View;)V"
+                }
+                assertEquals(Opcode.INVOKE_SUPER, body[bind - 1].opcode)
+                val binding = body[bind] as RegisterRangeInstruction
+                assertEquals(chatImpl.registerCount - 3, binding.startRegister)
+                assertEquals(2, binding.registerCount)
+
+                val dispatch = ChatHeaderActionFingerprint.method
+                val dispatchImpl = checkNotNull(dispatch.implementation)
+                val code = dispatchImpl.instructions
+                val guard = code.indices.single {
+                    (code[it] as? ReferenceInstruction)?.reference?.toString() ==
+                        "$CALL_CONFIRMATION->interceptChatAction(Ljava/lang/Object;Ljava/lang/Object;)Z"
+                }
+                val invocation = code[guard] as RegisterRangeInstruction
+                assertEquals(dispatchImpl.registerCount - 2, invocation.startRegister)
+                assertEquals(2, invocation.registerCount)
+                assertEquals(Opcode.MOVE_RESULT, code[guard + 1].opcode)
+                assertEquals(Opcode.IF_EQZ, code[guard + 2].opcode)
+                assertEquals(Opcode.RETURN_VOID, code[guard + 3].opcode)
+                assertEquals(code[guard + 2].codeUnits + code[guard + 3].codeUnits,
+                    (code[guard + 2] as OffsetInstruction).codeOffset)
+                val stockFirst = (code[guard + 4] as ReferenceInstruction).reference as StringReference
+                assertEquals("https://help.zalo.me/", stockFirst.string)
+
+                val stub = mutableClassDefBy(CALL_CONFIRMATION).methods.single { it.name == "dispatchMethodName" }
+                assertEquals(dispatch.name, stub.implementation!!.instructions.mapNotNull {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
+                }.single())
+                val settings = ZaloSettingsFingerprint.method
+                assertEquals(1, settings.implementation!!.instructions.count {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$ZAXOR_SETTINGS->attachConfirmBeforeCall(Landroid/view/View;Landroid/view/View;)V"
+                })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-preview-floating-call-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Preview floating call hooks failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun notificationHooksSkipStaleAccountOnPinnedStable() = verifyNotificationAccountGate(preview = false)
 
     private fun verifyNotificationAccountGate(preview: Boolean) {
