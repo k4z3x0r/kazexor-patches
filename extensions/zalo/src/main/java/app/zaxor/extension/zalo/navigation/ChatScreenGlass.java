@@ -567,8 +567,8 @@ public final class ChatScreenGlass {
         }
 
         final FrameLayout composerHost = (FrameLayout) composerView;
-        clearBackground(header);
-        clearBackground(headerParent);
+        final SearchScreenGlass.SearchBackgrounds glassBackgrounds = new SearchScreenGlass.SearchBackgrounds();
+        final SearchScreenGlass.SearchTextColors editorColors = new SearchScreenGlass.SearchTextColors();
         final GlassStrip headerStrip = new GlassStrip(headerParent, scroller, TAG_CHAT_HEADER_GLASS);
         final GlassStrip composerStrip = new GlassStrip(composerHost, scroller, TAG_CHAT_COMPOSER_GLASS);
         scroller.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -613,6 +613,8 @@ public final class ChatScreenGlass {
             if (!isChatScreenGlassEnabled(ctx)) {
                 headerStrip.hide();
                 composerStrip.hide();
+                glassBackgrounds.restore();
+                editorColors.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 return true;
             }
@@ -632,8 +634,8 @@ public final class ChatScreenGlass {
                         headerRef, backBtn, rightHeaderBtn, title, subtitle,
                         headerStrip.centerPillLeftInWindow(), density, headerStartPaddings, titleLoc);
                 }
-                clearBackground(headerRef);
-                clearBackground(headerParent);
+                glassBackgrounds.clear(headerRef);
+                glassBackgrounds.clear(headerParent);
                 if (root.hasWindowFocus()) {
                     LiquidGlassNav.applySearchStatusBar(headerRef);
                 }
@@ -660,26 +662,28 @@ public final class ChatScreenGlass {
                 if (rightAction != null && rightAction.isShown() && rightAction.getWidth() > 0) {
                     alignRightActionSymmetrically(composerStrip, emojiBtn, rightAction, density, actionBtnLoc);
                     composerStrip.composer(emojiBtn, inputView, rightAction);
-                    clearBackground(composerHost);
-                    clearComposerSeparator(composerHost);
+                    glassBackgrounds.clear(composerHost);
+                    clearComposerSeparator(composerHost, glassBackgrounds);
                     if (!dark && inputView instanceof TextView) {
                         TextView tv = (TextView) inputView;
                         if (isPaleColor(tv.getCurrentTextColor())) {
-                            tv.setTextColor(LiquidGlassNav.LIGHT_HEADER_INK);
+                            editorColors.setText(tv, LiquidGlassNav.LIGHT_HEADER_INK);
                         }
                         if (isPaleColor(tv.getCurrentHintTextColor())) {
-                            tv.setHintTextColor(LiquidGlassNav.LIGHT_HEADER_HINT);
+                            editorColors.setHint(tv, LiquidGlassNav.LIGHT_HEADER_HINT);
                         }
+                    } else if (dark) {
+                        editorColors.restore();
                     }
                     if (composerHost.getParent() instanceof FrameLayout) {
                         FrameLayout outer = (FrameLayout) composerHost.getParent();
                         if (outer.getChildCount() == 1) {
-                            clearBackground(outer);
+                            glassBackgrounds.clear(outer);
                         }
                     }
                     View walk = inputView;
                     while (walk != null && walk != composerHost) {
-                        clearBackground(walk);
+                        glassBackgrounds.clear(walk);
                         ViewParent p = walk.getParent();
                         walk = p instanceof View ? (View) p : null;
                     }
@@ -702,6 +706,8 @@ public final class ChatScreenGlass {
             }
 
             @Override public void onViewDetachedFromWindow(View v) {
+                glassBackgrounds.restore();
+                editorColors.restore();
                 ViewTreeObserver vto = v.getViewTreeObserver();
                 if (vto != null && vto.isAlive()) {
                     vto.removeOnPreDrawListener(preDraw);
@@ -1089,13 +1095,13 @@ public final class ChatScreenGlass {
         }
     }
 
-    private static void clearComposerSeparator(FrameLayout composer) {
+    private static void clearComposerSeparator(FrameLayout composer, SearchScreenGlass.SearchBackgrounds backgrounds) {
         for (int i = 0; i < composer.getChildCount(); i++) {
             View child = composer.getChildAt(i);
             ViewGroup.LayoutParams lp = child.getLayoutParams();
             if (child.getClass() == View.class && lp != null
                     && lp.width == ViewGroup.LayoutParams.MATCH_PARENT && lp.height == 1) {
-                clearBackground(child);
+                backgrounds.clear(child);
             }
         }
     }
