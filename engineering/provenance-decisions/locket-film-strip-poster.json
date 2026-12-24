@@ -4,7 +4,7 @@
   "classification": "ORIGINAL",
   "inspiration": [
     {
-      "kind": "own_history",
+      "kind": "own_analysis",
       "revision": "9a12e064d953d89925ad48fe7911b6f4aeb39026",
       "legacyId": 3,
       "note": "Adapted legacy film-strip concept from LocketCollagePosterStudio.java at 9a12e064d953d89925ad48fe7911b6f4aeb39026. New geometry, original Java implementation and bounded sequential decoding through the existing Studio picker."
