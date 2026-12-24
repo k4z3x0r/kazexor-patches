@@ -45,7 +45,7 @@ def table(headers, rows):
     ]
 
 
-def patch_row(record, description, decision, vi):
+def patch_row(record, description, decision, historical_finding, vi):
     classification = record["classification"]
     statuses = {
         "ORIGINAL": ("KazeXor tự triển khai", "KazeXor implementation"),
@@ -75,6 +75,10 @@ def patch_row(record, description, decision, vi):
         changes.append(file_link(decision_path, "Hồ sơ nghiên cứu và quyết định" if vi else "Research and decision record"))
     if classification == "ORIGINAL":
         changes.insert(0, description or ("Hồ sơ triển khai ở cột kế bên." if vi else "See the implementation evidence."))
+    if historical_finding:
+        label = "Đối chiếu lịch sử" if vi else "Historical comparison"
+        history = file_link("engineering/catalog-review.json", label)
+        changes.append(f"{history} — {historical_finding}")
     if not changes:
         changes.append("Hồ sơ chưa ghi phần thay đổi cụ thể." if vi else "The registry has no separate change note.")
 
@@ -99,7 +103,7 @@ def file_row(record, vi):
     return f"`{path}`", "<br>".join(sources), record["license"], note
 
 
-def render_language(registry, catalog, decisions, vi):
+def render_language(registry, catalog, decisions, historical_findings, vi):
     heading = "Tiếng Việt" if vi else "English"
     lines = [f"## {heading}", ""]
     if vi:
@@ -139,10 +143,11 @@ def render_language(registry, catalog, decisions, vi):
             continue
         patches.sort(key=lambda p: p["name"].casefold())
         lines.extend([f'<a id="{app["slug"]}"></a>', "", f"### {app['appName']} (`{package}`)", ""])
-        lines.extend(table(patch_headers, (
-            patch_row(p, catalog[(package, p["name"])], decisions.get((package, p["name"])), vi)
-            for p in patches
-        )))
+        rows = []
+        for patch in patches:
+            key = package, patch["name"]
+            rows.append(patch_row(patch, catalog[key], decisions.get(key), historical_findings.get(key), vi))
+        lines.extend(table(patch_headers, rows))
         files_for_app = [f for f in files if f"/{app['slug']}/" in f"/{f['path']}"]
         if files_for_app:
             title = "Nguồn ghi theo tệp" if vi else "File-level source credits"
@@ -188,6 +193,11 @@ def render():
         if identity in decisions:
             raise SystemExit(f"Multiple provenance decisions for {identity}.")
         decisions[identity] = path.relative_to(ROOT).as_posix(), decision
+    history = ROOT / "engineering/catalog-review.json"
+    historical_findings = {
+        (entry["packageName"], entry["name"]): entry["sourceFinding"]
+        for entry in read(history)["entries"] if entry.get("priorImport") and entry.get("sourceFinding")
+    } if history.is_file() else {}
     return {
         output: "\n".join([
             "# Nguồn mã theo từng bản vá" if vi else "# Patch-by-patch credits",
@@ -196,7 +206,7 @@ def render():
             "",
             "[Tiếng Việt](PATCH_CREDITS.md) · [English](PATCH_CREDITS.en.md) · [README](../README.md) · [NOTICE](../NOTICE) · [Registry](provenance-registry.json)",
             "",
-            *render_language(registry, catalog, decisions, vi),
+            *render_language(registry, catalog, decisions, historical_findings, vi),
         ])
         for vi, output in OUTPUTS.items()
     }
