@@ -1482,9 +1482,9 @@ public final class ChatScreenGlass {
     private static void revertSurface(View target, SurfaceRecord record) {
         removeUnderlayIfPresent(target);
         target.setBackground(record.originalBackground);
-        // An unraised target keeps its own elevation (Zalo raises the chat header itself).
+        // Only restore elevation on surfaces whose elevation the glass changed.
         if (record.raised && Build.VERSION.SDK_INT >= 21) {
-            target.setElevation(0f);
+            target.setElevation(record.originalElevation);
         }
     }
 
@@ -1576,6 +1576,7 @@ public final class ChatScreenGlass {
         final WeakReference<View> target;
         WeakReference<View> backdrop;
         final Drawable originalBackground;
+        final float originalElevation;
         final boolean rounded;
         final boolean raised;
 
@@ -1584,6 +1585,7 @@ public final class ChatScreenGlass {
             this.target = new WeakReference<>(target);
             this.backdrop = backdrop != null ? new WeakReference<>(backdrop) : null;
             this.originalBackground = originalBackground;
+            this.originalElevation = target.getElevation();
             this.rounded = rounded;
             this.raised = raised;
         }

@@ -213,12 +213,14 @@ public class ChatScreenGlassElevationRobolectricTest {
     }
 
     @Test
-    public void searchBarIsStillRaised() {
+    public void searchGlassRestoresTheStockElevationWhenTurnedOff() {
         turnGlassOn();
         root = new FrameLayout(activity);
         ZdsActionBar bar = new ZdsActionBar(activity);
         Drawable barBackground = new ColorDrawable(0xFFFFFFFF);
         bar.setBackground(barBackground);
+        float stockElevation = 31f;
+        bar.setElevation(stockElevation);
         root.addView(bar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 120));
         activity.setContentView(root);
 
@@ -226,6 +228,7 @@ public class ChatScreenGlassElevationRobolectricTest {
         ShadowLooper.idleMainLooper();
         assertNotSame(barBackground, bar.getBackground());
         assertTrue(bar.getElevation() > 0f);
+        assertTrue(bar.getElevation() != stockElevation);
 
         // A refresh raises it again.
         bar.setElevation(0f);
@@ -235,7 +238,7 @@ public class ChatScreenGlassElevationRobolectricTest {
         turnGlassOff();
         refreshAll();
         assertSame(barBackground, bar.getBackground());
-        assertEquals(0f, bar.getElevation(), 0f);
+        assertEquals(stockElevation, bar.getElevation(), 0f);
     }
 
     @Test
