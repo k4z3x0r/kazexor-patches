@@ -361,6 +361,30 @@ public final class LocketHooks {
         return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
     }
 
+    static final int CAMERA_JPEG_MAX_EDGE = 1600;
+
+    public static boolean compressCameraJpegWithLimit(Bitmap bitmap, Bitmap.CompressFormat format,
+            int quality, OutputStream out) {
+        if (bitmap == null || format != Bitmap.CompressFormat.JPEG || out == null
+                || !LocketSettings.isActive(LocketPatchFeature.CAMERA_JPEG_LIMIT)) {
+            return compressBitmapWithPolicy(bitmap, format, quality, out);
+        }
+        int width = bitmap.getWidth(), height = bitmap.getHeight();
+        int longest = Math.max(width, height);
+        if (longest <= CAMERA_JPEG_MAX_EDGE) return compressBitmapWithPolicy(bitmap, format, quality, out);
+        Bitmap scaled = null;
+        try {
+            int w = Math.max(1, (int) ((long) width * CAMERA_JPEG_MAX_EDGE / longest));
+            int h = Math.max(1, (int) ((long) height * CAMERA_JPEG_MAX_EDGE / longest));
+            scaled = Bitmap.createScaledBitmap(bitmap, w, h, true);
+            return compressBitmapWithPolicy(scaled, format, quality, out);
+        } catch (IllegalArgumentException | OutOfMemoryError failed) {
+            return false;
+        } finally {
+            if (scaled != null && scaled != bitmap) scaled.recycle();
+        }
+    }
+
     public static boolean compressBitmapWithPolicy(
             Bitmap bitmap,
             Bitmap.CompressFormat format,

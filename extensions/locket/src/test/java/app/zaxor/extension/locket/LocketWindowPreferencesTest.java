@@ -480,6 +480,38 @@ public class LocketWindowPreferencesTest {
         return null;
     }
 
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void nativeCameraJpegLimitResizesOnlySelectedCaptureEncodes() {
+        Bitmap photo = Bitmap.createBitmap(2400, 1800, Bitmap.Config.ARGB_8888);
+        try {
+            LocketPatchFeature limit = LocketPatchFeature.CAMERA_JPEG_LIMIT;
+            LocketSettings.markApplied(limit.id);
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            assertTrue(LocketHooks.compressCameraJpegWithLimit(photo, Bitmap.CompressFormat.JPEG, 85, buffer));
+            assertJpegSize(buffer, 2400, 1800);
+            LocketSettings.setEnabled(limit, true);
+            buffer.reset();
+            assertTrue(LocketHooks.compressCameraJpegWithLimit(photo, Bitmap.CompressFormat.JPEG, 85, buffer));
+            assertJpegSize(buffer, 1600, 1200);
+            assertFalse(photo.isRecycled());
+            buffer.reset();
+            assertTrue(LocketHooks.compressBitmapWithPolicy(photo, Bitmap.CompressFormat.JPEG, 85, buffer));
+            assertJpegSize(buffer, 2400, 1800);
+        } finally {
+            LocketSettings.setEnabled(LocketPatchFeature.CAMERA_JPEG_LIMIT, false);
+            photo.recycle();
+        }
+    }
+
+    private static void assertJpegSize(java.io.ByteArrayOutputStream bytes, int width, int height) {
+        byte[] jpeg = bytes.toByteArray();
+        android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        android.graphics.BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length, options);
+        assertEquals(width, options.outWidth);
+        assertEquals(height, options.outHeight);
+    }
+
     @Test public void allLiveSwitchesPersistAcrossReloadAndPause() throws Exception {
         LocketSettings.init(activity);
         int count = 0;
@@ -489,7 +521,7 @@ public class LocketWindowPreferencesTest {
             count++;
             LocketSettings.setEnabled(f, true);
         }
-        assertEquals(47, count);
+        assertEquals(48, count);
         java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
         cache.setAccessible(true);
         for (boolean enabled : new boolean[]{true, false}) {

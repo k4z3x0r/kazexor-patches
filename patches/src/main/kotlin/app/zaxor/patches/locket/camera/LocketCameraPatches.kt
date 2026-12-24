@@ -201,3 +201,27 @@ val locketGalleryMediaImporterPatch = bytecodePatch(
         markLocketFeatureApplied(LocketFeatureId.GALLERY_IMPORT)
     }
 }
+
+@Suppress("unused")
+val locketCameraJpegLimitPatch = bytecodePatch(
+    name = "Locket Camera JPEG Size Limit",
+    description = "Limit camera JPEGs to 1600 pixels on the longest side.",
+    default = true,
+) {
+    compatibleWith(Compatibility(
+        name = "Locket Widget",
+        packageName = PACKAGE_LOCKET,
+        appIconColor = 0xFFB800,
+        targets = listOf(AppTarget(
+            version = "2.6.2",
+            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 688),
+            minSdk = 32,
+        )),
+    ))
+    category(CATEGORY_CAMERA)
+    dependsOn(jpegEncodingPolicy)
+    execute {
+        installLocketCameraJpegLimit()
+        markLocketFeatureApplied(LocketFeatureId.CAMERA_JPEG_LIMIT)
+    }
+}

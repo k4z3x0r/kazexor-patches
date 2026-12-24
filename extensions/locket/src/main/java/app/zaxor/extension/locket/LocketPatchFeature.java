@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 54 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 55 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -165,6 +165,15 @@ public enum LocketPatchFeature {
             "Chất lượng JPEG",
             "Use the JPEG compression quality selected in advanced settings.",
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
+            false
+    ),
+    CAMERA_JPEG_LIMIT(
+            "lk_kx_camera_jpeg_limit",
+            Section.CAMERA_CAPTURE,
+            "Camera JPEG Size Limit",
+            "Giới hạn kích thước JPEG chụp",
+            "Limit camera JPEGs to 1600 pixels on the longest side.",
+            "Giới hạn cạnh dài nhất của ảnh JPEG chụp ở 1600 pixel.",
             false
     ),
     GALLERY_IMPORT(
