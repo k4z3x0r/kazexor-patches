@@ -97,7 +97,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 96,Smart Locket Storage Quota & Auto-Cleaner,Giữ phần hiện có,Locket Manual Cache Cleanup,Dọn bộ nhớ đệm thủ công.,NOT_RUN
 97,Smart Quick-Fill Caption Chips,Giữ phần hiện có,Locket Caption Templates,"Sao chép mẫu và giờ, chưa chèn trực tiếp.",NOT_RUN
 98,Smart Widget Night & Low-Battery Guard,Giữ phần hiện có,Locket Widget Refresh & Battery Guard,"Chế độ tiết kiệm pin, chưa hẹn giờ đêm.",NOT_RUN
-99,Smooth Camera UI & Photo Resolution Cap,Không nhập,,Chưa xác minh cấu hình kích thước đầu ra trên camera thật.,NOT_RUN
+99,Smooth Camera UI & Photo Resolution Cap,Mở rộng lần này,Locket Camera JPEG Size Limit,"Giới hạn 1600 px ở bước ghi JPEG của camera 688, gồm CameraX và đường chụp dự phòng. Không đổi tốc độ khung hình giao diện.",NOT_RUN
 100,Soft-Skin & Portrait Glow Enhancer,Mở rộng lần này,Locket Film Tones,Làm dịu và nâng sáng vùng chạm trên ảnh với xem trước và mức điều chỉnh.,NOT_RUN
 101,Split-Screen & Freeform Multi-Window,Giữ phần hiện có,Locket Multi-Window Support,Cấu hình đa cửa sổ trong manifest.,NOT_RUN
 102,Stealth Moment & Chat Ghost Mode,Không nhập,,"Không nhập phần vượt bảo vệ, giả mạo hoặc can thiệp quyền và dữ liệu riêng tư.",NOT_RUN

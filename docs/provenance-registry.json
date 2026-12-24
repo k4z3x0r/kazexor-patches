@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 219,
+    "totalPatches": 220,
     "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 53,
+      "patchCount": 54,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -4186,6 +4186,35 @@
     },
     {
       "packageName": "com.locket.Locket",
+      "name": "Locket Camera JPEG Size Limit",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
+        "line": 207,
+        "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
+        "anchor": "name = \"Locket Camera JPEG Size Limit\",",
+        "originalLine": 207
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraJpegLimit.kt",
+          "line": 25,
+          "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
+          "anchor": "internal fun BytecodePatchContext.installLocketCameraJpegLimit() {",
+          "originalLine": 25
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 366,
+          "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
+          "anchor": "public static boolean compressCameraJpegWithLimit(Bitmap bitmap, Bitmap.CompressFormat format,",
+          "originalLine": 366
+        }
+      ],
+      "scope": "Both native still-photo JPEG writers use the existing compression policy with an opt-in size limit. New analysis identified their common interface on build 688."
+    },
+    {
+      "packageName": "com.locket.Locket",
       "name": "Locket Camera Zoom Stops",
       "classification": "ORIGINAL",
       "declaration": {
@@ -4487,7 +4516,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 373,
+          "line": 397,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "boolean clean = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);",
           "originalLine": 188
@@ -4831,7 +4860,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 424,
+          "line": 448,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.FRIEND_DND)) return false;",
           "originalLine": 235
@@ -5023,7 +5052,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 393,
+          "line": 417,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.muteTouchFeedback()) {",
           "originalLine": 215
@@ -5260,7 +5289,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 455,
+          "line": 479,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.LANDSCAPE_POCKET)",
           "originalLine": 259
@@ -5284,7 +5313,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 441,
+          "line": 465,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return false;",
           "originalLine": 245

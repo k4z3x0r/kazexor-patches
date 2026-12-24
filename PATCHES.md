@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.43** (`dev`) · **219 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.43** (`dev`) · **220 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -76,6 +76,7 @@
 | **Locket Aurora Control Hub** | Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF). |
 | **Locket Black System Bars** | Request black status and navigation bars where Android allows it. |
 | **Locket Camera Grid and Level** | Show a rule-of-thirds grid and a tilt indicator. |
+| **Locket Camera JPEG Size Limit** | Limit camera JPEGs to 1600 pixels on the longest side. |
 | **Locket Camera Zoom Stops** | Cycle through configured zoom ratios within the camera's available range. |
 | **Locket Caption Templates** | Choose a preset caption to copy to the clipboard. |
 | **Locket Copy Current Time** | Add the current time with seconds to the caption menu. |

@@ -33,7 +33,7 @@ internal fun BytecodePatchContext.installLocketCameraJpegLimit() {
         ) captureInterface += cls.type
         for (method in methods) {
             if (method.returnType != "V" || method.parameterTypes != listOf(FILE)) continue
-            if (cameraEncodingCall(method) != null) writers += method to cls.interfaces.toList()
+            if (cameraEncodingCall(method, allowStock = true) != null) writers += method to cls.interfaces.toList()
         }
     }
     if (writers.size != 2 || writers.map { it.first.name }.distinct().size != 1) {
@@ -55,18 +55,20 @@ internal fun BytecodePatchContext.installLocketCameraJpegLimit() {
     }
 }
 
-internal fun cameraEncodingCall(method: Method): Pair<Int, String>? {
+internal fun cameraEncodingCall(method: Method, allowStock: Boolean = false): Pair<Int, String>? {
     val insns = method.implementation?.instructions?.toList() ?: return null
     if (insns.none { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == "JPEG encoding failed" }) return null
     return insns.mapIndexedNotNull { i, insn ->
         val m = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: return@mapIndexedNotNull null
-        if (m.definingClass != HOOKS_CLASS || m.name != "compressBitmapWithPolicy" ||
-            m.returnType != "Z" || m.parameterTypes != encodeParameters || insns.getOrNull(i + 1)?.opcode != Opcode.MOVE_RESULT
-        ) return@mapIndexedNotNull null
+        val policy = m.definingClass == HOOKS_CLASS && m.name == "compressBitmapWithPolicy" && m.parameterTypes == encodeParameters
+        val stock = allowStock && m.definingClass == BITMAP && m.name == "compress" && m.parameterTypes == encodeParameters.drop(1) &&
+            insn.opcode in setOf(Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_VIRTUAL_RANGE)
+        if ((!policy && !stock) || m.returnType != "Z" || insns.getOrNull(i + 1)?.opcode != Opcode.MOVE_RESULT)
+            return@mapIndexedNotNull null
         val registers = when {
-            insn.opcode == Opcode.INVOKE_STATIC && insn is FiveRegisterInstruction && insn.registerCount == 4 ->
+            (insn.opcode == Opcode.INVOKE_STATIC || stock && insn.opcode == Opcode.INVOKE_VIRTUAL) && insn is FiveRegisterInstruction && insn.registerCount == 4 ->
                 "invoke-static {v${insn.registerC}, v${insn.registerD}, v${insn.registerE}, v${insn.registerF}}"
-            insn.opcode == Opcode.INVOKE_STATIC_RANGE && insn is RegisterRangeInstruction && insn.registerCount == 4 ->
+            (insn.opcode == Opcode.INVOKE_STATIC_RANGE || stock && insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) && insn is RegisterRangeInstruction && insn.registerCount == 4 ->
                 "invoke-static/range {v${insn.startRegister} .. v${insn.startRegister + 3}}"
             else -> return@mapIndexedNotNull null
         }
