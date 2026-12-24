@@ -6660,7 +6660,7 @@
     },
     {
       "name": "Quiet Reaction Picker",
-      "description": "Experimental. Skips the two introductory hints in Zalo's native expanded reaction picker. Select when patching.",
+      "description": "Experimental. Hides the Choose reaction hint, with an option to also hide the Edit favorites hint.",
       "default": false,
       "category": "03 · Studios & Productivity",
       "compatiblePackages": [
@@ -6683,7 +6683,17 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "keepFavoritesHint",
+          "title": "Keep the Edit favorites hint",
+          "description": "Turn off to hide both introductory hints.",
+          "required": true,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "RAW retention & Locked Folder readiness",
@@ -6808,7 +6818,7 @@
     },
     {
       "name": "Readable Photo Selection Count",
-      "description": "Experimental. Makes the live selected-photo count follow the Android font size. Select when patching.",
+      "description": "Experimental. Scales the selected-photo count and opens the native preview from that count in the chat gallery.",
       "default": false,
       "category": "03 · Studios & Productivity",
       "compatiblePackages": [

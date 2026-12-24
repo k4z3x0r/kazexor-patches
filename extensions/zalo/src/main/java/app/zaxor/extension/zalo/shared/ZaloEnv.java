@@ -13,6 +13,8 @@ import android.os.Bundle;
 import app.zaxor.extension.zalo.settings.SessionHealth;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -360,20 +362,7 @@ public final class ZaloEnv {
         }
         app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(override.isEmpty() ? app.zaxor.aurora.AuroraI18n.LANG_AUTO : override);
         if (!override.isEmpty()) return app.zaxor.aurora.AuroraI18n.isTurkish(override);
-        // Keep Auto mode mutually exclusive with Zalo's explicit in-app language (x8s.b).
-        try {
-            Class<?> langCls = ZaloReflectCache.findClass("x8s");
-            java.lang.reflect.Field langField = ZaloReflectCache.findPublicField(langCls, "b");
-            Object language = langField != null ? langField.get(null) : null;
-            if ("vi".equals(language) || "en".equals(language)) return false;
-            if ("tr".equals(language)) return true;
-        } catch (ReflectiveOperationException | SecurityException ignored) { }
-        java.util.Locale locale = primaryConfigLocale(context);
-        if (locale != null && locale.getLanguage() != null && !locale.getLanguage().isEmpty()) {
-            return "tr".equalsIgnoreCase(locale.getLanguage());
-        }
-        java.util.Locale fallback = java.util.Locale.getDefault();
-        return fallback != null && "tr".equalsIgnoreCase(fallback.getLanguage());
+        return "tr".equalsIgnoreCase(resolveAutoLanguage(context, nativeLanguageField()));
     }
 
     /** Translates English UI labels to Turkish when Turkish mode is active for Zalo X0R. */
@@ -392,22 +381,29 @@ public final class ZaloEnv {
                 if (!override.isEmpty()) return app.zaxor.aurora.AuroraI18n.isVietnamese(override);
             } catch (RuntimeException ignored) { }
         }
-        try {
-            Class<?> langCls = ZaloReflectCache.findClass("x8s");
-            java.lang.reflect.Field langField = ZaloReflectCache.findPublicField(langCls, "b");
-            if (langField != null) {
-                Object language = langField.get(null);
-                if ("vi".equals(language)) return true;
-                if ("en".equals(language) || "tr".equals(language)) return false;
-            }
-        } catch (ReflectiveOperationException | SecurityException failure) {
-            ZaxorLog.swallowedOnce(caller, "ZaloEnv", "Zalo language unavailable, using system locale", failure);
+        return "vi".equalsIgnoreCase(resolveAutoLanguage(context, nativeLanguageField()));
+    }
+
+    private static Field nativeLanguageField() {
+        return ZaloReflectCache.findPublicField(ZaloReflectCache.findClass("x8s"), "b");
+    }
+
+    // The host field is optional and obfuscated. A missing or incompatible field must not
+    // prevent activity resume or notification startup; use the app configuration instead.
+    static String resolveAutoLanguage(Context context, Field nativeField) {
+        if (nativeField != null && Modifier.isStatic(nativeField.getModifiers())
+                && nativeField.getType() == String.class) {
+            try {
+                String language = (String) nativeField.get(null);
+                if ("vi".equals(language) || "en".equals(language) || "tr".equals(language)) {
+                    return language;
+                }
+            } catch (ReflectiveOperationException | SecurityException | LinkageError ignored) { }
         }
         java.util.Locale locale = primaryConfigLocale(context);
-        if (locale != null && locale.getLanguage() != null && !locale.getLanguage().isEmpty()) {
-            return "vi".equalsIgnoreCase(locale.getLanguage());
+        if (locale != null && !locale.getLanguage().isEmpty()) {
+            return locale.getLanguage();
         }
-        java.util.Locale fallback = java.util.Locale.getDefault();
-        return fallback != null && "vi".equalsIgnoreCase(fallback.getLanguage());
+        return java.util.Locale.getDefault().getLanguage();
     }
 }

@@ -261,11 +261,11 @@
 | **Protected Chat Screenshot &amp; Copy Freedom** | Adds opt-in screenshot, screen recording, forwarding, and copy freedom in protected conversations. |
 | **Punycode Anti-Phishing &amp; Link Redirect Sandbox** | Detects Punycode/IDN/VNeID/VN-Bank lookalike scam links with SSRF-safe HEAD preview, interactive redirect chain sandbox, and URL tracker stripping. |
 | **Pure-Java 1:1 &amp; Group Voice/Video Call Recorder** | Records 1:1 and group voice/video calls cleanly in AAC/Opus/H.264/HEVC using 100% pure-Java MediaMuxer, plus per-contact Call Recordings history in the Messages long-press menu &amp; Chat Info filtered by direction and time. |
-| **Quiet Reaction Picker** | Experimental. Skips the two introductory hints in Zalo's native expanded reaction picker. Select when patching. |
+| **Quiet Reaction Picker** | Experimental. Hides the Choose reaction hint, with an option to also hide the Edit favorites hint.<br><sub>Options: Keep the Edit favorites hint</sub> |
 | **Read-Only Composer Lock, Custom TTL &amp; E2EE** | Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats. |
 | **Readable Chat Resume Button** | Experimental. Gives the native chat resume action a larger touch area and room for larger text. Select when patching. |
 | **Readable Mention Jump Buttons** | Makes the existing mention jump buttons easier to read and tap. Select when patching. |
-| **Readable Photo Selection Count** | Experimental. Makes the live selected-photo count follow the Android font size. Select when patching. |
+| **Readable Photo Selection Count** | Experimental. Scales the selected-photo count and opens the native preview from that count in the chat gallery. |
 | **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
 | **Scheduled Message Queue &amp; Birthday Auto-Sender** | Type /hen followed by text to schedule a local draft once, daily or yearly. Review with /hen in the same chat and send manually. |

@@ -8369,7 +8369,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
-        "line": 34,
+        "line": 44,
         "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
         "anchor": "name = \"Readable Photo Selection Count\",",
         "originalLine": 34
@@ -8377,13 +8377,13 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
-          "line": 13,
+          "line": 23,
           "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
           "anchor": "internal fun scalePhotoSelectionCount(root: Element) {",
           "originalLine": 13
         }
       ],
-      "scope": "Changes the single verified count label to 14 sp. Keeps its ID, live count, picker state, and send control."
+      "scope": "Changes the count label to 14 sp and opens the stock gallery preview for a selected item present in the media list. The existing send control and native selection callbacks are unchanged."
     }
   ]
 }
