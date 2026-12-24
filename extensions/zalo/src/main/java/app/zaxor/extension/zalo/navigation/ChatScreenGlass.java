@@ -31,7 +31,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
-import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.AbsListView;
 import android.widget.FrameLayout;
@@ -119,7 +118,6 @@ public final class ChatScreenGlass {
     private static final WeakHashMap<View, Boolean> CHAT_ROOTS = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> CHAT_ATTACH_LISTENERS = new WeakHashMap<>();
     private static final WeakHashMap<ViewGroup, Boolean> CHAT_LISTS = new WeakHashMap<>();
-    private static final WeakHashMap<Window, Integer> STATUS_BAR_STATE = new WeakHashMap<>();
 
     private ChatScreenGlass() { }
 
@@ -373,11 +371,11 @@ public final class ChatScreenGlass {
                 if (vg != null) chatLists.add(vg);
             }
         }
-        if (snapshot.isEmpty() && chatRoots.isEmpty() && chatLists.isEmpty()) return;
         Handler main = new Handler(Looper.getMainLooper());
         main.post(() -> {
             ChatTextColor.syncFromPrefs(context);
             boolean enabled = isChatScreenGlassEnabled(context);
+            if (!isStatusBarGlassEnabled(context)) GlassStatusBar.restoreAll();
             boolean bubbleOn = ChatBubbleGlass.isEnabled(context);
             for (SurfaceRecord record : snapshot) {
                 View target = record.target.get();
@@ -429,50 +427,16 @@ public final class ChatScreenGlass {
      * when Liquid Glass is enabled, eliminating solid-bar seams above glass headers.
      */
     public static void applyTransparentStatusBar(View anchor) {
-        if (anchor == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+        if (anchor == null || !anchor.isAttachedToWindow() || !anchor.isShown() || !anchor.hasWindowFocus()) return;
         Context context = anchor.getContext();
-        if (!isStatusBarGlassEnabled(context)) return;
+        boolean enabled = isStatusBarGlassEnabled(context);
         Activity activity = ZaloEnv.activityOf(context);
         if (activity == null || activity.isFinishing()) return;
         Window window = activity.getWindow();
-        if (window == null) return;
-        boolean dark = ZaloUi.isDarkMode(context, anchor);
-        int desiredState = dark ? 1 : 2;
-        boolean appearanceMatches = true;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = window.getInsetsController();
-            if (controller != null) {
-                int lightFlag = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-                int desiredAppearance = dark ? 0 : lightFlag;
-                appearanceMatches = (controller.getSystemBarsAppearance() & lightFlag) == desiredAppearance;
-            }
-        }
-        synchronized (LOCK) {
-            Integer prev = STATUS_BAR_STATE.get(window);
-            if (prev != null && prev == desiredState && appearanceMatches && window.getStatusBarColor() == Color.TRANSPARENT) {
-                return;
-            }
-            STATUS_BAR_STATE.put(window, desiredState);
-        }
+        if (window == null || anchor.getWindowToken() != window.getDecorView().getWindowToken()) return;
         try {
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(Color.TRANSPARENT);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                WindowInsetsController controller = window.getInsetsController();
-                if (controller != null) {
-                    int lightFlag = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-                    controller.setSystemBarsAppearance(dark ? 0 : lightFlag, lightFlag);
-                }
-            } else {
-                View decor = window.getDecorView();
-                int flags = decor.getSystemUiVisibility();
-                if (dark) {
-                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                } else {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                }
-                decor.setSystemUiVisibility(flags);
-            }
+            if (enabled) GlassStatusBar.apply(window, anchor, !ZaloUi.isDarkMode(context, anchor));
+            else GlassStatusBar.restore(window);
         } catch (RuntimeException | LinkageError ignored) { }
     }
 

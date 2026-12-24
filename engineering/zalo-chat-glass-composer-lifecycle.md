@@ -28,6 +28,11 @@ the drawable callback and the framework drawable supports filter read-back.
 The avatar and middle title container remain outside the icon tint walk.
 Regression coverage was written, not run.
 
-Window status bar state and the separate search-header path still need
-live-toggle checks before enabling the whole Liquid Glass suite on
-26.12.02 ARM64. No target or release change.
+The status bar now has one owner per activity window. The chat, search,
+and navigation paths share the status-bar toggle and no longer write the
+appearance bit through a second ungated search call. Disable restores
+properties that still match the glass writes. A stale detach cannot undo
+a new owner, and intervening host colors or unrelated flags are retained.
+Robolectric regression cases were added and not run. The separate search
+header controls, dock and context menu still need verification on the
+26.12.02 ARM64 input. No target or release change.

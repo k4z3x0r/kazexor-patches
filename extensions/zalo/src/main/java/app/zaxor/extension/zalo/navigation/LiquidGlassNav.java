@@ -33,7 +33,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewStub;
 import android.view.ViewTreeObserver;
-import android.view.WindowInsetsController;
 import android.widget.AbsListView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -1403,19 +1402,7 @@ public final class LiquidGlassNav {
     }
 
     static void applySearchStatusBar(View anchor) {
-        if (anchor == null) return;
         ChatScreenGlass.applyTransparentStatusBar(anchor);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = anchor.getWindowInsetsController();
-            if (controller != null) {
-                boolean dark = ZaloUi.isDarkMode(anchor.getContext(), anchor);
-                int flag = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-                int desired = dark ? 0 : flag;
-                if ((controller.getSystemBarsAppearance() & flag) != desired) {
-                    controller.setSystemBarsAppearance(desired, flag);
-                }
-            }
-        }
     }
 
     private static final ColorFilter WHITE_ICON_FILTER =
