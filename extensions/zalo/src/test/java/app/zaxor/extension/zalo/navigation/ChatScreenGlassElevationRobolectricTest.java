@@ -228,6 +228,49 @@ public class ChatScreenGlassElevationRobolectricTest {
     }
 
     @Test
+    public void composerActionsRestoreOriginalWidthAndTranslation() {
+        View voice = new View(activity);
+        LinearLayout.LayoutParams nativeParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, 72);
+        nativeParams.setMarginStart(9);
+        voice.setLayoutParams(nativeParams);
+        voice.setTranslationX(2.5f);
+        View send = new View(activity);
+        send.setTranslationX(-3f);
+        ChatScreenGlass.ComposerActionStyle style = new ChatScreenGlass.ComposerActionStyle();
+
+        style.compact(voice, send);
+        assertTrue(nativeParams.width > 0);
+        assertEquals(9, nativeParams.getMarginStart());
+        style.shift(voice, 8);
+        style.shift(voice, 8);
+        assertEquals(10.5f, voice.getTranslationX(), 0f);
+        style.shift(send, 6);
+        assertEquals(2.5f, voice.getTranslationX(), 0f);
+        assertEquals(3f, send.getTranslationX(), 0f);
+        style.compact(send);
+        assertEquals(ViewGroup.LayoutParams.WRAP_CONTENT, nativeParams.width);
+        style.restore();
+        assertEquals(-3f, send.getTranslationX(), 0f);
+    }
+
+    @Test
+    public void composerActionsDoNotUndoHostRebinding() {
+        View button = new View(activity);
+        button.setLayoutParams(new LinearLayout.LayoutParams(120, 60));
+        ChatScreenGlass.ComposerActionStyle style = new ChatScreenGlass.ComposerActionStyle();
+        style.compact(button);
+        style.shift(button, 10);
+        LinearLayout.LayoutParams newParams = new LinearLayout.LayoutParams(96, 53);
+        button.setLayoutParams(newParams);
+        button.setTranslationX(21f);
+
+        style.restore();
+        assertSame(newParams, button.getLayoutParams());
+        assertEquals(96, newParams.width);
+        assertEquals(21f, button.getTranslationX(), 0f);
+    }
+
+    @Test
     public void searchTextRestoresStatefulColorsWithoutOverwritingHostTheme() {
         TextView editor = new TextView(activity);
         ColorStateList stockText = new ColorStateList(

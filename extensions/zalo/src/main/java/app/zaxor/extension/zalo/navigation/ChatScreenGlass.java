@@ -40,6 +40,7 @@ import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.appearance.ChatTextColor;
@@ -572,6 +573,7 @@ public final class ChatScreenGlass {
         final GlassStrip composerStrip = new GlassStrip(composerHost, scroller, TAG_CHAT_COMPOSER_GLASS);
         final ComposerEditorStyle editorStyle = new ComposerEditorStyle(
             inputView instanceof TextView ? (TextView) inputView : null, scroller);
+        final ComposerActionStyle actionStyle = new ComposerActionStyle();
 
         final View attachBtn = find(composerView, "new_chat_input_btn_attach");
         final View voiceBtn = find(composerView, "new_chat_input_btn_show_voice");
@@ -593,6 +595,7 @@ public final class ChatScreenGlass {
                 glassBackgrounds.restore();
                 editorColors.restore();
                 editorStyle.restore();
+                actionStyle.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 return true;
             }
@@ -632,14 +635,11 @@ public final class ChatScreenGlass {
 
             if (inputView.isShown() && emojiBtn.isShown() && inputView.getHeight() > 0) {
                 View richTextBtn = composerHost.findViewWithTag("zaxor_rich_text_aa");
-                compactActions(attachBtn, richTextBtn, voiceBtn, galleryBtn, sendBtn);
-                resetActionTranslations(sendBtn, galleryBtn, voiceBtn, attachBtn, richTextBtn);
-                restoreMicrophone(voiceBtn, Math.round(24f * density));
-
-                View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn, attachBtn, actionBtnLoc);
+                View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn, attachBtn, actionBtnLoc, actionStyle);
                 if (rightAction != null && rightAction.isShown() && rightAction.getWidth() > 0) {
                     editorStyle.apply();
-                    alignRightActionSymmetrically(composerStrip, emojiBtn, rightAction, density, actionBtnLoc);
+                    actionStyle.compact(attachBtn, richTextBtn, voiceBtn, galleryBtn, sendBtn);
+                    alignRightActionSymmetrically(composerStrip, emojiBtn, rightAction, density, actionBtnLoc, actionStyle);
                     composerStrip.composer(emojiBtn, inputView, rightAction);
                     glassBackgrounds.clear(composerHost);
                     clearComposerSeparator(composerHost, glassBackgrounds);
@@ -669,10 +669,12 @@ public final class ChatScreenGlass {
                 } else {
                     composerStrip.hide();
                     editorStyle.restore();
+                    actionStyle.restore();
                 }
             } else {
                 composerStrip.hide();
                 editorStyle.restore();
+                actionStyle.restore();
             }
             return true;
         };
@@ -690,6 +692,7 @@ public final class ChatScreenGlass {
                 glassBackgrounds.restore();
                 editorColors.restore();
                 editorStyle.restore();
+                actionStyle.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 ViewTreeObserver vto = v.getViewTreeObserver();
                 if (vto != null && vto.isAlive()) {
@@ -784,10 +787,87 @@ public final class ChatScreenGlass {
         }
     }
 
-    private static void resetActionTranslations(View... views) {
-        for (View view : views) {
-            if (view != null && view.getTranslationX() != 0f) {
-                view.setTranslationX(0f);
+    static final class ComposerActionStyle {
+        private static final class Width {
+            final LinearLayout.LayoutParams params;
+            final int original;
+            final int compact;
+
+            Width(LinearLayout.LayoutParams params, int original, int compact) {
+                this.params = params;
+                this.original = original;
+                this.compact = compact;
+            }
+        }
+
+        private final WeakHashMap<View, Width> widths = new WeakHashMap<>();
+        private View shifted;
+        private float originalTranslation;
+        private float appliedTranslation;
+        private int appliedOffset;
+
+        void compact(View... views) {
+            for (var entries = widths.entrySet().iterator(); entries.hasNext();) {
+                Map.Entry<View, Width> entry = entries.next();
+                View previous = entry.getKey();
+                boolean retained = false;
+                for (View current : views) {
+                    if (current == previous) { retained = true; break; }
+                }
+                if (!retained) {
+                    restoreWidth(previous, entry.getValue());
+                    entries.remove();
+                }
+            }
+            for (View view : views) {
+                if (view == null || !(view.getLayoutParams() instanceof LinearLayout.LayoutParams params)) continue;
+                int compact = Math.round(40f * view.getResources().getDisplayMetrics().density);
+                Width previous = widths.get(view);
+                boolean owned = previous != null && previous.params == params && previous.compact == params.width;
+                if (params.width == compact) {
+                    if (!owned) widths.remove(view);
+                    continue;
+                }
+                widths.put(view, new Width(params, owned ? previous.original : params.width, compact));
+                params.width = compact;
+                view.setLayoutParams(params);
+            }
+        }
+
+        int offset(View view) {
+            return view != null && view == shifted && view.getTranslationX() == appliedTranslation
+                ? appliedOffset : 0;
+        }
+
+        void shift(View view, int offset) {
+            if (shifted != view || offset == 0) restoreTranslation();
+            if (view == null || offset == 0) return;
+            if (offset(view) == 0) originalTranslation = view.getTranslationX();
+            float next = originalTranslation + offset;
+            if (view.getTranslationX() != next) view.setTranslationX(next);
+            shifted = view;
+            appliedTranslation = next;
+            appliedOffset = offset;
+        }
+
+        private void restoreTranslation() {
+            if (shifted != null && offset(shifted) != 0) shifted.setTranslationX(originalTranslation);
+            shifted = null;
+            appliedOffset = 0;
+        }
+
+        void restore() {
+            restoreTranslation();
+            for (Map.Entry<View, Width> entry : widths.entrySet()) {
+                restoreWidth(entry.getKey(), entry.getValue());
+            }
+            widths.clear();
+        }
+
+        private static void restoreWidth(View view, Width width) {
+            if (view != null && view.getLayoutParams() == width.params && width.params.width == width.compact) {
+                width.params.width = width.original;
+                view.setLayoutParams(width.params);
             }
         }
     }
@@ -803,23 +883,25 @@ public final class ChatScreenGlass {
     }
 
     private static void alignRightActionSymmetrically(
-            View container, View leftBtn, View rightBtn, float density, int[] loc) {
+            View container, View leftBtn, View rightBtn, float density, int[] loc, ComposerActionStyle style) {
         int containerWidth = container.getWidth();
-        if (containerWidth <= 0) return;
+        if (containerWidth <= 0) {
+            style.shift(null, 0);
+            return;
+        }
         container.getLocationInWindow(loc);
         int originX = loc[0];
         leftBtn.getLocationInWindow(loc);
         int leftCenterX = (loc[0] - originX) + leftBtn.getWidth() / 2;
         rightBtn.getLocationInWindow(loc);
-        int rawRightCenterX = (loc[0] - originX) + rightBtn.getWidth() / 2;
+        int rawRightCenterX = (loc[0] - originX) + rightBtn.getWidth() / 2 - style.offset(rightBtn);
         int shift = computeSymmetricRightShift(
                 containerWidth, leftCenterX, rawRightCenterX, Math.round(36f * density));
-        if (shift > 0) {
-            rightBtn.setTranslationX(shift);
-        }
+        style.shift(rightBtn, shift);
     }
 
-    private static View pickActiveRightAction(View sendBtn, View galleryBtn, View voiceBtn, View attachBtn, int[] loc) {
+    private static View pickActiveRightAction(
+            View sendBtn, View galleryBtn, View voiceBtn, View attachBtn, int[] loc, ComposerActionStyle style) {
         if (sendBtn != null && sendBtn.isShown() && sendBtn.getWidth() > 0) return sendBtn;
         View[] candidates = new View[] { galleryBtn, voiceBtn, attachBtn };
         View rightmost = null;
@@ -827,7 +909,7 @@ public final class ChatScreenGlass {
         for (View v : candidates) {
             if (v == null || !v.isShown() || v.getWidth() <= 0) continue;
             v.getLocationInWindow(loc);
-            int right = loc[0] + v.getWidth() - Math.round(v.getTranslationX());
+            int right = loc[0] + v.getWidth() - style.offset(v);
             if (right > bestRight) {
                 bestRight = right;
                 rightmost = v;
@@ -1164,33 +1246,6 @@ public final class ChatScreenGlass {
                     && lp.width == ViewGroup.LayoutParams.MATCH_PARENT && lp.height == 1) {
                 backgrounds.clear(child);
             }
-        }
-    }
-
-    private static void restoreMicrophone(View view, int iconSizePx) {
-        if (!(view instanceof ImageView) || view.getWidth() <= 0 || view.getHeight() <= 0) return;
-        ImageView iv = (ImageView) view;
-        int padH = Math.max(0, (iv.getWidth() - iconSizePx) / 2);
-        int padV = Math.max(0, (iv.getHeight() - iconSizePx) / 2);
-        if (iv.getScaleType() != ImageView.ScaleType.FIT_CENTER) {
-            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        }
-        if (iv.getPaddingLeft() != padH || iv.getPaddingRight() != padH
-                || iv.getPaddingTop() != padV || iv.getPaddingBottom() != padV) {
-            iv.setPadding(padH, padV, padH, padV);
-        }
-    }
-
-    private static void compactActions(View... views) {
-        for (View view : views) {
-            if (view == null || !(view.getLayoutParams() instanceof LinearLayout.LayoutParams)) continue;
-            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) view.getLayoutParams();
-            int compactW = Math.round(40f * view.getResources().getDisplayMetrics().density);
-            if (lp.width == compactW && lp.getMarginStart() == 0 && lp.getMarginEnd() == 0) continue;
-            lp.width = compactW;
-            lp.setMarginStart(0);
-            lp.setMarginEnd(0);
-            view.setLayoutParams(lp);
         }
     }
 

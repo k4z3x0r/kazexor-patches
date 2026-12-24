@@ -14,6 +14,13 @@ owned. Restore also distinguishes original absolute padding from relative
 padding. Test cases cover repeat apply/restore and host updates; they were
 added but not executed in this source-only pass.
 
-This does not cover action-button transforms, header tint or window status
-bar state; those remain separate live-toggle checks before enabling the
-whole Liquid Glass suite on 26.12.02 ARM64. No target or release change.
+The action bar now leases only compact widths and the trailing alignment
+offset. It preserves host margins, microphone icon layout, and pre-existing
+translations. Switching the trailing button releases the previous offset;
+replacement layout parameters and animations are not overwritten during
+restore. Source-level regression cases cover button switches, repeated
+alignment and host rebinding; no test execution in this pass.
+
+Header tint and window status bar state remain separate live-toggle checks
+before enabling the whole Liquid Glass suite on 26.12.02 ARM64. No target
+or release change.
