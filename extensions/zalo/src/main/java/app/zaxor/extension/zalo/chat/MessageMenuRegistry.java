@@ -89,6 +89,11 @@ public final class MessageMenuRegistry {
         return false;
     }
 
+    /** Baked by the DSP selection, independent of the optional diagnostic manifest. */
+    public static boolean isVoiceDspPatchApplied() {
+        return false;
+    }
+
     /** Baked to {@code true} by {@code MessageBookmarksPatch}. */
     public static boolean isBookmarksPatchApplied() {
         return false;

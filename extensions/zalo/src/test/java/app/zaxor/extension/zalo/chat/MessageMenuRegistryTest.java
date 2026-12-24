@@ -52,6 +52,11 @@ public class MessageMenuRegistryTest {
     }
 
     @Test
+    public void dspIsNotAppliedInTheUnpatchedExtension() {
+        assertFalse(MessageMenuRegistry.isVoiceDspPatchApplied());
+    }
+
+    @Test
     public void scopedTapRequiresTheSameObjectsAndAccount() {
         Object message = new DummyMessage();
         Object session = new Object();

@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 28 named selections explicitly declare the experimental
-  ARM64 target; the remaining 57 do not declare it. The `dev.71` catalog
+- Source candidate: 29 named selections explicitly declare the experimental
+  ARM64 target; the remaining 56 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -470,9 +470,26 @@ does not authorize a network fetch.
 The Studio Voice Notes selection now declares the experimental target.
 Removed its legacy signing dependencies without changing signature code.
 Save and transcription refuse paused, locked or protected contexts and
-recheck the menu account before asynchronous work. Its separate DSP
-selection remains outside the preview, with its legacy dependencies
-unchanged. Verify actual native menu reachability, playback speeds, both
+recheck the menu account before asynchronous work. This step did not
+enable the separate DSP selection. Verify actual native menu reachability, playback speeds, both
 recording modes, no changes to non-voice playback, export of the selected
 synthetic note, account/lock changes and offline recognition on device.
 Morphe application, Java/Kotlin compilation and device tests are not run.
+
+### Voice Copy DSP enabled in experimental source
+
+This reuses the same selected-message menu and local-path contract as
+Studio Voice Notes. The DSP selection now bakes an independent applied
+flag so the editor and its setting do not depend on the optional diagnostic
+manifest. It keeps the stock voice-tool and voice quality dependencies,
+but no longer pulls in legacy diagnostics or signing changes. The editor
+uses the active session's chat on the preview dispatcher and rechecks
+account, foreground window, lock and toggle before decode, encode and
+export. The original source file is not changed.
+
+The public selection edits downloaded copies, not live microphone PCM.
+The optional pre-send integration remains owned by the separate Send
+Confirmation patch, which is not enabled on preview. QA must exercise
+selecting DSP without diagnostics, omitting DSP with restored preferences,
+switching accounts and chat lock while the editor is open, and playing and
+saving a synthetic edited copy. Java/Kotlin and device tests are not run.

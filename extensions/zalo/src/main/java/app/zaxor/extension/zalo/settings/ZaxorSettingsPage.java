@@ -1430,7 +1430,7 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_VOICE_NOTE_TOOLS) != 0) {
             addVoiceNoteToolsRow(list, context, darkMode, vietnamese);
-            if ((features3 & FEATURE3_VOICE_NOTE_DSP) != 0 && Wave901.installed("voice-note-dsp")) {
+            if ((features3 & FEATURE3_VOICE_NOTE_DSP) != 0 && app.zaxor.extension.zalo.chat.MessageMenuRegistry.isVoiceDspPatchApplied()) {
                 String title = ConversationTools.label(context, "Edit voice copy", "Chỉnh bản sao tin thoại");
                 View editor = ZaloUi.toggleRow(list, context, title, "sound",
                     prefs.getBoolean(ZaxorPrefs.VOICE_DSP_ENABLED, false), darkMode,

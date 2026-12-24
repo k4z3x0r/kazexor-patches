@@ -368,10 +368,10 @@ val zaloVoiceNoteDspSuitePatch = patch(
     description = "Trim downloaded voice notes, adjust gain, gate quiet samples and preview a 16 kHz AAC copy before saving. Does not process the live microphone.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("02 · Calls & Media")
     dependsOn(
-        nativeSignaturePatch,
+        // Editing a downloaded copy does not require a signature or diagnostic patch.
         voiceNoteDspPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

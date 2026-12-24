@@ -32,15 +32,15 @@ internal val callAutomationPatch = patch {
 }
 
 internal val voiceNoteDspPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(nativeSignaturePatch, bugLogPatch, highQualityVoiceMessagesPatch, voiceNoteToolsPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(highQualityVoiceMessagesPatch, voiceNoteToolsPatch)
     extendWith(ZALO_EXTENSION_FILE)
     execute {
         registerApplied(PatchId.VOICE_NOTE_DSP, selfReportedHook = true)
         attachZaxorSettings("attachVoiceNoteDsp")
+        enableMessageMenuContributor("isVoiceDspPatchApplied")
     }
 }
-
 internal val mediaAutoPurgePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, bugLogPatch)
