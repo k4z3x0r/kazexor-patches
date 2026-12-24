@@ -346,6 +346,65 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun appliesBothGlassSelectionsWithoutDuplicateHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val chrome = zaloPrismGlassAgslChromePatch
+        val sculpted = glassRimPatch
+        val readback = patch(name = "Zalo combined Glass hook readback") {
+            dependsOn(chrome, sculpted)
+            execute {
+                fun instructions(owner: String, ref: String) =
+                    mutableClassDefBy(owner).methods.mapNotNull { it.implementation }
+                        .map { it.instructions.toList() }
+                        .single { body -> body.any { (it as? ReferenceInstruction)?.reference?.toString() == ref } }
+
+                val frame = "Lcom/zing/zalo/uicontrol/MainTabFrameLayout;"
+                val mainTab = "Lcom/zing/zalo/ui/maintab/MainTabView;"
+                val anchors = listOf(
+                    frame to "$LIQUID_GLASS_NAV->pagerTop(Landroid/view/View;II)I",
+                    frame to "$LIQUID_GLASS_NAV->pagerHeight(Landroid/view/View;I)I",
+                    mainTab to "$LIQUID_GLASS_NAV->onInsets(Landroid/view/View;I)V",
+                    mainTab to "$LIQUID_GLASS_NAV->wrap(Landroid/view/View;)V",
+                    ZALO_CONVERSATION_MENU_VIEW to "$CONVERSATION_GLASS->attach(Landroid/view/View;)V",
+                    "Lcom/zing/zalo/ui/chat/ChatView;" to "$CHAT_SCREEN_GLASS->attachChat(Landroid/view/View;)V",
+                )
+                for ((owner, ref) in anchors) {
+                    val body = instructions(owner, ref)
+                    val index = body.indices.single {
+                        (body[it] as? ReferenceInstruction)?.reference?.toString() == ref
+                    }
+                    if (ref.endsWith("I)I")) {
+                        assertEquals(Opcode.MOVE_RESULT, body[index + 1].opcode)
+                    } else if (ref.contains("->onInsets(")) {
+                        assertEquals(Opcode.RETURN_VOID, body[index + 1].opcode)
+                    } else {
+                        val call = body[index] as RegisterRangeInstruction
+                        val exit = body[index + 1] as OneRegisterInstruction
+                        assertEquals(Opcode.RETURN_OBJECT, exit.opcode)
+                        assertEquals(1, call.registerCount)
+                        assertEquals(exit.registerA, call.startRegister)
+                    }
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-glass-suite-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(chrome, sculpted, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Combined glass application failed", it) }
+                }
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun appliesBothNightDisplayHooksToPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

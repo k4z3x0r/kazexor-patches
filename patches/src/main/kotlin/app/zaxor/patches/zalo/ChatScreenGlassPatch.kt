@@ -31,9 +31,9 @@ private object SearchGlobalV3CreateViewFingerprint : Fingerprint(
 )
 
 internal val chatScreenGlassPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch, liquidGlassNavigationBarPatch, customChatTextColorPatch)
+    dependsOn(liquidGlassNavigationBarPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {

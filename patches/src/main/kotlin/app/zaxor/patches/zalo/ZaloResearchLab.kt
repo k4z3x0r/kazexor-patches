@@ -32,10 +32,10 @@ val floatingCallWindowPatch = patch(
 @Suppress("unused")
 val glassRimPatch = patch(
     name = "Sculpted Glass Chat Controls",
-    description = "Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies.",
+    description = "Add a gradient rim to glass chat controls. Includes the navigation glass renderer.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     dependsOn(chatScreenGlassPatch)
 }
 

@@ -284,7 +284,6 @@ public final class ChatScreenGlass {
             Context context = root.getContext();
             ChatBubbleGlass.onChatHook();
             ChatTextColor.syncFromPrefs(context);
-            app.zaxor.extension.zalo.ui.VoiceModeAccessibility.attachToRoot(root);
             boolean needListener;
             synchronized (LOCK) {
                 CHAT_ROOTS.put(root, Boolean.TRUE);

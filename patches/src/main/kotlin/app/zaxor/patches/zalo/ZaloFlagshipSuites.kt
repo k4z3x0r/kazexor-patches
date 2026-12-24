@@ -641,10 +641,10 @@ val zaloPrismGlassAgslChromePatch = patch(
     description = "Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("04 · Appearance")
     dependsOn(
-        nativeSignaturePatch,
+        // Scope the suite to the shared visual components.
         liquidGlassNavigationBarPatch,
         chatScreenGlassPatch,
         conversationGlassMenuPatch,
