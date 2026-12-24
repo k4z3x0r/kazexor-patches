@@ -1,3 +1,20 @@
+## [1.163.0-dev.53](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.52...v1.163.0-dev.53) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **ci:** validate audited Zalo preview targets in generated catalog ([d39a885](https://github.com/k4z3x0r/kazexor-patches/commit/d39a8854aa227034e882443680ee87613b7bee66))
+* **ci:** verify exact Zalo ARM64 preview targets ([7b6db4c](https://github.com/k4z3x0r/kazexor-patches/commit/7b6db4c71ad022bf513ff9a14603705d43a8bc16))
+* **zalo:** port selected-photo preview and verify exact targets ([36d964b](https://github.com/k4z3x0r/kazexor-patches/commit/36d964b9e17de32d6dfead7ea2c276914d60daf8))
+* **zalo:** preview compact birthday cards on 261202903 ([f3d3596](https://github.com/k4z3x0r/kazexor-patches/commit/f3d3596b8c993c0624a0b178e5467f33a3d0c732))
+* **zalo:** preview launcher label on 261202903 ([ed2e6fc](https://github.com/k4z3x0r/kazexor-patches/commit/ed2e6fc7a0a8ef5cca969548a956186122a6088e))
+* **zalo:** preview quiet reaction picker on 261202903 ([9ea6043](https://github.com/k4z3x0r/kazexor-patches/commit/9ea6043a1390f9db60b335d029efb1a52ecb198c))
+* **zalo:** preview resource accessibility patches on 261202903 ([0ddd442](https://github.com/k4z3x0r/kazexor-patches/commit/0ddd442e74b9984173f6c564a73b01f9a1741ecc))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.53/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.53/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.53/NOTICE)
+
 ## [1.163.0-dev.52](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.51...v1.163.0-dev.52) (2026-12-24)
 
 ### 🐛 Bug Fixes
