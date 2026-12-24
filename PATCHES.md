@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.46** (`dev`) · **223 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.46** (`dev`) · **224 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -124,6 +124,7 @@
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
+| **Locket Video Upload Size** | Show the local video size in bytes before a new upload. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Key Countdown** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
 | **Locket Widget Image Styling** | Round widget photo corners or dim photos at night on their next update. |

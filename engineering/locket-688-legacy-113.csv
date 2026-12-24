@@ -71,7 +71,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 70,"Moment Recall Vault, Unsent Chat & Screenshot",Giữ phần hiện có,Locket Screen and Notification Privacy,"Chỉ bảo vệ màn hình, không khôi phục tin đã xóa.",NOT_RUN
 71,Monthly Moment Archive Bundle Exporter,Mở rộng lần này,Locket Monthly Media ZIP,"Chọn tháng và thư mục trên máy, xem số tệp khớp rồi tạo ZIP. Không đọc cơ sở dữ liệu hay yêu cầu bản lưu từ tài khoản.",NOT_RUN
 72,Motion Photo Live-Video Extractor,Mở rộng lần này,Locket Gallery Photo Studio,Tách clip gốc từ JPEG hay HEIC hoặc AVIF đúng cấu trúc và lưu cục bộ.,NOT_RUN
-73,Native UI Polish & Upload Size HUD,Không nhập,,Chưa xác minh vị trí lấy byte cuối trước khi gửi.,NOT_RUN
+73,Native UI Polish & Upload Size HUD,Mở rộng lần này,Locket Video Upload Size,Báo số byte tệp MP4 thực tế ở lượt tải lên mới khi app ở tiền cảnh. Chưa có chẩn đoán ảnh JPEG hoặc các phần giao diện khác.,NOT_RUN
 74,No-Crop Gallery Blur Fit & Polaroid Frame,Mở rộng lần này,Locket Gallery Photo Studio,"Nền mờ, nền đen và khung ảnh in vuông không cắt.",NOT_RUN
 75,On This Day Offline Memory Deck,Mở rộng lần này,Locket Gallery Photo Studio,Tìm ảnh đúng ngày từ các năm trước trong thư mục chọn rồi mở bản sao cục bộ.,NOT_RUN
 76,One-Handed Reachability Shutter Shift,Không nhập,,Chưa xác định tọa độ nút chụp thực tế.,NOT_RUN

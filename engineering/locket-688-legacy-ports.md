@@ -44,3 +44,15 @@ The first pocket-shutter release run `51510740814` compiled the Kotlin but faile
 Legacy #26 receives an explicit Studio export for a user-entered model label up to 64 printable ASCII characters. It encodes a new JPEG to an app cache file, writes and reads back the EXIF Model tag, and copies the result to the document selected in Android's create-document picker. No source metadata is copied. The cache file is removed after export. The feature is absent from the Studio if the patch is unselected, the switch is off or EXIF scrubbing is active. It rechecks that state before writing the target. Normal saves, drafts, source images and Locket upload code are unchanged. Tests cover label validation and a JPEG encode/read-back with no GPS fields. The candidate has 57 public Locket patches, 55 Recommended. Physical validation remains NOT_RUN.
 
 Release run `51511386374` passed the previous extension assertion but failed a separate fixed count in the Kotlin/Java feature ID synchronization test. The local JPEG model candidate fixes that count and checks the complete pair of ID sets against the source. This preserves the equality test and the distinction between public patches and extension features.
+
+## Published pocket shutter and JPEG model
+
+`v1.163.0-dev.46` contains 57 Locket patches, 55 Recommended. The approved CI and Release runs are `51512089134` and `51512089140`. The published MPP matches SHA-256 `47c8fe4ee2b094b292372d8482372c775fd48e193e1f9f424271a381a194d873`. No exact-bundle Morphe application or device smoke test was run. The device service reported no registered USB device visible.
+
+## Video upload size notice
+
+Legacy #73 previously configured an upload diagnostic on an older implementation. On archived 688, the native upload coroutine computes a file URI after the stock checks, builds MP4 metadata, and enqueues that URI. The resolver requires the unique video upload contract and verifies that the URI survives to the enqueue as its first argument. The wrapper forwards the same stock URI and reads only the local file length. A foreground notice shows the exact bytes without filenames, paths, IDs, or logs. Unknown and empty file sizes and an inactive or background app show no notice. The patch does not change quotas, guards, payloads or upload destinations. This port covers the MP4 diagnostic only. The source candidate contains 58 public Locket patches, 56 Recommended.
+
+## Other legacy research
+
+Legacy #9 still needs a manual Play action and a scope that excludes Journal and Group players. The History renderer's retry state cannot safely stand in for autoplay disabled. For #51, stock 688 has no declared microphone permission, and its CameraX recording model has audio disabled. A mute-only control has no behavior on this baseline. The LED portion needs its own viewfinder lifecycle design so it does not interfere with capture-managed flash.

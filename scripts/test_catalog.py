@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
-        expected = {'com.locket.Locket': 57, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 58, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 79, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
@@ -55,7 +55,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual([(t["version"], t["minSdk"], t["isExperimental"]) for t in package["targets"]],
                                  [("26.12.01", 32, False)])
             if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops", "Locket Profile Contact Mask",
-                                 "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection"}:
+                                 "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size"}:
                 target, = package["targets"]
                 self.assertEqual(target["version"], "2.6.2")
                 self.assertEqual(target["versionCodes"], {"ARM64_V8A": 688})
@@ -117,7 +117,7 @@ class CatalogTests(unittest.TestCase):
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
                      "locket-monthly-media-zip", "locket-profile-contact-mask",
-                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies"):
+                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))
