@@ -131,7 +131,7 @@ val quietReactionPickerPatch = patch(
     description = "Experimental. Hides the Choose reaction hint, with an option to also hide the Edit favorites hint.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
     val keepFavoritesHint by booleanOption(
         key = "keepFavoritesHint",
