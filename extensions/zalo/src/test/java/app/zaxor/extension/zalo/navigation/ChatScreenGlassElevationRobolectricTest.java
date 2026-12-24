@@ -10,6 +10,7 @@ import static org.junit.Assert.assertTrue;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -175,6 +176,29 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertTrue(headerView.isPaddingRelative());
         assertEquals(5, headerView.getPaddingStart());
         assertEquals(7, headerView.getPaddingEnd());
+    }
+
+    @Test
+    public void searchTextRestoresStatefulColorsWithoutOverwritingHostTheme() {
+        TextView editor = new TextView(activity);
+        ColorStateList stockText = new ColorStateList(
+            new int[][] { new int[] { android.R.attr.state_focused }, new int[0] },
+            new int[] { 0xFF112233, 0xFF445566 });
+        ColorStateList stockHint = ColorStateList.valueOf(0xFF778899);
+        ColorStateList themeHint = ColorStateList.valueOf(0xFF123456);
+        editor.setTextColor(stockText);
+        editor.setHintTextColor(stockHint);
+        SearchScreenGlass.SearchTextColors colors = new SearchScreenGlass.SearchTextColors();
+
+        colors.setText(editor, 0xFF010203);
+        colors.setText(editor, 0xFF030201);
+        colors.setHint(editor, 0xFF112233);
+        editor.setHintTextColor(themeHint);
+        colors.restore();
+        colors.restore();
+
+        assertSame(stockText, editor.getTextColors());
+        assertSame(themeHint, editor.getHintTextColors());
     }
 
     @Before

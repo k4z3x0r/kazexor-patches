@@ -94,10 +94,14 @@ public final class SearchScreenGlass {
             private TabStyle tabs;
             private boolean triedTabs;
             private final SearchBackgrounds backgrounds = new SearchBackgrounds();
+            private final SearchTextColors headerColors = new SearchTextColors();
+            private final SearchTextColors tabColors = new SearchTextColors();
 
             private void resetHeader() {
                 strip.hide();
                 backgrounds.restore();
+                headerColors.restore();
+                tabColors.restore();
                 dark = null;
             }
 
@@ -154,9 +158,10 @@ public final class SearchScreenGlass {
                     int fg = isDark ? 0xFFF2F5FA : LiquidGlassNav.LIGHT_HEADER_INK;
                     int iconFg = isDark ? 0xFFEAF2FF : accent;
                     if (editor != null) {
-                        editor.setTextColor(fg);
-                        editor.setHintTextColor(isDark ? 0xFFB8CCE6 : LiquidGlassNav.LIGHT_HEADER_HINT);
+                        headerColors.setText(editor, fg);
+                        headerColors.setHint(editor, isDark ? 0xFFB8CCE6 : LiquidGlassNav.LIGHT_HEADER_HINT);
                     }
+                    if (isDark) tabColors.restore();
                     tintButton(back, iconFg);
                     tintButton(qr, iconFg);
                     dark = isDark;
@@ -164,12 +169,12 @@ public final class SearchScreenGlass {
                 if (!isDark) {
                     LiquidGlassNav.ensureAccentSearchIcons(headerRef, false);
                     if (editor != null && editor.getCurrentTextColor() != LiquidGlassNav.LIGHT_HEADER_INK) {
-                        editor.setTextColor(LiquidGlassNav.LIGHT_HEADER_INK);
+                        headerColors.setText(editor, LiquidGlassNav.LIGHT_HEADER_INK);
                     }
                     if (editor != null && editor.getCurrentHintTextColor() != LiquidGlassNav.LIGHT_HEADER_HINT) {
-                        editor.setHintTextColor(LiquidGlassNav.LIGHT_HEADER_HINT);
+                        headerColors.setHint(editor, LiquidGlassNav.LIGHT_HEADER_HINT);
                     }
-                    tintTabLabels(tabLabels);
+                    tintTabLabels(tabLabels, tabColors);
                 }
                 if (root.hasWindowFocus()) {
                     LiquidGlassNav.applySearchStatusBar(headerRef);
@@ -219,7 +224,7 @@ public final class SearchScreenGlass {
         } catch (ReflectiveOperationException | RuntimeException ignored) { }
     }
 
-    private static void tintTabLabels(View view) {
+    private static void tintTabLabels(View view, SearchTextColors colors) {
         if (view == null) return;
         if (view instanceof TextView) {
             TextView tv = (TextView) view;
@@ -227,12 +232,12 @@ public final class SearchScreenGlass {
             int cur = tv.getCurrentTextColor();
             int lum = (((cur >> 16) & 0xFF) * 299 + ((cur >> 8) & 0xFF) * 587 + (cur & 0xFF) * 114) / 1000;
             if (lum > 180) {
-                tv.setTextColor(LiquidGlassNav.LIGHT_HEADER_INK);
+                colors.setText(tv, LiquidGlassNav.LIGHT_HEADER_INK);
             }
         } else if (view instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) view;
             for (int i = 0; i < vg.getChildCount(); i++) {
-                tintTabLabels(vg.getChildAt(i));
+                tintTabLabels(vg.getChildAt(i), colors);
             }
         }
     }
@@ -316,6 +321,55 @@ public final class SearchScreenGlass {
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             if (style != null) style.restore();
             return null;
+        }
+    }
+
+    static final class SearchTextColors {
+        private final WeakHashMap<TextView, TextStyle> text = new WeakHashMap<>();
+        private final WeakHashMap<TextView, TextStyle> hint = new WeakHashMap<>();
+
+        private static final class TextStyle {
+            final ColorStateList original;
+            final ColorStateList applied;
+
+            TextStyle(ColorStateList original, ColorStateList applied) {
+                this.original = original;
+                this.applied = applied;
+            }
+        }
+
+        void setText(TextView view, int color) { apply(view, color, false, text); }
+        void setHint(TextView view, int color) { apply(view, color, true, hint); }
+
+        private static void apply(TextView view, int color, boolean isHint, Map<TextView, TextStyle> styles) {
+            ColorStateList current = isHint ? view.getHintTextColors() : view.getTextColors();
+            if (current == null) return; // No portable unset operation for an absent hint list.
+            TextStyle previous = styles.get(view);
+            boolean owned = previous != null && current == previous.applied;
+            if (owned && current.getDefaultColor() == color) return;
+            ColorStateList target = ColorStateList.valueOf(color);
+            if (isHint) view.setHintTextColor(target);
+            else view.setTextColor(target);
+            styles.put(view, new TextStyle(owned ? previous.original : current,
+                isHint ? view.getHintTextColors() : view.getTextColors()));
+        }
+
+        void restore() {
+            restore(text, false);
+            restore(hint, true);
+        }
+
+        private static void restore(Map<TextView, TextStyle> styles, boolean isHint) {
+            for (Map.Entry<TextView, TextStyle> entry : styles.entrySet()) {
+                TextView view = entry.getKey();
+                if (view == null) continue;
+                TextStyle style = entry.getValue();
+                ColorStateList current = isHint ? view.getHintTextColors() : view.getTextColors();
+                if (current != style.applied) continue;
+                if (isHint) view.setHintTextColor(style.original);
+                else view.setTextColor(style.original);
+            }
+            styles.clear();
         }
     }
 
