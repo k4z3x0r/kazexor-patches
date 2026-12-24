@@ -1,3 +1,9 @@
+## [1.163.0-dev.47](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.46...v1.163.0-dev.47) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** show byte count for staged video uploads ([d21e526](https://github.com/k4z3x0r/kazexor-patches/commit/d21e526eeb4641eb89ef248bb22f8aab7c1f0d68))
+
 ## [1.163.0-dev.46](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.45...v1.163.0-dev.46) (2026-12-24)
 
 ### ✨ New Features
