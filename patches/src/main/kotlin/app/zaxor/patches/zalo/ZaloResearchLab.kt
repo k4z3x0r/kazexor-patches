@@ -45,8 +45,12 @@ val labAlerts = patch(
     description = "Group ungrouped messages by account and chat, with scheduled redaction.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch, notificationPrivacyShieldPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(notificationPrivacyShieldPatch)
+    extendWith(ZALO_EXTENSION_FILE)
+    execute {
+        bakeStringStub("Lapp/zaxor/extension/zalo/settings/Wave901;", "notificationToolsHooks", "ready")
+    }
 }
 
 @Suppress("unused")

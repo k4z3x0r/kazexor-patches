@@ -49,6 +49,43 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
 
+    @Test fun readsBackNotificationToolsWithoutHiddenLabOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo standalone notification tools readback") {
+            dependsOn(labAlerts)
+            execute {
+                val wave = mutableClassDefBy("Lapp/zaxor/extension/zalo/settings/Wave901;")
+                val tools = wave.methods.single { it.name == "notificationToolsHooks" }
+                assertEquals("ready", tools.implementation!!.instructions.mapNotNull {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
+                }.single())
+                val settings = ZaloSettingsFingerprint.method.implementation!!.instructions
+                    .mapNotNull { (it as? ReferenceInstruction)?.reference?.toString() }
+                assertEquals(1, settings.count {
+                    it == "$ZAXOR_SETTINGS->attachNotificationPrivacyShield(Landroid/view/View;Landroid/view/View;)V"
+                })
+                assertTrue(settings.none { it.contains("attachHiddenZaloFeatures") })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-notification-tools-readback-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Standalone notification tools failed", it) }
+                }
+                assertTrue(results.any { it.patch == labAlerts })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun readsBackFullPrivacySuiteHooksOnPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

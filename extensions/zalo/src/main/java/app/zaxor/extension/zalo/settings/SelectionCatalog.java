@@ -49,7 +49,7 @@ final class SelectionCatalog {
         new SelectionReview("Confirm Calls in Floating Chats", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CONFIRM_BEFORE_CALL),
         new SelectionReview("Conversation Notification Groups and Quiet Hours", true, "71cc45cd", "",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.NATIVE_SIGNATURE_FIX, Patch.NOTIFICATION_PRIVACY_SHIELD, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.NOTIFICATION_PRIVACY_SHIELD),
         new SelectionReview("Conversation Tints and Bubble Contrast", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.CUSTOM_CHAT_TEXT_COLOR, Patch.HIDDEN_ZALO_FEATURES, Patch.LOCAL_MESSAGE_REMINDERS, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Custom & Per-Contact Notification Ringtones", true, "d11c270e, efc20d2c", "",

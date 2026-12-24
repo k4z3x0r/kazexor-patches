@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 24 named selections explicitly declare the experimental
-  ARM64 target; the remaining 61 do not declare it. The `dev.71` catalog
+- Source candidate: 25 named selections explicitly declare the experimental
+  ARM64 target; the remaining 60 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -213,3 +213,26 @@ rows and filter only identified conversations. For a missing or ambiguous
 binding or missing row ID, do not discard unknown rows. Verify on both
 pinned APK inputs before enabling preview. The written unit case checks
 the classification guard; it has not run under the source-only scope.
+
+## Conversation Notification Groups and Quiet Hours
+
+Moved the two existing opt-in controls into notification settings when
+selected independently. Their preferences and hour boundaries are unchanged.
+They use the existing notification dispatcher and bound subtype getter
+audited for Recents Shield and Per-Contact Ringtones, after the stock account
+gate. No Hidden Lab or signing intervention is needed. If also selected
+with Hidden Lab, the two controls are shown only once.
+
+Grouping preserves existing groups, skips missing model/account, hidden or
+locked conversations, and checks that the active account has not changed
+before and after rebuilding. It skips full redaction so a conversation key
+is not added to a fully redacted notification. This is not an atomic
+account-switch guarantee. Scheduled privacy retains the existing exemptions
+for active calls, alarms and foreground services.
+
+Acceptance: try two visible chats and an existing native group; switch
+accounts while notifications are pending; check a hidden chat, a locked
+chat, an incoming call and a notification missing its model. Set a window
+straddling midnight and check start/end boundaries; disable each control
+separately. The new type predicate unit case and existing patcher fixtures
+were not run in the source-only batch.

@@ -25,6 +25,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",
+    "Conversation Notification Groups and Quiet Hours",
     "Non-Root Fast Push Accelerator & Keep-Alive",
     "Custom & Per-Contact Notification Ringtones",
     "Inbox Privacy Declutter & Compact Layout",

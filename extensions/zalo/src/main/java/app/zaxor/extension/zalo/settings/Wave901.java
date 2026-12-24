@@ -57,8 +57,12 @@ public final class Wave901 {
     }
     static boolean active(EditText e) { return e != null && e.isAttachedToWindow() && e.isShown() && e.hasWindowFocus(); }
     public static String profileHooks() { return ""; }
+    private static String notificationToolsHooks() { return ""; }
+    static boolean standaloneNotificationTools() { return "ready".equals(notificationToolsHooks()); }
     static boolean available(String key) {
         if (DeviceTools.AV.equals(key) || DeviceTools.COVER.equals(key)) return "ready".equals(profileHooks());
+        if (standaloneNotificationTools()
+                && (ConversationTools.GROUP.equals(key) || LocalPolicy.PRIVACY_HOURS.equals(key))) return true;
         if ((ZaloRemoteConfig.bakedCapabilities() & ZaloRemoteConfig.CAP_HIDDEN_LAB) == 0) return false;
         if (key.equals(ViewerSpeed.KEY)) return ViewerSpeed.available();
         if (key.equals("lab901d_ocr") || key.equals("lab901d_scripts"))

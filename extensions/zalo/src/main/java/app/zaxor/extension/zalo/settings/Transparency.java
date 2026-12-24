@@ -203,13 +203,21 @@ public final class Transparency {
         new AlertDialog.Builder(a).setTitle(label(a,"Start hour","Giờ bắt đầu")).setItems(names,(d,f)->new AlertDialog.Builder(a).setTitle(label(a,"End hour","Giờ kết thúc")).setItems(names,(x,t)->{
             if(t==f){note(a,label(a,"Choose different hours","Chọn hai giờ khác nhau"));return;}ZaxorPrefs.of(a).edit().putInt(P+"from",f).putInt(P+"to",t).apply();note(a,names[f]+" – "+names[t]);}).show()).show();}
     static void action(LinearLayout box,Context c,boolean dark,String title,java.util.function.Consumer<Activity> go){Studio.button(box,c,dark,title,()->{Activity a=ZaloEnv.topActivity(c);if(a!=null)go.accept(a);});}
+    static void notificationPrivacyRows(LinearLayout box,Context c,SharedPreferences prefs,boolean dark,String lang){
+        if (!available(PRIVACY_HOURS)) return;
+        row(box,c,prefs,dark,lang,PRIVACY_HOURS,"Scheduled notification privacy","Ẩn nội dung thông báo theo giờ",
+            "New alerts only, local time, initially 22–07","Chỉ thông báo mới, giờ địa phương, ban đầu 22–07");
+        action(box,c,dark,tr(lang,"Choose privacy hours","Chọn giờ riêng tư"),Transparency::pickHours);
+    }
     static void rows(LinearLayout box,Context c,SharedPreferences prefs,boolean dark,String lang){
         journal.attach(prefs);ZaloUi.addGroup(box,c,tr(lang,"Privacy and accessibility","Quyền riêng tư và trợ năng"),dark);
-        for(String[] o:OPTIONS)row(box,c,prefs,dark,lang,P+o[0],o[1],o[2],o[3],o[4]);
+        for(String[] o:OPTIONS) {
+            if (!PRIVACY_HOURS.equals(P+o[0])) row(box,c,prefs,dark,lang,P+o[0],o[1],o[2],o[3],o[4]);
+        }
         if (available("lab901e_copy") && android.os.Build.VERSION.SDK_INT >= 28)
             action(box,c,dark,tr(lang,"Clear my last checked copy","Xóa đoạn sao chép có kiểm tra gần nhất"),LocalPolicy::clearOwnCopy);
         if(available(ViewerSpeed.KEY)) action(box,c,dark,tr(lang,"Choose video speed","Chọn tốc độ video"),ViewerSpeed::choose);
-        if(available("lab901e_night")) action(box,c,dark,tr(lang,"Choose privacy hours","Chọn giờ riêng tư"),Transparency::pickHours);
+        if (!standaloneNotificationTools()) notificationPrivacyRows(box,c,prefs,dark,lang);
         if(available("lab901e_contrast")) action(box,c,dark,tr(lang,"Choose bubble contrast","Chọn độ tương phản"),a->new AlertDialog.Builder(a).setTitle(label(a,"Contrast","Độ tương phản")).setItems(new String[]{"20%","40%","60%"},(d,i)->ZaxorPrefs.of(a).edit().putInt(P+"strength",i+1).apply()).show());
         ZaloUi.addGroup(box,c,tr(lang,"X0R Transparency Center","Trung tâm minh bạch X0R"),dark);
         action(box,c,dark,tr(lang,"History and undo","Nhật ký và hoàn tác"),Transparency::history);

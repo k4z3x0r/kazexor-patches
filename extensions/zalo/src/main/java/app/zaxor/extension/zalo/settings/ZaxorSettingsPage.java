@@ -2951,6 +2951,11 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_NOTIFICATION_PRIVACY_SHIELD) != 0) {
             addNotificationPrivacyRow(list, context, prefs, darkMode, vietnamese);
+            if (Wave901.standaloneNotificationTools()) {
+                String language = AuroraI18n.resolveForAurora(context, vietnamese);
+                ConversationTools.notificationGroupRow(list, context, prefs, darkMode, language);
+                Transparency.notificationPrivacyRows(list, context, prefs, darkMode, language);
+            }
             String islandLabel = vietnamese
                 ? "Thông báo trên Đảo Động (Dynamic Island / Magic Capsule)"
                 : "Dynamic Island & Magic Capsule notifications";
