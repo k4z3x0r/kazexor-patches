@@ -98,6 +98,29 @@ def comparison_note(comparison, vi):
     return "<br>".join(notes)
 
 
+def evidence_status(record, decision, comparison, vi):
+    labels = []
+    research = decision and any(
+        item.get("kind") == "own_analysis" and item.get("note")
+        for item in decision[1].get("inspiration", [])
+    )
+    if research:
+        labels.append(("Có hồ sơ tự nghiên cứu", "KazeXor research record"))
+    if record["classification"] == "ORIGINAL":
+        labels.append(("Có vị trí mã KazeXor", "KazeXor source location"))
+    if record.get("comparisonOnly"):
+        labels.append(("Có nguồn đối chiếu", "Comparison reference"))
+    if record.get("sharedLookup"):
+        labels.append(("Ghi công mã dùng chung", "Shared-code credit"))
+    if comparison and comparison[2]:
+        labels.append(("Có đoạn trùng đã ghim dòng", "Matching lines pinned"))
+    elif any("/blob/" in url for url in record.get("upstream", [])):
+        labels.append(("Ghi công đến tệp", "File-level credit"))
+    elif record.get("upstream"):
+        labels.append(("Ghi công ở cấp kho", "Repository-level credit"))
+    return "<br>".join(label[not vi] for label in labels) or "—"
+
+
 def patch_row(record, description, decision, historical_finding, implementation_note, comparison, vi):
     classification = record["classification"]
     statuses = {
@@ -151,7 +174,10 @@ def patch_row(record, description, decision, historical_finding, implementation_
     impl = "Triển khai" if vi else "Implementation"
     implementation_sites = dict.fromkeys(site_link(entry) for entry in record["implementation"])
     evidence = f"**{decl}** · {site_link(record['declaration'])}<br>**{impl}** · {', '.join(implementation_sites)}"
-    return record["name"], status, "<br>".join(sources) or "—", "<br>".join(changes), evidence
+    return (
+        record["name"], status, evidence_status(record, decision, comparison, vi),
+        "<br>".join(sources) or "—", "<br>".join(changes), evidence,
+    )
 
 
 def file_row(record, vi):
@@ -205,7 +231,7 @@ def render_language(registry, catalog, decisions, historical_findings, implement
         lines.extend([
             "Bản vá, nguồn mã dùng lại, phần KazeXor tự triển khai, phần sửa trên mã có sẵn và hồ sơ nghiên cứu. Tên bản vá, tên tệp và trích yếu kỹ thuật giữ theo hồ sơ gốc để tra cứu.",
             "",
-            "Nhãn tự triển khai áp dụng cho phần triển khai ghi trong hàng. Mỗi bản vá dẫn tới dòng khai báo và các vị trí triển khai. Cột nguồn ghi riêng mã dùng chung, nguồn đối chiếu và các đoạn mã trùng tìm được.",
+            "Nhãn tự triển khai áp dụng cho phần triển khai ghi trong hàng. Mỗi bản vá dẫn tới dòng khai báo và các vị trí triển khai. Cột bằng chứng cho biết hồ sơ đã tới cấp kho, cấp tệp hay đã ghim dòng ở hai phía. Đoạn trùng là kết quả đối chiếu văn bản; nguồn tham khảo và mã dùng chung được ghi riêng.",
             "",
             "[Phạm vi và phương pháp đối chiếu mã](../engineering/patch-credit-code-review.md)",
         ])
@@ -213,7 +239,7 @@ def render_language(registry, catalog, decisions, historical_findings, implement
         lines.extend([
             "Patch-by-patch upstream, KazeXor implementation and modification records, including linked research where the registry identifies it.",
             "",
-            "The KazeXor implementation label applies to the implementation documented in that row. Each patch links its declaration and implementation lines. The source column distinguishes shared code, comparison references and observed matching spans.",
+            "The KazeXor implementation label applies to the implementation documented in that row. Each patch links its declaration and implementation lines. The evidence column identifies repository-level credits, file-level credits and pinned matching lines. Each text match records an observed span. Comparison references and shared code have distinct labels.",
             "",
             "[Code review method and coverage](../engineering/patch-credit-code-review.md)",
         ])
@@ -235,7 +261,11 @@ def render_language(registry, catalog, decisions, historical_findings, implement
     lines.extend([" · ".join([*app_links, f"[{research_nav}](#own-research)"]), ""])
     files = registry["upstreamDerivedFiles"]
     mapped_files = set()
-    patch_headers = ["Bản vá", "Phần triển khai", "Nguồn và phụ thuộc", "KazeXor làm gì / hồ sơ", "Mã trong dự án"] if vi else ["Patch", "Implementation", "Sources and dependencies", "KazeXor work / evidence", "Project source"]
+    patch_headers = (
+        ["Bản vá", "Phần triển khai", "Bằng chứng", "Nguồn và phụ thuộc", "KazeXor làm gì / hồ sơ", "Mã trong dự án"]
+        if vi else
+        ["Patch", "Implementation", "Evidence", "Sources and dependencies", "KazeXor work / evidence", "Project source"]
+    )
     file_headers = ["Tệp", "Nguồn ghi công", "Giấy phép", "Phạm vi ghi nhận"] if vi else ["File", "Credited sources", "License", "Recorded scope"]
     for app in apps:
         package = app["packageName"]

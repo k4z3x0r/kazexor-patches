@@ -63,7 +63,7 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 | Ứng dụng | Nguồn và phần dùng lại | KazeXor sửa hoặc bổ sung |
 |---|---|---|
-| **Locket Widget** | [RyuuseiAkira](https://github.com/RyuuseiAkira/locket-patches) (© 2026) — bảng tra tính năng `BY_ID` và `fromId` đang dùng. [toidicakhia](https://github.com/toidicakhia/morphe-app-patches) (© 2026) — header các bản cũ ghi nguồn ở mã màu giao diện và màu Gold, phông chữ, tra tên người dùng, nút zoom, caption ngày lễ, hiệu ứng reaction, đăng nhập email và sửa bundle Hermes. Bản giới hạn độ phân giải ảnh ghi toidicakhia là nguồn cảm hứng. Phạm vi theo từng bản cũ vẫn đang được đối chiếu. [Mã hiện hành](engineering/2026-12-20-locket-current-lineage.md) · [Lịch sử](docs/LOCKET_PROVENANCE.md) | Cập nhật danh mục, phân nhóm và bản dịch. Thêm nấc zoom tùy chỉnh, kiểu hiển thị và khung ảnh widget, ghép dải ảnh trên máy và xuất ảnh theo tháng vào thư mục người dùng chọn. [Tích hợp Locket 2.6.2](engineering/locket-688-dev-integration.md) · [Chuyển tính năng Studio](engineering/locket-688-legacy-ports.md) |
+| **Locket Widget** | [RyuuseiAkira](https://github.com/RyuuseiAkira/locket-patches) (Copyright (C) 2026 RyuuseiAkira) — bảng tra tính năng `BY_ID` và `fromId` đang dùng. [toidicakhia](https://github.com/toidicakhia/morphe-app-patches) (Copyright (C) 2026 toidicakhia) — header các bản cũ ghi nguồn ở mã màu giao diện và màu Gold, phông chữ, tra tên người dùng, nút zoom, caption ngày lễ, hiệu ứng reaction, đăng nhập email và sửa bundle Hermes. Bản giới hạn độ phân giải ảnh ghi toidicakhia là nguồn cảm hứng. Phạm vi theo từng bản cũ vẫn đang được đối chiếu. [Mã hiện hành](engineering/2026-12-20-locket-current-lineage.md) · [Lịch sử](docs/LOCKET_PROVENANCE.md) | Cập nhật danh mục, phân nhóm và bản dịch. Thêm nấc zoom tùy chỉnh, kiểu hiển thị và khung ảnh widget, ghép dải ảnh trên máy và xuất ảnh theo tháng vào thư mục người dùng chọn. [Tích hợp Locket 2.6.2](engineering/locket-688-dev-integration.md) · [Chuyển tính năng Studio](engineering/locket-688-legacy-ports.md) |
 | **Google Photos** | [Akash-Sriram](https://github.com/Akash-Sriram/morphe-google-photos) — sửa truy vấn timeline. [bearinmindcat](https://github.com/bearinmindcat/morphe-patches) — lọc feed. [RookieEnough](https://github.com/RookieEnough/De-Vanced), [hmy0901](https://github.com/hmy0901/GPhotos-MediaScanner), [lokesh-sparrow](https://github.com/lokesh-sparrow/loki-patches) và [rushiforai](https://github.com/rushiforai/morphe-patches) — nhóm xử lý media/DCIM. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — mẫu alias launcher. [MicroG-RE](https://github.com/MorpheApp/MicroG-RE) — tích hợp đăng nhập. | Dọn thư viện ảnh, bảng EXIF trong trình xem và cử chỉ xem ảnh. Phần launcher tìm tài nguyên động và xử lý khi thiếu biểu tượng. [Hồ sơ Photos](docs/UPSTREAM.md) · [Đối chiếu launcher](docs/PROVENANCE_AUDIT.md#launcher-code-held-after-tracing-earlier-imports) |
 | **Netflix** | [semicoloncolonel](https://github.com/semicoloncolonel/mobile-morphe-patches) — bỏ qua intro, phát nền, điều khiển tự phát, PiP, giữ độ sáng, khóa xoay và danh mục ẩn. [ajstrick81](https://github.com/ajstrick81/morphe-androidtv-patches) — nguồn ghi công ở cấp ứng dụng. | Studio tùy chỉnh phụ đề và danh mục mã thể loại phim ngoại tuyến. [Hồ sơ Netflix](docs/UPSTREAM.md) |
 | **Zalo** | [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) — hook thu hồi, đã đọc/đã nhận/đang nhập, ghi âm cuộc gọi, thanh định dạng và âm báo. [Nezumi-2711](https://github.com/Nezumi-2711/morphe-patches) và [zeldrisho](https://github.com/zeldrisho/morphe-patches) — sao lưu Drive qua MicroG. [QWEA0](https://github.com/QWEA0/Liquid-Glass-Android) — lớp hiệu ứng kính. [MrZen287](https://github.com/MrZen287/zensetting-patches) — nhận dạng bong bóng chat và quy đổi âm lịch, với thuật toán lịch ghi công Hồ Ngọc Đức và Jean Meeus. | Kho tin thu hồi có tìm kiếm, gộp công tắc đã đọc/đã nhận/đang nhập, tùy chọn cuộc gọi theo liên hệ, chèn kết quả tính vào ô chat và nghe thử âm báo. Thêm tùy chỉnh viền/nền bong bóng, loại trừ avatar và lịch có nút chuyển tháng, cùng VietQR, chia hóa đơn và che vùng ảnh. [Đối chiếu các phần sửa](docs/PROVENANCE_AUDIT.md#zalo-source-and-modification-notes) |
@@ -86,6 +86,8 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 **Nghiên cứu APK gốc.** Hồ sơ Locket ghi cách nối nấc zoom vào luồng camera có sẵn. Hồ sơ CapCut ghi phiên bản, SHA-256 của APK và các điểm đã đối chiếu cho thanh tiến độ, vạch phát và bản cài song song.
 
 [Chi tiết từng bản vá, nguồn và dòng mã](docs/PATCH_CREDITS.md) · [Hồ sơ KazeXor tự nghiên cứu](docs/PATCH_CREDITS.md#own-research)
+
+[Báo sai hoặc thiếu ghi công](docs/PROVENANCE_AUDIT.md#attribution-corrections)
 
 ---
 
@@ -177,6 +179,8 @@ The table reflects the current branch. For an older release, use the catalog at 
 **Stock APK research.** The Locket notes document how the zoom stops attach to the existing camera flow. The CapCut notes record the APK version, SHA-256 and the findings used to implement the playhead, export progress and side-by-side installation changes.
 
 [Patch-by-patch credits with source lines](docs/PATCH_CREDITS.en.md) · [KazeXor research records](docs/PATCH_CREDITS.en.md#own-research)
+
+[Report missing or incorrect attribution](docs/PROVENANCE_AUDIT.md#attribution-corrections)
 
 ---
 

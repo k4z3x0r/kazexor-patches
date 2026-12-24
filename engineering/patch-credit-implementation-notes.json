@@ -31,16 +31,16 @@
       "Keeps upstream's AMOLED black behavior. KazeXor applies styling at runtime in `PhotosWindowController` after checking dark mode and the feature switch."
     ],
     "Hide AI & Gemini tools": [
-      "Mã hiện hành tách lọc thẻ quảng bá AI khỏi bộ lọc công cụ Create và nhánh xử lý hành động Create. Nguồn ghi theo repo. Chưa xác định đoạn upstream tương ứng với từng nhánh.",
-      "Current code separates AI promo-card filtering from Create tool-list and Create action filtering. The repository is credited, with no per-branch upstream mapping in this review."
+      "`Promos.ai` ở upstream lọc hai nhóm giao diện Ask Photos và My Fits cùng từ khóa AI. `PhotosHooks` giữ các nhóm lọc đó, thêm công tắc thời gian chạy, ghi nhận lượt lọc và tách nhánh lọc công cụ/hành động Create. Đối chiếu này xác định phạm vi lọc quảng bá AI.",
+      "Upstream `Promos.ai` filters Ask Photos and My Fits surfaces and AI keywords. `PhotosHooks` keeps those patterns, adds runtime gating and hit counts, and separates Create tool and action filters. This comparison covers AI promotion filtering."
     ],
     "Hide Google One, storage & print store promos": [
-      "`PhotosHooks` dùng hai lớp lọc là cờ quảng bá và phân loại thẻ hiển thị. Hồ sơ ghi nguồn bearinmindcat ở cấp repo, nên phạm vi từng đoạn dùng lại vẫn cần ghim.",
-      "`PhotosHooks` combines a promotion flag with card-category matching. The bearinmindcat credit is repository-level, with individual reused fragments still to be pinned."
+      "Nguồn `Promos.upsell` gộp các nhóm quảng bá, gồm MONETIZATION, BACKUP và GNP_IN_APP. `PhotosHooks` giữ ba nhóm đó dưới công tắc dung lượng, thêm lọc ID và một công tắc riêng cho ưu đãi in ảnh/cửa hàng.",
+      "Upstream `Promos.upsell` groups several promo categories, including MONETIZATION, BACKUP and GNP_IN_APP. `PhotosHooks` keeps those three under a storage switch and adds identifier checks and a separate print/shop switch."
     ],
     "Hide Memories nags & top stories carousel": [
-      "`PhotosHooks` tách cờ ẩn thông báo quảng bá khỏi nhánh lọc thẻ khuyến nghị. Danh mục cho phép tùy chọn riêng với hàng Memories trên lưới ảnh.",
-      "`PhotosHooks` separates the promo flag from recommendation-card matching. The catalog exposes a separate option for the Memories row on the photo grid."
+      "Nguồn `Promos.upsell` gom GTM và FREE_FEATURES trong bộ lọc quảng bá. `PhotosHooks` đặt hai nhóm này dưới công tắc Memories/Creations và lọc thêm theo ID. Việc ẩn cả hàng Memories là tùy chọn riêng trong danh mục KazeXor.",
+      "Upstream `Promos.upsell` includes GTM and FREE_FEATURES in its promo filter. `PhotosHooks` gates those categories under the Memories/Creations switch and adds identifier matching. The Memories row is a separate KazeXor catalog option."
     ],
     "Customize bottom nav, floating dock & Story fonts": [
       "Nhánh trong `PhotosHooks` kiểm tra Activity và công tắc trước khi áp dụng kiểu chữ Story. Ghi công dock và kiểu chữ ở cấp repo, còn phần tương ứng chính xác cần đối chiếu riêng.",

@@ -197,10 +197,10 @@ class CatalogTests(unittest.TestCase):
         for svg in (self.root / ".github/assets").glob("kazexor-banner-*.svg"):
             text = ElementTree.parse(svg).find(".//*[@data-catalog='total']")
             self.assertEqual(text.text, "2 Apps · 1 Patch")
-        for form in self.form.parent.glob("*.yml"):
-            if form.name != "config.yml":
-                options = form.read_text(encoding="utf-8").split("# catalog:start")[1].split("# catalog:end")[0]
-                self.assertEqual(options.count("        - "), 2)
+        for name in ("bug_report.yml", "feature_request.yml", "apk_update.yml"):
+            form = self.form.parent / name
+            options = form.read_text(encoding="utf-8").split("# catalog:start")[1].split("# catalog:end")[0]
+            self.assertEqual(options.count("        - "), 2)
         self.assertIn("Khác / Other", self.form.read_text(encoding="utf-8"))
 
     def test_drift_is_reported_without_rewriting(self):

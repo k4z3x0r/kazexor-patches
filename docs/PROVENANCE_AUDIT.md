@@ -80,3 +80,19 @@ not be relied on. The scope of reuse in individual releases remains under review
 See the upstream notices, the GNU GPL in LICENSE and the historical record at
 https://github.com/k4z3x0r/kazexor-patches/commit/262b1a14.
 [Locket review and dated changes](LOCKET_PROVENANCE.md).
+
+<a id="attribution-corrections"></a>
+
+## Báo sai hoặc thiếu ghi công / Attribution corrections
+
+Chọn **Báo sai hoặc thiếu ghi công** trong [GitHub Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose). Kèm tên bản vá hoặc tệp, tag bị ảnh hưởng và phần mã nguồn cần đối chiếu. GitHub lấy mẫu từ nhánh mặc định. Trong lúc mẫu chưa xuất hiện, dùng mẫu báo lỗi và ghi `attribution` trong tiêu đề.
+
+Choose **Attribution correction** in [GitHub Issues](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose). Include the patch or file, affected tag and upstream material in question. GitHub loads forms from the default branch. Until this form appears, use the bug form with `attribution` in the title.
+
+Sau khi xác minh, cập nhật sổ nguồn và các chỗ ghi công liên quan. Ghi lại bằng chứng, commit sửa, các tag bị ảnh hưởng và tag đầu tiên đã phát hành bản sửa.
+
+After verification, update the registry and affected credits. Record the evidence, fix commit, affected tags and first published tag containing the correction.
+
+| Mục / Item | Bằng chứng / Evidence | Phiên bản bị ảnh hưởng / Affected versions | Bản phát hành đầu tiên có bản sửa / First fixed release |
+|---|---|---|---|
+| Cách ghi tên bản quyền Locket trong README khớp với các thông báo phân phối. / Aligned the spelling of Locket copyright credits in README and the distributed notices. | [NOTICE](../NOTICE) · [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) · [README](../README.md#locket-credits) | Các bản README trước bản sửa, ví dụ [mốc `46773f34`](https://github.com/k4z3x0r/kazexor-patches/blob/46773f34925032b0b1a4fe694d9d650cb1bcab68/README.md#locket-credits). Chưa xác định dải tag. / Affected README revisions include `46773f34`. Tag range unverified. | Chờ xác minh bản phát hành / Pending release verification |

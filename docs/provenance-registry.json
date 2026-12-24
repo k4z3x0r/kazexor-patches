@@ -3639,7 +3639,8 @@
         }
       ],
       "upstream": [
-        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5"
+        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5",
+        "https://github.com/bearinmindcat/morphe-patches/blob/fe4a6a149b0f111d32079b4ab32953995b4efbb5/extensions/photos/src/main/java/org/ungoogled/photos/Promos.java#L29-L46"
       ],
       "permission": "GPL-3.0 with retained notices. Owner reports permission with attribution for the Photos contribution only."
     },
@@ -3685,7 +3686,8 @@
         }
       ],
       "upstream": [
-        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5"
+        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5",
+        "https://github.com/bearinmindcat/morphe-patches/blob/fe4a6a149b0f111d32079b4ab32953995b4efbb5/extensions/photos/src/main/java/org/ungoogled/photos/Promos.java#L10-L26"
       ],
       "permission": "GPL-3.0 with retained notices. Owner reports permission with attribution for the Photos contribution only."
     },
@@ -3731,7 +3733,8 @@
         }
       ],
       "upstream": [
-        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5"
+        "https://github.com/bearinmindcat/morphe-patches/tree/fe4a6a149b0f111d32079b4ab32953995b4efbb5",
+        "https://github.com/bearinmindcat/morphe-patches/blob/fe4a6a149b0f111d32079b4ab32953995b4efbb5/extensions/photos/src/main/java/org/ungoogled/photos/Promos.java#L10-L26"
       ],
       "permission": "GPL-3.0 with retained notices. Owner reports permission with attribution for the Photos contribution only."
     },
