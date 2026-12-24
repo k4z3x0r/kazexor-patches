@@ -1,3 +1,14 @@
+## [1.163.0-dev.66](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.65...v1.163.0-dev.66) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** preserve native search tabs when glass lookup fails ([22541f5](https://github.com/k4z3x0r/kazexor-patches/commit/22541f50437d141f2e770b3c8dbf86737cd646f0))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/NOTICE)
+
 ## [1.163.0-dev.65](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.64...v1.163.0-dev.65) (2026-12-24)
 
 
