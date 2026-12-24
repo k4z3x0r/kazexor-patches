@@ -11,15 +11,20 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
+import android.content.ContentProviderClient;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Process;
+import android.os.RemoteException;
 import android.widget.Toast;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -226,25 +231,21 @@ public final class CustomSounds extends Fragment {
     }
 
     private static void save(Context context, String kind, Uri uri) throws IOException {
-        if (!app.zaxor.aurora.ExternalDocument.accepts(context, uri)) {
-            throw new IllegalArgumentException("Unsupported document provider");
-        }
         if (!validKind(kind)) throw new IllegalArgumentException("Unknown sound type");
+        if (!app.zaxor.aurora.ExternalDocument.accepts(context, uri) || !hasExplicitReadGrant(context, uri)) {
+            throw new IllegalArgumentException("No read grant for an external document");
+        }
         File file = File.createTempFile("zaxor-sound-", ".audio", context.getFilesDir());
         boolean saved = false;
         try {
-            try (InputStream input = context.getContentResolver().openInputStream(uri);
-                 FileOutputStream output = new FileOutputStream(file)) {
-                if (input == null) throw new IOException("Missing audio document");
-                byte[] buffer = new byte[8192];
-                long size = 0;
-                int count;
-                while ((count = input.read(buffer)) != -1) {
-                    size += count;
-                    if (size > 20L * 1024 * 1024) throw new IOException("Audio exceeds 20 MiB");
-                    output.write(buffer, 0, count);
-                }
-                if (size == 0) throw new IOException("Empty audio document");
+            // Pin the client to the authority that passed the external-provider check. Do not
+            // let the incoming intent select a different resolver or use this app's permissions.
+            try (ContentProviderClient provider = context.getContentResolver()
+                    .acquireUnstableContentProviderClient(uri.getAuthority())) {
+                if (provider == null) throw new IOException("Audio document provider unavailable");
+                copyDocument(provider, uri, file);
+            } catch (RemoteException failure) {
+                throw new IOException("Audio document provider unavailable", failure);
             }
             MediaPlayer probe = new MediaPlayer();
             try (java.io.FileInputStream input = new java.io.FileInputStream(file)) {
@@ -261,6 +262,31 @@ public final class CustomSounds extends Fragment {
             if (previous != null) previous.delete();
         } finally {
             if (!saved) file.delete();
+        }
+    }
+
+    static boolean hasExplicitReadGrant(Context context, Uri uri) {
+        return context != null && uri != null && "content".equals(uri.getScheme())
+            && context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static void copyDocument(ContentProviderClient provider, Uri uri, File file)
+            throws IOException, RemoteException {
+        try (AssetFileDescriptor asset = provider.openTypedAssetFileDescriptor(uri, "*/*", null)) {
+            if (asset == null) throw new IOException("Missing audio document");
+            try (InputStream input = asset.createInputStream();
+                 FileOutputStream output = new FileOutputStream(file)) {
+                byte[] buffer = new byte[8192];
+                long size = 0;
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    size += count;
+                    if (size > 20L * 1024 * 1024) throw new IOException("Audio exceeds 20 MiB");
+                    output.write(buffer, 0, count);
+                }
+                if (size == 0) throw new IOException("Empty audio document");
+            }
         }
     }
 }

@@ -173,7 +173,7 @@ final class LocketStudioEffects {
 
     /** Smooths small color differences inside a user-selected ellipse, preserving alpha and hard edges. */
     static Bitmap portrait(Bitmap photo, float centerX, float centerY, int strength) throws InterruptedIOException {
-        if (strength <= 0) return photo;
+        if (strength <= 0 || Float.isNaN(centerX) || Float.isNaN(centerY)) return photo;
         Bitmap out = photo.copy(Bitmap.Config.ARGB_8888, true);
         int width = photo.getWidth(), height = photo.getHeight();
         float x = Math.max(0f, Math.min(1f, centerX)) * (width - 1);
@@ -186,7 +186,9 @@ final class LocketStudioEffects {
         int right = Math.min(width - 1, (int) Math.ceil(x + rx));
         int[][] rows = new int[3][width];
         int[] result = new int[right - left + 1];
-        for (int row = Math.max(0, (int) (y - ry)); row <= Math.min(height - 1, y + ry); row++) {
+        int top = Math.max(0, (int) (y - ry));
+        int bottom = Math.min(height - 1, (int) Math.floor(y + ry));
+        for (int row = top; row <= bottom; row++) {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
             photo.getPixels(rows[0], 0, width, 0, Math.max(0, row - step), width, 1);
             photo.getPixels(rows[1], 0, width, 0, row, width, 1);

@@ -951,6 +951,7 @@ public class LocketWindowPreferencesTest {
         original.setPixel(53, 50, Color.TRANSPARENT);
         Bitmap before = original.copy(Bitmap.Config.ARGB_8888, false);
         assertTrue(original == LocketStudioEffects.portrait(original, .5f, .5f, 0));
+        assertTrue(original == LocketStudioEffects.portrait(original, .5f, Float.NaN, 100));
         Bitmap changed = LocketStudioEffects.portrait(original, .5f, .5f, 100);
         assertFalse(original.sameAs(changed));
         assertTrue(original.sameAs(before));

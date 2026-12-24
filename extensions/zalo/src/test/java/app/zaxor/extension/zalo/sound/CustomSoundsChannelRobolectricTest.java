@@ -5,6 +5,7 @@
 package app.zaxor.extension.zalo.sound;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -14,7 +15,9 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Process;
 import android.provider.Settings;
 
 import org.junit.After;
@@ -91,6 +94,22 @@ public class CustomSoundsChannelRobolectricTest {
         assertEquals("voip_calls", CustomSounds.customChannel(context, "voip_calls"));
         assertEquals("quiet_messages", CustomSounds.customChannel(context, "quiet_messages"));
         assertTrue(recipients.isEmpty());
+    }
+
+    @Test public void importingSoundRequiresAnExplicitGrantForThatContentUri() {
+        Uri chosen = Uri.parse("content://test.documents/document/chosen");
+        Context grants = new ContextWrapper(context) {
+            @Override public int checkUriPermission(Uri uri, int pid, int uid, int flags) {
+                assertEquals(Process.myPid(), pid);
+                assertEquals(Process.myUid(), uid);
+                assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION, flags);
+                return chosen.equals(uri) ? PackageManager.PERMISSION_GRANTED : PackageManager.PERMISSION_DENIED;
+            }
+        };
+        assertTrue(CustomSounds.hasExplicitReadGrant(grants, chosen));
+        assertFalse(CustomSounds.hasExplicitReadGrant(grants, Uri.parse("content://test.documents/document/other")));
+        assertFalse(CustomSounds.hasExplicitReadGrant(grants, Uri.parse("file:///cached-sound")));
+        assertFalse(CustomSounds.hasExplicitReadGrant(grants, null));
     }
 
     @Test public void contactSettingsRequireOneChannelForTheSelectedFile() {
