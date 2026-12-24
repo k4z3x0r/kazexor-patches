@@ -3522,7 +3522,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChangePhotosPickerPackagePatch.kt",
-        "line": 32,
+        "line": 34,
         "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
         "anchor": "name = \"Google Photos Picker Redirect\",",
         "originalLine": 35
@@ -3530,10 +3530,10 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChangePhotosPickerPackagePatch.kt",
-          "line": 56,
+          "line": 55,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
-          "anchor": "value.contains(GOOGLE_PHOTOS_PROVIDER) -> value.replace(GOOGLE_PHOTOS_PACKAGE, newPackage)",
-          "originalLine": 60
+          "anchor": "registerHooks(PatchId.CHANGE_PHOTOS_PICKER_PACKAGE, *touchedMethods.toTypedArray())",
+          "originalLine": 127
         }
       ],
       "upstream": [

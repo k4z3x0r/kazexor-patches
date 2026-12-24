@@ -405,6 +405,45 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun scopesPhotosPickerRedirectToTwoMethodsOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val target = "sample.photos"
+        val fixture = patch(name = "Zalo Photos picker preview fixture") {
+            extendWith(ZALO_EXTENSION_FILE)
+            execute {
+                val (launch, menu) = installPhotosPickerRedirect(target)
+                fun refs(method: app.morphe.patcher.util.proxy.mutableTypes.MutableMethod) =
+                    method.implementation!!.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference?.toString() }
+                assertEquals(1, refs(launch).count { it == "$PHOTOS_PICKER_REDIRECT->tryOpen(Landroid/app/Activity;I)Z" })
+                assertEquals(1, refs(launch).count {
+                    it == "Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V"
+                })
+                assertEquals(1, refs(menu).count {
+                    it == "$PHOTOS_PICKER_REDIRECT->menuPackage(Landroid/content/pm/PackageManager;Ljava/lang/String;)Ljava/lang/String;"
+                })
+                document("AndroidManifest.xml").use { doc ->
+                    val entries = doc.getElementsByTagName("package")
+                    assertEquals(1, (0 until entries.length).count {
+                        (entries.item(it) as Element).getAttribute("android:name") == target
+                    })
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-photos-picker-preview-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(fixture)
+                val result = runBlocking { patcher().toList() }.single { it.patch == fixture }
+                result.exception?.let { throw AssertionError("Photos picker preview fixture failed", it) }
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun appliesBothNightDisplayHooksToPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
