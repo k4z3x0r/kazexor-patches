@@ -14,6 +14,8 @@ The Profile Contact Mask uses independently resolved copy-only display hooks for
 
 ## Zalo source and modification notes
 
+The [notification sound changes](../engineering/2026-12-24-zalo-notification-sound-access.md) retain the credited Nezumi sound hooks. KazeXor renews read access for retained app sound URIs and adds a bounded preview and Android channel settings to the existing per-conversation sound dialog.
+
 | File | Upstream contribution | Changes in KazeXor |
 |---|---|---|
 | `ChatBubbleGlass.java` | [MrZen287, `2f24ba8`](https://github.com/MrZen287/zensetting-patches/commit/2f24ba8042180b69402e8298d830068fab5c98f8). Drawable discovery, field traversal, wrapping and restoration. | Bubble size filtering and avatar exclusions, separate fill and rim colors, optional tint, frosted rendering and targeted row redraw. |

@@ -5,6 +5,7 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
@@ -78,16 +79,70 @@ internal fun suppressReactionTips(body: MutableMethodImplementation) {
     body.replaceInstruction(index, BuilderInstruction30t(Opcode.GOTO_32, branch.target))
 }
 
+internal fun findChooseTipGate(body: MethodImplementation): Int? {
+    val start = findReactionTipGate(body) ?: return null
+    val code = body.instructions.toList()
+    fun indexOfHint(key: String) = code.indexOfFirst {
+        ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == key
+    }
+    val choose = indexOfHint(CHOOSE_TIP)
+    val favorites = indexOfHint(FAVORITES_TIP)
+    fun methodAt(index: Int): MethodReference? =
+        (code.getOrNull(index) as? ReferenceInstruction)?.reference as? MethodReference
+    var address = 0
+    val addresses = code.map { instruction -> address.also { address += instruction.codeUnits } }
+    return (start + 4 until choose).singleOrNull { index ->
+        val gate = code[index]
+        if (gate.opcode != Opcode.IF_EQZ || gate !is OneRegisterInstruction || gate !is OffsetInstruction) {
+            return@singleOrNull false
+        }
+        val zero = code[index - 1]
+        val result = code[index - 2]
+        val child = methodAt(index - 3) ?: return@singleOrNull false
+        if (zero.opcode != Opcode.CONST_4 || (zero as? NarrowLiteralInstruction)?.narrowLiteral != 0 ||
+            (zero as? OneRegisterInstruction)?.registerA == gate.registerA ||
+            result.opcode != Opcode.MOVE_RESULT_OBJECT ||
+            (result as? OneRegisterInstruction)?.registerA != gate.registerA ||
+            code[index - 3].opcode != Opcode.INVOKE_VIRTUAL ||
+            child.definingClass != "Landroid/view/ViewGroup;" || child.name != "getChildAt" ||
+            child.returnType != "Landroid/view/View;" ||
+            child.parameterTypes.map(CharSequence::toString) != listOf("I")) return@singleOrNull false
+        val target = addresses.indexOf(addresses[index] + gate.codeOffset)
+        if (target <= choose || target >= favorites || code[target].opcode != Opcode.INVOKE_VIRTUAL) {
+            return@singleOrNull false
+        }
+        val adapter = methodAt(target) ?: return@singleOrNull false
+        adapter.definingClass == "Landroid/widget/ListView;" && adapter.name == "getAdapter" &&
+            adapter.returnType == "Landroid/widget/ListAdapter;" && adapter.parameterTypes.isEmpty() &&
+            (code[target] as? FiveRegisterInstruction)?.registerC ==
+                (code[index - 3] as? FiveRegisterInstruction)?.registerC
+    }
+}
+
+internal fun suppressChooseTip(body: MutableMethodImplementation) {
+    val index = requireNotNull(findChooseTipGate(body)) { "Choose-reaction hint branch changed or is ambiguous" }
+    val branch = body.instructions[index] as BuilderInstruction21t
+    body.replaceInstruction(index, BuilderInstruction30t(Opcode.GOTO_32, branch.target))
+}
+
 @Suppress("unused")
 val quietReactionPickerPatch = patch(
     name = "Quiet Reaction Picker",
-    description = "Experimental. Skips the two introductory hints in Zalo's native expanded reaction picker. Select when patching.",
+    description = "Experimental. Hides the Choose reaction hint, with an option to also hide the Edit favorites hint.",
     default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
     category("03 · Studios & Productivity")
+    val keepFavoritesHint by booleanOption(
+        key = "keepFavoritesHint",
+        default = true,
+        title = "Keep the Edit favorites hint",
+        description = "Turn off to hide both introductory hints.",
+        required = true,
+    )
     execute {
         val match = ReactionTipsFingerprint.matchAll(1..1).single()
-        suppressReactionTips(checkNotNull(match.method.implementation))
+        val body = checkNotNull(match.method.implementation)
+        if (keepFavoritesHint == true) suppressChooseTip(body) else suppressReactionTips(body)
     }
 }

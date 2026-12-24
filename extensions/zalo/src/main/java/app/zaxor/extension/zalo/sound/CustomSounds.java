@@ -89,7 +89,16 @@ public final class CustomSounds extends Fragment {
             String key = android.util.Base64.encodeToString(digest,
                 android.util.Base64.NO_WRAP | android.util.Base64.URL_SAFE);
             String customId = channelPrefix + key + "_" + file.getName();
-            if (manager.getNotificationChannel(customId) == null) {
+            Uri sound = new Uri.Builder().scheme("content")
+                .authority(context.getPackageName() + ".zaxor.sounds")
+                .appendPath(file.getName()).build();
+            NotificationChannel existing = manager.getNotificationChannel(customId);
+            // Channel settings survive reboot, but temporary URI grants can be lost.
+            // Renew access only if the channel is still using this app-provided sound.
+            if (existing == null || sound.equals(existing.getSound())) {
+                grantChannelSoundAccess(context, sound);
+            }
+            if (existing == null) {
                 CharSequence channelName = (contactLabel != null && !contactLabel.isEmpty())
                     ? (original.getName() + " · " + contactLabel)
                     : original.getName();
@@ -108,20 +117,6 @@ public final class CustomSounds extends Fragment {
                 if (Build.VERSION.SDK_INT >= 30 && original.getConversationId() != null) {
                     channel.setConversationId(original.getParentChannelId(), original.getConversationId());
                 }
-                Uri sound = new Uri.Builder().scheme("content")
-                    .authority(context.getPackageName() + ".zaxor.sounds")
-                    .appendPath(file.getName()).build();
-                int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION;
-                try {
-                    context.grantUriPermission("android", sound, flags);
-                } catch (SecurityException failure) {
-                    ZaxorLog.swallowedOnce(Patch.CUSTOM_SOUNDS, "CustomSounds", "could not grant the sound to android", failure);
-                }
-                try {
-                    context.grantUriPermission("com.android.systemui", sound, flags);
-                } catch (SecurityException failure) {
-                    ZaxorLog.swallowedOnce(Patch.CUSTOM_SOUNDS, "CustomSounds", "could not grant the sound to systemui", failure);
-                }
                 channel.setSound(sound, attributes);
                 manager.createNotificationChannel(channel);
             }
@@ -129,6 +124,19 @@ public final class CustomSounds extends Fragment {
         } catch (Exception failure) {
             ZaxorLog.w(Patch.CUSTOM_SOUNDS, "CustomSounds", "Custom notification channel unavailable; using original");
             return channelId;
+        }
+    }
+
+    private static void grantChannelSoundAccess(Context context, Uri sound) {
+        try {
+            context.grantUriPermission("android", sound, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (SecurityException failure) {
+            ZaxorLog.swallowedOnce(Patch.CUSTOM_SOUNDS, "CustomSounds", "could not grant the sound to android", failure);
+        }
+        try {
+            context.grantUriPermission("com.android.systemui", sound, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (SecurityException failure) {
+            ZaxorLog.swallowedOnce(Patch.CUSTOM_SOUNDS, "CustomSounds", "could not grant the sound to systemui", failure);
         }
     }
 

@@ -35,6 +35,7 @@ class ReadableMentionJumpPatchTest {
         scaleMentionJumpButtons(up, down)
         for ((root, direction) in listOf(up to "up", down to "down")) {
             assertEquals("14sp", root.getAttributeNS(ns, "textSize"))
+            assertEquals("48dp", root.getAttributeNS(ns, "minWidth"))
             assertEquals("48dp", root.getAttributeNS(ns, "minHeight"))
             assertEquals("wrap_content", root.getAttributeNS(ns, "layout_height"))
             assertEquals("@drawable/ic_chevron_double_${direction}_line_24", root.getAttributeNS(ns, "drawableStart"))
@@ -44,10 +45,13 @@ class ReadableMentionJumpPatchTest {
 
     @Test fun refusesDriftBeforeEitherEdit() {
         val up = view("up")
-        for (bad in listOf(view("up"), view("down").apply { setAttributeNS(ns, "android:minHeight", "99dp") }, up)) {
+        val widerStockView = view("down").apply { setAttributeNS(ns, "android:minWidth", "64dp") }
+        for (bad in listOf(view("up"), view("down").apply { setAttributeNS(ns, "android:minHeight", "99dp") }, widerStockView, up)) {
             assertFailsWith<IllegalArgumentException> { scaleMentionJumpButtons(up, bad) }
             assertEquals("@dimen/f0", up.getAttributeNS(ns, "textSize"))
             assertEquals("", up.getAttributeNS(ns, "minHeight"))
+            assertEquals("", up.getAttributeNS(ns, "minWidth"))
         }
+        assertEquals("64dp", widerStockView.getAttributeNS(ns, "minWidth"))
     }
 }

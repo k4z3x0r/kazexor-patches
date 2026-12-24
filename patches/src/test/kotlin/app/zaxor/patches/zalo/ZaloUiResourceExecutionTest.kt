@@ -63,6 +63,7 @@ class ZaloUiResourceExecutionTest {
                     }
                     for (direction in listOf("up", "down")) {
                         document("res/layout/chat_btn_jump_mention_$direction.xml").use {
+                            assertEquals("48dp", it.documentElement.attr("minWidth"))
                             assertEquals("48dp", it.documentElement.attr("minHeight"))
                             assertEquals("14sp", it.documentElement.attr("textSize"))
                             assertEquals("@drawable/ic_chevron_double_${direction}_line_24", it.documentElement.attr("drawableStart"))

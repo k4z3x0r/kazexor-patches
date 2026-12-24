@@ -1584,6 +1584,7 @@
       "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/sound/CustomSounds.java",
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
+      "kazexorChanges": "Renews narrowly scoped read grants when an existing Android notification channel still uses the app-provided sound.",
       "upstreamRepos": [
         "https://github.com/Nezumi-2711/morphe-patches"
       ]
@@ -2965,6 +2966,7 @@
       "packageName": "com.zing.zalo",
       "name": "Custom & Per-Contact Notification Ringtones",
       "classification": "UPSTREAM_PERMITTED",
+      "kazexorChanges": "Adds a bounded per-conversation tone preview and opens Android settings for the uniquely matching channel, retaining upstream sound hooks and the account-scoped reset.",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
         "line": 873,
@@ -8301,7 +8303,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/QuietReactionPickerPatch.kt",
-        "line": 83,
+        "line": 130,
         "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
         "anchor": "name = \"Quiet Reaction Picker\",",
         "originalLine": 83
@@ -8309,13 +8311,13 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/QuietReactionPickerPatch.kt",
-          "line": 75,
+          "line": 76,
           "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
           "anchor": "internal fun suppressReactionTips(body: MutableMethodImplementation) {",
           "originalLine": 75
         }
       ],
-      "scope": "Replace one validated branch with a jump to its original no-hint label without writing the account hint preference or altering the custom picker."
+      "scope": "Choose between validated stock branches to suppress only the Choose reaction hint or both hints, without writing the account hint preference or altering the custom picker."
     },
     {
       "packageName": "com.zing.zalo",
@@ -8345,7 +8347,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadableMentionJumpPatch.kt",
-        "line": 32,
+        "line": 34,
         "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
         "anchor": "name = \"Readable Mention Jump Buttons\",",
         "originalLine": 32

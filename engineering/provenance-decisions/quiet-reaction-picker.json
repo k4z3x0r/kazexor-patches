@@ -11,7 +11,7 @@
   ],
   "implementation": {
     "author": "KazeXor contributors",
-    "basis": "Replace one validated branch with a jump to its original no-hint label without writing the account hint preference or altering the custom picker.",
+    "basis": "Choose between two structurally validated stock branches. The default skips the Choose reaction hint and still executes the original favorites hint path; the optional mode skips both. Neither mode writes the account hint preference or alters the custom picker.",
     "third_party_source_viewed": false
   },
   "upstream": []

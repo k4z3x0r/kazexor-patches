@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction10x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction30t
@@ -57,6 +58,23 @@ class QuietReactionPickerPatchTest {
         assertEquals(original.size, body.instructions.size)
         assertSame((original[index] as BuilderInstruction21t).target,
             (body.instructions[index] as BuilderInstruction30t).target)
+
+        val keepFavorites = MutableMethodImplementation(candidate)
+        val beforeSelective = keepFavorites.instructions.toList()
+        val chooseGate = checkNotNull(findChooseTipGate(keepFavorites))
+        val chooseBranch = beforeSelective[chooseGate] as BuilderInstruction21t
+        val adapterAt = chooseBranch.target.location.index
+        suppressChooseTip(keepFavorites)
+        assertEquals(chooseGate, beforeSelective.indices.single { beforeSelective[it] !== keepFavorites.instructions[it] })
+        assertSame(chooseBranch.target, (keepFavorites.instructions[chooseGate] as BuilderInstruction30t).target)
+        assertSame(beforeSelective[adapterAt], keepFavorites.instructions[adapterAt])
+        assertEquals(index, findReactionTipGate(keepFavorites))
+
+        val changedAdapter = MutableMethodImplementation(candidate)
+        changedAdapter.replaceInstruction(adapterAt, BuilderInstruction10x(Opcode.NOP))
+        val beforeDrift = changedAdapter.instructions.toList()
+        assertFailsWith<IllegalArgumentException> { suppressChooseTip(changedAdapter) }
+        assertEquals(beforeDrift, changedAdapter.instructions)
 
         for (token in listOf(CHOOSE_TIP, FAVORITES_TIP, REACTION_TIP_FLAG)) {
             val changed = MutableMethodImplementation(candidate)

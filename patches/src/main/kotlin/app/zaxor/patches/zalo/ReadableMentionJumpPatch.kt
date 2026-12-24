@@ -17,13 +17,15 @@ internal fun scaleMentionJumpButtons(up: Element, down: Element) {
         return root.tagName == ROOT && attr("layout_width") == "wrap_content" &&
             attr("layout_height") == "wrap_content" && attr("textSize") == "@dimen/f0" &&
             attr("drawableStart") == "@drawable/ic_chevron_double_${direction}_line_24" &&
-            !root.hasAttributeNS(NS, "minHeight") && !root.hasAttributeNS(NS, "text")
+            !root.hasAttributeNS(NS, "minHeight") && !root.hasAttributeNS(NS, "minWidth") &&
+            !root.hasAttributeNS(NS, "text")
     }
     require(up !== down && validate(up, "up") && validate(down, "down")) {
         "Native mention jump layout changed or is ambiguous"
     }
     for (root in listOf(up, down)) {
         root.setAttributeNS(NS, "android:textSize", "14sp")
+        root.setAttributeNS(NS, "android:minWidth", "48dp")
         root.setAttributeNS(NS, "android:minHeight", "48dp")
     }
 }
