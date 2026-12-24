@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 29 named selections explicitly declare the experimental
-  ARM64 target; the remaining 56 do not declare it. The `dev.71` catalog
+- Source candidate: 30 named selections explicitly declare the experimental
+  ARM64 target; the remaining 55 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -190,7 +190,7 @@ that it is the unread predicate. The current `InboxFilter` also names the
 old row class and guesses timestamp fields. Do not carry those assumptions
 into the preview target, or classify an empty-state row as a conversation.
 
-Keep this suite and Highlighted Chat Filter off the preview allowlist.
+At this audit point, both selections remained off the preview allowlist.
 Local filters still need checked metadata and acceptance for system rows,
 personal/group/OA and unread/pinned/stranger cases. The work-label
 configuration override is separate from local chips and tags and is not
@@ -493,3 +493,20 @@ Confirmation patch, which is not enabled on preview. QA must exercise
 selecting DSP without diagnostics, omitting DSP with restored preferences,
 switching accounts and chat lock while the editor is open, and playing and
 saving a synthetic edited copy. Java/Kotlin and device tests are not run.
+
+### Highlighted Chat Filter enabled in experimental source
+
+The standalone selection uses the audited inbox list producer, row callback,
+long-press menu and stock refresh anchors documented above. It requires
+the conversation subclass and ID getter to resolve uniquely. The same list
+hook is shared with optional Inbox Filter Chips, and duplicate installation
+is prevented. Without Chips, the extra tab-classification logic is not run.
+The standalone settings use the existing account-specific marks and groups
+without depending on the Hidden Lab, reminders or Work Labels.
+
+Unknown, locked and stock system rows are preserved; the result retains the
+host order and an empty mark group leaves the original list intact. Toggle
+and group changes request a native refresh. Tests for unknown rows and empty
+groups were added but not run. The full Chips & Work Labels selection is
+still not enabled on the new APK. Morphe application, Java/Kotlin and device
+tests remain NOT_RUN.

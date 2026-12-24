@@ -39,7 +39,7 @@ internal val inboxFilterChipsPatch = patch {
 }
 
 /** Bind the conversation subclass, not the common row used for native placeholders. */
-private fun bindFilterRowAccess() {
+internal fun bindFilterRowAccess(requireBinding: Boolean = false) {
     val fingerprint = ZaloMessagesViewAnchor.MessagesListFilterFingerprint
     check(fingerprint.matchAll(1..1).size == 1)
     val code = fingerprint.originalMethod.implementation!!.instructions
@@ -89,6 +89,7 @@ private fun bindFilterRowAccess() {
         field to id
     }
     // The published stable target keeps its existing fallback until its own binding is established.
+    if (requireBinding) check(candidates.size == 1) { "Cannot identify stock conversation rows uniquely" }
     val (field, id) = candidates.singleOrNull() ?: return
     bakeStringStub(INBOX_FILTER, "bakedFilterRowType", field.definingClass.removePrefix("L").removeSuffix(";").replace('/', '.'))
     bakeStringStub(INBOX_FILTER, "bakedFilterRowModel", field.name)

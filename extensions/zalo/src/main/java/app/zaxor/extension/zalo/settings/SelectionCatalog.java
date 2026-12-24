@@ -77,7 +77,7 @@ final class SelectionCatalog {
         new SelectionReview("Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)", true, "40e1c581", "",
             SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Highlighted Chat Filter", true, "71cc45cd", "",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.COMPACT_INBOX_LAYOUT, Patch.HIDDEN_ZALO_FEATURES, Patch.INBOX_FILTER_CHIPS, Patch.LOCAL_MESSAGE_REMINDERS, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.COMPACT_INBOX_LAYOUT, Patch.HIGHLIGHTED_CHAT_FILTER),
         new SelectionReview("Inbox Privacy Declutter & Compact Layout", true, "3ea9e5a2, 5f61326b, c9c28a0c", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CLEAN_CHAT_LIST, Patch.COMPACT_INBOX_LAYOUT, Patch.HIDE_BUSINESS_BOX_IN_MESSAGES, Patch.HIDE_MEDIA_BOX_IN_MESSAGES),
         new SelectionReview("Inline 8-Language Chat Translator & Smart Auto-Reply", true, "d11c270e", "",

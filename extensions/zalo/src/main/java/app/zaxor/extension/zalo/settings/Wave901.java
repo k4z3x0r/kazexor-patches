@@ -59,7 +59,10 @@ public final class Wave901 {
     public static String profileHooks() { return ""; }
     private static String notificationToolsHooks() { return ""; }
     static boolean standaloneNotificationTools() { return "ready".equals(notificationToolsHooks()); }
+    private static String highlightToolsHooks() { return ""; }
+    public static boolean standaloneHighlightTools() { return "ready".equals(highlightToolsHooks()); }
     static boolean available(String key) {
+        if (standaloneHighlightTools() && ConversationTools.isHighlightKey(key)) return true;
         if (DeviceTools.AV.equals(key) || DeviceTools.COVER.equals(key)) return "ready".equals(profileHooks());
         if (standaloneNotificationTools()
                 && (ConversationTools.GROUP.equals(key) || LocalPolicy.PRIVACY_HOURS.equals(key))) return true;

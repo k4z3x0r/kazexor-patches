@@ -2982,6 +2982,8 @@ public final class ZaxorSettingsPage {
             }
         }
         if ((features3 & FEATURE3_COMPACT_INBOX_LAYOUT) != 0) {
+            if (Wave901.standaloneHighlightTools()) ConversationTools.highlightRows(list, context, prefs, darkMode,
+                AuroraI18n.resolveForAurora(context, vietnamese));
             String compactLabel = vietnamese ? "Bố cục danh sách hội thoại gọn gàng" : "Compact inbox row layout";
             String compactNote = vietnamese
                 ? "Thu gọn khoảng đệm mỗi dòng trong tab Tin nhắn để hiển thị nhiều hội thoại hơn cùng lúc trên màn hình"
@@ -5656,6 +5658,7 @@ public final class ZaxorSettingsPage {
             (button, checked) -> {
                 prefs.edit().putBoolean(key, checked).apply();
                 ZaloRemoteConfig.invalidateCache();
+                if (Wave901.standaloneHighlightTools() && ConversationTools.isHighlightKey(key)) ConversationTools.refreshHighlights();
             });
         ZaloUi.setRowNote(ZaloUi.rowTitle(row), label, AuroraI18n.selectEnViOrTr(language, noteEn, noteVi), dark);
         SettingsSearch.tagKeywords(row, en + " " + vi + " " + keywords);

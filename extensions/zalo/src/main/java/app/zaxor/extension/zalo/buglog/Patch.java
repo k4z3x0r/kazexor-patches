@@ -321,6 +321,7 @@ public enum Patch {
     SHARE_SHEET_PINNED_CHATS("share-sheet-pinned-chats", "chat.ShareSheetPinnedChats"),
     DUAL_PANE_FOLDABLE_LAYOUT("dual-pane-foldable-layout", "ui.DualPaneFoldableLayout"),
     COMPACT_INBOX_LAYOUT("compact-inbox-layout", "messages.CompactInboxLayout"),
+    HIGHLIGHTED_CHAT_FILTER("highlighted-chat-filter", "settings.ConversationTools"),
     HIDE_QUICK_MEDIA_BUTTONS("hide-quick-media-buttons", "chat.MinimalMediaButtons"),
     HIDDEN_ZALO_FEATURES("hidden-zalo-features", "extras.ZaloRemoteConfig"),
     IMPROVE_CAMERA_CAPTURE_QUALITY("improve-camera-capture-quality", "media.CameraQualityEngine"),

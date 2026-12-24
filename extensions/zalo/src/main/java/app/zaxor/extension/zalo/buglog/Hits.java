@@ -611,6 +611,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.COMPACT_INBOX_LAYOUT);
     }
 
+    public static void highlightedChatFilter() {
+        ZaxorLog.hit(Patch.HIGHLIGHTED_CHAT_FILTER);
+    }
+
     public static void hideQuickMediaButtons() {
         ZaxorLog.hit(Patch.HIDE_QUICK_MEDIA_BUTTONS);
     }

@@ -59,8 +59,20 @@ val labInbox = patch(
     description = "Highlight individual conversations and filter the inbox to saved marks.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch, compactInboxLayoutPatch, inboxFilterChipsPatch, localMessageReminderPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(compactInboxLayoutPatch)
+    extendWith(ZALO_EXTENSION_FILE)
+    execute {
+        registerApplied(PatchId.HIGHLIGHTED_CHAT_FILTER)
+        bindFilterRowAccess(requireBinding = true)
+        bindInboxRefresh()
+        installSharedConversationMenuHook(PatchId.HIGHLIGHTED_CHAT_FILTER)
+        val filter = ZaloMessagesViewAnchor.wrapMessagesListReturns(
+            INBOX_FILTER, "filterList",
+        )
+        registerHooks(PatchId.HIGHLIGHTED_CHAT_FILTER, filter, installInboxRowCallback(compact = true))
+        bakeStringStub("Lapp/zaxor/extension/zalo/settings/Wave901;", "highlightToolsHooks", "ready")
+    }
 }
 
 @Suppress("unused")

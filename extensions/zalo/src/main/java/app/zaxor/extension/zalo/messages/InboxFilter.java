@@ -839,6 +839,7 @@ public final class InboxFilter {
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public static List filterList(List items) {
         items = app.zaxor.extension.zalo.settings.ConversationTools.filterRows(items);
+        if (!app.zaxor.extension.zalo.chat.ConversationMenuRegistry.isChatTagsPatchApplied()) return items;
         if (items == null || items.isEmpty()) {
             if (!lastCounts.sameAs(CountSnapshot.empty())) {
                 lastCounts = CountSnapshot.empty();
@@ -1944,6 +1945,18 @@ public final class InboxFilter {
         Class<?> cls = ZaloReflectCache.findClass(item.getClass().getClassLoader(),
                 bound.isEmpty() ? LEGACY_FILTER_ROW_TYPE : bound);
         return cls != null && cls.isInstance(item);
+    }
+
+    /** Only classify structurally bound conversation rows, never stock placeholder rows. */
+    public static String boundConversationId(Object item) {
+        if (item == null || bakedFilterRowType().isEmpty() || bakedFilterRowId().isEmpty()) return null;
+        try {
+            if (!isConversationRow(item)) return null;
+            Object conversation = conversationOf(item);
+            return conversation == null ? null : conversationUid(item, conversation);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
+            return null;
+        }
     }
 
     private static Object conversationOf(Object item) throws ReflectiveOperationException {
