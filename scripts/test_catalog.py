@@ -45,6 +45,7 @@ class CatalogTests(unittest.TestCase):
         counts = {}
         audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
                         "Readable Mention Jump Buttons"}
+        followup_zalo = {"Readable Photo Selection Count"}
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())
@@ -59,7 +60,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual((old["version"], old["minSdk"], old["isExperimental"]),
                                  ("26.12.01", 32, False))
                 if extra:
-                    self.assertIn(patch["name"], audited_zalo)
+                    self.assertIn(patch["name"], audited_zalo | followup_zalo)
                     self.assertFalse(patch["default"])
                     preview, = extra
                     self.assertEqual((preview["version"], preview["minSdk"], preview["isExperimental"]),
@@ -74,10 +75,10 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(target["minSdk"], 32)
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
-        # The checked-in release snapshot predates the preview; once generated,
-        # all three audited resources must agree on the exact additional build.
+        # The release snapshot may predate the preview or the photo follow-up.
+        # Once present, the initial three entries must move together.
         if preview_zalo:
-            self.assertEqual(preview_zalo, audited_zalo)
+            self.assertTrue(audited_zalo <= preview_zalo)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
                           for a in baseline["apps"]}, expected)

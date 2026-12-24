@@ -4,6 +4,7 @@
  */
 package app.zaxor.patches.zalo
 
+import app.morphe.patcher.patch.SupportedAbi
 import org.w3c.dom.Element
 import java.io.ByteArrayInputStream
 import javax.xml.parsers.DocumentBuilderFactory
@@ -62,6 +63,12 @@ class ReadableChatResumePatchTest {
     @Test fun isIndependentAndRetainsStockSdk() {
         assertFalse(readableChatResumePatch.default)
         assertTrue(readableChatResumePatch.dependencies.isEmpty())
-        assertEquals(32, checkNotNull(readableChatResumePatch.compatibility).single().targets.single().minSdk)
+        val targets = checkNotNull(readableChatResumePatch.compatibility).single().targets
+        assertEquals(2, targets.size)
+        assertEquals(32, targets.single { it.version == "26.12.01" }.minSdk)
+        val preview = targets.single { it.version == "26.12.02" }
+        assertEquals(29, preview.minSdk)
+        assertTrue(preview.isExperimental)
+        assertEquals(mapOf(SupportedAbi.ARM64_V8A to 261202903), preview.versionCodes)
     }
 }

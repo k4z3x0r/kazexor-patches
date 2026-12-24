@@ -9,6 +9,8 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -45,18 +47,21 @@ val readablePhotoSelectionCountPatch = patch(
     description = "Experimental. Scales the selected-photo count and opens the native preview from that count in the chat gallery.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("03 · Studios & Productivity")
     extendWith(ZALO_EXTENSION_FILE)
     execute {
         val picker = mutableClassDefBy(MEDIA_PICKER)
         val gallery = mutableClassDefBy(GALLERY_PICKER)
-        val selection = picker.methods.single { it.name == "h7" && it.parameterTypes.isEmpty() &&
+        val legacyPicker = picker.methods.any { it.name == "h7" && it.parameterTypes.isEmpty() &&
             it.returnType == "Ljava/util/List;" }
-        val visibleItems = picker.methods.single { it.name == "Y6" && it.parameterTypes.isEmpty() &&
-            it.returnType == "Ljava/util/List;" }
-        val parentLookup = picker.methods.single { it.name == "e7" && it.parameterTypes.isEmpty() &&
-            it.returnType.startsWith("L") }
+        val parentLookup = picker.methods.single { method ->
+            method.parameterTypes.isEmpty() && method.returnType.startsWith("L") &&
+                if (legacyPicker) method.name == "e7" else method.implementation?.instructions?.any {
+                    it.opcode == Opcode.INSTANCE_OF &&
+                        (it as? ReferenceInstruction)?.reference?.toString() == GALLERY_PICKER
+                } == true
+        }
         val parent = (checkNotNull(parentLookup.implementation).instructions.first()
             as? ReferenceInstruction)?.reference as? MethodReference
         check(parent != null && parent.parameterTypes.isEmpty() && parent.returnType == parentLookup.returnType)
@@ -78,8 +83,45 @@ val readablePhotoSelectionCountPatch = patch(
             .map { it.name }
             .distinct()
             .single()
-        val bind = picker.methods.single { it.name == "I5" && it.returnType == "V" &&
-            it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/View;", "Landroid/os/Bundle;") }
+        val (selection, visibleItems) = if (legacyPicker) {
+            picker.methods.single { it.name == "h7" && it.parameterTypes.isEmpty() &&
+                it.returnType == "Ljava/util/List;" }.name to
+                picker.methods.single { it.name == "Y6" && it.parameterTypes.isEmpty() &&
+                    it.returnType == "Ljava/util/List;" }.name
+        } else {
+            val code = checkNotNull(preview.implementation).instructions
+            val previewConstructor = code.indices.single { index ->
+                val ins = code[index]
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference
+                ins.opcode == Opcode.INVOKE_DIRECT && ref?.name == "<init>" &&
+                    ref.definingClass == "Lcom/zing/zalo/ui/picker/landingpage/LandingPageView;" &&
+                    ref.parameterTypes.map(CharSequence::toString) ==
+                        listOf("Landroid/os/Bundle;", "Ljava/util/List;", "Ljava/util/List;")
+            }
+            val constructor = code[previewConstructor] as FiveRegisterInstruction
+            val listReaders = (0 until previewConstructor).mapNotNull { i ->
+                val call = code[i] as? FiveRegisterInstruction ?: return@mapNotNull null
+                val method = (code[i] as? ReferenceInstruction)?.reference as? MethodReference
+                    ?: return@mapNotNull null
+                val result = code.getOrNull(i + 1) as? OneRegisterInstruction ?: return@mapNotNull null
+                if (code[i].opcode != Opcode.INVOKE_VIRTUAL || method.definingClass != MEDIA_PICKER ||
+                    method.returnType != "Ljava/util/List;" || method.parameterTypes.isNotEmpty() ||
+                    code[i + 1].opcode != Opcode.MOVE_RESULT_OBJECT || call.registerC != result.registerA
+                ) return@mapNotNull null
+                result.registerA to method.name
+            }
+            check(listReaders.size == 2 && constructor.registerE != constructor.registerF)
+            val visible = listReaders.single { it.first == constructor.registerE }.second
+            val selected = listReaders.single { it.first == constructor.registerF }.second
+            check(visible != selected)
+            selected to visible
+        }
+        val bind = picker.methods.single { method ->
+            method.returnType == "V" && (!legacyPicker || method.name == "I5") &&
+                method.parameterTypes.map(CharSequence::toString) ==
+                    listOf("Landroid/view/View;", "Landroid/os/Bundle;") &&
+                method.implementation?.instructions?.getOrNull(1)?.opcode == Opcode.INVOKE_SUPER
+        }
         val code = checkNotNull(bind.implementation).instructions
         val superBind = (code.getOrNull(1) as? ReferenceInstruction)?.reference as? MethodReference
         check(superBind != null && code[1].opcode == Opcode.INVOKE_SUPER &&
@@ -87,8 +129,8 @@ val readablePhotoSelectionCountPatch = patch(
             superBind.parameterTypes.map(CharSequence::toString) == bind.parameterTypes.map(CharSequence::toString)) {
             "Native picker binding moved"
         }
-        bakeStringStub(PHOTO_REVIEW, "selectionMethod", selection.name)
-        bakeStringStub(PHOTO_REVIEW, "visibleItemsMethod", visibleItems.name)
+        bakeStringStub(PHOTO_REVIEW, "selectionMethod", selection)
+        bakeStringStub(PHOTO_REVIEW, "visibleItemsMethod", visibleItems)
         bakeStringStub(PHOTO_REVIEW, "parentMethod", parent.name)
         bakeStringStub(PHOTO_REVIEW, "activePickerField", previewPicker)
         bakeStringStub(PHOTO_REVIEW, "previewMethod", preview.name)

@@ -9,7 +9,7 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 
-/** Only for opt-in resource patches audited on the exact new stock build. */
+/** Only for opt-in resource or UI patches audited on the exact new stock build. */
 internal val ZALO_AUDITED_RESOURCE_COMPATIBILITY = Compatibility(
     name = "Zalo",
     packageName = "com.zing.zalo",

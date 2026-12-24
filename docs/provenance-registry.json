@@ -8373,7 +8373,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
-        "line": 44,
+        "line": 46,
         "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
         "anchor": "name = \"Readable Photo Selection Count\",",
         "originalLine": 34
@@ -8381,7 +8381,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
-          "line": 23,
+          "line": 25,
           "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
           "anchor": "internal fun scalePhotoSelectionCount(root: Element) {",
           "originalLine": 13
