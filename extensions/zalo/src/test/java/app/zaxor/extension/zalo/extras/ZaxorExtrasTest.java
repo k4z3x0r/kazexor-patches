@@ -96,10 +96,18 @@ public class ZaxorExtrasTest {
 
     @Test
     public void zStyleConversationFilterMatchesOnlyZStyleTitle() {
-        assertTrue(ZaxorExtras.shouldHideZStyleConversation(new FakeConversation("zStyle \u2013 Phong c\u00e1ch Zalo")));
-        assertTrue(ZaxorExtras.shouldHideZStyleConversation(new FakeConversation("zStyle - Phong c\u00e1ch Zalo")));
-        assertFalse(ZaxorExtras.shouldHideZStyleConversation(new FakeConversation("My Cloud")));
-        assertFalse(ZaxorExtras.shouldHideZStyleConversation(null));
+        FakeConversation promo = new FakeConversation("zStyle \u2013 Phong c\u00e1ch Zalo");
+        assertTrue(ZaxorExtras.shouldHideZStyleConversation(promo, true));
+        assertTrue(ZaxorExtras.shouldHideZStyleConversation(new FakeConversation("zStyle - Phong c\u00e1ch Zalo"), true));
+        assertFalse(ZaxorExtras.shouldHideZStyleConversation(new FakeConversation("My Cloud"), true));
+        assertFalse(ZaxorExtras.shouldHideZStyleConversation(null, true));
+        assertFalse(ZaxorExtras.shouldHideZStyleConversation(promo, false));
+    }
+
+    @Test
+    public void profileVisitKeepsNativeGateBeforeAppContextIsReady() {
+        assertTrue(ZaxorExtras.filterZStyleVisitEnabled(true));
+        assertFalse(ZaxorExtras.filterZStyleVisitEnabled(false));
     }
 
     @Test
@@ -125,7 +133,7 @@ public class ZaxorExtrasTest {
         ArrayList<Object> rows = new ArrayList<>(Arrays.asList(
             keep, div1, zBusiness, div2, zStyleCard, div3, safeCard
         ));
-        ZaxorExtras.filterPersonalPromotions(rows);
+        ZaxorExtras.filterPersonalPromotions(rows, true, false, false, false);
         assertEquals(Arrays.asList(keep, div1, safeCard), rows);
     }
 

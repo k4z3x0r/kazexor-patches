@@ -5988,7 +5988,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideZStyleBusinessPatch.kt",
-          "line": 58,
+          "line": 64,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "chatMethod.addInstructionsWithLabels(0, \"\"\"",
           "originalLine": 69

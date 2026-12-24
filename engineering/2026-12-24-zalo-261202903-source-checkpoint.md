@@ -510,3 +510,29 @@ and group changes request a native refresh. Tests for unknown rows and empty
 groups were added but not run. The full Chips & Work Labels selection is
 still not enabled on the new APK. Morphe application, Java/Kotlin and device
 tests remain NOT_RUN.
+
+### OA and zStyle — profile visit popup prepared, full suite still pending
+
+The profile visit promo configuration reader in `classes4.dex` at
+`0x610020` on preview (`0x60d9ac` on stock 26.12.01) writes a boolean
+between the enable and action-name keys. The corresponding presentation
+callback at `0x4bc348` (`0x4d1878` on stable) loads it immediately before
+an `if-eqz` that skips the promo branch. The source now filters the local
+boolean at that read, leaving the stock value intact when the patch is
+off or the context is not initialized. The separate read in the coroutine
+that records the last promo time does not use that flag as a branch input
+and is not modified. The component no longer installs a broad remote
+configuration capability solely for this popup.
+
+The Personal tab has the exact `tab_me_promote_ba` row tag in its list
+producer (`classes5.dex` `0x703460`). The profile shortcut tag
+`profile_quick_access_zstyle` occurs in an analytics map in a different
+constructor (`0x4ac68c`); this alone does not identify the shortcut's
+render or binding path. Issue #401 is not closed by the popup change.
+
+For OA, the stock `ContactProfile` constructor (`classes.dex` `0x375118`)
+still checks the OA predicate before reading `"menu"`. The matching
+notification routine at `0x256b04` now has a fifth argument. Its entry
+and the profile flag do not establish the complete row/profile identity
+or native mute state used by the current extension. No OA filter was
+enabled. The suite is not in the preview allowlist; count is unchanged.

@@ -202,7 +202,11 @@ public final class ZaxorExtras {
     /** Hide zStyle conversation and zBusiness/zStyle promotions in Personal tab; default on. */
     public static boolean isZStyleBusinessHidden() {
         Context context = ZaloEnv.appContext(Patch.HIDE_ZSTYLE_AND_ZBUSINESS);
-        return context == null || ZaxorPrefs.bool(context, ZaxorPrefs.HIDE_ZSTYLE_BUSINESS, false);
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.HIDE_ZSTYLE_BUSINESS, false);
+    }
+
+    public static boolean filterZStyleVisitEnabled(boolean stockEnabled) {
+        return stockEnabled && !isZStyleBusinessHidden();
     }
 
     /** Hide QR Wallet item in Personal tab (TabMeView); default off. */
@@ -249,7 +253,11 @@ public final class ZaxorExtras {
 
     /** Returns true when {@code conversation} is Zalo's promotional zStyle thread and hiding is enabled. */
     public static boolean shouldHideZStyleConversation(Object conversation) {
-        if (conversation == null || !isZStyleBusinessHidden()) return false;
+        return shouldHideZStyleConversation(conversation, isZStyleBusinessHidden());
+    }
+
+    static boolean shouldHideZStyleConversation(Object conversation, boolean hide) {
+        if (conversation == null || !hide) return false;
         try {
             Object title = conversation.getClass().getField("c").get(conversation);
             return "zStyle \u2013 Phong c\u00e1ch Zalo".equals(title) || "zStyle - Phong c\u00e1ch Zalo".equals(title);
@@ -264,11 +272,13 @@ public final class ZaxorExtras {
      * {@code TabMeView}'s item list, collapsing consecutive divider rows cleanly. Never throws.
      */
     public static void filterPersonalPromotions(ArrayList<?> rows) {
+        filterPersonalPromotions(rows, isZStyleBusinessHidden(), isMeQrWalletHidden(),
+            isMeZCloudHidden(), isMeBusinessToolsHidden());
+    }
+
+    static void filterPersonalPromotions(ArrayList<?> rows, boolean hideZStyle,
+            boolean hideQrWallet, boolean hideZCloud, boolean hideBusinessTools) {
         if (rows == null || rows.isEmpty()) return;
-        boolean hideZStyle = isZStyleBusinessHidden();
-        boolean hideQrWallet = isMeQrWalletHidden();
-        boolean hideZCloud = isMeZCloudHidden();
-        boolean hideBusinessTools = isMeBusinessToolsHidden();
         if (!hideZStyle && !hideQrWallet && !hideZCloud && !hideBusinessTools) return;
         try {
             boolean previousWasDivider = false;
