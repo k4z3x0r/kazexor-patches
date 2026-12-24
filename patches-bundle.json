@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T18:58:17",
-  "description": "## [1.163.0-dev.66](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.65...v1.163.0-dev.66) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** preserve native search tabs when glass lookup fails ([22541f5](https://github.com/k4z3x0r/kazexor-patches/commit/22541f50437d141f2e770b3c8dbf86737cd646f0))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.66/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.66/patches-1.163.0-dev.66.mpp",
+  "created_at": "2026-12-24T19:06:57",
+  "description": "## [1.163.0-dev.67](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.66...v1.163.0-dev.67) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** restore native search tabs when glass turns off ([1fcd9d6](https://github.com/k4z3x0r/kazexor-patches/commit/1fcd9d663a20caa4eb9a99e1246b17c183444e3f))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.67/patches-1.163.0-dev.67.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.66"
+  "version": "1.163.0-dev.67"
 }
