@@ -7551,7 +7551,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FixVideoCallVolumePatch.kt",
-          "line": 160,
+          "line": 159,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "stub.addInstructions(0, body.trimIndent())",
           "originalLine": 209

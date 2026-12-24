@@ -517,6 +517,51 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackVideoSpeakerHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = fixVideoCallVolumePatch
+        val readback = patch(name = "Zalo video speaker hook test readback") {
+            dependsOn(selection)
+            execute {
+                val hooks = listOf(
+                    ZaloVoipAndMessageAnchor.EstablishCallFingerprint.method to "onCallEstablished",
+                    SwitchToVideoAudioFingerprint.method to "onSwitchedToVideo",
+                    ZaloVoipAndMessageAnchor.CallServiceDestroyFingerprint.method to "onCallEnded",
+                )
+                for ((target, hook) in hooks) {
+                    val code = target.implementation!!.instructions.toList()
+                    val index = code.indices.single {
+                        (code[it] as? ReferenceInstruction)?.reference?.toString() ==
+                            "$VIDEO_CALL_AUDIO_FIX->$hook()V"
+                    }
+                    assertEquals(Opcode.INVOKE_STATIC, code[index].opcode)
+                    if (hook == "onCallEstablished") {
+                        val oldCall = code[index - 1] as ReferenceInstruction
+                        assertTrue(oldCall.reference.toString().contains("->zrtc_peer_set_call_state("))
+                    } else {
+                        assertEquals(0, index)
+                    }
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-video-speaker-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Video speaker application failed", it) }
+                }
+                assertEquals(setOf(selection, readback), results.map { it.patch }.toSet())
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

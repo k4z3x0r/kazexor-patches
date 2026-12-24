@@ -126,7 +126,17 @@ class CatalogTests(unittest.TestCase):
 
         nodes = {str(i): (name, [], [], "fixture.kt")
                  for i, name in enumerate(sorted(verifier.PREVIEW_SELECTIONS))}
-        verifier.verify_preview_dependencies(nodes)
+        targets = {symbol: ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"] for symbol in nodes}
+        self.assertEqual(verifier.verify_preview_source(nodes, targets), verifier.PREVIEW_SELECTIONS)
+        targets["0"] = ["ZALO_COMPATIBILITY"]
+        with self.assertRaisesRegex(ValueError, "Preview source mismatch"):
+            verifier.verify_preview_source(nodes, targets)
+        targets["0"] = ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]
+        nodes["unexpected"] = ("Unreviewed selection", [], [], "fixture.kt")
+        targets["unexpected"] = ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]
+        with self.assertRaisesRegex(ValueError, "unexpected=.*Unreviewed selection"):
+            verifier.verify_preview_source(nodes, targets)
+        del nodes["unexpected"]
         nodes["0"][1].append("shared")
         with self.assertRaisesRegex(ValueError, "Unresolved preview dependency"):
             verifier.verify_preview_dependencies(nodes)

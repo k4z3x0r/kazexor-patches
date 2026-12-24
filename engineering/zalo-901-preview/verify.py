@@ -29,9 +29,30 @@ DEFAULT_PREVIEW_SELECTIONS = {
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
     "Google Photos Picker Redirect",
     "Personal Maps SDK Credential",
+    "Video Call Speaker Volume Fix",
     "Zalo custom app name",
     "True-Black OLED Static Theme",
 } | DEFAULT_PREVIEW_SELECTIONS
+
+
+def verify_preview_source(nodes, targets):
+    """Compare named Kotlin selections against the allowlist, not the release snapshot."""
+    observed = set()
+    for symbol, (name, _, _, _) in nodes.items():
+        if name is None:
+            continue
+        declared = targets.get(symbol)
+        if declared == ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]:
+            observed.add(name)
+        elif declared != ["ZALO_COMPATIBILITY"]:
+            raise ValueError(f"Unexpected compatibility declaration for {name}: {declared}")
+    if observed != PREVIEW_SELECTIONS:
+        raise ValueError(
+            f"Preview source mismatch: missing={sorted(PREVIEW_SELECTIONS - observed)}, "
+            f"unexpected={sorted(observed - PREVIEW_SELECTIONS)}"
+        )
+    verify_preview_dependencies(nodes)
+    return observed
 
 
 def verify_preview_dependencies(nodes):
