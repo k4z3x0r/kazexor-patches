@@ -1,3 +1,14 @@
+## [1.163.0-dev.67](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.66...v1.163.0-dev.67) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** restore native search tabs when glass turns off ([1fcd9d6](https://github.com/k4z3x0r/kazexor-patches/commit/1fcd9d663a20caa4eb9a99e1246b17c183444e3f))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.67/NOTICE)
+
 ## [1.163.0-dev.66](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.65...v1.163.0-dev.66) (2026-12-24)
 
 ### 🐛 Bug Fixes
