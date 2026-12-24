@@ -38,6 +38,7 @@ public final class VideoCallAudioFix {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     /** Callback token, so a new trigger or call end cancels whatever is still pending. */
     private static final Object TOKEN = new Object();
+    private static volatile long watchRequestHandle;
 
     /** Hook in VoipSession establish (right after the native call state is set to connected). */
     public static void onCallEstablished() {
@@ -52,6 +53,7 @@ public final class VideoCallAudioFix {
     /** Hook in CallService.onDestroy: the call is over, drop pending re-applies. */
     public static void onCallEnded() {
         MAIN.removeCallbacksAndMessages(TOKEN);
+        watchRequestHandle = 0;
     }
 
     private static void schedule(String trigger) {
@@ -67,7 +69,6 @@ public final class VideoCallAudioFix {
     }
 
     private static void reapply(String trigger, int attempt, long originatingHandle) {
-        app.zaxor.extension.zalo.settings.DeviceTools.preferSpeaker(trigger, attempt);
         String where = " (" + trigger + ", attempt " + attempt + ")";
         try {
             if (originatingHandle == 0 || currentHandle() != originatingHandle
@@ -81,6 +82,16 @@ public final class VideoCallAudioFix {
             Object wired = routeType("WIRED_HEADSET");
             if (helper == null || speaker == null) {
                 ZaxorLog.w(Patch.FIX_VIDEO_CALL_VOLUME, TAG, "skip: call audio helper unavailable" + where);
+                return;
+            }
+            if (attempt == 1 && watchRequestHandle != originatingHandle
+                    && bluetooth != null && wired != null && hasRoute(helper, speaker)
+                    && isCurrentRoute(helper, bluetooth) && !hasRoute(helper, wired)
+                    && app.zaxor.extension.zalo.settings.DeviceTools.preferSpeaker()
+                    && currentHandle() == originatingHandle && isCurrentRoute(helper, bluetooth)) {
+                watchRequestHandle = originatingHandle;
+                routeTo(helper, speaker);
+                ZaxorLog.i(Patch.FIX_VIDEO_CALL_VOLUME, TAG, "watch route requested");
                 return;
             }
             if (isCurrentRoute(helper, bluetooth) || hasRoute(helper, bluetooth)) {

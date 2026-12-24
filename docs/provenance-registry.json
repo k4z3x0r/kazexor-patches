@@ -8028,7 +8028,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 185,
+          "line": 197,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean blockAlert(Object profile,Object msg){",
           "originalLine": 151
@@ -8077,7 +8077,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 189,
+          "line": 194,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Offline Chat Image Text Search\",",
         "originalLine": 157
@@ -8105,7 +8105,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 269,
+          "line": 274,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Personal Maps SDK Credential\",",
         "originalLine": 214
@@ -8113,7 +8113,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 276,
+          "line": 281,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "val key = personalMapsKey.value?.trim().orEmpty()",
           "originalLine": 222
@@ -8156,7 +8156,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 162,
+          "line": 167,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Visible Profile Image Export\",",
         "originalLine": 132
@@ -8164,7 +8164,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 63,
+          "line": 65,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static void avatar(ViewGroup host){attach(host,true);}",
           "originalLine": 47
@@ -8185,9 +8185,9 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 156,
+          "line": 160,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
-          "anchor": "public static void preferSpeaker(String reason, int attempt) {",
+          "anchor": "public static boolean preferSpeaker() {",
           "originalLine": 125
         }
       ],
@@ -8197,8 +8197,7 @@
       ],
       "permission": "GPL-3.0 with retained notices",
       "sharedDependencies": [
-        "Video Call Speaker Volume Fix",
-        "Pure-Java 1:1 & Group Voice/Video Call Recorder"
+        "Video Call Speaker Volume Fix"
       ]
     },
     {

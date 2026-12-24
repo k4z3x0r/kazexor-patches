@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 31 named selections explicitly declare the experimental
-  ARM64 target; the remaining 54 do not declare it. The `dev.71` catalog
+- Source candidate: 32 named selections explicitly declare the experimental
+  ARM64 target; the remaining 53 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -556,3 +556,22 @@ notification lookups are skipped. Test the exact OA notification types
 and mixed dispatch paths on-device; unrecognized notification types
 remain unchanged. Updated the pinned fixture and added source tests for
 exact list matching and timeout boundaries; these tests are NOT_RUN.
+
+### Wristwatch Video Speaker Routing enabled in experimental source
+
+This opt-in selection uses the existing audited video-call lifecycle and
+host route setter. The pinned base manifest already declares Bluetooth
+connect and modify audio settings; the patch neither adds nor requests
+permissions. The old watch helper tried to reflect a no-argument video
+predicate even though the current predicate takes the originating peer
+handle. The new branch uses that existing handle check and requests the
+native speaker route only on the first retry for a recognized active
+watch, with no other external routes, after rechecking the call and host
+Bluetooth route. It does not hold or clear a separate Android route.
+
+The independent settings binding defaults off and requires Android 12+.
+The Lab and call recorder are no longer dependencies. Verify real watch
+classification and native route acceptance on device; the log records
+a request, not success. Cover unselected/restored preferences, end and
+replacement, video upgrade, unknown Bluetooth class, wired/other devices,
+and denied permission. Java test, Morphe application and device QA: NOT_RUN.

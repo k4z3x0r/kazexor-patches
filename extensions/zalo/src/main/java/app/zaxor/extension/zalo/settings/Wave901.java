@@ -62,6 +62,7 @@ public final class Wave901 {
     private static String highlightToolsHooks() { return ""; }
     public static boolean standaloneHighlightTools() { return "ready".equals(highlightToolsHooks()); }
     static boolean available(String key) {
+        if (DeviceTools.AUDIO.equals(key)) return DeviceTools.watchAudioApplied();
         if (LocalNotificationRules.isApplied() && LocalNotificationRules.supports(key)) return true;
         if (standaloneHighlightTools() && ConversationTools.isHighlightKey(key)) return true;
         if (DeviceTools.AV.equals(key) || DeviceTools.COVER.equals(key)) return "ready".equals(profileHooks());

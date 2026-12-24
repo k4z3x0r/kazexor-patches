@@ -153,8 +153,13 @@ val labAudio = patch(
     description = "Prefer the phone speaker when the only external call route is an identified watch.",
     default = false,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch, fixVideoCallVolumePatch, callRecordingPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(fixVideoCallVolumePatch)
+    extendWith(ZALO_EXTENSION_FILE)
+    execute {
+        bakeStringStub("Lapp/zaxor/extension/zalo/settings/DeviceTools;", "watchAudioBinding", "ready")
+        attachZaxorSettings("attachWatchAudio")
+    }
 }
 
 @Suppress("unused")

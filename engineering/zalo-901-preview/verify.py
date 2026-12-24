@@ -38,6 +38,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Recents Shield, Message Blur & Lockscreen Redactor",
 }
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
+    "Wristwatch Video Speaker Routing",
     "Google Photos Picker Redirect",
     "Personal Maps SDK Credential",
     "Video Call Speaker Volume Fix",

@@ -173,7 +173,7 @@ final class SelectionCatalog {
         new SelectionReview("Voice Note Mic Gain & Noise Gate DSP", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.HIGH_QUALITY_VOICE_MESSAGES, Patch.VOICE_NOTE_DSP, Patch.VOICE_NOTE_TOOLS),
         new SelectionReview("Wristwatch Video Speaker Routing", false, "71cc45cd", "BLUETOOTH_CONNECT",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CALL_RECORDING, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.FIX_VIDEO_CALL_VOLUME, Patch.HIDDEN_ZALO_FEATURES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.FIX_VIDEO_CALL_VOLUME),
         new SelectionReview("Zalo Core & Aurora Hub", true, "10307908, 7c3ba67b, b2730a8e, efc20d2c", "",
             SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Zalo custom app name", false, "c9c28a0c", "",

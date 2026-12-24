@@ -35,10 +35,12 @@ public final class DeviceTools {
     public static void rows(LinearLayout box,Context c,SharedPreferences p,boolean dark,String lang){
         row(box,c,p,dark,lang,WATCH,"Mirror incoming call alerts","Báo cuộc gọi đến trên đồng hồ",
             "Adds a generic phone alert for watch mirroring. Requires notifications. Disabled while Call Shield is on.","Thêm thông báo không có tên người gọi. Cần bật thông báo trên đồng hồ. Tạm dừng khi bật lá chắn cuộc gọi.");
-        row(box,c,p,dark,lang,AUDIO,"Prefer speaker over watch for video","Ưu tiên loa ngoài khi gọi video với đồng hồ",
-            "Only when the active audio device is a recognized watch. Other headsets take priority.","Chỉ khi âm thanh đang qua đồng hồ đã nhận diện và có quyền Bluetooth. Ưu tiên tai nghe khác.");
         if (!LocalNotificationRules.isApplied()) row(box,c,p,dark,lang,OA,"Strict local OA block list","Chặn OA theo danh sách trên máy",
             "Hide explicitly blocked IDs from the inbox and suppress alerts even before OA detection. No server changes.","Ẩn và tắt thông báo của OA trong danh sách chặn ngay cả khi chưa nhận diện được OA. Không đổi đăng ký trên máy chủ.");
+    }
+    static void watchAudioRow(LinearLayout box, Context c, SharedPreferences p, boolean dark, String lang) {
+        row(box,c,p,dark,lang,AUDIO,"Prefer speaker over watch for video","Ưu tiên loa ngoài khi gọi video với đồng hồ",
+            "Only when the active audio device is a recognized watch. Other headsets take priority.","Chỉ khi âm thanh đang qua đồng hồ đã nhận diện và có quyền Bluetooth. Ưu tiên tai nghe khác.");
     }
     static boolean allowedWindow(int flags){return (flags&WindowManager.LayoutParams.FLAG_SECURE)==0;}
     static boolean inAllowedWindow(View view, Activity activity) {
@@ -148,34 +150,44 @@ public final class DeviceTools {
             SessionResults.record(SessionResults.Operation.ALERT, SessionResults.Result.ACCEPTED);
         }catch(RuntimeException | LinkageError ignored){SessionResults.record(SessionResults.Operation.ALERT, SessionResults.Result.FAILED);}
     }
-    public static void callState(int state){if(state==5||state==6)cancelAlert();if(state==6)release();}
+    public static void callState(int state){if(state==5||state==6)cancelAlert();}
     public static void cancelAlert(){try{Context c=ctx();if(c!=null)c.getSystemService(NotificationManager.class).cancel(CHANNEL,CALL_ID);}catch(RuntimeException ignored){}}
-    private static volatile boolean changed;
-    public static void end(){cancelAlert();release();}
-    static void release() { if (Build.VERSION.SDK_INT >= 31) Audio31.release(); }
-    public static void preferSpeaker(String reason, int attempt) {
-        if (Build.VERSION.SDK_INT >= 31) Audio31.preferSpeaker(reason, attempt);
+    public static void end(){cancelAlert();}
+    public static String watchAudioBinding() { return ""; }
+    public static boolean watchAudioApplied() {
+        return Build.VERSION.SDK_INT >= 31 && "ready".equals(watchAudioBinding());
+    }
+    public static boolean preferSpeaker() {
+        return watchAudioApplied() && Audio31.isWatchOnly();
     }
     private static final class Audio31 {
-    static void release(){try{if(!changed)return;changed=false;AudioManager m=ctx().getSystemService(AudioManager.class);AudioDeviceInfo current=m.getCommunicationDevice();if(current!=null&&current.getType()==AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)m.clearCommunicationDevice();}catch(RuntimeException ignored){}}
-    public static void preferSpeaker(String reason,int attempt){
-        try{Context c=ctx();if(attempt!=1||changed||!on(c,AUDIO)||c.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT)!=PackageManager.PERMISSION_GRANTED)return;
-            java.lang.reflect.Method video=app.zaxor.extension.zalo.call.VideoCallAudioFix.class.getDeclaredMethod("isInVideoCall");video.setAccessible(true);
-            if(!Boolean.TRUE.equals(video.invoke(null)))return;
-            AudioManager m=c.getSystemService(AudioManager.class);if(m.getMode()!=AudioManager.MODE_IN_COMMUNICATION)return;
-            AudioDeviceInfo active=m.getCommunicationDevice(),speaker=null;if(active==null||!BluetoothAdapter.checkBluetoothAddress(active.getAddress()))return;
-            BluetoothAdapter adapter=c.getSystemService(BluetoothManager.class).getAdapter();if(adapter==null)return;
-            BluetoothClass type=adapter.getRemoteDevice(active.getAddress()).getBluetoothClass();if(type==null)return;
-            boolean other=false;for(AudioDeviceInfo route:m.getAvailableCommunicationDevices()){
-                if(route.getType()==AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)speaker=route;
-                else if(route.getType()!=AudioDeviceInfo.TYPE_BUILTIN_EARPIECE&&route.getId()!=active.getId())other=true;
+        static boolean isWatchOnly() {
+            try {
+                Context c = ctx();
+                if (!on(c, AUDIO) || c.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT)
+                        != PackageManager.PERMISSION_GRANTED) return false;
+                AudioManager manager = c.getSystemService(AudioManager.class);
+                if (manager == null || manager.getMode() != AudioManager.MODE_IN_COMMUNICATION) return false;
+                AudioDeviceInfo active = manager.getCommunicationDevice();
+                if (active == null || !BluetoothAdapter.checkBluetoothAddress(active.getAddress())) return false;
+                BluetoothManager bluetooth = c.getSystemService(BluetoothManager.class);
+                BluetoothAdapter adapter = bluetooth == null ? null : bluetooth.getAdapter();
+                if (adapter == null) return false;
+                BluetoothClass type = adapter.getRemoteDevice(active.getAddress()).getBluetoothClass();
+                if (type == null) return false;
+                boolean speaker = false, other = false;
+                for (AudioDeviceInfo route : manager.getAvailableCommunicationDevices()) {
+                    if (route.getType() == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) speaker = true;
+                    else if (route.getType() != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
+                            && route.getId() != active.getId()) other = true;
+                }
+                AudioDeviceInfo current = manager.getCommunicationDevice();
+                return speaker && current != null && current.getId() == active.getId()
+                    && watchOnly(active.getType(), type.getDeviceClass(), other);
+            } catch (RuntimeException | LinkageError unavailable) {
+                return false;
             }
-            if(speaker!=null&&watchOnly(active.getType(),type.getDeviceClass(),other)) {
-                changed=m.setCommunicationDevice(speaker);
-                SessionResults.record(SessionResults.Operation.AUDIO, changed ? SessionResults.Result.ACCEPTED : SessionResults.Result.FAILED);
-            }
-        }catch(Exception | LinkageError ignored){}
-    }
+        }
     }
     static boolean watchOnly(int activeType,int deviceClass,boolean otherRoute){
         return !otherRoute&&(activeType==AudioDeviceInfo.TYPE_BLUETOOTH_SCO||activeType==AudioDeviceInfo.TYPE_BLE_HEADSET)
