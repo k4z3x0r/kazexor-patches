@@ -624,3 +624,14 @@ successful mark-read. This does not migrate the old native use-case
 binding or the promo and stranger components. Issue #398 also reports
 regular and floating chat behavior, which this change does not cover.
 The new Java test was authored but not run. Preview count is unchanged.
+
+### Passcode relock: receiver confined to the main process
+
+The shared extension no longer assumes an unknown process name is the
+main process. It registers the screen-off receiver on the main looper
+and records registration only after it succeeds. The Android 28 and
+33 APIs are isolated behind their API checks. This does not change the
+stock authentication checks, timeout values, or in-call exception.
+The 261202903 resource arrays, lock-state binding and lifecycle still
+need to be verified independently before enabling this selection. The
+process-name test is authored but not run. Preview count is unchanged.
