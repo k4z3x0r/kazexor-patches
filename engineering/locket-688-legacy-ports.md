@@ -10,3 +10,5 @@ Both controls are hidden unless the corresponding patch was selected and enabled
 Reviewed Locket issues #374, #348, #329, #321, #278, #269, #297, #291 and #382. In particular, #321 and #278 concern stock uploading. This batch only edits and shares local copies and does not claim to fix either issue.
 
 The [113-entry ledger](locket-688-legacy-113.csv) tracks the legacy mapping and the scope still missing per item. The local test suite adds feature selection, film-strip layout and URI-grant cases. CI, Morphe validation and device verification must be recorded for the exact candidate. At source preparation, all three remain NOT_RUN.
+
+Release run `51499835812` failed in `PatchNameOriginalityTest.kt` on the portfolio's fixed Locket count. The earlier name collision assertions did not fail. The next revision updates that expected count to 51 and retains the collision checks.
