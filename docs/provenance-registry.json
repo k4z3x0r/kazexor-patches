@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 217,
+    "totalPatches": 218,
     "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 51,
+      "patchCount": 52,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -4690,6 +4690,35 @@
       ],
       "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java",
       "comparisonOnly": "https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/privacy/LocketKeepDeletedLocketsPatch.kt"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Monthly Media ZIP",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
+        "line": 148,
+        "commit": "1ccd2226aaa21f5b6cf8a69cc64454c83c1cc1d8",
+        "anchor": "name = \"Locket Monthly Media ZIP\",",
+        "originalLine": 148
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketMonthlyZip.java",
+          "line": 43,
+          "commit": "1ccd2226aaa21f5b6cf8a69cc64454c83c1cc1d8",
+          "anchor": "static List<Media> select(Cursor rows, YearMonth month, ZoneId zone, CancellationSignal cancel) throws IOException {",
+          "originalLine": 43
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketMonthlyZip.java",
+          "line": 80,
+          "commit": "1ccd2226aaa21f5b6cf8a69cc64454c83c1cc1d8",
+          "anchor": "static void write(OutputStream output, List<Media> selected, Opener source, Check check) throws IOException {",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Restores the historical monthly archive concept. KazeXor added month matching, user-selected folders, a count preview, bounded ZIP writing and an isolated output document. No legacy export code reused."
     },
     {
       "packageName": "com.locket.Locket",

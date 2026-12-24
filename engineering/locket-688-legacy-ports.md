@@ -12,3 +12,7 @@ Reviewed Locket issues #374, #348, #329, #321, #278, #269, #297, #291 and #382. 
 The [113-entry ledger](locket-688-legacy-113.csv) tracks the legacy mapping and the scope still missing per item. The local test suite adds feature selection, film-strip layout and URI-grant cases. CI, Morphe validation and device verification must be recorded for the exact candidate. At source preparation, all three remain NOT_RUN.
 
 Release run `51499835812` failed in `PatchNameOriginalityTest.kt` on the portfolio's fixed Locket count. The earlier name collision assertions did not fail. The next revision updates that expected count to 51 and retains the collision checks.
+
+## Monthly media archive
+
+Legacy #71 had a working loop over fixed shared directories, but the month was only in the output filename. The new Locket Monthly Media ZIP patch independently selects a month and one explicit source directory. It prefers a valid date in the filename and otherwise uses the last-modified date in the device timezone. It shows the count before export, scans direct children only and never reads Locket's private database. It aborts if there are more than 5,000 rows, more than 120 matching items, an unreadable file or more than 1 GiB of payload. ZIP entries use numbered names and retain unchanged file bytes. A provider without document creation and rename support cannot finish the export. The candidate has 52 public Locket patches and 50 Recommended. Exact bundle and phone validation remain pending.

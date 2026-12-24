@@ -69,7 +69,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 68,"Memories Calendar, Streak Guard & Send Queue",Không nhập,,Không có hàng đợi gửi có thể kiểm tra tránh gửi trùng.,NOT_RUN
 69,Moment Capture Timestamp Spoofer,Không nhập,,"Không nhập phần vượt bảo vệ, giả mạo hoặc can thiệp quyền và dữ liệu riêng tư.",NOT_RUN
 70,"Moment Recall Vault, Unsent Chat & Screenshot",Giữ phần hiện có,Locket Screen and Notification Privacy,"Chỉ bảo vệ màn hình, không khôi phục tin đã xóa.",NOT_RUN
-71,Monthly Moment Archive Bundle Exporter,Không nhập,,"Chỉ đăng ký thử nghiệm, không có hành vi chạy theo mô tả cũ.",NOT_RUN
+71,Monthly Moment Archive Bundle Exporter,Mở rộng lần này,Locket Monthly Media ZIP,"Chọn tháng và thư mục trên máy, xem số tệp khớp rồi tạo ZIP. Không đọc cơ sở dữ liệu hay yêu cầu bản lưu từ tài khoản.",NOT_RUN
 72,Motion Photo Live-Video Extractor,Mở rộng lần này,Locket Gallery Photo Studio,Tách clip gốc từ JPEG hay HEIC hoặc AVIF đúng cấu trúc và lưu cục bộ.,NOT_RUN
 73,Native UI Polish & Upload Size HUD,Không nhập,,Chưa xác minh vị trí lấy byte cuối trước khi gửi.,NOT_RUN
 74,No-Crop Gallery Blur Fit & Polaroid Frame,Mở rộng lần này,Locket Gallery Photo Studio,"Nền mờ, nền đen và khung ảnh in vuông không cắt.",NOT_RUN

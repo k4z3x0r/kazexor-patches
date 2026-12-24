@@ -8,6 +8,8 @@ The [restoration record](../engineering/2026-12-23-restored-catalog.md) covers 1
 
 The [Locket port record](../engineering/locket-688-legacy-ports.md) documents the legacy film-strip concept and cross-share request. KazeXor added bounded local photo composition and a read-only handoff of a user-saved JPEG through the Android share sheet. The port uses the existing Studio and keeps the project's [Locket upstream attribution](LOCKET_PROVENANCE.md).
 
+Legacy monthly ZIP export was reimplemented using user-selected Android folders. The port adds month matching, count preview and bounded output. The original fixed-folder writer is recorded in the [port record](../engineering/locket-688-legacy-ports.md).
+
 ## Zalo source and modification notes
 
 | File | Upstream contribution | Changes in KazeXor |
