@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T16:51:47",
-  "description": "## [1.163.0-dev.59](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.58...v1.163.0-dev.59) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **zalo:** preview full OLED theme on 261202903 ([d7d7204](https://github.com/k4z3x0r/kazexor-patches/commit/d7d7204a011ee2486460b9b2d11dec217ba3dae6))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.59/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.59/patches-1.163.0-dev.59.mpp",
+  "created_at": "2026-12-24T17:03:00",
+  "description": "## [1.163.0-dev.60](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.59...v1.163.0-dev.60) (2026-12-24)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.60/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.60/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.60/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.60/patches-1.163.0-dev.60.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.59"
+  "version": "1.163.0-dev.60"
 }
