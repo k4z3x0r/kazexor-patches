@@ -51,5 +51,6 @@ val accessibleShareActionsPatch = patch(
     category("03 · Studios & Productivity")
     execute {
         document("res/layout/share_view.xml").use { xml -> labelShareActions(xml.documentElement) }
+        registerApplied(PatchId.ACCESSIBLE_SHARE_ACTIONS)
     }
 }

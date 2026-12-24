@@ -51,5 +51,6 @@ val readableChatResumePatch = patch(
         document("res/layout/chat_btn_jump_where_left.xml").use { document ->
             makeChatResumeButtonReadable(document.documentElement)
         }
+        registerApplied(PatchId.READABLE_CHAT_RESUME_BUTTON)
     }
 }

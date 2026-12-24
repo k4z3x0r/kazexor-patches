@@ -144,5 +144,7 @@ val quietReactionPickerPatch = patch(
         val match = ReactionTipsFingerprint.matchAll(1..1).single()
         val body = checkNotNull(match.method.implementation)
         if (keepFavoritesHint == true) suppressChooseTip(body) else suppressReactionTips(body)
+        registerApplied(PatchId.QUIET_REACTION_PICKER, mapOf("keepFavoritesHint" to (keepFavoritesHint == true)))
+        registerTouched(PatchId.QUIET_REACTION_PICKER, match.method)
     }
 }

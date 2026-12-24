@@ -100,5 +100,7 @@ val readablePhotoSelectionCountPatch = patch(
             invoke-static/range {p0 .. p1}, $PHOTO_REVIEW->attach(Ljava/lang/Object;Landroid/view/View;)V
         """.trimIndent())
         document("res/layout/media_picker_view.xml").use { xml -> scalePhotoSelectionCount(xml.documentElement) }
+        registerApplied(PatchId.READABLE_PHOTO_SELECTION_COUNT)
+        registerTouched(PatchId.READABLE_PHOTO_SELECTION_COUNT, bind)
     }
 }

@@ -171,5 +171,7 @@ val compactBirthdayCardsPatch = patch(
     execute {
         val match = BirthdayArtFingerprint.matchAll(1..1).single()
         installCompactBirthdayCards(checkNotNull(match.method.implementation))
+        registerApplied(PatchId.COMPACT_CLOSE_FRIEND_BIRTHDAY_CARDS)
+        registerTouched(PatchId.COMPACT_CLOSE_FRIEND_BIRTHDAY_CARDS, match.method)
     }
 }

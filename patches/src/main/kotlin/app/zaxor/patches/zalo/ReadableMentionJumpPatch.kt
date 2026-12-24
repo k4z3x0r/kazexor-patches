@@ -43,5 +43,6 @@ val readableMentionJumpPatch = patch(
                 scaleMentionJumpButtons(up.documentElement, down.documentElement)
             }
         }
+        registerApplied(PatchId.READABLE_MENTION_JUMP_BUTTONS)
     }
 }

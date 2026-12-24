@@ -327,7 +327,13 @@ public enum Patch {
     CALL_AUTOMATION("call-automation", "call.ZaloCallAutomation"),
     VOICE_NOTE_DSP("voice-note-dsp", "voice.ZaloVoiceDspStudio"),
     MEDIA_AUTO_PURGE("media-auto-purge", "media.ZaloMediaAutoPurge"),
-    HIDDEN_CHAT_SHIELD("hidden-chat-shield", "passcode.ZaloHiddenChatShield");
+    HIDDEN_CHAT_SHIELD("hidden-chat-shield", "passcode.ZaloHiddenChatShield"),
+    ACCESSIBLE_SHARE_ACTIONS("accessible-share-actions"),
+    COMPACT_CLOSE_FRIEND_BIRTHDAY_CARDS("compact-close-friend-birthday-cards"),
+    QUIET_REACTION_PICKER("quiet-reaction-picker"),
+    READABLE_CHAT_RESUME_BUTTON("readable-chat-resume-button"),
+    READABLE_MENTION_JUMP_BUTTONS("readable-mention-jump-buttons"),
+    READABLE_PHOTO_SELECTION_COUNT("readable-photo-selection-count", "media.SelectedPhotoReview");
 
     static final String EXTENSION_PACKAGE = "app.zaxor.extension.zalo.";
 
