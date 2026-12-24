@@ -1,7 +1,7 @@
 ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý do,Xác minh máy
 1,"120Hz Refresh Lock, Start Tab & Mute Haptics",Giữ phần hiện có,Locket Refresh Rate and Keep Awake,"Tần số quét và cờ rung, chưa tùy chỉnh tab đầu.",NOT_RUN
 2,24/7 Camera Overlays & Endless Caption Studio,Giữ phần hiện có,Locket Caption Templates / Locket Music Captions,Mẫu chú thích và nhạc trong phạm vi hiện có.,NOT_RUN
-3,35mm Half-Frame Diptych & 4-Shot Photobooth,Mở rộng lần này,Locket Two-Photo Collage,Ghép đôi và lưới bốn ảnh từ trình chọn. Không chụp liên tiếp.,NOT_RUN
+3,35mm Half-Frame Diptych & 4-Shot Photobooth,Mở rộng lần này,Locket Two-Photo Collage / Locket Film Strip Poster,"Thêm dải phim từ 2 đến 4 ảnh chọn trên máy. Công cụ ghép 2/4 ảnh đã có. Chưa có chụp liên tiếp bằng camera.",NOT_RUN
 4,"3D QR Friend Code, Groups Chat & @Handles",Không nhập,,Chưa xác minh đường QR và nhóm của host.,NOT_RUN
 5,9:16 Story Card & Aesthetic Text Status Studio,Mở rộng lần này,Locket Gallery Photo Studio,"Thẻ ảnh nền mờ và thẻ chữ 9:16 tạo độc lập.",NOT_RUN
 6,AMOLED Night Dimmer for Home Widgets,Mở rộng lần này,Locket Widget Image Styling,Giảm sáng ảnh trong lần cập nhật widget kế tiếp từ 22 giờ tới 7 giờ theo giờ máy.,NOT_RUN
@@ -76,7 +76,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 75,On This Day Offline Memory Deck,Mở rộng lần này,Locket Gallery Photo Studio,Tìm ảnh đúng ngày từ các năm trước trong thư mục chọn rồi mở bản sao cục bộ.,NOT_RUN
 76,One-Handed Reachability Shutter Shift,Không nhập,,Chưa xác định tọa độ nút chụp thực tế.,NOT_RUN
 77,One-Tap Close-Friend Send Circles,Không nhập,,Chưa thể xác minh danh sách người nhận an toàn.,NOT_RUN
-78,One-Tap Social Story Cross-Share,Không nhập,,"Chỉ đăng ký thử nghiệm, không có hành vi chạy theo mô tả cũ.",NOT_RUN
+78,One-Tap Social Story Cross-Share,Mở rộng lần này,Locket Studio Share Sheet,"Lưu bản sao JPEG của ảnh đã sửa rồi mở bảng chia sẻ Android. Chưa có gửi tự động hoặc chia sẻ trực tiếp vào Story.",NOT_RUN
 79,"Optical 0.5x Fisheye, Bokeh & Auto-HDR FX",Mở rộng lần này,Locket Film Tones,Mô phỏng mắt cá và mờ nền từ ảnh cục bộ. Chưa có quang học 0.5x hay HDR cảm biến.,NOT_RUN
 80,Optical Lens Vignette & Soft Edge Glow,Mở rộng lần này,Locket Film Tones,Tối viền và sáng viền theo bán kính.,NOT_RUN
 81,Per-Friend Custom Widget Border Palette,Không nhập,,Chưa xác minh liên kết ID widget và người dùng.,NOT_RUN

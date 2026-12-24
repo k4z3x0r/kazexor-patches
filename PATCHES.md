@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.40** (`dev`) · **215 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.40** (`dev`) · **217 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -82,6 +82,7 @@
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
 | **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
+| **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
@@ -113,6 +114,7 @@
 | **Locket Shorter Shutter Delay** | Skip the optional wait before capture. Focus can be less stable. |
 | **Locket Silent Video Copy** | Save an MP4 copy of a selected video without its audio track. |
 | **Locket Stealth Moment &amp; Chat Ghost** | Suppresses moment view and typing beacons and supports private Only-Me journal posting. |
+| **Locket Studio Share Sheet** | Save a JPEG copy and open the Android share sheet. |
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |

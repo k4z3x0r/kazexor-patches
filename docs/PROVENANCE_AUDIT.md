@@ -4,6 +4,10 @@ The [registry](provenance-registry.json) records the current catalog, implementa
 
 The [restoration record](../engineering/2026-12-23-restored-catalog.md) covers 197 listings across four apps. See the [current registry](provenance-registry.json) for source and permission details. The decision ledger and device results below describe the earlier review only.
 
+## Locket legacy Studio features
+
+The [Locket port record](../engineering/locket-688-legacy-ports.md) documents the legacy film-strip concept and cross-share request. KazeXor added bounded local photo composition and a read-only handoff of a user-saved JPEG through the Android share sheet. The port uses the existing Studio and keeps the project's [Locket upstream attribution](LOCKET_PROVENANCE.md).
+
 ## Zalo source and modification notes
 
 | File | Upstream contribution | Changes in KazeXor |

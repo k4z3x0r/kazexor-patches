@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
-        expected = {'com.locket.Locket': 49, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 51, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 79, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
@@ -113,7 +113,8 @@ class CatalogTests(unittest.TestCase):
         capcut = {("com.lemon.lvoverseas", name) for name in
                   ("CapCut Creator Accessibility", "CapCut Isolated Workspace")}
         locket_additions = set()
-        for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops"):
+        for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
+                     "locket-film-strip-poster", "locket-studio-share-sheet"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))

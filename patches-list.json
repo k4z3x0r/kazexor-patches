@@ -3433,6 +3433,40 @@
       "options": []
     },
     {
+      "name": "Locket Film Strip Poster",
+      "description": "Arrange 2 to 4 selected photos in a vertical film strip.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Film Tones",
       "description": "Apply warm film or monochrome tones to a photo copy.",
       "default": true,
@@ -4457,6 +4491,40 @@
       "description": "Suppresses moment view and typing beacons and supports private Only-Me journal posting.",
       "default": true,
       "category": "05 · Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Studio Share Sheet",
+      "description": "Save a JPEG copy and open the Android share sheet.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
