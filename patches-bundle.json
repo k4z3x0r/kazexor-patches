@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T19:44:21",
-  "description": "## [1.163.0-dev.70](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.69...v1.163.0-dev.70) (2026-12-24)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.70/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.70/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.70/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.70/patches-1.163.0-dev.70.mpp",
+  "created_at": "2026-12-24T20:09:44",
+  "description": "## [1.163.0-dev.71](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.70...v1.163.0-dev.71) (2026-12-24)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.71/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.71/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.71/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.163.0-dev.71/patches-1.163.0-dev.71.mpp",
   "signature_download_url": "",
-  "version": "1.163.0-dev.70"
+  "version": "1.163.0-dev.71"
 }
