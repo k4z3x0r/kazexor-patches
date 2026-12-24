@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 53 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 54 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -82,12 +82,13 @@ internal object LocketFeatureId {
     const val RECALL_VAULT = "lk_kx_recall_vault"
     const val CATCHUP_REWIND = "lk_kx_catchup_rewind"
 
-    // 05 · Privacy & Security (8)
+    // 05 · Privacy & Security (9)
     const val TELEMETRY_SHIELD = "lk_kx_telemetry_shield"
     const val TLS_INTEGRITY = "lk_kx_tls_integrity"
     const val GHOST_MODE = "lk_kx_ghost_mode"
     const val APP_LOCK = "lk_kx_app_lock"
     const val RECENTS_PUSH = "lk_kx_recents_push"
+    const val CONTACT_MASK = "lk_kx_contact_mask"
     const val EXIF_SCRUBBER = "lk_kx_exif_scrubber"
     const val FRIEND_DND = "lk_kx_friend_dnd"
 

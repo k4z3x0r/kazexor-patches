@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 53 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 54 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -396,6 +396,15 @@ public enum LocketPatchFeature {
             "Riêng tư màn hình và thông báo",
             "Restrict screenshots and mark public notifications as private.",
             "Hạn chế chụp màn hình và chuyển thông báo công khai sang riêng tư.",
+            false
+    ),
+    CONTACT_MASK(
+            "lk_kx_contact_mask",
+            Section.PRIVACY_SECURITY,
+            "Profile Contact Mask",
+            "Che liên hệ trên hồ sơ",
+            "Hide phone and email on the profile screen.",
+            "Che số điện thoại và email trên màn hình hồ sơ.",
             false
     ),
     EXIF_SCRUBBER(

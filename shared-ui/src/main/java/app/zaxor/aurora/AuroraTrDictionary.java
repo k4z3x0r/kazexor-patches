@@ -28,6 +28,8 @@ public final class AuroraTrDictionary {
         m.put("Cycle through available zoom ratios when tapping the zoom button.",
                 "Yakınlaştırma düğmesine dokunarak kullanılabilir oranlar arasında geçiş yapın.");
         m.put("Zoom to", "Şu orana yakınlaştır");
+        m.put("Profile Contact Mask", "Profil iletişim bilgilerini gizleme");
+        m.put("Hide phone and email on the profile screen.", "Profil ekranında telefon ve e-posta adresini gizleyin.");
         m.put("Monthly Media ZIP", "Aylık medya ZIP arşivi");
         m.put("Archive local photos and videos by month.", "Cihazdaki fotoğraf ve videoları aya göre arşivleyin.");
         m.put("Film Strip Poster", "Film şeridi posteri");

@@ -489,7 +489,7 @@ public class LocketWindowPreferencesTest {
             count++;
             LocketSettings.setEnabled(f, true);
         }
-        assertEquals(46, count);
+        assertEquals(47, count);
         java.lang.reflect.Field cache = LocketSettings.class.getDeclaredField("MEM_BOOLS");
         cache.setAccessible(true);
         for (boolean enabled : new boolean[]{true, false}) {

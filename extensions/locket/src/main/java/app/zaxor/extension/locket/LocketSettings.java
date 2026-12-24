@@ -137,6 +137,7 @@ public final class LocketSettings {
             case TIMESTAMPS_COPY:
             case TELEMETRY_SHIELD:
             case APP_LOCK:
+            case CONTACT_MASK:
             case RECENTS_PUSH:
             case EXIF_SCRUBBER:
             case FRIEND_DND:
