@@ -180,7 +180,29 @@ def patch_row(record, description, decision, historical_finding, implementation_
     )
 
 
-def file_row(record, vi):
+def file_evidence_note(path, revision, evidence, vi):
+    labels = {
+        "matching-lines": ("Có đoạn trùng đã ghim dòng", "Pinned matching lines"),
+        "candidate-files": ("Có tệp ứng viên, chưa xác nhận đoạn dùng lại", "Candidate files, reused span unresolved"),
+        "repository-credit": ("Chưa ghép được tệp upstream tại các mốc đã xét", "Upstream file unresolved at the reviewed revisions"),
+        "local-file-unavailable": ("Tệp KazeXor không có ở mốc đối chiếu", "KazeXor file unavailable at the comparison baseline"),
+    }
+    notes = [labels[evidence["status"]][not vi]]
+    for source in evidence["sources"]:
+        upstream = source["url"]
+        if "normalizedLineCount" in source:
+            start, end = source["localStart"], source["localEnd"]
+            local_url = f"https://github.com/k4z3x0r/kazexor-patches/blob/{revision}/{quote(path, safe='/')}#L{start}-L{end}"
+            upstream += f"#L{source['upstreamStart']}-L{source['upstreamEnd']}"
+            label = ("Trùng khác tên tệp · " if vi else "Different filenames · ") if source["basis"] == "different-filename" else ""
+            notes.append(f"{label}[KazeXor {start}–{end}]({local_url}) ↔ {source_link(upstream)}")
+        else:
+            label = ("Tệp đã ghi trong hồ sơ", "Recorded file") if source["basis"] == "recorded-path" else ("Ứng viên cùng tên", "Same-name candidate")
+            notes.append(f"{label[not vi]} · {source_link(upstream)}")
+    return "<br>".join(notes)
+
+
+def file_row(record, revision, evidence, vi):
     path = record["path"]
     repos = record["upstreamRepos"]
     sources = [source_link(url, repository_only=True) for url in repos]
@@ -196,7 +218,7 @@ def file_row(record, vi):
     if not note:
         note = "Hồ sơ ghi nguồn ở cấp tệp." if vi else "The registry credits the source at file level."
     local_file = file_link(path, path) if (ROOT / path).is_file() else f"`{path}`"
-    return local_file, "<br>".join(sources), record["license"], note
+    return local_file, "<br>".join(sources), record["license"], note, file_evidence_note(path, revision, evidence, vi)
 
 
 def research_rows(apps, decisions, registry, vi):
@@ -224,7 +246,7 @@ def research_rows(apps, decisions, registry, vi):
         yield app_names[key[0]], key[1], "<br>".join(findings), contribution, evidence
 
 
-def render_language(registry, catalog, decisions, historical_findings, implementation_notes, comparisons, vi):
+def render_language(registry, catalog, decisions, historical_findings, implementation_notes, comparisons, file_revision, file_evidence, vi):
     heading = "Tiếng Việt" if vi else "English"
     lines = [f"## {heading}", ""]
     if vi:
@@ -260,13 +282,20 @@ def render_language(registry, catalog, decisions, historical_findings, implement
     app_links = [f"[{app['appName']}](#{app['slug']})" for app in apps]
     lines.extend([" · ".join([*app_links, f"[{research_nav}](#own-research)"]), ""])
     files = registry["upstreamDerivedFiles"]
+    counts = Counter(row["status"] for row in file_evidence.values())
+    lines.extend([
+        f"**{len(files)} tệp ghi công** · {counts['matching-lines']} tệp có đoạn trùng đã ghim dòng · {counts['candidate-files']} tệp có ứng viên chưa xác nhận đoạn dùng lại · {counts['repository-credit'] + counts['local-file-unavailable']} tệp còn thiếu đối chiếu ở cấp tệp."
+        if vi else
+        f"**{len(files)} credited files** · {counts['matching-lines']} with pinned matching lines · {counts['candidate-files']} with candidates and unresolved spans · {counts['repository-credit'] + counts['local-file-unavailable']} without a file-level comparison.",
+        "",
+    ])
     mapped_files = set()
     patch_headers = (
         ["Bản vá", "Phần triển khai", "Bằng chứng", "Nguồn và phụ thuộc", "KazeXor làm gì / hồ sơ", "Mã trong dự án"]
         if vi else
         ["Patch", "Implementation", "Evidence", "Sources and dependencies", "KazeXor work / evidence", "Project source"]
     )
-    file_headers = ["Tệp", "Nguồn ghi công", "Giấy phép", "Phạm vi ghi nhận"] if vi else ["File", "Credited sources", "License", "Recorded scope"]
+    file_headers = ["Tệp", "Nguồn ghi công", "Giấy phép", "Phạm vi ghi nhận", "Đối chiếu mã"] if vi else ["File", "Credited sources", "License", "Recorded scope", "Code comparison"]
     for app in apps:
         package = app["packageName"]
         patches = [p for p in registry["patches"] if p["packageName"] == package]
@@ -297,7 +326,7 @@ def render_language(registry, catalog, decisions, historical_findings, implement
         if files_for_app:
             title = "Nguồn ghi theo tệp" if vi else "File-level source credits"
             lines.extend(["<details>", f"<summary>{title} ({len(files_for_app)})</summary>", ""])
-            lines.extend(table(file_headers, (file_row(f, vi) for f in sorted(files_for_app, key=lambda f: f["path"]))))
+            lines.extend(table(file_headers, (file_row(f, file_revision, file_evidence[f["path"]], vi) for f in sorted(files_for_app, key=lambda f: f["path"]))))
             lines.extend(["</details>", ""])
             mapped_files.update(f["path"] for f in files_for_app)
         historical = app.get("historicalAttribution")
@@ -317,7 +346,7 @@ def render_language(registry, catalog, decisions, historical_findings, implement
     if other_files:
         title = "Tệp dùng chung và tệp ngoài danh mục" if vi else "Shared files and files outside the catalog"
         lines.extend([f"### {title}", ""])
-        lines.extend(table(file_headers, (file_row(f, vi) for f in sorted(other_files, key=lambda f: f["path"]))))
+        lines.extend(table(file_headers, (file_row(f, file_revision, file_evidence[f["path"]], vi) for f in sorted(other_files, key=lambda f: f["path"]))))
     lines.extend(['<a id="own-research"></a>', "", f"### {research_nav}", ""])
     lines.extend([
         "Bảng này ghi các bản vá có hồ sơ nghiên cứu riêng. Hồ sơ ghi rõ đầu vào là APK gốc, phiên bản dự án trước đó hoặc yêu cầu cũ, và phần mã KazeXor triển khai từ kết quả đối chiếu. Các bản vá tự triển khai khác có liên kết mã ở từng mục ứng dụng. Tên và trích yếu kỹ thuật giữ theo hồ sơ quyết định."
@@ -358,6 +387,15 @@ def render():
         (row["packageName"], row["name"]): (comparison_data["baseline"], row["comparedPairs"], row["matches"])
         for row in comparison_data["rows"]
     }
+    file_data = read(ROOT / "engineering/patch-credit-file-evidence.json")
+    file_evidence = {row["path"]: row for row in file_data["rows"]}
+    credited = {row["path"]: row for row in registry["upstreamDerivedFiles"]}
+    if Counter(row["path"] for row in file_data["rows"]) != Counter(credited.keys()):
+        raise SystemExit("File comparison and credited-file registry paths differ.")
+    for path, row in file_evidence.items():
+        repos = credited[path]["upstreamRepos"]
+        if any(not any(source["url"].startswith(f"{repo}/blob/") for repo in repos) for source in row["sources"]):
+            raise SystemExit(f"Unexpected comparison repository for {path}.")
     return {
         output: "\n".join([
             "# Nguồn mã theo từng bản vá" if vi else "# Patch-by-patch credits",
@@ -367,7 +405,8 @@ def render():
             "[Tiếng Việt](PATCH_CREDITS.md) · [English](PATCH_CREDITS.en.md) · [README](../README.md) · [NOTICE](../NOTICE) · [Registry](provenance-registry.json)",
             "",
             *render_language(
-                registry, catalog, decisions, historical_findings, implementation_notes, comparisons, vi,
+                registry, catalog, decisions, historical_findings, implementation_notes, comparisons,
+                file_data["baseline"], file_evidence, vi,
             ),
         ])
         for vi, output in OUTPUTS.items()

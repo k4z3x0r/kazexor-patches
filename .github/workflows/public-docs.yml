@@ -9,6 +9,7 @@ on:
       - 'THIRD_PARTY_NOTICES.md'
       - 'docs/UPSTREAM.md'
       - 'docs/PROVENANCE*.md'
+      - 'docs/MORPHE_NOTICES.md'
       - 'scripts/check_locket_credits.py'
       - 'patches-list.json'
       - 'docs/PATCH_CREDITS*.md'
