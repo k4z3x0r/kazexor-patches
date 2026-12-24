@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 52 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 53 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -260,7 +260,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 04 · Feed, Captions & Gold Suite (9)
+    // 04 · Feed, Captions & Gold Suite (10)
     GOLD_SUITE(
             "lk_kx_gold_suite",
             Section.FEED_GOLD,
@@ -322,6 +322,15 @@ public enum LocketPatchFeature {
             "Yêu cầu bản lưu tài khoản",
             "Show the export option in Locket settings. Locket controls delivery and contents.",
             "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
+            false
+    ),
+    MONTHLY_ZIP(
+            "lk_kx_monthly_zip",
+            Section.FEED_GOLD,
+            "Monthly Media ZIP",
+            "ZIP ảnh và video theo tháng",
+            "Archive local photos and videos by month.",
+            "Lưu ảnh và video trên máy vào ZIP theo tháng.",
             false
     ),
     RECALL_VAULT(

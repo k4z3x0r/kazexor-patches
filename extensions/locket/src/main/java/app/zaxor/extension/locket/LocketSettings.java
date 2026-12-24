@@ -105,6 +105,7 @@ public final class LocketSettings {
             case WIDGET_BATTERY:
             case WIDGET_IMAGE_STYLE:
             case WIDGET_PRIVACY:
+            case MONTHLY_ZIP:
             case GALLERY_IMPORT:
             case REAR_UNMIRROR:
             case EXPOSURE_FOCUS:

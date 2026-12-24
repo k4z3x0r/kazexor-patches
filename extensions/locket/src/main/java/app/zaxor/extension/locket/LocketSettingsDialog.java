@@ -471,6 +471,14 @@ public final class LocketSettingsDialog {
                     vi ? "Ảnh và video từ ZIP" : "Photos and videos from ZIP", vi ? "Lưu hàng loạt" : "Bulk save",
                     "›", v -> activity.startActivity(new android.content.Intent(activity, LocketArchiveActivity.class))));
         }
+        if (LocketSettings.isActive(LocketPatchFeature.MONTHLY_ZIP)) {
+            LocketPatchFeature archive = LocketPatchFeature.MONTHLY_ZIP;
+            bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.RESET, p.accent,
+                    archive.getTitle(), archive.getDescription(), "›", v -> {
+                        if (LocketSettings.isActive(archive)) activity.startActivity(
+                                new android.content.Intent(activity, LocketMonthlyZipActivity.class));
+                    }));
+        }
         if (LocketStudioActivity.available()) {
             bentoTiles.add(AuroraComponents.makeBentoTile(activity, p, AuroraGraphics.Icon.SLIDERS, p.accent,
                     vi ? "Chỉnh bản sao" : "Edit a copy", vi ? "Phòng ảnh" : "Photo studio",

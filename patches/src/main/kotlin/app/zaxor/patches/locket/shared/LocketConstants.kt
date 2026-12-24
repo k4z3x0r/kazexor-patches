@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 52 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 53 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -78,6 +78,7 @@ internal object LocketFeatureId {
     const val TIMESTAMPS_COPY = "lk_kx_timestamps_copy"
     const val QUICK_REACTIONS = "lk_kx_quick_reactions"
     const val CLEAN_SAVE = "lk_kx_clean_save"
+    const val MONTHLY_ZIP = "lk_kx_monthly_zip"
     const val RECALL_VAULT = "lk_kx_recall_vault"
     const val CATCHUP_REWIND = "lk_kx_catchup_rewind"
 

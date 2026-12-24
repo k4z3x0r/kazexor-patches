@@ -96,7 +96,7 @@ final class LocketPhotoAnniversary {
         return new Results(matches, limited);
     }
 
-    private static LocalDate localDate(String name, long modified, ZoneId zone) {
+    static LocalDate localDate(String name, long modified, ZoneId zone) {
         Matcher match = DATE_IN_NAME.matcher(name);
         if (match.find()) {
             try {
