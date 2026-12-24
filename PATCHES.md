@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.45** (`dev`) · **221 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.45** (`dev`) · **222 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -108,6 +108,7 @@
 | **Locket Photo Brightness** | Lighten or darken a copy of a photo in the studio. |
 | **Locket Photo Drawing** | Draw with your finger on a photo copy in the studio. |
 | **Locket Play Store Update Shield** | Raises the APK version code to discourage automatic replacement by the Play Store. |
+| **Locket Pocket Shutter Protection** | Block camera taps when the proximity sensor detects a cover. |
 | **Locket Private Photo Draft** | Save one photo draft on this device. Saving again replaces it. |
 | **Locket Private Widget Placeholder** | Replace the next widget update with a private placeholder until disabled and refreshed. |
 | **Locket Profile Contact Mask** | Hide phone and email on the profile screen. |

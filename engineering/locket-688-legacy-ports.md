@@ -28,3 +28,11 @@ Legacy #99 is covered in part by the new Camera JPEG Size Limit. Both successful
 ## Offline caption phrases
 
 Legacy #16 registered an experimental patch. Its engine used a 12-entry phrase table and substring matching, returning the original text with a decoration when no entry matched. Locket Offline Caption Phrases restores the supported phrase behavior with 24 bidirectional pairs. It normalizes Unicode and whitespace, requires complete matches, preserves terminal punctuation and offers an explicit preview and copy or apply action. The published description is limited to common English and Vietnamese captions. It does not translate arbitrary sentences. Tests cover both directions, decomposed Vietnamese and unmatched sentences. The candidate catalog has 55 selections and 53 Recommended. No APK or device results at source preparation.
+
+## Published caption phrases
+
+`v1.163.0-dev.45` contains 55 Locket patches, 53 Recommended. CI `51508793529` and Release `51508793379` succeeded. Its MPP contains the compiled phrase patch and matches SHA-256 `0d264e749ddf0163b9e34f0f8fef9bad5455ba5dbcfbf0c82f61c8fefcc169cd`. The development bundle manifest links to this asset. Morphe application and device checks remain NOT_RUN.
+
+## Pocket shutter protection
+
+Legacy #7 drew a badge. The replacement uses the proximity sensor while Locket is in the foreground and the applied control is on. The sensor resets when its listener is detached. Unknown, absent and invalid readings permit capture. The Morphe resolver reuses our photo countdown analysis to find the still-photo callback, where the stock event source is already cast and the pending-capture guard has passed. Only `SOFTWARE_TAP` can take the stock no-capture exit. Hardware shutter, long press, video, and the stock retake callback are unchanged. The hook does not keep a sensor history or use orientation. The live switch defaults off and is hidden when the patch is unselected. This candidate contains 56 Locket selections and 54 Recommended. Kotlin, JVM, Morphe application and physical device validation are tracked separately.

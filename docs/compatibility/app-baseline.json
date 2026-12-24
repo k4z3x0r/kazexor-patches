@@ -5,7 +5,7 @@
   "catalogVersion": "1.161.0",
   "summary": {
     "totalApps": 5,
-    "totalPatches": 221,
+    "totalPatches": 222,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 5,
     "deviceVerifiedApps": 0,
@@ -65,7 +65,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 55,
+        "patchCount": 56,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"

@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 221,
+    "totalPatches": 222,
     "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 55,
+      "patchCount": 56,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -4093,7 +4093,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 268,
+          "line": 274,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CLEAN_SAVE)) return \"true\";",
           "originalLine": 143
@@ -4123,7 +4123,7 @@
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java",
-          "line": 298,
+          "line": 302,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isApplied(LocketPatchFeature.AURORA_HUB)) {",
           "originalLine": 245
@@ -4151,7 +4151,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java",
-          "line": 182,
+          "line": 186,
           "commit": "dbc59be0db862e19f628227007ca37a0e58a9ffa",
           "anchor": "Integer color = LocketSettings.isActive(LocketPatchFeature.AMOLED_THEME) ? Color.BLACK : null;",
           "originalLine": 173
@@ -4205,7 +4205,7 @@
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 366,
+          "line": 372,
           "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
           "anchor": "public static boolean compressCameraJpegWithLimit(Bitmap bitmap, Bitmap.CompressFormat format,",
           "originalLine": 366
@@ -4326,7 +4326,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 271,
+          "line": 277,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) return reactionConfig(stockValue);",
           "originalLine": 146
@@ -4349,7 +4349,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 326,
+          "line": 332,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.EMAIL_LOGIN)",
           "originalLine": 139
@@ -4417,7 +4417,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 322,
+          "line": 328,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.UPDATE_BYPASS)",
           "originalLine": 135
@@ -4469,7 +4469,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 338,
+          "line": 344,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CATCHUP_REWIND)",
           "originalLine": 151
@@ -4516,7 +4516,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 397,
+          "line": 403,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "boolean clean = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);",
           "originalLine": 188
@@ -4540,7 +4540,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 184,
+          "line": 190,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA)) {",
           "originalLine": 107
@@ -4564,7 +4564,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 53,
+          "line": 59,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "boolean active = LocketSettings.isActive(LocketPatchFeature.TELEMETRY_SHIELD);",
           "originalLine": 54
@@ -4587,7 +4587,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 312,
+          "line": 318,
           "commit": "c522ac225ef56808dda82cbb0f9bdb5262dc2cfc",
           "anchor": "if (LocketSettings.supportsUiFlag(key) && LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {",
           "originalLine": 169
@@ -4632,7 +4632,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 330,
+          "line": 336,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)",
           "originalLine": 143
@@ -4711,7 +4711,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 357,
+          "line": 363,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "return LocketSettings.isActive(LocketPatchFeature.RECALL_VAULT);",
           "originalLine": 170
@@ -4788,7 +4788,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 334,
+          "line": 340,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CAPTIONS_OVERLAYS)",
           "originalLine": 147
@@ -4812,7 +4812,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 176,
+          "line": 182,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.SILENT_SHUTTER)) {",
           "originalLine": 99
@@ -4836,7 +4836,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 318,
+          "line": 324,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.AD_SHIELD)",
           "originalLine": 131
@@ -4860,7 +4860,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 448,
+          "line": 454,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.FRIEND_DND)) return false;",
           "originalLine": 235
@@ -5004,7 +5004,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 125,
+          "line": 131,
           "commit": "104949d1522d9be5172cbd63335a8ae0bee07ae9",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY)) {",
           "originalLine": 94
@@ -5012,6 +5012,35 @@
       ],
       "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java",
       "comparisonOnly": "https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/widget/LocketCustomWidgetPatch.kt"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Pocket Shutter Protection",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
+        "line": 231,
+        "commit": "f676f79eb63fd81b063672db6a82ae1702ec7e2b",
+        "anchor": "name = \"Locket Pocket Shutter Protection\",",
+        "originalLine": 231
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketPocketShutter.kt",
+          "line": 131,
+          "commit": "f676f79eb63fd81b063672db6a82ae1702ec7e2b",
+          "anchor": "internal fun BytecodePatchContext.installLocketPocketShutter() {",
+          "originalLine": 131
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPocketShutter.java",
+          "line": 31,
+          "commit": "f676f79eb63fd81b063672db6a82ae1702ec7e2b",
+          "anchor": "static void syncForeground() {",
+          "originalLine": 31
+        }
+      ],
+      "scope": "Restores the legacy pocket shutter requirement with a foreground proximity sensor and a guard isolated to the still-photo touch route of build 688. Reuses our own unpublished countdown resolver for the stock callback."
     },
     {
       "packageName": "com.locket.Locket",
@@ -5081,7 +5110,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 417,
+          "line": 423,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.muteTouchFeedback()) {",
           "originalLine": 215
@@ -5129,7 +5158,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java",
-          "line": 156,
+          "line": 160,
           "commit": "dbc59be0db862e19f628227007ca37a0e58a9ffa",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.RECENTS_PUSH)) {",
           "originalLine": 151
@@ -5152,7 +5181,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 253,
+          "line": 259,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.FAST_SHUTTER)) return \"false\";",
           "originalLine": 128
@@ -5197,7 +5226,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 361,
+          "line": 367,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);",
           "originalLine": 174
@@ -5243,7 +5272,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketRuntime.java",
-          "line": 216,
+          "line": 220,
           "commit": "dbc59be0db862e19f628227007ca37a0e58a9ffa",
           "anchor": "Float scale = LocketSettings.isActive(LocketPatchFeature.CUSTOM_FONT)",
           "originalLine": 207
@@ -5295,7 +5324,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 265,
+          "line": 271,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.ZOOM_BAR)) return \"true\";",
           "originalLine": 140
@@ -5318,7 +5347,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 479,
+          "line": 485,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.LANDSCAPE_POCKET)",
           "originalLine": 259
@@ -5342,7 +5371,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 465,
+          "line": 471,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return false;",
           "originalLine": 245
@@ -5387,7 +5416,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 161,
+          "line": 167,
           "commit": "104949d1522d9be5172cbd63335a8ae0bee07ae9",
           "anchor": "if (!saving || !LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY)) {",
           "originalLine": 112

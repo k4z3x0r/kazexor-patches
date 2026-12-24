@@ -5,7 +5,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 4,"3D QR Friend Code, Groups Chat & @Handles",Không nhập,,Chưa xác minh đường QR và nhóm của host.,NOT_RUN
 5,9:16 Story Card & Aesthetic Text Status Studio,Mở rộng lần này,Locket Gallery Photo Studio,"Thẻ ảnh nền mờ và thẻ chữ 9:16 tạo độc lập.",NOT_RUN
 6,AMOLED Night Dimmer for Home Widgets,Mở rộng lần này,Locket Widget Image Styling,Giảm sáng ảnh trong lần cập nhật widget kế tiếp từ 22 giờ tới 7 giờ theo giờ máy.,NOT_RUN
-7,Accidental Pocket-Shutter Touch Lock,Không nhập,,Chưa xác định phạm vi nút chụp để tránh khóa nhầm toàn ứng dụng.,NOT_RUN
+7,Accidental Pocket-Shutter Touch Lock,Mở rộng lần này,Locket Pocket Shutter Protection,Chặn chạm chụp ảnh tĩnh khi cảm biến tiệm cận báo bị che. Không dùng hướng máy và không chặn phím hoặc thao tác giữ để quay.,NOT_RUN
 8,Ad-Free History & Zero-Telemetry Blocker,Giữ phần hiện có,Locket JPEG Metadata Cleanup / Locket Limit Analytics / Locket Live Flag Lab / Locket Nimbus Startup Control,"Một số dịch vụ phân tích và quảng cáo History, chưa kiểm toàn bộ.",NOT_RUN
 9,Adaptive Wi-Fi Video Autoplay Control,Không nhập,,Chưa xác định player dành riêng cho History.,NOT_RUN
 10,Ambient Mood Aura Ring Overlays,Mở rộng lần này,Locket Film Tones,"Viền pastel cố định, chưa có bảng chọn màu.",NOT_RUN
