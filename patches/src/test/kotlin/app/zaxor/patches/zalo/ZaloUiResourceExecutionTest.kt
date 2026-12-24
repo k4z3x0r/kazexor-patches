@@ -732,6 +732,55 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackInboxDeclutterHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = zaloInboxBoxesOaDeclutterPatch
+        val readback = patch(name = "Zalo inbox declutter hook readback") {
+            dependsOn(selection)
+            execute {
+                val rows = mutableClassDefBy("Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;")
+                fun references(method: com.android.tools.smali.dexlib2.iface.Method) =
+                    method.implementation!!.instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference?.toString()
+                    }
+                val privacy = "$CLEAN_CHAT_LIST->afterBindNormalRow(Landroid/view/View;Ljava/lang/Object;)V"
+                val density = "$COMPACT_INBOX_LAYOUT->afterBindRow(Landroid/view/View;Ljava/lang/Object;)V"
+                val wrapper = rows.methods.filter { it.implementation != null }.map { references(it) }
+                    .single { privacy in it && density in it }
+                assertEquals(1, wrapper.count { it == privacy })
+                assertEquals(1, wrapper.count { it == density })
+                assertTrue(wrapper.indexOf(privacy) < wrapper.indexOf(density))
+                val producer = ZaloMessagesBoxAnchor.resolveBuilderMethod("Inbox fixture")
+                val boxes = references(producer)
+                for (name in listOf("isMediaBoxHidden", "isBusinessBoxHidden")) {
+                    assertEquals(1, boxes.count { it == "$MESSAGES_TAB->$name(Landroid/content/Context;)Z" })
+                }
+                val refreshOwner = mutableClassDefBy(MESSAGES_TAB).methods.single { it.name == "bakedRefreshOwner" }
+                val bound = refreshOwner.implementation!!.instructions.mapNotNull {
+                    (it as? ReferenceInstruction)?.reference as? StringReference
+                }.single().string
+                assertEquals(producer.definingClass.removePrefix("L").removeSuffix(";").replace('/', '.'), bound)
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-inbox-declutter-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Inbox declutter application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

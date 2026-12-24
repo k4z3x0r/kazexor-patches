@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 23 named selections explicitly declare the experimental
-  ARM64 target; the remaining 62 do not declare it. The `dev.71` catalog
+- Source candidate: 24 named selections explicitly declare the experimental
+  ARM64 target; the remaining 61 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -147,3 +147,26 @@ result to a replacement Activity. These checks detect a changed account
 at guarded points, not an atomic account-switch barrier. No host data or
 lock state was changed. Unit test for null, switched and matching account
 identities added but not run under the source-only constraint.
+
+## Inbox Privacy Declutter & Compact Layout
+
+On the pinned preview DEX, `NormalMsgModuleView` has a single multi-branch
+preview binder (`classes5.dex` `0x7338d0`) and one separate title binder
+(`0x733d84`). The unread binder (`0x734160`) uses one visibility setter;
+normal and common highlight predicates (`0x731d14`, `0x7362d8`) have a
+free local at entry. The compact row constructor (`0x736374`) still uses
+8.5 dp and the same structural field/setter pattern. The long-press
+menu binding was already checked for the ringtone suite.
+
+The Media and Business branches share the 16-register producer in
+`classes.dex` at `0x2cd568`. Their guard sites are separate; the Media
+counter call and Business cached-row lookup use the intact final parameter.
+The runtime refresh previously called legacy names. Now the suite binds
+the `REBUILD_TAB_MSG_ITEM` scheduler (`0x1a58b4`) and public static companion
+forwarder (`0x1a5890`) on the box producer's owner. The old pinned base
+has the corresponding producer/scheduler/forwarder shape as well.
+Removed the signing dependency without changing protections.
+
+Added an unrun fixture for row hook order, both box guards, and the bound
+refresh owner. Device acceptance includes row recycling, restoring each
+toggle, and exercising both boxes independently; it has not run.

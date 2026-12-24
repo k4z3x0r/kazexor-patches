@@ -729,16 +729,16 @@ val zaloInboxBoxesOaDeclutterPatch = patch(
     description = "Adds per-chat inbox privacy declutter, local chat highlight flags, compact inbox row layout, and hides Media & Business boxes.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("05 · Layout & Declutter")
     dependsOn(
-        nativeSignaturePatch,
         cleanChatListPatch,
         compactInboxLayoutPatch,
         hideMediaBoxPatch,
         hideBusinessBoxPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
+    execute { bindInboxRefresh() }
 }
 
 @Suppress("unused")

@@ -27,6 +27,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Notification Burst Cooldown & History Log",
     "Non-Root Fast Push Accelerator & Keep-Alive",
     "Custom & Per-Contact Notification Ringtones",
+    "Inbox Privacy Declutter & Compact Layout",
     "Recents Shield, Message Blur & Lockscreen Redactor",
 }
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
