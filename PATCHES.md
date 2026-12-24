@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.163.0-dev.44** (`dev`) · **220 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.163.0-dev.44** (`dev`) · **221 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -104,6 +104,7 @@
 | **Locket Mute Camera Sounds** | Mute camera sounds played through Android media sound controls. |
 | **Locket Nimbus Startup Control** | Prevent the Nimbus advertising service from starting. |
 | **Locket Notification Quiet Hours** | Suppress notifications during the hours set in advanced settings. |
+| **Locket Offline Caption Phrases** | Translate common captions between English and Vietnamese. |
 | **Locket Photo Brightness** | Lighten or darken a copy of a photo in the studio. |
 | **Locket Photo Drawing** | Draw with your finger on a photo copy in the studio. |
 | **Locket Play Store Update Shield** | Raises the APK version code to discourage automatic replacement by the Play Store. |

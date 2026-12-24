@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 220,
+    "totalPatches": 221,
     "upstreamDerivedSourceFiles": 219,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 54,
+      "patchCount": 55,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -4071,7 +4071,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 484,
+          "line": 491,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (code == LUT && image != null && isActive(LUT_GRADING)) work(LUT_GRADING, () -> grade(uri), AuroraI18n.localize(\"Filter applied\", \"Đã áp dụng bộ lọc\"));",
           "originalLine": 174
@@ -4394,7 +4394,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 297,
+          "line": 304,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (isActive(FILM_FILTERS)) {",
           "originalLine": 114
@@ -4440,7 +4440,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 232,
+          "line": 239,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (photos()) button(vi ? \"Chọn ảnh\" : \"Choose photo\", () -> pick(PICK, \"image/*\"));",
           "originalLine": 80
@@ -4492,7 +4492,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 286,
+          "line": 293,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (isActive(REAR_UNMIRROR)) button(REAR_UNMIRROR.getTitle(), () -> work(() -> {",
           "originalLine": 105
@@ -4610,7 +4610,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 318,
+          "line": 325,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (isActive(DATE_STAMP)) button(DATE_STAMP.getTitle(), () -> {",
           "originalLine": 120
@@ -4871,6 +4871,35 @@
     },
     {
       "packageName": "com.locket.Locket",
+      "name": "Locket Offline Caption Phrases",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
+        "line": 162,
+        "commit": "2a9b6332e08993ed9f674a037fe196cad3bbbe46",
+        "anchor": "name = \"Locket Offline Caption Phrases\",",
+        "originalLine": 162
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketCaptionPhrases.java",
+          "line": 68,
+          "commit": "2a9b6332e08993ed9f674a037fe196cad3bbbe46",
+          "anchor": "static String translate(String input) {",
+          "originalLine": 68
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketCaptionPhrases.java",
+          "line": 79,
+          "commit": "2a9b6332e08993ed9f674a037fe196cad3bbbe46",
+          "anchor": "static void show(Activity activity, String initial, Consumer<String> apply) {",
+          "originalLine": 79
+        }
+      ],
+      "scope": "Reimplements the historical limited offline phrase lookup, adding symmetric pairs, exact matching, reviewed copy and Studio preview use. No old lookup code or external translation service."
+    },
+    {
+      "packageName": "com.locket.Locket",
       "name": "Locket Photo Brightness",
       "classification": "ORIGINAL",
       "declaration": {
@@ -4883,7 +4912,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 291,
+          "line": 298,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (isActive(EXPOSURE_FOCUS)) {",
           "originalLine": 110
@@ -4906,7 +4935,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 345,
+          "line": 352,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (!draw || worker != null || image == null || !isActive(DOODLE_STICKER)) return false;",
           "originalLine": 137
@@ -4952,7 +4981,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 274,
+          "line": 281,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (isActive(DRAFTS_VAULT)) button(vi ? \"Lưu đè bản nháp\" : \"Replace draft\", () -> work(() -> {",
           "originalLine": 93
@@ -5146,7 +5175,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 504,
+          "line": 511,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (code == MUTE && video != null && !video.equals(uri) && isActive(VIDEO_FX)) work(() -> {",
           "originalLine": 183
@@ -5191,7 +5220,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 510,
+          "line": 517,
           "commit": "0dfab82b66265caf1fad0c8845bf3a309d42ef0f",
           "anchor": "static Intent jpegShareIntent(Uri uri) {",
           "originalLine": 510
@@ -5244,7 +5273,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketStudioActivity.java",
-          "line": 477,
+          "line": 484,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (code == SECOND && image != null && isActive(DUAL_PHOTOBOOTH)) work(DUAL_PHOTOBOOTH, () -> join(load(uri)), AuroraI18n.localize(\"Collage ready\", \"Đã ghép ảnh\"));",
           "originalLine": 173

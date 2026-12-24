@@ -14,7 +14,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 13,Auto-Apply Apex Studio FX on Capture,Không nhập,,Chưa xác minh đường ghi ảnh camera trước khi gửi.,NOT_RUN
 14,"Auto-Save Sent, VIP Friends & Batch Exporter",Giữ phần hiện có,Locket Account Export & ZIP Media Saver,"Xuất dữ liệu và ZIP do người dùng chọn, chưa tự lưu theo bạn bè.",NOT_RUN
 15,BeReal-Style Dual-Camera PiP Studio,Mở rộng lần này,Locket Two-Photo Collage,"Ghép ảnh nhỏ góc phải từ hai tệp, không mở hai camera.",NOT_RUN
-16,Bilingual Caption Instant Translator,Không nhập,,"Chỉ đăng ký thử nghiệm, không có hành vi chạy theo mô tả cũ.",NOT_RUN
+16,Bilingual Caption Instant Translator,Mở rộng lần này,Locket Offline Caption Phrases,"Dịch hai chiều Anh–Việt cho 24 cặp cụm từ có sẵn trong Hub và Studio. Câu lạ giữ nguyên. Không có dịch tự do hoặc sửa trình chú thích mặc định.",NOT_RUN
 17,Biometric App Lock & Panic Privacy Blur,Giữ phần hiện có,Locket Local PIN Prompt / Locket Screen and Notification Privacy,"PIN cục bộ và bảo vệ màn hình, chưa sinh trắc học.",NOT_RUN
 18,Camera Film Styles & Theme Studio,Giữ phần hiện có,Locket Film Tones / Locket 3D LUT Photo Grading,"Bộ lọc ảnh tĩnh và LUT, chưa có chủ đề camera.",NOT_RUN
 19,Camera Roll Video Moment Uploader,Không nhập,,Chưa xác minh luồng chọn video và gửi hợp lệ.,NOT_RUN
