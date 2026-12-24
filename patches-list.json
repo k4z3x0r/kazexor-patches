@@ -3244,6 +3244,40 @@
       "options": []
     },
     {
+      "name": "Locket Camera Model for JPEG Copies",
+      "description": "Add a camera model label to a new JPEG copy from Studio.",
+      "default": true,
+      "category": "03 · Creative FX & Film Lab",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Camera Zoom Stops",
       "description": "Cycle through configured zoom ratios within the camera's available range.",
       "default": true,

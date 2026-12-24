@@ -24,7 +24,7 @@ ID,Tên tại 9a12e064,Quyết định,Đích hiện tại,Phạm vi hoặc lý 
 23,Close-Friends Inner Circle Feed Filter,Không nhập,,"Chỉ đăng ký thử nghiệm, không có hành vi chạy theo mô tả cũ.",NOT_RUN
 24,"Composition Grid, Horizon & Outdoor HUD",Giữ phần hiện có,Locket Camera Grid and Level,"Lưới và thước nghiêng, chưa có HUD ngoài trời.",NOT_RUN
 25,Custom .cube 3D LUT Cinema Grading,Giữ phần hiện có,Locket 3D LUT Photo Grading,"Đọc tệp .cube cho ảnh, chưa điều chỉnh cường độ trực tiếp.",NOT_RUN
-26,Custom EXIF Camera Model Signature,Không nhập,,Chưa có quy trình ghi EXIF riêng tương thích với chế độ dọn metadata.,NOT_RUN
+26,Custom EXIF Camera Model Signature,Mở rộng lần này,Locket Camera Model for JPEG Copies,Thêm Model vào bản JPEG mới do người dùng chủ động xuất từ Studio. Chế độ xóa EXIF ưu tiên. Không thay ảnh gốc hoặc luồng gửi.,NOT_RUN
 27,Custom Friend Nickname Alias Display,Không nhập,,"Chỉ đăng ký thử nghiệm, không có hành vi chạy theo mô tả cũ.",NOT_RUN
 28,Custom Home Widget Corner Radius,Mở rộng lần này,Locket Widget Image Styling,Bo góc bitmap của thẻ. Bán kính tối đa 25 phần trăm chiều ngắn.,NOT_RUN
 29,Custom Image Widget Frame Uploader,Mở rộng lần này,Locket Widget Image Styling,Nhập và lưu PNG trong suốt theo ID widget với bộ nhớ riêng của ứng dụng.,NOT_RUN
