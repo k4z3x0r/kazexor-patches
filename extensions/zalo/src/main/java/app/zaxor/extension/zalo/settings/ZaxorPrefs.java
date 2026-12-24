@@ -384,7 +384,7 @@ public final class ZaxorPrefs {
     public static final String CHAT_SCREEN_GLASS = "chat_screen_glass";
     /** Elastic touch-stretch capsule on the Liquid Glass navigation dock (icons stay sharp); default on. */
     public static final String LIQUID_GLASS_DOCK_STRETCH = "liquid_glass_dock_stretch";
-    /** Translucent frosted-glass message bubbles over custom chat wallpapers; opt-in default off. */
+    /** Translucent frosted-glass message bubbles; default on when the chat glass patch is applied. */
     public static final String CHAT_BUBBLE_GLASS = "chat_bubble_glass";
     /** Transparent edge-to-edge status bar synced to Light/Dark icons when Liquid Glass is active; default on. */
     public static final String LIQUID_GLASS_STATUS_BAR = "liquid_glass_status_bar";
@@ -392,7 +392,7 @@ public final class ZaxorPrefs {
     public static final String VIETNAMESE_LUNAR_CALENDAR = "vietnamese_lunar_calendar";
     /** Soft blur preset ("Blur nhẹ") for Liquid Glass bars; opt-in default off. */
     public static final String LIQUID_GLASS_SOFT_BLUR = "liquid_glass_soft_blur";
-    /** Pulsing radial glow halo behind unread tab badges in Liquid Glass dock; opt-in default off. */
+    /** Pulsing radial glow halo behind unread tab badges in Liquid Glass dock; default on. */
     public static final String LIQUID_GLASS_UNREAD_GLOW = "liquid_glass_unread_glow";
     /** Completely hide the chat reaction bar & suppress accidental heart long-press; opt-in default off. */
     public static final String HIDE_REACTION_BAR = "hide_reaction_bar";
@@ -531,7 +531,7 @@ public final class ZaxorPrefs {
     public static final String LOCAL_KXV_PIN_SALT = "zaxor_kxv_pin_salt";
     public static final String LOCAL_KXV_PIN_HASH = "zaxor_kxv_pin_hash";
     public static final String LOCAL_KXV_DECOY_HASH = "zaxor_kxv_decoy_hash";
-    /** Opt-in Full-Bleed iOS 26 Floating Liquid Glass mode (content scrolls behind top, filter, and bottom glass bars); default off. */
+    /** Full-Bleed Floating Liquid Glass mode (content scrolls behind top, filter, and bottom glass bars); default on with the glass dock. */
     public static final String LIQUID_GLASS_FULL_BLEED = "liquid_glass_full_bleed";
     /** Route Zalo Location Google Maps via MicroG Dynamite with 16KB ELF preflight safety; default on. */
     public static final String GOOGLE_MAPS_VIA_MICROG = "google_maps_via_microg";

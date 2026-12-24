@@ -6354,14 +6354,14 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/LiquidGlassNavigationBarPatch.kt",
-          "line": 140,
+          "line": 146,
           "commit": "d38e3d3369486e1f3c7b6382e31666f67f7f4d1f",
           "anchor": "method.addInstructions(",
           "originalLine": 131
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatScreenGlassPatch.kt",
-          "line": 55,
+          "line": 63,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "m.replaceInstruction(",
           "originalLine": 66
@@ -6379,7 +6379,8 @@
         "https://github.com/Nezumi-2711/morphe-patches/tree/10a2e2032c0407a5118af7db40b1a570fe12828f",
         "https://github.com/QWEA0/Liquid-Glass-Android/tree/09006632f03cd07eb5341a27b16175eee0fcd1ab"
       ],
-      "permission": "GPL-3.0 with retained notices and MIT notice for QWEA0"
+      "permission": "GPL-3.0 with retained notices and MIT notice for QWEA0",
+      "kazexorChanges": "Restores default optical Liquid Glass surfaces for unset preferences when the corresponding patch is applied, without overriding saved settings."
     },
     {
       "packageName": "com.google.android.apps.photos",

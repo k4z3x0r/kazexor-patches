@@ -185,8 +185,8 @@ public final class InboxFilter {
     }
 
     public static boolean isGlassBarEnabled(Context context) {
-        return ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_GLASS, false)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, false);
+        return ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_GLASS, true)
+            && LiquidGlassNav.isEnabled(context);
     }
 
     public static void setGlassBarEnabled(Context context, boolean enabled) {

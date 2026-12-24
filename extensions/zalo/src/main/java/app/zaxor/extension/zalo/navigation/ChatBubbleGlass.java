@@ -59,9 +59,15 @@ public final class ChatBubbleGlass {
 
     private ChatBubbleGlass() { }
 
+    /** Baked true by ChatScreenGlassPatch, never by the standalone text-color patch. */
+    public static boolean defaultEnabled() {
+        return false;
+    }
+
     public static boolean isEnabled(Context context) {
         boolean on = !ZaxorPrefs.bool(context, ZaxorPrefs.MASTER_PAUSE, false)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.CHAT_BUBBLE_GLASS, false);
+            && LiquidGlassNav.isEnabled(context)
+            && ZaxorPrefs.bool(context, ZaxorPrefs.CHAT_BUBBLE_GLASS, defaultEnabled());
         lastKnownEnabled = on;
         return on;
     }

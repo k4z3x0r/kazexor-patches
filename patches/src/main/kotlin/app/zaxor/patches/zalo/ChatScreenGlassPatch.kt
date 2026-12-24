@@ -7,6 +7,7 @@ package app.zaxor.patches.zalo
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -37,6 +38,13 @@ internal val chatScreenGlassPatch = patch {
 
     execute {
         registerApplied(PatchId.CHAT_SCREEN_GLASS)
+
+        val bubbleGlass = mutableClassDefBy("$EXTENSION/navigation/ChatBubbleGlass;")
+        val bubbleDefault = bubbleGlass.methods.single {
+            it.name == "defaultEnabled" && it.parameterTypes.isEmpty() && it.returnType == "Z"
+        }
+        check(bubbleDefault.implementation!!.instructions.first().opcode == Opcode.CONST_4)
+        bubbleDefault.replaceInstruction(0, "const/4 v0, 0x1")
 
         val targets = listOf(
             ChatScreenCreateViewFingerprint to "attachChat",

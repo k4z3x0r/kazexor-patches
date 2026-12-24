@@ -8,6 +8,7 @@ import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -19,6 +20,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
 import app.zaxor.extension.zalo.appearance.ChatTextColor;
+import app.zaxor.extension.zalo.messages.InboxFilter;
 import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
@@ -118,6 +120,38 @@ public class ChatScreenGlassElevationRobolectricTest {
 
     private void turnGlassOff() {
         ZaxorPrefs.of(activity).edit().putBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, false).commit();
+    }
+
+    @Test
+    public void glassSurfacesInheritTheDockAndRespectSavedOverridesAndPause() {
+        SharedPreferences prefs = ZaxorPrefs.of(activity);
+        // Robolectric uses the unpatched extension: the suite's baked default is absent.
+        assertFalse(LiquidGlassNav.isEnabled(activity));
+        assertFalse(InboxFilter.isGlassBarEnabled(activity));
+        assertFalse(ChatBubbleGlass.isEnabled(activity));
+
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true).commit());
+        assertTrue(LiquidGlassNav.isFullBleedEnabled(activity));
+        assertTrue(ChatScreenGlass.isChatScreenGlassEnabled(activity));
+        assertTrue(ChatScreenGlass.isStatusBarGlassEnabled(activity));
+        assertTrue(InboxFilter.isGlassBarEnabled(activity));
+        assertFalse(ChatScreenGlass.isSoftBlurEnabled(activity));
+        assertFalse(LiquidGlassNav.isDockX0rShortcutEnabled(activity));
+        assertFalse(ChatBubbleGlass.isEnabled(activity));
+
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, true)
+            .putBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, false)
+            .putBoolean(ZaxorPrefs.MASTER_PAUSE, true).commit());
+        assertFalse(LiquidGlassNav.isFullBleedEnabled(activity));
+        assertFalse(ChatScreenGlass.isStatusBarGlassEnabled(activity));
+        assertFalse(ChatBubbleGlass.isEnabled(activity));
+
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.MASTER_PAUSE, false).commit());
+        assertTrue(ChatBubbleGlass.isEnabled(activity));
+        assertFalse(InboxFilter.isGlassBarEnabled(activity));
+        assertTrue(prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false).commit());
+        assertFalse(ChatBubbleGlass.isEnabled(activity));
+        assertFalse(ChatScreenGlass.isChatScreenGlassEnabled(activity));
     }
 
     private static boolean hasGlassUnderlay(ViewGroup parent) {

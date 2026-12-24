@@ -119,8 +119,8 @@ public final class ChatScreenGlass {
     private ChatScreenGlass() { }
 
     public static boolean isChatScreenGlassEnabled(Context context) {
-        return ZaxorPrefs.bool(context, ZaxorPrefs.CHAT_SCREEN_GLASS, false)
-            && ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, false);
+        return ZaxorPrefs.bool(context, ZaxorPrefs.CHAT_SCREEN_GLASS, true)
+            && LiquidGlassNav.isEnabled(context);
     }
 
     public static boolean isSoftBlurEnabled(Context context) {
@@ -128,7 +128,7 @@ public final class ChatScreenGlass {
     }
 
     public static boolean isStatusBarGlassEnabled(Context context) {
-        return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, false)
+        return ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, true)
             && isChatScreenGlassEnabled(context);
     }
 
@@ -245,7 +245,7 @@ public final class ChatScreenGlass {
      */
     public static void applyDialogGlass(Dialog dialog, View box, Context context, boolean dark) {
         if (dialog == null || box == null || context == null) return;
-        if (!ZaxorPrefs.bool(context, ZaxorPrefs.LIQUID_GLASS_NAV, false)) return;
+        if (!LiquidGlassNav.isEnabled(context)) return;
         try {
             GlassConfig config = GlassConfig.fromPrefs(context);
             boolean softBlur = isSoftBlurEnabled(context);

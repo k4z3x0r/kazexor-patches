@@ -2259,18 +2259,18 @@ public final class ZaxorSettingsPage {
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
             View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null, null };
-            boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false);
+            boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled());
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
                 if (customizeItem[0] != null) ZaloUi.setChildRowVisible(list, customizeItem[0], checked, true);
-                boolean chatGlassCur = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, false);
+                boolean chatGlassCur = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
                 for (int idx = 0; idx < screenGlassChildren.length; idx++) {
                     View child = screenGlassChildren[idx];
                     if (child == null) continue;
                     boolean show = checked && ((idx != 1 && idx != 5) || chatGlassCur);
                     ZaloUi.setChildRowVisible(list, child, show, true);
                 }
-                if (prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false) == checked) return;
+                if (prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled()) == checked) return;
                 prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, checked).apply();
                 liquidGlassChanged[0] = true;
                 ChatScreenGlass.refreshAll(context);
@@ -2326,7 +2326,7 @@ public final class ZaxorSettingsPage {
                 ? "Danh sách tin nhắn cuộn xuyên phía sau cả 3 thanh kính nổi (Tìm kiếm, Lọc tin & Dock đáy) kèm viền sáng bạc; tắt để dùng kiểu chuẩn"
                 : "Lets conversations scroll live behind all 3 floating glass capsules (Search, Filter & Bottom Dock) with luminous silver rims";
             screenGlassChildren[6] = ZaloUi.toggleRow(glassGroup, context, fullBleedLabel, "magic_stick",
-                ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, false), darkMode,
+                ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, true), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_FULL_BLEED, checked).apply();
                     liquidGlassChanged[0] = true;
@@ -2340,7 +2340,7 @@ public final class ZaxorSettingsPage {
                 ? "Lớp kính bên dưới thanh dock giãn mềm và nảy nhẹ khi chạm (giữ nguyên độ nét biểu tượng tab)"
                 : "Tactile capsule stretch & spring bounce behind dock tabs on touch while icons stay crisp";
             screenGlassChildren[3] = ZaloUi.toggleRow(glassGroup, context, stretchLabel, "magic_stick",
-                prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, false), darkMode,
+                prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, true), darkMode,
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[3]), stretchLabel, stretchNote, darkMode);
             SettingsSearch.tagKeywords(screenGlassChildren[3], "dock glass stretch bounce elastic co gian dan hoi kinh dock");
@@ -2375,7 +2375,7 @@ public final class ZaxorSettingsPage {
             screenGlassChildren[8].setVisibility(glassOn ? View.VISIBLE : View.GONE);
 
             if ((features2 & FEATURE2_CHAT_SCREEN_GLASS) != 0) {
-                boolean chatGlassOn = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, false);
+                boolean chatGlassOn = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
                 String chatGlassLabel = vietnamese ? "Kính lỏng toàn diện (Chat, Tìm kiếm & Thanh đầu)" : "Full Liquid Glass (Chat, Search & Top bar)";
                 String chatGlassNote = vietnamese
                     ? "Phủ kính lỏng khúc xạ & viền sáng lên thanh tiêu đề, khung soạn tin, thanh tìm kiếm và hộp thoại (giữ nguyên nút Quay lại)"
@@ -2414,7 +2414,7 @@ public final class ZaxorSettingsPage {
                     ? "Đồng bộ thanh trạng thái trong suốt không nháy icon trên đầu màn hình Kính lỏng"
                     : "Edge-to-edge transparent status bar with flicker-free Light/Dark icon contrast";
                 screenGlassChildren[5] = ZaloUi.toggleRow(glassGroup, context, statusBarLabel, "magic_stick",
-                    prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, false), darkMode,
+                    prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, true), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, checked).apply();
                         ChatScreenGlass.refreshAll(context);
@@ -2427,7 +2427,7 @@ public final class ZaxorSettingsPage {
                     ? "Biến khung bóng tin nhắn thành kính mờ viền sáng (hiển thị nổi bật trên cả hình nền chat và nền đen AMOLED, không làm mờ avatar; áp dụng tức thì)"
                     : "Translucent frosted-glass message bubbles with luminous bevel & rim across both wallpapers and pure AMOLED dark themes (never blurs avatars; instant apply)";
                 screenGlassChildren[4] = ZaloUi.toggleRow(glassGroup, context, bubbleGlassLabel, "chat",
-                    ChatBubbleGlass.isEnabled(context), darkMode,
+                    ZaxorPrefs.rawBool(context, ZaxorPrefs.CHAT_BUBBLE_GLASS, ChatBubbleGlass.defaultEnabled()), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, checked).apply();
                         ChatScreenGlass.refreshAll(context);
@@ -2440,7 +2440,7 @@ public final class ZaxorSettingsPage {
                     ? "Tỏa hào quang mềm sau biểu tượng tab đang có thông báo chưa đọc (tự tắt khi máy tắt hiệu ứng)"
                     : "Draws a subtle pulsing halo behind tabs with unread badges (respects system animator scale)";
                 screenGlassChildren[2] = ZaloUi.toggleRow(glassGroup, context, glowLabel, "notif",
-                    ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_UNREAD_GLOW, false), darkMode,
+                    ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_UNREAD_GLOW, true), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_UNREAD_GLOW, checked).apply();
                         liquidGlassChanged[0] = true;
@@ -2743,15 +2743,17 @@ public final class ZaxorSettingsPage {
             ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[3]), countLabel, countNote, darkMode);
             SettingsSearch.tagKeywords(chipChildren[3], "inbox filter count unread badge dem so chua doc tab");
 
-            String filterGlassLabel = vietnamese ? "Kính lỏng cho thanh lọc tin nhắn" : "Liquid Glass inbox filter bar";
-            String filterGlassNote = vietnamese
-                ? "Phủ kính lỏng khúc xạ trực tiếp khi cuộn danh sách hội thoại phía sau thanh tab phân loại"
-                : "Renders live refractive Liquid Glass behind the filter bar as conversations scroll beneath it";
-            chipChildren[4] = ZaloUi.toggleRow(chipGroup, context, filterGlassLabel, "magic_stick",
-                prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, false), darkMode,
-                (button, checked) -> InboxFilter.setGlassBarEnabled(context, checked));
-            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), filterGlassLabel, filterGlassNote, darkMode);
-            SettingsSearch.tagKeywords(chipChildren[4], "liquid glass inbox filter bar kinh long thanh loc");
+            if ((features & FEATURE_LIQUID_GLASS_NAV) != 0) {
+                String filterGlassLabel = vietnamese ? "Kính lỏng cho thanh lọc tin nhắn" : "Liquid Glass inbox filter bar";
+                String filterGlassNote = vietnamese
+                    ? "Phủ kính lỏng khúc xạ trực tiếp khi cuộn danh sách hội thoại phía sau thanh tab phân loại"
+                    : "Renders live refractive Liquid Glass behind the filter bar as conversations scroll beneath it";
+                chipChildren[4] = ZaloUi.toggleRow(chipGroup, context, filterGlassLabel, "magic_stick",
+                    prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, true), darkMode,
+                    (button, checked) -> InboxFilter.setGlassBarEnabled(context, checked));
+                ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), filterGlassLabel, filterGlassNote, darkMode);
+                SettingsSearch.tagKeywords(chipChildren[4], "liquid glass inbox filter bar kinh long thanh loc");
+            }
 
             String swipeTabsLabel = vietnamese ? "Vuốt trái/phải để chuyển tab lọc" : "Swipe left/right to switch filter tabs";
             String swipeTabsNote = vietnamese
@@ -2808,7 +2810,9 @@ public final class ZaxorSettingsPage {
 
             for (int idx = 0; idx < chipChildren.length; idx++) {
                 boolean show = chipMasterOn && (idx < 7 || tagsOn);
-                chipChildren[idx].setVisibility(show ? View.VISIBLE : View.GONE);
+                if (chipChildren[idx] != null) {
+                    chipChildren[idx].setVisibility(show ? View.VISIBLE : View.GONE);
+                }
             }
         }
         if ((features2 & FEATURE2_UNLOCK_CHAT_LABELS) != 0) {
