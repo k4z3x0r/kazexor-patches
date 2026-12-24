@@ -34,6 +34,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.util.ReflectionHelpers;
 
 /**
  * When the chat header and composer are styled directly (the glass strips are not installed), the
@@ -67,6 +68,8 @@ public class ChatScreenGlassElevationRobolectricTest {
 
     @Before
     public void setUp() {
+        // The simulated host hook is process-wide; Robolectric can reuse the sandbox.
+        ReflectionHelpers.setStaticField(ChatBubbleGlass.class, "chatHookSeen", false);
         controller = Robolectric.buildActivity(Activity.class).setup();
         activity = controller.get();
     }
@@ -75,6 +78,7 @@ public class ChatScreenGlassElevationRobolectricTest {
     public void tearDown() {
         // Detaches this test's views, so later refreshes skip them.
         controller.pause().stop().destroy();
+        ReflectionHelpers.setStaticField(ChatBubbleGlass.class, "chatHookSeen", false);
     }
 
     /** A chat root like Zalo's: the header in its own wrapper, raised by Zalo, then the composer. */

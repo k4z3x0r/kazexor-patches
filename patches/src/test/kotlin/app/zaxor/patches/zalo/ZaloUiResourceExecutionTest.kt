@@ -8,6 +8,7 @@ import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -41,6 +42,50 @@ class ZaloUiResourceExecutionTest {
     @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() = verifyPreviewOled(includeBehavior = false)
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
+
+    @Test fun appliesBothNightDisplayHooksToPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = zaloOledNightDimmer120HzPatch
+        val readback = patch(name = "Zalo night display hook test readback") {
+            dependsOn(selection)
+            execute {
+                val attach = mainApplicationAttachBaseContext()
+                val superIndex = attachBaseContextSuperIndex(attach)
+                val startup = attach.implementation!!.instructions.map {
+                    (it as? ReferenceInstruction)?.reference?.toString()
+                }
+                for (owner in listOf(OLED_NIGHT_DIMMER, HIGH_REFRESH_RATE)) {
+                    val call = "$owner->install(Landroid/content/Context;)V"
+                    assertTrue(startup.indices.single { startup[it] == call } > superIndex)
+                }
+
+                val settings = ZaloSettingsFingerprint.method.implementation!!.instructions.mapNotNull {
+                    (it as? ReferenceInstruction)?.reference?.toString()
+                }
+                for (name in listOf("attachOledNightDimmer", "attachForceHighRefreshRate")) {
+                    val call = "$ZAXOR_SETTINGS->$name(Landroid/view/View;Landroid/view/View;)V"
+                    assertEquals(1, settings.count { it == call })
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-night-display-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Night display application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
 
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")

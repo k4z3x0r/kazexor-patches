@@ -15,7 +15,11 @@ UI_SELECTIONS = {
 }
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
-PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {"Zalo custom app name", "True-Black OLED Static Theme"}
+PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
+    "Zalo custom app name",
+    "True-Black OLED Static Theme",
+    "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
+}
 
 
 def verify_preview_dependencies(nodes):

@@ -690,13 +690,13 @@ val zaloWallpaperTypefaceScaleTimestampsPatch = patch(
 @Suppress("unused")
 val zaloOledNightDimmer120HzPatch = patch(
     name = "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
-    description = "Adds a zero-overlay OLED night comfort & warm amber dimmer plus 90/120/144Hz high refresh rate lock for silky scrolling.",
+    description = "Adds a touch-through OLED night and warm amber dimmer, plus a preferred refresh rate up to the display's supported maximum.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("04 · Appearance")
     dependsOn(
-        nativeSignaturePatch,
+        // Both hooks use Android activity lifecycles; no native patch is required.
         oledNightDimmerPatch,
         forceHighRefreshRatePatch,
     )
