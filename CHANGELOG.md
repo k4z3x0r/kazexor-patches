@@ -1,3 +1,9 @@
+## [1.163.0-dev.44](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.43...v1.163.0-dev.44) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** cap camera JPEG output on build 688 ([0ac405e](https://github.com/k4z3x0r/kazexor-patches/commit/0ac405ea879220224e9f97b8e317496a1507314f))
+
 ## [1.163.0-dev.43](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.42...v1.163.0-dev.43) (2026-12-24)
 
 ### ✨ New Features
