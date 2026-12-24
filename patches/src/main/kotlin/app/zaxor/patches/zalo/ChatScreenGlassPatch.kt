@@ -39,7 +39,7 @@ internal val chatScreenGlassPatch = patch {
     execute {
         registerApplied(PatchId.CHAT_SCREEN_GLASS)
 
-        val bubbleGlass = mutableClassDefBy("$EXTENSION/navigation/ChatBubbleGlass;")
+        val bubbleGlass = mutableClassDefBy(CHAT_BUBBLE_GLASS)
         val bubbleDefault = bubbleGlass.methods.single {
             it.name == "defaultEnabled" && it.parameterTypes.isEmpty() && it.returnType == "Z"
         }
