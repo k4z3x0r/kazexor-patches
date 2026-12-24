@@ -1,3 +1,10 @@
+## [1.163.0-dev.50](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.49...v1.163.0-dev.50) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** regenerate diagnostics and check before Android build ([4f2d020](https://github.com/k4z3x0r/kazexor-patches/commit/4f2d020044d7cc9860d5485f251e126825651fdc))
+* **zalo:** verify all 85 catalog rows in diagnostics tests ([6dd2992](https://github.com/k4z3x0r/kazexor-patches/commit/6dd2992e900a74051b997e8d51e5b0f25d8000b2))
+
 ## [1.163.0-dev.49](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.48...v1.163.0-dev.49) (2026-12-24)
 
 ### ✨ New Features
