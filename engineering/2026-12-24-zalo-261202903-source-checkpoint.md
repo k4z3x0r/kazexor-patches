@@ -352,3 +352,19 @@ was authored but not run. Test front/rear switching, restarting calls,
 missing bindings, and both hardware and software encoder paths on the
 actual APK. This change does not alter native rollout flags or mark the
 Beauty/Rotation/Volume/HUD suite compatible with 261202903.
+
+## Conversation long-press — stale custom item guard
+
+Custom rows are tracked by item object, contributor, menu generation,
+conversation row and signed-in account. A stale custom action is consumed
+without dispatch; native items are left in the original handler. Clearing
+the pending item before the callback prevents re-entrancy. Tracking holds
+weak view/model references and stops adding custom rows when the bounded
+table is full.
+
+Added unrun cases for re-entry, recycled row with the same ID, account
+switch, and native pass-through. Validate that the stock menu adapter
+delivers the same item object back to the click handler on both APKs;
+this source change does not establish that runtime contract. No native
+read/pin/mute/hide/delete behavior was changed. Bulk selection and mute
+on joining a new group are not implemented by this guard.
