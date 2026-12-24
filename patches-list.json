@@ -351,6 +351,33 @@
       ]
     },
     {
+      "name": "Accessible Share Actions",
+      "description": "Experimental. Labels Send and Retry for screen readers and scales the Continue label with Android font size. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
       "description": "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
       "default": true,
@@ -1219,6 +1246,33 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Compact Close-Friend Birthday Cards",
+      "description": "Experimental. Hides the illustration on close-friend birthday cards. Keeps names, badges and actions. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             }
           ]
@@ -6605,6 +6659,33 @@
       "options": []
     },
     {
+      "name": "Quiet Reaction Picker",
+      "description": "Experimental. Skips the two introductory hints in Zalo's native expanded reaction picker. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "RAW retention & Locked Folder readiness",
       "description": "Preserves local RAW/DNG copies after upload (blocks post-upload RAW deletion & skip-RAW), enforces Locked Folder readiness flags, enables Memory slideshow controls, and stops shortened Trash retention on non-default gallery devices. [Off by default, toggle live in Aurora X0R]",
       "default": true,
@@ -6649,6 +6730,87 @@
       "description": "Locks the message input box on chosen announcement/work chats, unlocks flexible disappearing message timers (10s–7d), and enables End-to-End Encryption controls across supported chats.",
       "default": true,
       "category": "01 · Security & Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Readable Chat Resume Button",
+      "description": "Experimental. Gives the native chat resume action a larger touch area and room for larger text. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Readable Mention Jump Buttons",
+      "description": "Makes the existing mention jump buttons easier to read and tap. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Readable Photo Selection Count",
+      "description": "Experimental. Makes the live selected-photo count follow the Android font size. Select when patching.",
+      "default": false,
+      "category": "03 · Studios & Productivity",
       "compatiblePackages": [
         {
           "packageName": "com.zing.zalo",

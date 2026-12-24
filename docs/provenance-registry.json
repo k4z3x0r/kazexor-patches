@@ -112,7 +112,7 @@
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
       "targetVersion": "26.12.01",
-      "patchCount": 79,
+      "patchCount": 85,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
@@ -8250,6 +8250,138 @@
           "originalLine": 146
         }
       ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Accessible Share Actions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/AccessibleShareActionsPatch.kt",
+        "line": 46,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Accessible Share Actions\",",
+        "originalLine": 46
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/AccessibleShareActionsPatch.kt",
+          "line": 14,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun labelShareActions(root: Element) {",
+          "originalLine": 14
+        }
+      ],
+      "scope": "Adds existing localized resource references for screen reader labels and makes the stock Continue text follow Android font scaling. Changes only the verified share layout."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Compact Close-Friend Birthday Cards",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CompactBirthdayCardsPatch.kt",
+        "line": 164,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Compact Close-Friend Birthday Cards\",",
+        "originalLine": 164
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CompactBirthdayCardsPatch.kt",
+          "line": 156,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun installCompactBirthdayCards(body: MutableMethodImplementation) {",
+          "originalLine": 156
+        }
+      ],
+      "scope": "A static opt-in rewrite of the artwork branch only. It uses the existing cleanup block and checks the original method shape before mutating it. The existing birthday hub option affects the entire surface and is independent of this implementation."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Quiet Reaction Picker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/QuietReactionPickerPatch.kt",
+        "line": 83,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Quiet Reaction Picker\",",
+        "originalLine": 83
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/QuietReactionPickerPatch.kt",
+          "line": 75,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun suppressReactionTips(body: MutableMethodImplementation) {",
+          "originalLine": 75
+        }
+      ],
+      "scope": "Replace one validated branch with a jump to its original no-hint label without writing the account hint preference or altering the custom picker."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Readable Chat Resume Button",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadableChatResumePatch.kt",
+        "line": 44,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Readable Chat Resume Button\",",
+        "originalLine": 44
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadableChatResumePatch.kt",
+          "line": 15,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun makeChatResumeButtonReadable(root: Element) {",
+          "originalLine": 15
+        }
+      ],
+      "scope": "Adds a 48 dp minimum footprint and a wrap-content label in the native resume layout. Preserves the native localized label, IDs, listeners and behavior. Uses Morphe's supported XML resource transformation without extensions."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Readable Mention Jump Buttons",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadableMentionJumpPatch.kt",
+        "line": 32,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Readable Mention Jump Buttons\",",
+        "originalLine": 32
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadableMentionJumpPatch.kt",
+          "line": 14,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun scaleMentionJumpButtons(up: Element, down: Element) {",
+          "originalLine": 14
+        }
+      ],
+      "scope": "Independent paired resource transformation, preserving existing listener, label and directional drawable."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Readable Photo Selection Count",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
+        "line": 34,
+        "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+        "anchor": "name = \"Readable Photo Selection Count\",",
+        "originalLine": 34
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ReadablePhotoSelectionCountPatch.kt",
+          "line": 13,
+          "commit": "3ed6de8797c9489ab3ad7a07f1ffb2b217ce9297",
+          "anchor": "internal fun scalePhotoSelectionCount(root: Element) {",
+          "originalLine": 13
+        }
+      ],
+      "scope": "Changes the single verified count label to 14 sp. Keeps its ID, live count, picker state, and send control."
     }
   ]
 }

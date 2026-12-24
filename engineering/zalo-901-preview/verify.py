@@ -5,6 +5,15 @@ import json
 from pathlib import Path
 import zipfile
 
+UI_SELECTIONS = {
+    "Accessible Share Actions": b"AccessibleShareActionsPatchKt",
+    "Compact Close-Friend Birthday Cards": b"CompactBirthdayCardsPatchKt",
+    "Quiet Reaction Picker": b"QuietReactionPickerPatchKt",
+    "Readable Chat Resume Button": b"ReadableChatResumePatchKt",
+    "Readable Mention Jump Buttons": b"ReadableMentionJumpPatchKt",
+    "Readable Photo Selection Count": b"ReadablePhotoSelectionCountPatchKt",
+}
+
 
 def verify_catalog(catalog):
     extra = {
@@ -25,11 +34,12 @@ def verify_catalog(catalog):
     }
     zalo = [p for p in catalog["patches"] if any(c["packageName"] == "com.zing.zalo" for c in p["compatiblePackages"])]
     names = {p["name"] for p in zalo}
-    if len(zalo) != 79 or len(names) != 79 or not extra <= names:
+    expected_count = 79 + len(UI_SELECTIONS)
+    if len(zalo) != expected_count or len(names) != expected_count or not (extra | UI_SELECTIONS.keys()) <= names:
         raise ValueError("Missing or duplicate Zalo research entries")
     opt_in = {"Wristwatch Video Speaker Routing", "Personal Maps SDK Credential", "True-Black OLED Static Theme",
               "Zalo custom app name", "Google Photos Picker Redirect", "Side-by-side app clone", "Video Call Speaker Volume Fix"}
-    if {p["name"] for p in zalo if not p["default"]} != opt_in:
+    if {p["name"] for p in zalo if not p["default"]} != (opt_in | UI_SELECTIONS.keys()):
         raise ValueError("Unexpected Zalo defaults")
     for patch in zalo:
         package, = patch["compatiblePackages"]
@@ -49,8 +59,12 @@ def main():
     with zipfile.ZipFile(source) as bundle:
         if bundle.testzip() or not {"classes.dex", "extensions/zalo.mpe"}.issubset(bundle.namelist()):
             raise ValueError("Missing Android DEX or Zalo extension")
-        if b"ZaloResearchLabKt" not in bundle.read("classes.dex"):
+        dex = bundle.read("classes.dex")
+        if b"ZaloResearchLabKt" not in dex:
             raise ValueError("Research declaration missing from DEX")
+        for name, symbol in UI_SELECTIONS.items():
+            if symbol not in dex:
+                raise ValueError(f"UI patch declaration missing from DEX: {name}")
         extension = bundle.read("extensions/zalo.mpe")
         if not extension.startswith(b"dex\n") or not all(symbol in extension for symbol in (
             b"ChatCallWindow;", b"ChatGlassFinish;", b"SmartCallShield;", b"Blocklist only", b"Wave901;", b"ConversationTools;", b"Studio;", b"DeviceTools;",
@@ -59,7 +73,8 @@ def main():
             b"DraftShelf;", b"ChatCalendar;", b"GlassPresetCode;", b"RuntimeSample;",
         )):
             raise ValueError("Missing Lab code in Zalo extension")
-    print("Verified 79 Zalo entries and embedded Lab in", source.name, hashlib.sha256(source.read_bytes()).hexdigest())
+    print(f"Verified {79 + len(UI_SELECTIONS)} Zalo entries and embedded Lab in",
+          source.name, hashlib.sha256(source.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":

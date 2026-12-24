@@ -165,6 +165,12 @@ class ZaloExtensionSyncTest {
             "fixVideoCallVolumePatch",
             "labAudio",
             "labMaps",
+            "accessibleShareActionsPatch",
+            "compactBirthdayCardsPatch",
+            "quietReactionPickerPatch",
+            "readableChatResumePatch",
+            "readableMentionJumpPatch",
+            "readablePhotoSelectionCountPatch",
         )
         val patchDeclRe = Regex("""val\s+(\w+)\s*=\s*patch\s*\(([\s\S]*?)\)\s*\{""")
         val nameRe = Regex("""name\s*=\s*"([^"]+)"""")
@@ -187,7 +193,7 @@ class ZaloExtensionSyncTest {
         val research = File(patchesRoot, "ZaloResearchLab.kt")
         val declarations = patchDeclRe.findAll(research.readText()).map { it.groupValues[1] }.toList()
         assertTrue(declarations == listOf("floatingCallWindowPatch", "glassRimPatch", "labAlerts", "labInbox", "labDrafts", "labArchive", "labOA", "labNetwork", "labComposer", "labColors", "labAudio", "labProfile", "labOcr", "labMaps"), "Unexpected Zalo research declarations")
-        val expected = 79
+        val expected = 85
         assertTrue(totalNamed == expected, "Expected $expected Zalo patches, found $totalNamed")
         assertTrue(
             foundOff == allowedOptInVars,

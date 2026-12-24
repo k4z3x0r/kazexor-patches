@@ -133,7 +133,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 79,
+        "patchCount": 85,
         "declaredStableVersions": [
           "26.12.01"
         ],

@@ -40,7 +40,7 @@ class CatalogTests(unittest.TestCase):
     def test_candidate_catalog_and_baseline(self):
         data = json.loads(self.catalog.read_text(encoding="utf-8"))
         expected = {'com.locket.Locket': 59, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 79, 'com.lemon.lvoverseas': 2}
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
         for patch in data["patches"]:
@@ -121,7 +121,18 @@ class CatalogTests(unittest.TestCase):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))
-        self.assertEqual(allowed | restored | research | capcut | locket_additions,
+        zalo_ui = set()
+        for slug in ("accessible-share-actions", "compact-close-friend-birthday-cards",
+                     "quiet-reaction-picker", "readable-chat-resume-button",
+                     "readable-mention-jump-buttons", "readable-photo-selection-count"):
+            addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
+            self.assertEqual((addition["package"], addition["classification"]), ("com.zing.zalo", "ORIGINAL"))
+            zalo_ui.add((addition["package"], addition["patch"]))
+        self.assertEqual(len(zalo_ui), 6)
+        for patch in catalog:
+            if (patch["compatiblePackages"][0]["packageName"], patch["name"]) in zalo_ui:
+                self.assertFalse(patch["default"])
+        self.assertEqual(allowed | restored | research | capcut | locket_additions | zalo_ui,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
