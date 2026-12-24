@@ -8028,7 +8028,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 158,
+          "line": 185,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static boolean blockAlert(Object profile,Object msg){",
           "originalLine": 151
@@ -8077,7 +8077,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-        "line": 159,
+        "line": 161,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Offline Chat Image Text Search\",",
         "originalLine": 157
@@ -8105,7 +8105,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-        "line": 239,
+        "line": 241,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Personal Maps SDK Credential\",",
         "originalLine": 214
@@ -8113,7 +8113,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 246,
+          "line": 248,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "val key = personalMapsKey.value?.trim().orEmpty()",
           "originalLine": 222
@@ -8164,7 +8164,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 47,
+          "line": 63,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static void avatar(ViewGroup host){attach(host,true);}",
           "originalLine": 47
@@ -8185,7 +8185,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/DeviceTools.java",
-          "line": 129,
+          "line": 156,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static void preferSpeaker(String reason, int attempt) {",
           "originalLine": 125

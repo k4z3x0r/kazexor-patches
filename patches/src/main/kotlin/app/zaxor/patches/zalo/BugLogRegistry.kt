@@ -152,6 +152,7 @@ internal object PatchId {
     const val CUSTOM_DISAPPEARING_TTL = "custom-disappearing-ttl"
     const val CHANGE_APP_NAME = "change-app-name"
     const val PERSONAL_MAPS_SDK_CREDENTIAL = "personal-maps-sdk-credential"
+    const val VISIBLE_PROFILE_IMAGE_EXPORT = "visible-profile-image-export"
     const val FAST_NOTIFICATIONS = "fast-notifications"
     const val STRIP_PHOTO_EXIF = "strip-photo-exif"
     const val INLINE_MESSAGE_TRANSLATOR = "inline-message-translator"

@@ -169,7 +169,7 @@ final class SelectionCatalog {
         new SelectionReview("Video Call Speaker Volume Fix", false, "efc20d2c", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.FIX_VIDEO_CALL_VOLUME),
         new SelectionReview("Visible Profile Image Export", true, "71cc45cd", "BLUETOOTH_CONNECT",
-            SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.ORIGINAL, Patch.VISIBLE_PROFILE_IMAGE_EXPORT),
         new SelectionReview("Voice Note Mic Gain & Noise Gate DSP", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIGH_QUALITY_VOICE_MESSAGES, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU, Patch.VOICE_NOTE_DSP, Patch.VOICE_NOTE_TOOLS),
         new SelectionReview("Wristwatch Video Speaker Routing", false, "71cc45cd", "BLUETOOTH_CONNECT",

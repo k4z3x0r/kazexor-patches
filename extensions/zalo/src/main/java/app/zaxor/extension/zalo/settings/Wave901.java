@@ -58,9 +58,9 @@ public final class Wave901 {
     static boolean active(EditText e) { return e != null && e.isAttachedToWindow() && e.isShown() && e.hasWindowFocus(); }
     public static String profileHooks() { return ""; }
     static boolean available(String key) {
+        if (DeviceTools.AV.equals(key) || DeviceTools.COVER.equals(key)) return "ready".equals(profileHooks());
         if ((ZaloRemoteConfig.bakedCapabilities() & ZaloRemoteConfig.CAP_HIDDEN_LAB) == 0) return false;
         if (key.equals(ViewerSpeed.KEY)) return ViewerSpeed.available();
-        if (key.equals(DeviceTools.AV) || key.equals(DeviceTools.COVER)) return "ready".equals(profileHooks());
         if (key.equals("lab901d_ocr") || key.equals("lab901d_scripts"))
             return installed.contains("offline-chat-exporter") && !ArchiveTools.engine().isEmpty();
         return LabRequirements.supports(key, installed);

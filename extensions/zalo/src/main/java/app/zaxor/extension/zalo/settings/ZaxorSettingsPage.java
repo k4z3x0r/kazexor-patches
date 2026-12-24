@@ -389,6 +389,7 @@ public final class ZaxorSettingsPage {
     static final long FEATURE3_MEDIA_AUTO_PURGE = 1L << 20;
 
     static final long FEATURE3_HIDDEN_CHAT_SHIELD = 1L << 21;
+    static final long FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT = 1L << 22;
 
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
@@ -3424,6 +3425,10 @@ public final class ZaxorSettingsPage {
         }
         if ((features3 & FEATURE3_HIDDEN_ZALO_FEATURES) != 0) {
             addHiddenZaloFeaturesRows(list, context, prefs, darkMode, vietnamese);
+        }
+        if ((features3 & FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT) != 0) {
+            String language = AuroraI18n.resolveForAurora(context, vietnamese);
+            DeviceTools.profileRows(list, context, prefs, darkMode, language);
         }
         // Experimental S3 ZVault removed; replaced by offline Local AES-256 (.kxv) Vault Studio in Command Studios Deck.
         // Always present with the page, not gated by a feature bit.

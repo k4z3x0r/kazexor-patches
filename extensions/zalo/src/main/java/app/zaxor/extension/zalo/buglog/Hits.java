@@ -471,6 +471,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.PERSONAL_MAPS_SDK_CREDENTIAL);
     }
 
+    public static void visibleProfileImageExport() {
+        ZaxorLog.hit(Patch.VISIBLE_PROFILE_IMAGE_EXPORT);
+    }
+
     public static void fastNotifications() {
         ZaxorLog.hit(Patch.FAST_NOTIFICATIONS);
     }

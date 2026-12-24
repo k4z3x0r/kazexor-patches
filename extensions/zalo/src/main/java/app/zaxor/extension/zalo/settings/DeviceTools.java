@@ -26,11 +26,13 @@ public final class DeviceTools {
     static final String AV="lab901_avatar", COVER="lab901_cover", WATCH="lab901_watch", AUDIO="lab901_watch_audio", OA="lab901_oa";
     static final String CHANNEL="lab901_call_mirror";
     static final int CALL_ID=0x5a4c4341;
-    public static void rows(LinearLayout box,Context c,SharedPreferences p,boolean dark,String lang){
+    static void profileRows(LinearLayout box,Context c,SharedPreferences p,boolean dark,String lang){
         row(box,c,p,dark,lang,AV,"Save displayed profile pictures","Lưu ảnh đại diện đang hiển thị",
             "Tap the download button on the profile photo and confirm.","Nhấn nút tải trên ảnh đại diện và xác nhận. Chỉ lưu ảnh đang hiển thị.");
         row(box,c,p,dark,lang,COVER,"Save displayed profile covers","Lưu ảnh bìa đang hiển thị",
             "Save the displayed cover to Pictures/Zalo. No background downloads.","Nhấn nút tải trên ảnh bìa để lưu vào Pictures/Zalo. Không tải ngầm.");
+    }
+    public static void rows(LinearLayout box,Context c,SharedPreferences p,boolean dark,String lang){
         row(box,c,p,dark,lang,WATCH,"Mirror incoming call alerts","Báo cuộc gọi đến trên đồng hồ",
             "Adds a generic phone alert for watch mirroring. Requires notifications. Disabled while Call Shield is on.","Thêm thông báo không có tên người gọi. Cần bật thông báo trên đồng hồ. Tạm dừng khi bật lá chắn cuộc gọi.");
         row(box,c,p,dark,lang,AUDIO,"Prefer speaker over watch for video","Ưu tiên loa ngoài khi gọi video với đồng hồ",
@@ -39,10 +41,24 @@ public final class DeviceTools {
             "Hide explicitly blocked IDs from the inbox and suppress alerts even before OA detection. No server changes.","Ẩn và tắt thông báo của OA trong danh sách chặn ngay cả khi chưa nhận diện được OA. Không đổi đăng ký trên máy chủ.");
     }
     static boolean allowedWindow(int flags){return (flags&WindowManager.LayoutParams.FLAG_SECURE)==0;}
+    static boolean inAllowedWindow(View view, Activity activity) {
+        if (view == null || activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
+        Window window = activity.getWindow();
+        if (window == null || !allowedWindow(window.getAttributes().flags)
+                || !view.isAttachedToWindow() || !view.isShown()) return false;
+        android.os.IBinder token = view.getWindowToken();
+        return token != null && token == window.getDecorView().getWindowToken();
+    }
     static boolean exportable(View v,Activity a,String key){
-        return a!=null&&!a.isFinishing()&&!a.isDestroyed()&&a.getWindow()!=null&&allowedWindow(a.getWindow().getAttributes().flags)
-            &&v.isAttachedToWindow()&&v.isShown()&&v.getWindowToken()==a.getWindow().getDecorView().getWindowToken()
-            &&v.getWidth()>0&&v.getHeight()>0&&on(a,key);
+        return inAllowedWindow(v, a) && v.getWidth()>0 && v.getHeight()>0 && on(a,key);
+    }
+    static boolean sameTarget(ViewGroup host, boolean avatar, View source) {
+        if (source == null) return false;
+        try {
+            return target(host, avatar) == source;
+        } catch (Exception | LinkageError ignored) {
+            return false;
+        }
     }
     public static void avatar(ViewGroup host){attach(host,true);}
     public static void cover(ViewGroup host){attach(host,false);}
@@ -51,12 +67,17 @@ public final class DeviceTools {
             String key=avatar?AV:COVER;
             if(!on(host.getContext(),key))return;
             host.post(()->{try{
-                Context c=host.getContext();if(!on(c,key)||!host.isAttachedToWindow()||!(host instanceof RelativeLayout))return;
+                Context c=host.getContext();if(!on(c,key)||!(host instanceof RelativeLayout))return;
+                Activity initial = ZaloEnv.topActivity(c);
+                if (!inAllowedWindow(host, initial)) return;
                 if(avatar){int id=c.getResources().getIdentifier("profile_avatar","id",c.getPackageName());if(id==0||host.getId()!=id)return;}
-                View image=target(host,avatar);if(image==null)return;
+                if(!inAllowedWindow(target(host,avatar),initial))return;
+                String controlTag = "zaxor_visible_profile_export:" + key;
+                if (host.findViewWithTag(controlTag) != null) return;
                 float density=c.getResources().getDisplayMetrics().density;
                 int size=Math.round((avatar?32:40)*density);
                 ImageButton save=new ImageButton(c);save.setImageResource(android.R.drawable.stat_sys_download_done);
+                save.setTag(controlTag);
                 save.setColorFilter(Color.WHITE);save.setBackgroundColor(0x99000000);
                 String title=avatar?label(c,"Save profile picture","Lưu ảnh đại diện"):label(c,"Save cover photo","Lưu ảnh bìa");
                 save.setContentDescription(title);
@@ -70,7 +91,7 @@ public final class DeviceTools {
                     ImageView preview=new ImageView(a);preview.setAdjustViewBounds(true);preview.setMaxHeight((int)(240*density));preview.setImageBitmap(bitmap);
                     new AlertDialog.Builder(a).setTitle(title).setView(preview).setNegativeButton(android.R.string.cancel,null)
                         .setPositiveButton(label(c,"Save","Lưu"),(d,w)->{
-                            if(!exportable(source,a,key))return;
+                            if(!sameTarget(host,avatar,source)||!exportable(source,a,key))return;
                             Context app=c.getApplicationContext();io.execute(()->{
                                 try{publish(app,bitmap,avatar);SessionResults.record(avatar ? SessionResults.Operation.AVATAR : SessionResults.Operation.COVER, SessionResults.Result.SAVED);note(app,label(app,"Saved in Pictures/Zalo","Đã lưu vào Pictures/Zalo"));}
                                 catch(Exception ex){SessionResults.record(avatar ? SessionResults.Operation.AVATAR : SessionResults.Operation.COVER, SessionResults.Result.FAILED);note(app,label(app,"Could not save image","Không thể lưu ảnh"));}
@@ -82,7 +103,13 @@ public final class DeviceTools {
         }catch(RuntimeException ignored){}
     }
     static View target(ViewGroup host,boolean avatar)throws Exception{
-        if(avatar)return (View)host.getClass().getMethod("getAvatarView").invoke(host);
+        if(avatar){
+            Object result=host.getClass().getMethod("getAvatarView").invoke(host);
+            if(!(result instanceof View image))return null;
+            for(ViewParent parent=image.getParent();parent instanceof View;parent=parent.getParent())
+                if(parent==host)return image;
+            return null;
+        }
         for(int i=0;i<host.getChildCount();i++)if(host.getChildAt(i) instanceof ImageView)return host.getChildAt(i);
         return null;
     }

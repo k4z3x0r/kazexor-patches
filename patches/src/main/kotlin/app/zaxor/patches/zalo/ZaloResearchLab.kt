@@ -135,8 +135,8 @@ val labProfile = patch(
     description = "Confirm a local copy of a displayed avatar or cover. Protected windows are excluded.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    extendWith(ZALO_EXTENSION_FILE)
     execute {
         fun attach(suffix: String, parameters: List<String>, action: String) {
             val cls = mutableClassDefBy("Lcom/zing/zalo/social/presentation/profile/$suffix;")
@@ -151,6 +151,8 @@ val labProfile = patch(
         attach("cover/ProfileBasicBackgroundCoverView", listOf(context), "cover")
         attach("cover/ZBProfileCoverViewV2", listOf(context), "cover")
         bakeStringStub("Lapp/zaxor/extension/zalo/settings/Wave901;", "profileHooks", "ready")
+        registerApplied(PatchId.VISIBLE_PROFILE_IMAGE_EXPORT)
+        attachZaxorSettings("attachVisibleProfileImageExport")
     }
 }
 
