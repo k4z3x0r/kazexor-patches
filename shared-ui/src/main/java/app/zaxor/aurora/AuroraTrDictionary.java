@@ -28,6 +28,10 @@ public final class AuroraTrDictionary {
         m.put("Cycle through available zoom ratios when tapping the zoom button.",
                 "Yakınlaştırma düğmesine dokunarak kullanılabilir oranlar arasında geçiş yapın.");
         m.put("Zoom to", "Şu orana yakınlaştır");
+        m.put("Film Strip Poster", "Film şeridi posteri");
+        m.put("Arrange 2 to 4 selected photos in a vertical film strip.", "Seçilen 2 ila 4 fotoğrafı dikey bir film şeridine yerleştirin.");
+        m.put("Studio Share Sheet", "Stüdyo paylaşım paneli");
+        m.put("Save a JPEG copy and open the Android share sheet.", "Bir JPEG kopyası kaydedin ve Android paylaşım panelini açın.");
         m.put("Widget Image Styling", "Widget görseli biçimi");
         m.put("Round the widget photo corners and reduce brightness at night on the next update.",
                 "Bir sonraki güncellemede widget fotoğrafının köşelerini yuvarlayın ve gece parlaklığını azaltın.");

@@ -111,6 +111,8 @@ public final class LocketSettings {
             case FILM_FILTERS:
             case LUT_GRADING:
             case DUAL_PHOTOBOOTH:
+            case STUDIO_SHARE:
+            case FILM_STRIP:
             case DATE_STAMP:
             case DOODLE_STICKER:
             case DRAFTS_VAULT:

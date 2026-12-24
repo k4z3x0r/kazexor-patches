@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 50 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 52 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -177,7 +177,7 @@ public enum LocketPatchFeature {
             false
     ),
 
-    // 03 · Creative FX & Film Lab (7)
+    // 03 · Creative FX & Film Lab (9)
     FILM_FILTERS(
             "lk_kx_film_filters",
             Section.CREATIVE_LAB,
@@ -203,6 +203,24 @@ public enum LocketPatchFeature {
             "Ghép hai ảnh",
             "Place a second photo beside the first in the studio.",
             "Ghép ảnh thứ hai cạnh ảnh đầu trong phòng ảnh.",
+            false
+    ),
+    FILM_STRIP(
+            "lk_kx_film_strip",
+            Section.CREATIVE_LAB,
+            "Film Strip Poster",
+            "Dải ảnh phim",
+            "Arrange 2 to 4 selected photos in a vertical film strip.",
+            "Xếp từ 2 đến 4 ảnh đã chọn thành dải phim dọc.",
+            false
+    ),
+    STUDIO_SHARE(
+            "lk_kx_studio_share",
+            Section.CREATIVE_LAB,
+            "Studio Share Sheet",
+            "Bảng chia sẻ phòng ảnh",
+            "Save a JPEG copy and open the Android share sheet.",
+            "Lưu bản sao JPEG và mở bảng chia sẻ Android.",
             false
     ),
     DATE_STAMP(

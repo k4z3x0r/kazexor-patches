@@ -24,7 +24,8 @@ import static app.zaxor.extension.locket.LocketSettings.isActive;
 public final class LocketStudioActivity extends Activity {
     private static final int PICK = 1, SECOND = 2, LUT = 3, SAVE = 4, VIDEO = 5, MUTE = 6;
     private static final LocketPatchFeature[] TOOLS = { GALLERY_IMPORT, REAR_UNMIRROR, EXPOSURE_FOCUS,
-            FILM_FILTERS, LUT_GRADING, DUAL_PHOTOBOOTH, DATE_STAMP, DOODLE_STICKER, DRAFTS_VAULT };
+            FILM_FILTERS, LUT_GRADING, DUAL_PHOTOBOOTH, DATE_STAMP, DOODLE_STICKER, DRAFTS_VAULT,
+            FILM_STRIP, STUDIO_SHARE };
     private ImageView preview;
     private LinearLayout controls;
     private TextView status;
@@ -32,7 +33,7 @@ public final class LocketStudioActivity extends Activity {
     private Uri video;
     private Thread worker;
     private boolean vi, draw, mosaic;
-    private static final int GRID = 7, INSET = 8, STICKER = 9;
+    private static final int GRID = 7, INSET = 8, STICKER = 9, FILM_STRIP_PICK = 17, SHARE_JPEG = 18;
     static final String WIDGET_FRAMES = "app.zaxor.extension.locket.WIDGET_FRAMES";
     private static final int FRAME_PNG = 10, MOTION_PICK = 11, MOTION_EXPORT = 12, ANNIVERSARY_FOLDER = 13, TRIM_PICK = 14, LYRICS_AUDIO = 15, PHOTO_REEL = 16;
     private android.app.AlertDialog lyricsDialog;
@@ -227,6 +228,7 @@ public final class LocketStudioActivity extends Activity {
                 }
             });
         }
+        if (isActive(FILM_STRIP)) button(FILM_STRIP.getTitle(), () -> pick(FILM_STRIP_PICK, "image/*"));
         if (photos()) button(vi ? "Chọn ảnh" : "Choose photo", () -> pick(PICK, "image/*"));
         if (isActive(GALLERY_IMPORT)) button(AuroraI18n.localize("Export Motion Photo video", "Xuất video từ Motion Photo"),
                 () -> pick(MOTION_PICK, "image/*"));
@@ -248,6 +250,10 @@ public final class LocketStudioActivity extends Activity {
         }
         if (image == null || !photos()) return;
         button(vi ? "Lưu bản sao JPEG" : "Save JPEG copy", () -> create(SAVE, "image/jpeg", ".jpg"));
+        if (isActive(STUDIO_SHARE)) {
+            button(AuroraI18n.localize("Save and share JPEG", "Lưu và chia sẻ JPEG"),
+                    () -> create(SHARE_JPEG, "image/jpeg", ".jpg"));
+        }
         if (isActive(GALLERY_IMPORT) && image.getWidth() != image.getHeight()) {
             button(app.zaxor.aurora.AuroraI18n.localize("Fit square without cropping", "Tạo ảnh vuông không cắt"),
                     () -> {
@@ -367,7 +373,7 @@ public final class LocketStudioActivity extends Activity {
 
     private void pick(int code, String mime) {
         startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType(mime).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, code == GRID || code == PHOTO_REEL), code);
+                .setType(mime).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, code == GRID || code == PHOTO_REEL || code == FILM_STRIP_PICK), code);
     }
 
     private void create(int code, String mime, String suffix) {
@@ -417,6 +423,23 @@ public final class LocketStudioActivity extends Activity {
             if (!widgetFrameMode && isActive(VIDEO_FX)) reelDialog(data.getClipData());
             return;
         }
+        if (code == FILM_STRIP_PICK) {
+            if (!widgetFrameMode && isActive(FILM_STRIP)) {
+                android.content.ClipData clips = data.getClipData();
+                if (clips == null || !LocketFilmStrip.validCount(clips.getItemCount())) {
+                    status.setText(AuroraI18n.localize("Choose 2 to 4 photos", "Hãy chọn từ 2 đến 4 ảnh"));
+                    return;
+                }
+                Uri[] photos = new Uri[clips.getItemCount()];
+                for (int i = 0; i < photos.length; i++) {
+                    photos[i] = clips.getItemAt(i).getUri();
+                    if (photos[i] == null || !"content".equals(photos[i].getScheme())) return;
+                }
+                work(FILM_STRIP, () -> LocketFilmStrip.render(photos.length, i -> load(photos[i])),
+                        AuroraI18n.localize("Film strip ready", "Đã tạo dải ảnh phim"));
+            }
+            return;
+        }
         if (code == GRID) {
             if (image == null || !isActive(DUAL_PHOTOBOOTH)) return;
             android.content.ClipData clips = data.getClipData();
@@ -463,6 +486,13 @@ public final class LocketStudioActivity extends Activity {
             try (OutputStream output = getContentResolver().openOutputStream(uri)) { writePhoto(output); }
             return image;
         });
+        if (code == SHARE_JPEG && image != null && isActive(STUDIO_SHARE)
+                && android.provider.DocumentsContract.isDocumentUri(this, uri)) {
+            work(STUDIO_SHARE, () -> {
+                try (OutputStream output = getContentResolver().openOutputStream(uri, "wt")) { writePhoto(output); }
+                return image;
+            }, AuroraI18n.localize("JPEG copy saved", "Đã lưu bản sao JPEG"), () -> shareJpeg(uri));
+        }
         if (code == TRIM_PICK && isActive(VIDEO_FX)) {
             trimDialog(uri);
             return;
@@ -477,6 +507,21 @@ public final class LocketStudioActivity extends Activity {
         });
     }
 
+    static Intent jpegShareIntent(Uri uri) {
+        if (uri == null || !"content".equals(uri.getScheme())) throw new IllegalArgumentException("Content URI required");
+        Intent send = new Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, uri);
+        send.setClipData(android.content.ClipData.newRawUri("JPEG", uri));
+        return send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    }
+
+    private void shareJpeg(Uri uri) {
+        try {
+            startActivity(Intent.createChooser(jpegShareIntent(uri), null));
+        } catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            status.setText(AuroraI18n.localize("JPEG saved. Sharing unavailable.", "Đã lưu JPEG. Không thể chia sẻ."));
+        }
+    }
+
     private void writePhoto(OutputStream out) throws IOException {
         if (out == null || !image.compress(Bitmap.CompressFormat.JPEG, 92, out)) throw new IOException();
     }
@@ -488,6 +533,10 @@ public final class LocketStudioActivity extends Activity {
     }
 
     private void work(LocketPatchFeature feature, Edit edit, String completed) {
+        work(feature, edit, completed, null);
+    }
+
+    private void work(LocketPatchFeature feature, Edit edit, String completed, Runnable after) {
         if (worker != null) return;
         status.setText(vi ? "Đang xử lý…" : "Working…");
         worker = new Thread(() -> {
@@ -516,6 +565,7 @@ public final class LocketStudioActivity extends Activity {
                 status.setText(completed);
                 menu();
                 if (widgetFrameMode) status.setText(completed);
+                if (after != null) after.run();
             });
         }, "LocketStudio");
         worker.start();

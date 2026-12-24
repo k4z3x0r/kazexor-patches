@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 50 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 52 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -59,10 +59,12 @@ internal object LocketFeatureId {
     const val HQ_MEDIA = "lk_kx_hq_media"
     const val GALLERY_IMPORT = "lk_kx_gallery_import"
 
-    // 03 · Creative FX & Film Lab (7)
+    // 03 · Creative FX & Film Lab (9)
     const val FILM_FILTERS = "lk_kx_film_filters"
     const val LUT_GRADING = "lk_kx_lut_grading"
     const val DUAL_PHOTOBOOTH = "lk_kx_dual_photobooth"
+    const val FILM_STRIP = "lk_kx_film_strip"
+    const val STUDIO_SHARE = "lk_kx_studio_share"
     const val DATE_STAMP = "lk_kx_date_stamp"
     const val DOODLE_STICKER = "lk_kx_doodle_sticker"
     const val VIDEO_FX = "lk_kx_video_fx"
