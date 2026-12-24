@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.68",
+  "version": "1.163.0-dev.69",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -1354,6 +1354,15 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.12.02",
+              "versionCodes": {
+                "ARM64_V8A": 261202903
+              },
+              "isExperimental": true,
+              "minSdk": 29,
               "description": null
             }
           ]
