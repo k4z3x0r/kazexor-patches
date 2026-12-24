@@ -405,3 +405,33 @@ This is a shared source fix. The full Glass Inbox Filter Chips, Tags & Work
 Labels selection is still not declared for 261202903. No build, patched
 output or device run was performed. QA must test both toggles independently,
 account changes, locked and untagged chats, and recycled inbox rows.
+
+## Voice notes and message menu — source preparation
+
+On the pinned preview base, the normal message menu builder is in
+`classes5.dex` at `0x6c77b4`; its two object returns are outside try
+ranges, and the native menu item has the `(int, String, int)` constructor.
+The old combined tap fingerprint did not match. The preview callback
+(`classes4.dex` at `0x394278`, code units `0x1c`–`0x29`) reads the item ID,
+current message and label, calls the separate dispatcher (`classes5.dex`
+at `0x6ca440`), then applies the native keep-open or dismiss decision. The
+source adds a structurally matched dispatcher entry hook, outside the
+stock try ranges. It uses the actual receiver, item ID and message
+parameters; unconsumed actions resume at the original first instruction.
+The old inline callback route remains first choice on stable.
+
+Stock playback prepare and start candidates are in `classes5.dex` at
+`0x51627c` and `0x516608`. On preview, the two MediaRecorder configuration
+consumers and the metadata JSON builder are in `classes3.dex` at
+`0x499d28`, `0x3ecf64`, and `0x2bc280`. Checked the same shape on stock
+26.12.01 at `classes4.dex` `0x4b9a88`, `0x3c841c`, and `classes3.dex`
+`0x28c834`: each relevant result register goes directly to the expected
+MediaRecorder setter or integer JSON put. The patch now enforces that
+relationship before inserting an override. This is not a live PCM path.
+
+Voice tool and DSP suites remain off the preview allowlist: the shared
+runtime still uses legacy field fallbacks to identify the chat and message
+type. Prove those identities and the selected local file before enabling
+edit, save or transcription. Verify native reply/copy/delete, a replaced
+message/menu, normal and non-voice playback, switch-off, and both recorder
+modes. No Gradle, Morphe or device test was run.

@@ -2225,7 +2225,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HighQualityVoiceMessagesPatch.kt",
-          "line": 94,
+          "line": 118,
           "commit": "11aa4e6583898f2b94106c85cf9625b1ee0495d1",
           "anchor": "method.addInstructions(",
           "originalLine": 105
