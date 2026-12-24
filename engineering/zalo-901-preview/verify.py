@@ -19,6 +19,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",
+    "Recents Shield, Message Blur & Lockscreen Redactor",
 }
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {
     "Zalo custom app name",

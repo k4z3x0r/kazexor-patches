@@ -88,10 +88,10 @@ val zaloRecentsBlurNotifShieldPatch = patch(
     description = "Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("01 · Security & Privacy")
     dependsOn(
-        nativeSignaturePatch,
+        // All three controls use local view, lifecycle and notification hooks.
         hideInRecentsPatch,
         messageShieldPatch,
         notificationPrivacyShieldPatch,

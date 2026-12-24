@@ -6633,7 +6633,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationPrivacyShieldPatch.kt",
-          "line": 112,
+          "line": 145,
           "commit": "10307908fb46e6a40da93c6ed98f3c4ee2d5dc40",
           "anchor": "post.replaceInstruction(dispatchIdx, applyCall)",
           "originalLine": 93

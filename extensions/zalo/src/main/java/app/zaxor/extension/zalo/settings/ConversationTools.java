@@ -52,7 +52,7 @@ public final class ConversationTools implements ConversationMenuRegistry.Contrib
     public static Notification group(Notification n,Object model){
         if(n==null||model==null||n.getGroup()!=null)return n;
         try{
-            Context c=ctx(); if(!on(c,GROUP))return n;
+            Context c=ctx(); if(!on(c,GROUP)||!NotificationPrivacyShield.hasConversationSubtype(n))return n;
             java.lang.reflect.Method read=NotificationPrivacyShield.class.getDeclaredMethod("extractCidFromModel",Object.class);
             read.setAccessible(true);
             String id=(String)read.invoke(null,model);
