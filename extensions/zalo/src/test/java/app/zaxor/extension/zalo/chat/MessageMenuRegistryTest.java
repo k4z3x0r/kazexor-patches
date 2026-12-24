@@ -52,6 +52,20 @@ public class MessageMenuRegistryTest {
     }
 
     @Test
+    public void scopedTapRequiresTheSameObjectsAndAccount() {
+        Object message = new DummyMessage();
+        Object session = new Object();
+        MessageMenuRegistry.TapScope origin = new MessageMenuRegistry.TapScope(message, session, "101");
+        assertTrue(origin.matches(message, session, "101"));
+        assertFalse(origin.matches(new DummyMessage(), session, "101"));
+        assertFalse(origin.matches(message, new Object(), "101"));
+        assertFalse(origin.matches(message, null, "101"));
+        assertFalse(origin.matches(message, session, "102"));
+        assertFalse(origin.matches(message, session, null));
+        assertFalse(new MessageMenuRegistry.TapScope(message, session, "0").matches(message, session, "0"));
+    }
+
+    @Test
     public void dispatchesOnlyCustomTapsAndLeavesDismissalToHost() {
         assertEquals("xin chào", MessageMenuRegistry.extractText(new DummyMessage()));
 

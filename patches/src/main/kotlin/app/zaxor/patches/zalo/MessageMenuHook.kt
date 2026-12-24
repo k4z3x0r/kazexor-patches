@@ -253,6 +253,7 @@ internal fun installSharedMessageMenuHook(patchId: String) {
         check(dispatch.parameterTypes.map(CharSequence::toString) == listOf("I", messageType, MSG_STRING))
         val session = classDefBy(MSG_MENU_VIEW).instanceFields.single { it.type == sessionType }
         bakeStringStub(MESSAGE_MENU_REGISTRY, "bakedSessionField", session.name)
+        enableMessageMenuContributor("isScopedDispatcherApplied")
         val implementation = checkNotNull(dispatch.implementation)
         val paramStart = implementation.registerCount - 4
         check(paramStart > 0 && paramStart + 2 <= 255)

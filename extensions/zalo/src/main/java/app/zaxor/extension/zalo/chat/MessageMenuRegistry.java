@@ -6,11 +6,13 @@ package app.zaxor.extension.zalo.chat;
 
 import android.content.Context;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -35,7 +37,30 @@ public final class MessageMenuRegistry {
     }
 
     private static final CopyOnWriteArrayList<Contributor> CONTRIBUTORS = new CopyOnWriteArrayList<>();
+    private static final int MAX_SCOPED_MENUS = 32;
+    private static final WeakHashMap<Object, TapScope> SCOPED_MENUS = new WeakHashMap<>();
     private static volatile boolean defaultsRegistered;
+
+    static final class TapScope {
+        private final WeakReference<Object> message;
+        private final WeakReference<Object> session;
+        private final String account;
+
+        TapScope(Object message, Object session, String account) {
+            this.message = new WeakReference<>(message);
+            this.session = new WeakReference<>(session);
+            this.account = account;
+        }
+
+        boolean matches(Object candidate, Object chatSession, String activeAccount) {
+            return candidate != null && chatSession != null && candidate == message.get()
+                && chatSession == session.get() && knownAccount(account) && account.equals(activeAccount);
+        }
+    }
+
+    private static boolean knownAccount(String account) {
+        return account != null && !account.trim().isEmpty() && !"0".equals(account.trim());
+    }
 
     private MessageMenuRegistry() { }
 
@@ -93,12 +118,20 @@ public final class MessageMenuRegistry {
     /** Hooked right before return of {@code MessageContextMenuView.x6(Lh04;, Ldy3;, Z)}. */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static List appendAll(List nativeItems, Object menuView, Object message, Object chatSession) {
+        final boolean scoped = isScopedDispatcherApplied();
+        if (scoped && menuView != null) {
+            synchronized (SCOPED_MENUS) {
+                SCOPED_MENUS.remove(menuView);
+            }
+        }
         if (nativeItems == null || menuView == null || message == null) return nativeItems;
         try {
             ensureDefaultsRegistered();
             if (CONTRIBUTORS.isEmpty()) return nativeItems;
             Context context = extractContext(menuView);
             if (context == null) return nativeItems;
+            String account = scoped ? ZaloEnv.currentAccount(Patch.CORE) : null;
+            if (scoped && (chatSession == null || !knownAccount(account))) return nativeItems;
             ArrayList<Object> mutable = new ArrayList<>(nativeItems);
             int before = mutable.size();
             for (Contributor contributor : CONTRIBUTORS) {
@@ -108,7 +141,15 @@ public final class MessageMenuRegistry {
                     ZaxorLog.swallowedOnce(Patch.CORE, TAG, "message menu contributor append failed", failure);
                 }
             }
-            return mutable.size() == before ? nativeItems : mutable;
+            if (mutable.size() == before) return nativeItems;
+            if (scoped) {
+                if (!account.equals(ZaloEnv.currentAccount(Patch.CORE))) return nativeItems;
+                synchronized (SCOPED_MENUS) {
+                    if (SCOPED_MENUS.size() >= MAX_SCOPED_MENUS) return nativeItems;
+                    SCOPED_MENUS.put(menuView, new TapScope(message, chatSession, account));
+                }
+            }
+            return mutable;
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CORE, TAG, "appendAll failed", failure);
             return nativeItems;
@@ -120,15 +161,30 @@ public final class MessageMenuRegistry {
         return "";
     }
 
+    /** Baked only for a dispatcher with an independently resolved session field. */
+    public static boolean isScopedDispatcherApplied() {
+        return false;
+    }
+
     public static boolean onMenuTap(Object menuView, int itemId, Object message) {
-        if (menuView == null || message == null || (itemId >>> 16) != 0x5A58) return false;
+        if (menuView == null || (itemId >>> 16) != 0x5A58) return false;
+        final boolean scoped = isScopedDispatcherApplied();
+        if (!scoped && message == null) return false;
         Object session = null;
         try {
             session = findField(menuView.getClass(), bakedSessionField()).get(menuView);
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             // The message itself can supply the conversation ID.
         }
-        return handleClick(menuView, itemId, message, session);
+        if (scoped) {
+            TapScope scope;
+            synchronized (SCOPED_MENUS) {
+                scope = SCOPED_MENUS.remove(menuView);
+            }
+            // Consume our IDs only; a stale item must never reach native action dispatch.
+            if (scope == null || !scope.matches(message, session, ZaloEnv.currentAccount(Patch.CORE))) return true;
+        }
+        return handleClick(menuView, itemId, message, session) || scoped;
     }
 
     /** The native callback owns menu dismissal for both built-in and contributed items. */

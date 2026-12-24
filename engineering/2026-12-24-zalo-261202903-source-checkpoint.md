@@ -435,3 +435,20 @@ type. Prove those identities and the selected local file before enabling
 edit, save or transcription. Verify native reply/copy/delete, a replaced
 message/menu, normal and non-voice playback, switch-off, and both recorder
 modes. No Gradle, Morphe or device test was run.
+
+On preview, `classes3.dex` at `0x281fe8` has a concrete `getType()` that
+returns the message's integer field; the menu session has one field of
+the native `Conversation` type. The message-local path getter at
+`0x2827f0` is called by the stock forwarding path at `0x28df4c`.
+It has multiple media-dependent branches, so this does not establish
+which path a downloaded voice note takes or whether it exists.
+
+The new dispatcher consumes a custom action only once, and invokes its
+contributor only if the message object, chat-session object and signed-in
+account still match the menu build. A rebuild discards the old scope.
+Native IDs still go through the stock action dispatcher. The legacy
+dispatcher is unchanged. Added an unrun test for mismatched identities.
+On device, also verify native dismissal and that ordinary and floating
+chat menus pass the same message and session objects on build and tap;
+these are not established by the source change. Preview selection count
+is unchanged.
