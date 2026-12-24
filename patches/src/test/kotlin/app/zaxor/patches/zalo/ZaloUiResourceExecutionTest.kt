@@ -23,13 +23,19 @@ class ZaloUiResourceExecutionTest {
     @Test fun appliesUiCandidatesToStockInput() {
         val path = System.getenv("KZX_ZALO_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_STOCK_APK to pinned stock 261201901 base")
-        verify(File(checkNotNull(path)))
+        verify(File(checkNotNull(path)), preview = false)
+    }
+
+    @Test fun appliesPreviewCandidatesToPinnedStockInput() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        verify(File(checkNotNull(path)), preview = true)
     }
 
     companion object {
-        @JvmStatic fun main(args: Array<String>) = verify(File(args.single()))
+        @JvmStatic fun main(args: Array<String>) = verify(File(args.single()), preview = false)
 
-        private fun verify(apk: File) {
+        private fun verify(apk: File, preview: Boolean) {
             val digest = MessageDigest.getInstance("SHA-256")
             apk.inputStream().use { input ->
                 val buffer = ByteArray(64 * 1024)
@@ -39,11 +45,12 @@ class ZaloUiResourceExecutionTest {
                     digest.update(buffer, 0, count)
                 }
             }
-            assertEquals("ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
-                digest.digest().joinToString("") { "%02x".format(it) })
-            val selected = setOf(accessibleShareActionsPatch, readableChatResumePatch,
-                readablePhotoSelectionCountPatch, readableMentionJumpPatch, compactBirthdayCardsPatch,
-                quietReactionPickerPatch)
+            val expectedSha = if (preview) "2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444"
+                else "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20"
+            assertEquals(expectedSha, digest.digest().joinToString("") { "%02x".format(it) })
+            val common = setOf(accessibleShareActionsPatch, readableChatResumePatch,
+                readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch)
+            val selected = if (preview) common else common + compactBirthdayCardsPatch
             val readback = patch(name = "Zalo resource execution test readback") {
                 dependsOn(*selected.toTypedArray())
                 execute {

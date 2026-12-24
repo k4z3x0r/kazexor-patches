@@ -4,6 +4,8 @@
  */
 package app.zaxor.patches.zalo
 
+import app.morphe.patcher.patch.SupportedAbi
+
 import com.android.tools.smali.dexlib2.DexFileFactory
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.Opcodes
@@ -27,13 +29,28 @@ class QuietReactionPickerPatchTest {
     @Test fun optInWithoutDependencies() {
         assertFalse(quietReactionPickerPatch.default)
         assertTrue(quietReactionPickerPatch.dependencies.isEmpty())
-        assertEquals(32, checkNotNull(quietReactionPickerPatch.compatibility).single().targets.single().minSdk)
+        val targets = checkNotNull(quietReactionPickerPatch.compatibility).single().targets
+        assertEquals(2, targets.size)
+        assertEquals(32, targets.single { it.version == "26.12.01" }.minSdk)
+        val preview = targets.single { it.version == "26.12.02" }
+        assertEquals(29, preview.minSdk)
+        assertTrue(preview.isExperimental)
+        assertEquals(mapOf(SupportedAbi.ARM64_V8A to 261202903), preview.versionCodes)
     }
 
     @Test fun playDexHasOneMatchAndDriftFailsBeforeMutation() {
         val path = System.getenv("KZX_ZALO_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_STOCK_APK to verified 261201901 Play base")
-        val apk = File(checkNotNull(path))
+        verifyStockDex(File(checkNotNull(path)), "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20")
+    }
+
+    @Test fun previewDexSupportsBothHintOptions() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to verified 261202903 base")
+        verifyStockDex(File(checkNotNull(path)), "2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444")
+    }
+
+    private fun verifyStockDex(apk: File, expectedSha: String) {
         val sha = MessageDigest.getInstance("SHA-256")
         apk.inputStream().use { input ->
             val buffer = ByteArray(8192)
@@ -43,8 +60,7 @@ class QuietReactionPickerPatchTest {
                 sha.update(buffer, 0, size)
             }
         }
-        assertEquals("ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20",
-            sha.digest().joinToString("") { "%02x".format(it) })
+        assertEquals(expectedSha, sha.digest().joinToString("") { "%02x".format(it) })
         val dex = DexFileFactory.loadDexContainer(apk, Opcodes.getDefault())
         val candidate = dex.dexEntryNames.asSequence().flatMap { dex.getEntry(it)!!.dexFile.classes.asSequence() }
             .filter { it.type == "Lcom/zing/zalo/ui/widget/reaction/bottomsheet/ExpandReactionPickerBottomSheet;" }
