@@ -636,6 +636,56 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackRingtoneBindingsOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val selection = zaloCustomPerContactRingtonesPatch
+        val readback = patch(name = "Zalo ringtone menu bindings readback") {
+            dependsOn(selection)
+            execute {
+                fun baked(owner: String, name: String): String =
+                    mutableClassDefBy(owner).methods.single { it.name == name }
+                        .implementation!!.instructions.mapNotNull {
+                            (it as? ReferenceInstruction)?.reference as? StringReference
+                        }.single().string.also { assertTrue(it.isNotEmpty()) }
+                val model = baked(PER_CONTACT_SOUNDS, "bakedMyuClassName")
+                val cid = baked(PER_CONTACT_SOUNDS, "bakedCidGetter")
+                val type = baked(PER_CONTACT_SOUNDS, "bakedTypeGetter")
+                assertTrue(model.isNotEmpty() && cid != type)
+                val menu = ZaloConversationMenuAnchor.resolveMenuCreateMethod()
+                val calls = menu.implementation!!.instructions.mapNotNull {
+                    (it as? ReferenceInstruction)?.reference?.toString()
+                }
+                assertEquals(1, calls.count {
+                    it == "$CONVERSATION_MENU_REGISTRY->appendAll(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)V"
+                })
+                val menuClass = ZaloConversationMenuAnchor.MenuCreateFingerprint.originalClassDef
+                val rowField = baked(CONVERSATION_MENU_REGISTRY, "bakedRowField")
+                assertEquals(menu.parameterTypes.single().toString(), menuClass.fields.single { it.name == rowField }.type)
+                val itemField = baked(CONVERSATION_MENU_REGISTRY, "bakedClickedField")
+                val itemClass = baked(CONVERSATION_MENU_REGISTRY, "bakedItemClass")
+                assertEquals("L${itemClass.replace('.', '/')};", menuClass.fields.single { it.name == itemField }.type)
+                assertTrue(baked(CONVERSATION_MENU_REGISTRY, "bakedRowIdMethod").isNotEmpty())
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-ringtone-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(selection, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Ringtone application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyPreviewOled(includeBehavior: Boolean) {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")

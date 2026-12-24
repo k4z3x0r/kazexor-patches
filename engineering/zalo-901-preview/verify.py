@@ -25,6 +25,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",
     "Non-Root Fast Push Accelerator & Keep-Alive",
+    "Custom & Per-Contact Notification Ringtones",
     "Recents Shield, Message Blur & Lockscreen Redactor",
 }
 PREVIEW_SELECTIONS = UI_SELECTIONS.keys() | {

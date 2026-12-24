@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 21 named selections explicitly declare the experimental
-  ARM64 target; the remaining 64 do not declare it. The `dev.71` catalog
+- Source candidate: 22 named selections explicitly declare the experimental
+  ARM64 target; the remaining 63 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -55,7 +55,7 @@ service start/stop and omitted-patch control cases. No delivery-latency
 improvement has been measured. The old `x8s.b` warning already has a
 configuration-locale fallback; it does not establish a Fast Push crash.
 
-## Custom & Per-Contact Notification Ringtones — partial port
+## Custom & Per-Contact Notification Ringtones
 
 On the pinned stock base, the notification compat constructor
 (`classes2.dex` `0x5ba3c8`) takes the parent of the notification model and
@@ -71,7 +71,18 @@ stock channel. Added unrun regression tests for those rules.
 The global ringtone data source (`classes5.dex` `0x4c6db4`), one-shot
 data source (`classes4.dex` `0x441090`), and channel factory
 (`classes2.dex` `0x2330fc`) were observed. Chat Info presenter and click
-candidates are in `classes5.dex` at `0x6d7130` and `0x29c10c`; the shared
-row mapper, append and menu interactions have not all been checked.
-No experimental target for the full selection yet; the preview total
-does not change from this fix.
+anchors are in `classes5.dex` at `0x6d7130` and `0x29c10c`; the v2 row mapper
+is at `0x24883c` and list append at `0x234b68` (code-unit offset `0x4c2`).
+The existing native menu still returns the row list into the same register
+shape (`0x6c62cc`); the click routine reads the thread ID at `0x6c6934`.
+The menu item moved to a new class with a matching constructor and `NORMAL`
+enum (`classes4.dex`, `0x4b0430`). The Kotlin hook now derives the ID
+getter, row/item fields and constructor types instead of relying on
+names from the old APK. The pinned 26.12.01 stock input has the equivalent
+menu/model contracts with its own names. Removed the signing dependency
+from this feature's path without changing signing code.
+
+Added a pinned-input fixture for the menu and ringtone binding. Static
+source and APK observations do not establish successful Morphe application
+or actual playback; fixtures are unrun. On a device, test global tones, two
+distinct contact tones, silence, locked chats, calls, and both menu entries.

@@ -42,9 +42,9 @@ private object PerContactNotifPosterFingerprint : Fingerprint(
 )
 
 internal val perContactSoundPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch, customSoundsPatch, chatInfoRowsPatch)
+    dependsOn(customSoundsPatch, chatInfoRowsPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {

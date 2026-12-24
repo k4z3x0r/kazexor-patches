@@ -40,6 +40,13 @@ public final class ConversationMenuRegistry {
 
     private ConversationMenuRegistry() { }
 
+    private static String bakedRowField() { return ""; }
+    private static String bakedRowIdMethod() { return ""; }
+    private static String bakedClickedField() { return ""; }
+    private static String bakedItemClass() { return ""; }
+    private static String bakedBadgeClass() { return ""; }
+    private static String bakedItemTypeClass() { return ""; }
+
     public static void register(Contributor contributor) {
         if (contributor != null && !CONTRIBUTORS.contains(contributor)) {
             CONTRIBUTORS.add(contributor);
@@ -101,7 +108,7 @@ public final class ConversationMenuRegistry {
         if (menuView == null) return false;
         try {
             ensureDefaultsRegistered();
-            Field clickedField = findField(menuView.getClass(), "I1");
+            Field clickedField = findField(menuView.getClass(), bakedClickedField());
             Object clicked = clickedField.get(menuView);
             if (clicked == null) return false;
             Method getId = ZaloReflectCache.findPublicMethod(clicked.getClass(), "getId");
@@ -111,7 +118,7 @@ public final class ConversationMenuRegistry {
             int itemId = (Integer) idObj;
 
             Context context = extractContext(menuView);
-            Object row = findField(menuView.getClass(), "E1").get(menuView);
+            Object row = findField(menuView.getClass(), bakedRowField()).get(menuView);
             String convId = extractConvId(row);
             // Clear Zalo's pending clicked-item field (`I1`) BEFORE invoking contributors so:
             // (1) re-entrant Y6() calls during dialog presentation never re-fire the contributor,
@@ -150,22 +157,22 @@ public final class ConversationMenuRegistry {
         }
     }
 
-    /** Builds a native Zalo popover menu row ({@code hnj}) compatible with 26.12.01. */
+    /** Builds a native Zalo popover row using the selected APK's validated constructor. */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public static Object createItem(Object menuView, int itemId, Drawable icon, String title) throws Exception {
         ClassLoader cl = menuView.getClass().getClassLoader();
-        Class<?> itemCls = ZaloReflectCache.findClass(cl, "hnj");
-        Class<?> typeCls = ZaloReflectCache.findClass(cl, "knj");
-        Class<?> badgeCls = ZaloReflectCache.findClass(cl, "v91");
+        Class<?> itemCls = ZaloReflectCache.findClass(cl, bakedItemClass());
+        Class<?> typeCls = ZaloReflectCache.findClass(cl, bakedItemTypeClass());
+        Class<?> badgeCls = ZaloReflectCache.findClass(cl, bakedBadgeClass());
         if (itemCls == null || typeCls == null || badgeCls == null) {
-            throw new ClassNotFoundException("Missing Zalo popover menu model classes (hnj/knj/v91)");
+            throw new ClassNotFoundException("Missing bound Zalo popover menu model classes");
         }
         Object normalType = Enum.valueOf((Class<Enum>) typeCls, "NORMAL");
         Constructor<?> ctor = ZaloReflectCache.findConstructor(
             itemCls, int.class, Drawable.class, String.class, boolean.class, badgeCls, typeCls, int.class
         );
         if (ctor == null) {
-            throw new NoSuchMethodException("hnj.<init>(int, Drawable, String, boolean, v91, knj, int)");
+            throw new NoSuchMethodException("Bound Zalo popover menu item constructor");
         }
         return ctor.newInstance(itemId, icon, title, true, null, normalType, 0);
     }
@@ -215,7 +222,8 @@ public final class ConversationMenuRegistry {
             Method m = cachedConvIdMethod;
             if (m == null || cachedConvRowClass != cls) {
                 Method resolved = null;
-                for (String name : new String[] { "e", "getId", "getUid", "getConvId", "getThreadId" }) {
+                for (String name : new String[] { bakedRowIdMethod(), "e", "getId", "getUid", "getConvId", "getThreadId" }) {
+                    if (name.isEmpty()) continue;
                     resolved = ZaloReflectCache.findMethod(cls, name);
                     if (resolved != null && resolved.getReturnType() == String.class) break;
                     resolved = null;

@@ -74,8 +74,8 @@ private object OneShotNotificationFingerprint : Fingerprint(
 )
 
 internal val customSoundsPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(nativeSignaturePatch, soundProviderPatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
+    dependsOn(soundProviderPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {

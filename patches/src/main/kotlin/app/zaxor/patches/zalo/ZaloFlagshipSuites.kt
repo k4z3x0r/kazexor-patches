@@ -874,10 +874,10 @@ val zaloCustomPerContactRingtonesPatch = patch(
     description = "Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("06 · Notifications")
     dependsOn(
-        nativeSignaturePatch,
+        // The ringtone, notification and menu hooks do not require a signing dependency.
         customSoundsPatch,
         perContactSoundPatch,
     )
