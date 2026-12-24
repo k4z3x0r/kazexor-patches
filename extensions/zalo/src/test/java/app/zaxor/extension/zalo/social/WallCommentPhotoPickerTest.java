@@ -20,6 +20,16 @@ import java.util.List;
 public class WallCommentPhotoPickerTest {
 
     @Test
+    public void pickerResultRequiresSameOriginalBindingAndKnownAccount() {
+        Object original = new Object();
+        assertTrue(WallCommentPhotoPicker.samePickerOwner(original, original, "one", "one"));
+        assertFalse(WallCommentPhotoPicker.samePickerOwner(original, new Object(), "one", "one"));
+        assertFalse(WallCommentPhotoPicker.samePickerOwner(original, original, "one", "two"));
+        assertFalse(WallCommentPhotoPicker.samePickerOwner(original, original, null, null));
+        assertFalse(WallCommentPhotoPicker.samePickerOwner(original, original, "", ""));
+    }
+
+    @Test
     public void selectPickerActionPrefersGooglePhotosThenSystemPickerThenChooser() {
         assertEquals(Intent.ACTION_GET_CONTENT, WallCommentPhotoPicker.selectPickerAction(35, true));
         assertEquals(Intent.ACTION_GET_CONTENT, WallCommentPhotoPicker.selectPickerAction(29, true));

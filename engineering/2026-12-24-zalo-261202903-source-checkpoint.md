@@ -316,3 +316,22 @@ On device, check all options off, JPEG High/Pro, normal video vs. video
 quality override, and a separate Skip Re-Encode test on supported
 hardware. No output resolution, frame rate, timing or device behavior
 was measured, and the written regression cases were not run.
+
+## Wall and comment photo picker — source preparation
+
+The old picker used global per-surface "latest" host references when an
+external picker result arrived after opening another composer. It now
+binds the request to the original activity, live anchor, binding and
+signed-in account. A recreated picker fragment has no valid request and
+discards the result. Recheck the same destination after asynchronous copy
+and remove newly copied files if that destination is gone. No URI
+authority, read-grant or file validation rules were relaxed.
+
+This does not prove delivery into a still-attached composer whose target
+changes without rebinding. Test normal selection, cancel, detaching or
+recycling the composer, activity recreation, changing account and turning
+the switch off during import. The source test covers the binding/account
+predicate only and was not run. The bundled original-photo selection also
+forces separate subscription/configuration predicates; that override
+is not part of this port. Neither that selection nor Metered Network
+Photo Rules was enabled on 261202903.
