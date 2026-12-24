@@ -125,3 +125,25 @@ The fixture checks a sole enabled original alias, preset aliases, label
 inheritance and stock launcher-category removal. It has not run. Device
 acceptance includes switching back to the original icon, pinned shortcut,
 badge, cold splash, user-provided assets and omitted-patch behavior.
+
+## Chat history export and Entity Studio — partial port
+
+The new base has candidate store entry points in `classes.dex`: single
+message resolver `0x2cec38`, default store getter `0x18a27c`, and bounded
+list reader `0x2cf778`. In `classes3.dex` the text send path `0x2b5f30`
+stores its text into the builder at code-unit offset `0x7c`, and builder
+`0x278d00` forwards that field to the message. This confirms the text
+binding but not the sender, timestamp, cached media, or visibility of
+every returned record. The list reader has a persistent fallback as well
+as an in-memory path; successful matching alone does not prove its records
+are equivalent to what the host currently shows. Do not enable either
+selection for 261202903 yet.
+
+Both explicit export actions and Entity Studio now bind authorization to
+the account that opened the prompt. Recheck the same account before reads
+and again before publishing a result or writing a file. Keep old lock
+checks for non-authorized requests; do not transfer an authenticated
+result to a replacement Activity. These checks detect a changed account
+at guarded points, not an atomic account-switch barrier. No host data or
+lock state was changed. Unit test for null, switched and matching account
+identities added but not run under the source-only constraint.
