@@ -148,16 +148,19 @@ public final class ZaxorExtras {
      * (or 25 Mbps / ultrafast when Skip Re-Encode mode is enabled).
      */
     public static void applyHighVideoQuality(Object config) {
-        configureVideoQuality(config, isHighVideoQualityForced(), isVideoSkipReencodeEnabled());
+        configureVideoQuality(config, isHighVideoQualityForced(), isVideoSkipReencodeEnabled(), bakedVideoConfigFields());
     }
 
-    static void configureVideoQuality(Object config, boolean forceHigh, boolean skipReencode) {
+    private static String bakedVideoConfigFields() { return ""; }
+
+    static void configureVideoQuality(Object config, boolean forceHigh, boolean skipReencode, String binding) {
         if (config == null || (!skipReencode && !forceHigh)) return;
         try {
             Class<?> cls = config.getClass();
             String bitrate = skipReencode ? String.valueOf(SKIP_REENCODE_BITRATE) : "8000000";
-            String[] names = {"a", "b", "c", "d", "e", "f"};
+            String[] names = binding.split(",", -1);
             String[] values = {"1080p", bitrate, bitrate, "60", "high", "ultrafast"};
+            if (names.length != values.length) return;
             Field[] fields = new Field[skipReencode ? names.length : names.length - 1];
             for (int i = 0; i < fields.length; i++) {
                 Field field = cls.getField(names[i]);

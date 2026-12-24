@@ -27,6 +27,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Notification Burst Cooldown & History Log",
     "Conversation Notification Groups and Quiet Hours",
     "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
+    "Pro Camera & 1080p Video Capture",
     "Non-Root Fast Push Accelerator & Keep-Alive",
     "Custom & Per-Contact Notification Ringtones",
     "Inbox Privacy Declutter & Compact Layout",

@@ -53,9 +53,8 @@ private object PhotoQualityJsonConfigFingerprint : Fingerprint(
 )
 
 internal val improveCameraQualityPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
@@ -84,6 +83,11 @@ internal val improveCameraQualityPatch = patch {
         } ?: error("Expected Number.intValue() + move-result after CaptureRequest.JPEG_QUALITY")
 
         val qualityReg = (camInsns[intValIdx + 1] as OneRegisterInstruction).registerA
+        val narrow = camInsns[intValIdx + 2] as com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+        val box = camInsns[intValIdx + 3] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+        check(narrow.opcode == Opcode.INT_TO_BYTE && narrow.registerA == qualityReg && narrow.registerB == qualityReg &&
+            box.opcode == Opcode.INVOKE_STATIC && box.registerCount == 1 && box.registerC == qualityReg &&
+            (box as ReferenceInstruction).reference.toString() == "Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;")
         camMethod.addInstructions(
             intValIdx + 2,
             """

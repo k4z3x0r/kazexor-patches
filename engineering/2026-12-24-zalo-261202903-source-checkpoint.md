@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 26 named selections explicitly declare the experimental
-  ARM64 target; the remaining 59 do not declare it. The `dev.71` catalog
+- Source candidate: 27 named selections explicitly declare the experimental
+  ARM64 target; the remaining 58 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -282,7 +282,7 @@ removal in those cases. Test Mosaic/CCCD on a synthetic image and verify
 that an incorrect or decoy PIN cannot open the primary vault. No device,
 Morphe or Java fixture was run for this source preview.
 
-## Pro Camera & 1080p Video Capture — source preparation
+## Pro Camera & 1080p Video Capture
 
 The camera JSON hook now distinguishes the static parameter from the
 instance receiver and verifies the destination register width before
@@ -292,8 +292,27 @@ needed for the selected mode before its first write; an absent or
 incompatible preset no longer leaves resolution, bitrate and frame rate
 partially overwritten. Added a regression case for a missing preset.
 
-Keep this suite off preview until the JPEG register flow, JSON layout,
-stock video config fields and native encoder inputs have been checked on
-the pinned build. On device, check all options off, JPEG High/Pro, normal
-video vs. video quality override, and a separate Skip Re-Encode test on
-supported hardware. The new regression was authored but not run.
+Read-only DEX inspection found the same JPEG value flow on both pinned
+inputs: `classes2.dex` code item `0x20ac48` (preview), `0x20cfac` (stable).
+At instruction offsets `0xc7`–`0xcc`, `Number.intValue` is followed by a
+result in register 14, narrowed and boxed in that register; the boxed
+value reaches the `JPEG_QUALITY` option. The static photo JSON parser
+is in `classes.dex` at `0x183074` (preview) / `0x182260` (stable). The
+preview parser reads the chat, feed and story sections and top-level
+`jpegQuality`.
+
+In `classes.dex` the video JSON parser is at `0x372808` / `0x372394`;
+it stores resolution, bitrate, bitrateBlend, frameRate, profile and
+preset in distinct instance fields before calling the stock clamp.
+The clamp symbol changed between versions. The hook now finds the
+unique clamp call and derives the fields from their JSON keys, argument
+registers, returned values and stores. The no-argument float resolution
+getter and six-string constructor retain their anchors. In `classes4.dex`
+the encoder at `0x8537f8` / `0x84bc20` retains the max-size string and
+bitrate, preset and max-size native setter calls. No signing change is
+required. The selection target is experimental and source-only.
+
+On device, check all options off, JPEG High/Pro, normal video vs. video
+quality override, and a separate Skip Re-Encode test on supported
+hardware. No output resolution, frame rate, timing or device behavior
+was measured, and the written regression cases were not run.

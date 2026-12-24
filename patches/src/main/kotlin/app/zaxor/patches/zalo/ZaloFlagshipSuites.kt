@@ -289,10 +289,10 @@ val zaloProCameraVideoCapturePatch = patch(
     description = "Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("02 · Calls & Media")
     dependsOn(
-        nativeSignaturePatch,
+        // Capture and transcode hooks do not depend on signing changes.
         improveCameraQualityPatch,
         forceHighestVideoQualityPatch,
     )

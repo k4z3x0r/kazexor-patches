@@ -75,7 +75,7 @@ public class ZaxorExtrasTest {
     @Test
     public void highVideoQualityUpgradesAllFiveFields() {
         FakeVideoConfig cfg = new FakeVideoConfig();
-        ZaxorExtras.configureVideoQuality(cfg, true, false);
+        ZaxorExtras.configureVideoQuality(cfg, true, false, "a,b,c,d,e,f");
         assertEquals("1080p", cfg.a);
         assertEquals("8000000", cfg.b);
         assertEquals("8000000", cfg.c);
@@ -86,7 +86,7 @@ public class ZaxorExtrasTest {
     @Test
     public void unsupportedSkipReencodePresetDoesNotMutateEarlierFields() {
         FakeVideoConfig cfg = new FakeVideoConfig();
-        ZaxorExtras.configureVideoQuality(cfg, true, true);
+        ZaxorExtras.configureVideoQuality(cfg, true, true, "a,b,c,d,e,f");
         assertEquals("480p", cfg.a);
         assertEquals("1300000", cfg.b);
         assertEquals("1300000", cfg.c);

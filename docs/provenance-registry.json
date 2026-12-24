@@ -6420,14 +6420,14 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ImproveCameraQualityPatch.kt",
-          "line": 87,
+          "line": 91,
           "commit": "3acb20d29afcf55777dd1b359b89e73f11f46e4b",
           "anchor": "camMethod.addInstructions(",
           "originalLine": 91
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ForceHighestVideoQualityPatch.kt",
-          "line": 90,
+          "line": 118,
           "commit": "5f61326bf9a80dec3806f2d7eb58636cae56ff3a",
           "anchor": "parseMethod.addInstructions(",
           "originalLine": 87
