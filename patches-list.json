@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.163.0-dev.47",
+  "version": "1.163.0-dev.48",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -4312,6 +4312,35 @@
       "options": []
     },
     {
+      "name": "Locket Photo Upload Size",
+      "description": "Show the local photo size in bytes before a new upload.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": {
+                "ARM64_V8A": 688
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Play Store Update Shield",
       "description": "Raises the APK version code to discourage automatic replacement by the Play Store.",
       "default": false,
@@ -4338,35 +4367,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Locket Photo Upload Size",
-      "description": "Show the local photo size in bytes before a new upload.",
-      "default": true,
-      "category": "02 · Camera & Capture Studio",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": "#FFB800",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.6.2",
-              "versionCodes": {
-                "ARM64_V8A": 688
-              },
-              "isExperimental": false,
-              "minSdk": 32,
               "description": null
             }
           ]

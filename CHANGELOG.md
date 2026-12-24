@@ -1,3 +1,9 @@
+## [1.163.0-dev.48](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.47...v1.163.0-dev.48) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** show byte count for prepared photo uploads ([837fffb](https://github.com/k4z3x0r/kazexor-patches/commit/837fffbef745beb14d95f9b62c6f1bb1ba5ba0dc))
+
 ## [1.163.0-dev.47](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.46...v1.163.0-dev.47) (2026-12-24)
 
 ### ✨ New Features
