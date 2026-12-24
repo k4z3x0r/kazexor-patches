@@ -12,12 +12,16 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -268,6 +272,40 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertSame(newParams, button.getLayoutParams());
         assertEquals(96, newParams.width);
         assertEquals(21f, button.getTranslationX(), 0f);
+    }
+
+    @Test
+    public void chatHeaderRestoresOwnedTextAndLeavesNewHostStylingAlone() {
+        TextView title = new TextView(activity);
+        ColorStateList stockTitle = ColorStateList.valueOf(0xff784626);
+        title.setTextColor(stockTitle);
+        title.setShadowLayer(3f, 1f, 2f, 0xFF224466);
+        ImageView icon = new ImageView(activity);
+        icon.setImageDrawable(new ColorDrawable(0xFFFFFFFF));
+        ColorFilter stockFilter = new PorterDuffColorFilter(0xFF135790, PorterDuff.Mode.SRC_IN);
+        ColorFilter hostUpdate = new PorterDuffColorFilter(0xFF246801, PorterDuff.Mode.SRC_IN);
+        icon.setColorFilter(stockFilter);
+        ChatScreenGlass.HeaderGlassStyle style = new ChatScreenGlass.HeaderGlassStyle();
+
+        style.title(title, 2f, false);
+        style.tint(icon, 0xff121314);
+        assertNotSame(stockTitle, title.getTextColors());
+        assertNotSame(stockFilter, icon.getColorFilter());
+        assertEquals(1.5f, title.getShadowRadius(), 0f);
+        style.restore();
+        assertSame(stockTitle, title.getTextColors());
+        assertSame(stockFilter, icon.getColorFilter());
+        assertEquals(3f, title.getShadowRadius(), 0f);
+        assertEquals(1f, title.getShadowDx(), 0f);
+        assertEquals(2f, title.getShadowDy(), 0f);
+
+        style.title(title, 2f, false);
+        style.tint(icon, 0xff121314);
+        title.setShadowLayer(6f, 4f, 2f, 0xFFAACCEE);
+        icon.setColorFilter(hostUpdate);
+        style.restore();
+        assertEquals(6f, title.getShadowRadius(), 0f);
+        assertSame(hostUpdate, icon.getColorFilter());
     }
 
     @Test

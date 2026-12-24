@@ -21,6 +21,13 @@ replacement layout parameters and animations are not overwritten during
 restore. Source-level regression cases cover button switches, repeated
 alignment and host rebinding; no test execution in this pass.
 
-Header tint and window status bar state remain separate live-toggle checks
-before enabling the whole Liquid Glass suite on 26.12.02 ARM64. No target
-or release change.
+The chat header restores colors, title shadows and owned icon filters when
+glass stops, the header hides, or dark theme takes over. A newer host value
+is retained. Custom icon drawables are left alone unless the action owns
+the drawable callback and the framework drawable supports filter read-back.
+The avatar and middle title container remain outside the icon tint walk.
+Regression coverage was written, not run.
+
+Window status bar state and the separate search-header path still need
+live-toggle checks before enabling the whole Liquid Glass suite on
+26.12.02 ARM64. No target or release change.

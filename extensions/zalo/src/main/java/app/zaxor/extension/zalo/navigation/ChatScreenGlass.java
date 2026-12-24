@@ -7,17 +7,22 @@ package app.zaxor.extension.zalo.navigation;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.VectorDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -582,7 +587,7 @@ public final class ChatScreenGlass {
         final View initialTitle = headerButton(header, "getMiddleTitleItem");
         final View initialSubtitle = headerButton(header, "getMiddleSubTitleItem");
         final float density = composerView.getResources().getDisplayMetrics().density;
-        final WeakHashMap<View, Object> tintedIcons = new WeakHashMap<>();
+        final HeaderGlassStyle headerStyle = new HeaderGlassStyle();
         final WeakHashMap<View, int[]> headerStartPaddings = new WeakHashMap<>();
         final int[] actionBtnLoc = new int[2];
         final int[] titleLoc = new int[2];
@@ -596,6 +601,7 @@ public final class ChatScreenGlass {
                 editorColors.restore();
                 editorStyle.restore();
                 actionStyle.restore();
+                headerStyle.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 return true;
             }
@@ -621,16 +627,17 @@ public final class ChatScreenGlass {
                     LiquidGlassNav.applySearchStatusBar(headerRef);
                 }
                 if (!dark) {
-                    makeHeaderTextReadable(title, density, false);
-                    makeHeaderTextReadable(subtitle, density, true);
+                    headerStyle.title(title, density, false);
+                    headerStyle.title(subtitle, density, true);
                     tintHeaderActionControls(headerRef, backBtn, title, subtitle,
-                        LiquidGlassNav.resolveAccentColor(false), tintedIcons);
+                        LiquidGlassNav.resolveAccentColor(false), headerStyle);
                 } else {
-                    clearHeaderTextHalo(title);
-                    clearHeaderTextHalo(subtitle);
+                    headerStyle.restore();
                 }
             } else {
                 headerStrip.hide();
+                headerStyle.restore();
+                restoreHeaderStartPaddings(headerStartPaddings);
             }
 
             if (inputView.isShown() && emojiBtn.isShown() && inputView.getHeight() > 0) {
@@ -693,6 +700,7 @@ public final class ChatScreenGlass {
                 editorColors.restore();
                 editorStyle.restore();
                 actionStyle.restore();
+                headerStyle.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 ViewTreeObserver vto = v.getViewTreeObserver();
                 if (vto != null && vto.isAlive()) {
@@ -1012,26 +1020,110 @@ public final class ChatScreenGlass {
         return (r * 299 + g * 587 + b * 114) / 1000 > 180;
     }
 
-    private static void makeHeaderTextReadable(View view, float density, boolean muted) {
-        if (!(view instanceof TextView)) return;
-        TextView tv = (TextView) view;
-        int ink = muted ? LiquidGlassNav.LIGHT_HEADER_HINT : LiquidGlassNav.LIGHT_HEADER_INK;
-        if (tv.getCurrentTextColor() != ink) {
-            tv.setTextColor(ink);
-        }
-        float radius = Math.max(1f, density * 0.75f);
-        int halo = 0xAAFFFFFF;
-        if (tv.getShadowRadius() != radius || tv.getShadowColor() != halo
-                || tv.getShadowDx() != 0f || tv.getShadowDy() != 0f) {
-            tv.setShadowLayer(radius, 0f, 0f, halo);
-        }
-    }
+    static final class HeaderGlassStyle {
+        private static final class Shadow {
+            final float radius, dx, dy;
+            final int color;
 
-    private static void clearHeaderTextHalo(View view) {
-        if (!(view instanceof TextView)) return;
-        TextView tv = (TextView) view;
-        if (tv.getShadowRadius() != 0f) {
-            tv.setShadowLayer(0f, 0f, 0f, 0);
+            Shadow(float radius, float dx, float dy, int color) {
+                this.radius = radius;
+                this.dx = dx;
+                this.dy = dy;
+                this.color = color;
+            }
+
+            static Shadow read(TextView view) {
+                return new Shadow(view.getShadowRadius(), view.getShadowDx(), view.getShadowDy(), view.getShadowColor());
+            }
+
+            boolean matches(TextView view) {
+                return radius == view.getShadowRadius() && dx == view.getShadowDx()
+                    && dy == view.getShadowDy() && color == view.getShadowColor();
+            }
+
+            void apply(TextView view) { view.setShadowLayer(radius, dx, dy, color); }
+        }
+
+        private static final class Applied<T> {
+            final T original, value;
+            final int color;
+
+            Applied(T original, T value, int color) {
+                this.original = original;
+                this.value = value;
+                this.color = color;
+            }
+        }
+        private final SearchScreenGlass.SearchTextColors titleColors = new SearchScreenGlass.SearchTextColors();
+        private final WeakHashMap<TextView, Applied<Shadow>> shadows = new WeakHashMap<>();
+        private final WeakHashMap<TextView, Applied<ColorStateList>> compoundTints = new WeakHashMap<>();
+        private final WeakHashMap<ImageView, Applied<ColorFilter>> imageFilters = new WeakHashMap<>();
+        private final WeakHashMap<Drawable, Applied<ColorFilter>> drawableFilters = new WeakHashMap<>();
+
+        void title(View view, float density, boolean muted) {
+            if (!(view instanceof TextView text)) return;
+            int ink = muted ? LiquidGlassNav.LIGHT_HEADER_HINT : LiquidGlassNav.LIGHT_HEADER_INK;
+            if (text.getCurrentTextColor() != ink) titleColors.setText(text, ink);
+            Shadow target = new Shadow(Math.max(1f, density * 0.75f), 0f, 0f, 0xAAFFFFFF);
+            if (target.matches(text)) return;
+            Applied<Shadow> previous = shadows.get(text);
+            Shadow original = previous != null && previous.value.matches(text) ? previous.original : Shadow.read(text);
+            target.apply(text);
+            shadows.put(text, new Applied<>(original, Shadow.read(text), target.color));
+        }
+
+        void tint(TextView view, int color) {
+            ColorStateList current = view.getCompoundDrawableTintList();
+            Applied<ColorStateList> prior = compoundTints.get(view);
+            boolean owned = prior != null && current == prior.value;
+            if (owned && prior.color == color) return;
+            view.setCompoundDrawableTintList(ColorStateList.valueOf(color));
+            compoundTints.put(view, new Applied<>(owned ? prior.original : current,
+                view.getCompoundDrawableTintList(), color));
+        }
+
+        void tint(ImageView view, int color) {
+            if (view.getDrawable() == null) return;
+            ColorFilter current = view.getColorFilter();
+            Applied<ColorFilter> prior = imageFilters.get(view);
+            boolean owned = prior != null && current == prior.value;
+            if (owned && prior.color == color) return;
+            view.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+            if (view.getColorFilter() != current)
+                imageFilters.put(view, new Applied<>(owned ? prior.original : current, view.getColorFilter(), color));
+        }
+
+        void tint(Drawable icon, int color) {
+            // Unknown wrappers may accept a filter but not expose it for read-back.
+            if (icon.getClass() != BitmapDrawable.class && icon.getClass() != VectorDrawable.class) return;
+            ColorFilter current = icon.getColorFilter();
+            Applied<ColorFilter> prior = drawableFilters.get(icon);
+            boolean owned = prior != null && current == prior.value;
+            if (owned && prior.color == color) return;
+            icon.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+            if (icon.getColorFilter() != current)
+                drawableFilters.put(icon, new Applied<>(owned ? prior.original : current, icon.getColorFilter(), color));
+        }
+
+        void restore() {
+            titleColors.restore();
+            shadows.forEach((view, state) -> {
+                if (view != null && state.value.matches(view)) state.original.apply(view);
+            });
+            compoundTints.forEach((view, state) -> {
+                if (view != null && view.getCompoundDrawableTintList() == state.value)
+                    view.setCompoundDrawableTintList(state.original);
+            });
+            imageFilters.forEach((view, state) -> {
+                if (view != null && view.getColorFilter() == state.value) view.setColorFilter(state.original);
+            });
+            drawableFilters.forEach((icon, state) -> {
+                if (icon != null && icon.getColorFilter() == state.value) icon.setColorFilter(state.original);
+            });
+            shadows.clear();
+            compoundTints.clear();
+            imageFilters.clear();
+            drawableFilters.clear();
         }
     }
 
@@ -1045,14 +1137,14 @@ public final class ChatScreenGlass {
             View title,
             View subtitle,
             int color,
-            WeakHashMap<View, Object> tintedCache
+            HeaderGlassStyle style
     ) {
         if (backBtn != null) {
-            tintHeaderActionLeaf(backBtn, color, tintedCache);
+            tintHeaderActionLeaf(backBtn, color, style);
         }
         if (!(headerRef instanceof ViewGroup)) return;
         View titleContainer = resolveTitleContainer(headerRef, backBtn, title, subtitle);
-        tintHeaderActionsWalk((ViewGroup) headerRef, backBtn, title, subtitle, titleContainer, color, tintedCache);
+        tintHeaderActionsWalk((ViewGroup) headerRef, backBtn, title, subtitle, titleContainer, color, style);
     }
 
     private static void tintHeaderActionsWalk(
@@ -1062,7 +1154,7 @@ public final class ChatScreenGlass {
             View subtitle,
             View titleContainer,
             int color,
-            WeakHashMap<View, Object> tintedCache
+            HeaderGlassStyle style
     ) {
         for (int i = 0; i < group.getChildCount(); i++) {
             View child = group.getChildAt(i);
@@ -1070,40 +1162,29 @@ public final class ChatScreenGlass {
                 continue;
             }
             if (child == backBtn) {
-                tintHeaderActionLeaf(child, color, tintedCache);
+                tintHeaderActionLeaf(child, color, style);
                 continue;
             }
             if (CHAT_ACTION_BUTTON_CLASS.equals(child.getClass().getName())) {
-                tintChatIcon(child, color, tintedCache);
+                tintChatIcon(child, color, style);
                 continue;
             }
             if (child instanceof ViewGroup) {
-                tintHeaderActionsWalk((ViewGroup) child, backBtn, title, subtitle, titleContainer, color, tintedCache);
+                tintHeaderActionsWalk((ViewGroup) child, backBtn, title, subtitle, titleContainer, color, style);
             } else {
-                tintHeaderActionLeaf(child, color, tintedCache);
+                tintHeaderActionLeaf(child, color, style);
             }
         }
     }
 
-    private static void tintHeaderActionLeaf(View view, int color, WeakHashMap<View, Object> tintedCache) {
+    private static void tintHeaderActionLeaf(View view, int color, HeaderGlassStyle style) {
         if (view == null || view instanceof LiquidGlassView) return;
         if (CHAT_ACTION_BUTTON_CLASS.equals(view.getClass().getName())) {
-            tintChatIcon(view, color, tintedCache);
+            tintChatIcon(view, color, style);
             return;
         }
-        if (view instanceof ImageView) {
-            ImageView iv = (ImageView) view;
-            Drawable d = iv.getDrawable();
-            if (d != null && tintedCache.get(iv) != d) {
-                iv.setColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN);
-                tintedCache.put(iv, d);
-            }
-        } else if (view instanceof TextView) {
-            if (!Integer.valueOf(color).equals(tintedCache.get(view))) {
-                SearchScreenGlass.tintButton(view, color);
-                tintedCache.put(view, Integer.valueOf(color));
-            }
-        }
+        if (view instanceof ImageView image) style.tint(image, color);
+        else if (view instanceof TextView text) style.tint(text, color);
     }
 
     static boolean isDedicatedHeaderMiddleContainer(View candidate, View headerRoot, View backBtn, View rightBtn) {
@@ -1219,7 +1300,7 @@ public final class ChatScreenGlass {
         paddedState.clear();
     }
 
-    private static boolean tintChatIcon(View view, int color, WeakHashMap<View, Object> tintedCache) {
+    private static boolean tintChatIcon(View view, int color, HeaderGlassStyle style) {
         if (view == null || !CHAT_ACTION_BUTTON_CLASS.equals(view.getClass().getName())) {
             return false;
         }
@@ -1227,11 +1308,8 @@ public final class ChatScreenGlass {
             Method getIcon = view.getClass().getDeclaredMethod("getIcon");
             getIcon.setAccessible(true);
             Object icon = getIcon.invoke(view);
-            if (!(icon instanceof Drawable)) return false;
-            if (tintedCache.get(view) == icon) return true;
-            ((Drawable) icon).setTint(color);
-            tintedCache.put(view, icon);
-            view.invalidate();
+            if (!(icon instanceof Drawable drawable) || drawable.getCallback() != view) return false;
+            style.tint(drawable, color);
             return true;
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             return false;
