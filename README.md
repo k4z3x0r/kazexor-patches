@@ -85,7 +85,7 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 
 **Nghiên cứu APK gốc.** Hồ sơ Locket ghi cách nối nấc zoom vào luồng camera có sẵn. Hồ sơ CapCut ghi phiên bản, SHA-256 của APK và các điểm đã đối chiếu cho thanh tiến độ, vạch phát và bản cài song song.
 
-[Chi tiết từng bản vá, nguồn và dòng mã](docs/PATCH_CREDITS.md)
+[Chi tiết từng bản vá, nguồn và dòng mã](docs/PATCH_CREDITS.md) · [Hồ sơ KazeXor tự nghiên cứu](docs/PATCH_CREDITS.md#own-research)
 
 ---
 
@@ -176,7 +176,7 @@ The table reflects the current branch. For an older release, use the catalog at 
 
 **Stock APK research.** The Locket notes document how the zoom stops attach to the existing camera flow. The CapCut notes record the APK version, SHA-256 and the findings used to implement the playhead, export progress and side-by-side installation changes.
 
-[Patch-by-patch credits with source lines](docs/PATCH_CREDITS.en.md)
+[Patch-by-patch credits with source lines](docs/PATCH_CREDITS.en.md) · [KazeXor research records](docs/PATCH_CREDITS.en.md#own-research)
 
 ---
 

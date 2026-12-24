@@ -10,6 +10,11 @@ from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = {True: ROOT / "docs/PATCH_CREDITS.md", False: ROOT / "docs/PATCH_CREDITS.en.md"}
+PATCH_GROUPS = (
+    ("UPSTREAM_PERMITTED", "Thành phần dùng từ nguồn khác", "Credited upstream components"),
+    ("UPSTREAM_SUBSTANTIALLY_MODIFIED", "Thành phần KazeXor phát triển thêm từ mã có sẵn", "Upstream code extended by KazeXor"),
+    ("ORIGINAL", "Thành phần KazeXor tự triển khai", "KazeXor implementations"),
+)
 
 
 def read(path):
@@ -101,7 +106,11 @@ def patch_row(record, description, decision, historical_finding, implementation_
         "UPSTREAM_SUBSTANTIALLY_MODIFIED": ("KazeXor mở rộng mã nguồn khác", "Upstream code extended by KazeXor"),
     }
     status = statuses[classification][not vi]
-    sources = [source_link(url) for url in record.get("upstream", [])]
+    sources = []
+    for url in record.get("upstream", []):
+        at_file_level = "/blob/" in url
+        labels = ("Nguồn đến tệp", "File-level source") if at_file_level else ("Nguồn ở cấp kho", "Repository-level source")
+        sources.append(f"{labels[not vi]} · {source_link(url)}")
     if record.get("sharedLookup"):
         label = "Bảng tra dùng chung" if vi else "Shared feature lookup"
         sources.append(f"{label} ({source_link(record['sharedLookup'])})")
@@ -149,7 +158,12 @@ def file_row(record, vi):
     path = record["path"]
     repos = record["upstreamRepos"]
     sources = [source_link(url, repository_only=True) for url in repos]
-    for key in ("upstreamRevision", "upstreamPath", "requiredCopyright"):
+    revision = record.get("upstreamRevision")
+    upstream_path = record.get("upstreamPath")
+    if len(repos) == 1 and revision and upstream_path:
+        url = f"{repos[0].rstrip('/')}/blob/{revision}/{quote(upstream_path, safe='/')}"
+        sources.append(f"[`{upstream_path}` @ `{revision[:12]}`]({url})")
+    for key in ("requiredCopyright", "upstreamBlob"):
         if record.get(key):
             sources.append(record[key])
     note = record.get("evidence") or record.get("kazexorChanges")
@@ -157,6 +171,31 @@ def file_row(record, vi):
         note = "Hồ sơ ghi nguồn ở cấp tệp." if vi else "The registry credits the source at file level."
     local_file = file_link(path, path) if (ROOT / path).is_file() else f"`{path}`"
     return local_file, "<br>".join(sources), record["license"], note
+
+
+def research_rows(apps, decisions, registry, vi):
+    patches = {(p["packageName"], p["name"]): p for p in registry["patches"]}
+    app_names = {app["packageName"]: app["appName"] for app in apps}
+    for key, (path, decision) in sorted(decisions.items(), key=lambda item: (app_names.get(item[0][0], ""), item[0][1])):
+        if key not in patches:
+            continue
+        findings = []
+        for item in decision.get("inspiration", []):
+            note = item.get("note")
+            if not note:
+                continue
+            label = "KazeXor tự đối chiếu" if vi else "KazeXor analysis"
+            if item.get("kind") != "own_analysis":
+                label = "Tham khảo" if vi else "Reference"
+            findings.append(f"**{label}** · {note}")
+            if item.get("url"):
+                findings.append(source_link(item["url"]))
+        if not findings:
+            continue
+        implementation = decision.get("implementation", {})
+        contribution = "<br>".join(item for item in (implementation.get("author"), implementation.get("basis")) if item)
+        evidence = file_link(path, "Hồ sơ quyết định" if vi else "Decision record")
+        yield app_names[key[0]], key[1], "<br>".join(findings), contribution, evidence
 
 
 def render_language(registry, catalog, decisions, historical_findings, implementation_notes, comparisons, vi):
@@ -191,7 +230,9 @@ def render_language(registry, catalog, decisions, historical_findings, implement
     )
     lines.extend([totals, ""])
     apps = sorted(registry["applications"], key=lambda app: app["appName"].casefold())
-    lines.extend([" · ".join(f"[{app['appName']}](#{app['slug']})" for app in apps), ""])
+    research_nav = "KazeXor tự nghiên cứu" if vi else "KazeXor research"
+    app_links = [f"[{app['appName']}](#{app['slug']})" for app in apps]
+    lines.extend([" · ".join([*app_links, f"[{research_nav}](#own-research)"]), ""])
     files = registry["upstreamDerivedFiles"]
     mapped_files = set()
     patch_headers = ["Bản vá", "Phần triển khai", "Nguồn và phụ thuộc", "KazeXor làm gì / hồ sơ", "Mã trong dự án"] if vi else ["Patch", "Implementation", "Sources and dependencies", "KazeXor work / evidence", "Project source"]
@@ -203,14 +244,25 @@ def render_language(registry, catalog, decisions, historical_findings, implement
             continue
         patches.sort(key=lambda p: p["name"].casefold())
         lines.extend([f'<a id="{app["slug"]}"></a>', "", f"### {app['appName']} (`{package}`)", ""])
-        rows = []
-        for patch in patches:
-            key = package, patch["name"]
-            rows.append(patch_row(
-                patch, catalog[key], decisions.get(key), historical_findings.get(key),
-                implementation_notes.get(package, {}).get(patch["name"]), comparisons.get(key), vi,
-            ))
-        lines.extend(table(patch_headers, rows))
+        for classification, title_vi, title_en in PATCH_GROUPS:
+            group = [patch for patch in patches if patch["classification"] == classification]
+            if not group:
+                continue
+            title = title_vi if vi else title_en
+            lines.extend([f"#### {title} ({len(group)})", ""])
+            rows = []
+            for patch in group:
+                key = package, patch["name"]
+                rows.append(patch_row(
+                    patch, catalog[key], decisions.get(key), historical_findings.get(key),
+                    implementation_notes.get(package, {}).get(patch["name"]), comparisons.get(key), vi,
+                ))
+            lines.extend(table(patch_headers, rows))
+        if app.get("upstreamRepos"):
+            label = "Danh sách nguồn ghi công ở cấp ứng dụng" if vi else "App-level source credits"
+            lines.extend(["<details>", f"<summary>{label}</summary>", ""])
+            lines.extend(f"- {source_link(url)}" for url in app["upstreamRepos"])
+            lines.extend(["", "</details>", ""])
         files_for_app = [f for f in files if f"/{app['slug']}/" in f"/{f['path']}"]
         if files_for_app:
             title = "Nguồn ghi theo tệp" if vi else "File-level source credits"
@@ -236,6 +288,15 @@ def render_language(registry, catalog, decisions, historical_findings, implement
         title = "Tệp dùng chung và tệp ngoài danh mục" if vi else "Shared files and files outside the catalog"
         lines.extend([f"### {title}", ""])
         lines.extend(table(file_headers, (file_row(f, vi) for f in sorted(other_files, key=lambda f: f["path"]))))
+    lines.extend(['<a id="own-research"></a>', "", f"### {research_nav}", ""])
+    lines.extend([
+        "Bảng này ghi các bản vá có hồ sơ nghiên cứu riêng. Hồ sơ ghi rõ đầu vào là APK gốc, phiên bản dự án trước đó hoặc yêu cầu cũ, và phần mã KazeXor triển khai từ kết quả đối chiếu. Các bản vá tự triển khai khác có liên kết mã ở từng mục ứng dụng. Tên và trích yếu kỹ thuật giữ theo hồ sơ quyết định."
+        if vi else
+        "This table lists patches with dedicated research records. Each record identifies the input, such as the stock app, earlier project code or an earlier requirement, and links the KazeXor implementation informed by that work. Other KazeXor implementations link to source in the app sections.",
+        "",
+    ])
+    research_headers = ["Ứng dụng", "Bản vá", "Đầu vào và kết quả đối chiếu", "Phần KazeXor viết", "Hồ sơ"] if vi else ["App", "Patch", "Inputs and findings", "KazeXor implementation", "Record"]
+    lines.extend(table(research_headers, research_rows(apps, decisions, registry, vi)))
     return lines
 
 
