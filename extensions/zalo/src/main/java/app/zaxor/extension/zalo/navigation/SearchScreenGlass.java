@@ -396,7 +396,7 @@ public final class SearchScreenGlass {
         }
     }
 
-    private static void setBackgroundPreservingPadding(View view, Drawable background) {
+    static void setBackgroundPreservingPadding(View view, Drawable background) {
         boolean relative = view.isPaddingRelative();
         int first = relative ? view.getPaddingStart() : view.getPaddingLeft();
         int last = relative ? view.getPaddingEnd() : view.getPaddingRight();
