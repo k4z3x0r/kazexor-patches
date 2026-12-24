@@ -54,3 +54,24 @@ Device acceptance still needs repeated FCM, offline/online reconnect,
 service start/stop and omitted-patch control cases. No delivery-latency
 improvement has been measured. The old `x8s.b` warning already has a
 configuration-locale fallback; it does not establish a Fast Push crash.
+
+## Custom & Per-Contact Notification Ringtones — partial port
+
+On the pinned stock base, the notification compat constructor
+(`classes2.dex` `0x5ba3c8`) takes the parent of the notification model and
+calls the platform builder factory at code-unit offset `0x2b`. In
+`classes3.dex` the model writes `EXTRA_KEY_TYPE` and `EXTRA_KEY_SUB_TYPE`
+from distinct fields (`0x59b968`, code-unit offsets `0x26` and `0x2d`).
+The getter at `0x59b2f8` reads the type, while `0x59b2e0` reads the subtype.
+This invalidates the old frequency heuristic for the conversation ID.
+The binding now resolves both getters structurally, applies per-contact
+sound only for direct/group message types, and does not unmute a silent
+stock channel. Added unrun regression tests for those rules.
+
+The global ringtone data source (`classes5.dex` `0x4c6db4`), one-shot
+data source (`classes4.dex` `0x441090`), and channel factory
+(`classes2.dex` `0x2330fc`) were observed. Chat Info presenter and click
+candidates are in `classes5.dex` at `0x6d7130` and `0x29c10c`; the shared
+row mapper, append and menu interactions have not all been checked.
+No experimental target for the full selection yet; the preview total
+does not change from this fix.

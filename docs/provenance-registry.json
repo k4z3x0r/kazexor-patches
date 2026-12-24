@@ -2966,7 +2966,7 @@
       "packageName": "com.zing.zalo",
       "name": "Custom & Per-Contact Notification Ringtones",
       "classification": "UPSTREAM_PERMITTED",
-      "kazexorChanges": "Adds a bounded per-conversation tone preview and opens Android settings for the uniquely matching channel, retaining upstream sound hooks and the account-scoped reset.",
+      "kazexorChanges": "Adds a bounded per-conversation tone preview and opens Android settings for the uniquely matching channel. Resolves the notification type and conversation subtype by their serialized keys, limits contact tones to direct/group messages, and leaves intentionally silent channels alone.",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
         "line": 873,
@@ -2984,7 +2984,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/PerContactSoundPatch.kt",
-          "line": 69,
+          "line": 64,
           "commit": "d11c270e10abbb106b007facf418d0cbf69bf6d4",
           "anchor": "myuType.removePrefix(\"L\").removeSuffix(\";\").replace('/', '.'),",
           "originalLine": 80
@@ -6633,7 +6633,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationPrivacyShieldPatch.kt",
-          "line": 145,
+          "line": 148,
           "commit": "10307908fb46e6a40da93c6ed98f3c4ee2d5dc40",
           "anchor": "post.replaceInstruction(dispatchIdx, applyCall)",
           "originalLine": 93
