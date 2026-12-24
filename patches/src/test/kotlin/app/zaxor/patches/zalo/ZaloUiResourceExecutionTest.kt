@@ -49,6 +49,58 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
 
+    @Test fun readsBackRecentsAndMessageBlurHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo Recents and Message Blur hook readback") {
+            dependsOn(hideInRecentsPatch, messageShieldPatch)
+            execute {
+                val start = mainApplicationAttachBaseContext()
+                val startCode = checkNotNull(start.implementation).instructions
+                val recents = "$RECENTS_PRIVACY->install(Landroid/content/Context;)V"
+                val install = startCode.indices.single {
+                    (startCode[it] as? ReferenceInstruction)?.reference?.toString() == recents
+                }
+                assertTrue(install > attachBaseContextSuperIndex(start))
+
+                val chat = ZaloChatViewAnchor.OnViewCreatedFingerprint.method
+                val body = checkNotNull(chat.implementation).instructions
+                val attach = "$MESSAGE_SHIELD->attachChat(Landroid/view/View;)V"
+                val index = body.indices.single {
+                    (body[it] as? ReferenceInstruction)?.reference?.toString() == attach
+                }
+                assertEquals(Opcode.INVOKE_SUPER, body[index - 1].opcode)
+                val chatInvoke = body[index] as RegisterRangeInstruction
+                assertEquals(1, chatInvoke.registerCount)
+                assertEquals(chat.implementation!!.registerCount - 2, chatInvoke.startRegister)
+
+                val inbox = ZaloMessagesViewAnchor.CreateViewFingerprint.method
+                val inboxBody = checkNotNull(inbox.implementation).instructions
+                val exit = inboxBody.indices.single { inboxBody[it].opcode == Opcode.RETURN_OBJECT }
+                val ret = inboxBody[exit] as OneRegisterInstruction
+                val call = inboxBody[exit - 1]
+                assertEquals("$MESSAGE_SHIELD->attachInbox(Landroid/view/View;)V",
+                    (call as ReferenceInstruction).reference.toString())
+                assertEquals(ret.registerA, (call as RegisterRangeInstruction).startRegister)
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-preview-privacy-hooks-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Preview privacy hooks failed", it) }
+                }
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun notificationHooksSkipStaleAccountOnPinnedPreview() = verifyNotificationAccountGate(preview = true)
 
     @Test fun notificationHooksSkipStaleAccountOnPinnedStable() = verifyNotificationAccountGate(preview = false)
