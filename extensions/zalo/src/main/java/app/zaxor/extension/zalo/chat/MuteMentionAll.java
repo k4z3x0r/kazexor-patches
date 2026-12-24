@@ -8,11 +8,11 @@ package app.zaxor.extension.zalo.chat;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.SpannableString;
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -53,8 +53,20 @@ public final class MuteMentionAll {
     /** Resolved passthrough string id: -1 not resolved yet, 0 none valid (the patch then adds no row). */
     private static volatile int passthroughRes = -1;
 
-    /** Rows built by {@link #createGroupRow}, mapped to their group uid; built off the main thread. */
-    private static final Map<Object, String> ROWS = Collections.synchronizedMap(new WeakHashMap<>());
+    /** Rows built by {@link #createGroupRow}, bound to their account as well as group. */
+    private static final int MAX_TRACKED_ROWS = 128;
+    private static final List<GroupTarget> ROWS = new ArrayList<>();
+
+    private static final class GroupTarget {
+        final WeakReference<Object> row;
+        final String account, uid;
+
+        GroupTarget(Object row, String account, String uid) {
+            this.row = new WeakReference<>(row);
+            this.account = account;
+            this.uid = uid;
+        }
+    }
 
     public static boolean isEnabledGlobally(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.MUTE_ALL_IN_MUTED_GROUPS, false);
@@ -70,9 +82,9 @@ public final class MuteMentionAll {
         return uid != null && uid.startsWith(GROUP_PREFIX) && uid.length() > GROUP_PREFIX.length();
     }
 
-    private static String overrideKey(String uid) {
-        String account = ZaloEnv.currentAccount(PATCH);
-        return ZaxorPrefs.MUTE_ALL_GROUP_OVERRIDE + (account == null ? "" : account) + ":" + uid;
+    static String overrideKey(String account, String uid) {
+        if (account == null || account.isEmpty() || !isGroup(uid)) return null;
+        return ZaxorPrefs.MUTE_ALL_GROUP_OVERRIDE + account + ":" + uid;
     }
 
     /**
@@ -83,19 +95,26 @@ public final class MuteMentionAll {
         try {
             if (!isGroup(uid)) return false;
             Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return false;
-            return effective(ZaxorPrefs.of(context), uid);
+            if (context == null || ZaxorPrefs.isMasterPaused(context)) return false;
+            String account = ZaloEnv.currentAccount(PATCH);
+            String key = overrideKey(account, uid);
+            return key != null && effective(ZaxorPrefs.of(context), key) &&
+                account.equals(ZaloEnv.currentAccount(PATCH));
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.swallowedOnce(PATCH, TAG, "group setting lookup failed", failure);
             return false;
         }
     }
 
-    private static boolean effective(SharedPreferences prefs, String uid) {
-        String override = prefs.getString(overrideKey(uid), null);
+    private static boolean effective(SharedPreferences prefs, String key) {
+        return resolveOverride(prefs.getString(key, null),
+            prefs.getBoolean(ZaxorPrefs.MUTE_ALL_IN_MUTED_GROUPS, false));
+    }
+
+    static boolean resolveOverride(String override, boolean global) {
         if (BLOCK.equals(override)) return true;
         if (ALLOW.equals(override)) return false;
-        return prefs.getBoolean(ZaxorPrefs.MUTE_ALL_IN_MUTED_GROUPS, false);
+        return global;
     }
 
     /**
@@ -108,6 +127,8 @@ public final class MuteMentionAll {
             if (template == null || !isGroup(uid)) return null;
             Context context = ZaloEnv.appContext(PATCH);
             if (context == null) return null;
+            String account = ZaloEnv.currentAccount(PATCH);
+            if (overrideKey(account, uid) == null) return null;
             boolean vietnamese = ZaloEnv.isVietnamese(PATCH, context);
             int icon = context.getResources().getIdentifier("zds_ic_mentioned_message_line_24", "drawable",
                 context.getPackageName());
@@ -117,8 +138,12 @@ public final class MuteMentionAll {
                 .newInstance(ROW_ID, icon, title, true);
             setSubtitle(row, vietnamese ? "Chỉ áp dụng khi đã tắt thông báo hội thoại này"
                 : "Applies only when this conversation is muted");
-            ROWS.put(row, uid);
-            return row;
+            synchronized (ROWS) {
+                ROWS.removeIf(target -> target.row.get() == null);
+                if (ROWS.size() >= MAX_TRACKED_ROWS) return null;
+                ROWS.add(new GroupTarget(row, account, uid));
+                return row;
+            }
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             ZaxorLog.swallowedOnce(PATCH, TAG, "unable to build group option row", failure);
             return null;
@@ -143,13 +168,19 @@ public final class MuteMentionAll {
      */
     public static boolean handleGroupOption(Object option) {
         if (option == null) return false;
-        String uid = ROWS.get(option);
-        if (uid == null) return false;
+        GroupTarget target = null;
+        synchronized (ROWS) {
+            for (GroupTarget candidate : ROWS) {
+                if (candidate.row.get() == option) {
+                    target = candidate;
+                    break;
+                }
+            }
+        }
+        if (target == null) return false;
         try {
             Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return true;
-            SharedPreferences prefs = ZaxorPrefs.of(context);
-            toggle(ZaxorPrefs.of(context), uid);
+            if (context != null) toggle(context, target.account, target.uid);
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.w(PATCH, TAG, "unable to update group setting", failure);
         }
@@ -157,9 +188,13 @@ public final class MuteMentionAll {
     }
 
     /** Stores the opposite of the effective value as this group's override. */
-    private static void toggle(SharedPreferences prefs, String uid) {
-        boolean block = !effective(prefs, uid);
-        prefs.edit().putString(overrideKey(uid), block ? BLOCK : ALLOW).apply();
+    private static void toggle(Context context, String account, String uid) {
+        String key = overrideKey(account, uid);
+        if (key == null || ZaxorPrefs.isMasterPaused(context)) return;
+        SharedPreferences prefs = ZaxorPrefs.of(context);
+        boolean block = !effective(prefs, key);
+        if (!account.equals(ZaloEnv.currentAccount(PATCH))) return;
+        prefs.edit().putString(key, block ? BLOCK : ALLOW).apply();
         ZaxorLog.i(PATCH, TAG, "group override set to " + (block ? BLOCK : ALLOW));
     }
 
@@ -174,7 +209,7 @@ public final class MuteMentionAll {
             if (!isGroup(uid)) return;
             Context context = ZaloEnv.appContext(PATCH);
             if (context == null) return;
-            toggle(ZaxorPrefs.of(context), uid);
+            toggle(context, ZaloEnv.currentAccount(PATCH), uid);
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.w(PATCH, TAG, "unable to update group setting", failure);
         }

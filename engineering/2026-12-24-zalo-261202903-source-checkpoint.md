@@ -368,3 +368,19 @@ delivers the same item object back to the click handler on both APKs;
 this source change does not establish that runtime contract. No native
 read/pin/mute/hide/delete behavior was changed. Bulk selection and mute
 on joining a new group are not implemented by this guard.
+
+## Group mute policy — account safety preparation
+
+The existing @All rule no longer reads or writes a shared anonymous
+preference bucket when the account is not hydrated. Its legacy settings
+row captures the account that created it and rejects changes on account
+switch; the newer right-menu callback still receives only the group ID
+and needs an independent origin binding. The runtime override now respects
+master pause and checks the account again before suppressing an alert.
+
+This is not new-group auto-mute. The existing pipeline acts on a group
+that is already muted; it is not evidence of a membership transition.
+Do not infer membership from a newly delivered notification or an inbox
+row after initial sync. A separate verified event identifying the active
+user, group and successful new join is required before changing any mute
+state. Added unrun tests for account scoping and override precedence.
