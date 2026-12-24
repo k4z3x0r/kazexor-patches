@@ -1,3 +1,15 @@
+## [1.163.0-dev.62](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.61...v1.163.0-dev.62) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep frosted chat bubbles independent of dock ([37d07ce](https://github.com/k4z3x0r/kazexor-patches/commit/37d07ce56169f2bf14c5326b881302846afef8c7))
+* **zalo:** verify generated preview catalog and glass hooks ([9209b2a](https://github.com/k4z3x0r/kazexor-patches/commit/9209b2a0995829f17f7cfae5abe10126dd232153))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.62/NOTICE)
+
 ## [1.163.0-dev.61](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.60...v1.163.0-dev.61) (2026-12-24)
 
 ### 🐛 Bug Fixes
