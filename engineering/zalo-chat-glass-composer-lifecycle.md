@@ -1,0 +1,19 @@
+# Zalo chat glass: composer lifecycle
+
+The strip renderer previously set editor padding, forced the cursor visible,
+and disabled scroller overscroll at installation. Hiding the strips did not
+restore those values. The source-only follow-up applies editor geometry
+only when the composer strip can be drawn, leaves cursor visibility to the
+host, and releases editor padding and overscroll on disable, unavailable
+composer geometry, or detach.
+
+The renderer tracks the values read back from Android after its padding
+write. A host update to either horizontal side becomes the next baseline
+while the other side keeps its original baseline; vertical values are not
+owned. Restore also distinguishes original absolute padding from relative
+padding. Test cases cover repeat apply/restore and host updates; they were
+added but not executed in this source-only pass.
+
+This does not cover action-button transforms, header tint or window status
+bar state; those remain separate live-toggle checks before enabling the
+whole Liquid Glass suite on 26.12.02 ARM64. No target or release change.

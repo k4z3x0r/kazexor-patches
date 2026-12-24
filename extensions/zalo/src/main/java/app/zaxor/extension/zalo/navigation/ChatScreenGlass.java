@@ -81,7 +81,6 @@ public final class ChatScreenGlass {
     static final String TAG_CHAT_COMPOSER_GLASS = "zaxor_chat_composer_glass";
     static final String TAG_SEARCH_PAGE_GLASS = "zaxor_search_page_glass";
     private static final String CHAT_ACTION_BUTTON_CLASS = "com.zing.zalo.ui.chat.actionbar.ChatViewActionBarButton";
-    private static final int TAG_INPUT_ORIG_PADDING = 0x7e0f0611;
 
     /**
      * Pure safe horizontal inset calculator for rounded pill/horizontal bars (ZALO-NEW-09):
@@ -571,30 +570,8 @@ public final class ChatScreenGlass {
         final SearchScreenGlass.SearchTextColors editorColors = new SearchScreenGlass.SearchTextColors();
         final GlassStrip headerStrip = new GlassStrip(headerParent, scroller, TAG_CHAT_HEADER_GLASS);
         final GlassStrip composerStrip = new GlassStrip(composerHost, scroller, TAG_CHAT_COMPOSER_GLASS);
-        scroller.setOverScrollMode(View.OVER_SCROLL_NEVER);
-
-        if (inputView instanceof TextView) {
-            TextView tvInput = (TextView) inputView;
-            tvInput.setCursorVisible(true);
-            float d = inputView.getResources().getDisplayMetrics().density;
-            int[] origPad = inputView.getTag(TAG_INPUT_ORIG_PADDING) instanceof int[]
-                ? (int[]) inputView.getTag(TAG_INPUT_ORIG_PADDING)
-                : new int[] {
-                    inputView.getPaddingStart(),
-                    inputView.getPaddingTop(),
-                    inputView.getPaddingEnd(),
-                    inputView.getPaddingBottom()
-                };
-            inputView.setTag(TAG_INPUT_ORIG_PADDING, origPad);
-            int safeHoriz = computeSafePillHorizontalPaddingPx(inputView.getHeight(), d);
-            int extraStart = Math.max(Math.round(9f * d) + 8, safeHoriz);
-            int extraEnd = Math.max(Math.round(8f * d), safeHoriz);
-            inputView.setPaddingRelative(
-                origPad[0] + extraStart,
-                origPad[1],
-                origPad[2] + extraEnd,
-                origPad[3]);
-        }
+        final ComposerEditorStyle editorStyle = new ComposerEditorStyle(
+            inputView instanceof TextView ? (TextView) inputView : null, scroller);
 
         final View attachBtn = find(composerView, "new_chat_input_btn_attach");
         final View voiceBtn = find(composerView, "new_chat_input_btn_show_voice");
@@ -615,6 +592,7 @@ public final class ChatScreenGlass {
                 composerStrip.hide();
                 glassBackgrounds.restore();
                 editorColors.restore();
+                editorStyle.restore();
                 restoreHeaderStartPaddings(headerStartPaddings);
                 return true;
             }
@@ -660,6 +638,7 @@ public final class ChatScreenGlass {
 
                 View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn, attachBtn, actionBtnLoc);
                 if (rightAction != null && rightAction.isShown() && rightAction.getWidth() > 0) {
+                    editorStyle.apply();
                     alignRightActionSymmetrically(composerStrip, emojiBtn, rightAction, density, actionBtnLoc);
                     composerStrip.composer(emojiBtn, inputView, rightAction);
                     glassBackgrounds.clear(composerHost);
@@ -689,9 +668,11 @@ public final class ChatScreenGlass {
                     }
                 } else {
                     composerStrip.hide();
+                    editorStyle.restore();
                 }
             } else {
                 composerStrip.hide();
+                editorStyle.restore();
             }
             return true;
         };
@@ -708,6 +689,8 @@ public final class ChatScreenGlass {
             @Override public void onViewDetachedFromWindow(View v) {
                 glassBackgrounds.restore();
                 editorColors.restore();
+                editorStyle.restore();
+                restoreHeaderStartPaddings(headerStartPaddings);
                 ViewTreeObserver vto = v.getViewTreeObserver();
                 if (vto != null && vto.isAlive()) {
                     vto.removeOnPreDrawListener(preDraw);
@@ -721,6 +704,84 @@ public final class ChatScreenGlass {
             }
         }
         return true;
+    }
+
+    static final class ComposerEditorStyle {
+        private final TextView editor;
+        private final View scroller;
+        private int stockOverscroll = -1;
+        private boolean stockRelative;
+        private int stockStart;
+        private int stockEnd;
+        private int appliedStart;
+        private int appliedEnd;
+        private int requestedStart;
+        private int requestedEnd;
+        private boolean hasPadding;
+        private int appliedDirection;
+
+        ComposerEditorStyle(TextView editor, View scroller) {
+            this.editor = editor;
+            this.scroller = scroller;
+        }
+
+        void apply() {
+            if (scroller.getOverScrollMode() != View.OVER_SCROLL_NEVER) {
+                stockOverscroll = scroller.getOverScrollMode();
+                scroller.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            }
+            if (editor == null) return;
+            int direction = editor.getLayoutDirection();
+            if (hasPadding && direction != appliedDirection && !stockRelative) {
+                int previousStart = stockStart;
+                stockStart = stockEnd;
+                stockEnd = previousStart;
+            }
+            int start = editor.getPaddingStart();
+            int end = editor.getPaddingEnd();
+            boolean maintain = hasPadding && editor.isPaddingRelative();
+            if (!maintain) stockRelative = editor.isPaddingRelative();
+            if (!maintain || start != appliedStart) stockStart = start;
+            if (!maintain || end != appliedEnd) stockEnd = end;
+            float density = editor.getResources().getDisplayMetrics().density;
+            int safe = computeSafePillHorizontalPaddingPx(editor.getHeight(), density);
+            int insetStart = stockStart + Math.max(Math.round(9f * density) + 8, safe);
+            int insetEnd = stockEnd + Math.max(Math.round(8f * density), safe);
+            if (!maintain || start != appliedStart || end != appliedEnd
+                    || insetStart != requestedStart || insetEnd != requestedEnd) {
+                editor.setPaddingRelative(insetStart, editor.getPaddingTop(), insetEnd, editor.getPaddingBottom());
+                requestedStart = insetStart;
+                requestedEnd = insetEnd;
+                appliedStart = editor.getPaddingStart();
+                appliedEnd = editor.getPaddingEnd();
+            }
+            hasPadding = true;
+            appliedDirection = direction;
+        }
+
+        void restore() {
+            if (stockOverscroll != -1 && scroller.getOverScrollMode() == View.OVER_SCROLL_NEVER)
+                scroller.setOverScrollMode(stockOverscroll);
+            stockOverscroll = -1;
+            if (editor == null) return;
+            if (hasPadding && editor.isPaddingRelative()) {
+                int currentStart = editor.getPaddingStart();
+                int currentEnd = editor.getPaddingEnd();
+                if (currentStart == appliedStart || currentEnd == appliedEnd) {
+                    boolean rtl = editor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                    boolean flipped = editor.getLayoutDirection() != appliedDirection;
+                    int start = currentStart == appliedStart ? (!stockRelative && flipped ? stockEnd : stockStart) : currentStart;
+                    int end = currentEnd == appliedEnd ? (!stockRelative && flipped ? stockStart : stockEnd) : currentEnd;
+                    int top = editor.getPaddingTop();
+                    int bottom = editor.getPaddingBottom();
+                    if (stockRelative || currentStart != appliedStart || currentEnd != appliedEnd)
+                        editor.setPaddingRelative(start, top, end, bottom);
+                    else
+                        editor.setPadding(rtl ? end : start, top, rtl ? start : end, bottom);
+                }
+            }
+            hasPadding = false;
+        }
     }
 
     private static void resetActionTranslations(View... views) {

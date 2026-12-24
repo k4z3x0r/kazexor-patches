@@ -179,6 +179,55 @@ public class ChatScreenGlassElevationRobolectricTest {
     }
 
     @Test
+    public void composerEditorRestoresStockGeometryWithoutAccumulatingPadding() {
+        TextView editor = new TextView(activity);
+        editor.setPadding(5, 6, 7, 8);
+        editor.setCursorVisible(false);
+        View scroller = new View(activity);
+        scroller.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+        ChatScreenGlass.ComposerEditorStyle style = new ChatScreenGlass.ComposerEditorStyle(editor, scroller);
+
+        style.apply();
+        int glassStart = editor.getPaddingStart();
+        assertTrue(glassStart > 5);
+        assertFalse(editor.isCursorVisible());
+        assertEquals(View.OVER_SCROLL_NEVER, scroller.getOverScrollMode());
+        style.apply();
+        assertEquals(glassStart, editor.getPaddingStart());
+        style.restore();
+        style.restore();
+
+        assertFalse(editor.isPaddingRelative());
+        assertFalse(editor.isCursorVisible());
+        assertEquals(5, editor.getPaddingLeft());
+        assertEquals(7, editor.getPaddingRight());
+        assertEquals(View.OVER_SCROLL_ALWAYS, scroller.getOverScrollMode());
+        style.apply();
+        assertEquals(glassStart, editor.getPaddingStart());
+        style.restore();
+    }
+
+    @Test
+    public void composerEditorRetainsNewHostPaddingAndOverscroll() {
+        TextView editor = new TextView(activity);
+        editor.setPaddingRelative(4, 5, 6, 7);
+        View scroller = new View(activity);
+        scroller.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+        ChatScreenGlass.ComposerEditorStyle style = new ChatScreenGlass.ComposerEditorStyle(editor, scroller);
+
+        style.apply();
+        editor.setPaddingRelative(editor.getPaddingStart(), 13, 47, 17);
+        scroller.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+        style.restore();
+        assertTrue(editor.isPaddingRelative());
+        assertEquals(4, editor.getPaddingStart());
+        assertEquals(13, editor.getPaddingTop());
+        assertEquals(47, editor.getPaddingEnd());
+        assertEquals(17, editor.getPaddingBottom());
+        assertEquals(View.OVER_SCROLL_IF_CONTENT_SCROLLS, scroller.getOverScrollMode());
+    }
+
+    @Test
     public void searchTextRestoresStatefulColorsWithoutOverwritingHostTheme() {
         TextView editor = new TextView(activity);
         ColorStateList stockText = new ColorStateList(
