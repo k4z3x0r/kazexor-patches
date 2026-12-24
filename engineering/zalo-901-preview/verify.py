@@ -16,6 +16,7 @@ UI_SELECTIONS = {
 
 PREVIEW_TARGET = ("26.12.02", 29, True, {"ARM64_V8A": 261202903})
 DEFAULT_PREVIEW_SELECTIONS = {
+    "Smart Media & Cache Auto-Purge",
     "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
     "Voice Note Mic Gain & Noise Gate DSP",
     "Highlighted Chat Filter",

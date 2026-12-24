@@ -996,10 +996,9 @@ val zaloMediaAutoPurgeSuitePatch = patch(
     description = "Review old internal cache files and their size before confirming deletion. No unattended deletion.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("08 · Backup & System")
     dependsOn(
-        nativeSignaturePatch,
         mediaAutoPurgePatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

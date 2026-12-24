@@ -3596,7 +3596,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 1014,
+        "line": 1013,
         "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
         "anchor": "name = \"Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)\",",
         "originalLine": 920
@@ -7002,7 +7002,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloWave65Patches.kt",
-          "line": 50,
+          "line": 49,
           "commit": "eca75f512ad28652a7df2a0a3d79842ae8b75ae4",
           "anchor": "attachZaxorSettings(\"attachMediaAutoPurge\")",
           "originalLine": 52

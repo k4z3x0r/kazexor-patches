@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 32 named selections explicitly declare the experimental
-  ARM64 target; the remaining 53 do not declare it. The `dev.71` catalog
+- Source candidate: 33 named selections explicitly declare the experimental
+  ARM64 target; the remaining 52 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -659,3 +659,15 @@ picker changes only modes it can display. Existing complete legacy
 classification keeps its choices. Unit regression added, not run.
 The native Work Labels flag override is unchanged and this does not
 enable the full suite on 261202903.
+
+### Smart Media & Cache Auto-Purge enabled in experimental source
+
+The existing feature is a manual internal-cache review, not a background
+purge. It needs only the shared Settings/startup binding already used by
+the preview selections. The pinned Settings route reads `itemPrivacy` at
+`classes5.dex` `0x78e86c` and checks the returned view before injection.
+The review uses `Context.getCacheDir()`, not obfuscated media storage.
+The independent applied stub replaces the optional diagnostics lookup;
+neither signing nor diagnostics is a dependency. Cleanup remains opt-in
+and requires a confirmed preview, unchanged files, and the same account
+and retention setting. Device and Morphe verification remain NOT_RUN.

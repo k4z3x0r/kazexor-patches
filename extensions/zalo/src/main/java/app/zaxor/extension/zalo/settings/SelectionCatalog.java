@@ -149,7 +149,7 @@ final class SelectionCatalog {
         new SelectionReview("Side-by-side app clone", false, "efc20d2c", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CLONE_PACKAGE),
         new SelectionReview("Smart Media & Cache Auto-Purge", true, "eca75f51", "",
-            SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.MEDIA_AUTO_PURGE, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.ORIGINAL, Patch.MEDIA_AUTO_PURGE),
         new SelectionReview("Stealth Hidden Chat Search & Biometric Shield", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.BIOMETRIC_APP_LOCK, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_CHAT_SHIELD, Patch.MESSAGE_BOOKMARKS, Patch.NATIVE_SIGNATURE_FIX, Patch.NOTIFICATION_PRIVACY_SHIELD, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Stealth Story Viewer, Online Status & Peek", true, "3ea9e5a2, efc20d2c", "",

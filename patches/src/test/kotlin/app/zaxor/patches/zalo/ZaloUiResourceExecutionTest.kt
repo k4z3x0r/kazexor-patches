@@ -50,6 +50,40 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun appliesFullOledThemeToPinnedPreview() = verifyPreviewOled(includeBehavior = true)
 
+    @Test fun bindsCacheReviewIndependentlyOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo cache review settings readback") {
+            dependsOn(zaloMediaAutoPurgeSuitePatch)
+            execute {
+                val binding = mutableClassDefBy("Lapp/zaxor/extension/zalo/settings/CacheReview;")
+                    .methods.single { it.name == "appliedBinding" }
+                assertEquals("ready", binding.implementation!!.instructions.mapNotNull {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
+                }.single())
+                assertEquals(1, ZaloSettingsFingerprint.method.implementation!!.instructions.count {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$ZAXOR_SETTINGS->attachMediaAutoPurge(Landroid/view/View;Landroid/view/View;)V"
+                })
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-cache-review-readback-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Cache review hook failed", it) }
+                }
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun readsBackExifSourcePathOnPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
