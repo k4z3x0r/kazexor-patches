@@ -38,10 +38,46 @@ class ZaloUiResourceExecutionTest {
         verify(File(checkNotNull(path)), preview = true, rename = false)
     }
 
+    @Test fun appliesOnlyOledThemeResourcesToPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo OLED resource-only test readback") {
+            dependsOn(amoledThemeResourcePatch)
+            execute {
+                document("res/values/colors.xml").use { doc ->
+                    assertEquals("#ff000000", doc.documentElement.named("color", "Dark_PrimaryBackgroundColor").textContent)
+                    assertEquals("#ff1f1f1f", doc.documentElement.named("color", "Dark_ReceiverBubbleChatNormal").textContent)
+                }
+                document("res/values/styles.xml").use { doc ->
+                    val dark = doc.documentElement.named("style", "BaseThemeDefault.Dark")
+                    assertEquals("#ff000000", dark.named("item", "layer_background").textContent)
+                    assertEquals("#ff121212", dark.named("item", "layer_container").textContent)
+                    val zdesign = doc.documentElement.named("style", "ZdesignThemeDefault.Dark")
+                    assertEquals("#ff000000", zdesign.named("item", "list_item_background_pinned").textContent)
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-oled-resource-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(amoledThemeResourcePatch, readback)
+                val results = runBlocking { patcher().toList() }
+                assertEquals(setOf(amoledThemeResourcePatch, readback), results.map { it.patch }.toSet())
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("OLED resource-only application failed", it) }
+                }
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     companion object {
         @JvmStatic fun main(args: Array<String>) = verify(File(args.single()), preview = false)
 
-        private fun verify(apk: File, preview: Boolean, rename: Boolean = true) {
+        private fun verifyDigest(apk: File, preview: Boolean) {
             val digest = MessageDigest.getInstance("SHA-256")
             apk.inputStream().use { input ->
                 val buffer = ByteArray(64 * 1024)
@@ -54,6 +90,10 @@ class ZaloUiResourceExecutionTest {
             val expectedSha = if (preview) "2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444"
                 else "ed05c24edb0fc3ce3e752a9cf3ebe0bd6d89ab1bbbde47467f0b3857b5fa6b20"
             assertEquals(expectedSha, digest.digest().joinToString("") { "%02x".format(it) })
+        }
+
+        private fun verify(apk: File, preview: Boolean, rename: Boolean = true) {
+            verifyDigest(apk, preview)
             val selected = setOf(accessibleShareActionsPatch, readableChatResumePatch,
                 readablePhotoSelectionCountPatch, readableMentionJumpPatch, quietReactionPickerPatch,
                 compactBirthdayCardsPatch).let { if (rename) it + changeAppNamePatch else it }
@@ -130,6 +170,12 @@ class ZaloUiResourceExecutionTest {
 
         private fun Element.attr(name: String): String =
             getAttributeNS("http://schemas.android.com/apk/res/android", name)
+
+        private fun Element.named(tag: String, name: String): Element {
+            val elements = getElementsByTagName(tag)
+            return (0 until elements.length).map { elements.item(it) as Element }
+                .single { it.getAttribute("name") == name }
+        }
 
         private fun Element.control(id: String): Element {
             val all = getElementsByTagName("*")

@@ -99,8 +99,8 @@ private val zdesignDarkTokens = mapOf(
     "divider_regular" to DIVIDER_REGULAR,
 )
 
-private val amoledThemeResourcePatch = patch{
-    compatibleWith(ZALO_COMPATIBILITY)
+internal val amoledThemeResourcePatch = patch {
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
     execute {
         document("res/values/colors.xml").use { document ->
