@@ -1,3 +1,14 @@
+## [1.163.0-dev.56](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.55...v1.163.0-dev.56) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* **zalo:** restore stock search elevation when glass is off ([9a10315](https://github.com/k4z3x0r/kazexor-patches/commit/9a10315ab07027d4af8ea45f8262ac561db4577f))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.56/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.56/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.163.0-dev.56/NOTICE)
+
 ## [1.163.0-dev.55](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.54...v1.163.0-dev.55) (2026-12-24)
 
 
