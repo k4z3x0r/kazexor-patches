@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import cache
 import json
 import posixpath
 from pathlib import Path
@@ -19,8 +20,10 @@ def cell(value):
     return str(value).replace("|", "&#124;").replace("\n", " ")
 
 
-def file_link(path, label=None):
+def file_link(path, label=None, line=None):
     target = quote(posixpath.relpath(path, "docs"), safe="/")
+    if line is not None:
+        target += f"#L{line}"
     return f"[{label or Path(path).name}]({target})"
 
 
@@ -45,7 +48,52 @@ def table(headers, rows):
     ]
 
 
-def patch_row(record, description, decision, historical_finding, vi):
+@cache
+def source_lines(path):
+    return (ROOT / path).read_text(encoding="utf-8").splitlines()
+
+
+def site_link(site):
+    path = site["path"]
+    line = site["line"]
+    if not (ROOT / path).is_file():
+        return f"`{path}:{line}`"
+    lines = source_lines(path)
+    anchor = site["anchor"]
+    if not 1 <= line <= len(lines) or anchor not in lines[line - 1]:
+        matches = [index for index, text in enumerate(lines, 1) if anchor in text]
+        if len(matches) != 1:
+            return f"{file_link(path)} ({line}, registry)"
+        line = matches[0]
+    return file_link(path, f"{Path(path).name}:{line}", line)
+
+
+def comparison_note(comparison, vi):
+    revision, compared_pairs, matches = comparison
+    if not compared_pairs:
+        return (
+            "Chưa ghép được cặp tệp upstream để đối chiếu theo dòng."
+            if vi else "No upstream file pair was established for line comparison."
+        )
+    if not matches:
+        return (
+            "Chưa xác định đoạn trùng đủ dài trong các tệp được xét."
+            if vi else "No qualifying matching span within the files compared."
+        )
+    notes = []
+    label = "dòng chuẩn hóa trùng" if vi else "matching normalized lines"
+    for match in matches:
+        start, end = match["localStart"], match["localEnd"]
+        local_path = match["localPath"]
+        local_url = f"https://github.com/k4z3x0r/kazexor-patches/blob/{revision}/{local_path}#L{start}-L{end}"
+        source_start, source_end = match["upstreamStart"], match["upstreamEnd"]
+        source_url = f"{match['upstream']}#L{source_start}-L{source_end}"
+        local_link = f"[{Path(local_path).name}:{start}–{end}]({local_url})"
+        notes.append(f"{match['normalizedLineCount']} {label} · {local_link} ↔ {source_link(source_url)}")
+    return "<br>".join(notes)
+
+
+def patch_row(record, description, decision, historical_finding, implementation_note, comparison, vi):
     classification = record["classification"]
     statuses = {
         "ORIGINAL": ("KazeXor tự triển khai", "KazeXor implementation"),
@@ -79,14 +127,21 @@ def patch_row(record, description, decision, historical_finding, vi):
         label = "Đối chiếu lịch sử" if vi else "Historical comparison"
         history = file_link("engineering/catalog-review.json", label)
         changes.append(f"{history} — {historical_finding}")
+    if implementation_note:
+        changes.append(implementation_note[not vi])
     if not changes:
-        changes.append("Hồ sơ chưa ghi phần thay đổi cụ thể." if vi else "The registry has no separate change note.")
+        changes.append("Phần khác với upstream chưa được tách riêng trong hồ sơ." if vi else "Upstream-specific changes remain unresolved.")
+    if classification != "ORIGINAL" and description:
+        label = "Hành vi trong danh mục" if vi else "Catalog behavior"
+        changes.append(f"**{label}** · {description}")
 
-    declaration = record["declaration"]["path"]
-    paths = dict.fromkeys([declaration, *(entry["path"] for entry in record["implementation"])])
-    evidence = ", ".join(
-        file_link(path) if (ROOT / path).is_file() else f"`{path}`" for path in paths
-    )
+    if comparison is not None:
+        sources.append(comparison_note(comparison, vi))
+
+    decl = "Khai báo" if vi else "Declaration"
+    impl = "Triển khai" if vi else "Implementation"
+    implementation_sites = dict.fromkeys(site_link(entry) for entry in record["implementation"])
+    evidence = f"**{decl}** · {site_link(record['declaration'])}<br>**{impl}** · {', '.join(implementation_sites)}"
     return record["name"], status, "<br>".join(sources) or "—", "<br>".join(changes), evidence
 
 
@@ -100,23 +155,28 @@ def file_row(record, vi):
     note = record.get("evidence") or record.get("kazexorChanges")
     if not note:
         note = "Hồ sơ ghi nguồn ở cấp tệp." if vi else "The registry credits the source at file level."
-    return f"`{path}`", "<br>".join(sources), record["license"], note
+    local_file = file_link(path, path) if (ROOT / path).is_file() else f"`{path}`"
+    return local_file, "<br>".join(sources), record["license"], note
 
 
-def render_language(registry, catalog, decisions, historical_findings, vi):
+def render_language(registry, catalog, decisions, historical_findings, implementation_notes, comparisons, vi):
     heading = "Tiếng Việt" if vi else "English"
     lines = [f"## {heading}", ""]
     if vi:
         lines.extend([
             "Bản vá, nguồn mã dùng lại, phần KazeXor tự triển khai, phần sửa trên mã có sẵn và hồ sơ nghiên cứu. Tên bản vá, tên tệp và trích yếu kỹ thuật giữ theo hồ sơ gốc để tra cứu.",
             "",
-            "Nhãn tự triển khai áp dụng cho phần triển khai ghi trong hàng. Mã dùng chung và nguồn đối chiếu được ghi ở cột nguồn. Chi tiết còn thiếu được đánh dấu tại từng hàng.",
+            "Nhãn tự triển khai áp dụng cho phần triển khai ghi trong hàng. Mỗi bản vá dẫn tới dòng khai báo và các vị trí triển khai. Cột nguồn ghi riêng mã dùng chung, nguồn đối chiếu và các đoạn mã trùng tìm được.",
+            "",
+            "[Phạm vi và phương pháp đối chiếu mã](../engineering/patch-credit-code-review.md)",
         ])
     else:
         lines.extend([
             "Patch-by-patch upstream, KazeXor implementation and modification records, including linked research where the registry identifies it.",
             "",
-            "The KazeXor implementation label applies to the implementation documented in that row. The source column records shared code and comparison references. Rows identify where the registry has no separate change note.",
+            "The KazeXor implementation label applies to the implementation documented in that row. Each patch links its declaration and implementation lines. The source column distinguishes shared code, comparison references and observed matching spans.",
+            "",
+            "[Code review method and coverage](../engineering/patch-credit-code-review.md)",
         ])
     lines.append("")
     counts = Counter(p["classification"] for p in registry["patches"])
@@ -146,7 +206,10 @@ def render_language(registry, catalog, decisions, historical_findings, vi):
         rows = []
         for patch in patches:
             key = package, patch["name"]
-            rows.append(patch_row(patch, catalog[key], decisions.get(key), historical_findings.get(key), vi))
+            rows.append(patch_row(
+                patch, catalog[key], decisions.get(key), historical_findings.get(key),
+                implementation_notes.get(package, {}).get(patch["name"]), comparisons.get(key), vi,
+            ))
         lines.extend(table(patch_headers, rows))
         files_for_app = [f for f in files if f"/{app['slug']}/" in f"/{f['path']}"]
         if files_for_app:
@@ -198,6 +261,12 @@ def render():
         (entry["packageName"], entry["name"]): entry["sourceFinding"]
         for entry in read(history)["entries"] if entry.get("priorImport") and entry.get("sourceFinding")
     } if history.is_file() else {}
+    implementation_notes = read(ROOT / "engineering/patch-credit-implementation-notes.json")
+    comparison_data = read(ROOT / "engineering/patch-credit-source-comparison.json")
+    comparisons = {
+        (row["packageName"], row["name"]): (comparison_data["baseline"], row["comparedPairs"], row["matches"])
+        for row in comparison_data["rows"]
+    }
     return {
         output: "\n".join([
             "# Nguồn mã theo từng bản vá" if vi else "# Patch-by-patch credits",
@@ -206,7 +275,9 @@ def render():
             "",
             "[Tiếng Việt](PATCH_CREDITS.md) · [English](PATCH_CREDITS.en.md) · [README](../README.md) · [NOTICE](../NOTICE) · [Registry](provenance-registry.json)",
             "",
-            *render_language(registry, catalog, decisions, historical_findings, vi),
+            *render_language(
+                registry, catalog, decisions, historical_findings, implementation_notes, comparisons, vi,
+            ),
         ])
         for vi, output in OUTPUTS.items()
     }
