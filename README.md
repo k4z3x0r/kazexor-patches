@@ -4,12 +4,13 @@
 
 ![KazeXor Patches](.github/brand/banner.png)
 
-**Zalo · Locket Widget · Google Photos · Netflix**
+**Bản vá Android qua Morphe, không cần root**<br>
+**Morphe patches for Android, no root required**
 
 [![Add to Morphe](https://img.shields.io/badge/ADD_TO_MORPHE-FFB000?style=for-the-badge&logo=android&logoColor=111111)](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches)
 [![GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-1F6FEB?style=for-the-badge)](LICENSE)
 
-[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [Nguồn Locket / Credits](#locket-credits) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
+[Tiếng Việt](#tieng-viet) · [English](#english) · [Tra cứu / Search](https://k4z3x0r.github.io/#android) · [Danh mục / Catalog](PATCHES.md) · [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases)
 
 </div>
 
@@ -17,13 +18,28 @@
 
 ## Tiếng Việt
 
-KazeXor phát triển bản vá cho **4 ứng dụng Android** qua Morphe, không cần root. Trong **Aurora X0R**, bạn có thể tùy chỉnh kho tin nhắn thu hồi của Zalo, công cụ chỉnh ảnh của Locket Widget và cách xử lý dữ liệu EXIF của Google Photos.
+KazeXor bổ sung các tính năng như kho tin nhắn đã thu hồi cho Zalo, chỉnh ảnh cho Locket Widget, xóa thông tin vị trí khi chia sẻ ảnh từ Google Photos và tùy chỉnh phụ đề cho Netflix. Nếu chọn bản vá có công tắc trong Morphe, bạn có thể bật hoặc tắt tính năng trong **Aurora X0R** của ứng dụng.
 
-**Netflix** có 50 bản vá. Bản cài song song từng tự thoát trên Android 15. [Xem kết quả kiểm tra](engineering/2026-12-22-baseline-verification.md) trước khi thử.
+<a id="huong-dan-cai-dat"></a>
+
+### Cài bằng Morphe Manager
+
+1. [Thêm nguồn KazeXor vào Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches).
+2. Chọn **APK gốc** khớp tên gói và phiên bản hỗ trợ của bản phát hành `.mpp` bạn đang dùng. [Xem bảng ứng dụng](#ung-dung-ho-tro) để đối chiếu.
+3. Chọn **Recommended** → **Patch** rồi cài APK đã vá. Mở **Cài đặt → Aurora X0R** trong ứng dụng nếu bản vá bạn chọn có thêm mục này.
+
+**Trước khi cài**
+
+- **Google Photos 8.4** yêu cầu Android 12L (API 32) trở lên.
+- **Locket Widget 2.6.2** dùng gói gốc đã mở được màn hình đăng nhập trong lần thử. Bản `.x0r` dành cho thử giao diện. [Kết quả thử Locket](engineering/2026-12-20-locket-262-integration.md)
+- **Netflix** từng tự thoát khi dùng bản cài song song trên Android 15. [Kết quả thử Netflix](engineering/2026-12-22-baseline-verification.md)
+- APK đã vá ký bằng khóa khác sẽ bị Android từ chối khi cài đè bản Play Store.
 
 <a id="ung-dung-ho-tro"></a>
 
-### Danh mục bản vá
+### Ứng dụng và phiên bản APK
+
+Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành cũ hơn, hãy mở danh mục tại thẻ Git tương ứng trong [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases).
 
 <!-- PATCHES_START_VI -->
 > **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**231 bản vá** trên **5 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
@@ -37,16 +53,6 @@ KazeXor phát triển bản vá cho **4 ứng dụng Android** qua Morphe, khôn
 | 5 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 85 | `26.12.01` | `Mục tiêu` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
-<a id="huong-dan-cai-dat"></a>
-
-### Cài đặt
-
-1. [Thêm KazeXor vào Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches).
-2. Chọn APK gốc khớp tên gói và phiên bản mà **bản phát hành bạn đang dùng** hỗ trợ. Danh mục có thể khác giữa các bản phát hành.
-3. Chọn **Recommended**, nhấn **Patch** rồi cài APK đã vá. Mở **Aurora X0R** trong phần cài đặt của ứng dụng để bật các tính năng bạn cần.
-
-**Lưu ý khi cài** · Google Photos 8.4 yêu cầu Android 12L (API 32) trở lên. Với [Locket 2.6.2](engineering/2026-12-20-locket-262-integration.md), bản `.x0r` chỉ dùng để thử giao diện. Bản giữ tên gói gốc đã hiện màn hình đăng nhập. APK ký bằng khóa khác không thể cài đè bản Play Store.
-
 [Kiểm tra tệp tải về](docs/PATCHES.md) · [Báo lỗi](https://github.com/k4z3x0r/kazexor-patches/issues/new/choose)
 
 ---
@@ -55,13 +61,31 @@ KazeXor phát triển bản vá cho **4 ứng dụng Android** qua Morphe, khôn
 
 ## English
 
-KazeXor develops Morphe patches for **four Android apps** without requiring root. Use **Aurora X0R** to configure Zalo’s recalled-message archive, Locket Widget’s photo editor and Google Photos’ EXIF tools.
+KazeXor adds features such as a recalled-message archive for Zalo, photo editing for Locket Widget, location metadata removal when sharing from Google Photos, and subtitle customization for Netflix. Patches with in-app switches can be toggled in **Aurora X0R** after you select them in Morphe.
 
-**Netflix** includes 50 patches. The side-by-side build previously exited on Android 15. See the [device report](engineering/2026-12-22-baseline-verification.md) before testing.
+<a id="installation"></a>
+
+### Install with Morphe Manager
+
+1. [Add the KazeXor source to Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches).
+2. Choose a **stock APK** whose package name and version are supported by your `.mpp` release. [Check the app table](#supported-applications) for your APK.
+3. Select **Recommended** → **Patch** and install the patched APK. Open **Settings → Aurora X0R** inside the app if your selected patches add that menu.
+
+**Before you install**
+
+- **Google Photos 8.4** requires Android 12L (API 32) or later.
+- **Locket Widget 2.6.2** reached the sign-in screen with its original package name in testing. The `.x0r` build is for UI testing. [Locket test results](engineering/2026-12-20-locket-262-integration.md)
+- **Netflix** previously exited on Android 15 in side-by-side testing. [Netflix test results](engineering/2026-12-22-baseline-verification.md)
+- Android rejects updates to the Play Store installation if your patched APK is signed with a different key.
 
 <a id="supported-applications"></a>
 
-### Patch catalog
+### Apps and APK versions
+
+The table reflects the current branch. For an older release, use the catalog at its Git tag in [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases).
+
+<details>
+<summary>Show supported apps and versions</summary>
 
 ![231 patches · 5 apps](https://img.shields.io/badge/231_patches-5_apps-10B981?style=for-the-badge)
 
@@ -77,15 +101,7 @@ KazeXor develops Morphe patches for **four Android apps** without requiring root
 | 5 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 85 | `26.12.01` | `Target` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
-<a id="installation"></a>
-
-### Installation
-
-1. [Add KazeXor to Morphe Manager](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches).
-2. Match your stock APK’s package name and version to **the release you’re using**. The catalog may differ between releases.
-3. Select **Recommended**, tap **Patch** and install the patched APK. Open **Aurora X0R** in the app’s settings to enable the features you want.
-
-**Installation notes** · Google Photos 8.4 requires Android 12L (API 32) or later. In [Locket 2.6.2 testing](engineering/2026-12-20-locket-262-integration.md), the original package name reached the sign-in form. The `.x0r` build is for UI testing only. An APK signed with a different key cannot update the Play Store installation.
+</details>
 
 [Verify downloads](docs/PATCHES.md) · [Support](.github/SUPPORT.md) · [Security](.github/SECURITY.md)
 
