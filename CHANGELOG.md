@@ -1,3 +1,9 @@
+## [1.163.0-dev.43](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.42...v1.163.0-dev.43) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** restore profile contact masking on build 688 ([6550b0a](https://github.com/k4z3x0r/kazexor-patches/commit/6550b0aeaaf95d2aeddd985fda1005c6ea4dd974))
+
 ## [1.163.0-dev.42](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.41...v1.163.0-dev.42) (2026-12-24)
 
 ### ✨ New Features
