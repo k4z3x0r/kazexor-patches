@@ -1,3 +1,14 @@
+## [1.163.0-dev.46](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.45...v1.163.0-dev.46) (2026-12-24)
+
+### ✨ New Features
+
+* **locket:** label camera models in local Studio JPEG copies ([2f5d7c7](https://github.com/k4z3x0r/kazexor-patches/commit/2f5d7c769de6468bb8180164f34ee60904e9fd81))
+* **locket:** restore pocket shutter protection for build 688 ([f676f79](https://github.com/k4z3x0r/kazexor-patches/commit/f676f79eb63fd81b063672db6a82ae1702ec7e2b))
+
+### 🐛 Bug Fixes
+
+* **locket:** sync pocket shutter feature count in extension tests ([e541fdc](https://github.com/k4z3x0r/kazexor-patches/commit/e541fdcca918c1057fee17dbf2540d496d58ac8b))
+
 ## [1.163.0-dev.45](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0-dev.44...v1.163.0-dev.45) (2026-12-24)
 
 ### ✨ New Features
