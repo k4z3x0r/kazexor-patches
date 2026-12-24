@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 27 named selections explicitly declare the experimental
-  ARM64 target; the remaining 58 do not declare it. The `dev.71` catalog
+- Source candidate: 28 named selections explicitly declare the experimental
+  ARM64 target; the remaining 57 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -451,4 +451,28 @@ dispatcher is unchanged. Added an unrun test for mismatched identities.
 On device, also verify native dismissal and that ordinary and floating
 chat menus pass the same message and session objects on build and tap;
 these are not established by the source change. Preview selection count
-is unchanged.
+was unchanged by the dispatcher-only change.
+
+### Studio Voice Notes enabled in experimental source
+
+On the same pinned stock build, the predicate at `classes3.dex`
+`0x27e9b8` compares the integer returned by the message-type getter with
+`6`. The stock storage counters at `classes.dex` `0x23c628` take the true
+branch into the counter reported as `voice`. The same predicate leads
+from the native local-path getter at `classes3.dex` `0x2827f0`
+(code unit `0xc3`) into the helper at `0x2839d0`; that helper constructs
+the destination using the message's chat and `MessageId`. The preview
+menu uses the structurally resolved getter, no legacy path field fallback
+and no extension-only file-type guessing when the message type is unknown.
+The local result must still be a valid file; a not-yet-downloaded note
+does not authorize a network fetch.
+
+The Studio Voice Notes selection now declares the experimental target.
+Removed its legacy signing dependencies without changing signature code.
+Save and transcription refuse paused, locked or protected contexts and
+recheck the menu account before asynchronous work. Its separate DSP
+selection remains outside the preview, with its legacy dependencies
+unchanged. Verify actual native menu reachability, playback speeds, both
+recording modes, no changes to non-voice playback, export of the selected
+synthetic note, account/lock changes and offline recognition on device.
+Morphe application, Java/Kotlin compilation and device tests are not run.

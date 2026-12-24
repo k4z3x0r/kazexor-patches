@@ -2211,21 +2211,21 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/VoiceNoteTools.java",
-          "line": 101,
+          "line": 103,
           "commit": "cffadd13857ca1367808c9ccf057fe40062883bb",
           "anchor": "public static float resolveRememberedVoiceSpeedPure(",
           "originalLine": 126
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/VoiceNoteToolsPatch.kt",
-          "line": 65,
+          "line": 64,
           "commit": "24ebad41cdbe6e484310b71b06a233eddc440bbe",
           "anchor": "startMethod.replaceInstruction(mpStartIdx, \"invoke-virtual/range {v$mpReg .. v$mpReg}, $mpStartRef\")",
           "originalLine": 82
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HighQualityVoiceMessagesPatch.kt",
-          "line": 118,
+          "line": 116,
           "commit": "11aa4e6583898f2b94106c85cf9625b1ee0495d1",
           "anchor": "method.addInstructions(",
           "originalLine": 105

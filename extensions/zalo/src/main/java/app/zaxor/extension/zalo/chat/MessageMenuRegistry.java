@@ -287,6 +287,7 @@ public final class MessageMenuRegistry {
             Object val = m.invoke(message);
             if (val instanceof Integer) return (Integer) val;
         } catch (Throwable ignored) { }
+        if (isScopedDispatcherApplied()) return -1;
         try {
             Field f = findField(message.getClass(), "p");
             Object val = f.get(message);
@@ -295,7 +296,7 @@ public final class MessageMenuRegistry {
         return -1;
     }
 
-    public static String extractConvId(Object message, Object chatSession) {
+    public static String extractSessionConvId(Object chatSession) {
         if (chatSession != null) {
             try {
                 Field convField = findField(chatSession.getClass(), "i");
@@ -307,6 +308,12 @@ public final class MessageMenuRegistry {
                 }
             } catch (Throwable ignored) { }
         }
+        return "";
+    }
+
+    public static String extractConvId(Object message, Object chatSession) {
+        String sessionId = extractSessionConvId(chatSession);
+        if (!sessionId.isEmpty()) return sessionId;
         if (message != null) {
             try {
                 Field f = findField(message.getClass(), "d");
@@ -378,6 +385,7 @@ public final class MessageMenuRegistry {
             Object val = m.invoke(message, Boolean.TRUE);
             if (val instanceof String && !((String) val).isEmpty()) return (String) val;
         } catch (Throwable ignored) { }
+        if (isScopedDispatcherApplied()) return null;
         try {
             Field f = findField(message.getClass(), "j");
             Object val = f.get(message);

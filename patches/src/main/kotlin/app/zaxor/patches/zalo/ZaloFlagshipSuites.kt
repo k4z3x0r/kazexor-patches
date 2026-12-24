@@ -383,10 +383,10 @@ val zaloStudioVoiceNotesSpeedSaverPatch = patch(
     description = "Upgrades voice messages to crisp 44.1kHz studio audio with persistent playback speed control, on-device voice-to-text transcript, and 1-tap .m4a audio export.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("02 · Calls & Media")
     dependsOn(
-        nativeSignaturePatch,
+        // Voice settings, playback and message actions do not require signature changes.
         voiceNoteToolsPatch,
         highQualityVoiceMessagesPatch,
     )

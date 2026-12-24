@@ -56,9 +56,7 @@ private object VoiceMetadataJsonFingerprint : Fingerprint(
 )
 
 internal val highQualityVoiceMessagesPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
-
-    dependsOn(nativeSignaturePatch)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
