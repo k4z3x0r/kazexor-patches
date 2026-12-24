@@ -575,3 +575,23 @@ classification and native route acceptance on device; the log records
 a request, not success. Cover unselected/restored preferences, end and
 replacement, video upgrade, unknown Bluetooth class, wired/other devices,
 and denied permission. Java test, Morphe application and device QA: NOT_RUN.
+
+### Search result handling with no locked chats
+
+On the pinned base, the list field order in each of the four matched model
+constructors agrees with its `toString` reads: local `classes3.dex`
+`0x40798c`, remote `0x4d7424`, phone/email `0x2de7f8`, and message
+`0x43bcac`. In local producer `0x4e2344` the typed rows include a
+single-profile wrapper (constructor `0x4e1570`) and wrappers whose two
+profile fields alias the same constructor parameter (`0x4fd6c4`,
+`0x4fd964`, `0x4fc824`). The phone/email producer `0x4f9b3c` passes rows
+with the same alias pattern (`0x4d76a8`). This proves specific row
+contracts, not every row type or the reporter's actual query results.
+
+The extension no longer rejects unknown result shapes merely because
+the search shield is on when every local chat-lock bucket is empty.
+Nonempty or malformed buckets retain the existing unknown-row rejection;
+OA blocking still runs independently. This addresses a source-level
+false suppression case, but does not establish the root cause of the
+reported APK's missing contacts. No new preview target was declared.
+Java tests and on-device reproduction remain NOT_RUN.

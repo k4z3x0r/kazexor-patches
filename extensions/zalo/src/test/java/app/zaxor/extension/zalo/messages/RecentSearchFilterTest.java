@@ -7,7 +7,10 @@ package app.zaxor.extension.zalo.messages;
 import org.junit.Test;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import static org.junit.Assert.*;
 
 public class RecentSearchFilterTest {
@@ -18,6 +21,21 @@ public class RecentSearchFilterTest {
         assertTrue(RecentSearchFilter.active(false, false, Collections.singleton("b")));
         assertTrue(RecentSearchFilter.active(true, false, Collections.emptySet()));
         assertTrue(RecentSearchFilter.active(false, true, Collections.emptySet()));
+    }
+
+    @Test public void emptyLockBucketsDoNotTurnUnknownResultsIntoHiddenChats() {
+        String prefix = ZaxorPrefs.BIOMETRIC_LOCK_CHAT_IDS;
+        Map<String, Object> snapshot = new HashMap<>();
+        snapshot.put("unrelated", Collections.singleton("a"));
+        snapshot.put(prefix + "account-one", Collections.emptySet());
+        assertFalse(RecentSearchFilter.hasLockEntries(snapshot));
+        assertFalse(RecentSearchFilter.active(false, false, Collections.emptySet()));
+        assertTrue(RecentSearchFilter.active(false, false, Collections.singleton("oa")));
+        snapshot.put(prefix + "account-two", Collections.singleton("a"));
+        assertTrue(RecentSearchFilter.hasLockEntries(snapshot));
+        snapshot.put(prefix + "account-two", "unreadable");
+        assertTrue(RecentSearchFilter.hasLockEntries(snapshot));
+        assertTrue(RecentSearchFilter.hasLockEntries(null));
     }
 
     @Test public void blockedWinsOverAllowedWithoutChangingStorage() {

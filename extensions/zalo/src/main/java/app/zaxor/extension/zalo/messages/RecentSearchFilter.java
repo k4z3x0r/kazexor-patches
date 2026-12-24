@@ -41,6 +41,7 @@ public final class RecentSearchFilter {
         try {
             String account = ZaloEnv.currentAccount(Patch.CORE);
             Map<String, ?> snapshot = ZaxorPrefs.of(context).getAll();
+            if (!hasLockEntries(snapshot)) return rows;
             String[] path = messageOwnerPath().split(",");
             return select(rows, true, false, (row, uid) -> false,
                 uid -> BiometricLock.isConvLockedInPrefsMap(snapshot, account, account, uid),
@@ -101,8 +102,9 @@ public final class RecentSearchFilter {
             boolean hideAll = oa && OfficialAccounts.isOAMessagesHidden(context);
             Set<String> blocked = oa ? prefs.getStringSet(ZaxorPrefs.OA_BLOCKED_UIDS + suffix, Collections.emptySet()) : Collections.emptySet();
             Set<String> allowed = hideAll ? prefs.getStringSet(ZaxorPrefs.OA_ALLOWLIST_UIDS + suffix, Collections.emptySet()) : Collections.emptySet();
-            if (!active(shield, hideAll, blocked)) return rows;
             Map<String, ?> snapshot = shield ? prefs.getAll() : Collections.emptyMap();
+            shield = shield && hasLockEntries(snapshot);
+            if (!active(shield, hideAll, blocked)) return rows;
             boolean keywords = hideAll && OfficialAccounts.isAllowlistModeEnabled(context);
             boolean presets = keywords && OfficialAccounts.isAllowlistVnBanksEnabled(context);
             List<String> custom = keywords ? OfficialAccounts.parseKeywords(prefs.getString(ZaxorPrefs.OA_ALLOWLIST_KEYWORDS, "")) : Collections.emptyList();
@@ -117,6 +119,19 @@ public final class RecentSearchFilter {
 
     static boolean active(boolean shield, boolean hideAll, Set<String> blocked) {
         return shield || hideAll || !blocked.isEmpty();
+    }
+
+    /** Unknown rows only need lock filtering when the device may have a locked chat.
+     * Check every account bucket; search results can outlive an account transition. */
+    static boolean hasLockEntries(Map<String, ?> snapshot) {
+        if (snapshot == null) return true;
+        for (Map.Entry<String, ?> entry : snapshot.entrySet()) {
+            String key = entry.getKey();
+            if (key == null || !key.startsWith(ZaxorPrefs.BIOMETRIC_LOCK_CHAT_IDS)) continue;
+            Object value = entry.getValue();
+            if (!(value instanceof Set) || !((Set<?>) value).isEmpty()) return true;
+        }
+        return false;
     }
 
     static <T> List<T> select(List<T> rows, boolean shield, boolean hideAll, BiPredicate<Object, String> suppress,
