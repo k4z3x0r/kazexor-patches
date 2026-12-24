@@ -27,3 +27,13 @@ The modeled classic-tab regression covers disable, repeated cleanup, and
 reinstall. Search header colors, status bar, tab label colors and the
 chat/composer lifecycle still need separate work. This change does not grant
 support for `261202903`; it has not been exercised on that APK.
+
+## Follow-up: search header backgrounds
+
+Restore the backgrounds of the header, input container, and editor when
+the strip is disabled, the root detaches, or its input becomes invalid.
+Restore the latest captured host drawable only if the glass-cleared
+background is still empty; preserve absolute or relative padding.
+The test models a host theme change and an override during teardown.
+Text/hint/icon colors and status-bar ownership are not restored by this
+change and must be validated separately.

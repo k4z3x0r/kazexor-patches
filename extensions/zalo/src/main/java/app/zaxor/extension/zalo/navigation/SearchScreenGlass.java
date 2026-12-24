@@ -27,6 +27,8 @@ import android.widget.TextView;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -91,6 +93,13 @@ public final class SearchScreenGlass {
             private Boolean dark;
             private TabStyle tabs;
             private boolean triedTabs;
+            private final SearchBackgrounds backgrounds = new SearchBackgrounds();
+
+            private void resetHeader() {
+                strip.hide();
+                backgrounds.restore();
+                dark = null;
+            }
 
             private void resetTabs() {
                 if (tabs != null) tabs.restore();
@@ -101,7 +110,7 @@ public final class SearchScreenGlass {
             @Override
             public boolean onPreDraw() {
                 if (!ChatScreenGlass.isChatScreenGlassEnabled(root.getContext())) {
-                    strip.hide();
+                    resetHeader();
                     resetTabs();
                     return true;
                 }
@@ -114,6 +123,7 @@ public final class SearchScreenGlass {
                     }
                 }
                 if (input == null || !input.isAttachedToWindow()) {
+                    resetHeader();
                     View editView = isV3 ? ChatScreenGlass.find(headerRef, "searchEditTxt") : null;
                     if (isV3) {
                         input = editView != null && editView.getParent() instanceof View
@@ -130,13 +140,13 @@ public final class SearchScreenGlass {
                     }
                 }
                 if (input == null || !input.isShown() || input.getWidth() == 0 || input.getHeight() == 0) {
-                    strip.hide();
+                    resetHeader();
                     return true;
                 }
 
-                ChatScreenGlass.clearBackground(headerRef);
-                ChatScreenGlass.clearBackground(input);
-                if (editor != null) ChatScreenGlass.clearBackground(editor);
+                backgrounds.clear(headerRef);
+                backgrounds.clear(input);
+                backgrounds.clear(editor);
 
                 boolean isDark = ZaloUi.isDarkMode(root.getContext(), root);
                 int accent = LiquidGlassNav.resolveAccentColor(isDark);
@@ -185,6 +195,7 @@ public final class SearchScreenGlass {
                     vto.removeOnPreDrawListener(preDraw);
                 }
                 preDraw.resetTabs();
+                preDraw.resetHeader();
             }
         });
         if (root.isAttachedToWindow()) {
@@ -308,6 +319,40 @@ public final class SearchScreenGlass {
         }
     }
 
+    static final class SearchBackgrounds {
+        private final WeakHashMap<View, Drawable> originals = new WeakHashMap<>();
+
+        void clear(View view) {
+            if (view == null) return;
+            Drawable background = view.getBackground();
+            if (background == null) return;
+            // A new host background (for example after a theme update) supersedes the previous one.
+            originals.put(view, background);
+            setBackgroundPreservingPadding(view, null);
+        }
+
+        void restore() {
+            for (Map.Entry<View, Drawable> entry : originals.entrySet()) {
+                View view = entry.getKey();
+                if (view != null && view.getBackground() == null) {
+                    setBackgroundPreservingPadding(view, entry.getValue());
+                }
+            }
+            originals.clear();
+        }
+    }
+
+    private static void setBackgroundPreservingPadding(View view, Drawable background) {
+        boolean relative = view.isPaddingRelative();
+        int first = relative ? view.getPaddingStart() : view.getPaddingLeft();
+        int last = relative ? view.getPaddingEnd() : view.getPaddingRight();
+        int top = view.getPaddingTop();
+        int bottom = view.getPaddingBottom();
+        view.setBackground(background);
+        if (relative) view.setPaddingRelative(first, top, last, bottom);
+        else view.setPadding(first, top, last, bottom);
+    }
+
     static final class TabStyle {
         private final List<Runnable> undo = new ArrayList<>();
 
@@ -334,17 +379,6 @@ public final class SearchScreenGlass {
                 setBackgroundPreservingPadding(view, background);
             });
             setBackgroundPreservingPadding(view, null);
-        }
-
-        private static void setBackgroundPreservingPadding(View view, Drawable background) {
-            boolean relative = view.isPaddingRelative();
-            int first = relative ? view.getPaddingStart() : view.getPaddingLeft();
-            int last = relative ? view.getPaddingEnd() : view.getPaddingRight();
-            int top = view.getPaddingTop();
-            int bottom = view.getPaddingBottom();
-            view.setBackground(background);
-            if (relative) view.setPaddingRelative(first, top, last, bottom);
-            else view.setPadding(first, top, last, bottom);
         }
 
         void disableOverscroll(View view) {

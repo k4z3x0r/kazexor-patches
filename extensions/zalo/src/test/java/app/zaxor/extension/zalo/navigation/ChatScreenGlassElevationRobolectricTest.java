@@ -3,6 +3,7 @@ package app.zaxor.extension.zalo.navigation;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
@@ -145,6 +146,35 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertEquals(0, tabs.getChildCount());
         SearchScreenGlass.installTabs(tabs, pager);
         assertEquals(1, tabs.getChildCount());
+    }
+
+    @Test
+    public void searchHeaderKeepsLatestHostBackgroundAndRelativePadding() {
+        View headerView = new View(activity);
+        View editorView = new View(activity);
+        Drawable before = new ColorDrawable(0xFF112233);
+        Drawable themeUpdate = new ColorDrawable(0xFF445566);
+        Drawable hostOverride = new ColorDrawable(0xFF778899);
+        headerView.setBackground(before);
+        headerView.setPaddingRelative(5, 6, 7, 8);
+        editorView.setBackground(new ColorDrawable(0xFF112233));
+        SearchScreenGlass.SearchBackgrounds backgrounds = new SearchScreenGlass.SearchBackgrounds();
+
+        backgrounds.clear(headerView);
+        backgrounds.clear(editorView);
+        assertNull(headerView.getBackground());
+        headerView.setBackground(themeUpdate);
+        backgrounds.clear(headerView);
+        backgrounds.clear(headerView);
+        editorView.setBackground(hostOverride);
+        backgrounds.restore();
+        backgrounds.restore();
+
+        assertSame(themeUpdate, headerView.getBackground());
+        assertSame(hostOverride, editorView.getBackground());
+        assertTrue(headerView.isPaddingRelative());
+        assertEquals(5, headerView.getPaddingStart());
+        assertEquals(7, headerView.getPaddingEnd());
     }
 
     @Before
