@@ -195,3 +195,21 @@ Local filters still need checked metadata and acceptance for system rows,
 personal/group/OA and unread/pinned/stranger cases. The work-label
 configuration override is separate from local chips and tags and is not
 part of the preview. No new selection was enabled by this audit.
+
+### Row identity preparation
+
+Added source binding for the `instance-of` conversation subclass, its
+constructor's public model field, and the direct string ID getter. The
+legacy fallback is unchanged when a unique structural binding cannot be
+found. Filtering retains unknown rows and live native placeholders, and
+does not reorder a result containing an unclassified row. A structurally
+bound nonlegacy row uses stock order and has no unread/pin/stranger
+classification; only group-ID and explicit tag matching are eligible with
+that partial identity. The source does not force the Work Labels flags.
+
+Acceptance: with chips off, the independent chips filter leaves the stock
+list and order alone. With groups or a tag selected, retain stock system
+rows and filter only identified conversations. For a missing or ambiguous
+binding or missing row ID, do not discard unknown rows. Verify on both
+pinned APK inputs before enabling preview. The written unit case checks
+the classification guard; it has not run under the source-only scope.

@@ -8,6 +8,16 @@ import org.junit.Test;
 
 public class InboxFilterTest {
     @Test
+    public void identityBindingAloneCannotEnableStatusFilters() {
+        for (InboxFilter.Mode mode : InboxFilter.Mode.values()) {
+            assertEquals(mode == InboxFilter.Mode.ALL || mode == InboxFilter.Mode.GROUPS,
+                    InboxFilter.canApplyFilter(mode, false, false));
+            assertTrue(InboxFilter.canApplyFilter(mode, true, false));
+            assertTrue(InboxFilter.canApplyFilter(mode, false, true));
+        }
+    }
+
+    @Test
     public void matchesAllSixModesAccurately() {
         // Direct unread friend
         assertTrue(InboxFilter.matches(InboxFilter.Mode.ALL, true, false, false, false));

@@ -170,6 +170,11 @@ public final class InboxFilter {
     private static volatile Object cachedPinStore;
     private static volatile boolean pinStoreLookupFailed;
 
+    private static final String LEGACY_FILTER_ROW_TYPE = "g74";
+    private static String bakedFilterRowType() { return ""; }
+    private static String bakedFilterRowModel() { return ""; }
+    private static String bakedFilterRowId() { return ""; }
+
     public static boolean isEnabled(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_CHIPS, false);
     }
@@ -790,6 +795,10 @@ public final class InboxFilter {
         }
     }
 
+    static boolean canApplyFilter(Mode mode, boolean hasTagFilter, boolean hasLegacyStatus) {
+        return hasTagFilter || hasLegacyStatus || mode == Mode.ALL || mode == Mode.GROUPS;
+    }
+
     /** Pure unread-count accumulator for JVM unit tests and runtime list scans. */
     public static void recordUnreadRow(int[] modeUnread, Map<String, Integer> tagUnread,
             boolean unread, boolean group, boolean stranger, boolean official, List<String> assignedTagIds) {
@@ -854,7 +863,12 @@ public final class InboxFilter {
             tagFilter = null;
         }
         Mode mode = activeMode;
-        boolean showCounts = isShowCountsEnabled(context);
+        String boundType = bakedFilterRowType();
+        boolean hasLegacyStatus = boundType.isEmpty() || LEGACY_FILTER_ROW_TYPE.equals(boundType);
+        if (!canApplyFilter(mode, tagFilter != null, hasLegacyStatus)) {
+            return items;
+        }
+        boolean showCounts = hasLegacyStatus && isShowCountsEnabled(context);
         boolean needFilter = tagFilter != null || mode != Mode.ALL;
 
         if (!needFilter && !showCounts) {
@@ -868,18 +882,24 @@ public final class InboxFilter {
 
         for (Object item : items) {
             try {
-                if (item == null || !isConversationRow(item)) continue;
+                if (item == null || !isConversationRow(item)) {
+                    if (filtered != null) filtered.add(item);
+                    continue;
+                }
                 Object conv = conversationOf(item);
-                if (conv == null) continue;
-                String uid = conversationUid(conv);
-                boolean group = uid != null && uid.startsWith("group_");
-                boolean official = !group && (ZALO_SYSTEM_UID.equals(uid)
+                String uid = conv == null ? null : conversationUid(item, conv);
+                if (uid == null || uid.isEmpty()) {
+                    if (filtered != null) filtered.add(item);
+                    continue;
+                }
+                boolean group = uid.startsWith("group_");
+                boolean official = hasLegacyStatus && !group && (ZALO_SYSTEM_UID.equals(uid)
                     || OfficialAccounts.isOfficialAccount(context, uid, conv));
-                boolean unread = isUnread(item);
-                boolean stranger = !group && !official && !MY_CLOUD_UID.equals(uid) && isStranger(conv);
+                boolean unread = hasLegacyStatus && isUnread(item);
+                boolean stranger = hasLegacyStatus && !group && !official && !MY_CLOUD_UID.equals(uid) && isStranger(conv);
                 List<String> rowTags = tagsEnabled ? ChatTags.getAssignedTagIds(context, uid) : Collections.emptyList();
 
-                if (unread && uid != null && !uid.isEmpty()
+                if (unread
                         && unreadSnapshot.size() < app.zaxor.extension.zalo.chat.StealthUnreadDigest.MAX_SNAPSHOT_ENTRIES) {
                     String title = app.zaxor.extension.zalo.chat.ConversationMenuRegistry.extractConversationTitle(item, uid);
                     unreadSnapshot.add(new app.zaxor.extension.zalo.chat.StealthUnreadDigest.UnreadEntry(
@@ -902,7 +922,9 @@ public final class InboxFilter {
             }
         }
 
-        app.zaxor.extension.zalo.chat.StealthUnreadDigest.updateSnapshot(unreadSnapshot);
+        if (hasLegacyStatus) {
+            app.zaxor.extension.zalo.chat.StealthUnreadDigest.updateSnapshot(unreadSnapshot);
+        }
         if (showCounts) {
             CountSnapshot nextCounts = new CountSnapshot(
                 modeUnread, tagUnread != null ? tagUnread : Collections.emptyMap());
@@ -912,7 +934,7 @@ public final class InboxFilter {
             }
         }
         if (!needFilter) return items;
-        if (filtered.size() > 1) {
+        if (hasLegacyStatus && filtered.size() > 1) {
             sortFilteredPinnedFirst(filtered);
         }
         return filtered;
@@ -929,13 +951,17 @@ public final class InboxFilter {
             Object pinStore = resolvePinStore(loader);
             for (int i = 0; i < n; i++) {
                 Object item = filtered.get(i);
+                if (item == null || !isConversationRow(item)) return;
                 order[i] = i;
                 Object conv = null;
                 String uid = null;
                 try {
                     conv = conversationOf(item);
-                    if (conv != null) uid = conversationUid(conv);
-                } catch (ReflectiveOperationException | RuntimeException ignored) { }
+                    if (conv != null) uid = conversationUid(item, conv);
+                } catch (ReflectiveOperationException | RuntimeException unavailable) {
+                    return;
+                }
+                if (uid == null || uid.isEmpty()) return;
                 pinned[i] = isRowPinned(item, uid, pinStore);
                 timestamps[i] = readRowTimestamp(conv);
             }
@@ -1914,17 +1940,27 @@ public final class InboxFilter {
     }
 
     private static boolean isConversationRow(Object item) {
-        Class<?> cls = ZaloReflectCache.findClass(item.getClass().getClassLoader(), "g74");
+        String bound = bakedFilterRowType();
+        Class<?> cls = ZaloReflectCache.findClass(item.getClass().getClassLoader(),
+                bound.isEmpty() ? LEGACY_FILTER_ROW_TYPE : bound);
         return cls != null && cls.isInstance(item);
     }
 
     private static Object conversationOf(Object item) throws ReflectiveOperationException {
-        Field field = ZaloReflectCache.findPublicField(item.getClass(), "f");
-        if (field == null) throw new NoSuchFieldException("f");
+        String bound = bakedFilterRowModel();
+        String name = bound.isEmpty() ? "f" : bound;
+        Field field = ZaloReflectCache.findPublicField(item.getClass(), name);
+        if (field == null) throw new NoSuchFieldException(name);
         return field.get(item);
     }
 
-    private static String conversationUid(Object conv) throws ReflectiveOperationException {
+    private static String conversationUid(Object item, Object conv) throws ReflectiveOperationException {
+        String getter = bakedFilterRowId();
+        if (!getter.isEmpty()) {
+            Method method = ZaloReflectCache.findPublicMethod(item.getClass(), getter);
+            if (method == null || method.getReturnType() != String.class) return null;
+            return (String) method.invoke(item);
+        }
         Field field = ZaloReflectCache.findPublicField(conv.getClass(), "b");
         if (field == null) throw new NoSuchFieldException("b");
         Object value = field.get(conv);
