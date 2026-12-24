@@ -35,4 +35,16 @@ class LocketVideoUploadSizeTest {
         assertNull(localVideoUriCall(block(mimeRegister = 0)))
         assertNull(localVideoUriCall(block() + block()))
     }
+
+    @Test fun photoRequiresTheSameEnqueueClientAndAnIntactPhotoUri() {
+        val enqueue = ImmutableMethodReference("Ltest/Storage;", "enqueue",
+            listOf("Landroid/net/Uri;", "Ltest/Metadata;"), "Ltest/Task;")
+        assertEquals(0 to 5, localPhotoUriCall(block(mime = "image/webp"), enqueue))
+        assertNull(localPhotoUriCall(block(), enqueue))
+        assertNull(localPhotoUriCall(block(mime = "image/webp", mimeRegister = 0), enqueue))
+        assertNull(localPhotoUriCall(block(mime = "image/webp", uploadArgument = 1), enqueue))
+        val other = ImmutableMethodReference("Ltest/Storage;", "other", enqueue.parameterTypes, enqueue.returnType)
+        assertNull(localPhotoUriCall(block(mime = "image/webp"), other))
+    }
+
 }

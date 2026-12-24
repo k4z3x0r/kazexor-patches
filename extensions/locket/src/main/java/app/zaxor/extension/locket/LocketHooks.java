@@ -46,17 +46,25 @@ public final class LocketHooks {
     }
 
     public static Uri videoUploadUri(File file) {
+        return mediaUploadUri(file, LocketPatchFeature.VIDEO_UPLOAD_SIZE);
+    }
+
+    public static Uri photoUploadUri(File file) {
+        return mediaUploadUri(file, LocketPatchFeature.PHOTO_UPLOAD_SIZE);
+    }
+
+    private static Uri mediaUploadUri(File file, LocketPatchFeature feature) {
         Uri uri = Uri.fromFile(file);
-        if (!LocketSettings.isActive(LocketPatchFeature.VIDEO_UPLOAD_SIZE)) return uri;
+        if (!LocketSettings.isActive(feature)) return uri;
         Activity owner = LocketRuntime.foregroundActivity();
         if (owner == null || owner instanceof LocketSettingsActivity) return uri;
         try {
             long bytes = file.length();
             if (bytes > 0) owner.runOnUiThread(() -> {
                 if (LocketRuntime.foregroundActivity() != owner || owner.isFinishing() || owner.isDestroyed()
-                        || !LocketSettings.isActive(LocketPatchFeature.VIDEO_UPLOAD_SIZE)) return;
+                        || !LocketSettings.isActive(feature)) return;
                 try {
-                    String message = LocketPatchFeature.VIDEO_UPLOAD_SIZE.getTitle() + " · "
+                    String message = feature.getTitle() + " · "
                             + java.text.NumberFormat.getIntegerInstance().format(bytes) + " B";
                     android.widget.Toast.makeText(owner, message, android.widget.Toast.LENGTH_SHORT).show();
                 } catch (RuntimeException noticeUnavailable) {

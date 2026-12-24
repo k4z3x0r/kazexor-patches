@@ -32,6 +32,8 @@ public final class AuroraTrDictionary {
         m.put("Translate common captions between English and Vietnamese.", "Yaygın altyazıları İngilizce ve Vietnamca arasında çevirin.");
         m.put("Camera Model for JPEG Copies", "JPEG kopyaları için kamera modeli");
         m.put("Add a camera model label to a new JPEG copy from Studio.", "Stüdyo’dan alınan yeni JPEG kopyasına kamera modeli etiketi ekle.");
+        m.put("Photo Upload Size", "Yüklenecek fotoğraf boyutu");
+        m.put("Show the local photo size in bytes before a new upload.", "Yeni bir yükleme öncesinde yerel fotoğrafın boyutunu bayt olarak göster.");
         m.put("Video Upload Size", "Yüklenecek video boyutu");
         m.put("Show the local video size in bytes before a new upload.", "Yeni bir yükleme öncesinde yerel videonun boyutunu bayt olarak göster.");
         m.put("Pocket Shutter Protection", "Cep deklanşör koruması");
