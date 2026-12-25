@@ -51,6 +51,21 @@ public class PhotosBackupDoctorTest {
     }
 
     @Test
+    public void listIsNotCappedSoTheTotalIsReal() {
+        assertFalse(PhotosBackupDoctor.listSql(new HashSet<>()).contains("LIMIT"));
+    }
+
+    @Test
+    public void saysToCheckBackupOnlyWhenNothingIsQueued() {
+        PhotosBackupDoctor.Item idle = new PhotosBackupDoctor.Item("k1", "a.jpg", NOT_QUEUED, 0);
+        PhotosBackupDoctor.Item queued = new PhotosBackupDoctor.Item("k2", "b.jpg", WAITING, 0);
+        assertTrue(PhotosBackupDoctor.formatReport(Collections.singletonList(idle), false, 5)
+                .contains("check that Backup is on"));
+        assertFalse(PhotosBackupDoctor.formatReport(Arrays.asList(idle, queued), false, 5)
+                .contains("check that Backup is on"));
+    }
+
+    @Test
     public void retryOnlyTouchesFailedRows() {
         assertTrue(PhotosBackupDoctor.RETRY_SQL.contains("(state = 3 OR permanent_failure_reason > 0)"));
         assertTrue(PhotosBackupDoctor.RETRY_SQL.contains("dedup_key = ?"));

@@ -27,7 +27,6 @@ public final class PhotosBackupDoctor {
     private static final int STATE_FINISHED = 1;
     private static final int STATE_FAILED = 3;
 
-    private static final int MAX_ITEMS = 2000;
     private static final int NAMES_PER_REASON = 15;
 
     static final String RETRY_SQL = "UPDATE backup_item_status SET state = 2, permanent_failure_reason = 0, "
@@ -102,7 +101,7 @@ public final class PhotosBackupDoctor {
                 .append("AND r.state = 0)");
         if (local.contains("state")) sql.append(" AND l.state = 0");
         if (local.contains("trash_timestamp")) sql.append(" AND IFNULL(l.trash_timestamp, 0) = 0");
-        return sql.append(" GROUP BY l.dedup_key ORDER BY MAX(l._id) DESC LIMIT ").append(MAX_ITEMS).toString();
+        return sql.append(" GROUP BY l.dedup_key ORDER BY MAX(l._id) DESC").toString();
     }
 
     static String formatReport(List<Item> items, boolean vi, int namesPerReason) {
@@ -111,6 +110,14 @@ public final class PhotosBackupDoctor {
         }
         StringBuilder out = new StringBuilder()
                 .append(items.size()).append(vi ? " mục chưa sao lưu" : " not backed up");
+        boolean queued = false;
+        for (Item item : items) {
+            if (item.reason == Reason.WAITING || item.reason == Reason.RETRYING) queued = true;
+        }
+        if (!queued) {
+            out.append("\n").append(vi ? "Không mục nào đang trong hàng đợi, hãy kiểm tra Sao lưu đã bật chưa."
+                    : "Nothing is queued, check that Backup is on.");
+        }
         for (Reason reason : Reason.values()) {
             List<Item> group = new ArrayList<>();
             for (Item item : items) {
@@ -233,6 +240,7 @@ public final class PhotosBackupDoctor {
                     final String text = message;
                     activity.runOnUiThread(() -> Toast.makeText(activity, text, Toast.LENGTH_LONG).show());
                 }).start(),
-                PhotosI18n.t("Close", "Đóng"), null, null, null);
+                // Without a retry button the primary button is already Close.
+                retryLabel == null ? null : PhotosI18n.t("Close", "Đóng"), null, null, null);
     }
 }
