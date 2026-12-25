@@ -34,8 +34,8 @@ private const val CONTACT_PROFILE = "Lcom/zing/zalo/control/ContactProfile;"
 private const val CONVERSATION = "Lcom/zing/zalo/data/chat/model/tabmessage/Conversation;"
 private const val CHAT_INFO_VIEW = "Lcom/zing/zalo/ui/chat/rightmenu/ChatInfoView;"
 
-// Chat-notification entry (q44.f(ContactProfile, vv3, Z, Z)V). Hide OA accounts in Messages hooks the
-// same method at index 0, so every index below is re-scanned at execute time instead of cached.
+// The notification entry has an optional trailing completion callback. Other patches can hook
+// the same method, so resolve instruction indices against the current implementation.
 private object MuteAllNotificationEntryFingerprint : Fingerprint(
     returnType = "V",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -80,7 +80,7 @@ private object GroupChatInfoOptionsFingerprint : Fingerprint(
     filters = listOf(
         string("tip.csc.rightmenu.addmember."),
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = CONVERSATION),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = CONVERSATION, name = "b",
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = CONVERSATION,
             type = "Ljava/lang/String;", location = InstructionLocation.MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.SGET, name = "str_setting_on_notif_newmsg_v2", type = "I"),
         methodCall(name = "<init>", parameters = listOf("Ljava/util/ArrayList;", "Z")),
@@ -245,11 +245,17 @@ internal val muteAllNotificationsPatch = patch {
         val resume = instructions[insertIndex]
         check(resume.opcode == Opcode.IGET_OBJECT)
         val scratchA = (resume as OneRegisterInstruction).registerA
-        // Chat-head call k2m.u(ContactProfile, vv3, p44)Z then move-result, which overwrites the second scratch register.
-        check(instructions[insertIndex + 1].opcode == Opcode.INVOKE_VIRTUAL)
+        // The null-check consumes only the fresh receiver, then the chat-head check overwrites scratchB.
+        val receiverCheck = instructions[insertIndex + 1]
+        check(receiverCheck.opcode == Opcode.INVOKE_VIRTUAL &&
+            receiverCheck.methodReference.toString() == "Ljava/lang/Object;->getClass()Ljava/lang/Class;" &&
+            receiverCheck.registerAccess().first == listOf(scratchA))
         val chatHead = instructions[insertIndex + 2]
         check(chatHead.opcode == Opcode.INVOKE_VIRTUAL &&
-            chatHead.methodReference!!.parameterTypes.lastOrNull()?.toString() == holderClass.type)
+            chatHead.methodReference!!.returnType == "Z" &&
+            chatHead.methodReference!!.parameterTypes.map { it.toString() } ==
+                listOf(CONTACT_PROFILE, messageType, holderClass.type) &&
+            chatHead.registerAccess().first == listOf(scratchA, profileRegister, messageRegister, holderRegister))
         check(instructions[insertIndex + 3].opcode == Opcode.MOVE_RESULT)
         val scratchB = (instructions[insertIndex + 3] as OneRegisterInstruction).registerA
 
@@ -284,7 +290,15 @@ internal val muteAllNotificationsPatch = patch {
         val gateBranch = instructions[gateIndex + 2]
         check(gateBranch.opcode == Opcode.IF_EQZ)
         val skip = (gateBranch as BuilderOffsetInstruction).target.location.instruction!!
-        check(skip.opcode == Opcode.INVOKE_VIRTUAL && skip.methodReference!!.returnType == "V")
+        val skipIndex = instructions.indexOf(skip)
+        check(skipIndex > gateIndex && skip.opcode == Opcode.INVOKE_VIRTUAL &&
+            skip.methodReference!!.returnType == "V" && skip.methodReference!!.parameterTypes.isEmpty() &&
+            skip.registerAccess().first.none { it == scratchA || it == scratchB })
+        val cleanupExit = instructions[skipIndex + 1]
+        check(cleanupExit.opcode in GOTO_OPCODES &&
+            (cleanupExit as BuilderOffsetInstruction).target.location.instruction?.opcode == Opcode.RETURN_VOID) {
+            "Notification rejection no longer reaches the stock cleanup and return"
+        }
 
         val registers = listOf(scratchA, scratchB, uidRegister, messageRegister, holderRegister)
         check(registers.all { it < 16 } && registers.toSet().size == registers.size)
@@ -442,9 +456,26 @@ internal val muteAllNotificationsPatch = patch {
             it.definingClass == resType && it.name == "<init>" &&
                 it.parameterTypes.map { type -> type.toString() } == listOf("I", "Ljava/util/List;")
         }
-        val conversationUid = v2Instructions.mapNotNull { it.methodReference }.first {
-            it.definingClass == v2BaseType && it.returnType == "Ljava/lang/String;" && it.parameterTypes.isEmpty()
-        }
+        val v2Base = classDefBy(v2BaseType)
+        val conversationUid = v2Instructions.mapNotNull { it.methodReference }
+            .filter { ref ->
+                if (ref.definingClass != v2BaseType || ref.returnType != "Ljava/lang/String;" ||
+                    ref.parameterTypes.isNotEmpty()) return@filter false
+                val getter = v2Base.methods.singleOrNull {
+                    it.name == ref.name && it.returnType == ref.returnType && it.parameterTypes.isEmpty() &&
+                        !AccessFlags.STATIC.isSet(it.accessFlags)
+                } ?: return@filter false
+                val body = getter.implementation?.instructions?.toList() ?: return@filter false
+                if (body.size < 3) return@filter false
+                val model = body[body.size - 3] as? TwoRegisterInstruction ?: return@filter false
+                val read = body[body.size - 2] as? TwoRegisterInstruction ?: return@filter false
+                val ret = body.last() as? OneRegisterInstruction ?: return@filter false
+                model.opcode == Opcode.IGET_OBJECT && model.fieldReference.toString() == chatField.toString() &&
+                    read.opcode == Opcode.IGET_OBJECT &&
+                    read.fieldReference.toString() == conversationUidField.toString() &&
+                    read.registerB == model.registerA &&
+                    ret.opcode == Opcode.RETURN_OBJECT && ret.registerA == read.registerA
+            }.distinctBy { it.toString() }.single()
 
         // Scratch registers: v5 (uid), v6 (ints), v9/v10 (objects) and the row range v26..v39 are written
         // before any read on every path from the insertion point. v4 is the outer list, p0 is this.
@@ -497,7 +528,6 @@ internal val muteAllNotificationsPatch = patch {
 
         // v2 click: hc1.M(a04) reads the option id and calls b0(I)V, which a14 overrides. Our id toggles the
         // override and rebuilds through the inherited fc1.Q() forwarder (a14 overrides Q with other behavior).
-        val v2Base = classDefBy(v2BaseType)
         val v2Click = v2Class.methods.single { method ->
             method.returnType == "V" && method.parameterTypes.map { it.toString() } == listOf("I") &&
                 !AccessFlags.STATIC.isSet(method.accessFlags) &&

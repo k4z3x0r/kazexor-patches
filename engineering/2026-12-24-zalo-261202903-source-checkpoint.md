@@ -786,3 +786,26 @@ signing dependency. The public suite still includes the separate @All
 notification and native Chat Info bindings and is not promoted. Extended
 the pinned branch/readback fixture; Morphe execution and runtime tests
 are NOT_RUN.
+
+### @All mute: verify the holder consumer and group ID on both APKs
+
+In the pinned stable APK, the notification entry and native gate are
+`classes.dex` `0x254cfc` and `0x2549a8`; in preview they are `0x256b04`
+and `0x256740`. The preview entry receives a fifth completion-callback
+argument. The holder consumer preserves the same `getClass`, virtual
+chat-head check and result sequence after the holder is constructed.
+The patch now checks which registers those calls actually read before
+borrowing their overwritten locals. The native rejection branch calls
+cleanup and then jumps to the terminal return (`0x101` → `0x15c` on
+stable, `0x12c` → `0x18e` on preview). The source refuses a different
+rejection shape.
+
+The legacy group menu (`classes5.dex` `0x29d83c` / `0x298ddc`) and v2
+builder (`0x29c7c4` / `0x297d58`) resolve the same conversation model and
+ID fields on each APK. The v2 getter (`0x24f0c0` / `0x248818`) returns the
+actual field value, rather than relying on a no-argument string return
+type alone. The preview renderer also distinguishes the title field
+from the subtitle it renders; the existing subtitle write was not
+changed. The public suite remains off preview: the v2 integer action
+must be bound to the original row before an old menu can be trusted
+after a rebind or account switch. No Morphe execution or device tests ran.

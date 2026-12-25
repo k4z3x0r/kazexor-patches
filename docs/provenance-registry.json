@@ -7479,7 +7479,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/MuteAllNotificationsPatch.kt",
-          "line": 291,
+          "line": 305,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "notification.addInstructionsWithLabels(insertIndex, \"\"\"",
           "originalLine": 296
