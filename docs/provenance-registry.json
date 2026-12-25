@@ -3298,7 +3298,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomChatTextColorPatch.kt",
-          "line": 145,
+          "line": 113,
           "commit": "11aa4e6583898f2b94106c85cf9625b1ee0495d1",
           "anchor": "currentUidClass = uidRead.definingClass.removePrefix(\"L\").removeSuffix(\";\").replace('/', '.'),",
           "originalLine": 136
@@ -7816,7 +7816,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 90,
+        "line": 90,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Chat Attachment Audit and PDF Export\",",
         "originalLine": 72
@@ -7844,7 +7844,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 132,
+        "line": 132,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Composer Translation and Checked Copy\",",
         "originalLine": 102
@@ -7932,7 +7932,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 142,
+        "line": 142,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Conversation Tints and Bubble Contrast\",",
         "originalLine": 112
@@ -7961,7 +7961,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 80,
+        "line": 80,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Draft Countdown and Text Attachments\",",
         "originalLine": 62
@@ -8020,7 +8020,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 100,
+        "line": 100,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Local OA List and Timed Chat Mute\",",
         "originalLine": 82
@@ -8049,7 +8049,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 122,
+        "line": 122,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Metered Network Photo Rules\",",
         "originalLine": 92
@@ -8077,7 +8077,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 200,
+        "line": 200,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Offline Chat Image Text Search\",",
         "originalLine": 157
@@ -8105,7 +8105,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 280,
+        "line": 280,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Personal Maps SDK Credential\",",
         "originalLine": 214
@@ -8156,7 +8156,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 173,
+        "line": 173,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Visible Profile Image Export\",",
         "originalLine": 132
@@ -8177,7 +8177,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 158,
+        "line": 158,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Wristwatch Video Speaker Routing\",",
         "originalLine": 122

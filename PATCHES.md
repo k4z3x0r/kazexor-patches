@@ -198,7 +198,7 @@
 
 <img src="https://publicmetadata.co.uk/com.zing.zalo" width="48" height="48" alt="">
 
-**Supported versions:** `26.12.01`
+**Supported versions:** `26.12.01` `experimental 26.12.02`
 
 | Patch | Details |
 |---|---|
@@ -232,7 +232,7 @@
 | **External Link Opener, Partial Copy &amp; Exact Time** | Opens links in external browser, unlocks partial substring &amp; zero-width-free copy, and shows exact HH:mm:ss timestamps. |
 | **Floating Mini Chat Heads &amp; Foldable Bounds Guard** | Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables &amp; tablets. |
 | **Glass Inbox Filter Chips, Tags &amp; Work Labels** | Adds Liquid Glass inbox filter chips, custom color chat tags, and unlocks Comm4Work chat classification labels. |
-| **Google Photos Picker Redirect** | [Opt-In] • Redirects Zalo's built-in Google Photos media picker &amp; queries manifest to a patched/cloned Google Photos package<br><sub>Options: Photos package name</sub> |
+| **Google Photos Picker Redirect** | Open your chosen Photos picker from Zalo. Falls back to Zalo's original picker path when unavailable.<br><sub>Options: Photos package name</sub> |
 | **Group Member Nicknames &amp; Quick Header Rename** | Enables custom group member nicknames and adds 1-tap quick contact rename in the chat header. |
 | **Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)** | Adds opt-in controls for partial quotes, pinned messages, GIF search, voice messages, media search, profile shortcuts and one-tap build information alongside the existing client labs. Some features require Zalo services or downloaded modules. |
 | **Highlighted Chat Filter** | Highlight individual conversations and filter the inbox to saved marks. |
@@ -244,7 +244,7 @@
 | **MicroG Dynamite Google Maps Location Bridge** | Routes Zalo's in-app location sharing map cleanly through 16KB-page-size crash-safe MicroG Dynamite Google Maps or an optional custom Google Maps API key (no MicroG required).<br><sub>Options: Custom Google Maps API key</sub> |
 | **MicroG-RE Drive Backup, OAuth, Intervals &amp; Media Age** | Restores Google Drive backup UI, bridges Drive tokens &amp; OAuth consent cleanly through MicroG-RE, bypasses Drive Contacts permission nags, unlocks 1h/3h/6h/12h intervals, and removes cloud media age cutoffs. |
 | **My Cloud PIN Lock, 10-Chat &amp; Share Pinning** | Unlocks My Cloud PIN protection, raises pinned-chat limit to 10, and pins favorite chats at top of Share/Forward sheet. |
-| **Non-Root Fast Push Accelerator &amp; Keep-Alive** | Eliminates delayed Zalo messages on aggressive OEM ROMs with rate-budgeted FCM WakeLock, 15s reconnect cap, and clean Keep-Alive. |
+| **Non-Root Fast Push Accelerator &amp; Keep-Alive** | Optional FCM wake budget, bounded reconnect delay, and a separately controlled Keep-Alive service. |
 | **Notification Burst Cooldown &amp; History Log** | Adds 500-entry offline notification history log and burst cooldown throttling. |
 | **Notification Quick Mark-Read, Promo &amp; Stranger Filter** | Adds 1-tap Mark as Read directly on notifications, silences OA promo blasts, and controls stranger message alerts. |
 | **OLED Night Comfort Dimmer &amp; 120Hz Refresh Lock** | Adds a touch-through OLED night and warm amber dimmer, plus a preferred refresh rate up to the display's supported maximum. |
@@ -269,7 +269,7 @@
 | **Recents Shield, Message Blur &amp; Lockscreen Redactor** | Blanks Zalo previews in Android Recents, adds 1-tap shoulder-surfing Message Privacy Blur, and redacts lockscreen previews. |
 | **Rich Text Toolbar, Inline VN Calculator &amp; Quick Replies** | Adds Markdown/Rich Text toolbar (Aa), inline Vietnamese money/math calculator (=150k*3+30k + 1-tap VietQR), uncapped quick replies, and expandable input lines. |
 | **Scheduled Message Queue &amp; Birthday Auto-Sender** | Type /hen followed by text to schedule a local draft once, daily or yearly. Review with /hen in the same chat and send manually. |
-| **Sculpted Glass Chat Controls** | Add a gradient rim to glass chat controls. Includes the navigation glass and chat text color dependencies. |
+| **Sculpted Glass Chat Controls** | Add a gradient rim to glass chat controls. Includes the navigation glass renderer. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo<br><sub>Options: Clone package name, Clone app name</sub> |
 | **Smart Media &amp; Cache Auto-Purge** | Review old internal cache files and their size before confirming deletion. No unattended deletion. |
 | **Stealth Hidden Chat Search &amp; Biometric Shield** | Authenticate before opening bookmarks. Hide locked conversations in recent suggestions, contact results and compact message results. |
