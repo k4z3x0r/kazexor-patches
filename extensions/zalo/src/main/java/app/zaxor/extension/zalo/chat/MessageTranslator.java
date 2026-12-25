@@ -134,6 +134,13 @@ public final class MessageTranslator {
             if (root.isEmpty() || !(root.get(0) instanceof List)) return null;
             List<?> segments = (List<?>) root.get(0);
             if (segments.isEmpty()) return null;
+            // The fallback route answers [["text","lang"]] instead of nested segments.
+            if (segments.get(0) instanceof String) {
+                String text = ((String) segments.get(0)).trim();
+                if (text.isEmpty()) return null;
+                return new TranslationResult(text,
+                    segments.size() > 1 && segments.get(1) instanceof String ? (String) segments.get(1) : "auto");
+            }
             StringBuilder out = new StringBuilder();
             for (Object item : segments) {
                 if (item instanceof List) {
@@ -400,11 +407,18 @@ public final class MessageTranslator {
         return tv;
     }
 
-    private static TranslationResult fetchTranslation(String text, String targetLang) {
+    static TranslationResult fetchTranslation(String text, String targetLang) {
+        String tl = normalizeLang(targetLang);
+        TranslationResult result = post("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t", text, tl);
+        // Google answers 429 per public IP on one route while the other still serves.
+        return result != null ? result
+            : post("https://clients5.google.com/translate_a/t?client=dict-chrome-ex", text, tl);
+    }
+
+    private static TranslationResult post(String route, String text, String targetLang) {
         HttpURLConnection conn = null;
         try {
-            String urlStr = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="
-                + URLEncoder.encode(normalizeLang(targetLang), "UTF-8") + "&dt=t";
+            String urlStr = route + "&sl=auto&tl=" + URLEncoder.encode(targetLang, "UTF-8");
             byte[] bodyBytes = ("q=" + URLEncoder.encode(text, "UTF-8")).getBytes(StandardCharsets.UTF_8);
             conn = (HttpURLConnection) new URL(urlStr).openConnection();
             conn.setRequestMethod("POST");
@@ -418,7 +432,11 @@ public final class MessageTranslator {
             try (OutputStream os = conn.getOutputStream()) {
                 os.write(bodyBytes);
             }
-            if (conn.getResponseCode() != 200) return null;
+            int status = conn.getResponseCode();
+            if (status != 200) {
+                ZaxorLog.w(Patch.INLINE_MESSAGE_TRANSLATOR, TAG, "translation request failed: HTTP " + status);
+                return null;
+            }
             StringBuilder sb = new StringBuilder();
             try (Reader reader = new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8)) {
                 char[] chunk = new char[4096];

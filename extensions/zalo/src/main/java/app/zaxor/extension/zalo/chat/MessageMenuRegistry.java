@@ -446,7 +446,7 @@ public final class MessageMenuRegistry {
         }
     }
 
-    private static Field findField(Class<?> cls, String name) throws NoSuchFieldException {
+    static Field findField(Class<?> cls, String name) throws NoSuchFieldException {
         Field f = ZaloReflectCache.findField(cls, name);
         if (f == null) throw new NoSuchFieldException(name);
         return f;
