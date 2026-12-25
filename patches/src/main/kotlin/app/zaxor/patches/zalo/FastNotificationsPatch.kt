@@ -48,6 +48,7 @@ private val REQUIRED_FAST_NOTIF_PERMISSIONS = listOf(
 
 /** Idempotently ensures required permissions and declares the opt-in specialUse Keep-Alive service. */
 private val fastNotificationsManifestPatch = patch {
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     execute {
         document("AndroidManifest.xml").use { doc ->
             val manifest = doc.documentElement

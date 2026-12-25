@@ -38,7 +38,7 @@ def declarations(*, targets=None):
             raise ValueError('Duplicate declaration ' + symbol)
         nodes[symbol] = (name[1] if name else None, dependencies,
                          re.findall(r'registerApplied\(\s*PatchId\.(\w+)', body), path.name)
-        if targets is not None and name:
+        if targets is not None:
             targets[symbol] = re.findall(r'^\s*compatibleWith\(\s*(\w+)\s*\)', body, re.M)
     return nodes
 

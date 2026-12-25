@@ -139,11 +139,20 @@ class CatalogTests(unittest.TestCase):
         del nodes["unexpected"]
         nodes["0"][1].append("shared")
         with self.assertRaisesRegex(ValueError, "Unresolved preview dependency"):
-            verifier.verify_preview_dependencies(nodes)
+            verifier.verify_preview_dependencies(nodes, targets)
         nodes["shared"] = (None, ["nativeSignaturePatch"], [], "fixture.kt")
+        targets["shared"] = ["ZALO_COMPATIBILITY"]
+        with self.assertRaisesRegex(ValueError, "Non-preview dependency.*0 -> shared"):
+            verifier.verify_preview_dependencies(nodes, targets)
+        targets["shared"] = []
+        with self.assertRaisesRegex(ValueError, "Non-preview dependency.*0 -> shared"):
+            verifier.verify_preview_dependencies(nodes, targets)
+        targets["shared"] = ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]
         nodes["nativeSignaturePatch"] = (None, [], [], "fixture.kt")
         with self.assertRaisesRegex(ValueError, "Legacy protection dependency"):
-            verifier.verify_preview_dependencies(nodes)
+            verifier.verify_preview_dependencies(nodes, targets)
+        nodes["shared"][1].clear()
+        verifier.verify_preview_dependencies(nodes, targets)
 
     def test_review_decisions_match_generated_catalog(self):
         review = json.loads((ROOT / "engineering/catalog-review.json").read_bytes())

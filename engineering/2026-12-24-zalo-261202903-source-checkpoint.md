@@ -671,3 +671,15 @@ The independent applied stub replaces the optional diagnostics lookup;
 neither signing nor diagnostics is a dependency. Cleanup remains opt-in
 and requires a confirmed preview, unchanged files, and the same account
 and retention setting. Device and Morphe verification remain NOT_RUN.
+
+### Preview dependency closure
+
+The catalog check now reads targets for both public selections and
+internal dependencies. The entire reachable graph must explicitly
+declare the audited preview target; a failing check names its dependency
+path. Four prerequisites that already participate in preview selections
+now declare that target: browser queries, the Fast Notifications
+manifest, the ringtone provider manifest, and the shared Chat Info
+rows used in the ringtone section. No code path, manifest content, or
+new public selection changed. This is a source-catalog integrity check,
+not proof of Morphe execution or behavior on a device.

@@ -64,20 +64,21 @@ def verify_preview_source(nodes, targets):
             f"Preview source mismatch: missing={sorted(PREVIEW_SELECTIONS - observed)}, "
             f"unexpected={sorted(observed - PREVIEW_SELECTIONS)}"
         )
-    verify_preview_dependencies(nodes)
+    verify_preview_dependencies(nodes, targets)
     return observed
 
 
-def verify_preview_dependencies(nodes):
-    """Reject unknown edges or legacy protection dependencies on the preview path."""
+def verify_preview_dependencies(nodes, targets):
+    """Require a preview declaration throughout each allowed selection's dependency graph."""
     for name in sorted(PREVIEW_SELECTIONS):
         roots = [symbol for symbol, node in nodes.items() if node[0] == name]
         if len(roots) != 1:
             raise ValueError(f"Missing or ambiguous preview declaration: {name}")
-        pending = roots
+        pending = [roots]
         seen = set()
         while pending:
-            symbol = pending.pop()
+            trail = pending.pop()
+            symbol = trail[-1]
             if symbol in seen:
                 continue
             seen.add(symbol)
@@ -85,7 +86,10 @@ def verify_preview_dependencies(nodes):
                 raise ValueError(f"Legacy protection dependency on preview: {name}")
             if symbol not in nodes:
                 raise ValueError(f"Unresolved preview dependency for {name}: {symbol}")
-            pending.extend(nodes[symbol][1])
+            if targets.get(symbol) != ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]:
+                chain = " -> ".join(trail)
+                raise ValueError(f"Non-preview dependency for {name}: {chain}")
+            pending.extend([*trail, dependency] for dependency in nodes[symbol][1])
 
 
 def verify_catalog(catalog, *, require_preview=False):

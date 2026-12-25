@@ -2977,7 +2977,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomSoundsPatch.kt",
-          "line": 92,
+          "line": 93,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "method.replaceInstruction(index,",
           "originalLine": 94
@@ -5853,7 +5853,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/FastNotificationsPatch.kt",
-          "line": 102,
+          "line": 103,
           "commit": "b006ae23fb8561cf2fd68f9f72f0b98a11ac974e",
           "anchor": "var insertIdx = attachBaseContextSuperIndex(attach) + 1",
           "originalLine": 116

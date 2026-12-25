@@ -21,7 +21,7 @@ def generate():
         p['name'] for p in catalog['patches']
         if any(c['packageName'] == 'com.zing.zalo' for c in p['compatiblePackages'])
     }
-    if symbols.keys() != catalog_names or len(symbols) != len(targets):
+    if symbols.keys() != catalog_names or len(symbols) != sum(node[0] is not None for node in nodes.values()):
         raise ValueError('Zalo selection names differ between source and release catalog')
     registry = json.loads((ROOT / 'docs/provenance-registry.json').read_bytes())
     sources = {p['name']: p for p in registry['patches'] if p['packageName'] == 'com.zing.zalo'}
