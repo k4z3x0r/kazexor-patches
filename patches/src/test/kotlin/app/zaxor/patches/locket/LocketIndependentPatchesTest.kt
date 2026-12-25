@@ -59,7 +59,7 @@ class LocketIndependentPatchesTest {
         val ktIds = Regex("""const val [A-Z0-9_]+ = "(lk_kx_[a-z0-9_]+)"""").findAll(ktSrc).map { it.groupValues[1] }.toSet()
         val javaIds = Regex(""""(lk_kx_[a-z0-9_]+)"""").findAll(javaSrc).map { it.groupValues[1] }.toSet()
 
-        assertEquals(60, ktIds.size, "Expected 60 Kotlin LocketFeatureId constants")
+        assertEquals(62, ktIds.size, "Expected 62 Kotlin LocketFeatureId constants")
         assertEquals(ktIds, javaIds, "Kotlin LocketFeatureId and Java LocketPatchFeature IDs must match 1:1")
     }
 

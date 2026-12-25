@@ -102,6 +102,8 @@ public final class LocketSettings {
             case GOLD_SUITE:
             case RECALL_VAULT:
             case GHOST_MODE:
+            case HISTORY_SOUND:
+            case VOLUME_ZOOM:
             case WIDGET_BATTERY:
             case WIDGET_IMAGE_STYLE:
             case WIDGET_PRIVACY:
@@ -415,6 +417,8 @@ public final class LocketSettings {
         USERNAME_TIP("android_username_tip_enabled", "Username tip", "Mẹo đặt tên người dùng", true),
         HISTORY_ADS("android_history_ads_enabled", "Show ads in History", "Hiện quảng cáo trong lịch sử", true),
         SUBSCRIBE("android_subscribe_gold_button_enabled", "Show Gold subscription button", "Hiện nút đăng ký Gold", true),
+        POPUPS_OFF("local_popups_off", "Skip promotional popups and tips",
+                "B\u1ECF popup qu\u1EA3ng b\u00E1 v\u00E0 m\u1EB9o d\u00F9ng", true),
         REVIEW_OFF("local_review_off", "Skip review prompts after sending", "Bỏ lời nhắc đánh giá sau khi gửi", true),
         FRESH_CACHE("local_fresh_cache", "Cache limits for friends (1 h) and profiles (6 h)",
                 "Giới hạn bộ nhớ đệm bạn bè 1 giờ, hồ sơ 6 giờ", true),

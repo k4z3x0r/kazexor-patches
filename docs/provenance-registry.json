@@ -4070,7 +4070,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 106,
+        "line": 107,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Account Export & ZIP Media Saver\",",
         "originalLine": 106
@@ -4078,7 +4078,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 308,
+          "line": 318,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CLEAN_SAVE)) return \"true\";",
           "originalLine": 143
@@ -4151,7 +4151,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 122,
+        "line": 123,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Camera Grid and Level\",",
         "originalLine": 93,
@@ -4204,7 +4204,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 207,
+        "line": 212,
         "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
         "anchor": "name = \"Locket Camera JPEG Size Limit\",",
         "originalLine": 207
@@ -4219,7 +4219,7 @@
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 406,
+          "line": 488,
           "commit": "0ac405ea879220224e9f97b8e317496a1507314f",
           "anchor": "public static boolean compressCameraJpegWithLimit(Bitmap bitmap, Bitmap.CompressFormat format,",
           "originalLine": 366
@@ -4233,7 +4233,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 84,
+        "line": 85,
         "commit": "8034f39058f1389004bcd2c439d676bfb68698a2",
         "anchor": "name = \"Locket Camera Zoom Stops\",",
         "originalLine": 84
@@ -4262,7 +4262,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 64,
+        "line": 65,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Caption Templates\",",
         "originalLine": 63,
@@ -4286,7 +4286,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 78,
+        "line": 79,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Copy Current Time\",",
         "originalLine": 77,
@@ -4332,7 +4332,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 92,
+        "line": 93,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Custom Quick Emoji Reactions\",",
         "originalLine": 91
@@ -4340,7 +4340,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 311,
+          "line": 321,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) return reactionConfig(stockValue);",
           "originalLine": 146
@@ -4363,7 +4363,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 366,
+          "line": 376,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.EMAIL_LOGIN)",
           "originalLine": 139
@@ -4431,7 +4431,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 362,
+          "line": 372,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.UPDATE_BYPASS)",
           "originalLine": 135
@@ -4446,7 +4446,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 193,
+        "line": 198,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Gallery Photo Studio\",",
         "originalLine": 180
@@ -4475,7 +4475,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 134,
+        "line": 135,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket History Catch Up\",",
         "originalLine": 134
@@ -4483,7 +4483,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 378,
+          "line": 388,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CATCHUP_REWIND)",
           "originalLine": 151
@@ -4498,7 +4498,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 56,
+        "line": 57,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Horizontal Photo Flip\",",
         "originalLine": 52
@@ -4521,7 +4521,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 105,
+        "line": 107,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket JPEG Metadata Cleanup\",",
         "originalLine": 96,
@@ -4530,7 +4530,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 437,
+          "line": 519,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "boolean clean = LocketSettings.isActive(LocketPatchFeature.EXIF_SCRUBBER);",
           "originalLine": 188
@@ -4545,7 +4545,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 179,
+        "line": 184,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket JPEG Quality\",",
         "originalLine": 164,
@@ -4554,7 +4554,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 224,
+          "line": 227,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.HQ_MEDIA)) {",
           "originalLine": 107
@@ -4569,7 +4569,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 27,
+        "line": 29,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Limit Analytics\",",
         "originalLine": 23,
@@ -4578,7 +4578,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 93,
+          "line": 96,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "boolean active = LocketSettings.isActive(LocketPatchFeature.TELEMETRY_SHIELD);",
           "originalLine": 54
@@ -4601,7 +4601,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 352,
+          "line": 362,
           "commit": "c522ac225ef56808dda82cbb0f9bdb5262dc2cfc",
           "anchor": "if (LocketSettings.supportsUiFlag(key) && LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)) {",
           "originalLine": 169
@@ -4638,7 +4638,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 21,
+        "line": 22,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Local Gold & Upsell Blocker\",",
         "originalLine": 20
@@ -4646,7 +4646,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 370,
+          "line": 380,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)",
           "originalLine": 143
@@ -4661,7 +4661,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 72,
+        "line": 74,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Local PIN Prompt\",",
         "originalLine": 67,
@@ -4717,7 +4717,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 120,
+        "line": 121,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Moment Recall & Deleted Vault\",",
         "originalLine": 119
@@ -4725,7 +4725,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 397,
+          "line": 407,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "return LocketSettings.isActive(LocketPatchFeature.RECALL_VAULT);",
           "originalLine": 170
@@ -4740,7 +4740,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 148,
+        "line": 149,
         "commit": "1ccd2226aaa21f5b6cf8a69cc64454c83c1cc1d8",
         "anchor": "name = \"Locket Monthly Media ZIP\",",
         "originalLine": 148
@@ -4794,7 +4794,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 50,
+        "line": 51,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Music Captions\",",
         "originalLine": 50
@@ -4802,7 +4802,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 374,
+          "line": 384,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.CAPTIONS_OVERLAYS)",
           "originalLine": 147
@@ -4817,7 +4817,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 41,
+        "line": 42,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Mute Camera Sounds\",",
         "originalLine": 36,
@@ -4826,7 +4826,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 216,
+          "line": 219,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.SILENT_SHUTTER)) {",
           "originalLine": 99
@@ -4841,7 +4841,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 35,
+        "line": 36,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Nimbus Startup Control\",",
         "originalLine": 34,
@@ -4850,7 +4850,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 358,
+          "line": 368,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.AD_SHIELD)",
           "originalLine": 131
@@ -4865,7 +4865,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 119,
+        "line": 121,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Notification Quiet Hours\",",
         "originalLine": 125,
@@ -4874,7 +4874,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 488,
+          "line": 570,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.FRIEND_DND)) return false;",
           "originalLine": 235
@@ -4889,7 +4889,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketFeedAndGoldPatches.kt",
-        "line": 162,
+        "line": 163,
         "commit": "2a9b6332e08993ed9f674a037fe196cad3bbbe46",
         "anchor": "name = \"Locket Offline Caption Phrases\",",
         "originalLine": 162
@@ -4918,7 +4918,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 108,
+        "line": 109,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Photo Brightness\",",
         "originalLine": 80
@@ -5018,7 +5018,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 165,
+          "line": 168,
           "commit": "104949d1522d9be5172cbd63335a8ae0bee07ae9",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.WIDGET_PRIVACY)) {",
           "originalLine": 94
@@ -5048,7 +5048,7 @@
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 52,
+          "line": 55,
           "commit": "837fffbef745beb14d95f9b62c6f1bb1ba5ba0dc",
           "anchor": "public static Uri photoUploadUri(File file) {",
           "originalLine": 52
@@ -5062,7 +5062,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 231,
+        "line": 236,
         "commit": "f676f79eb63fd81b063672db6a82ae1702ec7e2b",
         "anchor": "name = \"Locket Pocket Shutter Protection\",",
         "originalLine": 231
@@ -5091,7 +5091,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 133,
+        "line": 135,
         "commit": "6550b0aeaaf95d2aeddd985fda1005c6ea4dd974",
         "anchor": "name = \"Locket Profile Contact Mask\",",
         "originalLine": 133
@@ -5153,7 +5153,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 457,
+          "line": 539,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.muteTouchFeedback()) {",
           "originalLine": 215
@@ -5168,7 +5168,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 136,
+        "line": 137,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Screen Fill Light\",",
         "originalLine": 121,
@@ -5192,7 +5192,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 91,
+        "line": 93,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Screen and Notification Privacy\",",
         "originalLine": 81,
@@ -5216,7 +5216,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 27,
+        "line": 28,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Shorter Shutter Delay\",",
         "originalLine": 23
@@ -5224,7 +5224,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 293,
+          "line": 303,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.FAST_SHUTTER)) return \"false\";",
           "originalLine": 128
@@ -5261,7 +5261,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/privacy/LocketPrivacyPatches.kt",
-        "line": 58,
+        "line": 60,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Stealth Moment & Chat Ghost\",",
         "originalLine": 53
@@ -5269,7 +5269,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 401,
+          "line": 411,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);",
           "originalLine": 174
@@ -5359,7 +5359,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 70,
+        "line": 71,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Ultra-Wide Lens\",",
         "originalLine": 66
@@ -5367,7 +5367,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 305,
+          "line": 315,
           "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.ZOOM_BAR)) return \"true\";",
           "originalLine": 140
@@ -5397,7 +5397,7 @@
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 48,
+          "line": 51,
           "commit": "d21e526eeb4641eb89ef248bb22f8aab7c1f0d68",
           "anchor": "public static Uri videoUploadUri(File file) {",
           "originalLine": 48
@@ -5411,7 +5411,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 165,
+        "line": 170,
         "commit": "660a6e78d3280e2015f5964c33135539c6446fca",
         "anchor": "name = \"Locket Viewfinder Rotation\",",
         "originalLine": 151
@@ -5419,7 +5419,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 519,
+          "line": 602,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isActive(LocketPatchFeature.LANDSCAPE_POCKET)",
           "originalLine": 259
@@ -5434,7 +5434,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
-        "line": 150,
+        "line": 156,
         "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
         "anchor": "name = \"Locket Volume Key Countdown\",",
         "originalLine": 135,
@@ -5443,7 +5443,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 505,
+          "line": 588,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_TIMER)) return false;",
           "originalLine": 245
@@ -5488,7 +5488,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 201,
+          "line": 204,
           "commit": "104949d1522d9be5172cbd63335a8ae0bee07ae9",
           "anchor": "if (!saving || !LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY)) {",
           "originalLine": 112

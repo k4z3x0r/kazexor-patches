@@ -7,6 +7,7 @@
 
 package app.zaxor.patches.locket.camera
 
+import app.zaxor.patches.locket.shared.installVolumeZoomHooks
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
@@ -145,6 +146,11 @@ val locketSelfieFillLightPatch = bytecodePatch(
     }
 }
 
+/** Shared so both volume-key patches can be applied without hooking the activity twice. */
+private val locketVolumeKeyInputPatch = bytecodePatch {
+    execute { installMainActivityInputHook() }
+}
+
 @Suppress("unused")
 val locketVolumeShutterTimerPatch = bytecodePatch(
     name = "Locket Volume Key Countdown",
@@ -153,10 +159,9 @@ val locketVolumeShutterTimerPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(locketAuroraHubPatch, locketVolumeKeyInputPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.VOLUME_TIMER)
-        installMainActivityInputHook()
     }
 }
 
@@ -247,5 +252,21 @@ val locketPocketShutterPatch = bytecodePatch(
     execute {
         installLocketPocketShutter()
         markLocketFeatureApplied(LocketFeatureId.POCKET_SHUTTER)
+    }
+}
+
+@Suppress("unused")
+val locketVolumeZoomPatch = bytecodePatch(
+    // Unpublished until checked on a device: the camera can stay bound while another page is shown.
+    name = null,
+    description = "Use the volume keys to zoom while the camera is open.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_CAMERA)
+    dependsOn(locketAuroraHubPatch, locketVolumeKeyInputPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.VOLUME_ZOOM)
+        installVolumeZoomHooks()
     }
 }
