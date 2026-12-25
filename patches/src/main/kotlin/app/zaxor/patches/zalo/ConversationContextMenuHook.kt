@@ -114,9 +114,15 @@ internal fun installSharedConversationMenuHook(patchId: String) {
             }
             val rangeInsn = createCode[popoverCfgInitIdx] as RegisterRangeInstruction
             val slideSelectReg = rangeInsn.startRegister + rangeInsn.registerCount - 1
+            val receiverReg = menuCreate.implementation!!.registerCount - 2
             check(slideSelectReg in 0..15) {
                 "PopoverConfig slide-to-select register out of 4-bit range: v$slideSelectReg"
             }
+            check(slideSelectReg != receiverReg)
+            assertRegistersNotWritten(
+                createCode.subList(0, popoverCfgInitIdx), intArrayOf(receiverReg),
+                "Zalo conversation popover receiver",
+            )
             menuCreate.addInstructions(
                 popoverCfgInitIdx,
                 """

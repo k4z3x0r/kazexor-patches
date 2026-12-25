@@ -786,6 +786,20 @@ class ZaloUiResourceExecutionTest {
                 assertEquals(2, slide.registerCount)
                 assertEquals(body.registerCount - 2, slide.registerD) // p0: the originating menu
                 val menuClass = ZaloConversationMenuAnchor.MenuCreateFingerprint.originalClassDef
+                val stockInboxMenu = mutableClassDefBy("Lcom/zing/zalo/ui/maintab/msg/TabMsgContextMenuView;")
+                    .methods.single {
+                        it.name == "a7" && it.parameterTypes.size == 1 && it.returnType == "Ljava/util/List;"
+                    }
+                assertTrue(stockInboxMenu.implementation!!.instructions.any {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "Lcom/zing/zalo/ui/maintab/msg/TabMsgContextMenuView;->k2:Lmpq;"
+                })
+                val stockMulti = mutableClassDefBy("Lutq;").methods.single {
+                    it.name == "a" && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/Object;"
+                }
+                assertTrue(stockMulti.implementation!!.instructions.any {
+                    (it as? ReferenceInstruction)?.reference?.toString() == "Luhl;->multiple_select:I"
+                })
                 val rowField = baked(CONVERSATION_MENU_REGISTRY, "bakedRowField")
                 assertEquals(menu.parameterTypes.single().toString(), menuClass.fields.single { it.name == rowField }.type)
                 val itemField = baked(CONVERSATION_MENU_REGISTRY, "bakedClickedField")

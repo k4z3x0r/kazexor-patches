@@ -729,3 +729,24 @@ Message-menu reports and the report copy button also require the
 originating valid context. The item/generation regression is authored
 but not run; the shared viewer anchors have not been verified on the
 new APK, and no additional selection is enabled.
+
+### Stock inbox multi-select verified in 261202903 DEX
+
+The local DEX reader checked all seven extracted members against the
+pinned APK bytes. In `classes5.dex`, `TabMsgContextMenuView` constructor
+`0x711f24` binds its lazy `k2` item to factory case 7. That case
+(`0x53a52c`, code unit `0x2e`) reads `multiple_select` and constructs
+stock action ID 15. The list builder `0x7119d4` reads the same lazy item
+at `0x74`. The inbox dispatcher `0x436e8c` routes packed-switch case 15
+to `0x49`, enters stock selection mode, and forwards the original row
+ID. The stock selection method at `0x70a6d8` finds the ID in its adapter,
+checks row eligibility and only then toggles membership in the selection.
+This verifies the existing native path, not availability for every row
+or the requested bottom bar behavior on device. No duplicate row or
+eligibility override was added.
+
+The shared popover hook now checks that the receiver register survives
+until it reads the slide policy. On the pinned method at `0x6c62cc`,
+the receiver is v11 and stays intact until the popover config call
+at `0x1f`. The pinned readback fixture now also checks for the stock
+inbox item and its resource after application. It has not been run.
