@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T19:40:50",
-  "description": "## [1.164.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.16...v1.164.0-dev.17) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** log why a message menu tap is dropped ([4c9edd6](https://github.com/k4z3x0r/kazexor-patches/commit/4c9edd66ebb8b767b7e965d0d03c81f29e8e6005))\n\n\n### Tiếng Việt\n\n* **zalo:** Ghi nhật ký chẩn đoán khi bấm mục menu tin nhắn không có phản hồi\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.17/patches-1.164.0-dev.17.mpp",
+  "created_at": "2026-12-25T19:57:52",
+  "description": "## [1.164.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.17...v1.164.0-dev.18) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** run message menu items when the host rebuilds the chat session ([549cfb8](https://github.com/k4z3x0r/kazexor-patches/commit/549cfb80a35307214869ee333b5af7f4ea704b1f))\n\n\n### Tiếng Việt\n\n* **zalo:** Sửa lỗi bấm Dịch tin nhắn và các mục menu KazeXor khác không phản hồi\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.18/patches-1.164.0-dev.18.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.17"
+  "version": "1.164.0-dev.18"
 }
