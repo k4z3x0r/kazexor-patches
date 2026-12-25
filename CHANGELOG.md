@@ -1,3 +1,18 @@
+## [1.164.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.19...v1.164.0-dev.20) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** send a browser agent so Google does not redirect translation requests ([b4560a8](https://github.com/k4z3x0r/kazexor-patches/commit/b4560a8ed68515c58eab300a2f1718ff57749957))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa dịch tin nhắn báo không kết nối được máy chủ
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/NOTICE)
+
 ## [1.164.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.18...v1.164.0-dev.19) (2026-12-25)
 
 ### ✨ New Features
