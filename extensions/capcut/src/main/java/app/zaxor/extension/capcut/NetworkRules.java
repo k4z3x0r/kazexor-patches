@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
 package app.zaxor.extension.capcut;
 
 import java.util.Locale;
