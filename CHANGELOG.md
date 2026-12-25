@@ -1,3 +1,19 @@
+## [1.164.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.23...v1.164.0-dev.24) (2026-12-25)
+
+### ✨ New Features
+
+* **locket:** add data, QR, share, brightness and sent-photo switches to Flag Lab ([053f4d3](https://github.com/k4z3x0r/kazexor-patches/commit/053f4d39fa8dd4c34bb42c54a693a3f1db2599ff))
+* **locket:** add flashlight switch and gated friend nicknames ([f83ad83](https://github.com/k4z3x0r/kazexor-patches/commit/f83ad83cbc04cb282cc3d97bc0ad24a560eda299))
+
+### 🐛 Bug Fixes
+
+* **locket:** skip constructors that reuse their own register, refresh evidence lines ([ad3ea0e](https://github.com/k4z3x0r/kazexor-patches/commit/ad3ea0e93db22870122a3057c1fa2d030c3ae66c))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/NOTICE)
+
 ## [1.164.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.22...v1.164.0-dev.23) (2026-12-25)
 
 ### 🐛 Bug Fixes
