@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.164.0-dev.20** (`dev`) · **231 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.164.0-dev.20** (`dev`) · **232 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -88,6 +88,7 @@
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
+| **Locket Hardware Button Zoom** | Zoom the live camera with the phone's volume buttons. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |
 | **Locket Horizontal Photo Flip** | Mirror the selected photo horizontally in the studio. |
 | **Locket JPEG Metadata Cleanup** | Remove EXIF data and comments when encoding JPEG images. |

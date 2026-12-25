@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 5,
-    "totalPatches": 225,
+    "totalPatches": 226,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -34,7 +34,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 59,
+      "patchCount": 60,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -5496,6 +5496,35 @@
       ],
       "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java",
       "comparisonOnly": "https://github.com/toidicakhia/morphe-app-patches/blob/d7bef8e20202db7e930a3a9f2de481f7b140a549/patches/src/main/kotlin/me/toidicakhia/patches/locket/widget/LocketWidgetRefreshPatch.kt"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Hardware Button Zoom",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/camera/LocketCameraPatches.kt",
+        "line": 260,
+        "commit": "65cd39dce80127c065189d8442ddb2d3afcf7808",
+        "anchor": "name = \"Locket Hardware Button Zoom\",",
+        "originalLine": 260
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketHookEngine.kt",
+          "line": 686,
+          "commit": "65cd39dce80127c065189d8442ddb2d3afcf7808",
+          "anchor": "internal fun BytecodePatchContext.installVolumeZoomHooks() {",
+          "originalLine": 686
+        },
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 441,
+          "commit": "65cd39dce80127c065189d8442ddb2d3afcf7808",
+          "anchor": "private static boolean zoomByVolumeKey(KeyEvent event) {",
+          "originalLine": 441
+        }
+      ],
+      "scope": "Volume buttons change the live camera zoom on build 688, using the host camera controller range and setter."
     },
     {
       "packageName": "com.zing.zalo",

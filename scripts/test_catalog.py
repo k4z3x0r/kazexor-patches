@@ -51,7 +51,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 59, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 60, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
