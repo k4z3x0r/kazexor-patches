@@ -6064,7 +6064,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/media/ImageOcrTool.java",
-          "line": 198,
+          "line": 199,
           "commit": "083bd914c8c07ac853c28fd79b3543f56173d2a1",
           "anchor": "public static VietQrInfo parseVietQrPayload(String payload) {",
           "originalLine": 193

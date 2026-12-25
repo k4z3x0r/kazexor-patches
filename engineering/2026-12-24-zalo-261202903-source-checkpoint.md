@@ -707,3 +707,14 @@ does not overwrite a newer stock listener. A host that mutates the same
 listener and row in place is not yet verified, and hidden listener
 reflection may be unavailable. The stock popover and Chat Info
 coverage is unproven, so the preview count stays unchanged.
+
+### OCR result delivery stays in the originating window
+
+OCR no longer resolves an arbitrary foreground Activity when a worker
+finishes. The originating Activity, window token and account must still
+match before showing a result or using its custom copy, entity or Lens
+actions. Paused, locked or secure contexts reject the action. Image
+viewer work also checks the precise selected item and local path.
+This does not establish the APK's viewer fields or recognition engine
+bindings, nor does it port Media Inspector. The new account regression
+is authored but not run; the preview count stays unchanged.
