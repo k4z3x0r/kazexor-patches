@@ -856,3 +856,29 @@ to the main process. No stock authentication or signing instructions
 are changed. This does not enable the separate biometric app/chat lock
 selection. Added pinned source fixtures for both APK inputs; Morphe,
 Java/Kotlin compilation and device tests are NOT_RUN.
+
+### Biometric chat lock: bind grace and authorization to their origin
+
+On the SHA-256-pinned stable and preview inputs, the sole ChatView method
+with the `View, Bundle` frame is in `classes5.dex` at `0x6a3f08` /
+`0x67d504`. Its first instruction invokes the same superclass method
+with the original three parameters. On both inputs the presenter getter
+(`0x2c91a8` / `0x2c3230`) reads the conversation ID directly on its
+successful path; the unbound path throws. The biometric injection now
+also checks that the root-view parameter is intact at insertion.
+
+Per-chat grace is keyed by account and conversation, not by conversation
+alone. Foreign or unknown-account lookups cannot borrow that grace.
+A successful chat prompt rechecks the original dialog, window token,
+root, account and current conversation before applying grace or removing
+the shielding dialog. Chat Info uses the shared origin-bound row and
+rechecks it after authentication. Removing a stored chat lock explicitly
+authenticates and clears only that account's lock; a stale request never
+toggles a different account's setting. No native authorization or
+signing instructions change. Added unrun unit cases for the grace key.
+
+The separate biometric selection stays off preview: ordinary ChatView
+and a single active-root check do not establish that simultaneous
+regular/floating roots stay shielded, or that a root with no bound
+conversation identity remains covered. The device-credential fallback
+and the locked-notification integration still need end-to-end QA.

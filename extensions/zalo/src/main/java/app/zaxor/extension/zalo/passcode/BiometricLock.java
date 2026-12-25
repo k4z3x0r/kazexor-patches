@@ -184,8 +184,25 @@ public final class BiometricLock {
     }
 
     private static String chatPrefsKey(Context context) {
-        String account = ZaloEnv.currentAccount(Patch.BIOMETRIC_APP_LOCK);
+        String account = currentAccount();
         return ZaxorPrefs.BIOMETRIC_LOCK_CHAT_IDS + (account == null || account.isEmpty() ? "default" : account);
+    }
+
+    private static String currentAccount() {
+        return ZaloEnv.currentAccount(Patch.BIOMETRIC_APP_LOCK);
+    }
+
+    static String chatUnlockKey(String account, String conversation) {
+        if (account == null || account.isEmpty() || "default".equals(account) ||
+                conversation == null || conversation.isEmpty()) return null;
+        return account.length() + ":" + account + conversation;
+    }
+
+    static String currentChatUnlockKey(String requestedAccount, String activeAccount, String conversation) {
+        if (requestedAccount != null && !requestedAccount.isEmpty() && !requestedAccount.equals(activeAccount)) {
+            return null;
+        }
+        return chatUnlockKey(activeAccount, conversation);
     }
 
     public static boolean isChatLocked(Context context, String convId) {
@@ -229,25 +246,19 @@ public final class BiometricLock {
         return isConvLockedInPrefsMap(prefs.getAll(), accountSuffix, active, convId);
     }
 
-    public static boolean toggleChatLock(Context context, String convId) {
-        if (context == null || convId == null || convId.isEmpty()) return false;
+    private static boolean setChatLock(Context context, String account, String convId, boolean locked) {
+        String unlockKey = chatUnlockKey(account, convId);
+        if (context == null || unlockKey == null || !account.equals(currentAccount())) return false;
         SharedPreferences prefs = ZaxorPrefs.of(context);
-        String key = chatPrefsKey(context);
+        String key = ZaxorPrefs.BIOMETRIC_LOCK_CHAT_IDS + account;
         Set<String> cur = prefs.getStringSet(key, Collections.emptySet());
         Set<String> updated = new HashSet<>(cur != null ? cur : Collections.emptySet());
-        boolean nowLocked;
-        if (updated.contains(convId)) {
-            updated.remove(convId);
-            CHAT_UNLOCKED_AT.remove(convId);
-            nowLocked = false;
-        } else {
-            updated.add(convId);
-            CHAT_UNLOCKED_AT.remove(convId);
-            nowLocked = true;
-        }
+        if (!(locked ? updated.add(convId) : updated.remove(convId))) return false;
+        if (!account.equals(currentAccount())) return false;
+        CHAT_UNLOCKED_AT.remove(unlockKey);
         prefs.edit().putStringSet(key, updated).apply();
-        ZaxorLog.i(Patch.BIOMETRIC_APP_LOCK, TAG, "chatLock toggled locked=" + nowLocked + " count=" + updated.size());
-        return nowLocked;
+        ZaxorLog.i(Patch.BIOMETRIC_APP_LOCK, TAG, "chatLock changed locked=" + locked + " count=" + updated.size());
+        return true;
     }
 
     /** Marks the current foreground session as freshly authenticated (e.g. when enabling lock in Settings). */
@@ -335,17 +346,20 @@ public final class BiometricLock {
         if (locksApp(context) && shouldRequireAppUnlock(appUnlockedThisSession, lastBackgroundedMs, now, timeout)) {
             return true;
         }
+        String account = currentAccount();
         if (convId != null && !convId.isEmpty() && locksChats(context)
                 && isChatLockedForAccount(context, accountSuffix, convId)) {
-            Long unlockedAt = CHAT_UNLOCKED_AT.get(convId);
-            return unlockedAt == null || needsAuthentication(unlockedAt, now, timeout);
+            String key = currentChatUnlockKey(accountSuffix, account, convId);
+            Long unlockedAt = key == null ? null : CHAT_UNLOCKED_AT.get(key);
+            return unlockedAt == null || !account.equals(currentAccount()) ||
+                needsAuthentication(unlockedAt, now, timeout);
         }
         return false;
     }
 
     /** Registers a Chat Info toggle row so users can also lock/unlock chats from inside Chat Info. */
     public static void registerChatInfoRows() {
-        app.zaxor.extension.zalo.chat.ChatInfoRows.register(new app.zaxor.extension.zalo.chat.ChatInfoRows.Feature() {
+        app.zaxor.extension.zalo.chat.ChatInfoRows.register(new app.zaxor.extension.zalo.chat.ChatInfoRows.OriginBoundFeature() {
             @Override public Patch patch() { return Patch.BIOMETRIC_APP_LOCK; }
             @Override public int[] ids() { return new int[] { CHAT_INFO_ROW_ID }; }
 
@@ -354,7 +368,7 @@ public final class BiometricLock {
                 Context context = ZaloEnv.appContext(Patch.BIOMETRIC_APP_LOCK);
                 if (context == null) return;
                 boolean vi = ZaloEnv.isVietnamese(Patch.BIOMETRIC_APP_LOCK, context);
-                boolean locked = isChatLocked(context, chat.uid);
+                boolean locked = isChatLockedForAccount(context, chat.originatingAccount(), chat.uid);
                 String pkg = context.getPackageName();
                 int icon = app.zaxor.extension.zalo.chat.MessageMenuRegistry.resolveDrawableId(
                     context, "zds_ic_lock_line_24", "zds_ic_shield_line_24");
@@ -372,15 +386,18 @@ public final class BiometricLock {
             public boolean onClick(int id, app.zaxor.extension.zalo.chat.ChatInfoRows.Chat chat) {
                 Activity activity = ZaloEnv.topActivity(null);
                 Context ctx = activity != null ? activity : ZaloEnv.appContext(Patch.BIOMETRIC_APP_LOCK);
-                if (ctx == null) return false;
+                String account = chat.originatingAccount();
+                if (ctx == null || chatUnlockKey(account, chat.uid) == null ||
+                        !chat.stillOwnsOrigin(Patch.BIOMETRIC_APP_LOCK)) return false;
                 boolean vi = ZaloEnv.isVietnamese(Patch.BIOMETRIC_APP_LOCK, ctx);
                 if (isChatLocked(ctx, chat.uid)) {
-                    guardSensitiveAction(ctx,
+                    if (!isDeviceSecure(ctx)) return false;
+                    authenticate(activity,
                         vi ? "Xác thực để mở khóa hội thoại" : "Verify to unlock conversation",
                         () -> {
-                            toggleChatLock(ctx, chat.uid);
-                            chat.refresh();
-                        });
+                            if (chat.stillOwnsOrigin(Patch.BIOMETRIC_APP_LOCK) &&
+                                    setChatLock(ctx, account, chat.uid, false)) chat.refresh();
+                        }, null);
                     return false;
                 }
                 if (!isDeviceSecure(ctx)) {
@@ -402,8 +419,7 @@ public final class BiometricLock {
                         .putString(ZaxorPrefs.BIOMETRIC_LOCK_SCOPE, SCOPE_BOTH)
                         .apply();
                 }
-                toggleChatLock(ctx, chat.uid);
-                return true;
+                return setChatLock(ctx, account, chat.uid, true);
             }
         });
     }
@@ -431,21 +447,25 @@ public final class BiometricLock {
             public boolean handleClick(int itemId, Object menuView, Context context, String convId, Object conversationRow) {
                 if (itemId != MENU_ITEM_ID) return false;
                 if (context == null || convId == null || convId.isEmpty()) return true;
+                String account = currentAccount();
+                if (chatUnlockKey(account, convId) == null || !isDeviceSecure(context)) return true;
                 boolean locked = isChatLocked(context, convId);
                 boolean vi = ZaloEnv.isVietnamese(Patch.BIOMETRIC_APP_LOCK, context);
                 if (!locked) {
-                    toggleChatLock(context, convId);
-                    Toast.makeText(context, vi ? "Đã khóa sinh trắc học hội thoại này" : "Biometric chat lock enabled",
-                        Toast.LENGTH_SHORT).show();
+                    if (setChatLock(context, account, convId, true)) {
+                        Toast.makeText(context, vi ? "Đã khóa sinh trắc học hội thoại này" : "Biometric chat lock enabled",
+                            Toast.LENGTH_SHORT).show();
+                    }
                     return true;
                 }
-                guardSensitiveAction(context,
+                authenticate(ZaloEnv.activityOf(context),
                     vi ? "Xác thực để bỏ khóa hội thoại" : "Authenticate to unlock chat",
                     () -> {
-                        toggleChatLock(context, convId);
-                        Toast.makeText(context, vi ? "Đã bỏ khóa sinh trắc học" : "Biometric chat lock removed",
-                            Toast.LENGTH_SHORT).show();
-                    });
+                        if (setChatLock(context, account, convId, false)) {
+                            Toast.makeText(context, vi ? "Đã bỏ khóa sinh trắc học" : "Biometric chat lock removed",
+                                Toast.LENGTH_SHORT).show();
+                        }
+                    }, null);
                 return true;
             }
         });
@@ -761,7 +781,7 @@ public final class BiometricLock {
                 // Fallback if conversation binds later inside onViewCreated.
                 rootView.post(() -> {
                     if (activity.isFinishing() || activity.isDestroyed()) return;
-                    if (activeChatViewRef.get() != chatView) return;
+                    if (activeChatViewRef.get() != chatView || activeChatRootRef.get() != rootView) return;
                     Dialog curAppDlg = appLockDialogRef.get();
                     if (curAppDlg != null && curAppDlg.isShowing()) return;
                     guardChatIfLocked(activity, chatView, rootView);
@@ -787,10 +807,14 @@ public final class BiometricLock {
     }
 
     private static void guardChatIfLocked(Activity activity, Object chatView, View rootView) {
+        if (activeChatActivityRef.get() != activity || activeChatViewRef.get() != chatView ||
+                activeChatRootRef.get() != rootView) return;
         String convId = extractChatConvId(chatView);
-        if (convId == null || convId.isEmpty() || !isChatLocked(activity, convId)) return;
+        String account = currentAccount();
+        String key = chatUnlockKey(account, convId);
+        if (convId == null || convId.isEmpty() || !isChatLockedForAccount(activity, account, convId)) return;
         applyRecentsGuard(activity);
-        Long unlockedAt = CHAT_UNLOCKED_AT.get(convId);
+        Long unlockedAt = key == null ? null : CHAT_UNLOCKED_AT.get(key);
         long now = SystemClock.elapsedRealtime();
         if (unlockedAt != null && !needsAuthentication(unlockedAt, now, timeoutSec(activity))) return;
 
@@ -803,22 +827,31 @@ public final class BiometricLock {
         dismissDialog(chatLockDialogRef);
 
         Runnable unlockAction = () -> {
-            if (promptActive || activity.isFinishing() || activity.isDestroyed()) return;
+            Dialog originatingDialog = chatLockDialogRef.get();
+            Object windowToken = rootView.getWindowToken();
+            if (promptActive || key == null || originatingDialog == null || windowToken == null ||
+                    !originatingDialog.isShowing() || !matchesActiveChat(activity, chatView, rootView, windowToken,
+                        account, convId)) return;
+            WeakReference<Activity> promptOwner = new WeakReference<>(activity);
             promptActive = true;
-            promptingActivityRef = new WeakReference<>(activity);
+            promptingActivityRef = promptOwner;
             authenticate(activity,
                 vi ? "Mở khóa cuộc trò chuyện" : "Unlock conversation",
                 () -> {
                     synchronized (BiometricLock.class) {
+                        if (promptingActivityRef != promptOwner || promptOwner.get() != activity) return;
                         promptActive = false;
                     }
-                    CHAT_UNLOCKED_AT.put(convId, SystemClock.elapsedRealtime());
+                    if (chatLockDialogRef.get() != originatingDialog || !originatingDialog.isShowing() ||
+                            !matchesActiveChat(activity, chatView, rootView, windowToken, account, convId) ||
+                            !locksChats(activity) || !isChatLocked(activity, convId)) return;
+                    CHAT_UNLOCKED_AT.put(key, SystemClock.elapsedRealtime());
                     dismissDialog(chatLockDialogRef);
                     applyRecentsGuard(activity, false);
                 },
                 () -> {
                     synchronized (BiometricLock.class) {
-                        promptActive = false;
+                        if (promptingActivityRef == promptOwner) promptActive = false;
                     }
                 });
         };
@@ -847,6 +880,14 @@ public final class BiometricLock {
         if (w != null && w.getDecorView() != null) {
             w.getDecorView().post(unlockAction);
         }
+    }
+
+    private static boolean matchesActiveChat(Activity activity, Object chatView, View root, Object windowToken,
+            String account, String conversation) {
+        return !activity.isFinishing() && !activity.isDestroyed() && activeChatActivityRef.get() == activity &&
+            activeChatViewRef.get() == chatView && activeChatRootRef.get() == root && root.isAttachedToWindow() &&
+            root.getWindowToken() == windowToken && account.equals(currentAccount()) &&
+            conversation.equals(extractChatConvId(chatView));
     }
 
     private static String extractChatConvId(Object chatView) {

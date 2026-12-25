@@ -57,16 +57,31 @@ public final class ChatInfoRows {
         /** {@link ChatInfoBridge#chatType}: 1 user, 2 group, 3 OA, 4 My Documents, 6 disbanded group, -1 unknown. */
         public final int type;
         final String account;
+        private final WeakReference<Object> originConversation;
 
         Chat(Object builder, String uid, int type) {
-            this(builder, uid, type, null);
+            this(builder, uid, type, null, null);
         }
 
-        private Chat(Object builder, String uid, int type, String account) {
+        private Chat(Object builder, String uid, int type, String account, Object originConversation) {
             this.builder = builder;
             this.uid = uid;
             this.type = type;
             this.account = account;
+            this.originConversation = new WeakReference<>(originConversation);
+        }
+
+        public String originatingAccount() { return account; }
+
+        /** Revalidate an asynchronous confirmation against its original bound conversation. */
+        public boolean stillOwnsOrigin(Patch patch) {
+            if (account == null || !account.equals(ZaloEnv.currentAccount(patch))) return false;
+            try {
+                Object origin = originConversation.get();
+                return origin != null && conversation() == origin && uid.equals(ChatInfoBridge.conversationId(origin));
+            } catch (RuntimeException | LinkageError failure) {
+                return false;
+            }
         }
 
         /** Zalo's conversation object ({@code Conversation}), or null. */
@@ -226,7 +241,7 @@ public final class ChatInfoRows {
                             if (account == null || account.isEmpty() || conversation == null ||
                                     !uid.equals(ChatInfoBridge.conversationId(conversation))) continue;
                             originalConversation = conversation;
-                            boundChat = new Chat(builder, uid, chat.type, account);
+                            boundChat = new Chat(builder, uid, chat.type, account, conversation);
                         }
                         feature.addRows(boundChat, rows);
                     } else {
@@ -301,7 +316,8 @@ public final class ChatInfoRows {
                         ZaloEnv.currentAccount(feature.patch()), uid)) return true;
                 account = origin.account;
             }
-            Chat chat = new Chat(builder, uid, ChatInfoBridge.chatType(builder), account);
+            Chat chat = new Chat(builder, uid, ChatInfoBridge.chatType(builder), account,
+                account == null ? null : conversation);
             if (feature.onClick(id, chat)) ChatInfoBridge.refresh(builder);
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.w(feature.patch(), TAG, "ChatInfo row click failed", failure);
