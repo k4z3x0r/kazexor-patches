@@ -621,6 +621,13 @@ public class ChatScreenGlassElevationRobolectricTest {
         refreshAll();
         assertTrue(ChatTextColor.isBubbleGlassCachedEnabled());
         assertTrue(bubble.getBackground() instanceof ChatBubbleGlass.GlassBubbleDrawable);
+        // The independent bubble setting must survive an actual dock ON -> OFF transition.
+        ZaxorPrefs.of(activity).edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true).commit();
+        refreshAll();
+        ZaxorPrefs.of(activity).edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false).commit();
+        refreshAll();
+        assertTrue(ChatTextColor.isBubbleGlassCachedEnabled());
+        assertTrue(bubble.getBackground() instanceof ChatBubbleGlass.GlassBubbleDrawable);
         ChatBubbleGlass.GlassBubbleDrawable wrapped = (ChatBubbleGlass.GlassBubbleDrawable) bubble.getBackground();
 
         // Turn Bubble Glass OFF -> restored on live view AND even a stale wrapped drawable delegates to stock!

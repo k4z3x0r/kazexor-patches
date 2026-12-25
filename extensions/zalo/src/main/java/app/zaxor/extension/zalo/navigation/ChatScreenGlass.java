@@ -484,6 +484,10 @@ public final class ChatScreenGlass {
         Context context = root.getContext();
         ChatTextColor.syncFromPrefs(context);
         View scroller = resolveChatScroller(root);
+        // Bubbles have their own switch and must not depend on optional chrome setup succeeding.
+        if (scroller instanceof ViewGroup) {
+            attachBubbleGlassObserver((ViewGroup) scroller);
+        }
         if (isChatScreenGlassEnabled(context)) {
             boolean stripInstalled = installChatGlassStrips(root, scroller);
             if (!stripInstalled) {
@@ -501,9 +505,6 @@ public final class ChatScreenGlass {
                 }
             }
             applyTransparentStatusBar(root);
-        }
-        if (scroller instanceof ViewGroup) {
-            attachBubbleGlassObserver((ViewGroup) scroller);
         }
     }
 

@@ -750,3 +750,22 @@ until it reads the slide policy. On the pinned method at `0x6c62cc`,
 the receiver is v11 and stays intact until the popover config call
 at `0x1f`. The pinned readback fixture now also checks for the stock
 inbox item and its resource after application. It has not been run.
+
+### Bubble Glass and WebRTC follow-up
+
+Bubble Glass has its own runtime switch. Chat attach now registers its
+observer before trying optional glass chrome, so a chrome setup exception
+cannot skip initial bubble registration. Extended the live-settings
+regression to keep Bubble Glass on while switching the dock on and off.
+This test was authored but not run; issue #404 is not resolved by source
+inspection, and its separate chat-label request is not covered.
+
+The pinned APK retains `GlShader` constructor, use and release in
+`classes6.dex` (`0x5f93b0`, `0x5f9548`, `0x5f94c0`), hardware texture draw
+in `encodeTexture` (`0x5fcce8`), and matrix upload in `YuvConverter.convert`
+(`0x602244`). The latter is called by `SurfaceTextureHelper.textureToYUV`:
+that call alone does not establish exclusive use for outgoing camera
+frames. Camera1 preview start and stop anchors exist (`0x5f41b0` and
+`0x5f439c`); no Camera2 binding was established. The shared shader
+constructor also has multiple producers. Do not enable the full Beauty /
+Rotation / Volume / HUD suite based only on these anchors.
