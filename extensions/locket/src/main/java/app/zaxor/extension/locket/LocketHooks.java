@@ -448,8 +448,13 @@ public final class LocketHooks {
     public static void attachZoomCamera(Object camera, String setter) {
         if (zoomCamera.get() != camera) zoomRatio = 0f;
         zoomCamera = new WeakReference<>(camera);
-        zoomSetter = setter;
+        // "setter" or "setter,cameraField,controlGetter,torchMethod"
+        String[] names = String.valueOf(setter).split(",");
+        zoomSetter = names[0];
+        torchNames = names;
     }
+
+    private static String[] torchNames;
 
     public static void detachZoomCamera() {
         zoomCamera.clear();
@@ -458,6 +463,7 @@ public final class LocketHooks {
 
     /** Reads the range and ratio the host just computed; its data class text survives renaming. */
     public static void zoomState(Object zoom) {
+        LocketTorch.follow(zoomCamera.get(), torchNames);
         if (!LocketSettings.isActive(LocketPatchFeature.VOLUME_ZOOM)) return;
         Matcher match = CAMERA_ZOOM.matcher(String.valueOf(zoom));
         if (!match.matches()) return;

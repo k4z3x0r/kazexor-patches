@@ -35,6 +35,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
@@ -690,9 +691,36 @@ internal fun BytecodePatchContext.installVolumeZoomHooks() {
     val setter = cls.methods.single {
         it.returnType == "V" && it.parameterTypes.map { type -> type.toString() } == listOf("F", "Z")
     }
-    camera.reportZoomState(setter.name)
+    // The zoom setter already reaches the camera control, which also owns the flashlight.
+    val torch = torchPath(setter.instructions.toList()) { control, result ->
+        mutableClassDefBy(control).methods.singleOrNull {
+            it.returnType == result && it.parameterTypes.map { type -> type.toString() } == listOf("Z")
+        }?.name
+    }
+    camera.reportZoomState(listOfNotNull(setter.name, torch).joinToString(","))
     cls.methods.single { it.name == "close" && it.parameterTypes.isEmpty() }
         .addInstructions(0, "invoke-static {}, $HOOKS_CLASS->detachZoomCamera()V")
+}
+
+/**
+ * Returns "field,getter,method" leading from the camera to its torch switch, or null when the zoom
+ * setter no longer has that shape. [torchOn] names the control method returning the given type.
+ */
+internal fun torchPath(code: List<Instruction>, torchOn: (control: String, result: String) -> String?): String? {
+    fun method(index: Int) = (code[index] as? ReferenceInstruction)?.reference as? MethodReference
+    val apply = code.indices.singleOrNull { i ->
+        val ref = method(i)
+        ref != null && ref.parameterTypes.map { it.toString() } == listOf("F") && ref.returnType.startsWith("L") &&
+            !ref.returnType.startsWith("Ljava/")
+    } ?: return null
+    val control = method(apply)!!
+    val getter = (apply - 1 downTo 0).firstOrNull { i ->
+        method(i)?.let { it.parameterTypes.isEmpty() && it.returnType.startsWith("L") } == true
+    }?.let { method(it) } ?: return null
+    val field = code.mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+        .firstOrNull { it.type == getter.definingClass } ?: return null
+    val torch = torchOn(control.definingClass, control.returnType) ?: return null
+    return "${field.name},${getter.name},$torch"
 }
 
 /** Hands the hook the camera on entry and each computed zoom state just before it is returned. */

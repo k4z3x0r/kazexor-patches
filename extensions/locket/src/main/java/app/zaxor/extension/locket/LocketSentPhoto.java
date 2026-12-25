@@ -25,8 +25,15 @@ final class LocketSentPhoto {
     static void keep(Context context, File file) {
         if (context == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
         // Read now: the app may delete its temporary file as soon as the upload finishes.
-        byte[] bytes = read(file);
-        if (bytes == null) return;
+        save(context, read(file));
+    }
+
+    static boolean canSave(byte[] bytes) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && mime(bytes) != null;
+    }
+
+    static void save(Context context, byte[] bytes) {
+        if (context == null || !canSave(bytes)) return;
         ContentResolver resolver = context.getContentResolver();
         new Thread(() -> write(resolver, bytes), "kx-sent-photo").start();
     }

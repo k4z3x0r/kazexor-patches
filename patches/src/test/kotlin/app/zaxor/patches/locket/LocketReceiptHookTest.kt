@@ -8,7 +8,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.zaxor.patches.locket.camera.locketVolumeZoomPatch
+import app.zaxor.patches.locket.feed.applyNicknames
+import app.zaxor.patches.locket.feed.locketFriendBookPatch
 import app.zaxor.patches.locket.feed.locketHistoryVideoSoundPatch
+import app.zaxor.patches.locket.feed.recordFetchedUser
 import app.zaxor.patches.locket.privacy.locketReadReceiptPatch
 import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.setup.locketLiveFlagLabPatch
@@ -16,12 +19,14 @@ import app.zaxor.patches.locket.shared.filterHistoryVideoVolume
 import app.zaxor.patches.locket.shared.filterReadReceipts
 import app.zaxor.patches.locket.shared.guardMomentViewReport
 import app.zaxor.patches.locket.shared.reportZoomState
+import app.zaxor.patches.locket.shared.torchPath
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction10x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
@@ -134,6 +139,46 @@ class LocketReceiptHookTest {
         assertTrue(refs[1].contains("->attachZoomCamera("))
         assertEquals(2, refs.count { it.contains("->zoomState(") })
         assertEquals("Locket Hardware Button Zoom", locketVolumeZoomPatch.name)
+    }
+
+    @Test
+    fun `torch path is read from the zoom setter and refused when the shape changes`() {
+        val camera = "Lcom/example/Camera;"
+        val control = "Lcom/example/Control;"
+        val future = "Lcom/example/Future;"
+        val code = method(emptyList()) {
+            val field = ImmutableFieldReference("Lcom/example/Wrapper;", "P0", camera)
+            addInstruction(BuilderInstruction22c(Opcode.IGET_OBJECT, 0, 6, field))
+            val getter = ImmutableMethodReference(camera, "b", emptyList(), "Lcom/example/Base;")
+            addInstruction(BuilderInstruction35c(Opcode.INVOKE_VIRTUAL, 1, 0, 0, 0, 0, 0, getter))
+            val zoom = ImmutableMethodReference(control, "e", listOf("F"), future)
+            addInstruction(BuilderInstruction35c(Opcode.INVOKE_VIRTUAL, 2, 7, 6, 0, 0, 0, zoom))
+            addInstruction(BuilderInstruction11x(Opcode.RETURN_OBJECT, 0))
+        }.instructions.toList()
+
+        assertEquals("P0,b,i", torchPath(code) { type, result -> "i".takeIf { type == control && result == future } })
+        assertNull(torchPath(code) { _, _ -> null })
+        assertNull(torchPath(code.drop(1)) { _, _ -> "i" })
+        assertNull(torchPath(emptyList()) { _, _ -> "i" })
+    }
+
+    @Test
+    fun `display models are renamed and the fetched model is only read`() {
+        val text = "Ljava/lang/String;"
+        fun constructor() = ImmutableMethod(
+            "Lcom/example/Profile;", "<init>", List(5) { ImmutableMethodParameter(text, null, null) }, "V",
+            AccessFlags.PUBLIC.value or AccessFlags.CONSTRUCTOR.value, null, null,
+            MutableMethodImplementation(6).apply { addInstruction(BuilderInstruction10x(Opcode.RETURN_VOID)) },
+        ).toMutable()
+
+        val renamed = constructor().apply { applyNicknames(2, 4) }
+        assertEquals(2, renamed.references().count { it.contains("->displayName(") })
+        assertEquals(Opcode.RETURN_VOID, renamed.instructions.elementAt(4).opcode)
+
+        val read = constructor().apply { recordFetchedUser() }
+        assertTrue(read.references()[0].contains("->fetched("))
+        assertEquals(Opcode.RETURN_VOID, read.instructions.elementAt(1).opcode)
+        assertNull(locketFriendBookPatch.name)
     }
 
     @Test

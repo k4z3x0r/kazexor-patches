@@ -433,7 +433,9 @@ public final class LocketSettings {
         SCREEN_BRIGHT("local_screen_bright", "Full screen brightness while Locket is open",
                 "Sáng màn hình tối đa khi mở Locket", true),
         KEEP_SENT("local_keep_sent", "Save sent photos to Pictures/Locket (needs Photo Upload Size, Android 10+)",
-                "Lưu ảnh đã gửi vào Pictures/Locket (cần Photo Upload Size, Android 10+)", true);
+                "Lưu ảnh đã gửi vào Pictures/Locket (cần Photo Upload Size, Android 10+)", true),
+        TORCH("local_torch", "Keep the flashlight on with the camera (needs Hardware Button Zoom)",
+                "Giữ đèn pin sáng khi dùng camera (cần Hardware Button Zoom)", true);
 
         boolean isPreset() {
             return key.startsWith("local_");
