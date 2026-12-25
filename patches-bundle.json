@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T21:19:32",
-  "description": "## [1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.21...v1.164.0-dev.22) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** credit Google on translations it serves ([7d7a681](https://github.com/k4z3x0r/kazexor-patches/commit/7d7a68132cdaefa251310f01111486ff8a214aae))\n\n\n### Tiếng Việt\n\n* **zalo:** Nhãn dưới bản dịch ghi Google Dịch khi bật công tắc dịch\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.22/patches-1.164.0-dev.22.mpp",
+  "created_at": "2026-12-25T22:51:22",
+  "description": "## [1.164.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.22...v1.164.0-dev.23) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** run startup cleanup and settings snapshot with the attach context ([4c86452](https://github.com/k4z3x0r/kazexor-patches/commit/4c86452a2adc2f19912975ee2b886717852d6194))\n\n\n### Tiếng Việt\n\n* **zalo:** Sửa lỗi dọn tệp tạm và sao lưu cài đặt tự động bị bỏ qua khi mở Zalo\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.23/patches-1.164.0-dev.23.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.22"
+  "version": "1.164.0-dev.23"
 }
