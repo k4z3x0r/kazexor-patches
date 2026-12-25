@@ -166,7 +166,7 @@
       "appName": "CapCut",
       "packageName": "com.lemon.lvoverseas",
       "targetVersion": "20.8.0",
-      "patchCount": 2,
+      "patchCount": 15,
       "classification": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
@@ -8215,6 +8215,292 @@
       "sharedDependencies": [
         "Video Call Speaker Volume Fix"
       ]
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Block Telemetry",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 74,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Block Telemetry\",",
+        "originalLine": 74
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 81,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 81
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Remove Ads",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 91,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Remove Ads\",",
+        "originalLine": 91
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 97,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 97
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Remove Login Prompts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 112,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Remove Login Prompts\",",
+        "originalLine": 112
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 118,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 118
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Block Login Screens",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 131,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Block Login Screens\",",
+        "originalLine": 131
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 137,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 137
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Disable Forced Update",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 153,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Disable Forced Update\",",
+        "originalLine": 153
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 159,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute { Target(\"Lcom/vega/main/update/VersionUpdateService;\", \"a\", \"Z\").returnFalse() }",
+          "originalLine": 159
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Locale Slimmer",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+        "line": 171,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Locale Slimmer\",",
+        "originalLine": 171
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutPrivacyPatches.kt",
+          "line": 184,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 184
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut VPN and Proxy Compatibility",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 30,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut VPN and Proxy Compatibility\",",
+        "originalLine": 30
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 36,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 36
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Bypass Region Blocks",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 52,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Bypass Region Blocks\",",
+        "originalLine": 52
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 58,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 58
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Spoof US Region",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 73,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Spoof US Region\",",
+        "originalLine": 73
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 79,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 79
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Effects Compatibility",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 95,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Effects Compatibility\",",
+        "originalLine": 95
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 101,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 101
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Allow Asset Hosts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 112,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Allow Asset Hosts\",",
+        "originalLine": 112
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 119,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 119
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Skip Unsafe Package Warning",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 141,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Skip Unsafe Package Warning\",",
+        "originalLine": 141
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 148,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 148
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "name": "CapCut Alternate API Endpoints",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+        "line": 173,
+        "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+        "anchor": "name = \"CapCut Alternate API Endpoints\",",
+        "originalLine": 173
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/capcut/CapCutNetworkPatches.kt",
+          "line": 179,
+          "commit": "b1b7034137dd27cf195c66d01a01682ff642b032",
+          "anchor": "execute {",
+          "originalLine": 179
+        }
+      ],
+      "upstream": []
     },
     {
       "packageName": "com.lemon.lvoverseas",
