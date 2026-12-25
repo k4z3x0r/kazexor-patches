@@ -133,7 +133,7 @@ class LocketReceiptHookTest {
         assertEquals("p", refs[0])
         assertTrue(refs[1].contains("->attachZoomCamera("))
         assertEquals(2, refs.count { it.contains("->zoomState(") })
-        assertNull(locketVolumeZoomPatch.name)
+        assertEquals("Locket Hardware Button Zoom", locketVolumeZoomPatch.name)
     }
 
     @Test

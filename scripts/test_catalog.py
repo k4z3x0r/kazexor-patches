@@ -85,7 +85,8 @@ class CatalogTests(unittest.TestCase):
                         self.assertEqual(r1["versionCodes"], {"ARM64_V8A": 261202911})
                     preview_zalo.add(patch["name"])
             if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops", "Locket Profile Contact Mask",
-                                 "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size", "Locket Photo Upload Size"}:
+                                 "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size", "Locket Photo Upload Size",
+                                 "Locket Hardware Button Zoom"}:
                 target, = package["targets"]
                 self.assertEqual(target["version"], "2.6.2")
                 self.assertEqual(target["versionCodes"], {"ARM64_V8A": 688})
@@ -204,7 +205,7 @@ class CatalogTests(unittest.TestCase):
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
                      "locket-monthly-media-zip", "locket-profile-contact-mask",
-                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size"):
+                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))

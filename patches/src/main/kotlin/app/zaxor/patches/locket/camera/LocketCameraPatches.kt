@@ -257,12 +257,20 @@ val locketPocketShutterPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketVolumeZoomPatch = bytecodePatch(
-    // Unpublished until checked on a device: the camera can stay bound while another page is shown.
-    name = null,
-    description = "Use the volume keys to zoom while the camera is open.",
+    name = "Locket Hardware Button Zoom",
+    description = "Zoom the live camera with the phone's volume buttons.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_LOCKET)
+    compatibleWith(Compatibility(
+        name = "Locket Widget",
+        packageName = PACKAGE_LOCKET,
+        appIconColor = 0xFFB800,
+        targets = listOf(AppTarget(
+            version = "2.6.2",
+            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 688),
+            minSdk = 32,
+        )),
+    ))
     category(CATEGORY_CAMERA)
     dependsOn(locketAuroraHubPatch, locketVolumeKeyInputPatch)
     execute {
