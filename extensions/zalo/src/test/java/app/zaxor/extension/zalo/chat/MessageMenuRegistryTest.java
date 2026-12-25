@@ -66,8 +66,22 @@ public class MessageMenuRegistryTest {
         assertFalse(origin.matches(message, new Object(), "101"));
         assertFalse(origin.matches(message, null, "101"));
         assertFalse(origin.matches(message, session, "102"));
+        Session built = new Session("chat-1");
+        MessageMenuRegistry.TapScope rebuilt = new MessageMenuRegistry.TapScope(message, built, "101");
+        assertTrue(rebuilt.matches(message, new Session("chat-1"), "101"));
+        assertFalse(rebuilt.matches(message, new Session("chat-2"), "101"));
         assertFalse(origin.matches(message, session, null));
         assertFalse(new MessageMenuRegistry.TapScope(message, session, "0").matches(message, session, "0"));
+    }
+
+    public static final class Session {
+        public final Conversation i;
+        Session(String id) { i = new Conversation(id); }
+    }
+
+    public static final class Conversation {
+        public final String b;
+        Conversation(String id) { b = id; }
     }
 
     @Test
