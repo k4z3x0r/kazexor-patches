@@ -718,3 +718,14 @@ viewer work also checks the precise selected item and local path.
 This does not establish the APK's viewer fields or recognition engine
 bindings, nor does it port Media Inspector. The new account regression
 is authored but not run; the preview count stays unchanged.
+
+### Media Inspector rejects stale reports
+
+The live badge clears its previous report before starting a refresh,
+reads the item after the host page handler, and only publishes a report
+for the same generation, item, path, account, and resumed window.
+Detaching an old root cannot delete the binding for a replacement root.
+Message-menu reports and the report copy button also require the
+originating valid context. The item/generation regression is authored
+but not run; the shared viewer anchors have not been verified on the
+new APK, and no additional selection is enabled.
