@@ -23,7 +23,7 @@ import org.w3c.dom.Element
 
 private const val PACKAGE_NAME = "com.lemon.lvoverseas"
 private const val HOOKS = "Lapp/zaxor/extension/capcut/CreatorSettings;"
-private val capCut = Compatibility(
+internal val capCut = Compatibility(
     name = "CapCut",
     packageName = PACKAGE_NAME,
     appIconColor = 0x151515,

@@ -52,7 +52,7 @@ class CatalogTests(unittest.TestCase):
 
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 60, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2,
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
                     'com.facebook.orca': 60}
         names = set()
         counts = {}
@@ -201,7 +201,21 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(research), 14)
         self.assertFalse(research & (allowed | restored))
         capcut = {("com.lemon.lvoverseas", name) for name in
-                  ("CapCut Creator Accessibility", "CapCut Isolated Workspace")}
+                  ("CapCut Creator Accessibility",
+                   "CapCut Isolated Workspace",
+                   "CapCut Block Telemetry",
+                   "CapCut Remove Ads",
+                   "CapCut Remove Login Prompts",
+                   "CapCut Block Login Screens",
+                   "CapCut Disable Forced Update",
+                   "CapCut Locale Slimmer",
+                   "CapCut VPN and Proxy Compatibility",
+                   "CapCut Bypass Region Blocks",
+                   "CapCut Spoof US Region",
+                   "CapCut Effects Compatibility",
+                   "CapCut Allow Asset Hosts",
+                   "CapCut Skip Unsafe Package Warning",
+                   "CapCut Alternate API Endpoints")}
         locket_additions = set()
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",

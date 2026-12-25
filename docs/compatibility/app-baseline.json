@@ -175,7 +175,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 2,
+        "patchCount": 15,
         "declaredStableVersions": [
           "20.8.0"
         ],
