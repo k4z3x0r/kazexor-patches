@@ -38,6 +38,10 @@ public class WaveVZaloSuiteTest {
         assertTrue(WaveVZaloSuite.isDestructiveRelationshipAction("Leave group"));
         assertFalse(WaveVZaloSuite.isDestructiveRelationshipAction("Gửi tin nhắn"));
 
+        assertTrue(WaveVZaloSuite.sameRelationshipAccount("qa-one", "qa-one"));
+        assertFalse(WaveVZaloSuite.sameRelationshipAccount("qa-one", "qa-two"));
+        assertFalse(WaveVZaloSuite.sameRelationshipAccount("qa-one", null));
+        assertFalse(WaveVZaloSuite.sameRelationshipAccount("default", "default"));
         assertTrue(WaveVZaloSuite.shouldInterceptDestructiveAction(true, "leave:grp1", 10_000L));
         assertFalse(WaveVZaloSuite.shouldInterceptDestructiveAction(true, "leave:grp1", 12_000L));
         assertTrue(WaveVZaloSuite.shouldInterceptDestructiveAction(true, "leave:grp1", 20_000L));

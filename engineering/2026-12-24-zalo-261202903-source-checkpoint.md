@@ -694,3 +694,16 @@ post within the same presenter is still not ruled out; the status
 composer continues using host identity. Test with synthetic comments
 before porting. The regression was authored but not run; the named
 photo suite is not added to the preview catalog.
+
+### Confirm relationship actions against the original click listener
+
+The shared lifecycle wrapper no longer replaces touch handling or
+allows a second tap to trigger a destructive action after a dialog
+failure. It only wraps a readable stock click listener, keeping
+keyboard/accessibility clicks on the same path. A pending confirmation
+requires the same label view, parent, window, row tag, installed listener
+and account before invoking the captured listener directly. Detaching
+does not overwrite a newer stock listener. A host that mutates the same
+listener and row in place is not yet verified, and hidden listener
+reflection may be unavailable. The stock popover and Chat Info
+coverage is unproven, so the preview count stays unchanged.

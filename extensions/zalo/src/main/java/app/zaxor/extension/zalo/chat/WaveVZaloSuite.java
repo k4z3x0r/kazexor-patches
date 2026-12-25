@@ -24,7 +24,6 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -1084,14 +1083,16 @@ public final class WaveVZaloSuite {
 
         // Wire confirmUnfriendLeaveGroupPatch onto destructive Unfriend / Leave Group / Delete Chat views
         if (GUARDED_DESTRUCTIVE_VIEWS.containsKey(node)
-                || Boolean.TRUE.equals(node.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED))) {
+                || node.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED) instanceof RelationshipClick) {
             if (!confirmUnfriend) {
                 detachDestructiveActionGuard(node);
+            } else if (node.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED) != readExistingClickListenerSafe(node)) {
+                detachDestructiveActionGuard(node); // Native code replaced the listener.
             }
         } else if (confirmUnfriend && isDestructiveRelationshipAction(nodeLabel)) {
             View target = resolveClickableActionTarget(node);
             if (target != null) {
-                attachDestructiveActionGuard(target, nodeLabel.toString().trim());
+                attachDestructiveActionGuard(target, node, nodeLabel.toString().trim());
             }
         }
 
@@ -1146,72 +1147,95 @@ public final class WaveVZaloSuite {
         return node;
     }
 
-    static void attachDestructiveActionGuard(View target, String label) {
-        if (target == null || Boolean.TRUE.equals(target.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED))) return;
-        final String actionLabel = (label == null || label.isEmpty()) ? "Action" : label;
-        final String actionKey = actionLabel.toLowerCase(Locale.ROOT) + "#" + System.identityHashCode(target);
-        target.setTag(TAG_DESTRUCTIVE_GUARD_ATTACHED, Boolean.TRUE);
+    private static void attachDestructiveActionGuard(View target, View labelView, String label) {
+        if (target == null || target.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED) != null) return;
+        View.OnClickListener original = readExistingClickListenerSafe(target);
+        if (original == null) return;
+        RelationshipClick guard = new RelationshipClick(original, labelView, label);
+        target.setTag(TAG_DESTRUCTIVE_GUARD_ATTACHED, guard);
         GUARDED_DESTRUCTIVE_VIEWS.put(target, Boolean.TRUE);
-        target.setOnTouchListener((v, event) -> {
-            if (event == null || event.getActionMasked() != MotionEvent.ACTION_UP) {
-                return false;
-            }
+        target.setOnClickListener(guard);
+    }
+
+    private static final class RelationshipClick implements View.OnClickListener {
+        final View.OnClickListener original;
+        final WeakReference<View> source;
+        final String label;
+        boolean pending;
+
+        RelationshipClick(View.OnClickListener original, View source, String label) {
+            this.original = original;
+            this.source = new WeakReference<>(source);
+            this.label = label;
+        }
+
+        @Override public void onClick(View v) {
             Context ctx = v.getContext();
-            if (ctx != null && !isConfirmUnfriendLeaveEnabled(ctx)) {
+            if (!isConfirmUnfriendLeaveEnabled(ctx) || ZaxorPrefs.isMasterPaused(ctx)) {
                 detachDestructiveActionGuard(v);
-                return false;
+                original.onClick(v);
+                return;
             }
-            float x = event.getX();
-            float y = event.getY();
-            if (v.getWidth() > 0 && v.getHeight() > 0
-                    && (x < 0f || y < 0f || x > v.getWidth() || y > v.getHeight())) {
-                return false;
+            View text = source.get();
+            if (!hasLabel(text, label) || resolveClickableActionTarget(text) != v) {
+                detachDestructiveActionGuard(v);
+                return;
             }
-            if (!shouldInterceptDestructiveAction(true, actionKey, nowElapsedMs())) {
-                return false;
+            Activity host = ZaloEnv.activityOf(ctx);
+            android.os.IBinder window = v.getWindowToken();
+            ViewParent parent = v.getParent();
+            Object data = v.getTag();
+            String account = ZaloEnv.currentAccount(Patch.CONFIRM_UNFRIEND_LEAVE_GROUP);
+            if (pending || window == null || host == null || host.isFinishing()
+                    || host.isDestroyed() || !sameRelationshipAccount(account, account)) return;
+            pending = true;
+            try {
+                boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_UNFRIEND_LEAVE_GROUP, host);
+                new AlertDialog.Builder(host, ZaloUi.dialogTheme(ZaloUi.isDarkMode(host)))
+                    .setTitle(vi ? "Xác nhận hành động" : "Confirm action")
+                    .setMessage(vi ? "Bạn có chắc muốn thực hiện: \"" + label + "\"?"
+                        : "Are you sure you want to proceed with: \"" + label + "\"?")
+                    .setNegativeButton(vi ? "Hủy" : "Cancel", null)
+                    .setPositiveButton(vi ? "Xác nhận" : "Confirm", (d, which) -> {
+                        if (!pending) return;
+                        pending = false;
+                        if (!host.isFinishing() && !host.isDestroyed() && v.isShown()
+                                && isConfirmUnfriendLeaveEnabled(ctx) && !ZaxorPrefs.isMasterPaused(ctx)
+                                && v.getWindowToken() == window && v.getParent() == parent && v.getTag() == data
+                                && source.get() == text && hasLabel(text, label)
+                                && resolveClickableActionTarget(text) == v
+                                && readExistingClickListenerSafe(v) == this
+                                && sameRelationshipAccount(account, ZaloEnv.currentAccount(Patch.CONFIRM_UNFRIEND_LEAVE_GROUP))) {
+                            Hits.confirmUnfriendLeaveGroup();
+                            original.onClick(v);
+                        }
+                    })
+                    .setOnDismissListener(d -> pending = false)
+                    .show();
+            } catch (RuntimeException | LinkageError unavailable) {
+                pending = false;
             }
-            v.setPressed(false);
-            Hits.confirmUnfriendLeaveGroup();
-            Activity host = ctx != null ? ZaloEnv.activityOf(ctx) : null;
-            if (host != null && !host.isFinishing() && !host.isDestroyed()) {
-                try {
-                    boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_UNFRIEND_LEAVE_GROUP, host);
-                    new AlertDialog.Builder(host, ZaloUi.dialogTheme(ZaloUi.isDarkMode(host)))
-                            .setTitle(vi ? "Xác nhận hành động" : "Confirm action")
-                            .setMessage(vi
-                                    ? "Bạn có chắc muốn thực hiện: \"" + actionLabel + "\"?"
-                                    : "Are you sure you want to proceed with: \"" + actionLabel + "\"?")
-                            .setNegativeButton(vi ? "Hủy" : "Cancel", (d, which) -> DESTRUCTIVE_LAST_TAP.remove(actionKey))
-                            .setPositiveButton(vi ? "Xác nhận" : "Confirm", (d, which) -> {
-                                DESTRUCTIVE_LAST_TAP.remove(actionKey);
-                                v.performClick();
-                            })
-                            .setOnCancelListener(d -> DESTRUCTIVE_LAST_TAP.remove(actionKey))
-                            .show();
-                    return true;
-                } catch (Throwable ignored) { }
-            }
-            if (ctx != null) {
-                try {
-                    boolean vi = ZaloEnv.isVietnamese(Patch.CONFIRM_UNFRIEND_LEAVE_GROUP, ctx);
-                    Toast.makeText(
-                            ctx,
-                            vi ? "Nhấn lại trong 4 giây để xác nhận: " + actionLabel
-                                    : "Tap again within 4s to confirm: " + actionLabel,
-                            Toast.LENGTH_SHORT
-                    ).show();
-                } catch (Throwable ignored) { }
-            }
-            return true;
-        });
+        }
+    }
+
+    private static boolean hasLabel(View view, String label) {
+        if (view == null) return false;
+        CharSequence current = view instanceof TextView ? ((TextView) view).getText() : view.getContentDescription();
+        return current != null && label.equals(current.toString().trim());
+    }
+
+    static boolean sameRelationshipAccount(String account, String current) {
+        return account != null && !account.isEmpty() && !"default".equals(account)
+            && !"0".equals(account) && account.equals(current);
     }
 
     static void detachDestructiveActionGuard(View target) {
         if (target == null) return;
         GUARDED_DESTRUCTIVE_VIEWS.remove(target);
-        if (Boolean.TRUE.equals(target.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED))) {
+        if (target.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED) instanceof RelationshipClick guard) {
             target.setTag(TAG_DESTRUCTIVE_GUARD_ATTACHED, null);
-            target.setOnTouchListener(null);
+            guard.pending = false;
+            if (readExistingClickListenerSafe(target) == guard) target.setOnClickListener(guard.original);
         }
     }
 
