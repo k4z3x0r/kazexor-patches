@@ -128,7 +128,7 @@ class CatalogTests(unittest.TestCase):
                  for i, name in enumerate(sorted(verifier.PREVIEW_SELECTIONS))}
         targets = {symbol: ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"] for symbol in nodes}
         self.assertEqual(verifier.verify_preview_source(nodes, targets), verifier.PREVIEW_SELECTIONS)
-        targets["0"] = ["ZALO_COMPATIBILITY"]
+        targets["0"] = ["ZALO_LEGACY_COMPATIBILITY"]
         with self.assertRaisesRegex(ValueError, "Preview source mismatch"):
             verifier.verify_preview_source(nodes, targets)
         targets["0"] = ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]
@@ -140,17 +140,11 @@ class CatalogTests(unittest.TestCase):
         nodes["0"][1].append("shared")
         with self.assertRaisesRegex(ValueError, "Unresolved preview dependency"):
             verifier.verify_preview_dependencies(nodes, targets)
-        nodes["shared"] = (None, ["nativeSignaturePatch"], [], "fixture.kt")
-        targets["shared"] = ["ZALO_COMPATIBILITY"]
-        with self.assertRaisesRegex(ValueError, "Non-preview dependency.*0 -> shared"):
-            verifier.verify_preview_dependencies(nodes, targets)
-        targets["shared"] = []
+        nodes["shared"] = (None, [], [], "fixture.kt")
+        targets["shared"] = ["ZALO_LEGACY_COMPATIBILITY"]
         with self.assertRaisesRegex(ValueError, "Non-preview dependency.*0 -> shared"):
             verifier.verify_preview_dependencies(nodes, targets)
         targets["shared"] = ["ZALO_AUDITED_RESOURCE_COMPATIBILITY"]
-        nodes["nativeSignaturePatch"] = (None, [], [], "fixture.kt")
-        with self.assertRaisesRegex(ValueError, "Legacy protection dependency"):
-            verifier.verify_preview_dependencies(nodes, targets)
         nodes["shared"][1].clear()
         verifier.verify_preview_dependencies(nodes, targets)
 

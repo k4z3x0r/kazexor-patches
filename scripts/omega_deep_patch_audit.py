@@ -187,9 +187,9 @@ def parse_kotlin_patches() -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[st
     desc_re = re.compile(r'description\s*=\s*"([^"]+)"')
     default_re = re.compile(r'default\s*=\s*(true|false)')
     dep_re = re.compile(r'dependsOn\s*\(([^)]+)\)')
-    feat_re = re.compile(r'([A-Za-z0-9_]+FeatureId|Feature|PatchFeature|ZaloPolicyKernel)\.([A-Z0-9_]+)')
-    mark_str_re = re.compile(r'mark[A-Za-z0-9_]*Applied\s*\(\s*"([A-Z0-9_]+)"')
-    mark_enum_re = re.compile(r'mark[A-Za-z0-9_]*Applied\s*\(\s*(?:[A-Za-z0-9_]+\.)?([A-Z0-9_]+)')
+    feat_re = re.compile(r'([A-Za-z0-9_]+FeatureId|Feature|PatchFeature|ZaloPolicyKernel|PatchId)\.([A-Z0-9_]+)')
+    mark_str_re = re.compile(r'(?:mark[A-Za-z0-9_]*Applied|registerApplied)\s*\(\s*"([A-Z0-9_]+)"')
+    mark_enum_re = re.compile(r'(?:mark[A-Za-z0-9_]*Applied|registerApplied)\s*\(\s*(?:[A-Za-z0-9_]+\.)?([A-Z0-9_]+)')
     ensure_re = re.compile(r'\b(ensure[A-Za-z0-9_]+)\s*\(')
 
     by_name: Dict[str, Dict[str, Any]] = {}
@@ -214,7 +214,8 @@ def parse_kotlin_patches() -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[st
 
             deps: List[str] = []
             for dm in dep_re.finditer(body):
-                for tok in dm.group(1).split(","):
+                dep_block = re.sub(r'//[^\n]*', '', dm.group(1))
+                for tok in dep_block.split(","):
                     t = tok.strip()
                     if t and re.fullmatch(r"[A-Za-z0-9_]+", t):
                         deps.append(t)
