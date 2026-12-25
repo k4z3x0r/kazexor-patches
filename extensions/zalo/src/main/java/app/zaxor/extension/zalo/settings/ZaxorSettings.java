@@ -554,6 +554,10 @@ public final class ZaxorSettings {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_WATCH_AUDIO);
     }
 
+    public static void attachConversationStyle(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CONVERSATION_STYLE);
+    }
+
     public static void attachImproveCameraQuality(View root, View anchor) {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_IMPROVE_CAMERA_QUALITY);
     }

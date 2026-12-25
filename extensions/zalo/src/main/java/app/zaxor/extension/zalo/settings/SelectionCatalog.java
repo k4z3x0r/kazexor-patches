@@ -51,7 +51,7 @@ final class SelectionCatalog {
         new SelectionReview("Conversation Notification Groups and Quiet Hours", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.NOTIFICATION_PRIVACY_SHIELD),
         new SelectionReview("Conversation Tints and Bubble Contrast", true, "71cc45cd", "",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.CUSTOM_CHAT_TEXT_COLOR, Patch.HIDDEN_ZALO_FEATURES, Patch.LOCAL_MESSAGE_REMINDERS, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CUSTOM_CHAT_TEXT_COLOR),
         new SelectionReview("Custom & Per-Contact Notification Ringtones", true, "d11c270e, efc20d2c", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CUSTOM_SOUNDS, Patch.PER_CONTACT_SOUNDS),
         new SelectionReview("Custom Reactions, Thanos Delete & Disable Chat FX", true, "3ea9e5a2, 7f74648a, c9c28a0c", "",

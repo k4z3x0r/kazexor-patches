@@ -1130,3 +1130,18 @@ a receiver, attach reminder UI, or edit the composer. The reminder
 patch depends on it and continues to provide its own composer hook.
 `Conversation Tints and Bubble Contrast` is still off preview: the
 other Lab and renderer dependencies have not migrated in this step.
+
+### Conversation Tints has standalone controls and menu registration
+
+The existing selection now depends on the bubble renderer and the
+shared chat-root identity observer instead of installing all of Hidden
+Lab and Local Message Reminders. It installs the shared conversation
+menu and enables only its two existing settings keys. The settings page
+adds a dedicated section; selecting Lab separately does not duplicate
+those controls. Legacy builds that independently select Lab, renderer
+and reminders can still use the original controls.
+
+The source dependency check confirms there is no Lab or reminder
+dependency in this selection. The renderer is still on the stable
+target, so the named selection remains off preview pending renderer
+verification. Build, Morphe and device checks are NOT_RUN.

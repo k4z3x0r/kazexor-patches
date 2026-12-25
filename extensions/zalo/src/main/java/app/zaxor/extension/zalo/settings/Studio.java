@@ -25,6 +25,8 @@ import static app.zaxor.extension.zalo.settings.ConversationTools.label;
 /** Local controls for the pinned Lab capability. No settings are forced on install. */
 public final class Studio implements ConversationMenuRegistry.Contributor {
     static final String PREFIX="lab901d_";
+    static final String TINT_KEY = PREFIX + "tint";
+    static final String CONTRAST_KEY = LocalPolicy.P + "contrast";
     static final String[][] OPTIONS={
         {"dial","50 speed dial slots","50 số quay nhanh"},
         {"gif","Stop GIF picker playback","Tắt tự phát GIF trong bảng chọn"},
@@ -82,6 +84,7 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
                 case "adaptive": en="Check system conditions when Zalo requests preload or autoplay.";vi="Kiểm tra trạng thái máy khi Zalo yêu cầu tải trước hoặc tự phát.";break;
                 case "eco":en="Stop feed video, GIF and sticker autoplay and reduce preloading.";vi="Tắt tự phát video, GIF, sticker và hạn chế tải trước bảng tin.";break;
             }
+            if (standaloneConversationStyle() && "tint".equals(o[0])) continue;
             if (!LocalNotificationRules.isApplied() || !"quiet".equals(o[0])) row(box,c,prefs,dark,lang,PREFIX+o[0],o[1],o[2],en,vi);
         }
         if(available("lab901d_toolbar")) button(box,c,dark,tr(lang,"Choose composer shortcuts","Chọn nút soạn tin"),()->{
@@ -93,6 +96,13 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
                 .setNegativeButton(android.R.string.cancel,null).show();
         });
         if(available("lab901d_backup")) button(box,c,dark,tr(lang,"Manage private snapshots","Quản lý bản sao lưu trên máy"),()->ArchiveTools.snapshots(ZaloEnv.topActivity(c)));
+    }
+    static void conversationStyleRows(LinearLayout box, Context c, SharedPreferences prefs, boolean dark, String lang) {
+        if (!standaloneConversationStyle()) return;
+        ZaloUi.addGroup(box, c, tr(lang, "Conversation appearance", "Giao diện hội thoại"), dark);
+        row(box, c, prefs, dark, lang, TINT_KEY, "Per-chat bubble colors", "Màu bong bóng theo hội thoại",
+            "Long press a conversation and choose Chat tools.", "Nhấn giữ hội thoại rồi chọn Công cụ chat.");
+        Transparency.bubbleContrastRows(box, c, prefs, dark, lang);
     }
     static String control(String k){if(k==null)return null;return switch(k){
         case "contacttab@max_speed_dial" -> "dial";

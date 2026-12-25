@@ -7940,7 +7940,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/Studio.java",
-          "line": 216,
+          "line": 226,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "public static int bubbleColor(View row, int original, int sideColor, boolean dark) {",
           "originalLine": 165
@@ -8077,7 +8077,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 194,
+          "line": 200,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Offline Chat Image Text Search\",",
         "originalLine": 157
@@ -8105,7 +8105,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 274,
+          "line": 280,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Personal Maps SDK Credential\",",
         "originalLine": 214
@@ -8113,7 +8113,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 281,
+          "line": 287,
           "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
           "anchor": "val key = personalMapsKey.value?.trim().orEmpty()",
           "originalLine": 222
@@ -8156,7 +8156,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 167,
+          "line": 173,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Visible Profile Image Export\",",
         "originalLine": 132
@@ -8177,7 +8177,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloResearchLab.kt",
-          "line": 152,
+          "line": 158,
         "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
         "anchor": "name = \"Wristwatch Video Speaker Routing\",",
         "originalLine": 122

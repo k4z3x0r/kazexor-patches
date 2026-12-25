@@ -391,6 +391,7 @@ public final class ZaxorSettingsPage {
     static final long FEATURE3_HIDDEN_CHAT_SHIELD = 1L << 21;
     static final long FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT = 1L << 22;
     static final long FEATURE3_WATCH_AUDIO = 1L << 23;
+    static final long FEATURE3_CONVERSATION_STYLE = 1L << 24;
 
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
@@ -3441,6 +3442,10 @@ public final class ZaxorSettingsPage {
         }
         if ((features3 & FEATURE3_WATCH_AUDIO) != 0) {
             DeviceTools.watchAudioRow(list, context, prefs, darkMode,
+                AuroraI18n.resolveForAurora(context, vietnamese));
+        }
+        if ((features3 & FEATURE3_CONVERSATION_STYLE) != 0) {
+            Studio.conversationStyleRows(list, context, prefs, darkMode,
                 AuroraI18n.resolveForAurora(context, vietnamese));
         }
         // Experimental S3 ZVault removed; replaced by offline Local AES-256 (.kxv) Vault Studio in Command Studios Deck.

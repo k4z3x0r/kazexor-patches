@@ -144,7 +144,13 @@ val labColors = patch(
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
-    dependsOn(zaloHiddenFeaturesLabPatch, customChatTextColorPatch, localMessageReminderPatch)
+    dependsOn(customChatTextColorPatch, chatRootIdentityPatch)
+    extendWith(ZALO_EXTENSION_FILE)
+    execute {
+        installSharedConversationMenuHook(PatchId.CUSTOM_CHAT_TEXT_COLOR)
+        bakeStringStub("Lapp/zaxor/extension/zalo/settings/Wave901;", "conversationStyleHooks", "ready")
+        attachZaxorSettings("attachConversationStyle")
+    }
 }
 
 @Suppress("unused")
