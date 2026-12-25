@@ -3872,7 +3872,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/InlineMessageTranslatorPatch.kt",
-          "line": 39,
+          "line": 43,
           "commit": "d11c270e10abbb106b007facf418d0cbf69bf6d4",
           "anchor": "attachZaxorSettings(\"attachInlineTranslator\")",
           "originalLine": 30

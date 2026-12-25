@@ -46,6 +46,18 @@ public final class NativeTranslation {
         return "";
     }
 
+    /** Replaces the host's "translated by" line while its translate entry is routed to Google. */
+    public static String brand(String host) {
+        try {
+            Context context = ZaloEnv.appContext(Patch.INLINE_MESSAGE_TRANSLATOR);
+            if (context == null || !MessageTranslator.isEnabled(context)) return host;
+            return ZaloEnv.isVietnamese(Patch.INLINE_MESSAGE_TRANSLATOR, context) ? "Google Dịch" : "Google Translate";
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.INLINE_MESSAGE_TRANSLATOR, TAG, "label failed", failure);
+            return host;
+        }
+    }
+
     /** Hooked at the top of the host's translate entry; true means this call is taken over. */
     public static boolean intercept(Object manager, Object message, String target, String trigger, boolean force) {
         try {

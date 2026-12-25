@@ -5,6 +5,8 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefByOrNull
@@ -14,6 +16,7 @@ import app.morphe.patcher.string
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -36,7 +39,37 @@ internal val inlineMessageTranslatorPatch = patch {
         installSharedMessageMenuHook(PatchId.INLINE_MESSAGE_TRANSLATOR)
         enableMessageMenuContributor("isTranslatorPatchApplied")
         hookNativeTranslate()
+        brandTranslations()
         attachZaxorSettings("attachInlineTranslator")
+    }
+}
+
+// R field names survive obfuscation; every screen crediting the translator reads this one.
+private const val BRANDING_STRING = "str_translation_branding"
+
+private object TranslationBrandingFingerprint : Fingerprint(
+    filters = listOf(fieldAccess(opcode = Opcode.SGET, name = BRANDING_STRING)),
+)
+
+private fun brandTranslations() {
+    TranslationBrandingFingerprint.matchAll(1..8).forEach { match ->
+        val method = match.method
+        val code = checkNotNull(method.implementation).instructions.toList()
+        val read = code.indexOfFirst {
+            ((it as? ReferenceInstruction)?.reference as? FieldReference)?.name == BRANDING_STRING
+        }
+        val load = (read until code.size).first {
+            (code[it] as? ReferenceInstruction)?.reference?.toString()?.contains("->getString(I)") == true
+        } + 1
+        check(code[load].opcode == Opcode.MOVE_RESULT_OBJECT) { "Branding text is discarded" }
+        val register = (code[load] as OneRegisterInstruction).registerA
+        method.addInstructions(
+            load + 1,
+            """
+                invoke-static/range {v$register .. v$register}, $NATIVE_TRANSLATION->brand(Ljava/lang/String;)Ljava/lang/String;
+                move-result-object v$register
+            """,
+        )
     }
 }
 
