@@ -213,8 +213,8 @@ public final class ConversationTools implements ConversationMenuRegistry.Contrib
                 .putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.setClipData(ClipData.newRawUri("TXT",uri));return intent;
     }
-    public static void cleanup(){
-        Context c=ctx();if(c==null)return;
+    public static void cleanup(Context c){
+        if(c==null)return;
         io.execute(()->{File[] files=new File(c.getCacheDir(),DIR).listFiles();if(files==null)return;
             for(File f:files)if(f.getName().startsWith("Zalo-")&&f.getName().endsWith(".txt")&&System.currentTimeMillis()-f.lastModified()>3600000L)f.delete();});
     }
