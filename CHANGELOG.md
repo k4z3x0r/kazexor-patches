@@ -1,3 +1,18 @@
+## [1.164.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.17...v1.164.0-dev.18) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** run message menu items when the host rebuilds the chat session ([549cfb8](https://github.com/k4z3x0r/kazexor-patches/commit/549cfb80a35307214869ee333b5af7f4ea704b1f))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa lỗi bấm Dịch tin nhắn và các mục menu KazeXor khác không phản hồi
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/NOTICE)
+
 ## [1.164.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.16...v1.164.0-dev.17) (2026-12-25)
 
 ### 🐛 Bug Fixes
