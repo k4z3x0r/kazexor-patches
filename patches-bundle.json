@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T20:16:49",
-  "description": "## [1.164.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.18...v1.164.0-dev.19) (2026-12-25)\n\n### ✨ New Features\n\n* **zalo:** route the native Translate action through Google with a second route ([fee2bce](https://github.com/k4z3x0r/kazexor-patches/commit/fee2bce06ab4030375f15e6aac196fce520506ee))\n\n\n### Tiếng Việt\n\n* **zalo:** Nút Dịch sẵn có của Zalo hiện bản dịch Google ngay trong bong bóng; tự đổi máy chủ khi Google chặn theo IP\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.19/patches-1.164.0-dev.19.mpp",
+  "created_at": "2026-12-25T20:28:55",
+  "description": "## [1.164.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.19...v1.164.0-dev.20) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** send a browser agent so Google does not redirect translation requests ([b4560a8](https://github.com/k4z3x0r/kazexor-patches/commit/b4560a8ed68515c58eab300a2f1718ff57749957))\n\n\n### Tiếng Việt\n\n* **zalo:** Sửa dịch tin nhắn báo không kết nối được máy chủ\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.20/patches-1.164.0-dev.20.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.19"
+  "version": "1.164.0-dev.20"
 }
