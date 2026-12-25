@@ -995,3 +995,15 @@ an explicit dock disable, are retained.
 Added Robolectric regressions for both style transitions and malformed
 stored styles. They are not run in this source-only batch. This does not
 prove the dock renders on the new APK or change the preview target count.
+
+### Voice mode: keep optional accessibility out of host window creation
+
+The 26.12.02 report has a truncated `VoiceModeAccessibility.attachToActivity`
+resume stack, not the exception header. In current source, window access
+occurred before the accessibility scanner's guarded body. The callback
+now reads the window once, observes only existing decor, skips a finishing
+or destroyed Activity, and contains window lookup failures. A voice panel
+already in the decor remains eligible for TalkBack labels and enlarged
+touch targets. No language preference or stock Activity behavior is changed.
+Added unrun resume regressions for lookup failure and existing decor.
+The original report has not been reproduced; the preview count is unchanged.
