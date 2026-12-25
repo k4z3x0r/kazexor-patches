@@ -979,3 +979,19 @@ reaches a distinct deletion helper. That call is not evidence that a
 confirmation is shown in every mode. Keep stock row eligibility and
 PIN handling intact. Still unverified: confirmation before removal,
 selection across row types, bulk actions, pinned order and visual behavior.
+
+### Liquid Glass style selection preserves independent dock settings
+
+The style picker previously applied two separate preference updates and
+rewrote gesture and tab-label settings even though these are independent
+from the optical preset. It now stores the selected renderer and its five
+optical values together without changing the dock switch, gestures, or
+tab labels. Settings and the renderer use the same normalized style
+reader, so a legacy value of the wrong type or an unknown style falls
+back to Liquid Glass. The style picker and related toggles no longer read
+those preferences with unchecked casts. Valid saved values, including
+an explicit dock disable, are retained.
+
+Added Robolectric regressions for both style transitions and malformed
+stored styles. They are not run in this source-only batch. This does not
+prove the dock renders on the new APK or change the preview target count.

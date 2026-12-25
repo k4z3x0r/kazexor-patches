@@ -2261,18 +2261,18 @@ public final class ZaxorSettingsPage {
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
             View[] screenGlassChildren = { null, null, null, null, null, null, null, null, null, null };
-            boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled());
+            boolean glassOn = ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled());
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
                 if (customizeItem[0] != null) ZaloUi.setChildRowVisible(list, customizeItem[0], checked, true);
-                boolean chatGlassCur = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
+                boolean chatGlassCur = ZaxorPrefs.rawBool(context, ZaxorPrefs.CHAT_SCREEN_GLASS, true);
                 for (int idx = 0; idx < screenGlassChildren.length; idx++) {
                     View child = screenGlassChildren[idx];
                     if (child == null) continue;
                     boolean show = checked && ((idx != 1 && idx != 5) || chatGlassCur);
                     ZaloUi.setChildRowVisible(list, child, show, true);
                 }
-                if (prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled()) == checked) return;
+                if (ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_NAV, LiquidGlassNav.defaultEnabled()) == checked) return;
                 prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, checked).apply();
                 liquidGlassChanged[0] = true;
                 ChatScreenGlass.refreshAll(context);
@@ -2286,7 +2286,7 @@ public final class ZaxorSettingsPage {
             });
             customizeItem[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
 
-            int curUiStyle = LiquidGlassNav.normalizeDesignStyle(prefs.getInt(ZaxorPrefs.UI_DESIGN_STYLE, 0));
+            int curUiStyle = LiquidGlassNav.designStyle(context);
             String uiStyleTitle = vietnamese ? "Phong cách giao diện (iOS 27 / Android 18)" : "UI Design Style (iOS 27 / Android 18)";
             String uiStyleVal = curUiStyle == LiquidGlassNav.DESIGN_STYLE_ANDROID18_M3
                 ? "Android 18 · Material 3 Expressive"
@@ -2301,7 +2301,7 @@ public final class ZaxorSettingsPage {
                     vietnamese ? "iOS 27.3 RC · Kính lỏng quang học (Liquid Glass)" : "iOS 27.3 RC · Liquid Glass (Optical Refraction)",
                     vietnamese ? "Android 18 · Material 3 Expressive (Tonal Pill)" : "Android 18 · Material 3 Expressive (Clean Tonal Pill)"
                 };
-                int cur = LiquidGlassNav.normalizeDesignStyle(prefs.getInt(ZaxorPrefs.UI_DESIGN_STYLE, 0));
+                int cur = LiquidGlassNav.designStyle(context);
                 new android.app.AlertDialog.Builder(context, ZaloUi.dialogTheme(darkMode))
                     .setTitle(uiStyleTitle)
                     .setSingleChoiceItems(choices, cur, (dlg, which) -> {
@@ -2342,7 +2342,7 @@ public final class ZaxorSettingsPage {
                 ? "Lớp kính bên dưới thanh dock giãn mềm và nảy nhẹ khi chạm (giữ nguyên độ nét biểu tượng tab)"
                 : "Tactile capsule stretch & spring bounce behind dock tabs on touch while icons stay crisp";
             screenGlassChildren[3] = ZaloUi.toggleRow(glassGroup, context, stretchLabel, "magic_stick",
-                prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, true), darkMode,
+                ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, true), darkMode,
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[3]), stretchLabel, stretchNote, darkMode);
             SettingsSearch.tagKeywords(screenGlassChildren[3], "dock glass stretch bounce elastic co gian dan hoi kinh dock");
@@ -2377,7 +2377,7 @@ public final class ZaxorSettingsPage {
             screenGlassChildren[8].setVisibility(glassOn ? View.VISIBLE : View.GONE);
 
             if ((features2 & FEATURE2_CHAT_SCREEN_GLASS) != 0) {
-                boolean chatGlassOn = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
+                boolean chatGlassOn = ZaxorPrefs.rawBool(context, ZaxorPrefs.CHAT_SCREEN_GLASS, true);
                 String chatGlassLabel = vietnamese ? "Kính lỏng toàn diện (Chat, Tìm kiếm & Thanh đầu)" : "Full Liquid Glass (Chat, Search & Top bar)";
                 String chatGlassNote = vietnamese
                     ? "Phủ kính lỏng khúc xạ & viền sáng lên thanh tiêu đề, khung soạn tin, thanh tìm kiếm và hộp thoại (giữ nguyên nút Quay lại)"
@@ -2416,7 +2416,7 @@ public final class ZaxorSettingsPage {
                     ? "Đồng bộ thanh trạng thái trong suốt không nháy icon trên đầu màn hình Kính lỏng"
                     : "Edge-to-edge transparent status bar with flicker-free Light/Dark icon contrast";
                 screenGlassChildren[5] = ZaloUi.toggleRow(glassGroup, context, statusBarLabel, "magic_stick",
-                    prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, true), darkMode,
+                    ZaxorPrefs.rawBool(context, ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, true), darkMode,
                     (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, checked).apply();
                         ChatScreenGlass.refreshAll(context);

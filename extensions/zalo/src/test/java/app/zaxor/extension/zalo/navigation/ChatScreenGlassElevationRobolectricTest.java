@@ -96,6 +96,44 @@ public class ChatScreenGlassElevationRobolectricTest {
     private float zaloHeaderElevation;
 
     @Test
+    public void switchingDockStylePreservesIndependentPreferences() {
+        SharedPreferences prefs = ZaxorPrefs.of(activity);
+        prefs.edit()
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, false)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_DROP, false)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_DRAG, false)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_PRESS, false)
+            .putBoolean(ZaxorPrefs.LIQUID_GLASS_HIDE_TAB_LABELS, true)
+            .apply();
+
+        LiquidGlassNav.applyDesignStyle(activity, LiquidGlassNav.DESIGN_STYLE_ANDROID18_M3);
+        assertTrue(LiquidGlassNav.isAndroid18M3Style(activity));
+        assertEquals(LiquidGlassNav.GlassConfig.PRESET_ANDROID18_M3,
+            LiquidGlassNav.GlassConfig.fromPrefs(activity).preset());
+
+        LiquidGlassNav.applyDesignStyle(activity, LiquidGlassNav.DESIGN_STYLE_IOS27_GLASS);
+        assertFalse(LiquidGlassNav.isAndroid18M3Style(activity));
+        assertEquals(LiquidGlassNav.GlassConfig.PRESET_IOS27_RC,
+            LiquidGlassNav.GlassConfig.fromPrefs(activity).preset());
+        assertFalse(LiquidGlassNav.isEnabled(activity));
+        assertFalse(prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DROP, true));
+        assertFalse(prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DRAG, true));
+        assertFalse(prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_PRESS, true));
+        assertTrue(prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_HIDE_TAB_LABELS, false));
+    }
+
+    @Test
+    public void malformedDockStyleFallsBackToLiquidGlassWithoutWriting() {
+        SharedPreferences prefs = ZaxorPrefs.of(activity);
+        prefs.edit().putString(ZaxorPrefs.UI_DESIGN_STYLE, "legacy").apply();
+        assertEquals(LiquidGlassNav.DESIGN_STYLE_IOS27_GLASS, LiquidGlassNav.designStyle(activity));
+        assertEquals("legacy", prefs.getString(ZaxorPrefs.UI_DESIGN_STYLE, ""));
+        prefs.edit().putInt(ZaxorPrefs.UI_DESIGN_STYLE, 99).apply();
+        assertEquals(LiquidGlassNav.DESIGN_STYLE_IOS27_GLASS, LiquidGlassNav.designStyle(activity));
+        assertEquals(99, prefs.getInt(ZaxorPrefs.UI_DESIGN_STYLE, 0));
+    }
+
+    @Test
     public void classicSearchKeepsNativeTabsWhenScrollFieldIsMissing() {
         ClassicTabs tabs = new ClassicTabs(activity);
         ColorDrawable tabsBackground = new ColorDrawable(0xFF112233);
