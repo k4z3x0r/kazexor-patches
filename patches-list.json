@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.164.0-dev.20",
+  "version": "1.164.0-dev.21",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -2334,7 +2334,7 @@
     },
     {
       "name": "Disable Trailer & Episode Autoplay",
-      "description": "Prevents automatic trailer and next-episode autoplay across browse and playback.",
+      "description": "Keeps trailers and the next episode from starting by themselves.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -2371,8 +2371,8 @@
       "options": [
         {
           "key": "disablePreviews",
-          "title": "Stop preview autoplay",
-          "description": "Stops preview trailers from auto-playing while browsing.",
+          "title": "Trailers",
+          "description": "Stop trailers playing while you browse.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
           "default": true,
@@ -2380,8 +2380,8 @@
         },
         {
           "key": "disableNextEpisode",
-          "title": "Stop next-episode autoplay",
-          "description": "Stops the next episode from starting automatically when one ends.",
+          "title": "Next episode",
+          "description": "Stop the next episode starting on its own.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
           "default": true,
@@ -8702,7 +8702,7 @@
     },
     {
       "name": "Smart Auto-Skip Intros & Recaps",
-      "description": "Automatically taps Skip Intro, Skip Recap, and Skip Credits buttons during playback.",
+      "description": "Presses Skip Intro and Skip Recap for you, and can jump to the next episode.",
       "default": true,
       "category": "01 · Playback & Cinema Controls",
       "compatiblePackages": [
@@ -8739,8 +8739,8 @@
       "options": [
         {
           "key": "skipIntros",
-          "title": "Skip intros",
-          "description": "Automatically tap Skip Intro.",
+          "title": "Intros",
+          "description": "Press Skip Intro when it shows.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
           "default": true,
@@ -8748,8 +8748,8 @@
         },
         {
           "key": "skipRecaps",
-          "title": "Skip recaps",
-          "description": "Automatically tap Skip Recap.",
+          "title": "Recaps",
+          "description": "Press Skip Recap when it shows.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
           "default": true,
@@ -8757,8 +8757,8 @@
         },
         {
           "key": "autoNextEpisode",
-          "title": "Auto-play Next Episode immediately",
-          "description": "Automatically tap Next Episode as soon as the Post-Play CTA appears (skips countdown).",
+          "title": "Next episode",
+          "description": "Press Next Episode without waiting for the countdown.",
           "required": true,
           "type": "boolean (Kotlin reflection is not available)",
           "default": false,

@@ -1,3 +1,19 @@
+## [1.164.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.20...v1.164.0-dev.21) (2026-12-25)
+
+### ✨ New Features
+
+* **locket:** add popup preset and gated receipt, history sound, zoom hooks ([199920b](https://github.com/k4z3x0r/kazexor-patches/commit/199920b80f9b29a9c26357f2520b3f1729c83f6c))
+* **locket:** publish hardware button zoom for build 688 ([65cd39d](https://github.com/k4z3x0r/kazexor-patches/commit/65cd39dce80127c065189d8442ddb2d3afcf7808))
+
+### 🐛 Bug Fixes
+
+* **netflix:** match skip states by button text and harden autoplay binding ([7e73f9c](https://github.com/k4z3x0r/kazexor-patches/commit/7e73f9c4b44b03c7de4b2e8546a138e924ee5b22))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/NOTICE)
+
 ## [1.164.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.19...v1.164.0-dev.20) (2026-12-25)
 
 ### 🐛 Bug Fixes
