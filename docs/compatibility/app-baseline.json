@@ -137,12 +137,15 @@
         "declaredStableVersions": [
           "26.12.01"
         ],
-        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt"
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt",
+        "declaredExperimentalVersions": [
+          "26.12.02"
+        ]
       },
       "verification": {
         "status": "REAL_DEVICE_TEST_REQUIRED",
         "deviceTested": false,
-        "note": "Restored bundle has not been device tested."
+        "note": "Zalo 26.12.02 ARM64 (261202903) is an experimental catalog target. Morphe application and physical-device behavior for this target are unverified."
       },
       "historicalVersions": [],
       "researchPath": "research/apps/zalo"

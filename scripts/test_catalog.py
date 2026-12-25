@@ -55,9 +55,8 @@ class CatalogTests(unittest.TestCase):
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
         names = set()
         counts = {}
-        audited_zalo = {"Accessible Share Actions", "Readable Chat Resume Button",
-                        "Readable Mention Jump Buttons"}
         preview_contract = load_zalo_preview_verifier()
+        preview_contract.verify_catalog(data, require_preview=True)
         preview_zalo = set()
         for patch in data["patches"]:
             self.assertTrue(patch["description"].strip())
@@ -87,13 +86,13 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(target["minSdk"], 32)
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
-        # The release snapshot may predate the preview or the photo follow-up.
-        # Once present, the initial three entries must move together.
-        if preview_zalo:
-            self.assertTrue(audited_zalo <= preview_zalo)
+        self.assertEqual(preview_zalo, preview_contract.PREVIEW_SELECTIONS)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
                           for a in baseline["apps"]}, expected)
+        zalo = next(a for a in baseline["apps"] if a["slug"] == "zalo")
+        self.assertEqual(zalo["patchRegistry"]["declaredExperimentalVersions"],
+                         [preview_contract.PREVIEW_TARGET[0]])
         capcut = next(a for a in baseline["apps"] if a["slug"] == "capcut")
         self.assertEqual(capcut["activeBaseline"]["versionCode"], 20800100)
         self.assertFalse(capcut["verification"]["deviceTested"])
@@ -118,8 +117,13 @@ class CatalogTests(unittest.TestCase):
             package["targets"].append({"version": "26.12.02", "minSdk": 29, "isExperimental": True,
                                        "versionCodes": {"ARM64_V8A": 261202903}})
         verifier.verify_catalog(catalog, require_preview=True)
-        # Exercise the post-build catalog path even if the checked-in release snapshot is older.
         self.assert_candidate_catalog_and_baseline(catalog)
+        quiet_reaction, = (p["compatiblePackages"][0] for p in catalog["patches"]
+                           if p["name"] == "Quiet Reaction Picker")
+        preview = quiet_reaction["targets"].pop()
+        with self.assertRaisesRegex(ValueError, "Missing preview targets.*Quiet Reaction Picker"):
+            self.assert_candidate_catalog_and_baseline(catalog)
+        quiet_reaction["targets"].append(preview)
         candidates[0]["targets"][1]["versionCodes"]["ARM64_V8A"] += 1
         with self.assertRaisesRegex(ValueError, "Invalid preview target"):
             verifier.verify_catalog(catalog, require_preview=True)
