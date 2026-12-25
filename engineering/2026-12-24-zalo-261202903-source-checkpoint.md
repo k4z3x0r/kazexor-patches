@@ -943,14 +943,35 @@ control. The lobby's initial state can come from a member lookup
 (`classes3.dex` `0x3c656c`); a missing entry alone does not prove membership
 was absent or that a later result is a new membership.
 
-The native inbox action (`classes5.dex` `0x436e8c`, code units `0x221`–`0x22e`)
-builds a typed notification-setting argument and calls its use case.
-The use case in `classes4.dex` at `0x4fc6e8` returns a `Flow`; the native
-caller later collects it in an inbox lifecycle scope. A method return
-is not a successful write and the inbox dispatcher is not safe to call
-with a fabricated menu or row. The matching downstream coroutine arm
-at `0x262e30` dispatches to a separate function; no headless write,
-manual-setting revision, or mutation confirmation has been established.
+The inbox action at `classes5.dex` `0x436e8c` units `0x221`–`0x22e`
+is **Unmute**, not Mute. Its use case (`classes4.dex` `0x4fc6e8`)
+attaches collector case 14 (`0x45455c` units `0x34a`–`0x37e`).
+On the stock success variant that collector calls the local removal
+use case (`classes.dex` `0x2fbbbc`), which removes the entry from the
+mute-settings map and updates storage on its enabled branch. Do not
+bind this action to automatic muting.
+
+Mute is a separate path. Inbox action 6 opens `MuteSettingBottomSheet`
+(`classes5.dex` `0x710900`). That sheet emits a typed confirmation
+with the chosen duration, including `MUTE_NO_LIMIT`; emitting that
+confirmation is **not** an acknowledgement. Stock `MessagesView`
+handles it at `0x70e2a8`, units `0x96`–`0xc6`: it builds a
+`MuteSettingItem` using the native converter (`0x90ee40`) and calls the
+distinct set-use-case (`classes3.dex` `0x1d151c`). This returns a cold
+flow that the stock inbox collects. Its on-each handler (`0x1cfc18`,
+units `0x948`–`0x992`) gates the local update on the stock success result
+type; the inbox observer at `classes5.dex` `0x45762c` independently
+distinguishes success and error types. Use these stock contracts if
+integrating a scoped writer. Do not simulate a bottom sheet result or
+drive the unmute path. The add/update use case (`classes4.dex` `0x1fb420`)
+puts a `MuteSettingItem` into the local map at code unit `0x52`.
+The synchronized lookup (`classes.dex` `0x2dc73c`) returns that map
+entry by thread ID. The boolean helper (`0x2dc658`) tests entry presence
+only; it does not establish effective mute, persisted state, or a
+revision for changes since join. Do not use its `false` result as proof
+that it is safe to override a user's setting. An account-scoped
+manual-setting generation and a safe join-to-writer binding are still
+unverified.
 
 Added a source-only policy for a one-shot, bounded request that requires
 known nonmembership, matching account/group, confirmed membership, and
