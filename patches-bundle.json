@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T20:47:50",
-  "description": "## [1.164.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.20...v1.164.0-dev.21) (2026-12-25)\n\n### ✨ New Features\n\n* **locket:** add popup preset and gated receipt, history sound, zoom hooks ([199920b](https://github.com/k4z3x0r/kazexor-patches/commit/199920b80f9b29a9c26357f2520b3f1729c83f6c))\n* **locket:** publish hardware button zoom for build 688 ([65cd39d](https://github.com/k4z3x0r/kazexor-patches/commit/65cd39dce80127c065189d8442ddb2d3afcf7808))\n\n### 🐛 Bug Fixes\n\n* **netflix:** match skip states by button text and harden autoplay binding ([7e73f9c](https://github.com/k4z3x0r/kazexor-patches/commit/7e73f9c4b44b03c7de4b2e8546a138e924ee5b22))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.21/patches-1.164.0-dev.21.mpp",
+  "created_at": "2026-12-25T21:19:32",
+  "description": "## [1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.21...v1.164.0-dev.22) (2026-12-25)\n\n### 🐛 Bug Fixes\n\n* **zalo:** credit Google on translations it serves ([7d7a681](https://github.com/k4z3x0r/kazexor-patches/commit/7d7a68132cdaefa251310f01111486ff8a214aae))\n\n\n### Tiếng Việt\n\n* **zalo:** Nhãn dưới bản dịch ghi Google Dịch khi bật công tắc dịch\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.22/patches-1.164.0-dev.22.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.21"
+  "version": "1.164.0-dev.22"
 }
