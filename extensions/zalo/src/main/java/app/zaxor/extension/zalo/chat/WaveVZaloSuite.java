@@ -1294,7 +1294,14 @@ public final class WaveVZaloSuite {
         }
     }
 
+    interface ClickListenerAccessor {
+        View.OnClickListener getClickListenerForTest();
+    }
+
     private static View.OnClickListener readExistingClickListenerSafe(View view) {
+        if (view instanceof ClickListenerAccessor) {
+            return ((ClickListenerAccessor) view).getClickListenerForTest();
+        }
         if (view == null || !view.hasOnClickListeners()) return null;
         try {
             Field liField = View.class.getDeclaredField("mListenerInfo");

@@ -66,7 +66,7 @@ internal fun installPhotosPickerRedirect(target: String): List<app.morphe.patche
     val stockStart = "$activity->startActivityForResult(Landroid/content/Intent;I)V"
     val packageInfo = "Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;"
     val launch = quickPicker.methods.single { method ->
-        method.returnType == "V" && !AccessFlags.STATIC.isSet(method.accessFlags) &&
+        method.returnType == "V" &&
             method.parameterTypes.map(CharSequence::toString) == listOf(activity) &&
             method.implementation?.instructions?.let { code ->
                 val strings = code.mapNotNull { it.stringValue() }.toSet()
@@ -86,9 +86,12 @@ internal fun installPhotosPickerRedirect(target: String): List<app.morphe.patche
     val stockEntry = launchCode.first()
     check(stockEntry.stringValue() == GOOGLE_PHOTOS_PACKAGE)
     val scratch = (stockEntry as OneRegisterInstruction).registerA
+    val isStaticLaunch = AccessFlags.STATIC.isSet(launch.accessFlags)
+    val activityParam = if (isStaticLaunch) "p0" else "p1"
+    val paramSlotCount = if (isStaticLaunch) 1 else 2
     val activityRegister = launchImpl.registerCount - 1
     check(startCall.registerC == activityRegister && activityRegister < 16 &&
-        scratch < 16 && scratch < launchImpl.registerCount - 2 && request in 0..32767)
+        scratch < 16 && scratch < launchImpl.registerCount - paramSlotCount && request in 0..32767)
 
     val menu = quickPicker.methods.single { method ->
         method.returnType == "V" && method.parameterTypes.map(CharSequence::toString) ==
@@ -109,7 +112,7 @@ internal fun installPhotosPickerRedirect(target: String): List<app.morphe.patche
     bakeStringStub(PHOTOS_PICKER_REDIRECT, "configuredPackage", target)
     launch.addInstructionsWithLabels(0, """
         const/16 v$scratch, $request
-        invoke-static {p1, v$scratch}, $PHOTOS_PICKER_REDIRECT->tryOpen(Landroid/app/Activity;I)Z
+        invoke-static {$activityParam, v$scratch}, $PHOTOS_PICKER_REDIRECT->tryOpen(Landroid/app/Activity;I)Z
         move-result v$scratch
         if-eqz v$scratch, :stock_picker
         return-void

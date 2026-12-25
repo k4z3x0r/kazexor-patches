@@ -70,22 +70,26 @@ internal fun bindFilterRowAccess(requireBinding: Boolean = false) {
             it.parameterTypes.isEmpty() && AccessFlags.PUBLIC.isSet(it.accessFlags) &&
                 !AccessFlags.STATIC.isSet(it.accessFlags)
         }
-        val id = getters.singleOrNull { method ->
-            val implementation = method.implementation ?: return@singleOrNull false
+        val matchingGetters = getters.mapNotNull { method ->
+            val implementation = method.implementation ?: return@mapNotNull null
             val body = implementation.instructions.toList()
             if (method.returnType != "Ljava/lang/String;" ||
                 body.map { it.opcode } != listOf(Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.RETURN_OBJECT)
-            ) return@singleOrNull false
+            ) return@mapNotNull null
             val modelRead = body[0] as TwoRegisterInstruction
             val idRead = body[1] as TwoRegisterInstruction
             val idField = (body[1] as ReferenceInstruction).reference as? FieldReference
-            modelRead.registerB == implementation.registerCount - 1 &&
+            val valid = modelRead.registerB == implementation.registerCount - 1 &&
                 idRead.registerB == modelRead.registerA &&
                 (body[2] as OneRegisterInstruction).registerA == idRead.registerA &&
                 (body[0] as ReferenceInstruction).reference == field &&
                 idField != null && idField.definingClass == ZALO_CONVERSATION_MODEL &&
                 idField.type == "Ljava/lang/String;"
-        } ?: return@mapNotNull null
+            if (valid) method to idField else null
+        }
+        val uniqueIdField = matchingGetters.map { it.second.toString() }.distinct().singleOrNull()
+            ?: return@mapNotNull null
+        val id = matchingGetters.first { it.second.toString() == uniqueIdField }.first
         field to id
     }
     // The published stable target keeps its existing fallback until its own binding is established.

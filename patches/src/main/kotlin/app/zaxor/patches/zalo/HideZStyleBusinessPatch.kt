@@ -98,6 +98,15 @@ private object ZStyleVisitPromoFingerprint : Fingerprint(
     ),
 )
 
+private object ZStyleVisitPromoReversedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        string("LAST_TIME_OPEN_STRANGER_ZSTYLE_BTS_"),
+        string("LAST_TIME_OPEN_BTS_VISIT_PROFILE_ZSTYLE_"),
+    ),
+)
+
 private fun installProfileVisitGate(): app.morphe.patcher.util.proxy.mutableTypes.MutableMethod {
     val source = ZStyleVisitConfigFingerprint.matchAll(1..1).single().originalMethod
     val code = source.implementation!!.instructions.toList()
@@ -109,7 +118,12 @@ private fun installProfileVisitGate(): app.morphe.patcher.util.proxy.mutableType
         .let { (it as ReferenceInstruction).reference as FieldReference }
     check(flag.definingClass == source.definingClass && flag.type == "Z")
 
-    val consumer = ZStyleVisitPromoFingerprint.matchAll(1..1).single().method
+    val primaryMatches = ZStyleVisitPromoFingerprint.matchAll(0..1)
+    val consumer = when {
+        primaryMatches.size == 1 -> primaryMatches.single().method
+        primaryMatches.isEmpty() -> ZStyleVisitPromoReversedFingerprint.matchAll(1..1).single().method
+        else -> error("Multiple ZStyleVisitPromoFingerprint matches")
+    }
     val instructions = consumer.implementation!!.instructions.toList()
     val read = instructions.indices.single { index ->
         val ins = instructions[index]

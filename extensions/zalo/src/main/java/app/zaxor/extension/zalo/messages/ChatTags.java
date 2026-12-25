@@ -460,8 +460,17 @@ public final class ChatTags {
 
     // ==================== storage & 120Hz cache ====================
 
+    static volatile Boolean testPatchAppliedOverride = null;
+    static volatile String testAccountOverride = null;
+
+    private static String resolveAccount() {
+        String override = testAccountOverride;
+        if (override != null) return override;
+        return ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS);
+    }
+
     private static String acctSuffix() {
-        String acct = ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS);
+        String acct = resolveAccount();
         return (acct == null || acct.isEmpty()) ? "default" : acct;
     }
 
@@ -684,14 +693,18 @@ public final class ChatTags {
      * Prevents double-prepending on repeated binds and degrades cleanly if spans are stripped.
      */
     public static CharSequence decoratePreviewWithTags(Context context, String convId, CharSequence preview, boolean dark) {
+        Boolean patchAppliedOverride = testPatchAppliedOverride;
+        boolean patchApplied = patchAppliedOverride != null
+            ? patchAppliedOverride.booleanValue()
+            : ConversationMenuRegistry.isChatTagsPatchApplied();
         if (context == null || convId == null || convId.isEmpty()
-                || !ConversationMenuRegistry.isChatTagsPatchApplied() || !isRowBadgeEnabled(context)) {
+                || !patchApplied || !isEnabled(context) || !isRowBadgeEnabled(context)) {
             return preview;
         }
-        String account = ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS);
+        String account = resolveAccount();
         if (account == null || account.isEmpty()) return preview;
         List<Tag> tags = findAssignedTags(context, convId, account);
-        if (tags.isEmpty() || !account.equals(ZaloEnv.currentAccount(Patch.INBOX_FILTER_CHIPS))) return preview;
+        if (tags.isEmpty() || !account.equals(resolveAccount())) return preview;
         if (preview instanceof Spanned) {
             TagPillSpan[] existing = ((Spanned) preview).getSpans(0, preview.length(), TagPillSpan.class);
             if (existing != null && existing.length > 0) return preview;

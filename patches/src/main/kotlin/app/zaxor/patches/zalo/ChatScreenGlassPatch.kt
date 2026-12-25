@@ -33,7 +33,7 @@ private object SearchGlobalV3CreateViewFingerprint : Fingerprint(
 internal val chatScreenGlassPatch = patch {
     compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
-    dependsOn(liquidGlassNavigationBarPatch)
+    dependsOn(liquidGlassNavigationBarPatch, chatBubbleRendererPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
@@ -47,7 +47,7 @@ internal val chatScreenGlassPatch = patch {
         bubbleDefault.replaceInstruction(0, "const/4 v0, 0x1")
 
         val hooked = insertChatGlassViewReturnHooks()
-        registerHooks(PatchId.CHAT_SCREEN_GLASS, *hooked.toTypedArray())
+        registerHooks(PatchId.CHAT_SCREEN_GLASS, ChatRowBubbleDrawFingerprint.method, *hooked.toTypedArray())
         attachZaxorSettings("attachChatScreenGlass")
     }
 }
