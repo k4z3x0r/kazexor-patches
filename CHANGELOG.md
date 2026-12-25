@@ -1,3 +1,18 @@
+## [1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.21...v1.164.0-dev.22) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** credit Google on translations it serves ([7d7a681](https://github.com/k4z3x0r/kazexor-patches/commit/7d7a68132cdaefa251310f01111486ff8a214aae))
+
+
+### Tiếng Việt
+
+* **zalo:** Nhãn dưới bản dịch ghi Google Dịch khi bật công tắc dịch
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/NOTICE)
+
 ## [1.164.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.20...v1.164.0-dev.21) (2026-12-25)
 
 ### ✨ New Features
