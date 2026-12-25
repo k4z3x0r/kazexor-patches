@@ -1050,3 +1050,34 @@ running or forwarding the original action. A native replacement remains
 installed. Added unrun regressions for ordinary sentences and a delayed
 callback after rebind. This does not establish stock menu coverage or
 add a compatibility declaration for this selection.
+
+### Relationship guard: Group Tab and search use adapter dispatch
+
+On the SHA-256-pinned 261202903 base, the resource table defines
+`context_menu_item_leave_group` as `Rời nhóm` / `Leave group` and
+`str_contact_menu_unfriend` as `Xóa bạn` / `Unfriend`. These captions
+match the guard, but the event routes differ:
+
+- Group Tab builds a `SimpleAdapter` and passes a separate item
+  callback to the host menu (`classes5.dex` `0x7022ac`, units
+  `0xf3`–`0x129`). The callback (`classes3.dex` `0x1d5970`, unit
+  `0x27f`) branches on the resource-backed action ID, not the caption.
+  The community alternative uses the same action ID with a different
+  label. This dispatch is not demonstrated to be a row
+  `View.OnClickListener`; wrapping a text view is not sufficient.
+- Search detail also handles Leave by adapter index and action ID
+  (`classes5.dex` `0x4ee180` units `0x9d`–`0x107`). This branch builds
+  a stock Yes/No confirmation with the original profile/group ID.
+  Preserve that confirmation; do not add a duplicate or invoke the
+  stock destructive callback independently.
+- The contact popover factory (`classes5.dex` `0x33ee50`, units
+  `0xaa`–`0xbe`) builds Unfriend as a `DESTRUCTIVE` item with action
+  107. `ContactTabZaloView` passes itself as the native menu callback
+  at `0x8c4e68` unit `0x37`. Its typed dispatcher (`0x8c4244`)
+  switches on 107 both for tracking (`0x32` → `0x3c`) and for the
+  action (`0x64` → `0xfb`). This branch publishes an event wrapping
+  the original contact row (`0x103`–`0x10b`); the code does not
+  establish the final removal or confirmation UI. A patch should
+  guard the typed action and original row, not infer click ownership
+  from the label. The selection stays off preview pending this
+  binding and coverage of the other group entry points.
