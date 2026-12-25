@@ -14,6 +14,7 @@ import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_FEED_GOLD
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
+import app.zaxor.patches.shared.isParamIntactBefore
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val BOOK = "Lapp/zaxor/extension/locket/LocketFriendBook;"
@@ -43,8 +44,9 @@ val locketFriendBookPatch = bytecodePatch(
     execute {
         markLocketFeatureApplied("lk_kx_friend_book")
         // The fetched model is cached to disk, so it is only read, never renamed.
-        mutableClassDefBy(fetchedUserFingerprint.method.definingClass).methods
-            .filter { it.name == "<init>" }.forEach { it.recordFetchedUser() }
+        val recorded = mutableClassDefBy(fetchedUserFingerprint.method.definingClass).methods
+            .filter { it.name == "<init>" }.sumOf { it.recordFetchedUser() }
+        check(recorded > 0) { "No fetched user constructor can report itself" }
         displayModels.forEach { (fingerprint, name, firstName) ->
             mutableClassDefBy(fingerprint.method.definingClass).methods.single { method ->
                 method.name == "<init>" && method.parameterTypes.size >= 5 &&
@@ -54,11 +56,14 @@ val locketFriendBookPatch = bytecodePatch(
     }
 }
 
-internal fun MutableMethod.recordFetchedUser() {
-    val exits = instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }.map { it.index }
-    check(exits.isNotEmpty()) { "Fetched user constructor has no normal exit" }
+/** Returns how many exits were hooked. Some constructors reuse `this` for a temporary; those are left alone. */
+internal fun MutableMethod.recordFetchedUser(): Int {
+    val exits = instructions.withIndex()
+        .filter { it.value.opcode == Opcode.RETURN_VOID && isParamIntactBefore(0, it.index) }
+        .map { it.index }
     // A range call reaches `this` in any register and needs no free one.
     exits.asReversed().forEach { addInstructions(it, "invoke-static/range {p0 .. p0}, $BOOK->fetched(Ljava/lang/Object;)V") }
+    return exits.size
 }
 
 /** `p1` is the user id in all three models. Must run before the constructor reads its parameters. */

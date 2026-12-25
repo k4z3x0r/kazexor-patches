@@ -4,6 +4,7 @@
  */
 package app.zaxor.patches.locket
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
@@ -178,6 +179,11 @@ class LocketReceiptHookTest {
         val read = constructor().apply { recordFetchedUser() }
         assertTrue(read.references()[0].contains("->fetched("))
         assertEquals(Opcode.RETURN_VOID, read.instructions.elementAt(1).opcode)
+        // Five parameters plus `this` fill all six registers, so v0 is p0.
+        val reused = constructor().apply {
+            addInstructions(0, "const/4 v0, 0x0")
+        }
+        assertEquals(0, reused.recordFetchedUser())
         assertNull(locketFriendBookPatch.name)
     }
 
