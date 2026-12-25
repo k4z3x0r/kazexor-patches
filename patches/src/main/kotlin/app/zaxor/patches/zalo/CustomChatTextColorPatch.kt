@@ -60,9 +60,8 @@ private object ChatRowBubbleDrawFingerprint : Fingerprint(
 )
 
 internal val customChatTextColorPatch = patch {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
@@ -91,6 +90,8 @@ internal val customChatTextColorPatch = patch {
         check(thisReg in 0..15 && layoutReg in 0..15 && canvasReg in 0..15) {
             "Unexpected registers in ChatRowHasCaption draw: this=v$thisReg layout=v$layoutReg canvas=v$canvasReg"
         }
+        check(drawCall.registerCount == 2 && canvasReg == thisReg + 1 && layoutReg != thisReg)
+        assertRegistersNotWritten(drawInsns.take(drawIdx), intArrayOf(thisReg, canvasReg), "Zalo caption draw")
 
         // Dynamically locate the recalled/dimmed boolean field read right before Layout.draw(Canvas).
         val dimmedFieldName = (drawIdx - 1 downTo 0).asSequence()
@@ -171,6 +172,10 @@ internal val customChatTextColorPatch = patch {
         check(bubbleThisReg in 0..15 && bubbleObjReg in 0..15 && bubbleCanvasReg in 0..15) {
             "Unexpected registers in ChatRow bubble draw: this=v$bubbleThisReg bubble=v$bubbleObjReg canvas=v$bubbleCanvasReg"
         }
+        check(bubbleDrawCall.registerCount == 2 && bubbleCanvasReg == bubbleThisReg + 1 && bubbleObjReg != bubbleThisReg)
+        assertRegistersNotWritten(
+            bubbleInsns.take(bubbleDrawIdx), intArrayOf(bubbleThisReg, bubbleCanvasReg), "Zalo bubble draw",
+        )
 
         val bubbleClassDef = mutableClassDefBy(bubbleDrawRef.definingClass)
         val bubbleClassDrawInsns = bubbleClassDef.methods.single { m ->

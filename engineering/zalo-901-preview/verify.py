@@ -33,6 +33,7 @@ DEFAULT_PREVIEW_SELECTIONS = {
     "Bottom Navigation Customizer & Minimal Top Bar",
     "Notification Burst Cooldown & History Log",
     "Conversation Notification Groups and Quiet Hours",
+    "Conversation Tints and Bubble Contrast",
     "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
     "Pro Camera & 1080p Video Capture",
     "Non-Root Fast Push Accelerator & Keep-Alive",

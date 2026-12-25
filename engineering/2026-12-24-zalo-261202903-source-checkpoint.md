@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 35 named selections explicitly declare the experimental
-  ARM64 target; the remaining 50 do not declare it. The `dev.71` catalog
+- Source candidate: 36 named selections explicitly declare the experimental
+  ARM64 target; the remaining 49 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -1145,3 +1145,36 @@ The source dependency check confirms there is no Lab or reminder
 dependency in this selection. The renderer is still on the stable
 target, so the named selection remains off preview pending renderer
 verification. Build, Morphe and device checks are NOT_RUN.
+
+### Conversation Tints and Bubble Contrast: preview renderer bindings
+
+Compared the pinned stable `261201901` base (`ed05c24e…b5fa6b20`) and
+preview `261202903` base above. Stable/preview code-item offsets in
+`classes5.dex` are `0x6bbb48` / `0x69517c` for caption and `0x6e42fc` /
+`0x6bd930` for bubble. Each has one matching draw call. Caption unit
+`0x40` uses layout `v3` and canvas `v13` with live receiver `v12`.
+The same caption flag controls applying tertiary text color before draw
+and restoring the prior color afterwards. Bubble unit `0x50` uses
+drawable `v0` and canvas `v7` with live receiver `v6`; both bounds branches
+join there. The patch now rejects writes to the live receiver/canvas
+before either hook.
+
+In `classes3.dex`, the sender predicate at stable `0x250b74` / preview
+`0x27d7f0` compares the message sender against the current user ID using
+`String.equals`. Drawable `draw(Canvas)` at `classes5.dex` stable
+`0x2742dc` / preview `0x26ed8c` sets `FILL`, loads each of the two fill
+fields directly into the register used by `Paint.setColor`, and draws the
+main path and optional top region before entering the `STROKE` branch.
+In both versions all three public non-final geometry getters are on
+`ChatRow`, with no override on `ChatRowHasCaption` or `ChatRowText`.
+Only `ChatRowText` receives the new overrides.
+
+The standalone selection and renderer now declare preview compatibility.
+The renderer does not install a protection patch. Chat Screen Glass
+sets its preference default and adds view-root hooks; it does not replace
+these two draw calls. When both selections are present, the existing
+compositor supplies the glass draw path; no second bubble draw hook is
+added. Glass alone is not proof that the bubble renderer is selected.
+Added pinned-input hook and reflected-binding readback coverage;
+compilation, that fixture, Morphe application and device QA remain
+NOT_RUN for this batch.

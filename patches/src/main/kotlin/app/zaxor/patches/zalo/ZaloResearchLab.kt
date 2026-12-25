@@ -143,7 +143,7 @@ val labColors = patch(
     description = "Choose chat-specific bubble colors and tune their contrast.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     dependsOn(customChatTextColorPatch, chatRootIdentityPatch)
     extendWith(ZALO_EXTENSION_FILE)
     execute {

@@ -778,6 +778,68 @@ class ZaloUiResourceExecutionTest {
         }
     }
 
+    @Test fun readsBackConversationTintHooksOnPinnedPreview() {
+        val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
+        assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview = true)
+        val readback = patch(name = "Zalo conversation tint test readback") {
+            dependsOn(labColors)
+            execute {
+                val row = "Lcom/zing/zalo/ui/chat/chatrow/ChatRow"
+                val draws = listOf(
+                    Triple("${row}HasCaption;", "$CHAT_TEXT_COLOR->drawLayout(Landroid/view/View;Landroid/text/Layout;Landroid/graphics/Canvas;)V", listOf(12, 3, 13)),
+                    Triple("$row;", "$CHAT_TEXT_COLOR->drawBubble(Landroid/view/View;Landroid/graphics/drawable/Drawable;Landroid/graphics/Canvas;)V", listOf(6, 0, 7)),
+                )
+                for ((owner, target, registers) in draws) {
+                    val call = mutableClassDefBy(owner).methods.flatMap { method ->
+                        method.implementation?.instructions?.filter { instruction ->
+                            (instruction as? ReferenceInstruction)?.reference?.toString() == target
+                        }.orEmpty()
+                    }.single() as FiveRegisterInstruction
+                    assertEquals(Opcode.INVOKE_STATIC, call.opcode)
+                    assertEquals(3, call.registerCount)
+                    assertEquals(registers, listOf(call.registerC, call.registerD, call.registerE))
+                }
+                val text = mutableClassDefBy("${row}Text;")
+                for (getter in listOf("getBubbleMaxWidth", "getBubbleMarginTop", "getBubbleMarginBottom")) {
+                    val method = text.methods.single { it.name == getter && it.parameterTypes.isEmpty() }
+                    val code = checkNotNull(method.implementation).instructions.toList()
+                    assertEquals(Opcode.INVOKE_SUPER, code.first().opcode)
+                    assertEquals("$row;->$getter()I", (code.first() as ReferenceInstruction).reference.toString())
+                    assertEquals(Opcode.RETURN, code.last().opcode)
+                }
+                val tint = mutableClassDefBy(CHAT_TEXT_COLOR)
+                val expectedFields = mapOf(
+                    "bakedMsgField" to "i", "bakedSenderField" to "c",
+                    "bakedCurrentUidField" to "i", "bakedDimmedField" to "v7",
+                    "bakedBubbleClass" to "lm2", "bakedBubbleFillField" to "n",
+                    "bakedBubbleTopFillField" to "o",
+                )
+                for ((name, expected) in expectedFields) {
+                    val stub = tint.methods.single { it.name == name && it.parameterTypes.isEmpty() }
+                    val strings = checkNotNull(stub.implementation).instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? StringReference
+                    }
+                    assertEquals(expected, strings.single().string)
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-conversation-tint-test-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(labColors, readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Conversation tint application failed", it) }
+                }
+                assertEquals(setOf(labColors, readback), results.map { it.patch }.toSet())
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun readsBackVideoSpeakerHooksOnPinnedPreview() {
         val path = System.getenv("KZX_ZALO_PREVIEW_STOCK_APK")
         assumeTrue(!path.isNullOrBlank(), "Set KZX_ZALO_PREVIEW_STOCK_APK to pinned stock 261202903 base")
