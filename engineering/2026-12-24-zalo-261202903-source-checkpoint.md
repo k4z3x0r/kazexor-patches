@@ -1118,3 +1118,15 @@ reused for another conversation cannot apply the earlier color.
 Added an unrun regression for restored wrong-type values. The broader
 Lab and presenter dependencies still prevent enabling this selection
 on 261202903; the change does not expand the preview catalog.
+
+### Chat root identity no longer installs reminders
+
+Extracted the existing presenter/ID binding and `Studio.chat` observer
+into an internal dependency. It uses the same pinned stable/preview
+`ChatView.onViewCreated` and presenter getter already described in the
+biometric audit, and requires the original root parameter to survive
+the superclass call. Selecting the observer alone does not register
+a receiver, attach reminder UI, or edit the composer. The reminder
+patch depends on it and continues to provide its own composer hook.
+`Conversation Tints and Bubble Contrast` is still off preview: the
+other Lab and renderer dependencies have not migrated in this step.
