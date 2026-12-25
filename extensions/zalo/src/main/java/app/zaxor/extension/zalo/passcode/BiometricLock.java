@@ -39,12 +39,14 @@ import android.widget.Toast;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
 import app.zaxor.extension.zalo.buglog.Hits;
@@ -571,6 +573,10 @@ public final class BiometricLock {
                     if (activeChatActivityRef.get() == activity) {
                         activeChatActivityRef.clear();
                         activeChatViewRef.clear();
+                        activeChatRootRef.clear();
+                    }
+                    synchronized (CHAT_ROOTS) {
+                        CHAT_ROOTS.values().removeIf(binding -> binding.activity.get() == activity);
                     }
                 }
             });
@@ -580,6 +586,47 @@ public final class BiometricLock {
     }
 
     private static WeakReference<View> activeChatRootRef = new WeakReference<>(null);
+    private static final Map<View, ChatRoot> CHAT_ROOTS = new WeakHashMap<>();
+
+    /** Keeps secondary ChatView roots discoverable while the activity is still showing them. */
+    private static final class ChatRoot implements View.OnAttachStateChangeListener {
+        final WeakReference<Activity> activity;
+        final WeakReference<Object> chatView;
+        boolean attached;
+
+        ChatRoot(Activity activity, Object chatView, View root) {
+            this.activity = new WeakReference<>(activity);
+            this.chatView = new WeakReference<>(chatView);
+            attached = root.isAttachedToWindow();
+        }
+
+        @Override public void onViewAttachedToWindow(View root) {
+            attached = true;
+            applyRecentsGuard(activity.get());
+        }
+
+        @Override public void onViewDetachedFromWindow(View root) {
+            attached = false;
+            if (activeChatRootRef.get() == root) {
+                activeChatRootRef.clear();
+                activeChatViewRef.clear();
+            }
+            applyRecentsGuard(activity.get());
+        }
+    }
+
+    private static void trackChatRoot(Activity activity, Object chatView, View root) {
+        synchronized (CHAT_ROOTS) {
+            ChatRoot prior = CHAT_ROOTS.get(root);
+            if (prior != null) {
+                if (prior.activity.get() == activity && prior.chatView.get() == chatView) return;
+                root.removeOnAttachStateChangeListener(prior);
+            }
+            ChatRoot binding = new ChatRoot(activity, chatView, root);
+            CHAT_ROOTS.put(root, binding);
+            root.addOnAttachStateChangeListener(binding);
+        }
+    }
     private static final java.util.Map<Activity, Boolean> OWNED_RECENTS_GUARD =
         java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
     private static final java.util.Map<Window, Boolean> OWNED_SECURE_WINDOWS =
@@ -640,10 +687,11 @@ public final class BiometricLock {
     }
 
     private static void applyRecentsGuard(Activity activity, boolean pausing) {
-        if (activity == null) return;
+        if (activity == null || activity.isDestroyed()) return;
         if (isExemptActivityClass(activity.getClass().getName())) return;
         try {
-            boolean protect = isDeviceSecure(activity) && (locksApp(activity) || isShowingLockedChatOn(activity));
+            boolean protect = isDeviceSecure(activity) && (locksApp(activity) ||
+                isLockDialogShowingFor(activity) || isShowingLockedChatOn(activity));
             if (Build.VERSION.SDK_INT >= 33) {
                 if (protect) {
                     activity.setRecentsScreenshotEnabled(false);
@@ -674,13 +722,41 @@ public final class BiometricLock {
 
     private static boolean isShowingLockedChatOn(Activity activity) {
         if (activity == null || !locksChats(activity)) return false;
-        if (activeChatActivityRef.get() != activity) return false;
-        View root = activeChatRootRef.get();
-        if (root == null || !root.isAttachedToWindow() || !root.isShown()) return false;
-        Object chatView = activeChatViewRef.get();
-        if (chatView == null) return false;
-        String convId = extractChatConvId(chatView);
-        return convId != null && !convId.isEmpty() && isChatLocked(activity, convId);
+        List<Object> visibleChats = new ArrayList<>();
+        boolean unknown = false;
+        synchronized (CHAT_ROOTS) {
+            for (Map.Entry<View, ChatRoot> entry : CHAT_ROOTS.entrySet()) {
+                View root = entry.getKey();
+                ChatRoot binding = entry.getValue();
+                if (root == null || binding.activity.get() != activity || !binding.attached ||
+                        !root.isAttachedToWindow() || !root.isShown()) continue;
+                Object chatView = binding.chatView.get();
+                if (chatView == null) unknown = true;
+                else visibleChats.add(chatView);
+            }
+        }
+        if (visibleChats.isEmpty() && !unknown) return false;
+        String account = currentAccount();
+        Map<String, ?> prefs = ZaxorPrefs.of(activity).getAll();
+        for (Object chatView : visibleChats) {
+            String convId = extractChatConvId(chatView);
+            if (convId == null || convId.isEmpty()) {
+                unknown = true;
+            } else if (isConvLockedInPrefsMap(prefs, account, currentAccount(), convId)) {
+                return true;
+            }
+        }
+        return unknown && hasStoredChatLocks(prefs);
+    }
+
+    static boolean hasStoredChatLocks(Map<String, ?> prefs) {
+        if (prefs == null) return false;
+        for (Map.Entry<String, ?> entry : prefs.entrySet()) {
+            if (entry.getKey() != null && entry.getKey().startsWith(ZaxorPrefs.BIOMETRIC_LOCK_CHAT_IDS) &&
+                    entry.getValue() != null &&
+                    (!(entry.getValue() instanceof Set) || !((Set<?>) entry.getValue()).isEmpty())) return true;
+        }
+        return false;
     }
 
     /** Returns {@code true} while App Lock is actively blocking the Activity. */
@@ -756,16 +832,7 @@ public final class BiometricLock {
             activeChatViewRef = new WeakReference<>(chatView);
             activeChatActivityRef = new WeakReference<>(activity);
             activeChatRootRef = new WeakReference<>(rootView);
-            rootView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override public void onViewAttachedToWindow(View v) { applyRecentsGuard(activity); }
-                @Override public void onViewDetachedFromWindow(View v) {
-                    if (activeChatRootRef.get() == v) {
-                        activeChatRootRef.clear();
-                        activeChatViewRef.clear();
-                        applyRecentsGuard(activity);
-                    }
-                }
-            });
+            trackChatRoot(activity, chatView, rootView);
             applyRecentsGuard(activity);
             if (!locksChats(context) || !isDeviceSecure(context)) return;
             // If App Lock is currently showing or required on this cold start, wait until App Lock completes.

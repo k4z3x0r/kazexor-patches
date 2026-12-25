@@ -882,3 +882,25 @@ and a single active-root check do not establish that simultaneous
 regular/floating roots stay shielded, or that a root with no bound
 conversation identity remains covered. The device-credential fallback
 and the locked-notification integration still need end-to-end QA.
+
+### Biometric Recents guard tracks attached roots separately
+
+Preview `ZaloBubbleActivity.onCreate` (`classes3.dex` `0x659804`) hands
+the concrete `ChatView` class to the stock view navigator at code units
+`0x171`–`0x175`. `MainTabView` reaches a separate navigation call
+(`classes.dex` `0x37f258`, code unit `0x33e`). These are static calls on
+the pinned APK, not evidence that every floating surface uses that path.
+
+The Recents guard no longer relies only on the most recently hooked
+ChatView. It tracks registered roots with weak references, considers
+every attached visible root of the activity, and excludes a detached
+root without clearing its siblings. If a visible root has no resolved
+conversation yet, the Recents decision stays conservative when any
+lock bucket is populated or malformed. A shown lock dialog also keeps
+Recents protection active even when the activity content is invisible.
+Added an unrun unit case for the unresolved-identity branch.
+
+This is a Recents change, not per-window foreground masking. The
+foreground dialog still follows one active chat and the biometric
+selection has not been enabled for preview. Verify switch, detach and
+reopen across ordinary and floating chat on the device before promotion.

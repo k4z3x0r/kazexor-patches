@@ -2582,7 +2582,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/BiometricLock.java",
-          "line": 158,
+          "line": 160,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "public static boolean shouldRequireAppUnlock(boolean unlockedThisSession, long backgroundedAtMs, long nowMs, int timeoutSec) {",
           "originalLine": 151
