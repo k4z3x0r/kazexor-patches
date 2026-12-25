@@ -7,11 +7,6 @@ package app.zaxor.extension.zalo.chat;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.text.SpannableString;
-import java.lang.ref.WeakReference;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -24,9 +19,7 @@ import app.zaxor.extension.zalo.shared.ZaloEnv;
  * smali (muted, @All or forced, not a mention of me) and asks {@link #shouldBlock} only for the group
  * setting: a local per-group override ("block"/"allow") when set, otherwise the global toggle (off by
  * default). The group ChatInfo row shows the effective value; tapping it stores the opposite as an override.
- * Both group ChatInfo menus are covered: the legacy option list (object rows, {@link #createGroupRow}) and
- * the v2 right menu (the patch builds Zalo's own switch row from {@link #v2TitleRes} and friends and routes
- * clicks on {@link #ROW_ID} to {@link #toggleGroup}).
+ * Both layouts use the shared ChatInfo option list, which checks the identity of the clicked row.
  */
 public final class MuteMentionAll {
     private MuteMentionAll() { }
@@ -43,31 +36,6 @@ public final class MuteMentionAll {
     private static final String TITLE_EN = "Block @All notifications";
     private static final String SUBTITLE_VI = "Chỉ áp dụng khi đã tắt thông báo hội thoại này";
     private static final String SUBTITLE_EN = "Applies only when this conversation is muted";
-    /**
-     * Zalo strings whose whole value is "%s" in every locale (aapt2 dump of 26.11.01). The v2 right menu
-     * only renders resource text, so the row text is passed as the single format argument of one of these.
-     */
-    private static final String[] PASSTHROUGH_STRINGS = {
-        "str_zcloud_branding", "str_connect_feature_my_cloud", "str_my_cloud_quota_action_bar",
-    };
-    /** Resolved passthrough string id: -1 not resolved yet, 0 none valid (the patch then adds no row). */
-    private static volatile int passthroughRes = -1;
-
-    /** Rows built by {@link #createGroupRow}, bound to their account as well as group. */
-    private static final int MAX_TRACKED_ROWS = 128;
-    private static final List<GroupTarget> ROWS = new ArrayList<>();
-
-    private static final class GroupTarget {
-        final WeakReference<Object> row;
-        final String account, uid;
-
-        GroupTarget(Object row, String account, String uid) {
-            this.row = new WeakReference<>(row);
-            this.account = account;
-            this.uid = uid;
-        }
-    }
-
     public static boolean isEnabledGlobally(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.MUTE_ALL_IN_MUTED_GROUPS, false);
     }
@@ -117,169 +85,41 @@ public final class MuteMentionAll {
         return global;
     }
 
-    /**
-     * Builds the group ChatInfo row from the class of {@code template} (Zalo's option model, here the
-     * native Mute button) using its (id, icon, SpannableString title, divider) constructor. The patch
-     * sets the switch fields and adds the row to the list. Returns null to add nothing.
-     */
-    public static Object createGroupRow(Object template, String uid) {
-        try {
-            if (template == null || !isGroup(uid)) return null;
-            Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return null;
-            String account = ZaloEnv.currentAccount(PATCH);
-            if (overrideKey(account, uid) == null) return null;
-            boolean vietnamese = ZaloEnv.isVietnamese(PATCH, context);
-            int icon = context.getResources().getIdentifier("zds_ic_mentioned_message_line_24", "drawable",
-                context.getPackageName());
-            SpannableString title = new SpannableString(vietnamese ? "Chặn thông báo @All" : "Block @All notifications");
-            Object row = template.getClass()
-                .getConstructor(int.class, int.class, SpannableString.class, boolean.class)
-                .newInstance(ROW_ID, icon, title, true);
-            setSubtitle(row, vietnamese ? "Chỉ áp dụng khi đã tắt thông báo hội thoại này"
-                : "Applies only when this conversation is muted");
-            synchronized (ROWS) {
-                ROWS.removeIf(target -> target.row.get() == null);
-                if (ROWS.size() >= MAX_TRACKED_ROWS) return null;
-                ROWS.add(new GroupTarget(row, account, uid));
-                return row;
-            }
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
-            ZaxorLog.swallowedOnce(PATCH, TAG, "unable to build group option row", failure);
-            return null;
-        }
-    }
+    public static void registerChatInfoRows() {
+        ChatInfoRows.register(new ChatInfoRows.OriginBoundFeature() {
+            @Override public Patch patch() { return PATCH; }
+            @Override public int[] ids() { return new int[] { ROW_ID }; }
 
-    /** Subtitle line of Zalo's option model (String field f, rendered under the title when non-empty). */
-    private static void setSubtitle(Object row, String subtitle) {
-        try {
-            Field field = row.getClass().getField("f");
-            if (field.getType() != String.class) throw new NoSuchFieldException("f is not a String");
-            field.set(row, subtitle);
-        } catch (ReflectiveOperationException | RuntimeException failure) {
-            ZaxorLog.swallowedOnce(PATCH, TAG, "option subtitle unavailable (field f)", failure);
-        }
-    }
-
-    /**
-     * Click hook at the start of the group ChatInfo option handler. Returns true for our row after storing
-     * the opposite of the effective value as this group's override; the patch then rebuilds the list.
-     * Any other option returns false and keeps native handling.
-     */
-    public static boolean handleGroupOption(Object option) {
-        if (option == null) return false;
-        GroupTarget target = null;
-        synchronized (ROWS) {
-            for (GroupTarget candidate : ROWS) {
-                if (candidate.row.get() == option) {
-                    target = candidate;
-                    break;
-                }
+            @Override public void addRows(ChatInfoRows.Chat chat, List<ChatInfoRows.Row> rows) {
+                if (chat.type != 2) return;
+                Context context = ZaloEnv.appContext(PATCH);
+                String key = overrideKey(chat.account, chat.uid);
+                if (context == null || key == null || ZaxorPrefs.isMasterPaused(context)) return;
+                boolean vi = ZaloEnv.isVietnamese(PATCH, context);
+                int icon = context.getResources().getIdentifier("zds_ic_mentioned_message_line_24", "drawable",
+                    context.getPackageName());
+                rows.add(0, new ChatInfoRows.Row(ROW_ID, icon, 0, vi ? TITLE_VI : TITLE_EN,
+                    vi ? SUBTITLE_VI : SUBTITLE_EN, effective(ZaxorPrefs.of(context), key)));
             }
-        }
-        if (target == null) return false;
-        try {
-            Context context = ZaloEnv.appContext(PATCH);
-            if (context != null) toggle(context, target.account, target.uid);
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.w(PATCH, TAG, "unable to update group setting", failure);
-        }
-        return true;
+
+            @Override public boolean onClick(int id, ChatInfoRows.Chat chat) {
+                Context context = ZaloEnv.appContext(PATCH);
+                return id == ROW_ID && chat.type == 2 && context != null &&
+                    toggle(context, chat.account, chat.uid);
+            }
+        });
     }
 
     /** Stores the opposite of the effective value as this group's override. */
-    private static void toggle(Context context, String account, String uid) {
+    private static boolean toggle(Context context, String account, String uid) {
         String key = overrideKey(account, uid);
-        if (key == null || ZaxorPrefs.isMasterPaused(context)) return;
+        if (key == null || ZaxorPrefs.isMasterPaused(context)) return false;
         SharedPreferences prefs = ZaxorPrefs.of(context);
         boolean block = !effective(prefs, key);
-        if (!account.equals(ZaloEnv.currentAccount(PATCH))) return;
+        if (!account.equals(ZaloEnv.currentAccount(PATCH))) return false;
         prefs.edit().putString(key, block ? BLOCK : ALLOW).apply();
         ZaxorLog.i(PATCH, TAG, "group override set to " + (block ? BLOCK : ALLOW));
+        return true;
     }
 
-    // ---- v2 right menu (switch row built in smali; every helper runs off the main thread and never throws) ----
-
-    /**
-     * Click hook for the v2 right menu row ({@link #ROW_ID}); {@code uid} is the conversation uid
-     * ("group_<id>"). The patch rebuilds the menu afterwards so the switch shows the new value.
-     */
-    public static void toggleGroup(String uid) {
-        try {
-            if (!isGroup(uid)) return;
-            Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return;
-            toggle(context, ZaloEnv.currentAccount(PATCH), uid);
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.w(PATCH, TAG, "unable to update group setting", failure);
-        }
-    }
-
-    /**
-     * Id of a Zalo string that formats to exactly its single argument, verified with
-     * {@code getString(id, "x").equals("x")}; 0 when none is valid, and the patch then skips the row.
-     */
-    public static int v2TitleRes() {
-        int cached = passthroughRes;
-        if (cached >= 0) return cached;
-        try {
-            Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return 0;
-            int resolved = findPassthroughString(context);
-            passthroughRes = resolved;
-            if (resolved == 0) ZaxorLog.w(PATCH, TAG, "no \"%s\" passthrough string; v2 menu row disabled");
-            return resolved;
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.swallowedOnce(PATCH, TAG, "passthrough string lookup failed", failure);
-            return 0;
-        }
-    }
-
-    private static int findPassthroughString(Context context) {
-        String pkg = context.getPackageName();
-        for (String name : PASSTHROUGH_STRINGS) {
-            try {
-                int id = context.getResources().getIdentifier(name, "string", pkg);
-                if (id != 0 && "x".equals(context.getString(id, "x"))) return id;
-            } catch (RuntimeException failure) {
-                ZaxorLog.swallowedOnce(PATCH, TAG, "passthrough string " + name + " unusable", failure);
-            }
-        }
-        return 0;
-    }
-
-    /** Format arguments for the v2 row title (one string, shown through the passthrough resource). */
-    public static List<Object> v2TitleArgs() {
-        return Collections.<Object>singletonList(vietnamese() ? TITLE_VI : TITLE_EN);
-    }
-
-    /** Format arguments for the v2 row subtitle. */
-    public static List<Object> v2SubtitleArgs() {
-        return Collections.<Object>singletonList(vietnamese() ? SUBTITLE_VI : SUBTITLE_EN);
-    }
-
-    /** Row icon: the mention icon, falling back to the notification icon; 0 (no icon) when neither exists. */
-    public static int v2RowIcon() {
-        try {
-            Context context = ZaloEnv.appContext(PATCH);
-            if (context == null) return 0;
-            String pkg = context.getPackageName();
-            int icon = context.getResources().getIdentifier("zds_ic_mentioned_message_line_24", "drawable", pkg);
-            if (icon == 0) icon = context.getResources().getIdentifier("zds_ic_notif_line_24", "drawable", pkg);
-            return icon;
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.swallowedOnce(PATCH, TAG, "row icon lookup failed", failure);
-            return 0;
-        }
-    }
-
-    private static boolean vietnamese() {
-        try {
-            Context context = ZaloEnv.appContext(PATCH);
-            return context != null && ZaloEnv.isVietnamese(PATCH, context);
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.swallowedOnce(PATCH, TAG, "language lookup failed", failure);
-            return false;
-        }
-    }
 }

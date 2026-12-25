@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 33 named selections explicitly declare the experimental
-  ARM64 target; the remaining 52 do not declare it. The `dev.71` catalog
+- Source candidate: 34 named selections explicitly declare the experimental
+  ARM64 target; the remaining 51 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -809,3 +809,29 @@ from the subtitle it renders; the existing subtitle write was not
 changed. The public suite remains off preview: the v2 integer action
 must be bound to the original row before an old menu can be trusted
 after a rebind or account switch. No Morphe execution or device tests ran.
+
+### @All mute and keyword rules enabled in experimental source
+
+The native v2 model is converted to the same ChatInfo option model used
+by the shared list/click hooks (`classes5.dex` mapper `0x24f0e4` on stable
+and `0x24883c` on preview). The old v2 handler sees only the option ID:
+the preview base handler reads it from the option at `0x248c04` and
+passes it into the integer dispatcher. Replaced both private menu
+injectors with the existing shared ChatInfo native row bridge, which
+receives the actual option object before that dispatch.
+
+The shared bridge applies origin checks only to features that opt in.
+An @All row is bound to its exact native option, presenter, conversation
+object, group ID and account. Rebuilding the same row slot replaces the
+old binding. Click consumes the binding once, rejects stale rows, and
+checks the original account again before writing. This is not an atomic
+account-switch barrier. Other row features keep their current behavior.
+
+In the pinned preview notification entry, the original gate takes the
+completion callback in `v5` and its rejection paths call the callback's
+no-argument method (`classes.dex` `0x256740`, code units `0x2c`, `0x79`,
+`0x8d`). A custom rejection forwards that callback when present and
+then reaches stock cleanup. The stable gate has no callback argument.
+The public selection now declares the experimental target, with no
+signing dependency. Added source tests for stale origins and pinned
+hook readback; these, Morphe application and device QA are NOT_RUN.

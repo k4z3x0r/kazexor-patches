@@ -825,10 +825,10 @@ val zaloSmartNotifRulesAtAllMutePatch = patch(
     description = "Adds Work-Hours Quiet Schedule with VIP/call bypass, Vietnamese diacritic-insensitive alert rules, and Group @All mute.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("06 · Notifications")
     dependsOn(
-        nativeSignaturePatch,
+        // Uses the stock notification gates and shared ChatInfo row bridge.
         notificationRulesPatch,
         muteAllNotificationsPatch,
     )

@@ -308,6 +308,62 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun notificationHooksSkipStaleAccountOnPinnedStable() = verifyNotificationAccountGate(preview = false)
 
+    @Test fun mentionAllUsesSharedRowsOnPinnedPreview() = verifyMentionAllHooks(preview = true)
+
+    @Test fun mentionAllUsesSharedRowsOnPinnedStable() = verifyMentionAllHooks(preview = false)
+
+    private fun verifyMentionAllHooks(preview: Boolean) {
+        val variable = if (preview) "KZX_ZALO_PREVIEW_STOCK_APK" else "KZX_ZALO_STOCK_APK"
+        val path = System.getenv(variable)
+        assumeTrue(!path.isNullOrBlank(), "Set $variable to pinned stock base APK")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview)
+        val selection = zaloSmartNotifRulesAtAllMutePatch
+        val readback = patch(name = "Zalo mention-all hooks readback") {
+            dependsOn(selection)
+            execute {
+                val install = mutableClassDefBy(CHAT_INFO_ROWS).methods.single { it.name == "installFeatures" }
+                assertEquals(1, checkNotNull(install.implementation).instructions.count {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$MUTE_MENTION_ALL->registerChatInfoRows()V"
+                })
+                val owner = if (preview) "Lih4;" else "Le94;"
+                val entry = mutableClassDefBy(owner).methods.single {
+                    it.returnType == "V" && it.parameterTypes.size == (if (preview) 5 else 4) &&
+                        it.parameterTypes.firstOrNull() == "Lcom/zing/zalo/control/ContactProfile;"
+                }
+                val code = checkNotNull(entry.implementation).instructions.toList()
+                val decision = code.indices.single {
+                    (code[it] as? ReferenceInstruction)?.reference?.toString() ==
+                        "$MUTE_MENTION_ALL->shouldBlock(Ljava/lang/String;)Z"
+                }
+                assertEquals(Opcode.MOVE_RESULT, code[decision + 1].opcode)
+                assertEquals(Opcode.IF_EQZ, code[decision + 2].opcode)
+                val skip = if (preview) {
+                    assertEquals(Opcode.IF_EQZ, code[decision + 3].opcode)
+                    assertEquals("Lyfi;->c()V",
+                        (code[decision + 4] as ReferenceInstruction).reference.toString())
+                    decision + 5
+                } else decision + 3
+                assertEquals(Opcode.GOTO_16, code[skip].opcode)
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-mention-all-hooks-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Mention-all hook application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     private fun verifyNotificationAccountGate(preview: Boolean) {
         val variable = if (preview) "KZX_ZALO_PREVIEW_STOCK_APK" else "KZX_ZALO_STOCK_APK"
         val path = System.getenv(variable)

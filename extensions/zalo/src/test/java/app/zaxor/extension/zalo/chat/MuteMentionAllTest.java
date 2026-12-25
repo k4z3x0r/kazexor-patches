@@ -29,4 +29,23 @@ public final class MuteMentionAllTest {
         assertTrue(MuteMentionAll.resolveOverride(null, true));
         assertFalse(MuteMentionAll.resolveOverride(null, false));
     }
+
+    @Test
+    public void actionMatchesOnlyItsOriginalRowPresenterConversationAndAccount() {
+        Object row = new Object();
+        Object builder = new Object();
+        Object conversation = new Object();
+        ChatInfoRows.RowOrigin origin =
+            new ChatInfoRows.RowOrigin(row, builder, conversation, 0x4e7b, "a", "group_123");
+        assertTrue(origin.matches(row, builder, conversation, "a", "group_123"));
+        assertFalse(origin.matches(new Object(), builder, conversation, "a", "group_123"));
+        assertFalse(origin.matches(row, new Object(), conversation, "a", "group_123"));
+        assertFalse(origin.matches(row, builder, new Object(), "a", "group_123"));
+        assertFalse(origin.matches(row, builder, conversation, "b", "group_123"));
+        assertFalse(origin.matches(row, builder, conversation, "a", "group_456"));
+        assertTrue(new ChatInfoRows.RowOrigin(new Object(), builder, conversation, 0x4e7b, "a", "group_123")
+            .replaces(origin));
+        assertFalse(new ChatInfoRows.RowOrigin(new Object(), new Object(), conversation, 0x4e7b, "a", "group_123")
+            .replaces(origin));
+    }
 }
