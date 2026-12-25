@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 5,
     "totalPatches": 225,
-    "upstreamDerivedSourceFiles": 219,
+    "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -1856,23 +1856,7 @@
       ]
     },
     {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/semicoloncolonel/mobile-morphe-patches"
-      ]
-    },
-    {
       "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/BackgroundPlaybackPatch.kt",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/semicoloncolonel/mobile-morphe-patches"
-      ]
-    },
-    {
-      "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
@@ -1928,14 +1912,6 @@
         "https://github.com/hmy0901/GPhotos-MediaScanner",
         "https://github.com/lokesh-sparrow/loki-patches",
         "https://github.com/rushiforai/morphe-patches"
-      ]
-    },
-    {
-      "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
-      "classification": "VERIFIED_UPSTREAM_DERIVED",
-      "license": "GPL-3.0-or-later",
-      "upstreamRepos": [
-        "https://github.com/semicoloncolonel/mobile-morphe-patches"
       ]
     },
     {
@@ -3255,13 +3231,13 @@
     {
       "packageName": "com.netflix.mediaclient",
       "name": "Disable Trailer & Episode Autoplay",
-      "classification": "UPSTREAM_PERMITTED",
+      "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
-        "line": 25,
+        "line": 78,
         "commit": "438efc89c4bdef1a601eaed31424cacaf45e021f",
         "anchor": "name = \"Disable Trailer & Episode Autoplay\",",
-        "originalLine": 28
+        "originalLine": 78
       },
       "implementation": [
         {
@@ -3270,12 +3246,16 @@
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.DISABLE_AUTOPLAY) && NetflixSettings.isDisableNextEpisode()) {",
           "originalLine": 239
+        },
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt",
+          "line": 47,
+          "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+          "anchor": "internal fun locateSerializedGetters(",
+          "originalLine": 47
         }
       ],
-      "upstream": [
-        "https://github.com/semicoloncolonel/mobile-morphe-patches/blob/518bd7ff5904049cdbdfa7b1b8a26a24f313057c/patches/src/main/kotlin/semicoloncolonel/mobilestream/patches/netflix/misc/DisableAutoplayPatch.kt"
-      ],
-      "permission": "GPL-3.0 with retained notices"
+      "upstream": []
     },
     {
       "packageName": "com.zing.zalo",
@@ -6952,34 +6932,31 @@
     {
       "packageName": "com.netflix.mediaclient",
       "name": "Smart Auto-Skip Intros & Recaps",
-      "classification": "UPSTREAM_SUBSTANTIALLY_MODIFIED",
+      "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
-        "line": 158,
+        "line": 133,
         "commit": "438efc89c4bdef1a601eaed31424cacaf45e021f",
         "anchor": "name = \"Smart Auto-Skip Intros & Recaps\",",
-        "originalLine": 161
+        "originalLine": 133
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/playback/AutoSkipPatch.kt",
-          "line": 122,
+          "line": 72,
           "commit": "cffadd13857ca1367808c9ccf057fe40062883bb",
-          "anchor": "private fun bindPostPlayNextEpisodeCtas() {",
-          "originalLine": 125
+          "anchor": "internal fun locateSkipCta(insns: List<Instruction>, label: (Long) -> String?): SkipCta {",
+          "originalLine": 72
         },
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixAutoSkipper.java",
-          "line": 162,
+          "line": 79,
           "commit": "f7973fc1678b34e8307a1f0c1a6b708edc0e17db",
-          "anchor": "if (onClick == null || !NetflixSettings.isActive(NetflixPatchFeature.AUTO_SKIP)) {",
-          "originalLine": 58
+          "anchor": "public static void onSkipCta(Object onClick, Object state) {",
+          "originalLine": 79
         }
       ],
-      "upstream": [
-        "https://github.com/semicoloncolonel/mobile-morphe-patches/blob/518bd7ff5904049cdbdfa7b1b8a26a24f313057c/patches/src/main/kotlin/semicoloncolonel/mobilestream/patches/netflix/misc/AutoSkipPatch.kt"
-      ],
-      "modification": "Instead of baking intro and recap flags into stubs, the integration configures runtime state after application initialization and binds post-play actions."
+      "upstream": []
     },
     {
       "packageName": "com.zing.zalo",

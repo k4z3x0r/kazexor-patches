@@ -1,4 +1,4 @@
-// extensions/netflix/src/test/java/app/zaxor/extension/netflix/NetflixCleanRoomTest.java
+// extensions/netflix/src/test/java/app/zaxor/extension/netflix/NetflixPlaybackPolicyTest.java
 // Java / Pure JVM JUnit 4 / Behavioral tests for KazeXor Netflix GenreCatalog, AutoSkipper, and RotationLock
 
 package app.zaxor.extension.netflix;
@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import static org.junit.Assert.*;
 
-public final class NetflixCleanRoomTest {
+public final class NetflixPlaybackPolicyTest {
 
     static final class FakeIntroState {}
     static final class FakeRecapState {}
@@ -108,8 +108,7 @@ public final class NetflixCleanRoomTest {
 
         NetflixAutoSkipper.configure(
                 FakeIntroState.class.getName(),
-                FakeRecapState.class.getName(),
-                "state"
+                FakeRecapState.class.getName()
         );
 
         AtomicLong nowMs = new AtomicLong(10_000L);
@@ -126,7 +125,7 @@ public final class NetflixCleanRoomTest {
         // OFF suppresses skip execution
         NetflixSettings.setFeatureEnabled(NetflixPatchFeature.AUTO_SKIP, false);
         FakeSkipLambda introLambda = new FakeSkipLambda(intro);
-        NetflixAutoSkipper.onSkipCta(introLambda);
+        NetflixAutoSkipper.onSkipCta(introLambda, intro);
         assertEquals(0, introLambda.invocations.get());
 
         // ON fires once, debounces duplicate recomposition within 1s, then fires again after cooldown
@@ -134,20 +133,20 @@ public final class NetflixCleanRoomTest {
         NetflixSettings.setSkipIntros(true);
         NetflixSettings.setSkipRecaps(false);
 
-        NetflixAutoSkipper.onSkipCta(introLambda);
+        NetflixAutoSkipper.onSkipCta(introLambda, intro);
         assertEquals(1, introLambda.invocations.get());
 
         nowMs.set(10_500L);
-        NetflixAutoSkipper.onSkipCta(introLambda);
+        NetflixAutoSkipper.onSkipCta(introLambda, intro);
         assertEquals(1, introLambda.invocations.get());
 
         nowMs.set(11_500L);
-        NetflixAutoSkipper.onSkipCta(introLambda);
+        NetflixAutoSkipper.onSkipCta(introLambda, intro);
         assertEquals(2, introLambda.invocations.get());
 
         // Recap disabled does not fire
         FakeSkipLambda recapLambda = new FakeSkipLambda(recap);
-        NetflixAutoSkipper.onSkipCta(recapLambda);
+        NetflixAutoSkipper.onSkipCta(recapLambda, recap);
         assertEquals(0, recapLambda.invocations.get());
 
         // Next Episode conflicts with DISABLE_POST_PLAY_SHRINK and DISABLE_AUTOPLAY(disableNextEpisode)
