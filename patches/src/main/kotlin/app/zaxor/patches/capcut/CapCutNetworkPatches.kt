@@ -139,7 +139,7 @@ val capCutAssetHosts = bytecodePatch(
 @Suppress("unused")
 val capCutPackageWarning = bytecodePatch(
     name = "CapCut Skip Unsafe Package Warning",
-    description = "Do not open the unsafe-package page on a re-signed build, and do not save that verdict on the device.",
+    description = "Block the local unsafe-package page and do not save the verdict. The warning sent by the server still appears on 20.8.0.",
     default = false,
 ) {
     compatibleWith(capCut)
@@ -171,7 +171,7 @@ val capCutPackageWarning = bytecodePatch(
 @Suppress("unused")
 val capCutAlternateEndpoints = bytecodePatch(
     name = "CapCut Alternate API Endpoints",
-    description = "Use the v2-boot hosts for editor, template, commerce and account requests. Enable only if the default hosts are blocked.",
+    description = "Use the v2-boot hosts for editor, template, commerce and account requests. Stopped content from loading in testing; leave off unless the default hosts are blocked.",
     default = false,
 ) {
     compatibleWith(capCut)
