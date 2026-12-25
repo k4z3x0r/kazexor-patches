@@ -230,14 +230,20 @@ public final class WaveVZaloSuite {
     public static boolean isDestructiveRelationshipAction(CharSequence rawLabel) {
         if (rawLabel == null) return false;
         String lower = rawLabel.toString().trim().toLowerCase(Locale.ROOT);
-        if (lower.isEmpty()) return false;
-        return lower.contains("unfriend")
-                || lower.contains("xóa bạn")
-                || lower.contains("hủy kết bạn")
-                || lower.contains("leave group")
-                || lower.contains("rời nhóm")
-                || lower.contains("delete chat")
-                || lower.contains("xóa lịch sử trò chuyện");
+        // This scans host views, including chat text. Only whole action captions
+        // are eligible; a sentence mentioning an action is not a button label.
+        switch (lower) {
+            case "unfriend":
+            case "xóa bạn":
+            case "hủy kết bạn":
+            case "leave group":
+            case "rời nhóm":
+            case "delete chat":
+            case "xóa lịch sử trò chuyện":
+                return true;
+            default:
+                return false;
+        }
     }
 
     /**
@@ -1170,6 +1176,12 @@ public final class WaveVZaloSuite {
         }
 
         @Override public void onClick(View v) {
+            // A native rebind may replace a listener between a click being queued
+            // and its invocation. Never dispatch the captured action in that case.
+            if (readExistingClickListenerSafe(v) != this) {
+                if (v.getTag(TAG_DESTRUCTIVE_GUARD_ATTACHED) == this) detachDestructiveActionGuard(v);
+                return;
+            }
             Context ctx = v.getContext();
             if (!isConfirmUnfriendLeaveEnabled(ctx) || ZaxorPrefs.isMasterPaused(ctx)) {
                 detachDestructiveActionGuard(v);

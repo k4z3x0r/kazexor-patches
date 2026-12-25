@@ -1039,3 +1039,14 @@ classic-tab test checks host height with the skin installed, as well
 as after restoring and reapplying it. This test was authored but not
 run. This change only addresses tab layout; it does not alter contact
 query providers or prove the reported missing contact results are fixed.
+
+### Relationship confirmation ignores lookalike captions and stale callbacks
+
+The view sweep previously used substring matching for destructive
+captions, so even an ordinary clickable label that mentioned an action
+could be wrapped. Comparison now requires a whole known caption. A
+queued callback also verifies it is still the installed listener before
+running or forwarding the original action. A native replacement remains
+installed. Added unrun regressions for ordinary sentences and a delayed
+callback after rebind. This does not establish stock menu coverage or
+add a compatibility declaration for this selection.

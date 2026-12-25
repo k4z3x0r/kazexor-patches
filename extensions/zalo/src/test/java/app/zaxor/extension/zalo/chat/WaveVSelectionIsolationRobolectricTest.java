@@ -5,22 +5,46 @@
 package app.zaxor.extension.zalo.chat;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.TextView;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.util.ReflectionHelpers;
 
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 32)
 public class WaveVSelectionIsolationRobolectricTest {
+    @Test public void queuedGuardNeverCallsAnOriginalListenerAfterNativeReplacement() {
+        TextView row = new TextView(RuntimeEnvironment.getApplication());
+        row.setText("Leave group");
+        int[] calls = { 0, 0 };
+        View.OnClickListener original = view -> calls[0]++;
+        row.setOnClickListener(original);
+        WaveVZaloSuite.sweepViews(row, row, false, false, true, false, false, 1f, new int[] { 0 });
+        View.OnClickListener queued = ReflectionHelpers.callStaticMethod(WaveVZaloSuite.class,
+            "readExistingClickListenerSafe", ReflectionHelpers.ClassParameter.from(View.class, row));
+        assertNotSame(original, queued);
+
+        row.setOnClickListener(view -> calls[1]++);
+        queued.onClick(row);
+        row.performClick();
+
+        assertEquals(0, calls[0]);
+        assertEquals(1, calls[1]);
+    }
+
     @Test public void restoredPreferencesDoNotActivateOmittedFeatures() {
         Context context = RuntimeEnvironment.getApplication();
         String[] keys = {

@@ -36,7 +36,10 @@ public class WaveVZaloSuiteTest {
     public void destructiveActionConfirmGuardEnforcesTwoTapWindow() {
         assertTrue(WaveVZaloSuite.isDestructiveRelationshipAction("Hủy kết bạn"));
         assertTrue(WaveVZaloSuite.isDestructiveRelationshipAction("Leave group"));
+        assertTrue(WaveVZaloSuite.isDestructiveRelationshipAction("  Delete chat  "));
         assertFalse(WaveVZaloSuite.isDestructiveRelationshipAction("Gửi tin nhắn"));
+        assertFalse(WaveVZaloSuite.isDestructiveRelationshipAction("How do I leave group conversations?"));
+        assertFalse(WaveVZaloSuite.isDestructiveRelationshipAction("Đừng hủy kết bạn nhé"));
 
         assertTrue(WaveVZaloSuite.sameRelationshipAccount("qa-one", "qa-one"));
         assertFalse(WaveVZaloSuite.sameRelationshipAccount("qa-one", "qa-two"));
