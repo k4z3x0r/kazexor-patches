@@ -425,7 +425,15 @@ public final class LocketSettings {
         HISTORY_SIZE("local_history_size", "Larger History pages and cache (36 / 750)",
                 "Tăng số mục mỗi trang và bộ nhớ đệm Lịch sử (36 / 750)", true),
         THUMBNAIL_QUALITY("local_thumbnail_quality", "Thumbnail quality of at least 95%",
-                "Chất lượng ảnh thu nhỏ tối thiểu 95%", true);
+                "Chất lượng ảnh thu nhỏ tối thiểu 95%", true),
+        GROUPS_HEARTBEAT("local_groups_heartbeat", "Slower group connection checks (5 min) to save data",
+                "Giãn kiểm tra kết nối nhóm (5 phút) để tiết kiệm dữ liệu", true),
+        QR_SCANNER("local_qr_scanner", "Profile QR code and scanner", "Mã QR hồ sơ và trình quét", true),
+        ALL_SHARE("local_all_share", "All share destinations in History", "Đủ đích chia sẻ trong Lịch sử", true),
+        SCREEN_BRIGHT("local_screen_bright", "Full screen brightness while Locket is open",
+                "Sáng màn hình tối đa khi mở Locket", true),
+        KEEP_SENT("local_keep_sent", "Save sent photos to Pictures/Locket (needs Photo Upload Size, Android 10+)",
+                "Lưu ảnh đã gửi vào Pictures/Locket (cần Photo Upload Size, Android 10+)", true);
 
         boolean isPreset() {
             return key.startsWith("local_");
@@ -457,6 +465,14 @@ public final class LocketSettings {
     private static final Set<String> UI_KEYS = new java.util.HashSet<>();
     static {
         for (UiFlag flag : UiFlag.values()) UI_KEYS.add(flag.key);
+    }
+
+    static boolean preset(UiFlag flag) {
+        return isActive(LocketPatchFeature.FLAG_LAB) && "true".equals(getRemoteFlagOverrides().get(flag.key));
+    }
+
+    static Context appContext() {
+        return appContext;
     }
 
     static boolean supportsUiFlag(String key) {

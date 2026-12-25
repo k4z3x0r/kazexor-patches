@@ -197,9 +197,9 @@ public class LocketIndependentExtensionTest {
             assertTrue(keys.add(flag.key));
             assertTrue(LocketSettings.supportsUiFlag(flag.key));
         }
-        assertEquals(20, keys.size());
+        assertEquals(25, keys.size());
         assertEquals(9, LocketSettings.UiFlag.group(false).length);
-        assertEquals(11, LocketSettings.UiFlag.group(true).length);
+        assertEquals(16, LocketSettings.UiFlag.group(true).length);
         assertFalse(LocketSettings.supportsUiFlag("gold"));
         String key = "android_camera_quality_setting_enabled";
         LocketSettings.setRemoteFlagOverride(key, "true");

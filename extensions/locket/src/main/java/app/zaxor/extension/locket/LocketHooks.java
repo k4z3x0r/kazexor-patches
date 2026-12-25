@@ -53,6 +53,9 @@ public final class LocketHooks {
     }
 
     public static Uri photoUploadUri(File file) {
+        if (presetEnabled(LocketSettings.UiFlag.KEEP_SENT)) {
+            LocketSentPhoto.keep(LocketSettings.appContext(), file);
+        }
         return mediaUploadUri(file, LocketPatchFeature.PHOTO_UPLOAD_SIZE);
     }
 
@@ -299,6 +302,13 @@ public final class LocketHooks {
                 } catch (NumberFormatException invalid) {
                     return stockValue;
                 }
+            case "websocket_groups_heartbeat_interval":
+                return presetEnabled(LocketSettings.UiFlag.GROUPS_HEARTBEAT) ? "300" : stockValue;
+            case "android_qr_code_config":
+                return presetEnabled(LocketSettings.UiFlag.QR_SCANNER)
+                        ? "{\"profile_enabled\":true,\"scanning_enabled\":true}" : stockValue;
+            case "android_history_share_config":
+                return presetEnabled(LocketSettings.UiFlag.ALL_SHARE) ? shareConfig(stockValue) : stockValue;
             case "android_camera_settle_wait":
                 if (LocketSettings.isActive(LocketPatchFeature.FAST_SHUTTER)) return "false";
                 break;
@@ -327,8 +337,26 @@ public final class LocketHooks {
     }
 
     private static boolean presetEnabled(LocketSettings.UiFlag preset) {
-        return LocketSettings.isActive(LocketPatchFeature.FLAG_LAB)
-                && "true".equals(LocketSettings.getRemoteFlagOverrides().get(preset.key));
+        return LocketSettings.preset(preset);
+    }
+
+    private static final String[] SHARE_TARGETS = {"Messages", "WhatsApp", "Messenger", "Telegram", "Zalo",
+            "Line", "KakaoTalk", "InstagramDirectMessages", "InstagramStories", "SnapchatMessages"};
+
+    // Keeps the server's link type and labels; only the destination list changes.
+    private static String shareConfig(String stock) {
+        org.json.JSONObject config;
+        try {
+            config = stock == null ? new org.json.JSONObject() : new org.json.JSONObject(stock);
+        } catch (org.json.JSONException malformed) {
+            config = new org.json.JSONObject();
+        }
+        try {
+            return config.put("destinations", new org.json.JSONArray(java.util.Arrays.asList(SHARE_TARGETS)))
+                    .toString();
+        } catch (org.json.JSONException impossible) {
+            return stock;
+        }
     }
 
     private static String boundedConfig(String stock, long limit, boolean ceiling, boolean decimal) {
