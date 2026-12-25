@@ -327,7 +327,8 @@ public final class PhotosSettingsDialog extends Dialog {
         heroHolder.addView(hero, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         heroHolder.addView(AuroraComponents.makeButton(host, aurora,
-                isViUi() ? "🧪 Mở Menu Ẩn Google Photos Developer Settings" : "🧪 Open Hidden Google Photos Developer Settings",
+                "🧪 " + PhotosI18n.t("Open Hidden Google Photos Developer Settings",
+                        "Mở Menu Ẩn Google Photos Developer Settings"),
                 1, v -> {
                     try {
                         android.content.Intent i = new android.content.Intent();
@@ -335,7 +336,8 @@ public final class PhotosSettingsDialog extends Dialog {
                         host.startActivity(i);
                     } catch (Throwable ignored) {
                         android.widget.Toast.makeText(host,
-                                isViUi() ? "Menu ẩn Developer Settings bị hạn chế trên bản build này" : "Hidden Developer Settings restricted on this build",
+                                PhotosI18n.t("Hidden Developer Settings restricted on this build",
+                                        "Menu ẩn Developer Settings bị hạn chế trên bản build này"),
                                 android.widget.Toast.LENGTH_SHORT).show();
                     }
                 }), new LinearLayout.LayoutParams(
@@ -343,7 +345,6 @@ public final class PhotosSettingsDialog extends Dialog {
     }
 
     private View buildCloudMediaCounterCard() {
-        final boolean vi = isViUi();
         final LinearLayout card = makeCard(aurora.accent, 0);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setClickable(true);
@@ -351,7 +352,9 @@ public final class PhotosSettingsDialog extends Dialog {
         card.setOnClickListener(v -> PhotosBackupHealthMonitor.openHealthDashboard(host));
 
         final TextView title = new TextView(host);
-        title.setText(vi ? "\u2601\uFE0F Tổng Ảnh & Video Đã Sao Lưu" : "\u2601\uFE0F Total Backed-Up Photos & Videos");
+        title.setText("\u2601\uFE0F " + PhotosI18n.t(
+                "Total Backed-Up Photos & Videos",
+                "Tổng Ảnh & Video Đã Sao Lưu"));
         title.setTextColor(aurora.textPrimary);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -364,18 +367,19 @@ public final class PhotosSettingsDialog extends Dialog {
         mainStat.setPaddingRelative(0, dp(4), 0, dp(2));
         PhotosBackupHealthMonitor.CloudBackupCount cached = PhotosBackupHealthMonitor.getCachedCloudBackupCount();
         if (cached != null && (cached.dbFound || cached.totalBackedUp() > 0)) {
-            mainStat.setText(cached.formatCompactCloudSummary(vi));
+            mainStat.setText(formatHubCloudSummary(cached));
         } else {
-            mainStat.setText(vi ? "Đang đếm từ CSDL Google Photos..." : "Counting from Google Photos DB...");
+            mainStat.setText(PhotosI18n.t("Counting from Google Photos DB...",
+                    "Đang đếm từ CSDL Google Photos..."));
         }
         card.addView(mainStat);
 
         final TextView subStat = new TextView(host);
         subStat.setTextColor(aurora.textSecondary);
         subStat.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        subStat.setText(vi
-                ? "Chạm để mở chi tiết Sức khỏe Sao lưu 4K & đối chiếu máy/Cloud"
-                : "Tap for 4K Backup Health & local vs cloud delta");
+        subStat.setText(PhotosI18n.t(
+                "Tap for 4K Backup Health & local vs cloud delta",
+                "Chạm để mở chi tiết Sức khỏe Sao lưu 4K & đối chiếu máy/Cloud"));
         card.addView(subStat);
 
         final Context appCtx = host.getApplicationContext() != null ? host.getApplicationContext() : host;
@@ -388,18 +392,19 @@ public final class PhotosSettingsDialog extends Dialog {
                 host.runOnUiThread(() -> {
                     if (host.isFinishing() || host.isDestroyed() || !isShowing()) return;
                     if (cloud.dbFound || cloud.totalBackedUp() > 0) {
-                        mainStat.setText(vi
-                                ? ("Tổng: " + cloud.totalBackedUp() + " mục (" + cloud.backedUpPhotos + " ảnh · " + cloud.backedUpVideos + " video)")
-                                : ("Total: " + cloud.totalBackedUp() + " items (" + cloud.backedUpPhotos + " photos · " + cloud.backedUpVideos + " videos)"));
+                        mainStat.setText(String.format(Locale.getDefault(), PhotosI18n.t(
+                                "Total: %1$d items (%2$d photos · %3$d videos)",
+                                "Tổng: %1$d mục (%2$d ảnh · %3$d video)"),
+                                cloud.totalBackedUp(), cloud.backedUpPhotos, cloud.backedUpVideos));
                     } else {
-                        mainStat.setText(vi
-                                ? "Chưa đồng bộ CSDL Photos (mở lưới ảnh để cập nhật)"
-                                : "Photos DB syncing (open main grid to refresh)");
+                        mainStat.setText(PhotosI18n.t("Photos DB syncing (open main grid to refresh)",
+                                "Chưa đồng bộ CSDL Photos (mở lưới ảnh để cập nhật)"));
                     }
                     String pendingPrefix = delta.exactMatch ? "" : "~";
-                    subStat.setText(vi
-                            ? ("Trên máy: " + delta.localTotal + " mục · Chưa sao lưu: " + pendingPrefix + delta.estimatedUnbacked + " · Chạm xem chi tiết")
-                            : ("On device: " + delta.localTotal + " items · Pending: " + pendingPrefix + delta.estimatedUnbacked + " · Tap for details"));
+                    subStat.setText(String.format(Locale.getDefault(), PhotosI18n.t(
+                            "On device: %1$d items · Pending: %2$s%3$d · Tap for details",
+                            "Trên máy: %1$d mục · Chưa sao lưu: %2$s%3$d · Chạm xem chi tiết"),
+                            delta.localTotal, pendingPrefix, delta.estimatedUnbacked));
                 });
             } catch (Throwable ignored) {
             }
@@ -408,6 +413,19 @@ public final class PhotosSettingsDialog extends Dialog {
         t.start();
 
         return card;
+    }
+
+    private static String formatHubCloudSummary(PhotosBackupHealthMonitor.CloudBackupCount c) {
+        String template = "\u2601\uFE0F " + PhotosI18n.t(
+                "Total %1$d (%2$d photos · %3$d videos)",
+                "Tổng %1$d (%2$d ảnh · %3$d video)");
+        try {
+            return String.format(Locale.getDefault(), template,
+                    c.totalBackedUp(), c.backedUpPhotos, c.backedUpVideos);
+        } catch (Throwable ignored) {
+            return "\u2601\uFE0F Total " + c.totalBackedUp()
+                    + " (" + c.backedUpPhotos + " photos · " + c.backedUpVideos + " videos)";
+        }
     }
 
     private View buildSafeModeBanner() {

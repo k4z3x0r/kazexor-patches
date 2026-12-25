@@ -84,4 +84,14 @@ public class AuroraMultiLangDictionaryTest {
         String iso = AuroraTextSafety.isolateBiDi("v1.154.0");
         assertTrue(iso.startsWith("\u2066") && iso.endsWith("\u2069"));
     }
+
+    @Test
+    public void exactTranslationsPreserveBoundaryWhitespace() {
+        String base = AuroraMultiLangDictionary.translate("zh-cn", "Save");
+        assertFalse("Save should have a localized exact translation", "Save".equals(base));
+        assertEquals("\n" + base + "\n",
+                AuroraMultiLangDictionary.translate("zh-cn", "\nSave\n"));
+        assertEquals(" \t" + base + " \t",
+                AuroraMultiLangDictionary.translate("zh-cn", " \tSave \t"));
+    }
 }

@@ -3816,14 +3816,14 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",
-          "line": 1272,
+          "line": 1290,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "PhotosWave26SignatureEngine.openNasBridgeDialog(host);",
           "originalLine": 1272
         },
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",
-          "line": 1013,
+          "line": 1031,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!PhotosSettings.isApplied(f) || f == PhotosPatchFeature.IMMICH_WEBDAV_NAS_BRIDGE) continue;",
           "originalLine": 1013

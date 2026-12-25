@@ -268,13 +268,14 @@ public final class AuroraHubChrome {
                     boolean viNow = "vi".equals(lang);
                     String modeLabel;
                     if (next.surfaceMode == AuroraConfig.SURFACE_DARK) {
-                        modeLabel = viNow ? "Chế độ Tối" : "Dark Mode";
+                        modeLabel = viNow ? "Chế độ Tối" : zhOrFallback(lang, "深色模式", "深色模式", "Dark Mode");
                     } else if (next.surfaceMode == AuroraConfig.SURFACE_AMOLED) {
-                        modeLabel = viNow ? "AMOLED Đen tuyền" : "AMOLED Black";
+                        modeLabel = viNow ? "AMOLED Đen tuyền" : zhOrFallback(lang, "AMOLED 纯黑", "AMOLED 純黑", "AMOLED Black");
                     } else if (next.surfaceMode == AuroraConfig.SURFACE_LIGHT) {
-                        modeLabel = viNow ? "Chế độ Sáng" : "Light Mode";
+                        modeLabel = viNow ? "Chế độ Sáng" : zhOrFallback(lang, "浅色模式", "淺色模式", "Light Mode");
                     } else {
-                        modeLabel = viNow ? "Tự động theo Zalo / Hệ thống" : "Auto (Follow App & System)";
+                        modeLabel = viNow ? "Tự động theo Zalo / Hệ thống" : zhOrFallback(lang,
+                            "自动（跟随应用与系统）", "自動（跟隨應用與系統）", "Auto (Follow App & System)");
                     }
                     android.widget.Toast.makeText(activity, modeLabel, android.widget.Toast.LENGTH_SHORT).show();
                     if (onThemeChanged != null) onThemeChanged.run();
@@ -354,14 +355,14 @@ public final class AuroraHubChrome {
         boolean isViLang = "vi".equals(lang);
         String activePreset = AuroraPresetProfiles.getActivePreset(activity, brand.appName);
         boolean hasPreset = activePreset != null && !activePreset.isEmpty();
-        String presetLabel = isViLang ? "Kịch bản" : "Presets";
+        String presetLabel = isViLang ? "Kịch bản" : zhOrFallback(lang, "预设", "預設", "Presets");
         TextView presetPill = AuroraComponents.makeChip(activity, p, presetLabel, hasPreset,
             hasPreset ? p.accent : 0, v ->
                 AuroraPresetProfiles.showScenarioSheet(activity, brand, onThemeChanged));
 
         String safeLabel = safeActive
-            ? (isViLang ? "An toàn: BẬT" : "Safe: ON")
-            : (isViLang ? "An toàn" : "Safe Mode");
+            ? (isViLang ? "An toàn: BẬT" : zhOrFallback(lang, "安全模式：开启", "安全模式：開啟", "Safe: ON"))
+            : (isViLang ? "An toàn" : zhOrFallback(lang, "安全模式", "安全模式", "Safe Mode"));
         TextView safePill = AuroraComponents.makeChip(activity, p, safeLabel, safeActive,
             safeActive ? p.warning : 0, v ->
                 AuroraSafeMode.showSafeModeSheet(activity, brand, onThemeChanged));
@@ -507,12 +508,33 @@ public final class AuroraHubChrome {
         return v;
     }
 
-    /** Strips redundant English prefix when localized mode string already carries a clean translation. */
+    private static String zhOrFallback(String lang, String zhCn, String zhTw, String fallback) {
+        String l = lang == null ? "" : lang.toLowerCase(Locale.ROOT);
+        if ("zh-cn".equals(l)) return zhCn;
+        if ("zh-tw".equals(l) || "zh-hk".equals(l)) return zhTw;
+        return fallback;
+    }
+
+    private static boolean isCanonicalPerfWord(String value) {
+        return "ULTRA".equalsIgnoreCase(value)
+            || "BALANCED".equalsIgnoreCase(value)
+            || "PERFORMANCE".equalsIgnoreCase(value)
+            || "MINIMAL".equalsIgnoreCase(value)
+            || "CUSTOM".equalsIgnoreCase(value);
+    }
+
+    /** Strips the redundant English half when the localized mode string pairs it with a translation. */
     static String compactPerfBadge(String raw) {
         if (raw == null) return "";
         int sep = raw.indexOf(" \u2022 ");
         if (sep > 0 && sep + 3 < raw.length()) {
-            return raw.substring(sep + 3).trim();
+            String left = raw.substring(0, sep).trim();
+            String right = raw.substring(sep + 3).trim();
+            boolean leftCanonical = isCanonicalPerfWord(left);
+            boolean rightCanonical = isCanonicalPerfWord(right);
+            if (leftCanonical && !rightCanonical) return right;
+            if (rightCanonical && !leftCanonical) return left;
+            return right.isEmpty() ? raw.trim() : right;
         }
         return raw.trim();
     }

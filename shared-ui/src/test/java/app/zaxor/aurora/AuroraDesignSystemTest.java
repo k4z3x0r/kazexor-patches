@@ -1038,6 +1038,10 @@ public class AuroraDesignSystemTest {
             assertEquals("8.3.0", AuroraHubChrome.compactHostVersion("8.3.0.1035852144"));
             assertEquals("9.95.0", AuroraHubChrome.compactHostVersion("9.95.0 build 3 74836"));
             assertEquals("C\u00e2n b\u1eb1ng", AuroraHubChrome.compactPerfBadge("BALANCED \u2022 C\u00e2n b\u1eb1ng"));
+            assertEquals("\u5747\u8861", AuroraHubChrome.compactPerfBadge("\u5747\u8861 \u2022 BALANCED"));
+            assertEquals("\u30d0\u30e9\u30f3\u30b9", AuroraHubChrome.compactPerfBadge("BALANCED \u2022 \u30d0\u30e9\u30f3\u30b9"));
+            assertEquals("\u7cfb\u7edf\u6781\u5149",
+                    AuroraI18n.s("zh-cn", AuroraGlobalStrings.K_THEME_SYSTEM_AURORA));
         } finally {
             java.util.Locale.setDefault(prev);
         }

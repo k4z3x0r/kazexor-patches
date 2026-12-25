@@ -471,7 +471,15 @@ public final class AuroraMultiLangDictionary {
         String code = resolvePackCode(bcp47);
         if (code == null) return english;
 
-        String trimmed = english.trim();
+        // Preserve boundary separators so fragments such as "\nLocal index only..." keep their line break.
+        int start = 0;
+        int end = english.length();
+        while (start < end && english.charAt(start) <= ' ') start++;
+        while (end > start && english.charAt(end - 1) <= ' ') end--;
+        if (start == end) return english;
+        String lead = english.substring(0, start);
+        String trail = english.substring(end);
+        String trimmed = english.substring(start, end);
         String lowKey = trimmed.toLowerCase(Locale.ROOT);
 
         // 1. Per-app 100% full-sentence exact pack (zero mixed-language artifacts).
@@ -479,7 +487,7 @@ public final class AuroraMultiLangDictionary {
         if (!appExact.isEmpty()) {
             String appHit = appExact.get(lowKey);
             if (appHit != null && !appHit.isEmpty()) {
-                return appHit;
+                return lead + appHit + trail;
             }
         }
 
@@ -487,7 +495,7 @@ public final class AuroraMultiLangDictionary {
         Map<String, String> exact = getExactIndex(code);
         String hit = exact.get(lowKey);
         if (hit != null && !hit.isEmpty()) {
-            return hit;
+            return lead + hit + trail;
         }
 
         // 3. Only apply composable phrase rules to short titles (<= 48 chars) to avoid half-translated sentences.
@@ -509,7 +517,7 @@ public final class AuroraMultiLangDictionary {
             String dst = rule[1];
             if (src.isEmpty() || dst.isEmpty()) continue;
             if (result.equalsIgnoreCase(src)) {
-                return dst;
+                return lead + dst + trail;
             }
             String replaced = replaceWordBoundaryIgnoreCase(result, src, dst);
             if (!replaced.equals(result)) {
@@ -521,7 +529,7 @@ public final class AuroraMultiLangDictionary {
         if ("zh-tw".equals(code) || "zh-hk".equals(code) || "zh-cn".equals(code) || "ja".equals(code)) {
             result = collapseCjkSpaces(result);
         }
-        return result;
+        return lead + result + trail;
     }
 
     private static Map<String, String> getAppExactIndex(String code) {
