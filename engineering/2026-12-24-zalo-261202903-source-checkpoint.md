@@ -1081,3 +1081,28 @@ match the guard, but the event routes differ:
   guard the typed action and original row, not infer click ownership
   from the label. The selection stays off preview pending this
   binding and coverage of the other group entry points.
+
+### Inbox Delete: preserve the stock confirmation for ordinary and bulk rows
+
+On the pinned 261202903 base, the ordinary action-8 path
+(`classes5.dex` `0x436e8c`, units `0x170`–`0x174`) requests dialog
+13 through the host view. `MessagesView`'s dialog factory (`0x7093fc`,
+units `0x0d`–`0x0f`) routes that ID to `0x1ea`, builds a one-row map
+from the current row, then calls the stock builder at `0x1fa`.
+The same factory's action 32 (`0x2a`–`0x31`) calls the builder with
+the inbox selection map, not an independently reconstructed list.
+The builder (`0x709b9c`, units `0xe5`–`0x10b`) wires distinct Delete
+and Cancel callbacks and selects a title for a single contact,
+single conversation, or multiple selected rows. This is static
+confirmation that those paths request the stock dialog, not proof
+that all row types or the visible bottom bar behave as requested.
+
+A different row subtype at `0x163` takes a separate cleanup path
+without calling dialog 13 at that dispatch site. Its direct target
+(`classes.dex` `0x292ae4`) clears maps and schedules a local task
+whose observed case 2 reaches a calendar-event DAO
+(`classes3.dex` `0x2358d8` → `classes.dex` `0x253784`). Do not treat
+that path as ordinary conversation deletion or assume it has the
+same confirmation semantics. Device QA still needs separate regular
+contact, group, special-row and bulk cases; cancel must leave
+everything intact, and confirm must affect only the selected rows.
