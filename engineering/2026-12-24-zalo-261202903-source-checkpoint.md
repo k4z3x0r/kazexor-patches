@@ -904,3 +904,28 @@ This is a Recents change, not per-window foreground masking. The
 foreground dialog still follows one active chat and the biometric
 selection has not been enabled for preview. Verify switch, detach and
 reopen across ordinary and floating chat on the device before promotion.
+
+### Contacts search: preserve typed input contracts and separate preference errors
+
+The four model constructors directly store their original list arguments
+into the receiver, in the same field order as `toString`. In `classes3.dex`
+the stable/preview code offsets are local `0x3b8194` / `0x40798c`, remote
+`0x482e88` / `0x4d7424`, phone/email `0x2ad110` / `0x2de7f8`, and messages
+`0x3e9e30` / `0x43bcac`. The constructor hook now checks the actual argument
+register and receiver, and refuses a clobbered argument. For compact message
+results, the one matching click handler on each base (`0x36de04` /
+`0x3b3bd0`) passes the third field in its typed chain to `OWNER_UID`.
+
+The runtime reads optional OA preferences from a single type-checked
+snapshot. A malformed optional OA value no longer throws before the
+filter can determine whether there are any chat locks, and non-string
+entries are not treated as contact IDs. Before returning the filtered
+list it rechecks the active account. A changed account discards a
+shielded result or keeps the stock result for an OA-only filter, rather
+than applying another account's filtering decision. The protected path
+continues to reject unidentified results when lock entries may exist.
+
+Added unit cases for malformed OA settings and account transitions.
+These checks were not run, and the reporter's query is still not
+reproduced. No new preview selection, build, Morphe application or
+device run resulted from this change.

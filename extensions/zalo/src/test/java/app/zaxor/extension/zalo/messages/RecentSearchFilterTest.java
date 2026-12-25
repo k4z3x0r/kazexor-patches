@@ -8,6 +8,7 @@ import org.junit.Test;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
@@ -21,6 +22,21 @@ public class RecentSearchFilterTest {
         assertTrue(RecentSearchFilter.active(false, false, Collections.singleton("b")));
         assertTrue(RecentSearchFilter.active(true, false, Collections.emptySet()));
         assertTrue(RecentSearchFilter.active(false, true, Collections.emptySet()));
+    }
+
+    @Test public void rejectsStaleShieldedResultsButOtherwiseKeepsStockOnAccountChange() {
+        List<String> filtered = Collections.singletonList("a");
+        assertSame(filtered, RecentSearchFilter.finishForAccount(rows, filtered, true, "first", "first"));
+        assertTrue(RecentSearchFilter.finishForAccount(rows, filtered, true, "first", "second").isEmpty());
+        assertTrue(RecentSearchFilter.finishForAccount(rows, filtered, true, null, "second").isEmpty());
+        assertSame(rows, RecentSearchFilter.finishForAccount(rows, filtered, false, "first", "second"));
+    }
+
+    @Test public void malformedOptionalOaPrefsAreNotReadAsTypedSets() {
+        assertTrue(RecentSearchFilter.stringEntries("old-format").isEmpty());
+        assertTrue(RecentSearchFilter.stringEntries(null).isEmpty());
+        assertEquals(Collections.singleton("valid"),
+            RecentSearchFilter.stringEntries(new HashSet<>(Arrays.asList("valid", 42, null))));
     }
 
     @Test public void emptyLockBucketsDoNotTurnUnknownResultsIntoHiddenChats() {

@@ -5,14 +5,15 @@
 package app.zaxor.extension.zalo.messages;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.BiPredicate;
@@ -41,11 +42,14 @@ public final class RecentSearchFilter {
         try {
             String account = ZaloEnv.currentAccount(Patch.CORE);
             Map<String, ?> snapshot = ZaxorPrefs.of(context).getAll();
-            if (!hasLockEntries(snapshot)) return rows;
+            if (!hasLockEntries(snapshot)) {
+                return finishForAccount(rows, rows, true, account, ZaloEnv.currentAccount(Patch.CORE));
+            }
             String[] path = messageOwnerPath().split(",");
-            return select(rows, true, false, (row, uid) -> false,
+            List<?> result = select(rows, true, false, (row, uid) -> false,
                 uid -> BiometricLock.isConvLockedInPrefsMap(snapshot, account, account, uid),
                 row -> ownerId(row, path));
+            return finishForAccount(rows, result, true, account, ZaloEnv.currentAccount(Patch.CORE));
         } catch (RuntimeException | LinkageError unavailable) {
             return Collections.emptyList();
         }
@@ -96,25 +100,46 @@ public final class RecentSearchFilter {
             shield = Wave901.installed("hidden-chat-shield") && ZaloHiddenChatShield.isEnabled(context);
             boolean oa = accounts && Wave901.installed("hide-oa-accounts-in-messages");
             if (!shield && !oa) return rows;
-            SharedPreferences prefs = ZaxorPrefs.of(context);
             String account = ZaloEnv.currentAccount(Patch.CORE);
+            boolean protectAccountChange = shield;
             String suffix = account == null ? "" : account;
-            boolean hideAll = oa && OfficialAccounts.isOAMessagesHidden(context);
-            Set<String> blocked = oa ? prefs.getStringSet(ZaxorPrefs.OA_BLOCKED_UIDS + suffix, Collections.emptySet()) : Collections.emptySet();
-            Set<String> allowed = hideAll ? prefs.getStringSet(ZaxorPrefs.OA_ALLOWLIST_UIDS + suffix, Collections.emptySet()) : Collections.emptySet();
-            Map<String, ?> snapshot = shield ? prefs.getAll() : Collections.emptyMap();
+            // One typed snapshot, so a stale or malformed OA preference cannot throw before
+            // we know whether the contact list actually needs lock filtering.
+            Map<String, ?> snapshot = ZaxorPrefs.of(context).getAll();
             shield = shield && hasLockEntries(snapshot);
-            if (!active(shield, hideAll, blocked)) return rows;
+            boolean hideAll = oa && OfficialAccounts.isOAMessagesHidden(context);
+            Set<String> blocked = oa ? stringEntries(snapshot.get(ZaxorPrefs.OA_BLOCKED_UIDS + suffix)) : Collections.emptySet();
+            Set<String> allowed = hideAll ? stringEntries(snapshot.get(ZaxorPrefs.OA_ALLOWLIST_UIDS + suffix)) : Collections.emptySet();
+            if (!active(shield, hideAll, blocked)) {
+                return finishForAccount(rows, rows, protectAccountChange, account, ZaloEnv.currentAccount(Patch.CORE));
+            }
             boolean keywords = hideAll && OfficialAccounts.isAllowlistModeEnabled(context);
             boolean presets = keywords && OfficialAccounts.isAllowlistVnBanksEnabled(context);
-            List<String> custom = keywords ? OfficialAccounts.parseKeywords(prefs.getString(ZaxorPrefs.OA_ALLOWLIST_KEYWORDS, "")) : Collections.emptyList();
+            Object terms = keywords ? snapshot.get(ZaxorPrefs.OA_ALLOWLIST_KEYWORDS) : null;
+            List<String> custom = terms instanceof String ? OfficialAccounts.parseKeywords((String) terms) : Collections.emptyList();
             ProfileReader reader = new ProfileReader();
-            return select(rows, shield, hideAll, (row, uid) -> oa && OfficialAccounts.shouldSuppressOaDecision(
+            List<?> result = select(rows, shield, hideAll, (row, uid) -> oa && OfficialAccounts.shouldSuppressOaDecision(
                 hideAll, keywords, presets, uid, keywords ? reader.title(row) : null, allowed, blocked, custom),
                 uid -> BiometricLock.isConvLockedInPrefsMap(snapshot, account, account, uid), reader);
+            return finishForAccount(rows, result, protectAccountChange, account, ZaloEnv.currentAccount(Patch.CORE));
         } catch (RuntimeException | LinkageError unavailable) {
             return shield ? Collections.emptyList() : rows;
         }
+    }
+
+    static Set<String> stringEntries(Object raw) {
+        if (!(raw instanceof Set)) return Collections.emptySet();
+        Set<String> entries = new HashSet<>();
+        for (Object entry : (Set<?>) raw) {
+            if (entry instanceof String) entries.add((String) entry);
+        }
+        return entries;
+    }
+
+    static List<?> finishForAccount(List<?> original, List<?> filtered, boolean shield,
+            String sourceAccount, String currentAccount) {
+        if (Objects.equals(sourceAccount, currentAccount)) return filtered;
+        return shield ? Collections.emptyList() : original;
     }
 
     static boolean active(boolean shield, boolean hideAll, Set<String> blocked) {
