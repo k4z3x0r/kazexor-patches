@@ -1,3 +1,61 @@
+## [1.164.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0...v1.164.0-dev.1) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** port all 85 patches to 26.12.02 (261202903) and fix extension unit tests ([5bc2d95](https://github.com/k4z3x0r/kazexor-patches/commit/5bc2d95593e2585daa8572346101767a23a20707))
+* **zalo:** port keyword rules and mention-all mute to 26.12.02 ([72557ae](https://github.com/k4z3x0r/kazexor-patches/commit/72557ae0ea79ffb5c40643474243e2a65241783f))
+* **zalo:** port native passcode relock timer to 26.12.02 ([aaa3e4c](https://github.com/k4z3x0r/kazexor-patches/commit/aaa3e4cbafc673703cd305418255019664f2216a))
+
+### 🐛 Bug Fixes
+
+* **ci:** update omega audit and zalo preview verifier for full 85-patch 26.12.02 port ([d24b629](https://github.com/k4z3x0r/kazexor-patches/commit/d24b62934e269c1426d543be33232bc85cffd878))
+* **zalo:** align inbox filter choices with available row bindings ([18d694f](https://github.com/k4z3x0r/kazexor-patches/commit/18d694f20b9f20db6ec5fefdb5d379fd23214f1c))
+* **zalo:** apply keyword rules after stock account validation ([9123ab1](https://github.com/k4z3x0r/kazexor-patches/commit/9123ab1f65490bcf1094e178597fae7b5b9acc12))
+* **zalo:** bind contact sounds to notification subtype and respect mute ([ce1c078](https://github.com/k4z3x0r/kazexor-patches/commit/ce1c07803ecb4ad616fa111a5058ae68969d93cb))
+* **zalo:** bind explicit chat export and entity scan to the requesting account ([7ce9e99](https://github.com/k4z3x0r/kazexor-patches/commit/7ce9e994173e7e77d35b0a152b4dd1ee40ca91f2))
+* **zalo:** bind per-chat rendering to the originating account ([c698aed](https://github.com/k4z3x0r/kazexor-patches/commit/c698aedaceb767c0ee49389b920ec5b9f6cb842a))
+* **zalo:** bind preview message actions to their original menu session ([e0400cd](https://github.com/k4z3x0r/kazexor-patches/commit/e0400cdaf60a079f2b7a59dd7c78192b15fda2ac))
+* **zalo:** bind wall picker results to the originating composer ([80cc160](https://github.com/k4z3x0r/kazexor-patches/commit/80cc16052592e70c653ccfa2b82ee17baa4fd884))
+* **zalo:** confine screen-off relock receiver to the main process ([80f7ae0](https://github.com/k4z3x0r/kazexor-patches/commit/80f7ae02adea9692608df6294dbecad76588a35b))
+* **zalo:** confirm relationship actions against the original click binding ([ccf2c23](https://github.com/k4z3x0r/kazexor-patches/commit/ccf2c2399b4bb2a87656fe51a9153188077a90c5))
+* **zalo:** deliver OCR only to its originating image window ([4b36a75](https://github.com/k4z3x0r/kazexor-patches/commit/4b36a753fdd8ce4033717395a7ce651d40c3c94a))
+* **zalo:** discard stale media inspector reports ([c236894](https://github.com/k4z3x0r/kazexor-patches/commit/c236894234a096cca2e74d633fa26c86478731ba))
+* **zalo:** discard wall picker results after comment presenter rebinding ([1f57036](https://github.com/k4z3x0r/kazexor-patches/commit/1f570361fc9a59667959ed25e98a6b6d3117cead))
+* **zalo:** gate the profile visit promotion at its display decision ([b948b5a](https://github.com/k4z3x0r/kazexor-patches/commit/b948b5a0145b02356c0189c1df6438cb8052183d))
+* **zalo:** isolate nine shared Wave V runtime controls by selection ([b669a3d](https://github.com/k4z3x0r/kazexor-patches/commit/b669a3d64681a852ff9ead0da62a4bced92dfa98))
+* **zalo:** isolate search contacts from stale filtering state ([583c926](https://github.com/k4z3x0r/kazexor-patches/commit/583c92694ff1d6a290dce60320c7cdd5aa96b7b8))
+* **zalo:** isolate slide selection by conversation popover ([642209a](https://github.com/k4z3x0r/kazexor-patches/commit/642209a9b96ec322e49802b8d93dfe9644e06bb5))
+* **zalo:** isolate voice accessibility from window resume failures ([b2b9609](https://github.com/k4z3x0r/kazexor-patches/commit/b2b96096dac28f2d2b58f4e6da2fcc184efe6244))
+* **zalo:** keep inbox tag badges independent of filter tabs ([1185b35](https://github.com/k4z3x0r/kazexor-patches/commit/1185b354bd99730fa357cc432c05d8847d4ba2e1))
+* **zalo:** keep native search tab sizing under Glass ([1221c52](https://github.com/k4z3x0r/kazexor-patches/commit/1221c52496e161b096565f49b3dfdd9a8a13ce4a))
+* **zalo:** keep search results when there are no chat locks ([25b1b39](https://github.com/k4z3x0r/kazexor-patches/commit/25b1b3983281c5acceef5f86a7df449e1b628694))
+* **zalo:** preserve dock controls when switching Liquid Glass style ([418b654](https://github.com/k4z3x0r/kazexor-patches/commit/418b654bfc072421e5d0e4152939560c7c4b50c7))
+* **zalo:** preserve native conversation menu controls under glass ([020a02c](https://github.com/k4z3x0r/kazexor-patches/commit/020a02c488e41679c565cb72d0844b70c278f75e))
+* **zalo:** preserve native global search tab affordances ([06b241a](https://github.com/k4z3x0r/kazexor-patches/commit/06b241ac629610d39e3a610b809c7aa00cc0b333))
+* **zalo:** preserve valid bubble styles across preference errors ([36e1a75](https://github.com/k4z3x0r/kazexor-patches/commit/36e1a7516b6d78b98bf624b22d8978f4b804260a))
+* **zalo:** register bubble glass before optional chrome ([c1e997c](https://github.com/k4z3x0r/kazexor-patches/commit/c1e997cd12b64dbd5d01e98703623effdf4278fa))
+* **zalo:** reject stale custom conversation menu actions ([fb29b6b](https://github.com/k4z3x0r/kazexor-patches/commit/fb29b6bef43bab428c95a41099c06c995abee6b3))
+* **zalo:** reject unrelated and stale relationship actions ([0d34139](https://github.com/k4z3x0r/kazexor-patches/commit/0d341399fdc9acaaf0215373a0ab84a7a41cc68f))
+* **zalo:** release glass composer button layout overrides ([f8e0959](https://github.com/k4z3x0r/kazexor-patches/commit/f8e09595aa8b44a15cc006bf4bdccda068d1ea5d))
+* **zalo:** restore chat header text and icon styling ([1c60fd5](https://github.com/k4z3x0r/kazexor-patches/commit/1c60fd5222b89e35265082e518f2b46ac7e4d2bc))
+* **zalo:** restore glass-owned chat backgrounds and editor colors ([5a87903](https://github.com/k4z3x0r/kazexor-patches/commit/5a87903f129d0b2653c0dc20f25d9498b3198738))
+* **zalo:** restore native composer insets when glass stops ([68d3551](https://github.com/k4z3x0r/kazexor-patches/commit/68d3551351f42167516e46770a1bc64ef7b838a1))
+* **zalo:** restore native search text colors when glass turns off ([3e47abe](https://github.com/k4z3x0r/kazexor-patches/commit/3e47abe77e824096f419212fb3b5d286f749f6f5))
+* **zalo:** retain readable direct contact search results ([3c7d6e0](https://github.com/k4z3x0r/kazexor-patches/commit/3c7d6e009acea8230bbdde6de8548715b134afaf))
+* **zalo:** retain recents privacy across registered chat roots ([dc3a4ab](https://github.com/k4z3x0r/kazexor-patches/commit/dc3a4ab42eec22a86b7f689652450eb5122ecaa1))
+* **zalo:** scope biometric chat authorization to account and origin ([ce258b4](https://github.com/k4z3x0r/kazexor-patches/commit/ce258b466de0ece6c03e917e30920ef77aeb5d70))
+* **zalo:** scope glass status bar styling to the active window ([02eb9f4](https://github.com/k4z3x0r/kazexor-patches/commit/02eb9f4fa9ea8b8ae15413c0f4952f4777a9c537))
+* **zalo:** scope group mention mute preferences to the active account ([567387a](https://github.com/k4z3x0r/kazexor-patches/commit/567387a3762db50936470a7bd646d4ad1444e79e))
+* **zalo:** scope notification quick read to the active account ([8c72639](https://github.com/k4z3x0r/kazexor-patches/commit/8c726392d7f3b96b2ae9c64c29fb1eabe8d02ec4))
+* **zalo:** scope outgoing selfie mirroring to a known camera session ([51eb0e6](https://github.com/k4z3x0r/kazexor-patches/commit/51eb0e66481251915cd8944166d748de31912474))
+* **zalo:** validate camera and video config before overriding ([1ec6957](https://github.com/k4z3x0r/kazexor-patches/commit/1ec695781bff5012950795851a9c980539782937))
+* **zalo:** validate mention-all cleanup and group identity ([4ff2698](https://github.com/k4z3x0r/kazexor-patches/commit/4ff269873934c1852a7786f5816ee0cfbce3cb65))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/NOTICE)
+
 ## [1.163.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.162.0...v1.163.0) (2026-12-24)
 
 ### ✨ New Features
