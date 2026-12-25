@@ -929,3 +929,53 @@ Added unit cases for malformed OA settings and account transitions.
 These checks were not run, and the reporter's query is still not
 reproduced. No new preview selection, build, Morphe application or
 device run resulted from this change.
+
+### New-group auto-mute: trace the direct join and native mute handoff
+
+On stock 261202903, `classes3.dex` `0x3615fc` constructs a per-request
+collector with discriminator `2` immediately before collecting the
+join flow. The collector in `classes5.dex` at `0x3d0900` uses separate
+switch arms for `0` and `1`; discriminator `2` reaches the default
+join-result path. It observes `isPendingList` before emitting the lobby
+result. In the lobby UI (`classes5.dex` `0x80fd08`), state `0` shows Join,
+state `1` shows Joined, and state `2` displays the separate pending
+control. The lobby's initial state can come from a member lookup
+(`classes3.dex` `0x3c656c`); a missing entry alone does not prove membership
+was absent or that a later result is a new membership.
+
+The native inbox action (`classes5.dex` `0x436e8c`, code units `0x221`–`0x22e`)
+builds a typed notification-setting argument and calls its use case.
+The use case in `classes4.dex` at `0x4fc6e8` returns a `Flow`; the native
+caller later collects it in an inbox lifecycle scope. A method return
+is not a successful write and the inbox dispatcher is not safe to call
+with a fabricated menu or row. The matching downstream coroutine arm
+at `0x262e30` dispatches to a separate function; no headless write,
+manual-setting revision, or mutation confirmation has been established.
+
+Added a source-only policy for a one-shot, bounded request that requires
+known nonmembership, matching account/group, confirmed membership, and
+unchanged known native mute state. Pending, cancelled, replayed, stale,
+or already-muted requests cannot authorize a new mute. The policy is
+not wired to a stock hook and does not expose a switch or write settings.
+Added unrun unit cases. This does not implement delayed approvals or
+joins from other entry points, and no preview selection was added.
+
+### Inbox popover: match the requested labels to stock actions
+
+Confirmed `classes5.dex` matches the pinned APK member byte for byte.
+The base item factory (`0x342f88`) reads the stock string and icon
+resources and passes the corresponding action ID to the item constructor:
+Read (1), Unread (2), notifications on/off (5/6), Hide/Lock (7),
+and Delete (8). The Delete item explicitly uses `DESTRUCTIVE` at
+code unit `0x18f`. The inbox factory (`0x53a52c`) provides Pin/Unpin
+(9/10) and multi-select (15). These are stock roles, not new hooks.
+
+The inbox builder (`0x7119d4`) conditionally delegates to helpers
+for these items; it does not always emit the same list. In the inbox
+dispatcher (`0x436e8c`), action 1 builds a one-row list and uses the
+stock read path (`0x70d28c`, which also records `mark_as_read`);
+9/10 dispatch the same pin coroutine with separate inputs. Action 8
+reaches a distinct deletion helper. That call is not evidence that a
+confirmation is shown in every mode. Keep stock row eligibility and
+PIN handling intact. Still unverified: confirmation before removal,
+selection across row types, bulk actions, pinned order and visual behavior.
