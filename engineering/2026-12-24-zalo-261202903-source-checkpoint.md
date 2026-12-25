@@ -769,3 +769,20 @@ frames. Camera1 preview start and stop anchors exist (`0x5f41b0` and
 `0x5f439c`); no Camera2 binding was established. The shared shader
 constructor also has multiple producers. Do not enable the full Beauty /
 Rotation / Volume / HUD suite based only on these anchors.
+
+### Notification keyword rules use the stock account gate
+
+Both SHA-256-pinned APKs have exactly one poster matching the five
+notification anchors: `classes.dex` at `0x330a20` (26.12.01) and `0x33010c`
+(26.12.02). On both, the mismatch path returns before the accepted clock at
+code unit `0x67`; the clock is outside stock try ranges and writes `v18:v19`.
+The keyword hook runs on the accepted path before history/cooldown, reuses
+the clock result's local, and restores the original calls on the allow path.
+This avoids evaluating keyword Radar on the stock account rejection path.
+It is not an atomic account-switch guarantee after stock acceptance.
+
+The keyword component now declares the experimental target without a
+signing dependency. The public suite still includes the separate @All
+notification and native Chat Info bindings and is not promoted. Extended
+the pinned branch/readback fixture; Morphe execution and runtime tests
+are NOT_RUN.

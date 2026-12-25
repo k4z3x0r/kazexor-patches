@@ -344,6 +344,27 @@ class ZaloUiResourceExecutionTest {
                     code[it].opcode == Opcode.IF_NEZ &&
                         addresses[it] + (code[it] as OffsetInstruction).codeOffset == addresses[entry]
                 })
+
+                insertAcceptedNotificationRules(post)
+                val withRules = implementation.instructions.toList()
+                fun refAt(index: Int) = (withRules[index] as? ReferenceInstruction)?.reference?.toString()
+                assertEquals("$NOTIFICATION_RULES->shouldBlockNotification(ILandroid/app/Notification;)Z", refAt(entry))
+                assertEquals(Opcode.MOVE_RESULT, withRules[entry + 1].opcode)
+                assertEquals(Opcode.IF_EQZ, withRules[entry + 2].opcode)
+                assertEquals(Opcode.RETURN_VOID, withRules[entry + 3].opcode)
+                assertEquals(listOf(history, cooldown).toSet(), setOf(refAt(entry + 4), refAt(entry + 5)))
+                assertEquals("Landroid/os/SystemClock;->elapsedRealtime()J", refAt(entry + 6))
+                assertEquals(Opcode.MOVE_RESULT_WIDE, withRules[entry + 7].opcode)
+                val ruleAddresses = IntArray(withRules.size)
+                for (index in 1 until withRules.size) {
+                    ruleAddresses[index] = ruleAddresses[index - 1] + withRules[index - 1].codeUnits
+                }
+                assertTrue((0 until entry).any {
+                    withRules[it].opcode == Opcode.IF_NEZ &&
+                        ruleAddresses[it] + (withRules[it] as OffsetInstruction).codeOffset == ruleAddresses[entry]
+                })
+                assertEquals(ruleAddresses[entry + 4], ruleAddresses[entry + 2] +
+                    (withRules[entry + 2] as OffsetInstruction).codeOffset)
             }
         }
         val scratch = Files.createTempDirectory("zalo-notification-account-test-").toFile()

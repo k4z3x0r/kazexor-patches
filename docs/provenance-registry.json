@@ -7472,7 +7472,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/NotificationRulesPatch.kt",
-          "line": 38,
+          "line": 41,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "attachZaxorSettings(\"attachNotificationRules\")",
           "originalLine": 49
