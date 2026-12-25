@@ -683,3 +683,14 @@ manifest, the ringtone provider manifest, and the shared Chat Info
 rows used in the ringtone section. No code path, manifest content, or
 new public selection changed. This is a source-catalog integrity check,
 not proof of Morphe execution or behavior on a device.
+
+### Wall comment picker: reject a rebound presenter
+
+An external import now captures the exact comment presenter as well as
+the existing view, activity, binding, and account. On result and again
+after copying, a different presenter on the same visible view rejects
+delivery. The delivery invokes only the captured presenter. A recycled
+post within the same presenter is still not ruled out; the status
+composer continues using host identity. Test with synthetic comments
+before porting. The regression was authored but not run; the named
+photo suite is not added to the preview catalog.
