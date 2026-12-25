@@ -1007,3 +1007,14 @@ already in the decor remains eligible for TalkBack labels and enlarged
 touch targets. No language preference or stock Activity behavior is changed.
 Added unrun resume regressions for lookup failure and existing decor.
 The original report has not been reproduced; the preview count is unchanged.
+
+### Classic Search Glass preserves native tab layout
+
+The classic tab skin used to set the native tab container to a fixed
+36dp while active, even if the host supplied a larger row for tab labels
+and touch targets. The glass overlay now follows native sizing without
+changing that container's layout parameters. The existing simulated
+classic-tab test checks host height with the skin installed, as well
+as after restoring and reapplying it. This test was authored but not
+run. This change only addresses tab layout; it does not alter contact
+query providers or prove the reported missing contact results are fixed.

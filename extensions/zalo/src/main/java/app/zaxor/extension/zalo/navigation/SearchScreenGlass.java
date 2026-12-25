@@ -302,7 +302,8 @@ public final class SearchScreenGlass {
                 style.clearBackground((View) scroll);
                 style.disableOverscroll((View) scroll);
             }
-            style.resize(tabSection);
+            // Keep the host's tab row height and hit targets, including scaled labels.
+            // The lens follows the native layout; it must not impose its own height.
             LiquidGlassNav.registerHeader(lens);
             ZaxorLog.i(Patch.CHAT_SCREEN_GLASS, "SearchScreenGlass", "classic search tab lens attached");
             return style;
@@ -430,20 +431,6 @@ public final class SearchScreenGlass {
                 if (view.getOverScrollMode() == View.OVER_SCROLL_NEVER) view.setOverScrollMode(mode);
             });
             view.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        }
-
-        void resize(View view) {
-            ViewGroup.LayoutParams lp = view.getLayoutParams();
-            int height = Math.round(36f * view.getResources().getDisplayMetrics().density);
-            if (lp == null || lp.height == height) return;
-            int original = lp.height;
-            undo.add(() -> {
-                if (view.getLayoutParams() != lp || lp.height != height) return;
-                lp.height = original;
-                view.setLayoutParams(lp);
-            });
-            lp.height = height;
-            view.setLayoutParams(lp);
         }
 
         void restore() {

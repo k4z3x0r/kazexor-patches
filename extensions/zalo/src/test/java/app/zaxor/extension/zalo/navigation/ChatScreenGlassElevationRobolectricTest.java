@@ -2,6 +2,7 @@ package app.zaxor.extension.zalo.navigation;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -177,6 +178,8 @@ public class ChatScreenGlassElevationRobolectricTest {
         tabs.setLayoutParams(new FrameLayout.LayoutParams(320, 92));
 
         SearchScreenGlass.TabStyle style = SearchScreenGlass.installTabs(tabs, pager);
+        assertNotNull(style);
+        assertEquals(92, tabs.getLayoutParams().height);
         tabs.e.setBackground(updated);
         style.restore();
         style.restore();
@@ -189,6 +192,7 @@ public class ChatScreenGlassElevationRobolectricTest {
         assertEquals(0, tabs.getChildCount());
         SearchScreenGlass.installTabs(tabs, pager);
         assertEquals(1, tabs.getChildCount());
+        assertEquals(92, tabs.getLayoutParams().height);
     }
 
     @Test
