@@ -73,10 +73,10 @@ val zaloPasscodeRelockGracePatch = patch(
     description = "Configures background relock grace intervals before re-prompting for biometric/PIN lock.",
     default = true,
 ) {
-    compatibleWith(ZALO_COMPATIBILITY)
+    compatibleWith(ZALO_AUDITED_RESOURCE_COMPATIBILITY)
     category("01 · Security & Privacy")
     dependsOn(
-        nativeSignaturePatch,
+        // Keep the stock authentication and signing paths untouched.
         passcodeRelockGracePatch,
     )
     extendWith(ZALO_EXTENSION_FILE)

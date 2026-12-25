@@ -3,8 +3,8 @@
 Pinned stock base SHA-256: `2e4b831e4dd9f9e05864298e4c719998a1e4d4c40e0fa8e0e11dd98223223444`.
 
 - Historical catalog: 85 named selections for 26.12.01.
-- Source candidate: 34 named selections explicitly declare the experimental
-  ARM64 target; the remaining 51 do not declare it. The `dev.71` catalog
+- Source candidate: 35 named selections explicitly declare the experimental
+  ARM64 target; the remaining 50 do not declare it. The `dev.71` catalog
   snapshot on which this work is based contains 13 experimental selections.
 - `python engineering/zalo-901-preview/catalog.py --check` now cross-checks
   actual Kotlin target declarations against the preview allowlist and walks
@@ -835,3 +835,24 @@ then reaches stock cleanup. The stable gate has no callback argument.
 The public selection now declares the experimental target, with no
 signing dependency. Added source tests for stale origins and pinned
 hook readback; these, Morphe application and device QA are NOT_RUN.
+
+### Passcode Relock Grace Timer enabled in experimental source
+
+Both pinned APK resource tables define the two passcode arrays only in
+the default and English configurations. Each has five labels and the
+same stock values `0, 5000, 10000, 15000, 30000`. The source appends the
+existing four options without changing stock entries.
+
+The stock relock methods are in `classes.dex` at `0x1bd7d4` (stable) /
+`0x1bf0c0` (preview). On both, the disabled-passcode branch at `0x04`
+goes straight to the terminal return; the default grace read at `0x39`
+uses the same value and key. The in-call checks and lock-arming block at
+`0x191`–`0x1bf` retain their shape. All nine referenced method/field
+definitions are public static. The native passcode prompt writer uses
+the `needToShowPassCodeScreen` key and forwards its input flag. The
+installer runs after the superclass attach in `MainApplication`
+(`0x16c734` / `0x16d4dc`), and the screen-off receiver remains confined
+to the main process. No stock authentication or signing instructions
+are changed. This does not enable the separate biometric app/chat lock
+selection. Added pinned source fixtures for both APK inputs; Morphe,
+Java/Kotlin compilation and device tests are NOT_RUN.

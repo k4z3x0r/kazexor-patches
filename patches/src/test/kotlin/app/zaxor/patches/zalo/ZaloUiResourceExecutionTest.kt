@@ -308,6 +308,73 @@ class ZaloUiResourceExecutionTest {
 
     @Test fun notificationHooksSkipStaleAccountOnPinnedStable() = verifyNotificationAccountGate(preview = false)
 
+    @Test fun passcodeRelockUsesNativeGateOnPinnedPreview() = verifyPasscodeRelock(preview = true)
+
+    @Test fun passcodeRelockUsesNativeGateOnPinnedStable() = verifyPasscodeRelock(preview = false)
+
+    private fun verifyPasscodeRelock(preview: Boolean) {
+        val variable = if (preview) "KZX_ZALO_PREVIEW_STOCK_APK" else "KZX_ZALO_STOCK_APK"
+        val path = System.getenv(variable)
+        assumeTrue(!path.isNullOrBlank(), "Set $variable to pinned stock base APK")
+        val apk = File(checkNotNull(path))
+        verifyDigest(apk, preview)
+        val selection = zaloPasscodeRelockGracePatch
+        val readback = patch(name = "Zalo passcode relock readback") {
+            dependsOn(selection)
+            execute {
+                val attach = mainApplicationAttachBaseContext()
+                val start = checkNotNull(attach.implementation).instructions.toList()
+                val install = start.indexOfFirst {
+                    (it as? ReferenceInstruction)?.reference?.toString() ==
+                        "$PASSCODE_TIMEOUT->install(Landroid/content/Context;)V"
+                }
+                assertTrue(install > attachBaseContextSuperIndex(attach))
+                assertEquals(Opcode.RETURN_VOID, start[install + 1].opcode)
+                val bridge = mutableClassDefBy(PASSCODE_BRIDGE)
+                fun invokes(name: String) = bridge.methods.single { it.name == name }.implementation!!
+                    .instructions.filter { it.opcode == Opcode.INVOKE_STATIC }.map {
+                        (it as ReferenceInstruction).reference.toString()
+                    }
+                assertEquals(listOf(if (preview) "Lexw;->Q()Z" else "Ly1i;->j0()Z"), invokes("enabled"))
+                assertEquals(listOf(if (preview) "Lo2c;->r(Z)Z" else "Lu52;->z(Z)Z"), invokes("skipLock"))
+                assertEquals(
+                    if (preview) listOf("Lqt7;->C7(Z)V", "Lc8k;->k0(JZLjava/lang/String;)V")
+                    else listOf("Lx8s;->Q7(Z)V", "Lavj;->W0(JZLjava/lang/String;)V"),
+                    invokes("lockNow"),
+                )
+                listOf("values" to "Khi đóng ứng dụng hoặc tắt màn hình",
+                    "values-en" to "When app closes or screen turns off").forEach { (qualifier, lastLabel) ->
+                    document("res/$qualifier/arrays.xml").use { doc ->
+                        fun items(tag: String, name: String): List<String> {
+                            val rows = doc.documentElement.named(tag, name).getElementsByTagName("item")
+                            return (0 until rows.length).map { rows.item(it).textContent.trim() }
+                        }
+                        val values = items("integer-array", "array_active_time_passcode_as_second")
+                        val labels = items("string-array", "array_active_time_passcode")
+                        assertEquals(listOf("0", "5000", "10000", "15000", "30000", "300000", "600000",
+                            "1800000", Int.MAX_VALUE.toString()), values)
+                        assertEquals(values.size, labels.size)
+                        assertEquals(lastLabel, labels.last())
+                    }
+                }
+            }
+        }
+        val scratch = Files.createTempDirectory("zalo-passcode-relock-").toFile()
+        try {
+            Patcher(PatcherConfig(apk, scratch)).use { patcher ->
+                patcher += setOf(readback)
+                val results = runBlocking { patcher().toList() }
+                results.forEach { result ->
+                    result.exception?.let { throw AssertionError("Passcode relock application failed", it) }
+                }
+                assertTrue(results.any { it.patch == selection })
+                assertTrue(results.any { it.patch == readback })
+            }
+        } finally {
+            check(scratch.deleteRecursively())
+        }
+    }
+
     @Test fun mentionAllUsesSharedRowsOnPinnedPreview() = verifyMentionAllHooks(preview = true)
 
     @Test fun mentionAllUsesSharedRowsOnPinnedStable() = verifyMentionAllHooks(preview = false)
