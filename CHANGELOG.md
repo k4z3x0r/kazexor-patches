@@ -1,3 +1,18 @@
+## [1.164.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.22...v1.164.0-dev.23) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** run startup cleanup and settings snapshot with the attach context ([4c86452](https://github.com/k4z3x0r/kazexor-patches/commit/4c86452a2adc2f19912975ee2b886717852d6194))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa lỗi dọn tệp tạm và sao lưu cài đặt tự động bị bỏ qua khi mở Zalo
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/NOTICE)
+
 ## [1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.21...v1.164.0-dev.22) (2026-12-25)
 
 ### 🐛 Bug Fixes
