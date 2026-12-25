@@ -225,16 +225,24 @@ public final class Studio implements ConversationMenuRegistry.Contributor {
             if (owner == null) return sideColor;
             String id = MessageReminders.extractConvIdFromChatView(owner);
             if (!accessible(context, ac, id)) return sideColor;
-            SharedPreferences prefs = ZaxorPrefs.of(context);
-            int local = tint ? shade(prefs.getInt(key("tint", ac, id), 0), dark) : 0;
-            int strength = contrast ? prefs.getInt(LocalPolicy.P + "strength", 2) : 0;
-            int result = composeBubbleColor(original, sideColor, local, dark, strength);
-            if (!ac.equals(account()) || owner != chatOwner(row, ac)) return sideColor;
+            int result = bubbleColorFromPrefs(context, tint ? key("tint", ac, id) : null,
+                contrast, original, sideColor, dark);
+            if (!ac.equals(account()) || owner != chatOwner(row, ac)
+                    || !id.equals(MessageReminders.extractConvIdFromChatView(owner))) return sideColor;
             if (contrast) Transparency.hit("contrast");
             return result;
         } catch (RuntimeException | LinkageError unavailable) {
             return sideColor;
         }
+    }
+
+    static int bubbleColorFromPrefs(Context context, String tintKey, boolean contrast,
+            int original, int sideColor, boolean dark) {
+        // Each option has its own fallback. A restored value of the wrong type
+        // should not disable the other option or the independently set global color.
+        int local = tintKey != null ? shade(ZaxorPrefs.integer(context, tintKey, 0), dark) : 0;
+        int strength = contrast ? ZaxorPrefs.integer(context, LocalPolicy.P + "strength", 2) : 0;
+        return composeBubbleColor(original, sideColor, local, dark, strength);
     }
 
     static int composeBubbleColor(int original, int sideColor, int local, boolean dark, int strength) {

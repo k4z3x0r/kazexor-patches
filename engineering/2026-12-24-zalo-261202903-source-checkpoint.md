@@ -1106,3 +1106,15 @@ that path as ordinary conversation deletion or assume it has the
 same confirmation semantics. Device QA still needs separate regular
 contact, group, special-row and bulk cases; cancel must leave
 everything intact, and confirm must affect only the selected rows.
+
+### Conversation tint and contrast recover independently
+
+The shared bubble compositor now reads the two stored options with
+separate typed fallbacks. An invalid tint entry no longer discards a
+valid contrast setting; a malformed contrast restores its default
+strength without dropping a valid per-chat tint. Before returning
+that color the hook also rereads the conversation ID, so a presenter
+reused for another conversation cannot apply the earlier color.
+Added an unrun regression for restored wrong-type values. The broader
+Lab and presenter dependencies still prevent enabling this selection
+on 261202903; the change does not expand the preview catalog.

@@ -4,6 +4,8 @@
  */
 package app.zaxor.extension.zalo.settings;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
@@ -72,6 +74,26 @@ public class BubbleCompositionTest {
         Studio.bindChat(newChat, nested, "qa-two");
         assertSame(newChat, Studio.chatOwner(row, "qa-two"));
         assertNull(Studio.chatOwner(row, "default"));
+    }
+
+    @Test public void corruptTintAndContrastPreferencesDoNotDisableEachOther() {
+        Context context = RuntimeEnvironment.getApplication();
+        SharedPreferences prefs = ZaxorPrefs.of(context);
+        String tint = "test_bubble_tint", contrast = LocalPolicy.P + "strength";
+        int original = 0xff888888, side = 0xff0066ff;
+        try {
+            prefs.edit().putString(tint, "old").putInt(contrast, 3).apply();
+            assertEquals(LocalPolicy.contrast(side, true, 3),
+                Studio.bubbleColorFromPrefs(context, tint, true, original, side, true));
+
+            prefs.edit().putInt(tint, 2).putString(contrast, "old").apply();
+            assertEquals(LocalPolicy.contrast(Studio.shade(2, true), true, 2),
+                Studio.bubbleColorFromPrefs(context, tint, true, original, side, true));
+            assertEquals(Studio.shade(2, true),
+                Studio.bubbleColorFromPrefs(context, tint, false, original, side, true));
+        } finally {
+            prefs.edit().remove(tint).remove(contrast).apply();
+        }
     }
 
     public static class Bubble extends Drawable {
