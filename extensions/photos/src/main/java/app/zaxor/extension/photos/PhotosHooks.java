@@ -535,8 +535,10 @@ public final class PhotosHooks {
             recordHit("dcim_backup_control");
             return 0;
         }
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.ONLY_REAL_CAMERA_DCIM)) {
-            return -1;
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.FIX_DCIM_CLASSIFICATION)) {
+            if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.ONLY_REAL_CAMERA_DCIM)) {
+                return -1;
+            }
         }
         if (rawPath == null || rawPath.isEmpty()) return 0;
         String lower = rawPath.replace('\\', '/').toLowerCase(Locale.ROOT);
@@ -554,15 +556,6 @@ public final class PhotosHooks {
         boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.ENABLE_DCIM_BACKUP_CONTROL);
         if (active) recordHit("dcim_backup_control");
         return active;
-    }
-
-    public static boolean filterInCameraFolderFlag(boolean originalInCamera) {
-        if (!originalInCamera) return false;
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.FIX_DCIM_CLASSIFICATION)) {
-            return true;
-        }
-        recordHit("fix_dcim_classification");
-        return false;
     }
 
     public static boolean shouldRelaxLocalMediaReadGuard() {

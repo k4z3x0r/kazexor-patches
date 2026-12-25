@@ -591,7 +591,7 @@ public enum PhotosPatchFeature {
             "external_usb_otg_bridge",
             "External SD & USB OTG gallery bridge",
             "Cầu nối thẻ nhớ SD & USB OTG",
-            "Unlocks removable SD card and USB OTG storage volumes in Google Photos' local volume checks alongside the zero-root 2-phase SAF scanner.",
+            "Unlocks removable SD card and USB OTG storage volumes in Google Photos' local volume checks with a read-only MediaStore scan of removable drives.",
             "Mở khóa nhận diện thẻ nhớ SD & ổ USB OTG gắn ngoài trong bộ lọc ổ đĩa cục bộ của Photos, kết hợp máy quét SAF 2 pha không cần root.",
             "Uses stock Google Photos removable volume filtering (external USB OTG drives remain hidden).",
             "Dùng bộ lọc ổ đĩa mặc định của Google Photos (ổ USB OTG gắn ngoài sẽ không được lập chỉ mục tự động).",

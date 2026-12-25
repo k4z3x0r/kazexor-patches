@@ -2941,7 +2941,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 978,
+          "line": 971,
           "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
           "anchor": "if (ctx != null && (PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE) || profileScrub)) {",
           "originalLine": 952
@@ -3131,7 +3131,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1126,
+          "line": 1119,
           "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
           "anchor": "if (storyActivity == null || !PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_DOCK_STORY_TYPOGRAPHY)) {",
           "originalLine": 1083
@@ -3156,7 +3156,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 538,
+          "line": 539,
           "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
           "anchor": "if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.ONLY_REAL_CAMERA_DCIM)) {",
           "originalLine": 266
@@ -3959,7 +3959,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 199,
+        "line": 170,
         "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
         "anchor": "name = \"Lift 200 MiB media cap to 10 GiB (4K)\",",
         "originalLine": 199
@@ -4029,7 +4029,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 127,
+        "line": 98,
         "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
         "anchor": "name = \"Local, SD card & USB OTG media scanner\",",
         "originalLine": 127
@@ -4037,7 +4037,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1174,
+          "line": 1167,
           "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
           "anchor": "if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXTERNAL_USB_OTG_BRIDGE)) {",
           "originalLine": 1131
@@ -6263,7 +6263,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 955,
+          "line": 948,
           "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_PLAY_AUTO_UPDATES);",
           "originalLine": 309
@@ -6946,7 +6946,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 251,
+        "line": 222,
         "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
         "anchor": "name = \"Smart 4K upload cap, grace window & power guard\",",
         "originalLine": 251
@@ -6954,7 +6954,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 719,
+          "line": 712,
           "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
           "anchor": "if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_VIDEO_BACKUP_CAP)) {",
           "originalLine": 335
@@ -7243,7 +7243,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 278,
+        "line": 249,
         "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
         "anchor": "name = \"Timeline folder filter & filename EXIF date restorer\",",
         "originalLine": 278

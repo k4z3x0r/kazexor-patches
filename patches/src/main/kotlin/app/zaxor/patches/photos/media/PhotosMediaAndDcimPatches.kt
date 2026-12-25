@@ -87,35 +87,6 @@ val photosDcimBackupControlPatch = patch(
 
         ensurePhotosDcimHooked()
 
-        val candidates = mutableListOf<Pair<String, String>>()
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            if (!cls.photosHasString("Missing required properties:") || !cls.photosHasString(" inCameraFolder")) {
-                return@classDefForEach
-            }
-            for (m in cls.methods) {
-                if (m.returnType == "V" &&
-                    m.parameterTypes.map(CharSequence::toString) == listOf("Z") &&
-                    m.photosContainsIntLiteral(32)
-                ) {
-                    candidates += cls.type to m.name
-                }
-            }
-        }
-        val (ownerType, setterName) = candidates.firstOrNull()
-            ?: throw PatchException("Photos: LocalMedia inCameraFolder bitmask setter not found.")
-        val mutSetter = mutableClassDefBy(ownerType).methods.first {
-            it.name == setterName && it.returnType == "V" &&
-                it.parameterTypes.map(CharSequence::toString) == listOf("Z")
-        }
-        val boolParamReg = if (AccessFlags.STATIC.isSet(mutSetter.accessFlags)) "p0" else "p1"
-        mutSetter.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static/range { $boolParamReg .. $boolParamReg }, $HOOKS_CLASS->filterInCameraFolderFlag(Z)Z
-                move-result $boolParamReg
-            """.trimIndent(),
-        )
     }
 }
 
@@ -125,7 +96,7 @@ val photosDcimBackupControlPatch = patch(
 @Suppress("unused")
 val photosIndependentMediaScannerPatch = patch(
     name = "Local, SD card & USB OTG media scanner",
-    description = "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + zero-root 2-phase SAF scanner",
+    description = "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + read-only MediaStore scan of removable drives",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
