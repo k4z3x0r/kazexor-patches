@@ -486,6 +486,9 @@ public final class AuroraMultiLangDictionary {
             }
         }
 
+        String hubHit = AuroraHubStrings.lookup(code, trimmed);
+        if (hubHit != null) return hubHit;
+
         // 2. Shared 95-key core UI exact table.
         Map<String, String> exact = getExactIndex(code);
         String hit = exact.get(lowKey);
@@ -503,6 +506,8 @@ public final class AuroraMultiLangDictionary {
         String[][] rules = getPhraseRules(code);
         String result = trimmed;
         boolean changed = false;
+        // English left over after every matched phrase is taken out.
+        String remainder = replaceWordBoundaryIgnoreCase(trimmed, "Anti-Recall", " ");
         String antiRecallMapped = replaceWordBoundaryIgnoreCase(result, "Anti-Recall", "Recalled message vault");
         if (!antiRecallMapped.equals(result)) {
             result = antiRecallMapped;
@@ -518,13 +523,28 @@ public final class AuroraMultiLangDictionary {
             if (!replaced.equals(result)) {
                 result = replaced;
                 changed = true;
+                remainder = replaceWordBoundaryIgnoreCase(remainder, src, " ");
             }
         }
-        if (!changed) return english;
+        if (!changed || hasUntranslatedWords(remainder)) return english;
         if ("zh-tw".equals(code) || "zh-hk".equals(code) || "zh-cn".equals(code) || "ja".equals(code)) {
             result = collapseCjkSpaces(result);
         }
         return result;
+    }
+
+    private static final Set<String> NAMES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "aurora", "booking", "capcut", "facebook", "google", "instagram", "lite", "locket",
+            "messenger", "netflix", "photos", "tiktok", "youtube", "zalo"));
+
+    /** Product names, acronyms and tokens with digits may stay; any other English word may not. */
+    private static boolean hasUntranslatedWords(String remainder) {
+        for (String word : remainder.split("[^A-Za-z0-9]+")) {
+            if (word.length() < 2 || word.equals(word.toUpperCase(Locale.ROOT))) continue;
+            if (word.matches(".*[0-9].*") || NAMES.contains(word.toLowerCase(Locale.ROOT))) continue;
+            return true;
+        }
+        return false;
     }
 
     private static Map<String, String> getAppExactIndex(String code) {
