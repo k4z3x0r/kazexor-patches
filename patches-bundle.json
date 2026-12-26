@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T23:39:41",
-  "description": "## [1.164.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.23...v1.164.0-dev.24) (2026-12-25)\n\n### ✨ New Features\n\n* **locket:** add data, QR, share, brightness and sent-photo switches to Flag Lab ([053f4d3](https://github.com/k4z3x0r/kazexor-patches/commit/053f4d39fa8dd4c34bb42c54a693a3f1db2599ff))\n* **locket:** add flashlight switch and gated friend nicknames ([f83ad83](https://github.com/k4z3x0r/kazexor-patches/commit/f83ad83cbc04cb282cc3d97bc0ad24a560eda299))\n\n### 🐛 Bug Fixes\n\n* **locket:** skip constructors that reuse their own register, refresh evidence lines ([ad3ea0e](https://github.com/k4z3x0r/kazexor-patches/commit/ad3ea0e93db22870122a3057c1fa2d030c3ae66c))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.24/patches-1.164.0-dev.24.mpp",
+  "created_at": "2026-12-26T00:10:13",
+  "description": "## [1.164.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.24...v1.164.0-dev.25) (2026-12-26)\n\n### ✨ New Features\n\n* **messenger:** add 60 opt-in patches for Messenger 591.1.0.72.94 ([4c4d2c0](https://github.com/k4z3x0r/kazexor-patches/commit/4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.164.0-dev.25/patches-1.164.0-dev.25.mpp",
   "signature_download_url": "",
-  "version": "1.164.0-dev.24"
+  "version": "1.164.0-dev.25"
 }
