@@ -351,6 +351,24 @@ public enum LocketPatchFeature {
             "Hiện tùy chọn nhạc trong trình soạn chú thích của Locket.",
             false
     ),
+    PHOTO_FIT(
+            "lk_kx_photo_fit",
+            Section.CAMERA_CAPTURE,
+            "Full photo fit",
+            "Giữ trọn ảnh thư viện",
+            "Place a gallery photo on a blurred square instead of cropping it.",
+            "Đặt ảnh từ thư viện lên nền vuông làm mờ thay vì cắt ảnh.",
+            false
+    ),
+    LONG_CAPTIONS(
+            "lk_kx_long_captions",
+            Section.FEED_GOLD,
+            "Extended captions",
+            "Chú thích mở rộng",
+            "Raise the caption limit to 1000 characters and 100 lines. The server may still reject it.",
+            "Tăng giới hạn chú thích lên 1000 ký tự và 100 dòng. Máy chủ vẫn có thể từ chối.",
+            false
+    ),
     CAPTION_PACKS(
             "lk_kx_caption_packs",
             Section.FEED_GOLD,

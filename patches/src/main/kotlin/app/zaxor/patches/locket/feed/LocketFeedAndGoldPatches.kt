@@ -7,6 +7,7 @@
 
 package app.zaxor.patches.locket.feed
 
+import app.zaxor.patches.locket.shared.installDeletedMomentsGuardHook
 import app.zaxor.patches.locket.shared.installGoldBadgeHook
 import app.zaxor.patches.locket.shared.installGoldEntitlementHook
 import app.zaxor.patches.locket.shared.installHistoryVideoSoundHook
@@ -131,6 +132,7 @@ val locketMomentRecallVaultPatch = bytecodePatch(
     dependsOn(locketAuroraHubPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.RECALL_VAULT)
+        installDeletedMomentsGuardHook()
     }
 }
 

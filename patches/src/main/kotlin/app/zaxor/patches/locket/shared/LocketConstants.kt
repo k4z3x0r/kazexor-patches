@@ -62,6 +62,7 @@ internal object LocketFeatureId {
     const val POCKET_SHUTTER = "lk_kx_pocket_shutter"
     const val CAMERA_JPEG_LIMIT = "lk_kx_camera_jpeg_limit"
     const val GALLERY_IMPORT = "lk_kx_gallery_import"
+    const val PHOTO_FIT = "lk_kx_photo_fit"
 
     // 03 · Creative FX & Film Lab (9)
     const val FILM_FILTERS = "lk_kx_film_filters"
@@ -81,6 +82,7 @@ internal object LocketFeatureId {
     const val GOLD_SUITE = "lk_kx_gold_suite"
     const val AD_SHIELD = "lk_kx_ad_shield"
     const val CAPTIONS_OVERLAYS = "lk_kx_captions_overlays"
+    const val LONG_CAPTIONS = "lk_kx_long_captions"
     const val CAPTION_PHRASES = "lk_kx_caption_phrases"
     const val CAPTION_PACKS = "lk_kx_caption_packs"
     const val TIMESTAMPS_COPY = "lk_kx_timestamps_copy"

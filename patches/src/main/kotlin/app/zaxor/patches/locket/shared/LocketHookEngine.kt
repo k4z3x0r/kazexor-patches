@@ -32,12 +32,14 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val MEDIA_SOUND_TYPE = "Landroid/media/MediaActionSound;"
 private const val BITMAP_TYPE = "Landroid/graphics/Bitmap;"
@@ -836,4 +838,103 @@ internal fun MutableMethod.reportZoomState(setter: String) {
             invoke-static {p0, v0}, $HOOKS_CLASS->attachZoomCamera(Ljava/lang/Object;Ljava/lang/String;)V
         """.trimIndent(),
     )
+}
+
+private val deletedMomentsFingerprint = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    strings = listOf("users/*/deleted_moments"),
+)
+
+internal fun BytecodePatchContext.installDeletedMomentsGuardHook() {
+    deletedMomentsFingerprint.methodOrNull?.filterDeletedMomentsQuery()
+}
+
+internal fun MutableMethod.filterDeletedMomentsQuery() {
+    val body = instructions.toList()
+    if (body.any { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name == "deletedMomentsSince" }) return
+    val path = body.indexOfFirst {
+        ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == "users/*/deleted_moments"
+    }
+    val bound = body.subList(0, path).indexOfLast {
+        val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+        ref?.definingClass == "Ljava/time/Instant;" && ref.name == "getEpochSecond"
+    }
+    check(bound >= 0) { "Unexpected Locket deleted moments query" }
+    val register = (body[bound] as FiveRegisterInstruction).registerC
+    addInstructions(
+        bound,
+        """
+            invoke-static/range {v$register .. v$register}, $HOOKS_CLASS->deletedMomentsSince(Ljava/time/Instant;)Ljava/time/Instant;
+            move-result-object v$register
+        """.trimIndent(),
+    )
+}
+
+private val pickerResultFingerprint = Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Landroid/content/Intent;", "I"),
+    strings = listOf("androidx.activity.result.contract.extra.PERMISSIONS"),
+)
+
+internal fun BytecodePatchContext.installPhotoFitHook() = pickerResultFingerprint.method.filterPickedPhoto()
+
+internal fun MutableMethod.filterPickedPhoto() {
+    val body = instructions.toList()
+    val end = body.indexOfLast { it.opcode == Opcode.RETURN_OBJECT }
+    val cast = body.subList(0, end).indexOfLast { it.opcode == Opcode.CHECK_CAST }
+    val register = (body[end] as OneRegisterInstruction).registerA
+    check(
+        cast >= 0 && end - cast == 1 && (body[cast] as OneRegisterInstruction).registerA == register &&
+            ((body[cast] as ReferenceInstruction).reference as TypeReference).type == "Landroid/net/Uri;",
+    ) { "Unexpected Locket picker result code" }
+    addInstructions(
+        cast + 1,
+        """
+            invoke-static/range {v$register .. v$register}, $HOOKS_CLASS->fitPickedPhoto(Landroid/net/Uri;)Landroid/net/Uri;
+            move-result-object v$register
+        """.trimIndent(),
+    )
+}
+
+private const val CAPTION_CHARS = 200
+private const val CAPTION_LINES = 4
+
+internal fun BytecodePatchContext.installCaptionLimitHook() {
+    val targets = mutableListOf<Triple<String, String, List<CharSequence>>>()
+    classDefForEach { cls ->
+        if (cls.type.startsWith("Lapp/zaxor/")) return@classDefForEach
+        for (method in cls.methods) {
+            val body = method.implementation?.instructions?.toList() ?: continue
+            if (captionLimitSites(body) != null) targets += Triple(cls.type, method.name, method.parameterTypes)
+        }
+    }
+    check(targets.size == 2) { "Expected 2 Locket caption validators, found ${targets.size}" }
+    for ((owner, name, params) in targets) {
+        mutableClassDefBy(owner).methods.single { it.name == name && it.parameterTypes == params }.raiseCaptionLimits()
+    }
+}
+
+private fun captionLimitSites(body: List<Instruction>): List<Pair<Int, String>>? {
+    fun Instruction.literal(value: Int) =
+        (this as? NarrowLiteralInstruction)?.narrowLiteral == value && this is OneRegisterInstruction
+    val chars = body.indices.filter { i ->
+        i >= 2 && body[i].literal(CAPTION_CHARS) &&
+            ((body[i - 2] as? ReferenceInstruction)?.reference as? MethodReference)?.let {
+                it.definingClass == "Ljava/lang/String;" && it.name == "length"
+            } == true
+    }
+    val lines = chars.mapNotNull { start ->
+        (start + 1..minOf(start + 8, body.lastIndex)).firstOrNull { body[it].literal(CAPTION_LINES) }
+    }
+    if (lines.isEmpty()) return null
+    return chars.map { it to "captionCharLimit" } + lines.map { it to "captionLineLimit" }
+}
+
+internal fun MutableMethod.raiseCaptionLimits() {
+    val sites = checkNotNull(captionLimitSites(instructions.toList())) { "No caption limit here" }
+    for ((index, hook) in sites.sortedByDescending { it.first }) {
+        val register = (instructions.elementAt(index) as OneRegisterInstruction).registerA
+        replaceInstruction(index, "invoke-static {}, $HOOKS_CLASS->$hook()I")
+        addInstructions(index + 1, "move-result v$register")
+    }
 }

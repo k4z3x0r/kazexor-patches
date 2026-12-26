@@ -673,4 +673,32 @@ public final class LocketHooks {
         }
         return false;
     }
+
+    public static java.time.Instant deletedMomentsSince(java.time.Instant since) {
+        return shouldKeepDeletedMoments() ? java.time.Instant.parse("2100-01-01T00:00:00Z") : since;
+    }
+
+    public static boolean shouldKeepDeletedMoments() {
+        if (LocketSettings.isActive(LocketPatchFeature.RECALL_VAULT)) {
+            AuroraHookHealth.recordHookHit("locket_recall_vault");
+            return true;
+        }
+        return false;
+    }
+
+    public static int captionCharLimit() {
+        return LocketSettings.isActive(LocketPatchFeature.LONG_CAPTIONS) ? 1000 : 200;
+    }
+
+    public static int captionLineLimit() {
+        return LocketSettings.isActive(LocketPatchFeature.LONG_CAPTIONS) ? 100 : 4;
+    }
+
+    public static android.net.Uri fitPickedPhoto(android.net.Uri source) {
+        Context context = LocketSettings.getAppContext();
+        if (source == null || context == null || !LocketSettings.isActive(LocketPatchFeature.PHOTO_FIT)) return source;
+        android.net.Uri fitted = LocketPhotoFit.fit(context, source);
+        if (fitted != source) AuroraHookHealth.recordHookHit("locket_photo_fit");
+        return fitted;
+    }
 }

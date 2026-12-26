@@ -101,6 +101,8 @@ public final class LocketSettings {
             case UPDATE_BYPASS:
             case GOLD_SUITE:
             case RECALL_VAULT:
+            case PHOTO_FIT:
+            case LONG_CAPTIONS:
             case GHOST_MODE:
             case HISTORY_SOUND:
             case VOLUME_ZOOM:
