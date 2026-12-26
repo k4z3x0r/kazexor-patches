@@ -1,3 +1,14 @@
+## [1.164.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.29...v1.164.0-dev.30) (2026-12-26)
+
+### ✨ New Features
+
+* **photos:** add Quota Hogs to list the cloud items that use account storage ([be36b26](https://github.com/k4z3x0r/kazexor-patches/commit/be36b2671cbb509315261c414a177aef0c849f89))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.30/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.30/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.30/NOTICE)
+
 ## [1.164.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.28...v1.164.0-dev.29) (2026-12-26)
 
 ### 🐛 Bug Fixes
