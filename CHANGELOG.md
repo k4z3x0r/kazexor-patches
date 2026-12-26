@@ -1,3 +1,18 @@
+## [1.164.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.25...v1.164.0-dev.26) (2026-12-26)
+
+### ✨ New Features
+
+* **zalo:** raise the account switch limit from 3 to 10 ([b75a742](https://github.com/k4z3x0r/kazexor-patches/commit/b75a7426415ebd13176b482bb92cf9b8cad413ce))
+
+
+### Tiếng Việt
+
+* **zalo:** Nâng giới hạn chuyển tài khoản Zalo từ 3 lên 10
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/NOTICE)
+
 ## [1.164.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.24...v1.164.0-dev.25) (2026-12-26)
 
 ### ✨ New Features
