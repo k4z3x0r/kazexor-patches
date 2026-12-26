@@ -3601,7 +3601,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloRemoteConfigPatch.kt",
-          "line": 464,
+          "line": 496,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "attachZaxorSettings(\"attachHiddenZaloFeatures\")",
           "originalLine": 425
