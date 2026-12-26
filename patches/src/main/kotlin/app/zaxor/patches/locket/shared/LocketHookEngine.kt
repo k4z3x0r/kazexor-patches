@@ -129,6 +129,102 @@ internal fun BytecodePatchContext.installNimbusAdShieldHook() {
         ?.injectVoidGuard("shouldBlockAds")
 }
 
+private val goldEntitlementEnumFingerprint = Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    strings = listOf("app_icon_picker", "longer_video", "unlimited_friends"),
+)
+
+internal fun BytecodePatchContext.installGoldEntitlementHook() {
+    val enumType = goldEntitlementEnumFingerprint.methodOrNull?.definingClass ?: return
+    classDefForEach { cls ->
+        val hasTargetMethod = cls.methods.any { m ->
+            m.returnType == "Z" && m.parameterTypes.map { it.toString() } == listOf(enumType)
+        }
+        val hasInit = cls.methods.any { m ->
+            m.name == "<init>" && m.parameterTypes.size == 10 &&
+                m.parameterTypes[0].toString() == "Z" &&
+                m.parameterTypes[1].toString() == "Ljava/util/Map;"
+        }
+        if (hasTargetMethod && hasInit) {
+            val mutable = mutableClassDefBy(cls.type)
+            val checkMethod = mutable.methods.first { m ->
+                m.returnType == "Z" && m.parameterTypes.map { it.toString() } == listOf(enumType)
+            }
+            if (checkMethod.instructions.none {
+                    val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+                    ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBoolean"
+                }
+            ) {
+                val returnIndices = checkMethod.instructions.withIndex()
+                    .filter { it.value.opcode == Opcode.RETURN }
+                    .map { it.index }
+                    .asReversed()
+                for (retIdx in returnIndices) {
+                    val reg = (checkMethod.instructions.elementAt(retIdx) as OneRegisterInstruction).registerA
+                    checkMethod.addInstructions(
+                        retIdx,
+                        """
+                            invoke-static {v$reg}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
+                            move-result v$reg
+                        """.trimIndent(),
+                    )
+                }
+            }
+            val ctor = mutable.methods.first { m ->
+                m.name == "<init>" && m.parameterTypes.size == 10 &&
+                    m.parameterTypes[0].toString() == "Z"
+            }
+            if (ctor.instructions.take(4).none {
+                    val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+                    ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBoolean"
+                }
+            ) {
+                ctor.addInstructions(
+                    0,
+                    """
+                        invoke-static {p1}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
+                        move-result p1
+                    """.trimIndent(),
+                )
+            }
+        }
+    }
+}
+
+private val goldBadgeStateFingerprint = Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Boolean;", "Ljava/lang/Boolean;"),
+    custom = { _, classDef ->
+        classDef.methods.any { m ->
+            m.returnType == classDef.type &&
+                m.parameterTypes.map { it.toString() } == listOf(
+                    classDef.type,
+                    "Ljava/lang/Boolean;",
+                    "Ljava/lang/Boolean;",
+                    "I",
+                )
+        }
+    },
+)
+
+internal fun BytecodePatchContext.installGoldBadgeHook() {
+    val method = goldBadgeStateFingerprint.methodOrNull ?: return
+    if (method.instructions.any {
+            val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+            ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBadgeState"
+        }
+    ) return
+    method.addInstructions(
+        0,
+        """
+            invoke-static {p1, p2}, $HOOKS_CLASS->resolveGoldBadgeState(Ljava/lang/Boolean;Ljava/lang/Boolean;)Ljava/lang/Boolean;
+            move-result-object p1
+        """.trimIndent(),
+    )
+}
+
 internal fun BytecodePatchContext.installTelemetryShieldHooks() {
     val targets = listOf(
         "Lcom/appsflyer/AppsFlyerLib;" to "start",

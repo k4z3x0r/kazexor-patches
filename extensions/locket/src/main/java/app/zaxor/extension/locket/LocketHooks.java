@@ -327,6 +327,23 @@ public final class LocketHooks {
             case "android_user_data_export_enabled":
                 if (LocketSettings.isActive(LocketPatchFeature.CLEAN_SAVE)) return "true";
                 break;
+            case "android_gold_subscription_override":
+                if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) return "true";
+                break;
+            case "android_subscribe_gold_button_enabled":
+            case "android_paywall_subscription_option_v2_enabled":
+            case "android_history_friend_card_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) return "false";
+                break;
+            case "android_upsell_features":
+                if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) return "{}";
+                break;
+            case "android_overlay_items_enabled":
+            case "android_rollcall_enabled":
+            case "android_year_of_the_horse_icon_enabled":
+            case "android_widget_frame_event_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) return "true";
+                break;
             case "quick_reaction_params":
                 if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) return reactionConfig(stockValue);
                 break;
@@ -338,6 +355,22 @@ public final class LocketHooks {
 
     private static boolean presetEnabled(LocketSettings.UiFlag preset) {
         return LocketSettings.preset(preset);
+    }
+
+    public static boolean resolveGoldBoolean(boolean stockGold) {
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) {
+            AuroraHookHealth.recordHookHit("locket_gold_boolean");
+            return true;
+        }
+        return stockGold;
+    }
+
+    public static Boolean resolveGoldBadgeState(Boolean server, Boolean pending) {
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) {
+            AuroraHookHealth.recordHookHit("locket_gold_badge");
+            return Boolean.TRUE;
+        }
+        return server;
     }
 
     private static final String[] SHARE_TARGETS = {"Messages", "WhatsApp", "Messenger", "Telegram", "Zalo",

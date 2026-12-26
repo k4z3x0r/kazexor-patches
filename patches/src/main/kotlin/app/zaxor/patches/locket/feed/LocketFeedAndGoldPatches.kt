@@ -7,6 +7,8 @@
 
 package app.zaxor.patches.locket.feed
 
+import app.zaxor.patches.locket.shared.installGoldBadgeHook
+import app.zaxor.patches.locket.shared.installGoldEntitlementHook
 import app.zaxor.patches.locket.shared.installHistoryVideoSoundHook
 import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.locket.settings.locketAuroraHubPatch
@@ -25,9 +27,11 @@ val locketLocalGoldSuitePatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_GOLD)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(locketConfigReaderPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.GOLD_SUITE)
+        installGoldBadgeHook()
+        installGoldEntitlementHook()
     }
 }
 
