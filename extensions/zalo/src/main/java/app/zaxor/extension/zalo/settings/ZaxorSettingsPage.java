@@ -5497,6 +5497,7 @@ public final class ZaxorSettingsPage {
             (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.AUTO_REPLY_GROUPS, checked).apply());
 
         for (View c : children) c.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        app.zaxor.extension.zalo.messages.AiChat.addSettingsRows(group, context, darkMode, vietnamese);
     }
 
     private static void promptEditAutoReplyText(Context context, boolean darkMode, boolean vi, Runnable onSaved) {

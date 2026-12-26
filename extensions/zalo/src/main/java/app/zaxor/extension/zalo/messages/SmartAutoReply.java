@@ -212,6 +212,7 @@ public final class SmartAutoReply {
         LAST_REPLIED_AT_MS.clear();
         SESSION_REPLY_COUNTS.clear();
         SENT_COUNT.set(0);
+        AiChat.reset();
     }
 
     /** Pure eligibility check (unit-tested directly). */
@@ -258,7 +259,7 @@ public final class SmartAutoReply {
         try {
             if (notification == null || myuBuilder == null) return;
             Context context = ZaloEnv.appContext(Patch.SMART_AUTO_REPLY);
-            if (!isEnabled(context)) return;
+            if (context == null) return;
 
             String convId = extractConvId(myuBuilder);
             String ownAccount = ZaloEnv.currentAccount(Patch.SMART_AUTO_REPLY);
@@ -269,8 +270,16 @@ public final class SmartAutoReply {
                 || ReadOnlyChats.isChatLocked(context, convId);
             if (protectedChat) return;
 
+            Notification.Action replyAction = findReplyAction(notification);
+            if (replyAction == null) return;
+            // An AI chat replaces the fixed away reply there, whether or not the away switch is on.
             Bundle extras = notification.extras;
             String extraType = extras != null ? extras.getString("EXTRA_KEY_TYPE") : null;
+            if (shouldReply(true, true, convId, ownAccount, notification.category, extraType,
+                    notification.flags, -1L, 0L, 1)
+                    && AiChat.onNotification(context, convId, notification, replyAction)) return;
+            if (!isEnabled(context)) return;
+
             // Never send robotic auto-replies to VIP family/partner contacts configured in Work Quiet Schedule.
             if (isLinkedToQuietSchedule(context) && extras != null) {
                 CharSequence titleCs = extras.getCharSequence(Notification.EXTRA_TITLE);
@@ -280,9 +289,6 @@ public final class SmartAutoReply {
                     return;
                 }
             }
-            Notification.Action replyAction = findReplyAction(notification);
-            if (replyAction == null) return;
-
             long now = SystemClock.elapsedRealtime();
             int cooldown = cooldownMinutes(context);
             boolean groups = includeGroups(context);
@@ -357,17 +363,7 @@ public final class SmartAutoReply {
     private static void dispatchRemoteInputReply(
             Context context, Notification.Action action, String message, String convId, long reservedAt, int cooldownMin) {
         try {
-            RemoteInput[] inputs = action.getRemoteInputs();
-            if (inputs == null || inputs.length == 0) return;
-            Intent fillIn = new Intent();
-            Bundle results = new Bundle();
-            for (RemoteInput input : inputs) {
-                if (input != null && input.getResultKey() != null) {
-                    results.putCharSequence(input.getResultKey(), message);
-                }
-            }
-            RemoteInput.addResultsToIntent(inputs, fillIn, results);
-            action.actionIntent.send(context, 0, fillIn);
+            send(context, action, message);
             SENT_COUNT.incrementAndGet();
             Hits.smartAutoReply();
             ZaxorLog.i(Patch.SMART_AUTO_REPLY, TAG, "sent auto-reply via RemoteInput");
@@ -382,6 +378,20 @@ public final class SmartAutoReply {
             SESSION_REPLY_COUNTS.computeIfPresent(convId, (k, v) -> v <= 1 ? null : (v - 1));
             ZaxorLog.w(Patch.SMART_AUTO_REPLY, TAG, "RemoteInput auto-reply dispatch failed", failure);
         }
+    }
+
+    static void send(Context context, Notification.Action action, String message)
+            throws android.app.PendingIntent.CanceledException {
+        RemoteInput[] inputs = action.getRemoteInputs();
+        Intent fillIn = new Intent();
+        Bundle results = new Bundle();
+        for (RemoteInput input : inputs) {
+            if (input != null && input.getResultKey() != null) {
+                results.putCharSequence(input.getResultKey(), message);
+            }
+        }
+        RemoteInput.addResultsToIntent(inputs, fillIn, results);
+        action.actionIntent.send(context, 0, fillIn);
     }
 
     private static String extractConvId(Object myuBuilder) {
