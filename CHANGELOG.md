@@ -1,3 +1,420 @@
+## [1.164.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.26...v1.164.0-dev.27) (2026-12-26)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/NOTICE)
+
+## [1.164.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.25...v1.164.0-dev.26) (2026-12-26)
+
+### ✨ New Features
+
+* **zalo:** raise the account switch limit from 3 to 10 ([b75a742](https://github.com/k4z3x0r/kazexor-patches/commit/b75a7426415ebd13176b482bb92cf9b8cad413ce))
+
+
+### Tiếng Việt
+
+* **zalo:** Nâng giới hạn chuyển tài khoản Zalo từ 3 lên 10
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.26/NOTICE)
+
+## [1.164.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.24...v1.164.0-dev.25) (2026-12-26)
+
+### ✨ New Features
+
+* **messenger:** add 60 opt-in patches for Messenger 591.1.0.72.94 ([4c4d2c0](https://github.com/k4z3x0r/kazexor-patches/commit/4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.25/NOTICE)
+
+## [1.164.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.23...v1.164.0-dev.24) (2026-12-25)
+
+### ✨ New Features
+
+* **locket:** add data, QR, share, brightness and sent-photo switches to Flag Lab ([053f4d3](https://github.com/k4z3x0r/kazexor-patches/commit/053f4d39fa8dd4c34bb42c54a693a3f1db2599ff))
+* **locket:** add flashlight switch and gated friend nicknames ([f83ad83](https://github.com/k4z3x0r/kazexor-patches/commit/f83ad83cbc04cb282cc3d97bc0ad24a560eda299))
+
+### 🐛 Bug Fixes
+
+* **locket:** skip constructors that reuse their own register, refresh evidence lines ([ad3ea0e](https://github.com/k4z3x0r/kazexor-patches/commit/ad3ea0e93db22870122a3057c1fa2d030c3ae66c))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.24/NOTICE)
+
+## [1.164.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.22...v1.164.0-dev.23) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** run startup cleanup and settings snapshot with the attach context ([4c86452](https://github.com/k4z3x0r/kazexor-patches/commit/4c86452a2adc2f19912975ee2b886717852d6194))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa lỗi dọn tệp tạm và sao lưu cài đặt tự động bị bỏ qua khi mở Zalo
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.23/NOTICE)
+
+## [1.164.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.21...v1.164.0-dev.22) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** credit Google on translations it serves ([7d7a681](https://github.com/k4z3x0r/kazexor-patches/commit/7d7a68132cdaefa251310f01111486ff8a214aae))
+
+
+### Tiếng Việt
+
+* **zalo:** Nhãn dưới bản dịch ghi Google Dịch khi bật công tắc dịch
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.22/NOTICE)
+
+## [1.164.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.20...v1.164.0-dev.21) (2026-12-25)
+
+### ✨ New Features
+
+* **locket:** add popup preset and gated receipt, history sound, zoom hooks ([199920b](https://github.com/k4z3x0r/kazexor-patches/commit/199920b80f9b29a9c26357f2520b3f1729c83f6c))
+* **locket:** publish hardware button zoom for build 688 ([65cd39d](https://github.com/k4z3x0r/kazexor-patches/commit/65cd39dce80127c065189d8442ddb2d3afcf7808))
+
+### 🐛 Bug Fixes
+
+* **netflix:** match skip states by button text and harden autoplay binding ([7e73f9c](https://github.com/k4z3x0r/kazexor-patches/commit/7e73f9c4b44b03c7de4b2e8546a138e924ee5b22))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.21/NOTICE)
+
+## [1.164.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.19...v1.164.0-dev.20) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** send a browser agent so Google does not redirect translation requests ([b4560a8](https://github.com/k4z3x0r/kazexor-patches/commit/b4560a8ed68515c58eab300a2f1718ff57749957))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa dịch tin nhắn báo không kết nối được máy chủ
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.20/NOTICE)
+
+## [1.164.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.18...v1.164.0-dev.19) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** route the native Translate action through Google with a second route ([fee2bce](https://github.com/k4z3x0r/kazexor-patches/commit/fee2bce06ab4030375f15e6aac196fce520506ee))
+
+
+### Tiếng Việt
+
+* **zalo:** Nút Dịch sẵn có của Zalo hiện bản dịch Google ngay trong bong bóng; tự đổi máy chủ khi Google chặn theo IP
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.19/NOTICE)
+
+## [1.164.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.17...v1.164.0-dev.18) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** run message menu items when the host rebuilds the chat session ([549cfb8](https://github.com/k4z3x0r/kazexor-patches/commit/549cfb80a35307214869ee333b5af7f4ea704b1f))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa lỗi bấm Dịch tin nhắn và các mục menu KazeXor khác không phản hồi
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.18/NOTICE)
+
+## [1.164.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.16...v1.164.0-dev.17) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** log why a message menu tap is dropped ([4c9edd6](https://github.com/k4z3x0r/kazexor-patches/commit/4c9edd66ebb8b767b7e965d0d03c81f29e8e6005))
+
+
+### Tiếng Việt
+
+* **zalo:** Ghi nhật ký chẩn đoán khi bấm mục menu tin nhắn không có phản hồi
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.17/NOTICE)
+
+## [1.164.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.15...v1.164.0-dev.16) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** apply Hub-controlled patches by default ([0b5400a](https://github.com/k4z3x0r/kazexor-patches/commit/0b5400a4bd234a013bf855dcdef390b2f2e2e572))
+
+
+### Tiếng Việt
+
+* **zalo:** Bật sẵn lại 6 bản vá điều khiển được trong Hub: chụp màn hình chat bảo vệ, ghi âm cuộc gọi, đổi biểu tượng app, thanh kính PrismGlass, tăng tốc thông báo, chặn theo dõi (mặc định từ 66 lên 72)
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.16/NOTICE)
+
+## [1.164.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.14...v1.164.0-dev.15) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** hide online dots, collapse chat header buttons, OSM location picker ([6be3d77](https://github.com/k4z3x0r/kazexor-patches/commit/6be3d77845e83a95aeca9207e5842c776c294db0))
+
+
+### Tiếng Việt
+
+* **zalo:** Thêm công tắc ẩn chấm xanh đang hoạt động trên ảnh đại diện (tắt sẵn)
+* **zalo:** Thêm công tắc thu gọn nút trên đầu khung chat, chỉ giữ nút ⋮ (tắt sẵn)
+* **zalo:** Màn chia sẻ vị trí có nút Bản đồ OSM để chọn điểm hoặc nhập toạ độ và chép link
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.15/NOTICE)
+
+## [1.164.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.13...v1.164.0-dev.14) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** read friends from the per-account friend table ([820e61e](https://github.com/k4z3x0r/kazexor-patches/commit/820e61e63df2918027df1d579b0b3752b8733d35))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa thông báo xóa kết bạn đếm 0 bạn bè
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.14/NOTICE)
+
+## [1.164.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.12...v1.164.0-dev.13) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** retry and explain failed friend list reads ([64ae617](https://github.com/k4z3x0r/kazexor-patches/commit/64ae617cda9467bb18f41fa33f1444a12883071a))
+
+
+### Tiếng Việt
+
+* **zalo:** Lịch sử xóa kết bạn đọc lại danh sách khi mở và báo lý do nếu không đọc được
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.13/NOTICE)
+
+## [1.164.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.11...v1.164.0-dev.12) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** read the friend table through Zalo's own database helper ([ceff626](https://github.com/k4z3x0r/kazexor-patches/commit/ceff6266eb93fa6430347cd34ee24a12ff567b9d))
+
+
+### Tiếng Việt
+
+* **zalo:** Sửa lỗi thông báo xóa kết bạn không đọc được danh sách bạn bè
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.12/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.12/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.12/NOTICE)
+
+## [1.164.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.10...v1.164.0-dev.11) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** unfriend alerts, name variable in slash snippets, warm and cool call presets ([eb8340e](https://github.com/k4z3x0r/kazexor-patches/commit/eb8340eedb721ea0b14eb1a24933226a5d995cb3))
+
+
+### Tiếng Việt
+
+* **zalo:** Thông báo khi một người không còn trong danh sách bạn bè, có lịch sử trong Aurora Hub (tắt sẵn)
+* **zalo:** Lệnh / hỗ trợ {name} hoặc {ten} để điền tên người đang chat
+* **zalo:** Thêm tông màu ấm và lạnh cho camera gọi video
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.11/NOTICE)
+
+## [1.164.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.9...v1.164.0-dev.10) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** per-chat translation language, per-group switch off, fuller settings backup ([7f96453](https://github.com/k4z3x0r/kazexor-patches/commit/7f96453495a047e4fe87ee611c115f0a46ab7841))
+
+
+### Tiếng Việt
+
+* **zalo:** Dịch tin nhắn nhớ ngôn ngữ theo từng cuộc trò chuyện
+* **zalo:** Nhấn giữ tiêu đề nhóm trong Aurora Hub để tắt riêng nhóm đó
+* **zalo:** Sao lưu cài đặt giữ thêm công tắc Voice DSP, trả lời tự động theo giờ yên lặng, danh sách ghi âm, tab hộp thư
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.10/NOTICE)
+
+## [1.164.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.8...v1.164.0-dev.9) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** make six heavy or sensitive patches opt-in and regroup into eight categories ([b3de049](https://github.com/k4z3x0r/kazexor-patches/commit/b3de04989a0f4097c6865696636ff786e6aa6342))
+
+
+### Tiếng Việt
+
+* **zalo:** Tắt mặc định 6 bản vá nhạy cảm hoặc nặng, gom còn 8 nhóm, giữ nguyên tên 85 bản vá
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.9/NOTICE)
+
+## [1.164.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.7...v1.164.0-dev.8) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** bilingual update dialog, prompt only for releases that change Zalo ([4729ac7](https://github.com/k4z3x0r/kazexor-patches/commit/4729ac78243bc002c5bca9463d83ae854f049bf3))
+
+
+### Tiếng Việt
+
+* **zalo:** Thông báo cập nhật hiện tiếng Việt trước, chỉ nhắc khi bản mới có thay đổi cho Zalo
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.8/NOTICE)
+
+## [1.164.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.6...v1.164.0-dev.7) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** add block-calls to the chat menu and accept MicroG-RE maps ([2a43a41](https://github.com/k4z3x0r/kazexor-patches/commit/2a43a41155b49257c249ea5d45481213a3d1d3ee))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.7/NOTICE)
+
+## [1.164.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.5...v1.164.0-dev.6) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep the composer mic icon full size under liquid glass ([f7279db](https://github.com/k4z3x0r/kazexor-patches/commit/f7279dbbb10182ac99b6542a905861757506d95a))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.6/NOTICE)
+
+## [1.164.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.4...v1.164.0-dev.5) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep a refused settings switch drawn as off ([16ea443](https://github.com/k4z3x0r/kazexor-patches/commit/16ea4430b09e4309ba56900eccaaee587625ee65))
+* **zalo:** stop Ghost Mode from enabling hidden story views on exit ([359cfb9](https://github.com/k4z3x0r/kazexor-patches/commit/359cfb9247fbd26820388a06181e88c538ed83a0))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.5/NOTICE)
+
+## [1.164.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.3...v1.164.0-dev.4) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** add 26.12.02.r1 (261202911) target across all 85 patches ([ffdd1a9](https://github.com/k4z3x0r/kazexor-patches/commit/ffdd1a973db067e8f11caf278ed57f8128a24a73))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.4/NOTICE)
+
+## [1.164.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.2...v1.164.0-dev.3) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **zalo:** require complete 26.12.02 catalog coverage ([7a38442](https://github.com/k4z3x0r/kazexor-patches/commit/7a38442960c35f6cd190a6ceb2528a412e1278c8))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.3/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.3/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.3/NOTICE)
+
+## [1.164.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.1...v1.164.0-dev.2) (2026-12-25)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.2/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.2/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.2/NOTICE)
+
+## [1.164.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.163.0...v1.164.0-dev.1) (2026-12-25)
+
+### ✨ New Features
+
+* **zalo:** port all 85 patches to 26.12.02 (261202903) and fix extension unit tests ([5bc2d95](https://github.com/k4z3x0r/kazexor-patches/commit/5bc2d95593e2585daa8572346101767a23a20707))
+* **zalo:** port keyword rules and mention-all mute to 26.12.02 ([72557ae](https://github.com/k4z3x0r/kazexor-patches/commit/72557ae0ea79ffb5c40643474243e2a65241783f))
+* **zalo:** port native passcode relock timer to 26.12.02 ([aaa3e4c](https://github.com/k4z3x0r/kazexor-patches/commit/aaa3e4cbafc673703cd305418255019664f2216a))
+
+### 🐛 Bug Fixes
+
+* **ci:** update omega audit and zalo preview verifier for full 85-patch 26.12.02 port ([d24b629](https://github.com/k4z3x0r/kazexor-patches/commit/d24b62934e269c1426d543be33232bc85cffd878))
+* **zalo:** align inbox filter choices with available row bindings ([18d694f](https://github.com/k4z3x0r/kazexor-patches/commit/18d694f20b9f20db6ec5fefdb5d379fd23214f1c))
+* **zalo:** apply keyword rules after stock account validation ([9123ab1](https://github.com/k4z3x0r/kazexor-patches/commit/9123ab1f65490bcf1094e178597fae7b5b9acc12))
+* **zalo:** bind contact sounds to notification subtype and respect mute ([ce1c078](https://github.com/k4z3x0r/kazexor-patches/commit/ce1c07803ecb4ad616fa111a5058ae68969d93cb))
+* **zalo:** bind explicit chat export and entity scan to the requesting account ([7ce9e99](https://github.com/k4z3x0r/kazexor-patches/commit/7ce9e994173e7e77d35b0a152b4dd1ee40ca91f2))
+* **zalo:** bind per-chat rendering to the originating account ([c698aed](https://github.com/k4z3x0r/kazexor-patches/commit/c698aedaceb767c0ee49389b920ec5b9f6cb842a))
+* **zalo:** bind preview message actions to their original menu session ([e0400cd](https://github.com/k4z3x0r/kazexor-patches/commit/e0400cdaf60a079f2b7a59dd7c78192b15fda2ac))
+* **zalo:** bind wall picker results to the originating composer ([80cc160](https://github.com/k4z3x0r/kazexor-patches/commit/80cc16052592e70c653ccfa2b82ee17baa4fd884))
+* **zalo:** confine screen-off relock receiver to the main process ([80f7ae0](https://github.com/k4z3x0r/kazexor-patches/commit/80f7ae02adea9692608df6294dbecad76588a35b))
+* **zalo:** confirm relationship actions against the original click binding ([ccf2c23](https://github.com/k4z3x0r/kazexor-patches/commit/ccf2c2399b4bb2a87656fe51a9153188077a90c5))
+* **zalo:** deliver OCR only to its originating image window ([4b36a75](https://github.com/k4z3x0r/kazexor-patches/commit/4b36a753fdd8ce4033717395a7ce651d40c3c94a))
+* **zalo:** discard stale media inspector reports ([c236894](https://github.com/k4z3x0r/kazexor-patches/commit/c236894234a096cca2e74d633fa26c86478731ba))
+* **zalo:** discard wall picker results after comment presenter rebinding ([1f57036](https://github.com/k4z3x0r/kazexor-patches/commit/1f570361fc9a59667959ed25e98a6b6d3117cead))
+* **zalo:** gate the profile visit promotion at its display decision ([b948b5a](https://github.com/k4z3x0r/kazexor-patches/commit/b948b5a0145b02356c0189c1df6438cb8052183d))
+* **zalo:** isolate nine shared Wave V runtime controls by selection ([b669a3d](https://github.com/k4z3x0r/kazexor-patches/commit/b669a3d64681a852ff9ead0da62a4bced92dfa98))
+* **zalo:** isolate search contacts from stale filtering state ([583c926](https://github.com/k4z3x0r/kazexor-patches/commit/583c92694ff1d6a290dce60320c7cdd5aa96b7b8))
+* **zalo:** isolate slide selection by conversation popover ([642209a](https://github.com/k4z3x0r/kazexor-patches/commit/642209a9b96ec322e49802b8d93dfe9644e06bb5))
+* **zalo:** isolate voice accessibility from window resume failures ([b2b9609](https://github.com/k4z3x0r/kazexor-patches/commit/b2b96096dac28f2d2b58f4e6da2fcc184efe6244))
+* **zalo:** keep inbox tag badges independent of filter tabs ([1185b35](https://github.com/k4z3x0r/kazexor-patches/commit/1185b354bd99730fa357cc432c05d8847d4ba2e1))
+* **zalo:** keep native search tab sizing under Glass ([1221c52](https://github.com/k4z3x0r/kazexor-patches/commit/1221c52496e161b096565f49b3dfdd9a8a13ce4a))
+* **zalo:** keep search results when there are no chat locks ([25b1b39](https://github.com/k4z3x0r/kazexor-patches/commit/25b1b3983281c5acceef5f86a7df449e1b628694))
+* **zalo:** preserve dock controls when switching Liquid Glass style ([418b654](https://github.com/k4z3x0r/kazexor-patches/commit/418b654bfc072421e5d0e4152939560c7c4b50c7))
+* **zalo:** preserve native conversation menu controls under glass ([020a02c](https://github.com/k4z3x0r/kazexor-patches/commit/020a02c488e41679c565cb72d0844b70c278f75e))
+* **zalo:** preserve native global search tab affordances ([06b241a](https://github.com/k4z3x0r/kazexor-patches/commit/06b241ac629610d39e3a610b809c7aa00cc0b333))
+* **zalo:** preserve valid bubble styles across preference errors ([36e1a75](https://github.com/k4z3x0r/kazexor-patches/commit/36e1a7516b6d78b98bf624b22d8978f4b804260a))
+* **zalo:** register bubble glass before optional chrome ([c1e997c](https://github.com/k4z3x0r/kazexor-patches/commit/c1e997cd12b64dbd5d01e98703623effdf4278fa))
+* **zalo:** reject stale custom conversation menu actions ([fb29b6b](https://github.com/k4z3x0r/kazexor-patches/commit/fb29b6bef43bab428c95a41099c06c995abee6b3))
+* **zalo:** reject unrelated and stale relationship actions ([0d34139](https://github.com/k4z3x0r/kazexor-patches/commit/0d341399fdc9acaaf0215373a0ab84a7a41cc68f))
+* **zalo:** release glass composer button layout overrides ([f8e0959](https://github.com/k4z3x0r/kazexor-patches/commit/f8e09595aa8b44a15cc006bf4bdccda068d1ea5d))
+* **zalo:** restore chat header text and icon styling ([1c60fd5](https://github.com/k4z3x0r/kazexor-patches/commit/1c60fd5222b89e35265082e518f2b46ac7e4d2bc))
+* **zalo:** restore glass-owned chat backgrounds and editor colors ([5a87903](https://github.com/k4z3x0r/kazexor-patches/commit/5a87903f129d0b2653c0dc20f25d9498b3198738))
+* **zalo:** restore native composer insets when glass stops ([68d3551](https://github.com/k4z3x0r/kazexor-patches/commit/68d3551351f42167516e46770a1bc64ef7b838a1))
+* **zalo:** restore native search text colors when glass turns off ([3e47abe](https://github.com/k4z3x0r/kazexor-patches/commit/3e47abe77e824096f419212fb3b5d286f749f6f5))
+* **zalo:** retain readable direct contact search results ([3c7d6e0](https://github.com/k4z3x0r/kazexor-patches/commit/3c7d6e009acea8230bbdde6de8548715b134afaf))
+* **zalo:** retain recents privacy across registered chat roots ([dc3a4ab](https://github.com/k4z3x0r/kazexor-patches/commit/dc3a4ab42eec22a86b7f689652450eb5122ecaa1))
+* **zalo:** scope biometric chat authorization to account and origin ([ce258b4](https://github.com/k4z3x0r/kazexor-patches/commit/ce258b466de0ece6c03e917e30920ef77aeb5d70))
+* **zalo:** scope glass status bar styling to the active window ([02eb9f4](https://github.com/k4z3x0r/kazexor-patches/commit/02eb9f4fa9ea8b8ae15413c0f4952f4777a9c537))
+* **zalo:** scope group mention mute preferences to the active account ([567387a](https://github.com/k4z3x0r/kazexor-patches/commit/567387a3762db50936470a7bd646d4ad1444e79e))
+* **zalo:** scope notification quick read to the active account ([8c72639](https://github.com/k4z3x0r/kazexor-patches/commit/8c726392d7f3b96b2ae9c64c29fb1eabe8d02ec4))
+* **zalo:** scope outgoing selfie mirroring to a known camera session ([51eb0e6](https://github.com/k4z3x0r/kazexor-patches/commit/51eb0e66481251915cd8944166d748de31912474))
+* **zalo:** validate camera and video config before overriding ([1ec6957](https://github.com/k4z3x0r/kazexor-patches/commit/1ec695781bff5012950795851a9c980539782937))
+* **zalo:** validate mention-all cleanup and group identity ([4ff2698](https://github.com/k4z3x0r/kazexor-patches/commit/4ff269873934c1852a7786f5816ee0cfbce3cb65))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.1/NOTICE)
+
 ## [1.163.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.162.0...v1.163.0) (2026-12-24)
 
 ### ✨ New Features
