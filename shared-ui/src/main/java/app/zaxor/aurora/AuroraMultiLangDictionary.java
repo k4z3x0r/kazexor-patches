@@ -415,7 +415,8 @@ public final class AuroraMultiLangDictionary {
 
     private static volatile Map<String, String[]> decodedTable;
     private static volatile String[] appPackKeys;
-    private static volatile Map<String, String[]> decodedAppTable;
+    private static volatile String[] appPackChunks;
+    private static volatile Set<String> appPackCodes = Collections.emptySet();
     private static volatile boolean appPackInitAttempted;
     private static final ConcurrentHashMap<String, Map<String, String>> EXACT_INDEX_CACHE = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<String, Map<String, String>> APP_EXACT_INDEX_CACHE = new ConcurrentHashMap<>();
@@ -429,6 +430,8 @@ public final class AuroraMultiLangDictionary {
         String low = bcp47.trim().toLowerCase(Locale.ROOT).replace('_', '-');
         Map<String, String[]> tbl = ensureDecoded();
         if (tbl.containsKey(low)) return low;
+        ensureAppPackDecoded();
+        if (appPackCodes.contains(low)) return low;
         if (low.startsWith("zh-hant") || low.startsWith("zh-tw")) return "zh-tw";
         if (low.startsWith("zh-hk") || low.startsWith("zh-mo")) return "zh-hk";
         if (low.startsWith("zh")) return "zh-cn";
@@ -440,7 +443,7 @@ public final class AuroraMultiLangDictionary {
         int dash = low.indexOf('-');
         if (dash > 0) {
             String base = low.substring(0, dash);
-            if (tbl.containsKey(base)) return base;
+            if (tbl.containsKey(base) || appPackCodes.contains(base)) return base;
         }
         return null;
     }
@@ -456,7 +459,7 @@ public final class AuroraMultiLangDictionary {
     /** Returns true when the current extension bundles a per-app {@code AuroraAppL10nGenerated} table. */
     public static boolean hasAppPack() {
         ensureAppPackDecoded();
-        return appPackKeys != null && appPackKeys.length > 0 && decodedAppTable != null && !decodedAppTable.isEmpty();
+        return appPackKeys != null && appPackKeys.length > 0 && appPackChunks != null;
     }
 
     /** Returns the number of exact full-sentence keys bundled for the current extension (0 if none). */
@@ -528,12 +531,14 @@ public final class AuroraMultiLangDictionary {
         Map<String, String> cached = APP_EXACT_INDEX_CACHE.get(code);
         if (cached != null) return cached;
         ensureAppPackDecoded();
-        if (appPackKeys == null || decodedAppTable == null) return Collections.emptyMap();
-        String[] vals = decodedAppTable.get(code);
+        if (appPackKeys == null || appPackChunks == null) return Collections.emptyMap();
+        // Only the requested language is inflated into memory; 200+ rows would stay in the host heap.
+        String[] vals = decodeGzipTsvRow(appPackChunks, code);
         if (vals == null) return Collections.emptyMap();
         HashMap<String, String> map = new HashMap<>(vals.length * 2);
         for (int i = 0; i < appPackKeys.length && i < vals.length; i++) {
-            if (vals[i] != null && !vals[i].isEmpty()) {
+            // An entry equal to its English key is an untranslated placeholder: let the shared tables try.
+            if (vals[i] != null && !vals[i].isEmpty() && !vals[i].equals(appPackKeys[i])) {
                 map.put(appPackKeys[i].toLowerCase(Locale.ROOT), vals[i]);
             }
         }
@@ -551,7 +556,9 @@ public final class AuroraMultiLangDictionary {
                 String[] chunks = (String[]) cls.getField("PACKED_CHUNKS").get(null);
                 if (keys != null && chunks != null && keys.length > 0) {
                     appPackKeys = keys;
-                    decodedAppTable = decodeGzipTsvChunks(chunks, LANGUAGE_COUNT * 2);
+                    appPackChunks = chunks;
+                    String codes = (String) cls.getField("CODES").get(null);
+                    appPackCodes = new java.util.HashSet<>(java.util.Arrays.asList(codes.split(" ")));
                 }
             } catch (Throwable ignored) {
             } finally {
@@ -689,6 +696,23 @@ public final class AuroraMultiLangDictionary {
         } catch (Throwable ignored) {
         }
         return Collections.unmodifiableMap(map);
+    }
+
+    /** Streams the packed table and returns the row of one language, or null. */
+    private static String[] decodeGzipTsvRow(String[] chunks, String code) {
+        StringBuilder b64 = new StringBuilder(chunks.length * 1024);
+        for (String c : chunks) b64.append(c);
+        String prefix = code + "\t";
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(
+                new GZIPInputStream(new ByteArrayInputStream(decodeBase64(b64.toString()))),
+                StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.startsWith(prefix)) return line.substring(prefix.length()).split("\t", -1);
+            }
+        } catch (java.io.IOException ignored) {
+        }
+        return null;
     }
 
     /** Pure-Java Base64 decoder (works identically on Android API 26+ and pure JVM unit tests). */

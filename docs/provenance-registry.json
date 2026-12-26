@@ -2480,7 +2480,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java",
-          "line": 2100,
+          "line": 1771,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isApplied(NetflixPatchFeature.STORAGE_ARTWORK_CLEANER)) {",
           "originalLine": 2100
@@ -3403,7 +3403,7 @@
         },
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java",
-          "line": 881,
+          "line": 573,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (f == NetflixPatchFeature.APP_LOCK) {",
           "originalLine": 881
@@ -3806,16 +3806,16 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",
-          "line": 1272,
+          "line": 813,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "PhotosWave26SignatureEngine.openNasBridgeDialog(host);",
           "originalLine": 1272
         },
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",
-          "line": 1013,
+          "line": 148,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
-          "anchor": "if (!PhotosSettings.isApplied(f) || f == PhotosPatchFeature.IMMICH_WEBDAV_NAS_BRIDGE) continue;",
+          "anchor": "|| f == PhotosPatchFeature.IMMICH_WEBDAV_NAS_BRIDGE) continue;",
           "originalLine": 1013
         }
       ],
@@ -4704,14 +4704,14 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java",
-          "line": 377,
+          "line": 397,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "long bytes = LocketRuntime.cleanCacheNow(app);",
           "originalLine": 353
         },
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketSettingsDialog.java",
-          "line": 365,
+          "line": 384,
           "commit": "7fc19aeb239cb7d7224d3ad7b6d86c1eec8a5e11",
           "anchor": "if (LocketSettings.isApplied(LocketPatchFeature.AUTOPLAY_STORAGE)) {",
           "originalLine": 344

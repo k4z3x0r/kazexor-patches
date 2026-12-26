@@ -34,6 +34,7 @@ import java.util.Map;
 
 import app.zaxor.aurora.AuroraAboutDialog;
 import app.zaxor.aurora.AuroraConfig;
+import app.zaxor.aurora.AuroraControlHub;
 import app.zaxor.aurora.AuroraHubChrome;
 import app.zaxor.aurora.AuroraTokens;
 import app.zaxor.extension.zalo.appearance.AccentColor;
@@ -707,22 +708,25 @@ public final class ZaxorSettingsPage {
             if (!restartPrompted[0] && RestartPrompt.changedSince(restartSnapshot)) RestartPrompt.ask(context, darkMode, rebuildTabs);
             else rebuildTabs.run();
         });
+        final List<View> hubCards = new ArrayList<>();
+        final android.app.Activity hubActivity = ZaloEnv.activityOf(context);
         LinearLayout realList = page.findViewById(android.R.id.content).findViewWithTag("zaxor-list");
         realList.setLayoutTransition(null);
         app.zaxor.aurora.AuroraI18n.applyLayoutDirection(realList,
             app.zaxor.aurora.AuroraI18n.resolveForAurora(context, vietnamese));
         if (RestartPrompt.anyPending()) {
-            realList.addView(ZaloUi.banner(context,
+            View restartBanner = ZaloUi.banner(context,
                 vietnamese ? "Một số thay đổi cần khởi động lại Zalo để áp dụng." : "Some changes need a Zalo restart to apply.",
-                vietnamese ? "Khởi động lại" : "Restart", darkMode, () -> RestartPrompt.restart(context)));
+                vietnamese ? "Khởi động lại" : "Restart", darkMode, () -> RestartPrompt.restart(context));
+            if (hubActivity != null) hubCards.add(restartBanner);
+            else realList.addView(restartBanner);
         }
         LinearLayout auroraHeroSlot = new LinearLayout(context);
         auroraHeroSlot.setOrientation(LinearLayout.VERTICAL);
         realList.addView(auroraHeroSlot, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        final Runnable[] refreshHeroRef = new Runnable[1];
-        final int[] shownHeroActive = { -1 };
+        final Runnable[] reopenRef = new Runnable[1];
         try {
             int appliedCount = Long.bitCount(features) + Long.bitCount(features2) + Long.bitCount(features3);
             android.app.Activity hostAct = ZaloEnv.activityOf(context);
@@ -811,7 +815,7 @@ public final class ZaxorSettingsPage {
                         public String getNonSensitiveFlagsSummary() {
                             String bugLogMode = !ZaxorLog.isAvailable() ? "unpatched"
                                 : (ZaxorLog.isOff() ? "off" : (ZaxorLog.isDetailed() ? "detailed" : "standard"));
-                            int liveActive = countActiveSwitches(realList);
+                            int liveActive = lastActiveSwitchCount < 0 ? 0 : lastActiveSwitchCount;
                             int liveApplied = Math.max(baseAppliedCount, liveActive);
                             return "paused=" + ZaxorPrefs.isMasterPaused(appCtx)
                                 + ", active=" + liveActive + "/" + liveApplied
@@ -844,27 +848,12 @@ public final class ZaxorSettingsPage {
                     page.dismiss();
                     show(context, darkMode, state, restartSnapshot, navigationTabsChanged, liquidGlassChanged, restartPrompted);
                 };
-                final android.widget.FrameLayout heroHost = new android.widget.FrameLayout(context);
-                int initialActive = lastActiveSwitchCount >= 0 ? lastActiveSwitchCount : Math.min(baseAppliedCount, 24);
-                shownHeroActive[0] = initialActive;
-                heroHost.addView(AuroraHubChrome.buildHeroDashboard(hostAct, brand, auroraCfg, pal,
-                    initialActive, Math.max(baseAppliedCount, initialActive), vietnamese, reopenHub, null));
-                refreshHeroRef[0] = () -> {
-                    int liveActive = countActiveSwitches(realList);
-                    lastActiveSwitchCount = liveActive;
-                    if (liveActive == shownHeroActive[0]) return;
-                    shownHeroActive[0] = liveActive;
-                    int liveApplied = Math.max(baseAppliedCount, liveActive);
-                    heroHost.removeAllViews();
-                    heroHost.addView(AuroraHubChrome.buildHeroDashboard(hostAct, brand, auroraCfg, pal,
-                        liveActive, liveApplied, vietnamese, reopenHub, null));
-                };
-                auroraHeroSlot.addView(heroHost);
+                reopenRef[0] = reopenHub;
                 View studiosDeck = ZaloCommandStudiosDeck.build(
                     hostAct, pal, darkMode, vietnamese, finalF1, finalF2, finalF3, reopenHub);
-                auroraHeroSlot.addView(studiosDeck);
+                hubCards.add(studiosDeck);
             } else {
-                addAboutRow(auroraHeroSlot, context, darkMode, vietnamese);
+                addAboutRow(realList, context, darkMode, vietnamese);
             }
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "aurora hero attach failed", failure);
@@ -2747,12 +2736,10 @@ public final class ZaxorSettingsPage {
                 chipMasterOn, darkMode,
                 (button, checked) -> {
                     InboxFilter.setEnabled(context, checked);
-                    boolean curTags = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, false);
-                    for (int idx = 0; idx < chipChildren.length; idx++) {
+                    for (int idx = 0; idx < 6; idx++) {
                         View child = chipChildren[idx];
                         if (child == null) continue;
-                        boolean show = checked && (idx < 7 || curTags);
-                        ZaloUi.setChildRowVisible(list, child, show, true);
+                        ZaloUi.setChildRowVisible(list, child, checked, true);
                     }
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(chipRow), chipLabel, chipNote, darkMode);
@@ -3513,32 +3500,19 @@ public final class ZaxorSettingsPage {
             addBugLogRows(list, context, prefs, features, features2, darkMode, vietnamese);
         }
         ZaloUi.trimGroupDividers(list);
-        try {
-            SettingsSearch.preEnhanceDetached(list, context, darkMode, vietnamese, searchRefreshHook);
-        } catch (RuntimeException | LinkageError failure) {
-            ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "settings pre-enhance failed", failure);
+        if (hubActivity != null) {
+            lastActiveSwitchCount = countActiveSwitches(list);
+            AuroraControlHub.attach(hubActivity, page, new ZaloHubHost(
+                    hubActivity, darkMode, vietnamese, list, hubCards, reopenRef[0] != null ? reopenRef[0] : () -> { }));
+        } else {
+            // No Activity to host the hub: show the plain rows.
+            drainDetachedChildren(page, list, realList, null);
         }
-        drainDetachedChildren(page, list, realList, () -> {
-            if (refreshHeroRef[0] != null) {
-                refreshHeroRef[0].run();
-            }
-            try {
-                SettingsSearch.attach(page, realList, context, darkMode, vietnamese,
-                    refreshHeroRef[0], searchRefreshHook);
-            } catch (RuntimeException | LinkageError failure) {
-                ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "settings search attach failed", failure);
-            }
-            try {
-                setupCleanAccordionAndQuickReset(realList, context, darkMode, vietnamese, refreshHeroRef[0]);
-                if (searchRefreshHook[0] != null) searchRefreshHook[0].run();
-            } catch (RuntimeException | LinkageError failure) {
-                ZaxorLog.e(Patch.CORE, "ZaxorSettingsPage", "accordion setup failed", failure);
-            }
-        });
         });
         });
         });
     }
+
 
     /** Moves children from a detached staging LinearLayout into the attached ScrollView list in 12-item slices. */
     private static void drainDetachedChildren(Dialog page, LinearLayout staging, LinearLayout target, Runnable onDone) {
@@ -3572,201 +3546,9 @@ public final class ZaxorSettingsPage {
         return sum;
     }
 
-    private static final int TAG_ACCORDION_COLLAPSED = SettingsSearch.ACCORDION_COLLAPSED_KEY;
 
-    private static void setupCleanAccordionAndQuickReset(
-            LinearLayout realList, Context context, boolean darkMode, boolean vietnamese, Runnable refreshHero) {
-        if (realList == null || context == null) return;
-        final List<LinearLayout> headings = new ArrayList<>();
-        final List<List<View>> sectionRows = new ArrayList<>();
-        final List<TextView> sectionBadges = new ArrayList<>();
-        final List<Boolean> expanded = new ArrayList<>();
 
-        int n = realList.getChildCount();
-        int firstHeadingIdx = -1;
-        for (int i = 0; i < n; i++) {
-            View child = realList.getChildAt(i);
-            if (ZaloUi.GROUP_HEADING_TAG.equals(child.getTag()) && child instanceof LinearLayout) {
-                if (firstHeadingIdx < 0) firstHeadingIdx = i;
-                headings.add((LinearLayout) child);
-                sectionRows.add(new ArrayList<>());
-                expanded.add(Boolean.FALSE);
-            } else if (!headings.isEmpty() && !ZaloUi.GROUP_SPACER_TAG.equals(child.getTag())) {
-                sectionRows.get(sectionRows.size() - 1).add(child);
-            }
-        }
-        if (headings.isEmpty()) return;
-
-        final AuroraTokens.AuroraPalette pal = ZaloUi.auroraPalette(context, darkMode);
-        final float r = Math.round(Math.min(20, pal.cornerRadiusDp) * context.getResources().getDisplayMetrics().density);
-
-        final Runnable updateBadges = () -> {
-            for (int s = 0; s < headings.size(); s++) {
-                int total = 0;
-                int active = 0;
-                for (View row : sectionRows.get(s)) {
-                    total += countAllSwitches(row);
-                    active += countCheckedSwitches(row);
-                }
-                TextView badge = sectionBadges.get(s);
-                boolean isExp = expanded.get(s);
-                String arrow = isExp ? " \u25BE" : " \u25B8";
-                badge.setText(total > 0 ? (active + "/" + total + arrow) : arrow.trim());
-            }
-        };
-
-        final java.util.function.BiConsumer<Integer, Boolean> applySectionState = (idx, open) -> {
-            expanded.set(idx, open);
-            for (View row : sectionRows.get(idx)) {
-                SettingsSearch.clearSearchHidden(row);
-                if (open) {
-                    row.setTag(TAG_ACCORDION_COLLAPSED, null);
-                    row.setVisibility(View.VISIBLE);
-                } else {
-                    row.setTag(TAG_ACCORDION_COLLAPSED, Boolean.TRUE);
-                    row.setVisibility(View.GONE);
-                }
-            }
-            LinearLayout hd = headings.get(idx);
-            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-            bg.setColor(pal.cardFill);
-            bg.setStroke(Math.max(1, Math.round(0.75f * context.getResources().getDisplayMetrics().density)), pal.cardBorder);
-            bg.setCornerRadii(open
-                ? new float[] { r, r, r, r, 0f, 0f, 0f, 0f }
-                : new float[] { r, r, r, r, r, r, r, r });
-            hd.setBackground(bg);
-        };
-
-        for (int s = 0; s < headings.size(); s++) {
-            final int idx = s;
-            LinearLayout hd = headings.get(s);
-            TextView badge = new TextView(context);
-            badge.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
-            badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            badge.setTextColor(pal.accentInk);
-            int hp = Math.round(10f * context.getResources().getDisplayMetrics().density);
-            int vp = Math.round(4f * context.getResources().getDisplayMetrics().density);
-            badge.setPadding(hp, vp, hp, vp);
-            android.graphics.drawable.GradientDrawable pillBg = new android.graphics.drawable.GradientDrawable();
-            pillBg.setColor(pal.accent & 0x26FFFFFF);
-            pillBg.setCornerRadius(Math.round(12f * context.getResources().getDisplayMetrics().density));
-            badge.setBackground(pillBg);
-            hd.addView(badge);
-            sectionBadges.add(badge);
-            hd.setClickable(true);
-            hd.setOnLongClickListener(v -> {
-                ZaloUi.confirm(context, darkMode,
-                    vietnamese ? "Tắt cả nhóm này?" : "Turn off this group?",
-                    vietnamese ? "Chỉ tắt các công tắc trong nhóm này. Dữ liệu cá nhân được giữ nguyên."
-                        : "Switches off only this group's toggles. Personal data is kept.",
-                    vietnamese ? "Hủy" : "Cancel",
-                    vietnamese ? "Tắt nhóm" : "Turn off group",
-                    null,
-                    () -> {
-                        int turnedOff = 0;
-                        for (View row : sectionRows.get(idx)) turnedOff += uncheckAllSwitches(row);
-                        updateBadges.run();
-                        if (refreshHero != null) refreshHero.run();
-                        Toast.makeText(context, vietnamese ? "Đã tắt " + turnedOff + " công tắc"
-                            : "Turned off " + turnedOff + " switches", Toast.LENGTH_SHORT).show();
-                    });
-                return true;
-            });
-            hd.setOnClickListener(v -> {
-                applySectionState.accept(idx, !expanded.get(idx));
-                updateBadges.run();
-            });
-            applySectionState.accept(s, false);
-        }
-        updateBadges.run();
-
-        // Compact Quick Bar above the first category: Expand All / Collapse All / Turn Off All
-        LinearLayout quickBar = new LinearLayout(context);
-        quickBar.setOrientation(LinearLayout.HORIZONTAL);
-        int qPad = Math.round(8f * context.getResources().getDisplayMetrics().density);
-        quickBar.setPadding(0, qPad, 0, qPad);
-
-        quickBar.addView(buildQuickPill(context, pal, vietnamese ? "Mở tất cả" : "Expand all", false, () -> {
-            for (int s = 0; s < headings.size(); s++) applySectionState.accept(s, true);
-            updateBadges.run();
-        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        View gap1 = new View(context);
-        quickBar.addView(gap1, new LinearLayout.LayoutParams(qPad, 1));
-
-        quickBar.addView(buildQuickPill(context, pal, vietnamese ? "Thu gọn" : "Collapse", false, () -> {
-            for (int s = 0; s < headings.size(); s++) applySectionState.accept(s, false);
-            updateBadges.run();
-        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        View gap2 = new View(context);
-        quickBar.addView(gap2, new LinearLayout.LayoutParams(qPad, 1));
-
-        quickBar.addView(buildQuickPill(context, pal, vietnamese ? "Tắt hết" : "Turn off all", true, () -> {
-            ZaloUi.confirm(context, darkMode,
-                vietnamese ? "Tắt toàn bộ tính năng?" : "Turn off all switches?",
-                vietnamese
-                    ? "Tắt hết mọi công tắc tính năng đang bật để bạn tự chọn bật lại từng mục. Không xóa lịch sử tin thu hồi hay dữ liệu cá nhân."
-                    : "Switches off all active feature toggles so you can enable only what you want. Preserves vaults and personal data.",
-                vietnamese ? "Hủy" : "Cancel",
-                vietnamese ? "Tắt hết" : "Turn off all",
-                null,
-                () -> {
-                    int turnedOff = uncheckAllSwitches(realList);
-                    updateBadges.run();
-                    if (refreshHero != null) refreshHero.run();
-                    Toast.makeText(context,
-                        vietnamese ? "Đã tắt " + turnedOff + " công tắc!" : "Turned off " + turnedOff + " switches!",
-                        Toast.LENGTH_SHORT).show();
-                });
-        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        int insertAt = Math.max(0, firstHeadingIdx);
-        realList.addView(quickBar, insertAt);
-        if (refreshHero != null) refreshHero.run();
-    }
-
-    private static TextView buildQuickPill(
-            Context context, AuroraTokens.AuroraPalette pal, String label, boolean warn, Runnable onClick) {
-        TextView btn = new TextView(context);
-        btn.setText(label);
-        btn.setGravity(android.view.Gravity.CENTER);
-        btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        btn.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        btn.setTextColor(warn ? 0xFFEF4444 : pal.accentInk);
-        int vp = Math.round(9f * context.getResources().getDisplayMetrics().density);
-        int hp = Math.round(10f * context.getResources().getDisplayMetrics().density);
-        btn.setPadding(hp, vp, hp, vp);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(pal.cardFill);
-        bg.setStroke(Math.max(1, Math.round(1f * context.getResources().getDisplayMetrics().density)),
-            warn ? 0x66EF4444 : pal.cardBorder);
-        bg.setCornerRadius(Math.round(14f * context.getResources().getDisplayMetrics().density));
-        btn.setBackground(bg);
-        btn.setClickable(true);
-        btn.setOnClickListener(v -> onClick.run());
-        return btn;
-    }
-
-    private static int countAllSwitches(View root) {
-        if (root instanceof CompoundButton) return 1;
-        if (!(root instanceof ViewGroup)) return 0;
-        ViewGroup vg = (ViewGroup) root;
-        int sum = 0;
-        for (int i = 0; i < vg.getChildCount(); i++) sum += countAllSwitches(vg.getChildAt(i));
-        return sum;
-    }
-
-    private static int countCheckedSwitches(View root) {
-        if (root instanceof CompoundButton) return ((CompoundButton) root).isChecked() ? 1 : 0;
-        if (!(root instanceof ViewGroup)) return 0;
-        ViewGroup vg = (ViewGroup) root;
-        int sum = 0;
-        for (int i = 0; i < vg.getChildCount(); i++) sum += countCheckedSwitches(vg.getChildAt(i));
-        return sum;
-    }
-
-    private static int uncheckAllSwitches(View root) {
+    static int uncheckAllSwitches(View root) {
         if (root instanceof CompoundButton) {
             CompoundButton cb = (CompoundButton) root;
             if (cb.isChecked()) {
