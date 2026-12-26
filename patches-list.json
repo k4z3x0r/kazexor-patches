@@ -6027,6 +6027,1645 @@
       ]
     },
     {
+      "name": "Messenger Advertising ID Opt-out",
+      "description": "Remove the Google Play services advertising ID permission for Android 13 and later. Ads may still appear.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Allow Landscape",
+      "description": "Remove the portrait lock in the manifest and ignore the app's own orientation requests so screens rotate with the device. Layouts may look stretched, and full-screen video no longer forces landscape.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Allow Screenshots",
+      "description": "Stop the app from marking windows secure, so view-once media and protected screens can be captured.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Appear Offline",
+      "description": "Report yourself as not active, so your Active Now status is not shown. Other people's active dots keep working. Applies from the next time Messenger restarts.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Approximate Location Only",
+      "description": "Remove precise location permission and retain approximate access. Live location sharing may stop working.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Auto Reply",
+      "description": "Answer one-to-one message notifications with your own text, at most once per person every 30 minutes. Nothing is sent until you enter a text.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Block Screenshot Detection",
+      "description": "Do not listen for screenshots or screen recordings, so the other person is not told about them.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Block Telemetry Services",
+      "description": "Disable the analytics upload alarm and job service, the memory-dump uploader, the notification log service and the crash-loop bug report service. Other analytics paths inside the app are not touched, and queued logs stay on the device.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Block Update Prompts",
+      "description": "Do not start the in-app update screen.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Blur Behind Menus",
+      "description": "Blur the screen behind dialogs and menus on Android 12 and newer.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Custom Message Sound",
+      "description": "Play a notification sound you choose for messages.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Disable Audience Network",
+      "description": "Disable the Audience Network ad activity so it can no longer open. Other ad code is not touched.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Disable Typing Indicator",
+      "description": "Stop sending the typing indicator while you write, in regular and end-to-end encrypted chats.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Full Quality Photos",
+      "description": "Encode photos you send at the highest JPEG quality. Messenger may still resize them. Uploads are larger.",
+      "default": false,
+      "category": "Messenger · Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide AI Stickers",
+      "description": "Refuse the generated sticker tab and the AI sticker suggestion row.",
+      "default": false,
+      "category": "Messenger · Meta AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Ads and Promotions",
+      "description": "Refuse the business ad, marketing message and quick promotion plugins in the chat list and in chats.",
+      "default": false,
+      "category": "Messenger · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Avatar Stickers",
+      "description": "Refuse the avatar sticker tab and suggestion rows.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Chat Info Items",
+      "description": "Remove Customize, Add friend and Moments entries from chat information.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Clutter Prompts",
+      "description": "Hide people suggestions, friend request cards, upsell banners, event prompts, business reply suggestions and the Reels badge.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Community Chat Suggestions",
+      "description": "Refuse suggested community chat lists.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Extra Tabs",
+      "description": "Refuse the content of the People and Notifications tabs.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Facebook Button",
+      "description": "Remove the Facebook shortcut button from the top bar of the chat list.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Friend Cards",
+      "description": "Refuse friend request and people suggestion rows in the chat list and menu.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Games",
+      "description": "Refuse the game entry points in the composer, the chat list and the games tab.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Inbox Promotions",
+      "description": "Remove growth prompts and quick-promotion cards from the chat list.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Inbox Subtabs",
+      "description": "Remove the row of inbox sub-tabs above the chat list.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Instants",
+      "description": "Refuse the Instants toolbar button, notifications and feature plugins.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Mark as Read",
+      "description": "Remove the Mark as read entry from the chat list long-press menu.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Messages by Word",
+      "description": "Do not post a message notification that contains one of your words. The message stays in the chat.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Meta AI",
+      "description": "Hide the Meta AI floating button, toolbar button, tabs and menu entries. Existing Meta AI chats still open.",
+      "default": false,
+      "category": "Messenger · Meta AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide New Message Button",
+      "description": "Refuse the compose button in the chat list toolbar.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide QR Code",
+      "description": "Refuse the QR code toolbar button and menu entry.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Quick Reaction Button",
+      "description": "Refuse the quick reaction button beside the composer.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Read Receipts",
+      "description": "Stop reporting Seen to senders. Unread badges may stay, and marking a chat read by hand may not reach the sender or your other devices.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Status Bar",
+      "description": "Hide the system status bar on Messenger screens.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Stories Tray",
+      "description": "Remove the stories and notes row at the top of the chat list.",
+      "default": false,
+      "category": "Messenger · Inbox",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Story Interstitial Cards",
+      "description": "Refuse the friend and active-now cards shown between stories.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Tab Bar",
+      "description": "Hides the whole bottom tab bar (Chats, People, Meta AI, Notifications, Menu). Individual tabs cannot be hidden: they are drawn as one container whose children are not separately addressable.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hide Video Call Button",
+      "description": "Remove the video call and join call buttons from the chat header. Incoming calls are not changed.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Highest Refresh Rate",
+      "description": "Ask for the fastest refresh rate the screen offers at its current resolution. Uses more battery.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Hold Stories",
+      "description": "Stay on a story when it finishes instead of moving on. Taps and swipes still move.",
+      "default": false,
+      "category": "Messenger · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Keep a Message Log",
+      "description": "Save the text of notified messages on this phone, so it stays readable after an unsend. Only messages that raised a notification are kept. Stored unencrypted in app-private storage.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Limit Installed App List",
+      "description": "Answer the app's installed-package queries with system and Meta apps only.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Open Chat List From Notifications",
+      "description": "Tapping a message notification opens the chat list instead of the chat.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Open Links Externally",
+      "description": "Open web links in your default browser, without the redirect wrapper and tracking parameters.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Plain Search Bar",
+      "description": "Replace the chat list search bar hint \"Ask Meta AI or search\" with the app's default search hint. The bar still opens search, and Meta AI answers inside search results are not removed.",
+      "default": false,
+      "category": "Messenger · Meta AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Quiet Mode",
+      "description": "Post message notifications on a silent channel. Calls are not changed.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Read-only Address Book",
+      "description": "Remove permission to write device contacts. Contact reads remain optional. Contact sync may be limited.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Remove Conflicting Permission Declarations",
+      "description": "Stop declaring the two permissions shared with other Meta apps, so a re-signed build can install beside them. Sharing data with those apps stops working.",
+      "default": false,
+      "category": "Messenger · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Remove QuickSnap Entry Points",
+      "description": "Disable the QuickSnap widget reinstall receiver and any QuickSnap widget component still enabled. The in-app camera is unchanged.",
+      "default": false,
+      "category": "Messenger · Cleanup",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Save Played Voice Messages",
+      "description": "Keep a copy of each voice message you play in Music/Messenger voice. Android 10 and newer.",
+      "default": false,
+      "category": "Messenger · Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Save Viewed Stories",
+      "description": "Download the photo or video of each story you view to Pictures/Messenger stories.",
+      "default": false,
+      "category": "Messenger · Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Separate Install",
+      "description": "Experimental separate package for a merged APK. Cross-app sign-in, sharing and notifications may be unavailable.",
+      "default": false,
+      "category": "Messenger · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Settings Screen",
+      "description": "Adds a second launcher icon, Messenger Patches, with switches for the hide and privacy tweaks so they can be turned on and off without re-patching.",
+      "default": false,
+      "category": "Messenger · Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Silence Group Chats",
+      "description": "Post group chat notifications on a silent channel.",
+      "default": false,
+      "category": "Messenger · Notifications",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Spoof Version",
+      "description": "Change the version name and code shown to the system and to the server. A higher code blocks later stock updates.",
+      "default": false,
+      "category": "Messenger · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "versionName",
+          "title": "Version name",
+          "description": "Letters, digits, dot, dash and underscore, up to 40 characters.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "591.1.0.72.94",
+          "values": null
+        },
+        {
+          "key": "versionCode",
+          "title": "Version code",
+          "description": "Integer from 1 to 2147483647.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "348119500",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Messenger Stop Device ID Sharing",
+      "description": "Disable the provider and receiver that exchange a family device ID with other Meta apps. Signing in from those apps may need a password again.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Stop Install Referrer",
+      "description": "Remove the Play install referrer permission and disable the referrer receiver, which ends install attribution. Check for startup errors after patching.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Stop Nearby Scans",
+      "description": "Remove the local network and legacy Bluetooth permissions. Bluetooth connect for headsets stays. LAN discovery may stop.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger View Stories Anonymously",
+      "description": "Open stories without telling their author. Your own seen state is still kept on this phone.",
+      "default": false,
+      "category": "Messenger · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Metered Network Photo Rules",
       "description": "Prefer original photos on unmetered Wi-Fi and restore app defaults on cellular.",
       "default": true,

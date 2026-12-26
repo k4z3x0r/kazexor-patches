@@ -5,8 +5,8 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 5,
-    "totalPatches": 226,
+    "totalApplications": 6,
+    "totalPatches": 286,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -16,7 +16,6 @@
       "com.duolingo",
       "com.facebook.katana",
       "com.facebook.lite",
-      "com.facebook.orca",
       "com.google.android.apps.maps",
       "com.instagram.android",
       "com.instagram.barcelona",
@@ -172,6 +171,17 @@
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
       "evidence": "See engineering/2026-12-24-capcut-208-baseline.md and engineering/capcut-208/hooks.json for the inspected stock methods and provider authorities."
+    },
+    {
+      "slug": "messenger",
+      "appName": "Messenger",
+      "packageName": "com.facebook.orca",
+      "targetVersion": "591.1.0.72.94",
+      "patchCount": 60,
+      "classification": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [],
+      "evidence": "Written for this repository against the inspected stock APK; see engineering/messenger-591.md."
     }
   ],
   "removedComponents": [
@@ -8393,6 +8403,1326 @@
         }
       ],
       "scope": "Changes the count label to 14 sp and opens the stock gallery preview for a selected item present in the media list. The existing send control and native selection callbacks are unchanged."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Advertising ID Opt-out",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 56,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Advertising ID Opt-out\",",
+        "originalLine": 56
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 62,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 62
+        }
+      ],
+      "scope": "Remove the Google Play services advertising ID permission for Android 13 and later. Ads may still appear."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Allow Landscape",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 146,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Allow Landscape\",",
+        "originalLine": 146
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 153,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 153
+        }
+      ],
+      "scope": "Remove the portrait lock in the manifest and ignore the app's own orientation requests so screens rotate with the device. Layouts may look stretched, and full-screen video no longer forces landscape."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Allow Screenshots",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 371,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Allow Screenshots\",",
+        "originalLine": 371
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 378,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 378
+        }
+      ],
+      "scope": "Stop the app from marking windows secure, so view-once media and protected screens can be captured."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Appear Offline",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 384,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Appear Offline\",",
+        "originalLine": 384
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 391,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 391
+        }
+      ],
+      "scope": "Report yourself as not active, so your Active Now status is not shown. Other people's active dots keep working. Applies from the next time Messenger restarts."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Approximate Location Only",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 42,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Approximate Location Only\",",
+        "originalLine": 42
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 48,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 48
+        }
+      ],
+      "scope": "Remove precise location permission and retain approximate access. Live location sharing may stop working."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Auto Reply",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 558,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Auto Reply\",",
+        "originalLine": 558
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Answer one-to-one message notifications with your own text, at most once per person every 30 minutes. Nothing is sent until you enter a text."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Block Screenshot Detection",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 404,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Block Screenshot Detection\",",
+        "originalLine": 404
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 411,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 411
+        }
+      ],
+      "scope": "Do not listen for screenshots or screen recordings, so the other person is not told about them."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Block Telemetry Services",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 156,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Block Telemetry Services\",",
+        "originalLine": 156
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Disable the analytics upload alarm and job service, the memory-dump uploader, the notification log service and the crash-loop bug report service. Other analytics paths inside the app are not touched, and queued logs stay on the device."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Block Update Prompts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 423,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Block Update Prompts\",",
+        "originalLine": 423
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 430,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 430
+        }
+      ],
+      "scope": "Do not start the in-app update screen."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Blur Behind Menus",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 582,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Blur Behind Menus\",",
+        "originalLine": 582
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 589,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 589
+        }
+      ],
+      "scope": "Blur the screen behind dialogs and menus on Android 12 and newer."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Custom Message Sound",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 564,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Custom Message Sound\",",
+        "originalLine": 564
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Play a notification sound you choose for messages."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Disable Audience Network",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 101,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Disable Audience Network\",",
+        "originalLine": 101
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Disable the Audience Network ad activity so it can no longer open. Other ad code is not touched."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Disable Typing Indicator",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 179,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Disable Typing Indicator\",",
+        "originalLine": 179
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 186,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 186
+        }
+      ],
+      "scope": "Stop sending the typing indicator while you write, in regular and end-to-end encrypted chats."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Full Quality Photos",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 437,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Full Quality Photos\",",
+        "originalLine": 437
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 444,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 444
+        }
+      ],
+      "scope": "Encode photos you send at the highest JPEG quality. Messenger may still resize them. Uploads are larger."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide AI Stickers",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 91,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide AI Stickers\",",
+        "originalLine": 91
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the generated sticker tab and the AI sticker suggestion row."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Ads and Promotions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 84,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Ads and Promotions\",",
+        "originalLine": 84
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the business ad, marketing message and quick promotion plugins in the chat list and in chats."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Avatar Stickers",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 210,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Avatar Stickers\",",
+        "originalLine": 210
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the avatar sticker tab and suggestion rows."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Chat Info Items",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 224,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Chat Info Items\",",
+        "originalLine": 224
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Remove Customize, Add friend and Moments entries from chat information."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Clutter Prompts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 98,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Clutter Prompts\",",
+        "originalLine": 98
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Hide people suggestions, friend request cards, upsell banners, event prompts, business reply suggestions and the Reels badge."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Community Chat Suggestions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 231,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Community Chat Suggestions\",",
+        "originalLine": 231
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse suggested community chat lists."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Extra Tabs",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 105,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Extra Tabs\",",
+        "originalLine": 105
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the content of the People and Notifications tabs."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Facebook Button",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 329,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Facebook Button\",",
+        "originalLine": 329
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 336,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 336
+        }
+      ],
+      "scope": "Remove the Facebook shortcut button from the top bar of the chat list."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Friend Cards",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 133,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Friend Cards\",",
+        "originalLine": 133
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse friend request and people suggestion rows in the chat list and menu."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Games",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 119,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Games\",",
+        "originalLine": 119
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the game entry points in the composer, the chat list and the games tab."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Inbox Promotions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 291,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Inbox Promotions\",",
+        "originalLine": 291
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 298,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 298
+        }
+      ],
+      "scope": "Remove growth prompts and quick-promotion cards from the chat list."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Inbox Subtabs",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 280,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Inbox Subtabs\",",
+        "originalLine": 280
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 287,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { emptyInboxSuppliers(\"hideInboxSubtabs\", \"inboxsubtabs/plugins/subtabs/itemsupplier/InboxSubtabsItemSupplierImplementation\") }",
+          "originalLine": 287
+        }
+      ],
+      "scope": "Remove the row of inbox sub-tabs above the chat list."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Instants",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 112,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Instants\",",
+        "originalLine": 112
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the Instants toolbar button, notifications and feature plugins."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Mark as Read",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 179,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Mark as Read\",",
+        "originalLine": 179
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Remove the Mark as read entry from the chat list long-press menu."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Messages by Word",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 576,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Messages by Word\",",
+        "originalLine": 576
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Do not post a message notification that contains one of your words. The message stays in the chat."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Meta AI",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 238,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Meta AI\",",
+        "originalLine": 238
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 245,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 245
+        }
+      ],
+      "scope": "Hide the Meta AI floating button, toolbar button, tabs and menu entries. Existing Meta AI chats still open."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide New Message Button",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 147,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide New Message Button\",",
+        "originalLine": 147
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the compose button in the chat list toolbar."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide QR Code",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 140,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide QR Code\",",
+        "originalLine": 140
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the QR code toolbar button and menu entry."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Quick Reaction Button",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 217,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Quick Reaction Button\",",
+        "originalLine": 217
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the quick reaction button beside the composer."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Read Receipts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 208,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Read Receipts\",",
+        "originalLine": 208
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 215,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 215
+        }
+      ],
+      "scope": "Stop reporting Seen to senders. Unread badges may stay, and marking a chat read by hand may not reach the sender or your other devices."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Status Bar",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 167,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Status Bar\",",
+        "originalLine": 167
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 158,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 158
+        }
+      ],
+      "scope": "Hide the system status bar on Messenger screens."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Stories Tray",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 308,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Stories Tray\",",
+        "originalLine": 308
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 315,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 315
+        }
+      ],
+      "scope": "Remove the stories and notes row at the top of the chat list."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Story Interstitial Cards",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 126,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Story Interstitial Cards\",",
+        "originalLine": 126
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Refuse the friend and active-now cards shown between stories."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Tab Bar",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 353,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hide Tab Bar\",",
+        "originalLine": 353
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 361,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 361
+        }
+      ],
+      "scope": "Hides the whole bottom tab bar (Chats, People, Meta AI, Notifications, Menu). Individual tabs cannot be hidden: they are drawn as one container whose children are not separately addressable."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hide Video Call Button",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 203,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Hide Video Call Button\",",
+        "originalLine": 203
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 80,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable) }",
+          "originalLine": 80
+        }
+      ],
+      "scope": "Remove the video call and join call buttons from the chat header. Incoming calls are not changed."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Highest Refresh Rate",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 173,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Highest Refresh Rate\",",
+        "originalLine": 173
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 158,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 158
+        }
+      ],
+      "scope": "Ask for the fastest refresh rate the screen offers at its current resolution. Uses more battery."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Hold Stories",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 285,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Hold Stories\",",
+        "originalLine": 285
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 292,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 292
+        }
+      ],
+      "scope": "Stay on a story when it finishes instead of moving on. Taps and swipes still move."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Keep a Message Log",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 540,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Keep a Message Log\",",
+        "originalLine": 540
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Save the text of notified messages on this phone, so it stays readable after an unsend. Only messages that raised a notification are kept. Stored unencrypted in app-private storage."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Limit Installed App List",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 603,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Limit Installed App List\",",
+        "originalLine": 603
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 610,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 610
+        }
+      ],
+      "scope": "Answer the app's installed-package queries with system and Meta apps only."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Open Chat List From Notifications",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 552,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Open Chat List From Notifications\",",
+        "originalLine": 552
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Tapping a message notification opens the chat list instead of the chat."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Open Links Externally",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 473,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Open Links Externally\",",
+        "originalLine": 473
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 480,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 480
+        }
+      ],
+      "scope": "Open web links in your default browser, without the redirect wrapper and tracking parameters."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Plain Search Bar",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 454,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Plain Search Bar\",",
+        "originalLine": 454
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 461,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 461
+        }
+      ],
+      "scope": "Replace the chat list search bar hint \"Ask Meta AI or search\" with the app's default search hint. The bar still opens search, and Meta AI answers inside search results are not removed."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Quiet Mode",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 546,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Quiet Mode\",",
+        "originalLine": 546
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Post message notifications on a silent channel. Calls are not changed."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Read-only Address Book",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 28,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Read-only Address Book\",",
+        "originalLine": 28
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 34,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 34
+        }
+      ],
+      "scope": "Remove permission to write device contacts. Contact reads remain optional. Contact sync may be limited."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Remove Conflicting Permission Declarations",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 170,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Remove Conflicting Permission Declarations\",",
+        "originalLine": 170
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Stop declaring the two permissions shared with other Meta apps, so a re-signed build can install beside them. Sharing data with those apps stops working."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Remove QuickSnap Entry Points",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 95,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Remove QuickSnap Entry Points\",",
+        "originalLine": 95
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Disable the QuickSnap widget reinstall receiver and any QuickSnap widget component still enabled. The in-app camera is unchanged."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Save Played Voice Messages",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 453,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Save Played Voice Messages\",",
+        "originalLine": 453
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 460,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 460
+        }
+      ],
+      "scope": "Keep a copy of each voice message you play in Music/Messenger voice. Android 10 and newer."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Save Viewed Stories",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 186,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Save Viewed Stories\",",
+        "originalLine": 186
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 193,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 193
+        }
+      ],
+      "scope": "Download the photo or video of each story you view to Pictures/Messenger stories."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Separate Install",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 70,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Separate Install\",",
+        "originalLine": 70
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 76,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 76
+        }
+      ],
+      "scope": "Experimental separate package for a merged APK. Cross-app sign-in, sharing and notifications may be unavailable."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Settings Screen",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+        "line": 114,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Settings Screen\",",
+        "originalLine": 114
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerBytecodePatches.kt",
+          "line": 121,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 121
+        }
+      ],
+      "scope": "Adds a second launcher icon, Messenger Patches, with switches for the hide and privacy tweaks so they can be turned on and off without re-patching."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Silence Group Chats",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 570,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Silence Group Chats\",",
+        "originalLine": 570
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 536,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
+          "originalLine": 536
+        }
+      ],
+      "scope": "Post group chat notifications on a silent channel."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Spoof Version",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 128,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger Spoof Version\",",
+        "originalLine": 128
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 148,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 148
+        }
+      ],
+      "scope": "Change the version name and code shown to the system and to the server. A higher code blocks later stock updates."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Stop Device ID Sharing",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 177,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Stop Device ID Sharing\",",
+        "originalLine": 177
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Disable the provider and receiver that exchange a family device ID with other Meta apps. Signing in from those apps may need a password again."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Stop Install Referrer",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 107,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Stop Install Referrer\",",
+        "originalLine": 107
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Remove the Play install referrer permission and disable the referrer receiver, which ends install attribution. Check for startup errors after patching."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Stop Nearby Scans",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+        "line": 116,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "\"Messenger Stop Nearby Scans\",",
+        "originalLine": 116
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt",
+          "line": 89,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 89
+        }
+      ],
+      "scope": "Remove the local network and legacy Bluetooth permissions. Bluetooth connect for headsets stays. LAN discovery may stop."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger View Stories Anonymously",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+        "line": 253,
+        "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+        "anchor": "name = \"Messenger View Stories Anonymously\",",
+        "originalLine": 253
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
+          "line": 260,
+          "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
+          "anchor": "execute {",
+          "originalLine": 260
+        }
+      ],
+      "scope": "Open stories without telling their author. Your own seen state is still kept on this phone."
     }
   ]
 }

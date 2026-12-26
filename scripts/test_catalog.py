@@ -221,7 +221,11 @@ class CatalogTests(unittest.TestCase):
         for patch in catalog:
             if (patch["compatiblePackages"][0]["packageName"], patch["name"]) in zalo_ui:
                 self.assertFalse(patch["default"])
-        self.assertEqual(allowed | restored | research | capcut | locket_additions | zalo_ui,
+        registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
+        messenger = {(p["packageName"], p["name"]) for p in registry["patches"]
+                     if p["packageName"] == "com.facebook.orca" and p["classification"] == "ORIGINAL"}
+        self.assertEqual(len(messenger), 60)
+        self.assertEqual(allowed | restored | research | capcut | locket_additions | zalo_ui | messenger,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
