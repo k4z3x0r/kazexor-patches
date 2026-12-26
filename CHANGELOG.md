@@ -1,3 +1,14 @@
+## [1.164.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.28...v1.164.0-dev.29) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **aurora:** stop half-translated labels and translate the shared hub chrome ([98fd577](https://github.com/k4z3x0r/kazexor-patches/commit/98fd57730f40ae9fa622153f148d3ed9704d7289))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.29/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.29/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.29/NOTICE)
+
 ## [1.164.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.27...v1.164.0-dev.28) (2026-12-26)
 
 ### ✨ New Features
