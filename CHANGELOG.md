@@ -1,3 +1,10 @@
+## [1.164.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.26...v1.164.0-dev.27) (2026-12-26)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.27/NOTICE)
+
 ## [1.164.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.25...v1.164.0-dev.26) (2026-12-26)
 
 ### ✨ New Features
