@@ -33,7 +33,7 @@ private object AutoReplyNotifPosterFingerprint : Fingerprint(
 internal val smartAutoReplyPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
+    dependsOn(nativeSignaturePatch, chatInfoRowsPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {
@@ -117,5 +117,6 @@ internal val smartAutoReplyPatch = patch {
         }
         registerHooks(PatchId.SMART_AUTO_REPLY, post)
         attachZaxorSettings("attachSmartAutoReply")
+        registerChatInfoRowFeature(PatchId.SMART_AUTO_REPLY, AI_CHAT)
     }
 }

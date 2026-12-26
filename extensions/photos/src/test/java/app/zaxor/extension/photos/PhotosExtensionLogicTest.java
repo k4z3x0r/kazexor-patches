@@ -658,7 +658,7 @@ public class PhotosExtensionLogicTest {
         System.arraycopy(b, 0, buf, off, b.length);
     }
 
-    private static final class InMemoryPrefs implements SharedPreferences {
+    static final class InMemoryPrefs implements SharedPreferences {
         private final Map<String, Object> data = new HashMap<>();
 
         @Override public Map<String, ?> getAll() { return new HashMap<>(data); }

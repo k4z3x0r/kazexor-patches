@@ -65,7 +65,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 60,
+        "patchCount": 62,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"
@@ -175,7 +175,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 2,
+        "patchCount": 15,
         "declaredStableVersions": [
           "20.8.0"
         ],

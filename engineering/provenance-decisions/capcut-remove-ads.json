@@ -1,0 +1,18 @@
+{
+  "patch": "CapCut Remove Ads",
+  "package": "com.lemon.lvoverseas",
+  "classification": "ORIGINAL",
+  "inspiration": [
+    {
+      "kind": "behavior_study",
+      "url": "",
+      "note": "Feature behaviour was studied from public third-party patch sources. Targets were then re-verified against CapCut 20.8.0 stock DEX and manifest."
+    }
+  ],
+  "implementation": {
+    "author": "KazeXor contributors",
+    "third_party_source_viewed": true,
+    "basis": "Written independently from a behaviour description. No source text, comments or identifiers were copied; host class and method names come from the stock app."
+  },
+  "upstream": []
+}

@@ -42,7 +42,7 @@ import java.util.regex.Pattern;
  * scrubber for Google Photos.
  *
  * <p>Intercepts outgoing {@code ACTION_SEND} / {@code ACTION_SEND_MULTIPLE} share intents carrying
- * JPEG {@code content://} URIs, losslessly strips EXIF/GPS/XMP/IPTC/Motion-trailer segments via
+ * JPEG or HEIC {@code content://} URIs, losslessly strips EXIF/GPS/XMP/IPTC/Motion-trailer segments via
  * {@link PhotosExifScrubber} (preserving Orientation {@code 0x0112} and ICC color profiles), writes
  * the cleaned copy into a symlink-safe TTL cache under {@code cacheDir/zaxor_clean_share}, and
  * serves it read-only with explicit {@link Intent#FLAG_GRANT_READ_URI_PERMISSION}.
@@ -56,7 +56,7 @@ public final class PhotosCleanShareProvider extends ContentProvider {
     public static final int MAX_BATCH_SHARE_ITEMS = 10;
     private static final long CACHE_TTL_MS = 15L * 60L * 1000L;
     private static final int MAX_CACHED_FILES = 24;
-    private static final Pattern VALID_TOKEN_RE = Pattern.compile("^[a-f0-9]{16,32}\\.jpg$");
+    private static final Pattern VALID_TOKEN_RE = Pattern.compile("^[a-f0-9]{16,32}\\.(jpg|heic)$");
 
     private static final String[] DEFAULT_PROJECTION = {
             OpenableColumns.DISPLAY_NAME,
@@ -79,7 +79,7 @@ public final class PhotosCleanShareProvider extends ContentProvider {
     }
 
     /**
-     * Automatically scrubs EXIF/GPS metadata from outgoing JPEG {@code EXTRA_STREAM} URIs on an
+     * Automatically scrubs EXIF/GPS metadata from outgoing JPEG/HEIC {@code EXTRA_STREAM} URIs on an
      * {@code ACTION_SEND} or {@code ACTION_SEND_MULTIPLE} intent. Fails closed by preserving the
      * original URI on non-JPEG files, oversized payloads, or any I/O error.
      */
@@ -197,24 +197,33 @@ public final class PhotosCleanShareProvider extends ContentProvider {
         }
         if (resolvedType != null && !resolvedType.isEmpty()) {
             String lower = resolvedType.toLowerCase(Locale.ROOT);
-            if (!lower.contains("jpeg") && !lower.contains("jpg") && !lower.equals("application/octet-stream")) {
+            if (!lower.contains("jpeg") && !lower.contains("jpg") && !lower.contains("hei")
+                    && !lower.equals("application/octet-stream")) {
                 return null;
             }
         }
 
-        byte[] raw = readBoundedJpegBytes(cr, sourceUri, MAX_AUTO_SCRUB_BYTES);
+        byte[] raw = readBoundedImageBytes(cr, sourceUri, MAX_AUTO_SCRUB_BYTES);
         if (raw == null) return null;
 
-        PhotosExifScrubber.ScrubResult res = PhotosExifScrubber.inspectAndScrub(raw);
-        if (res == null || res.report == null || !res.report.validJpeg || res.cleanedBytes == null) {
-            return null;
-        }
-        if (res.report.strippedSegments == 0 && !res.report.hasGpsTag && !res.report.hasExif
-                && !res.report.hasXmp && !res.report.hasIptc && !res.report.hasPostEoiTrailer) {
-            return null; // already clean — zero unnecessary disk write
+        byte[] cleaned;
+        if (isIsoMedia(raw)) {
+            PhotosExifScrubber.HeicResult heic = PhotosExifScrubber.scrubHeic(raw);
+            if (heic == null || heic.strippedItems == 0) return null;
+            cleaned = heic.cleanedBytes;
+        } else {
+            PhotosExifScrubber.ScrubResult res = PhotosExifScrubber.inspectAndScrub(raw);
+            if (res == null || res.report == null || !res.report.validJpeg || res.cleanedBytes == null) {
+                return null;
+            }
+            if (res.report.strippedSegments == 0 && !res.report.hasGpsTag && !res.report.hasExif
+                    && !res.report.hasXmp && !res.report.hasIptc && !res.report.hasPostEoiTrailer) {
+                return null; // already clean — zero unnecessary disk write
+            }
+            cleaned = res.cleanedBytes;
         }
 
-        File outFile = writeCleanBytesToCache(ctx, res.cleanedBytes);
+        File outFile = writeCleanBytesToCache(ctx, cleaned);
         if (outFile == null) return null;
 
         return new Uri.Builder()
@@ -224,24 +233,28 @@ public final class PhotosCleanShareProvider extends ContentProvider {
                 .build();
     }
 
-    private static byte[] readBoundedJpegBytes(ContentResolver cr, Uri uri, int maxBytes) {
+    private static boolean isIsoMedia(byte[] d) {
+        return d.length >= 12 && d[4] == 'f' && d[5] == 't' && d[6] == 'y' && d[7] == 'p';
+    }
+
+    private static byte[] readBoundedImageBytes(ContentResolver cr, Uri uri, int maxBytes) {
         try (InputStream in = cr.openInputStream(uri)) {
             if (in == null) return null;
-            byte[] head = new byte[2];
+            byte[] head = new byte[12];
             int hRead = 0;
-            while (hRead < 2) {
-                int r = in.read(head, hRead, 2 - hRead);
+            while (hRead < head.length) {
+                int r = in.read(head, hRead, head.length - hRead);
                 if (r <= 0) return null;
                 hRead += r;
             }
-            // Fast 2-byte JPEG SOI magic check so PNG/WebP/video returns immediately
-            if ((head[0] & 0xFF) != 0xFF || (head[1] & 0xFF) != 0xD8) {
+            // Magic check so PNG/WebP returns before the whole file is read
+            if (!isIsoMedia(head) && ((head[0] & 0xFF) != 0xFF || (head[1] & 0xFF) != 0xD8)) {
                 return null;
             }
             ByteArrayOutputStream bos = new ByteArrayOutputStream(32768);
-            bos.write(head, 0, 2);
+            bos.write(head, 0, head.length);
             byte[] buf = new byte[16384];
-            int total = 2;
+            int total = head.length;
             int n;
             while ((n = in.read(buf)) != -1) {
                 if (n == 0) continue;
@@ -277,7 +290,7 @@ public final class PhotosCleanShareProvider extends ContentProvider {
         if (dir == null) return null;
         pruneStaleCacheFiles(dir, System.currentTimeMillis());
 
-        String token = computeShortSha256(cleanBytes) + ".jpg";
+        String token = computeShortSha256(cleanBytes) + (isIsoMedia(cleanBytes) ? ".heic" : ".jpg");
         if (!isValidFileToken(token)) return null;
         File target = new File(dir, token);
         File tmp = new File(dir, token + ".tmp");
@@ -458,7 +471,8 @@ public final class PhotosCleanShareProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
-        return "image/jpeg";
+        String name = uri != null ? uri.getLastPathSegment() : null;
+        return name != null && name.endsWith(".heic") ? "image/heic" : "image/jpeg";
     }
 
     @Override

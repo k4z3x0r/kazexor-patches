@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.164.0** (`main`) · **292 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.2** (`dev`) · **307 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -12,8 +12,21 @@
 
 | Patch | Details |
 |---|---|
+| **CapCut Allow Asset Hosts** | Let CapCut API and asset domains pass the built-in network domain filter. Other domains keep the original rules. |
+| **CapCut Alternate API Endpoints** | Use the v2-boot hosts for editor, template, commerce and account requests. Stopped content from loading in testing; leave off unless the default hosts are blocked. |
+| **CapCut Block Login Screens** | Cancel every request to open the sign-in screen. You cannot sign in while this is applied. |
+| **CapCut Block Telemetry** | Opt out of Google and Firebase measurement, remove advertising ID permissions, and drop AppLog custom events. Other diagnostics may still be sent. |
+| **CapCut Bypass Region Blocks** | Ignore the on-device list of features hidden by region. Content refused by the server stays unavailable. |
 | **CapCut Creator Accessibility** | Highlight timeline and audio playheads, emphasize export progress, warn about low storage on export screens, and keep the export screen awake. Each option starts off. |
+| **CapCut Disable Forced Update** | Stop the server-controlled update popup from appearing. |
+| **CapCut Effects Compatibility** | Request effects as a desktop client without the device ID. Try only if effects fail to load. |
 | **CapCut Isolated Workspace** | Install as CapCut X0R with separate app storage beside the original CapCut installation. |
+| **CapCut Locale Slimmer** | Remove in-app translation files for languages you do not keep. English is always kept.<br><sub>Options: Languages to keep</sub> |
+| **CapCut Remove Ads** | Report splash and configured ad placements as disabled. Rewards that require watching an ad are not granted. |
+| **CapCut Remove Login Prompts** | Hide the sign-in prompts shown at startup and around export. Online features still need an account. |
+| **CapCut Skip Unsafe Package Warning** | Block the local unsafe-package page and do not save the verdict. The warning sent by the server still appears on 20.8.0. |
+| **CapCut Spoof US Region** | Report the United States as the SIM, network, system and app region. Your network address is unchanged. |
+| **CapCut VPN and Proxy Compatibility** | Report no VPN or proxy to app features. Traffic routing is unchanged and servers still see your network address. |
 
 ---
 
@@ -41,7 +54,7 @@
 | **Lift 200 MiB media cap to 10 GiB (4K)** | Raises legacy 200 MiB client-side media size thresholds to 10 GiB so large 4K/60fps local videos back up smoothly. |
 | **Live EXIF &amp; camera info viewer HUD** | Adds a compact viewer EXIF chip showing resolution, megapixels, camera lens, aperture, ISO, shutter speed, GPS risk, and 1-tap Clean Share. |
 | **Local face clustering &amp; private album filters** | Enables on-device local face clustering, private &amp; shared album face filtering, union cluster filters, and auto-crop face detection directly on device. [Off by default, toggle live in Aurora X0R] |
-| **Local, SD card &amp; USB OTG media scanner** | [2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card &amp; USB OTG StorageVolume checks + zero-root 2-phase SAF scanner |
+| **Local, SD card &amp; USB OTG media scanner** | [2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card &amp; USB OTG StorageVolume checks + read-only MediaStore scan of removable drives |
 | **MX-style edge brightness &amp; volume viewer gestures** | Vertical drag along the outer-left edge adjusts brightness and outer-right edge adjusts volume in full-screen viewer without conflicting with zoom or swipe. |
 | **Photos Aurora Settings Hub** | [28 Quick Studios] • Aurora v5.1 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, 1-Tap Smart Scenarios &amp; Undo, Safe Mode, Crash Flight Recorder, Update Radar, .kxprof Backup) • Universal Capture Location Engine (JPEG/MP4/PNG/WebP/GIF) &amp; Real-Time Auto-Geo Upload Interceptor • Hardware Target-MB Video Compressor (MediaCodec + Keep GPS) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic &amp; CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor &amp; Stitcher • Takeout JSON-&gt;EXIF &amp; GPS Home-Leak Auditor • .nomedia Shield &amp; Batch Renamer • Motion &amp; Ultra HDR Lab • Batch EXIF Date Fixer &amp; Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC-&gt;JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run &amp; MicroG Health Monitor<br><sub>Options: Default settings language</sub> |
 | **Photos Phenotype &amp; Dynamic Flag Lab** | Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R] |
@@ -84,9 +97,11 @@
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
 | **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
+| **Locket Extended Captions** | Raise the caption limit to 1000 characters and 100 lines. The server may still reject it. |
 | **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
+| **Locket Full Photo Fit** | Place a gallery photo on a blurred square instead of cropping it. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
 | **Locket Hardware Button Zoom** | Zoom the live camera with the phone's volume buttons. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |

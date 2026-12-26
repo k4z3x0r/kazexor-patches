@@ -835,6 +835,18 @@ public final class ZaloUi {
         }
     }
 
+    private static volatile java.util.function.Consumer<CompoundButton> toggleObserver;
+
+    /** Told after any settings switch changes, so the hub can refresh its counts. */
+    public static void setToggleObserver(java.util.function.Consumer<CompoundButton> observer) {
+        toggleObserver = observer;
+    }
+
+    private static void notifyToggled(CompoundButton button) {
+        java.util.function.Consumer<CompoundButton> observer = toggleObserver;
+        if (observer != null) observer.accept(button);
+    }
+
     private static View switchRow(LinearLayout list, Context context, String title, Drawable icon, boolean checked,
             boolean darkMode, CompoundButton.OnCheckedChangeListener listener) {
         LinearLayout wrapper = (LinearLayout) row(context, title, icon, false, darkMode, null);
@@ -885,6 +897,7 @@ public final class ZaloUi {
         detailPill.setOnClickListener(v -> binding.toggleExpand());
 
         toggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            notifyToggled(buttonView);
             binding.syncState(isChecked);
             if (listener != null) listener.onCheckedChanged(buttonView, isChecked);
             // A revert made by the listener fires no callback of its own.

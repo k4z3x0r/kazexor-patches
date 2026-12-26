@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.164.0",
+  "version": "1.165.0-dev.2",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -1202,6 +1202,141 @@
       "options": []
     },
     {
+      "name": "CapCut Allow Asset Hosts",
+      "description": "Let CapCut API and asset domains pass the built-in network domain filter. Other domains keep the original rules.",
+      "default": false,
+      "category": "05 · Connectivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Alternate API Endpoints",
+      "description": "Use the v2-boot hosts for editor, template, commerce and account requests. Stopped content from loading in testing; leave off unless the default hosts are blocked.",
+      "default": false,
+      "category": "05 · Connectivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Block Login Screens",
+      "description": "Cancel every request to open the sign-in screen. You cannot sign in while this is applied.",
+      "default": false,
+      "category": "04 · Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Block Telemetry",
+      "description": "Opt out of Google and Firebase measurement, remove advertising ID permissions, and drop AppLog custom events. Other diagnostics may still be sent.",
+      "default": false,
+      "category": "03 · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Bypass Region Blocks",
+      "description": "Ignore the on-device list of features hidden by region. Content refused by the server stays unavailable.",
+      "default": false,
+      "category": "05 · Connectivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "CapCut Creator Accessibility",
       "description": "Highlight timeline and audio playheads, emphasize export progress, warn about low storage on export screens, and keep the export screen awake. Each option starts off.",
       "default": true,
@@ -1229,10 +1364,236 @@
       "options": []
     },
     {
+      "name": "CapCut Disable Forced Update",
+      "description": "Stop the server-controlled update popup from appearing.",
+      "default": false,
+      "category": "04 · Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Effects Compatibility",
+      "description": "Request effects as a desktop client without the device ID. Try only if effects fail to load.",
+      "default": false,
+      "category": "05 · Connectivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "CapCut Isolated Workspace",
       "description": "Install as CapCut X0R with separate app storage beside the original CapCut installation.",
       "default": false,
       "category": "02 · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Locale Slimmer",
+      "description": "Remove in-app translation files for languages you do not keep. English is always kept.",
+      "default": false,
+      "category": "02 · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "capcutLanguages",
+          "title": "Languages to keep",
+          "description": "Comma-separated language codes, for example en,vi,pt.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "en,vi",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "CapCut Remove Ads",
+      "description": "Report splash and configured ad placements as disabled. Rewards that require watching an ad are not granted.",
+      "default": false,
+      "category": "04 · Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Remove Login Prompts",
+      "description": "Hide the sign-in prompts shown at startup and around export. Online features still need an account.",
+      "default": false,
+      "category": "04 · Interface",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Skip Unsafe Package Warning",
+      "description": "Block the local unsafe-package page and do not save the verdict. The warning sent by the server still appears on 20.8.0.",
+      "default": false,
+      "category": "02 · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut Spoof US Region",
+      "description": "Report the United States as the SIM, network, system and app region. Your network address is unchanged.",
+      "default": false,
+      "category": "05 · Connectivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "name": "CapCut",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#151515",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "20.8.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "CapCut VPN and Proxy Compatibility",
+      "description": "Report no VPN or proxy to app features. Traffic routing is unchanged and servers still see your network address.",
+      "default": false,
+      "category": "05 · Connectivity",
       "compatiblePackages": [
         {
           "packageName": "com.lemon.lvoverseas",
@@ -3726,7 +4087,7 @@
     },
     {
       "name": "Local, SD card & USB OTG media scanner",
-      "description": "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + zero-root 2-phase SAF scanner",
+      "description": "[2 Features] • Relaxes ContentResolverWrapper local read bottlenecks • Unlocks removable SD card & USB OTG StorageVolume checks + read-only MediaStore scan of removable drives",
       "default": true,
       "category": "01 · Camera & Local Media",
       "compatiblePackages": [
@@ -4216,6 +4577,40 @@
       "options": []
     },
     {
+      "name": "Locket Extended Captions",
+      "description": "Raise the caption limit to 1000 characters and 100 lines. The server may still reject it.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Film Strip Poster",
       "description": "Arrange 2 to 4 selected photos in a vertical film strip.",
       "default": true,
@@ -4288,6 +4683,40 @@
       "description": "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
       "default": true,
       "category": "01 · Core & Aurora Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Full Photo Fit",
+      "description": "Place a gallery photo on a blurred square instead of cropping it.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
