@@ -1,3 +1,18 @@
+## [1.165.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.1...v1.165.0-dev.2) (2026-12-26)
+
+### ✨ New Features
+
+* **locket:** port photo fit, extended captions and deleted moments guard to dev (62 patches) ([90d75aa](https://github.com/k4z3x0r/kazexor-patches/commit/90d75aa7e5b0d31cae7b8629af0da09446987b44))
+
+### 🐛 Bug Fixes
+
+* **locket:** wire Gold entitlement and star badge hooks for 688 ([d1e028e](https://github.com/k4z3x0r/kazexor-patches/commit/d1e028e7757b523eb40c1ceae3325a3d7d94b301))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.2/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.2/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.2/NOTICE)
+
 ## [1.165.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0...v1.165.0-dev.1) (2026-12-26)
 
 ### ✨ New Features
