@@ -1,3 +1,14 @@
+## [1.164.0-dev.31](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.30...v1.164.0-dev.31) (2026-12-26)
+
+### ✨ New Features
+
+* **zalo:** add opt-in per-chat AI replies to Smart Auto-Reply ([5be01d4](https://github.com/k4z3x0r/kazexor-patches/commit/5be01d4861e91062e32a9a7280a357132e9b6985))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.31/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.31/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.31/NOTICE)
+
 ## [1.164.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.29...v1.164.0-dev.30) (2026-12-26)
 
 ### ✨ New Features
