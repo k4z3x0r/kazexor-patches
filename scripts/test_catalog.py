@@ -52,7 +52,8 @@ class CatalogTests(unittest.TestCase):
 
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 60, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2}
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 2,
+                    'com.facebook.orca': 60}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
