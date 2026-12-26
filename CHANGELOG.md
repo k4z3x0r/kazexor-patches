@@ -1,3 +1,25 @@
+## [1.165.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0...v1.165.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* **aurora:** move app hubs onto the shared Aurora Control Hub v7 ([31a620f](https://github.com/k4z3x0r/kazexor-patches/commit/31a620f01d9efad54506346326039845e1fad017))
+* **capcut:** add privacy, interface and connectivity patches for 20.8.0 ([0b999e6](https://github.com/k4z3x0r/kazexor-patches/commit/0b999e60e9faddb132f6b3c2b4783a42ad7b7db9))
+* **photos:** add Backup Doctor to list unbacked files and retry failures ([0b744a9](https://github.com/k4z3x0r/kazexor-patches/commit/0b744a975c971ff082250c66053a9cc7835d3d35))
+* **photos:** add Quota Hogs to list the cloud items that use account storage ([be36b26](https://github.com/k4z3x0r/kazexor-patches/commit/be36b2671cbb509315261c414a177aef0c849f89))
+* **zalo:** add opt-in per-chat AI replies to Smart Auto-Reply ([5be01d4](https://github.com/k4z3x0r/kazexor-patches/commit/5be01d4861e91062e32a9a7280a357132e9b6985))
+
+### 🐛 Bug Fixes
+
+* **aurora:** stop half-translated labels and translate the shared hub chrome ([98fd577](https://github.com/k4z3x0r/kazexor-patches/commit/98fd57730f40ae9fa622153f148d3ed9704d7289))
+* **capcut:** state device-test limits in two patch descriptions ([fa99956](https://github.com/k4z3x0r/kazexor-patches/commit/fa9995619932c52c4ae4ea599895510347b34000))
+* **photos:** show one close button, real unbacked total and a backup-off hint in Backup Doctor ([5cdcd38](https://github.com/k4z3x0r/kazexor-patches/commit/5cdcd388f7b70cc17d7f123a2a9ee04e4ef6c77f))
+* **photos:** stop USB scan writing .nomedia, scrub HEIC, classify DCIM by path ([875096d](https://github.com/k4z3x0r/kazexor-patches/commit/875096daf29937304114e2bd31f38f3239f4b5ee))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.1/NOTICE)
+
 ## [1.164.0-dev.31](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.30...v1.164.0-dev.31) (2026-12-26)
 
 ### ✨ New Features
