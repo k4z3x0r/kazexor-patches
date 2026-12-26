@@ -1,3 +1,22 @@
+## [1.164.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.27...v1.164.0-dev.28) (2026-12-26)
+
+### ✨ New Features
+
+* **aurora:** move app hubs onto the shared Aurora Control Hub v7 ([31a620f](https://github.com/k4z3x0r/kazexor-patches/commit/31a620f01d9efad54506346326039845e1fad017))
+* **capcut:** add privacy, interface and connectivity patches for 20.8.0 ([0b999e6](https://github.com/k4z3x0r/kazexor-patches/commit/0b999e60e9faddb132f6b3c2b4783a42ad7b7db9))
+* **photos:** add Backup Doctor to list unbacked files and retry failures ([0b744a9](https://github.com/k4z3x0r/kazexor-patches/commit/0b744a975c971ff082250c66053a9cc7835d3d35))
+
+### 🐛 Bug Fixes
+
+* **capcut:** state device-test limits in two patch descriptions ([fa99956](https://github.com/k4z3x0r/kazexor-patches/commit/fa9995619932c52c4ae4ea599895510347b34000))
+* **photos:** show one close button, real unbacked total and a backup-off hint in Backup Doctor ([5cdcd38](https://github.com/k4z3x0r/kazexor-patches/commit/5cdcd388f7b70cc17d7f123a2a9ee04e4ef6c77f))
+* **photos:** stop USB scan writing .nomedia, scrub HEIC, classify DCIM by path ([875096d](https://github.com/k4z3x0r/kazexor-patches/commit/875096daf29937304114e2bd31f38f3239f4b5ee))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.28/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.28/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.164.0-dev.28/NOTICE)
+
 ## [1.164.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0-dev.26...v1.164.0-dev.27) (2026-12-26)
 
 
