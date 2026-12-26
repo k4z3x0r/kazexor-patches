@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.1** (`dev`) · **305 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.1** (`dev`) · **307 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -97,9 +97,11 @@
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
 | **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
+| **Locket Extended Captions** | Raise the caption limit to 1000 characters and 100 lines. The server may still reject it. |
 | **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
+| **Locket Full Photo Fit** | Place a gallery photo on a blurred square instead of cropping it. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
 | **Locket Hardware Button Zoom** | Zoom the live camera with the phone's volume buttons. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |

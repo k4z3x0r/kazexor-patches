@@ -51,7 +51,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 60, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 62, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
                     'com.facebook.orca': 60}
         names = set()
@@ -220,7 +220,7 @@ class CatalogTests(unittest.TestCase):
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
                      "locket-monthly-media-zip", "locket-profile-contact-mask",
-                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom"):
+                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom", "locket-full-photo-fit", "locket-extended-captions"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))

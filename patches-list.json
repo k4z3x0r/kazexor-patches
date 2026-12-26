@@ -4577,6 +4577,40 @@
       "options": []
     },
     {
+      "name": "Locket Extended Captions",
+      "description": "Raise the caption limit to 1000 characters and 100 lines. The server may still reject it.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Film Strip Poster",
       "description": "Arrange 2 to 4 selected photos in a vertical film strip.",
       "default": true,
@@ -4649,6 +4683,40 @@
       "description": "Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app.",
       "default": true,
       "category": "01 · Core & Aurora Hub",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Locket Full Photo Fit",
+      "description": "Place a gallery photo on a blurred square instead of cropping it.",
+      "default": true,
+      "category": "02 · Camera & Capture Studio",
       "compatiblePackages": [
         {
           "packageName": "com.locket.Locket",
