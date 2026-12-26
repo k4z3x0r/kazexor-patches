@@ -758,7 +758,9 @@ public final class PhotosBackupHealthMonitor {
                 PhotosI18n.t("Open MicroG-RE App Info (Unrestrict Battery)",
                         "Mở thông tin app MicroG-RE (Gỡ giới hạn pin)"),
                 PhotosI18n.t("Backup Doctor (not backed up, why, retry)",
-                        "Bác sĩ Backup (file chưa sao lưu, lý do, thử lại)")
+                        "Bác sĩ Backup (file chưa sao lưu, lý do, thử lại)"),
+                PhotosI18n.t("Quota Hogs (what uses your Google storage)",
+                        "Ngốn dung lượng (mục đang chiếm bộ nhớ Google)")
         };
         PhotosAuroraModal.showActions(activity,
                 PhotosI18n.t("Backup Repair & Dry-Run Tools", "Công cụ cứu hộ & dự toán sao lưu"),
@@ -782,6 +784,8 @@ public final class PhotosBackupHealthMonitor {
                         openAppDetails(activity, MICROG_PKG);
                     } else if (which == 5) {
                         PhotosBackupDoctor.open(activity);
+                    } else if (which == 6) {
+                        PhotosQuotaHogs.open(activity);
                     }
                 });
     }

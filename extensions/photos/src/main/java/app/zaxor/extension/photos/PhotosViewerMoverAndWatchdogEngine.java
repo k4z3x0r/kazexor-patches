@@ -223,7 +223,7 @@ public final class PhotosViewerMoverAndWatchdogEngine {
                 sb.toString().trim(), false,
                 PhotosI18n.t("Batch Optimize (-70% Size)", "Nén gọn giữ GPS"),
                 () -> openBatchGeoOptimizerPicker(activity),
-                PhotosI18n.t("Close", "Đóng"), null,
+                PhotosI18n.t("Quota Hogs", "Ngốn dung lượng"), () -> PhotosQuotaHogs.open(activity),
                 !r.quotaLockVerified ? PhotosI18n.t("Lock Hybrid 4K", "Khóa Hybrid 4K") : null,
                 !r.quotaLockVerified ? () -> {
                     PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_HYBRID_4K_AI);
