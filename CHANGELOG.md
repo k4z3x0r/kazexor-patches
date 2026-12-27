@@ -1,3 +1,19 @@
+## [1.165.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.21...v1.165.0-dev.22) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** add Fix History Reactions, Fix History Swipe Stall and Streak Silencer (86 patches) ([07d7b43](https://github.com/k4z3x0r/kazexor-patches/commit/07d7b436c0905b4244dc6ada093480a96ce6d6e6))
+* **locket:** expose 64 granular controls to reach 150 Locket patches ([fe81844](https://github.com/k4z3x0r/kazexor-patches/commit/fe81844700f3475efbb3b6b15823342109e7355a))
+
+### 🐛 Bug Fixes
+
+* **release:** sync SSOT totalPatches (409) and Locket anchor contract digest ([bb2e819](https://github.com/k4z3x0r/kazexor-patches/commit/bb2e819d9f376e77c2af3fc85ad1c431996b7b6a))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/NOTICE)
+
 ## [1.165.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.20...v1.165.0-dev.21) (2026-12-27)
 
 ### ✨ New Features
