@@ -176,6 +176,70 @@ public final class LocketSettings {
             case AMOLED_THEME:
             case CUSTOM_FONT:
             case REFRESH_AWAKE:
+            case FLAG_CAM_QUALITY:
+            case FLAG_SELFIE_SETTING:
+            case FLAG_HAPTICS:
+            case FLAG_FRIEND_CARD:
+            case FLAG_QR_TIPS:
+            case FLAG_WIDGET_FRAME:
+            case FLAG_HORSE_ICON:
+            case FLAG_PRIVACY_CHOICES:
+            case FLAG_USERNAME_SUGGESTIONS:
+            case FLAG_USERNAME_TIP:
+            case FLAG_HISTORY_ADS:
+            case FLAG_HIDE_GOLD_BTN:
+            case FLAG_POPUPS_OFF:
+            case FLAG_REVIEW_OFF:
+            case FLAG_FRESH_CACHE:
+            case FLAG_HISTORY_SIZE:
+            case FLAG_THUMBNAIL_QUALITY:
+            case FLAG_GROUPS_HEARTBEAT:
+            case FLAG_QR_SCANNER:
+            case FLAG_ALL_SHARE:
+            case FLAG_SCREEN_BRIGHT:
+            case FLAG_KEEP_SENT:
+            case FLAG_HIDE_BIRTHDAY:
+            case FLAG_HIDE_CAPTION_TIPS:
+            case GOLD_BADGE:
+            case GOLD_ENTITLEMENTS:
+            case GOLD_UPSELL_BLOCK:
+            case GOLD_PAYWALL_BLOCK:
+            case GOLD_OVERLAY_ITEMS:
+            case GOLD_ROLLCALL:
+            case GOLD_LONGER_VIDEO:
+            case GOLD_FRIEND_LIMIT:
+            case GOLD_DAILY_REMINDERS:
+            case AD_EARLY_HISTORY:
+            case AD_REPORTING_BLOCK:
+            case AD_REFERRAL_POPUP:
+            case DISPLAY_120HZ:
+            case DISPLAY_KEEP_AWAKE:
+            case DISPLAY_MUTE_HAPTICS:
+            case PRIVACY_SCREENSHOT:
+            case PRIVACY_NOTIF_SHIELD:
+            case GHOST_MOMENT_VIEWS:
+            case GHOST_CHAT_RECEIPTS:
+            case CAM_GRID_OVERLAY:
+            case CAM_LEVEL_LINE:
+            case TELEMETRY_APPSFLYER:
+            case TELEMETRY_SENTRY:
+            case TLS_SSL_PINNING:
+            case TLS_RECAPTCHA_BYPASS:
+            case AMOLED_STATUS_BAR:
+            case AMOLED_NAV_BAR:
+            case TIMER_VOLUME_UP:
+            case TIMER_VOLUME_DOWN:
+            case POCKET_TOUCH_LOCK:
+            case CAM_ROTATE_LOCK:
+            case WIDGET_REFRESH_GUARD:
+            case WIDGET_BATTERY_GUARD:
+            case WIDGET_CORNER_STYLE:
+            case WIDGET_NIGHT_DIM:
+            case SYS_QUICK_TILE:
+            case SYS_LAUNCHER_SHORTCUT:
+            case FLAG_DISCOVERY_POPUP:
+            case FLAG_HISTORY_WINDOW:
+            case FLAG_PROFILE_CACHE:
                 return true;
             default:
                 return false;

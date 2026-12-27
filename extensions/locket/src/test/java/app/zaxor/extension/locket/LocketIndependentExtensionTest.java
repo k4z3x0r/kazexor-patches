@@ -45,16 +45,16 @@ public class LocketIndependentExtensionTest {
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
-        assertEquals(86, LocketSettings.appliedCount());
+        assertEquals(150, LocketSettings.appliedCount());
         assertFalse(LocketSettings.isActiveById("lk_kx_screenshot_pii"));
         assertFalse(LocketSettings.isActiveById("lk_kx_torch_mic"));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(79, LocketSettings.liveControlCount());
-        assertEquals(79, LocketSettings.activeCount());
+        assertEquals(143, LocketSettings.liveControlCount());
+        assertEquals(143, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertTrue(LocketSettings.isActive(LocketPatchFeature.APP_LOCK));
         assertEquals(1, LocketSettings.activeCount());
-        assertEquals(79, LocketSettings.liveControlCount());
+        assertEquals(143, LocketSettings.liveControlCount());
     }
 
     @Test
@@ -187,7 +187,7 @@ public class LocketIndependentExtensionTest {
 
     @Test
     public void featureIdsAndLocalizedStringsArePresent() {
-        assertEquals(86, LocketPatchFeature.values().length);
+        assertEquals(150, LocketPatchFeature.values().length);
         for (LocketPatchFeature f : LocketPatchFeature.values()) {
             assertTrue(f.id.startsWith("lk_kx_"));
             assertNotNull(LocketPatchFeature.fromId(f.id));

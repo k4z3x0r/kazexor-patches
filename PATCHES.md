@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.21** (`dev`) · **345 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.21** (`dev`) · **409 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -106,23 +106,35 @@
 |---|---|
 | **Locket 3D LUT Photo Grading** | Apply a local 3D .cube file with a standard input range and a grid of up to 33 points per axis. |
 | **Locket Account Export &amp; ZIP Media Saver** | Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket. |
+| **Locket Ad Reporting Blocker** | Disable ad impression reporting endpoints. |
+| **Locket All History Share Destinations** | Unlock every share sheet destination from History. |
+| **Locket AppsFlyer Analytics Blocker** | Prevent AppsFlyer attribution SDK from starting. |
 | **Locket Aurora Control Hub** | Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v7.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF). |
 | **Locket Auto-Save Moments** | Save new photos and videos from friends to the gallery, once each. |
+| **Locket Auto-Save Sent Photos** | Save outgoing photos to Pictures/Locket automatically. |
 | **Locket Battery Time Caption** | Add the battery level to the time caption. |
+| **Locket Birthday Prompt Hider** | Suppress the birthday feature popup prompt. |
 | **Locket Black System Bars** | Request black status and navigation bars where Android allows it. |
+| **Locket Camera Grid Overlay** | Display a rule-of-thirds grid on the viewfinder. |
 | **Locket Camera Grid and Level** | Show a rule-of-thirds grid and a tilt indicator. |
 | **Locket Camera JPEG Size Limit** | Limit camera JPEGs to 1600 pixels on the longest side. |
+| **Locket Camera Level Line** | Display a live horizon level indicator on the viewfinder. |
 | **Locket Camera Model for JPEG Copies** | Add a camera model label to a new JPEG copy from Studio. |
+| **Locket Camera Quality Setting** | Expose the native camera quality setting in Locket. |
 | **Locket Camera Torch Hold** | Keep the torch on while the camera is visible. |
 | **Locket Camera Zoom Stops** | Cycle through configured zoom ratios within the camera's available range. |
+| **Locket Caption Overlays Unlock** | Unlock gated caption overlay items locally. |
 | **Locket Caption Templates** | Choose a preset caption to copy to the clipboard. |
+| **Locket Caption Tips Hider** | Hide caption interaction tooltips in the editor. |
 | **Locket Chat Peek** | Read chats without sending read receipts, while moment views are still reported. |
 | **Locket Copy Current Time** | Add the current time with seconds to the caption menu. |
 | **Locket Custom Accent Colour** | Replace the yellow accent with your colour. |
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
+| **Locket Daily Reminders Blocker** | Skip daily reminder check-in prompts. |
 | **Locket Default Back Camera** | Open the camera facing away from you. |
 | **Locket Double Tap Like** | Double tap a History photo to send a heart. |
+| **Locket Early History Ads Blocker** | Prevent early rendering of History feed ads. |
 | **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
 | **Locket Extended Captions** | Raise the caption limit to 1000 characters and 100 lines. The server may still reject it. |
 | **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
@@ -130,23 +142,42 @@
 | **Locket Fix History Reactions** | Include the from_memory flag on reactions sent from History so recipients receive them. |
 | **Locket Fix History Swipe Stall** | Disable overscroll stretch on History pagers and scroll containers so rapid swipes stay smooth. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
+| **Locket Fresher Friend Cache** | Keep friend list cache fresh with a 1-hour threshold. |
 | **Locket Friend Nicknames** | Give friends private nicknames and open their original avatar. |
 | **Locket Full Photo Fit** | Place a gallery photo on a blurred square instead of cropping it. |
+| **Locket Full Screen Brightness** | Boost display brightness while Locket is active. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
 | **Locket Gallery Video Upload** | Send a library video or Motion Photo as a Locket video of up to 10 seconds. |
+| **Locket Ghost Mode Chat Receipts** | Strip read receipt flags from outgoing chat requests. |
+| **Locket Ghost Mode Moment Views** | Prevent automatic moment view receipts from being sent. |
+| **Locket Gold Badge Display** | Force the local Locket Gold star badge state to active. |
+| **Locket Gold Entitlements Unlock** | Return true for local Gold entitlement checks. |
+| **Locket Gold Subscribe Button Hider** | Hide the Gold subscription upsell button on the home screen. |
+| **Locket Groups Heartbeat Data Saver** | Slow group websocket heartbeat checks to 5 minutes to save data. |
+| **Locket Haptic Feedback Flag** | Control the RemoteConfig haptic feedback flag independently. |
 | **Locket Hardware Button Zoom** | Zoom the live camera with the phone's volume buttons. |
+| **Locket High Refresh Rate 120Hz** | Prefer the highest display refresh rate mode. |
+| **Locket High-Quality JPEG Thumbnails** | Force upload thumbnail quality to at least 95%. |
+| **Locket History Ads Blocker** | Disable advertisement cards in the History feed. |
+| **Locket History Cache Window** | Raise the History manager maximum cache window to 750 items. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |
+| **Locket History Friend Cards** | Hide promotional friend suggestion cards inside History. |
 | **Locket History Search and Bookmarks** | Search loaded moments by friend or date and bookmark them. |
 | **Locket History Video Sound** | Play videos in history with sound instead of muted. |
 | **Locket Horizontal Photo Flip** | Mirror the selected photo horizontally in the studio. |
 | **Locket JPEG Metadata Cleanup** | Remove EXIF data and comments when encoding JPEG images. |
 | **Locket JPEG Quality** | Use the JPEG compression quality selected in advanced settings. |
+| **Locket Keep Screen Awake** | Keep the screen awake while viewing Locket. |
+| **Locket Landscape Orientation Lock** | Allow camera orientation rotation for landscape capture. |
+| **Locket Larger History Pages** | Increase History v4 page fetch size to 36 items. |
+| **Locket Launcher Settings Shortcut** | Expose a launcher shortcut for opening Aurora Hub. |
 | **Locket Limit Analytics** | Block selected analytics services at startup. |
 | **Locket Live Flag Lab** | Adjusts supported camera, history and widget display flags locally when Locket next reads them. |
 | **Locket Local Date Stamp** | Add the current local date to the photo copy. |
 | **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
 | **Locket Local PIN Prompt** | Ask for the configured PIN when returning to Locket. |
 | **Locket Local Streak Number** | Change the streak shown on your send screen only. |
+| **Locket Longer Video Recording** | Extend camera video recording duration limits. |
 | **Locket Manual Cache Cleanup** | Adds a button to clear temporary cache files from Locket settings. |
 | **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
 | **Locket Monthly Media ZIP** | Archive local photos and videos by month. |
@@ -154,26 +185,48 @@
 | **Locket Multi-Window Support** | Requests resizable activities and removes the maximum aspect ratio constraint. |
 | **Locket Music Captions** | Show the music option in the native caption editor. |
 | **Locket Mute Camera Sounds** | Mute camera sounds played through Android media sound controls. |
+| **Locket Mute Touch Haptics** | Silence UI haptic feedback across Locket. |
+| **Locket Navigation Bar Pure Black** | Force pure black navigation bar on OLED screens. |
 | **Locket Nimbus Startup Control** | Prevent the Nimbus advertising service from starting. |
+| **Locket Notification Privacy Shield** | Redact lockscreen notification details to private visibility. |
 | **Locket Notification Quiet Hours** | Suppress notifications during the hours set in advanced settings. |
 | **Locket Offline Caption Phrases** | Translate common captions between English and Vietnamese. |
+| **Locket Paywall V2 Blocker** | Disable the subscription paywall v2 prompt. |
 | **Locket Photo Brightness** | Lighten or darken a copy of a photo in the studio. |
 | **Locket Photo Drawing** | Draw with your finger on a photo copy in the studio. |
 | **Locket Photo Upload Size** | Show the local photo size in bytes before a new upload. |
 | **Locket Play Store Update Shield** | Raises the APK version code to discourage automatic replacement by the Play Store. |
 | **Locket Pocket Shutter Protection** | Block camera taps when the proximity sensor detects a cover. |
+| **Locket Pocket Touch Lock** | Block accidental viewfinder touches when pocket lock is active. |
+| **Locket Privacy Choices Setting** | Show the Privacy Choices menu inside native settings. |
 | **Locket Private Photo Draft** | Save one photo draft on this device. Saving again replaces it. |
 | **Locket Private Upload** | While on, new photos and videos are sent only to you, even when friends are selected. |
 | **Locket Private Widget Placeholder** | Replace the next widget update with a private placeholder until disabled and refreshed. |
+| **Locket Profile Cache Stale Limit** | Keep profile cache valid up to 6 hours before refetching. |
 | **Locket Profile Contact Mask** | Hide phone and email on the profile screen. |
+| **Locket Profile Discovery Popups Blocker** | Suppress feature discovery popup prompts. |
+| **Locket Promotional Popups Blocker** | Suppress promotional and referral popups on startup. |
+| **Locket QR Code Scanner** | Enable profile QR code display and native QR scanning. |
+| **Locket QR Discovery Tooltips** | Control QR code discovery tooltips in the profile view. |
+| **Locket Quick Settings Tile** | Provide a Quick Settings tile to jump straight to Locket X0R. |
 | **Locket Quick Tile &amp; Shortcut Launcher** | Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access. |
+| **Locket Raise Friend Limit** | Disable invite-link friend cap checks. |
+| **Locket Referral Popups Blocker** | Hide rewarded referral popup dialogs. |
 | **Locket Refresh Rate and Keep Awake** | Request the selected refresh rate, keep the screen on and mute touch feedback. |
+| **Locket Rollcall &amp; Groups Unlock** | Enable Rollcall and Groups features via RemoteConfig. |
+| **Locket SSL Pinning Bypass** | Bypass OkHttp CertificatePinner verification checks. |
 | **Locket Screen Fill Light** | Draw a warm light around the edges of the screen. |
 | **Locket Screen and Notification Privacy** | Restrict screenshots and mark public notifications as private. |
+| **Locket Screenshot Privacy** | Apply FLAG_SECURE to hide previews and block screenshots. |
+| **Locket Seasonal Widget Frame** | Unlock seasonal widget frame events. |
+| **Locket Selfie Camera Setting** | Expose the native selfie camera configuration toggle. |
+| **Locket Sentry Crash Telemetry Blocker** | Prevent Sentry crash telemetry initialization. |
 | **Locket Shorter Shutter Delay** | Skip the optional wait before capture. Focus can be less stable. |
 | **Locket Silent Video Copy** | Save an MP4 copy of a selected video without its audio track. |
 | **Locket Square Video Import** | Skip encoding compatible square videos. |
+| **Locket Status Bar Pure Black** | Force pure black status bar on OLED screens. |
 | **Locket Stealth Moment &amp; Chat Ghost** | Stops moment view reports and chat read receipts. |
+| **Locket Store Review Prompts Blocker** | Disable Play Store rating prompts after sending moments. |
 | **Locket Streak Silencer** | Silence daily streak reminder nudges and streak notification prompts. |
 | **Locket Studio Share Sheet** | Save a JPEG copy and open the Android share sheet. |
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
@@ -181,15 +234,26 @@
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
 | **Locket Upload Failure Notice** | Show a notification when a send fails. |
+| **Locket Upsell Features Blocker** | Clear the remote upsell feature map. |
+| **Locket Username Suggestions** | Enable username suggestions when claiming or searching handles. |
+| **Locket Username Tip Banner** | Control the username tip banner in profile setup. |
 | **Locket Video Upload Size** | Show the local video size in bytes before a new upload. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Viewfinder Tools** | Open camera controls from the viewfinder. |
+| **Locket Volume Down Self-Timer** | Trigger a 3-second shutter countdown with Volume Down. |
 | **Locket Volume Key Countdown** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
+| **Locket Volume Up Self-Timer** | Trigger a 3-second shutter countdown with Volume Up. |
 | **Locket Weather Location Override** | Use the coordinates you set for weather captions. |
+| **Locket Widget Battery Guard** | Pause widget updates automatically when battery saver is active. |
 | **Locket Widget Double Tap Like** | Double tap a widget to send a heart for that moment. |
 | **Locket Widget Friend Filter** | Show only selected friends on the widget. |
 | **Locket Widget Image Styling** | Round widget photo corners or dim photos at night on their next update. |
+| **Locket Widget Night Dimmer** | Dim widget photos automatically during night hours. |
 | **Locket Widget Refresh &amp; Battery Guard** | Limit repeated updates separately for each home widget while battery saver is active. |
+| **Locket Widget Refresh Guard** | Throttle frequent home-screen widget refresh calls. |
+| **Locket Widget Rounded Corners** | Apply custom rounded corners to home-screen widget photos. |
+| **Locket Year of the Horse Icon** | Unlock the Year of the Horse app icon option. |
+| **Locket reCAPTCHA Gates Bypass** | Disable reCAPTCHA enforcement across auth and social actions. |
 
 ---
 

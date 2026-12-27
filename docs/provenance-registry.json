@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 7,
-    "totalPatches": 345,
+    "totalPatches": 409,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -32,7 +32,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 86,
+      "patchCount": 150,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -10888,7 +10888,7 @@
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
-          "line": 870,
+          "line": 942,
           "commit": "96a730ec00000000000000000000000000000000",
           "anchor": "public static boolean shouldFixHistoryReactions() {",
           "originalLine": 870
@@ -10936,6 +10936,1414 @@
           "commit": "96a730ec00000000000000000000000000000000",
           "anchor": "static boolean isStreakNudgeNotification(Notification notification) {",
           "originalLine": 800
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Camera Quality Setting",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 15,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Camera Quality Setting\",",
+        "originalLine": 15
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 874,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_CAM_QUALITY: return LocketSettings.isActive(LocketPatchFeature.FLAG_CAM_QUALITY);",
+          "originalLine": 874
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Selfie Camera Setting",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 29,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Selfie Camera Setting\",",
+        "originalLine": 29
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 875,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_SELFIE_SETTING: return LocketSettings.isActive(LocketPatchFeature.FLAG_SELFIE_SETTING);",
+          "originalLine": 875
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Haptic Feedback Flag",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 43,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Haptic Feedback Flag\",",
+        "originalLine": 43
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 876,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HAPTICS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HAPTICS);",
+          "originalLine": 876
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket History Friend Cards",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 57,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket History Friend Cards\",",
+        "originalLine": 57
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 877,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_FRIEND_CARD: return LocketSettings.isActive(LocketPatchFeature.FLAG_FRIEND_CARD);",
+          "originalLine": 877
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket QR Discovery Tooltips",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 71,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket QR Discovery Tooltips\",",
+        "originalLine": 71
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 878,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_QR_TIPS: return LocketSettings.isActive(LocketPatchFeature.FLAG_QR_TIPS);",
+          "originalLine": 878
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Seasonal Widget Frame",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 85,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Seasonal Widget Frame\",",
+        "originalLine": 85
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 879,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_WIDGET_FRAME: return LocketSettings.isActive(LocketPatchFeature.FLAG_WIDGET_FRAME);",
+          "originalLine": 879
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Year of the Horse Icon",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 99,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Year of the Horse Icon\",",
+        "originalLine": 99
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 880,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HORSE_ICON: return LocketSettings.isActive(LocketPatchFeature.FLAG_HORSE_ICON);",
+          "originalLine": 880
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Privacy Choices Setting",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 113,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Privacy Choices Setting\",",
+        "originalLine": 113
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 881,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_PRIVACY_CHOICES: return LocketSettings.isActive(LocketPatchFeature.FLAG_PRIVACY_CHOICES);",
+          "originalLine": 881
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Username Suggestions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 127,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Username Suggestions\",",
+        "originalLine": 127
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 882,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_USERNAME_SUGGESTIONS: return LocketSettings.isActive(LocketPatchFeature.FLAG_USERNAME_SUGGESTIONS);",
+          "originalLine": 882
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Username Tip Banner",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 141,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Username Tip Banner\",",
+        "originalLine": 141
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 883,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_USERNAME_TIP: return LocketSettings.isActive(LocketPatchFeature.FLAG_USERNAME_TIP);",
+          "originalLine": 883
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket History Ads Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 155,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket History Ads Blocker\",",
+        "originalLine": 155
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 884,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HISTORY_ADS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_ADS);",
+          "originalLine": 884
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Gold Subscribe Button Hider",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 169,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Gold Subscribe Button Hider\",",
+        "originalLine": 169
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 885,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HIDE_GOLD_BTN: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_GOLD_BTN);",
+          "originalLine": 885
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Promotional Popups Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 183,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Promotional Popups Blocker\",",
+        "originalLine": 183
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 886,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_POPUPS_OFF: return LocketSettings.isActive(LocketPatchFeature.FLAG_POPUPS_OFF);",
+          "originalLine": 886
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Store Review Prompts Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 197,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Store Review Prompts Blocker\",",
+        "originalLine": 197
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 887,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_REVIEW_OFF: return LocketSettings.isActive(LocketPatchFeature.FLAG_REVIEW_OFF);",
+          "originalLine": 887
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Fresher Friend Cache",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 211,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Fresher Friend Cache\",",
+        "originalLine": 211
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 888,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_FRESH_CACHE: return LocketSettings.isActive(LocketPatchFeature.FLAG_FRESH_CACHE);",
+          "originalLine": 888
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Larger History Pages",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 225,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Larger History Pages\",",
+        "originalLine": 225
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 889,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HISTORY_SIZE: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_SIZE);",
+          "originalLine": 889
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket High-Quality JPEG Thumbnails",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 239,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket High-Quality JPEG Thumbnails\",",
+        "originalLine": 239
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 890,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_THUMBNAIL_QUALITY: return LocketSettings.isActive(LocketPatchFeature.FLAG_THUMBNAIL_QUALITY);",
+          "originalLine": 890
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Groups Heartbeat Data Saver",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 253,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Groups Heartbeat Data Saver\",",
+        "originalLine": 253
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 891,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_GROUPS_HEARTBEAT: return LocketSettings.isActive(LocketPatchFeature.FLAG_GROUPS_HEARTBEAT);",
+          "originalLine": 891
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket QR Code Scanner",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 267,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket QR Code Scanner\",",
+        "originalLine": 267
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 892,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_QR_SCANNER: return LocketSettings.isActive(LocketPatchFeature.FLAG_QR_SCANNER);",
+          "originalLine": 892
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket All History Share Destinations",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 281,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket All History Share Destinations\",",
+        "originalLine": 281
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 893,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_ALL_SHARE: return LocketSettings.isActive(LocketPatchFeature.FLAG_ALL_SHARE);",
+          "originalLine": 893
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Full Screen Brightness",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 295,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Full Screen Brightness\",",
+        "originalLine": 295
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 894,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_SCREEN_BRIGHT: return LocketSettings.isActive(LocketPatchFeature.FLAG_SCREEN_BRIGHT);",
+          "originalLine": 894
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Auto-Save Sent Photos",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 309,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Auto-Save Sent Photos\",",
+        "originalLine": 309
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 895,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_KEEP_SENT: return LocketSettings.isActive(LocketPatchFeature.FLAG_KEEP_SENT);",
+          "originalLine": 895
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Birthday Prompt Hider",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 323,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Birthday Prompt Hider\",",
+        "originalLine": 323
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 896,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HIDE_BIRTHDAY: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_BIRTHDAY);",
+          "originalLine": 896
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Caption Tips Hider",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 337,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Caption Tips Hider\",",
+        "originalLine": 337
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 897,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HIDE_CAPTION_TIPS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_CAPTION_TIPS);",
+          "originalLine": 897
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Gold Badge Display",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 351,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Gold Badge Display\",",
+        "originalLine": 351
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 898,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_BADGE: return LocketSettings.isActive(LocketPatchFeature.GOLD_BADGE);",
+          "originalLine": 898
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Gold Entitlements Unlock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 365,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Gold Entitlements Unlock\",",
+        "originalLine": 365
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 899,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_ENTITLEMENTS: return LocketSettings.isActive(LocketPatchFeature.GOLD_ENTITLEMENTS);",
+          "originalLine": 899
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Upsell Features Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 379,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Upsell Features Blocker\",",
+        "originalLine": 379
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 900,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_UPSELL_BLOCK: return LocketSettings.isActive(LocketPatchFeature.GOLD_UPSELL_BLOCK);",
+          "originalLine": 900
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Paywall V2 Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 393,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Paywall V2 Blocker\",",
+        "originalLine": 393
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 901,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_PAYWALL_BLOCK: return LocketSettings.isActive(LocketPatchFeature.GOLD_PAYWALL_BLOCK);",
+          "originalLine": 901
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Caption Overlays Unlock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 407,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Caption Overlays Unlock\",",
+        "originalLine": 407
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 902,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_OVERLAY_ITEMS: return LocketSettings.isActive(LocketPatchFeature.GOLD_OVERLAY_ITEMS);",
+          "originalLine": 902
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Rollcall & Groups Unlock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 421,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Rollcall & Groups Unlock\",",
+        "originalLine": 421
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 903,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_ROLLCALL: return LocketSettings.isActive(LocketPatchFeature.GOLD_ROLLCALL);",
+          "originalLine": 903
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Longer Video Recording",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 435,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Longer Video Recording\",",
+        "originalLine": 435
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 904,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_LONGER_VIDEO: return LocketSettings.isActive(LocketPatchFeature.GOLD_LONGER_VIDEO);",
+          "originalLine": 904
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Raise Friend Limit",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 449,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Raise Friend Limit\",",
+        "originalLine": 449
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 905,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_FRIEND_LIMIT: return LocketSettings.isActive(LocketPatchFeature.GOLD_FRIEND_LIMIT);",
+          "originalLine": 905
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Daily Reminders Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 463,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Daily Reminders Blocker\",",
+        "originalLine": 463
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 906,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GOLD_DAILY_REMINDERS: return LocketSettings.isActive(LocketPatchFeature.GOLD_DAILY_REMINDERS);",
+          "originalLine": 906
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Early History Ads Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 477,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Early History Ads Blocker\",",
+        "originalLine": 477
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 907,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case AD_EARLY_HISTORY: return LocketSettings.isActive(LocketPatchFeature.AD_EARLY_HISTORY);",
+          "originalLine": 907
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Ad Reporting Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 491,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Ad Reporting Blocker\",",
+        "originalLine": 491
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 908,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case AD_REPORTING_BLOCK: return LocketSettings.isActive(LocketPatchFeature.AD_REPORTING_BLOCK);",
+          "originalLine": 908
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Referral Popups Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 505,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Referral Popups Blocker\",",
+        "originalLine": 505
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 909,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case AD_REFERRAL_POPUP: return LocketSettings.isActive(LocketPatchFeature.AD_REFERRAL_POPUP);",
+          "originalLine": 909
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket High Refresh Rate 120Hz",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 519,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket High Refresh Rate 120Hz\",",
+        "originalLine": 519
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 910,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case DISPLAY_120HZ: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_120HZ);",
+          "originalLine": 910
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Keep Screen Awake",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 533,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Keep Screen Awake\",",
+        "originalLine": 533
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 911,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case DISPLAY_KEEP_AWAKE: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_KEEP_AWAKE);",
+          "originalLine": 911
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Mute Touch Haptics",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 547,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Mute Touch Haptics\",",
+        "originalLine": 547
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 912,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case DISPLAY_MUTE_HAPTICS: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_MUTE_HAPTICS);",
+          "originalLine": 912
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Screenshot Privacy",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 561,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Screenshot Privacy\",",
+        "originalLine": 561
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 913,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case PRIVACY_SCREENSHOT: return LocketSettings.isActive(LocketPatchFeature.PRIVACY_SCREENSHOT);",
+          "originalLine": 913
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Notification Privacy Shield",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 575,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Notification Privacy Shield\",",
+        "originalLine": 575
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 914,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case PRIVACY_NOTIF_SHIELD: return LocketSettings.isActive(LocketPatchFeature.PRIVACY_NOTIF_SHIELD);",
+          "originalLine": 914
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Ghost Mode Moment Views",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 589,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Ghost Mode Moment Views\",",
+        "originalLine": 589
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 915,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GHOST_MOMENT_VIEWS: return LocketSettings.isActive(LocketPatchFeature.GHOST_MOMENT_VIEWS);",
+          "originalLine": 915
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Ghost Mode Chat Receipts",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 603,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Ghost Mode Chat Receipts\",",
+        "originalLine": 603
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 916,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case GHOST_CHAT_RECEIPTS: return LocketSettings.isActive(LocketPatchFeature.GHOST_CHAT_RECEIPTS);",
+          "originalLine": 916
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Camera Grid Overlay",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 617,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Camera Grid Overlay\",",
+        "originalLine": 617
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 917,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case CAM_GRID_OVERLAY: return LocketSettings.isActive(LocketPatchFeature.CAM_GRID_OVERLAY);",
+          "originalLine": 917
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Camera Level Line",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 631,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Camera Level Line\",",
+        "originalLine": 631
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 918,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case CAM_LEVEL_LINE: return LocketSettings.isActive(LocketPatchFeature.CAM_LEVEL_LINE);",
+          "originalLine": 918
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket AppsFlyer Analytics Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 645,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket AppsFlyer Analytics Blocker\",",
+        "originalLine": 645
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 919,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TELEMETRY_APPSFLYER: return LocketSettings.isActive(LocketPatchFeature.TELEMETRY_APPSFLYER);",
+          "originalLine": 919
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Sentry Crash Telemetry Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 659,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Sentry Crash Telemetry Blocker\",",
+        "originalLine": 659
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 920,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TELEMETRY_SENTRY: return LocketSettings.isActive(LocketPatchFeature.TELEMETRY_SENTRY);",
+          "originalLine": 920
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket SSL Pinning Bypass",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 673,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket SSL Pinning Bypass\",",
+        "originalLine": 673
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 921,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TLS_SSL_PINNING: return LocketSettings.isActive(LocketPatchFeature.TLS_SSL_PINNING);",
+          "originalLine": 921
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket reCAPTCHA Gates Bypass",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 687,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket reCAPTCHA Gates Bypass\",",
+        "originalLine": 687
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 922,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TLS_RECAPTCHA_BYPASS: return LocketSettings.isActive(LocketPatchFeature.TLS_RECAPTCHA_BYPASS);",
+          "originalLine": 922
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Status Bar Pure Black",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 701,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Status Bar Pure Black\",",
+        "originalLine": 701
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 923,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case AMOLED_STATUS_BAR: return LocketSettings.isActive(LocketPatchFeature.AMOLED_STATUS_BAR);",
+          "originalLine": 923
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Navigation Bar Pure Black",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 715,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Navigation Bar Pure Black\",",
+        "originalLine": 715
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 924,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case AMOLED_NAV_BAR: return LocketSettings.isActive(LocketPatchFeature.AMOLED_NAV_BAR);",
+          "originalLine": 924
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Volume Up Self-Timer",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 729,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Volume Up Self-Timer\",",
+        "originalLine": 729
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 925,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TIMER_VOLUME_UP: return LocketSettings.isActive(LocketPatchFeature.TIMER_VOLUME_UP);",
+          "originalLine": 925
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Volume Down Self-Timer",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 743,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Volume Down Self-Timer\",",
+        "originalLine": 743
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 926,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case TIMER_VOLUME_DOWN: return LocketSettings.isActive(LocketPatchFeature.TIMER_VOLUME_DOWN);",
+          "originalLine": 926
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Pocket Touch Lock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 757,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Pocket Touch Lock\",",
+        "originalLine": 757
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 927,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case POCKET_TOUCH_LOCK: return LocketSettings.isActive(LocketPatchFeature.POCKET_TOUCH_LOCK);",
+          "originalLine": 927
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Landscape Orientation Lock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 771,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Landscape Orientation Lock\",",
+        "originalLine": 771
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 928,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case CAM_ROTATE_LOCK: return LocketSettings.isActive(LocketPatchFeature.CAM_ROTATE_LOCK);",
+          "originalLine": 928
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Widget Refresh Guard",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 785,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Widget Refresh Guard\",",
+        "originalLine": 785
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 929,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case WIDGET_REFRESH_GUARD: return LocketSettings.isActive(LocketPatchFeature.WIDGET_REFRESH_GUARD);",
+          "originalLine": 929
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Widget Battery Guard",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 799,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Widget Battery Guard\",",
+        "originalLine": 799
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 930,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case WIDGET_BATTERY_GUARD: return LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY_GUARD);",
+          "originalLine": 930
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Widget Rounded Corners",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 813,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Widget Rounded Corners\",",
+        "originalLine": 813
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 931,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case WIDGET_CORNER_STYLE: return LocketSettings.isActive(LocketPatchFeature.WIDGET_CORNER_STYLE);",
+          "originalLine": 931
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Widget Night Dimmer",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 827,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Widget Night Dimmer\",",
+        "originalLine": 827
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 932,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case WIDGET_NIGHT_DIM: return LocketSettings.isActive(LocketPatchFeature.WIDGET_NIGHT_DIM);",
+          "originalLine": 932
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Quick Settings Tile",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 841,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Quick Settings Tile\",",
+        "originalLine": 841
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 933,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case SYS_QUICK_TILE: return LocketSettings.isActive(LocketPatchFeature.SYS_QUICK_TILE);",
+          "originalLine": 933
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Launcher Settings Shortcut",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 855,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Launcher Settings Shortcut\",",
+        "originalLine": 855
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 934,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case SYS_LAUNCHER_SHORTCUT: return LocketSettings.isActive(LocketPatchFeature.SYS_LAUNCHER_SHORTCUT);",
+          "originalLine": 934
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Profile Discovery Popups Blocker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 869,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Profile Discovery Popups Blocker\",",
+        "originalLine": 869
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 935,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_DISCOVERY_POPUP: return LocketSettings.isActive(LocketPatchFeature.FLAG_DISCOVERY_POPUP);",
+          "originalLine": 935
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket History Cache Window",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 883,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket History Cache Window\",",
+        "originalLine": 883
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 936,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_HISTORY_WINDOW: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_WINDOW);",
+          "originalLine": 936
+        }
+      ],
+      "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Profile Cache Stale Limit",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/settings/LocketSplitFeaturePatches.kt",
+        "line": 897,
+        "commit": "07d7b43600000000000000000000000000000000",
+        "anchor": "name = \"Locket Profile Cache Stale Limit\",",
+        "originalLine": 897
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketHooks.java",
+          "line": 937,
+          "commit": "07d7b43600000000000000000000000000000000",
+          "anchor": "case FLAG_PROFILE_CACHE: return LocketSettings.isActive(LocketPatchFeature.FLAG_PROFILE_CACHE);",
+          "originalLine": 937
         }
       ],
       "sharedLookup": "https://github.com/RyuuseiAkira/locket-patches/blob/bf3834302adb351c7352ab0329616a2224202268/extensions/extension/src/main/java/io/github/ryuuseiakira/locket/extension/LocketPatchFeature.java"

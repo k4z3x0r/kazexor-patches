@@ -867,6 +867,78 @@ public final class LocketHooks {
         return LocketSettings.isActive(LocketPatchFeature.LONG_CAPTIONS) ? 100 : 4;
     }
 
+
+    public static boolean resolveSplitFlag(LocketPatchFeature feature) {
+        if (feature == null) return false;
+        switch (feature) {
+            case FLAG_CAM_QUALITY: return LocketSettings.isActive(LocketPatchFeature.FLAG_CAM_QUALITY);
+            case FLAG_SELFIE_SETTING: return LocketSettings.isActive(LocketPatchFeature.FLAG_SELFIE_SETTING);
+            case FLAG_HAPTICS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HAPTICS);
+            case FLAG_FRIEND_CARD: return LocketSettings.isActive(LocketPatchFeature.FLAG_FRIEND_CARD);
+            case FLAG_QR_TIPS: return LocketSettings.isActive(LocketPatchFeature.FLAG_QR_TIPS);
+            case FLAG_WIDGET_FRAME: return LocketSettings.isActive(LocketPatchFeature.FLAG_WIDGET_FRAME);
+            case FLAG_HORSE_ICON: return LocketSettings.isActive(LocketPatchFeature.FLAG_HORSE_ICON);
+            case FLAG_PRIVACY_CHOICES: return LocketSettings.isActive(LocketPatchFeature.FLAG_PRIVACY_CHOICES);
+            case FLAG_USERNAME_SUGGESTIONS: return LocketSettings.isActive(LocketPatchFeature.FLAG_USERNAME_SUGGESTIONS);
+            case FLAG_USERNAME_TIP: return LocketSettings.isActive(LocketPatchFeature.FLAG_USERNAME_TIP);
+            case FLAG_HISTORY_ADS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_ADS);
+            case FLAG_HIDE_GOLD_BTN: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_GOLD_BTN);
+            case FLAG_POPUPS_OFF: return LocketSettings.isActive(LocketPatchFeature.FLAG_POPUPS_OFF);
+            case FLAG_REVIEW_OFF: return LocketSettings.isActive(LocketPatchFeature.FLAG_REVIEW_OFF);
+            case FLAG_FRESH_CACHE: return LocketSettings.isActive(LocketPatchFeature.FLAG_FRESH_CACHE);
+            case FLAG_HISTORY_SIZE: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_SIZE);
+            case FLAG_THUMBNAIL_QUALITY: return LocketSettings.isActive(LocketPatchFeature.FLAG_THUMBNAIL_QUALITY);
+            case FLAG_GROUPS_HEARTBEAT: return LocketSettings.isActive(LocketPatchFeature.FLAG_GROUPS_HEARTBEAT);
+            case FLAG_QR_SCANNER: return LocketSettings.isActive(LocketPatchFeature.FLAG_QR_SCANNER);
+            case FLAG_ALL_SHARE: return LocketSettings.isActive(LocketPatchFeature.FLAG_ALL_SHARE);
+            case FLAG_SCREEN_BRIGHT: return LocketSettings.isActive(LocketPatchFeature.FLAG_SCREEN_BRIGHT);
+            case FLAG_KEEP_SENT: return LocketSettings.isActive(LocketPatchFeature.FLAG_KEEP_SENT);
+            case FLAG_HIDE_BIRTHDAY: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_BIRTHDAY);
+            case FLAG_HIDE_CAPTION_TIPS: return LocketSettings.isActive(LocketPatchFeature.FLAG_HIDE_CAPTION_TIPS);
+            case GOLD_BADGE: return LocketSettings.isActive(LocketPatchFeature.GOLD_BADGE);
+            case GOLD_ENTITLEMENTS: return LocketSettings.isActive(LocketPatchFeature.GOLD_ENTITLEMENTS);
+            case GOLD_UPSELL_BLOCK: return LocketSettings.isActive(LocketPatchFeature.GOLD_UPSELL_BLOCK);
+            case GOLD_PAYWALL_BLOCK: return LocketSettings.isActive(LocketPatchFeature.GOLD_PAYWALL_BLOCK);
+            case GOLD_OVERLAY_ITEMS: return LocketSettings.isActive(LocketPatchFeature.GOLD_OVERLAY_ITEMS);
+            case GOLD_ROLLCALL: return LocketSettings.isActive(LocketPatchFeature.GOLD_ROLLCALL);
+            case GOLD_LONGER_VIDEO: return LocketSettings.isActive(LocketPatchFeature.GOLD_LONGER_VIDEO);
+            case GOLD_FRIEND_LIMIT: return LocketSettings.isActive(LocketPatchFeature.GOLD_FRIEND_LIMIT);
+            case GOLD_DAILY_REMINDERS: return LocketSettings.isActive(LocketPatchFeature.GOLD_DAILY_REMINDERS);
+            case AD_EARLY_HISTORY: return LocketSettings.isActive(LocketPatchFeature.AD_EARLY_HISTORY);
+            case AD_REPORTING_BLOCK: return LocketSettings.isActive(LocketPatchFeature.AD_REPORTING_BLOCK);
+            case AD_REFERRAL_POPUP: return LocketSettings.isActive(LocketPatchFeature.AD_REFERRAL_POPUP);
+            case DISPLAY_120HZ: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_120HZ);
+            case DISPLAY_KEEP_AWAKE: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_KEEP_AWAKE);
+            case DISPLAY_MUTE_HAPTICS: return LocketSettings.isActive(LocketPatchFeature.DISPLAY_MUTE_HAPTICS);
+            case PRIVACY_SCREENSHOT: return LocketSettings.isActive(LocketPatchFeature.PRIVACY_SCREENSHOT);
+            case PRIVACY_NOTIF_SHIELD: return LocketSettings.isActive(LocketPatchFeature.PRIVACY_NOTIF_SHIELD);
+            case GHOST_MOMENT_VIEWS: return LocketSettings.isActive(LocketPatchFeature.GHOST_MOMENT_VIEWS);
+            case GHOST_CHAT_RECEIPTS: return LocketSettings.isActive(LocketPatchFeature.GHOST_CHAT_RECEIPTS);
+            case CAM_GRID_OVERLAY: return LocketSettings.isActive(LocketPatchFeature.CAM_GRID_OVERLAY);
+            case CAM_LEVEL_LINE: return LocketSettings.isActive(LocketPatchFeature.CAM_LEVEL_LINE);
+            case TELEMETRY_APPSFLYER: return LocketSettings.isActive(LocketPatchFeature.TELEMETRY_APPSFLYER);
+            case TELEMETRY_SENTRY: return LocketSettings.isActive(LocketPatchFeature.TELEMETRY_SENTRY);
+            case TLS_SSL_PINNING: return LocketSettings.isActive(LocketPatchFeature.TLS_SSL_PINNING);
+            case TLS_RECAPTCHA_BYPASS: return LocketSettings.isActive(LocketPatchFeature.TLS_RECAPTCHA_BYPASS);
+            case AMOLED_STATUS_BAR: return LocketSettings.isActive(LocketPatchFeature.AMOLED_STATUS_BAR);
+            case AMOLED_NAV_BAR: return LocketSettings.isActive(LocketPatchFeature.AMOLED_NAV_BAR);
+            case TIMER_VOLUME_UP: return LocketSettings.isActive(LocketPatchFeature.TIMER_VOLUME_UP);
+            case TIMER_VOLUME_DOWN: return LocketSettings.isActive(LocketPatchFeature.TIMER_VOLUME_DOWN);
+            case POCKET_TOUCH_LOCK: return LocketSettings.isActive(LocketPatchFeature.POCKET_TOUCH_LOCK);
+            case CAM_ROTATE_LOCK: return LocketSettings.isActive(LocketPatchFeature.CAM_ROTATE_LOCK);
+            case WIDGET_REFRESH_GUARD: return LocketSettings.isActive(LocketPatchFeature.WIDGET_REFRESH_GUARD);
+            case WIDGET_BATTERY_GUARD: return LocketSettings.isActive(LocketPatchFeature.WIDGET_BATTERY_GUARD);
+            case WIDGET_CORNER_STYLE: return LocketSettings.isActive(LocketPatchFeature.WIDGET_CORNER_STYLE);
+            case WIDGET_NIGHT_DIM: return LocketSettings.isActive(LocketPatchFeature.WIDGET_NIGHT_DIM);
+            case SYS_QUICK_TILE: return LocketSettings.isActive(LocketPatchFeature.SYS_QUICK_TILE);
+            case SYS_LAUNCHER_SHORTCUT: return LocketSettings.isActive(LocketPatchFeature.SYS_LAUNCHER_SHORTCUT);
+            case FLAG_DISCOVERY_POPUP: return LocketSettings.isActive(LocketPatchFeature.FLAG_DISCOVERY_POPUP);
+            case FLAG_HISTORY_WINDOW: return LocketSettings.isActive(LocketPatchFeature.FLAG_HISTORY_WINDOW);
+            case FLAG_PROFILE_CACHE: return LocketSettings.isActive(LocketPatchFeature.FLAG_PROFILE_CACHE);
+            default: return false;
+        }
+    }
+
     public static boolean shouldFixHistoryReactions() {
         if (LocketSettings.isActive(LocketPatchFeature.HISTORY_REACTION_FIX)) {
             AuroraHookHealth.recordHookHit("locket_history_reaction_fix");

@@ -806,6 +806,582 @@ public enum LocketPatchFeature {
             "Prevents Google Play from overwriting your patched Locket installation.",
             "Ngăn Google Play tự động cập nhật ghi đè bản Locket đã vá.",
             false
+    ),
+    FLAG_CAM_QUALITY(
+            "lk_kx_flag_cam_quality",
+            Section.FEED_GOLD,
+            "Camera quality setting",
+            "Tùy chọn chất lượng ảnh",
+            "Expose the native camera quality setting in Locket.",
+            "Hiện tùy chọn chất lượng camera gốc trong Locket.",
+            true
+    ),
+    FLAG_SELFIE_SETTING(
+            "lk_kx_flag_selfie_setting",
+            Section.CAMERA_CAPTURE,
+            "Selfie camera setting",
+            "Tùy chọn camera trước",
+            "Expose the native selfie camera configuration toggle.",
+            "Hiện tùy chọn cấu hình camera trước gốc.",
+            true
+    ),
+    FLAG_HAPTICS(
+            "lk_kx_flag_haptics",
+            Section.APPEARANCE_PERF,
+            "Haptic feedback flag",
+            "Cờ phản hồi rung",
+            "Control the RemoteConfig haptic feedback flag independently.",
+            "Điều khiển riêng cờ phản hồi rung từ RemoteConfig.",
+            true
+    ),
+    FLAG_FRIEND_CARD(
+            "lk_kx_flag_friend_card",
+            Section.FEED_GOLD,
+            "Hide History friend cards",
+            "Ẩn thẻ bạn bè trong Lịch sử",
+            "Hide promotional friend suggestion cards inside History.",
+            "Ẩn thẻ gợi ý kết bạn trong trang Lịch sử.",
+            true
+    ),
+    FLAG_QR_TIPS(
+            "lk_kx_flag_qr_tips",
+            Section.PRIVACY_SECURITY,
+            "QR discovery tooltips",
+            "Gợi ý quét mã QR",
+            "Control QR code discovery tooltips in the profile view.",
+            "Điều khiển gợi ý khám phá mã QR trong hồ sơ.",
+            true
+    ),
+    FLAG_WIDGET_FRAME(
+            "lk_kx_flag_widget_frame",
+            Section.WIDGET_PACKAGING,
+            "Seasonal widget frame",
+            "Khung tiện ích theo mùa",
+            "Unlock seasonal widget frame events.",
+            "Mở khóa khung tiện ích sự kiện theo mùa.",
+            true
+    ),
+    FLAG_HORSE_ICON(
+            "lk_kx_flag_horse_icon",
+            Section.APPEARANCE_PERF,
+            "Year of the Horse icon",
+            "Biểu tượng năm Ngọ",
+            "Unlock the Year of the Horse app icon option.",
+            "Mở khóa tùy chọn biểu tượng năm Ngọ.",
+            true
+    ),
+    FLAG_PRIVACY_CHOICES(
+            "lk_kx_flag_privacy_choices",
+            Section.PRIVACY_SECURITY,
+            "Show Privacy Choices",
+            "Hiện mục lựa chọn riêng tư",
+            "Show the Privacy Choices menu inside native settings.",
+            "Hiện mục Lựa chọn quyền riêng tư trong cài đặt gốc.",
+            true
+    ),
+    FLAG_USERNAME_SUGGESTIONS(
+            "lk_kx_flag_username_suggestions",
+            Section.FEED_GOLD,
+            "Username suggestions",
+            "Gợi ý tên người dùng",
+            "Enable username suggestions when claiming or searching handles.",
+            "Bật gợi ý tên người dùng khi tìm hoặc đặt ID.",
+            true
+    ),
+    FLAG_USERNAME_TIP(
+            "lk_kx_flag_username_tip",
+            Section.FEED_GOLD,
+            "Username tip banner",
+            "Biểu ngữ mẹo đặt ID",
+            "Control the username tip banner in profile setup.",
+            "Điều khiển biểu ngữ mẹo đặt tên người dùng.",
+            true
+    ),
+    FLAG_HISTORY_ADS(
+            "lk_kx_flag_history_ads",
+            Section.FEED_GOLD,
+            "Hide History ads",
+            "Ẩn quảng cáo Lịch sử",
+            "Disable advertisement cards in the History feed.",
+            "Tắt các thẻ quảng cáo trong luồng Lịch sử.",
+            true
+    ),
+    FLAG_HIDE_GOLD_BTN(
+            "lk_kx_flag_hide_gold_btn",
+            Section.FEED_GOLD,
+            "Hide Gold subscribe button",
+            "Ẩn nút đăng ký Gold",
+            "Hide the Gold subscription upsell button on the home screen.",
+            "Ẩn nút mời đăng ký gói Gold trên màn hình chính.",
+            true
+    ),
+    FLAG_POPUPS_OFF(
+            "lk_kx_flag_popups_off",
+            Section.PRIVACY_SECURITY,
+            "Block promotional popups",
+            "Chặn popup quảng bá",
+            "Suppress promotional and referral popups on startup.",
+            "Chặn các popup quảng bá và giới thiệu khi mở app.",
+            true
+    ),
+    FLAG_REVIEW_OFF(
+            "lk_kx_flag_review_off",
+            Section.PRIVACY_SECURITY,
+            "Block store review prompts",
+            "Chặn nhắc đánh giá cửa hàng",
+            "Disable Play Store rating prompts after sending moments.",
+            "Tắt lời nhắc đánh giá Play Store sau khi gửi ảnh.",
+            true
+    ),
+    FLAG_FRESH_CACHE(
+            "lk_kx_flag_fresh_cache",
+            Section.APPEARANCE_PERF,
+            "Fresher friend cache",
+            "Làm mới bộ nhớ đệm bạn bè",
+            "Keep friend list cache fresh with a 1-hour threshold.",
+            "Giữ bộ nhớ đệm danh sách bạn bè tươi mới trong 1 giờ.",
+            true
+    ),
+    FLAG_HISTORY_SIZE(
+            "lk_kx_flag_history_size",
+            Section.FEED_GOLD,
+            "Larger History pages",
+            "Tăng kích thước trang Lịch sử",
+            "Increase History v4 page fetch size to 36 items.",
+            "Tăng số lượng tải mỗi trang Lịch sử lên 36 mục.",
+            true
+    ),
+    FLAG_THUMBNAIL_QUALITY(
+            "lk_kx_flag_thumbnail_quality",
+            Section.CAMERA_CAPTURE,
+            "95% JPEG thumbnails",
+            "Ảnh thu nhỏ JPEG 95%",
+            "Force upload thumbnail quality to at least 95%.",
+            "Ép chất lượng ảnh thu nhỏ tải lên tối thiểu 95%.",
+            true
+    ),
+    FLAG_GROUPS_HEARTBEAT(
+            "lk_kx_flag_groups_heartbeat",
+            Section.APPEARANCE_PERF,
+            "Groups heartbeat data saver",
+            "Giãn nhịp kết nối nhóm",
+            "Slow group websocket heartbeat checks to 5 minutes to save data.",
+            "Giãn kiểm tra kết nối nhóm lên 5 phút để tiết kiệm mạng.",
+            true
+    ),
+    FLAG_QR_SCANNER(
+            "lk_kx_flag_qr_scanner",
+            Section.CORE_HUB,
+            "Profile QR & scanner",
+            "Mã QR & trình quét hồ sơ",
+            "Enable profile QR code display and native QR scanning.",
+            "Bật mã QR hồ sơ và trình quét mã QR gốc.",
+            true
+    ),
+    FLAG_ALL_SHARE(
+            "lk_kx_flag_all_share",
+            Section.FEED_GOLD,
+            "All History share targets",
+            "Đủ đích chia sẻ Lịch sử",
+            "Unlock every share sheet destination from History.",
+            "Mở khóa đầy đủ các ứng dụng đích khi chia sẻ từ Lịch sử.",
+            true
+    ),
+    FLAG_SCREEN_BRIGHT(
+            "lk_kx_flag_screen_bright",
+            Section.CAMERA_CAPTURE,
+            "Full screen brightness",
+            "Sáng màn hình tối đa",
+            "Boost display brightness while Locket is active.",
+            "Tăng độ sáng màn hình tối đa khi đang mở Locket.",
+            false
+    ),
+    FLAG_KEEP_SENT(
+            "lk_kx_flag_keep_sent",
+            Section.CAMERA_CAPTURE,
+            "Save sent photos locally",
+            "Tự lưu ảnh đã gửi",
+            "Save outgoing photos to Pictures/Locket automatically.",
+            "Tự động lưu ảnh vừa gửi vào thư mục Pictures/Locket.",
+            false
+    ),
+    FLAG_HIDE_BIRTHDAY(
+            "lk_kx_flag_hide_birthday",
+            Section.PRIVACY_SECURITY,
+            "Hide birthday prompt",
+            "Ẩn nhắc nhở sinh nhật",
+            "Suppress the birthday feature popup prompt.",
+            "Ẩn popup nhắc nhở tính năng sinh nhật.",
+            true
+    ),
+    FLAG_HIDE_CAPTION_TIPS(
+            "lk_kx_flag_hide_caption_tips",
+            Section.FEED_GOLD,
+            "Hide caption tips",
+            "Ẩn mẹo chú thích",
+            "Hide caption interaction tooltips in the editor.",
+            "Ẩn các mẹo hướng dẫn tương tác chú thích.",
+            true
+    ),
+    GOLD_BADGE(
+            "lk_kx_gold_badge",
+            Section.FEED_GOLD,
+            "Show Locket Gold badge",
+            "Hiện huy hiệu Locket Gold",
+            "Force the local Locket Gold star badge state to active.",
+            "Bật trạng thái huy hiệu ngôi sao Locket Gold cục bộ.",
+            true
+    ),
+    GOLD_ENTITLEMENTS(
+            "lk_kx_gold_entitlements",
+            Section.FEED_GOLD,
+            "Unlock Gold entitlements",
+            "Mở khóa quyền lợi Gold",
+            "Return true for local Gold entitlement checks.",
+            "Trả về hợp lệ cho các kiểm tra quyền lợi Gold cục bộ.",
+            true
+    ),
+    GOLD_UPSELL_BLOCK(
+            "lk_kx_gold_upsell_block",
+            Section.FEED_GOLD,
+            "Block Gold upsell banners",
+            "Chặn biểu ngữ mời nâng cấp",
+            "Clear the remote upsell feature map.",
+            "Xóa danh sách biểu ngữ mời nâng cấp Gold từ xa.",
+            true
+    ),
+    GOLD_PAYWALL_BLOCK(
+            "lk_kx_gold_paywall_block",
+            Section.FEED_GOLD,
+            "Block Paywall v2",
+            "Chặn màn hình Paywall v2",
+            "Disable the subscription paywall v2 prompt.",
+            "Tắt màn hình chào mời đăng ký Paywall v2.",
+            true
+    ),
+    GOLD_OVERLAY_ITEMS(
+            "lk_kx_gold_overlay_items",
+            Section.FEED_GOLD,
+            "Unlock caption overlays",
+            "Mở khóa nhãn phủ chú thích",
+            "Unlock gated caption overlay items locally.",
+            "Mở khóa toàn bộ nhãn phủ chú thích cục bộ.",
+            true
+    ),
+    GOLD_ROLLCALL(
+            "lk_kx_gold_rollcall",
+            Section.FEED_GOLD,
+            "Unlock Rollcall & Groups",
+            "Mở khóa Rollcall & Nhóm",
+            "Enable Rollcall and Groups features via RemoteConfig.",
+            "Bật tính năng Rollcall và Nhóm qua RemoteConfig.",
+            true
+    ),
+    GOLD_LONGER_VIDEO(
+            "lk_kx_gold_longer_video",
+            Section.CAMERA_CAPTURE,
+            "Longer video recording",
+            "Quay video dài hơn",
+            "Extend camera video recording duration limits.",
+            "Mở rộng giới hạn thời lượng quay video của camera.",
+            true
+    ),
+    GOLD_FRIEND_LIMIT(
+            "lk_kx_gold_friend_limit",
+            Section.FEED_GOLD,
+            "Raise friend limit",
+            "Nâng giới hạn bạn bè",
+            "Disable invite-link friend cap checks.",
+            "Tắt giới hạn số bạn bè qua liên kết mời.",
+            true
+    ),
+    GOLD_DAILY_REMINDERS(
+            "lk_kx_gold_daily_reminders",
+            Section.PRIVACY_SECURITY,
+            "Disable daily reminders",
+            "Tắt nhắc nhở hằng ngày",
+            "Skip daily reminder check-in prompts.",
+            "Bỏ qua thông báo nhắc điểm danh hằng ngày.",
+            true
+    ),
+    AD_EARLY_HISTORY(
+            "lk_kx_ad_early_history",
+            Section.FEED_GOLD,
+            "Block early History ads",
+            "Chặn tải sớm quảng cáo Lịch sử",
+            "Prevent early rendering of History feed ads.",
+            "Ngăn hiển thị sớm quảng cáo trong Lịch sử.",
+            true
+    ),
+    AD_REPORTING_BLOCK(
+            "lk_kx_ad_reporting_block",
+            Section.PRIVACY_SECURITY,
+            "Disable ad reporting",
+            "Tắt báo cáo quảng cáo",
+            "Disable ad impression reporting endpoints.",
+            "Tắt gửi báo cáo lượt hiển thị quảng cáo.",
+            true
+    ),
+    AD_REFERRAL_POPUP(
+            "lk_kx_ad_referral_popup",
+            Section.PRIVACY_SECURITY,
+            "Block referral popups",
+            "Chặn popup giới thiệu bạn",
+            "Hide rewarded referral popup dialogs.",
+            "Ẩn hộp thoại mời giới thiệu nhận thưởng.",
+            true
+    ),
+    DISPLAY_120HZ(
+            "lk_kx_display_120hz",
+            Section.APPEARANCE_PERF,
+            "Force 120Hz refresh rate",
+            "Ép tần số quét 120Hz",
+            "Prefer the highest display refresh rate mode.",
+            "Ưu tiên chế độ tần số quét màn hình cao nhất.",
+            true
+    ),
+    DISPLAY_KEEP_AWAKE(
+            "lk_kx_display_keep_awake",
+            Section.APPEARANCE_PERF,
+            "Keep screen awake",
+            "Giữ màn hình luôn sáng",
+            "Keep the screen awake while viewing Locket.",
+            "Giữ màn hình không tắt khi đang xem Locket.",
+            true
+    ),
+    DISPLAY_MUTE_HAPTICS(
+            "lk_kx_display_mute_haptics",
+            Section.APPEARANCE_PERF,
+            "Mute touch haptics",
+            "Tắt rung chạm giao diện",
+            "Silence UI haptic feedback across Locket.",
+            "Tắt phản hồi rung khi chạm trên toàn bộ ứng dụng.",
+            false
+    ),
+    PRIVACY_SCREENSHOT(
+            "lk_kx_privacy_screenshot",
+            Section.PRIVACY_SECURITY,
+            "Block screenshots & recents",
+            "Chặn chụp màn hình & đa nhiệm",
+            "Apply FLAG_SECURE to hide previews and block screenshots.",
+            "Bật FLAG_SECURE để ẩn xem trước và chặn chụp màn hình.",
+            false
+    ),
+    PRIVACY_NOTIF_SHIELD(
+            "lk_kx_privacy_notif_shield",
+            Section.PRIVACY_SECURITY,
+            "Hide notification content",
+            "Ẩn nội dung thông báo",
+            "Redact lockscreen notification details to private visibility.",
+            "Ẩn chi tiết thông báo ngoài màn hình khóa.",
+            false
+    ),
+    GHOST_MOMENT_VIEWS(
+            "lk_kx_ghost_moment_views",
+            Section.PRIVACY_SECURITY,
+            "Ghost mode for moments",
+            "Ẩn lượt xem khoảnh khắc",
+            "Prevent automatic moment view receipts from being sent.",
+            "Chặn tự động gửi báo cáo đã xem khoảnh khắc.",
+            false
+    ),
+    GHOST_CHAT_RECEIPTS(
+            "lk_kx_ghost_chat_receipts",
+            Section.PRIVACY_SECURITY,
+            "Ghost mode for chat",
+            "Ẩn đã xem trong tin nhắn",
+            "Strip read receipt flags from outgoing chat requests.",
+            "Gỡ cờ báo đã đọc khỏi các yêu cầu trò chuyện gửi đi.",
+            false
+    ),
+    CAM_GRID_OVERLAY(
+            "lk_kx_cam_grid_overlay",
+            Section.CAMERA_CAPTURE,
+            "Camera grid overlay",
+            "Lưới căn khung camera",
+            "Display a rule-of-thirds grid on the viewfinder.",
+            "Hiện lưới chia khung 3x3 trên kính ngắm.",
+            true
+    ),
+    CAM_LEVEL_LINE(
+            "lk_kx_cam_level_line",
+            Section.CAMERA_CAPTURE,
+            "Camera level line",
+            "Thước cân bằng camera",
+            "Display a live horizon level indicator on the viewfinder.",
+            "Hiện đường cân bằng chân trời trên kính ngắm.",
+            true
+    ),
+    TELEMETRY_APPSFLYER(
+            "lk_kx_telemetry_appsflyer",
+            Section.PRIVACY_SECURITY,
+            "Block AppsFlyer tracking",
+            "Chặn theo dõi AppsFlyer",
+            "Prevent AppsFlyer attribution SDK from starting.",
+            "Ngăn SDK theo dõi AppsFlyer khởi chạy.",
+            true
+    ),
+    TELEMETRY_SENTRY(
+            "lk_kx_telemetry_sentry",
+            Section.PRIVACY_SECURITY,
+            "Block Sentry telemetry",
+            "Chặn báo cáo Sentry",
+            "Prevent Sentry crash telemetry initialization.",
+            "Ngăn khởi tạo thu thập dữ liệu Sentry.",
+            true
+    ),
+    TLS_SSL_PINNING(
+            "lk_kx_tls_ssl_pinning",
+            Section.PRIVACY_SECURITY,
+            "Bypass SSL pinning",
+            "Bỏ qua SSL Pinning",
+            "Bypass OkHttp CertificatePinner verification checks.",
+            "Bỏ qua kiểm tra ghim chứng chỉ OkHttp.",
+            true
+    ),
+    TLS_RECAPTCHA_BYPASS(
+            "lk_kx_tls_recaptcha_bypass",
+            Section.PRIVACY_SECURITY,
+            "Bypass reCAPTCHA gates",
+            "Bỏ qua xác thực reCAPTCHA",
+            "Disable reCAPTCHA enforcement across auth and social actions.",
+            "Tắt yêu cầu reCAPTCHA khi đăng nhập và kết bạn.",
+            true
+    ),
+    AMOLED_STATUS_BAR(
+            "lk_kx_amoled_status_bar",
+            Section.APPEARANCE_PERF,
+            "Pure black status bar",
+            "Thanh trạng thái đen tuyền",
+            "Force pure black status bar on OLED screens.",
+            "Đổi thanh trạng thái sang đen tuyền cho màn OLED.",
+            true
+    ),
+    AMOLED_NAV_BAR(
+            "lk_kx_amoled_nav_bar",
+            Section.APPEARANCE_PERF,
+            "Pure black navigation bar",
+            "Thanh điều hướng đen tuyền",
+            "Force pure black navigation bar on OLED screens.",
+            "Đổi thanh điều hướng sang đen tuyền cho màn OLED.",
+            true
+    ),
+    TIMER_VOLUME_UP(
+            "lk_kx_timer_volume_up",
+            Section.CAMERA_CAPTURE,
+            "Volume Up 3s timer",
+            "Hẹn giờ 3s nút Tăng âm",
+            "Trigger a 3-second shutter countdown with Volume Up.",
+            "Bắt đầu đếm ngược 3 giây bằng nút Tăng âm lượng.",
+            false
+    ),
+    TIMER_VOLUME_DOWN(
+            "lk_kx_timer_volume_down",
+            Section.CAMERA_CAPTURE,
+            "Volume Down 3s timer",
+            "Hẹn giờ 3s nút Giảm âm",
+            "Trigger a 3-second shutter countdown with Volume Down.",
+            "Bắt đầu đếm ngược 3 giây bằng nút Giảm âm lượng.",
+            false
+    ),
+    POCKET_TOUCH_LOCK(
+            "lk_kx_pocket_touch_lock",
+            Section.CAMERA_CAPTURE,
+            "Pocket touch lock",
+            "Khóa cảm ứng bỏ túi",
+            "Block accidental viewfinder touches when pocket lock is active.",
+            "Chặn chạm nhầm trên kính ngắm khi khóa bỏ túi bật.",
+            false
+    ),
+    CAM_ROTATE_LOCK(
+            "lk_kx_cam_rotate_lock",
+            Section.CAMERA_CAPTURE,
+            "Landscape camera rotation",
+            "Xoay ngang camera",
+            "Allow camera orientation rotation for landscape capture.",
+            "Cho phép xoay ngang giao diện chụp ảnh.",
+            false
+    ),
+    WIDGET_REFRESH_GUARD(
+            "lk_kx_widget_refresh_guard",
+            Section.WIDGET_PACKAGING,
+            "Widget refresh interval guard",
+            "Giới hạn tần suất làm mới Widget",
+            "Throttle frequent home-screen widget refresh calls.",
+            "Giới hạn tần suất cập nhật widget ngoài màn hình chính.",
+            false
+    ),
+    WIDGET_BATTERY_GUARD(
+            "lk_kx_widget_battery_guard",
+            Section.WIDGET_PACKAGING,
+            "Widget low-battery guard",
+            "Bảo vệ pin cho Widget",
+            "Pause widget updates automatically when battery saver is active.",
+            "Tạm dừng cập nhật widget khi bật tiết kiệm pin.",
+            false
+    ),
+    WIDGET_CORNER_STYLE(
+            "lk_kx_widget_corner_style",
+            Section.WIDGET_PACKAGING,
+            "Custom widget corner radius",
+            "Bo góc ảnh Widget",
+            "Apply custom rounded corners to home-screen widget photos.",
+            "Tùy chỉnh độ bo góc cho ảnh trên widget.",
+            true
+    ),
+    WIDGET_NIGHT_DIM(
+            "lk_kx_widget_night_dim",
+            Section.WIDGET_PACKAGING,
+            "Widget night dimmer",
+            "Giảm sáng Widget ban đêm",
+            "Dim widget photos automatically during night hours.",
+            "Tự động giảm độ sáng ảnh widget vào ban đêm.",
+            true
+    ),
+    SYS_QUICK_TILE(
+            "lk_kx_sys_quick_tile",
+            Section.WIDGET_PACKAGING,
+            "Quick Settings tile",
+            "Ô Cài đặt nhanh",
+            "Provide a Quick Settings tile to jump straight to Locket X0R.",
+            "Thêm ô Cài đặt nhanh để mở thẳng Locket X0R.",
+            true
+    ),
+    SYS_LAUNCHER_SHORTCUT(
+            "lk_kx_sys_launcher_shortcut",
+            Section.WIDGET_PACKAGING,
+            "Launcher X0R shortcut",
+            "Lối tắt X0R màn hình chính",
+            "Expose a launcher shortcut for opening Aurora Hub.",
+            "Thêm lối tắt mở nhanh Aurora Hub trên màn hình chính.",
+            true
+    ),
+    FLAG_DISCOVERY_POPUP(
+            "lk_kx_flag_discovery_popup",
+            Section.PRIVACY_SECURITY,
+            "Block discovery popups",
+            "Chặn popup khám phá",
+            "Suppress feature discovery popup prompts.",
+            "Tắt các hộp thoại giới thiệu tính năng mới.",
+            true
+    ),
+    FLAG_HISTORY_WINDOW(
+            "lk_kx_flag_history_window",
+            Section.FEED_GOLD,
+            "History 750-item cache",
+            "Đệm 750 mục Lịch sử",
+            "Raise the History manager maximum cache window to 750 items.",
+            "Nâng cửa sổ bộ nhớ đệm Lịch sử lên 750 mục.",
+            true
+    ),
+    FLAG_PROFILE_CACHE(
+            "lk_kx_flag_profile_cache",
+            Section.APPEARANCE_PERF,
+            "6-hour profile cache",
+            "Đệm hồ sơ 6 giờ",
+            "Keep profile cache valid up to 6 hours before refetching.",
+            "Giữ bộ nhớ đệm hồ sơ tối đa 6 giờ trước khi tải lại.",
+            true
     );
 
     public enum Section {
