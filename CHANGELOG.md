@@ -1,3 +1,14 @@
+## [1.165.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.26...v1.165.0-dev.27) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **locket:** raise video recording/upload limit to 60s and disable viewfinder drawer by default ([f5156c1](https://github.com/k4z3x0r/kazexor-patches/commit/f5156c10ab3d3d7f1ca7fbf004f12c57d1c707ee))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/NOTICE)
+
 ## [1.165.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.25...v1.165.0-dev.26) (2026-12-27)
 
 ### 🐛 Bug Fixes
