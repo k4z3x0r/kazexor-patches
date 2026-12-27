@@ -2452,6 +2452,51 @@
       "options": []
     },
     {
+      "name": "Custom Location Picker (Map, Search & Coordinates)",
+      "description": "Adds 'Send custom location' inside Zalo's chat location sheet with interactive map pinning, address search, coordinate/URL parsing, and recent pins.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.12.02",
+              "versionCodes": {
+                "ARM64_V8A": 261202903
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "26.12.02.r1",
+              "versionCodes": {
+                "ARM64_V8A": 261202911
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Custom Reactions, Thanos Delete & Disable Chat FX",
       "description": "Unlocks custom & native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects.",
       "default": true,
@@ -10016,6 +10061,51 @@
       "options": []
     },
     {
+      "name": "Per-Conversation Notifications & Inbox Typing",
+      "description": "Separates message notifications into per-conversation stacks and displays live typing indicators directly on inbox conversation rows.",
+      "default": true,
+      "category": "03 · Studios & Productivity",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.12.02",
+              "versionCodes": {
+                "ARM64_V8A": 261202903
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "26.12.02.r1",
+              "versionCodes": {
+                "ARM64_V8A": 261202911
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Per-app SOCKS5 / HTTP proxy",
       "description": "[1 Feature] • Routes Netflix OkHttp & HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN",
       "default": true,
@@ -11887,6 +11977,51 @@
       "options": []
     },
     {
+      "name": "Smartwatch Call Notice & Bluetooth Audio Guard",
+      "description": "Enhances incoming call notifications with clean caller identity for smartwatches and blocks automatic Bluetooth audio route hijacking during speakerphone calls.",
+      "default": true,
+      "category": "02 · Calls & Media",
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "26.12.02",
+              "versionCodes": {
+                "ARM64_V8A": 261202903
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "26.12.02.r1",
+              "versionCodes": {
+                "ARM64_V8A": 261202911
+              },
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Split-Screen, Double-Back Exit & Watchlist Notes",
       "description": "Enables split-screen multi-window, double-back exit guard, haptic feedback silencer, and offline watchlist/episode notes.",
       "default": true,
@@ -13188,147 +13323,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Custom Location Picker (Map, Search & Coordinates)",
-      "description": "Adds 'Send custom location' inside Zalo's chat location sheet with interactive map pinning, address search, coordinate/URL parsing, and recent pins.",
-      "default": true,
-      "dependencies": [
-        "Zalo Core & Aurora Hub"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.12.02",
-              "versionCodes": {
-                "ARM64_V8A": 261202903
-              },
-              "isExperimental": true,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "26.12.02.r1",
-              "versionCodes": {
-                "ARM64_V8A": 261202911
-              },
-              "isExperimental": true,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Per-Conversation Notifications & Inbox Typing",
-      "description": "Separates message notifications into per-conversation stacks and displays live typing indicators directly on inbox conversation rows.",
-      "default": true,
-      "dependencies": [
-        "Zalo Core & Aurora Hub"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.12.02",
-              "versionCodes": {
-                "ARM64_V8A": 261202903
-              },
-              "isExperimental": true,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "26.12.02.r1",
-              "versionCodes": {
-                "ARM64_V8A": 261202911
-              },
-              "isExperimental": true,
-              "minSdk": 24,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Smartwatch Call Notice & Bluetooth Audio Guard",
-      "description": "Enhances incoming call notifications with clean caller identity for smartwatches and blocks automatic Bluetooth audio route hijacking during speakerphone calls.",
-      "default": true,
-      "dependencies": [
-        "Zalo Core & Aurora Hub"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.12.02",
-              "versionCodes": {
-                "ARM64_V8A": 261202903
-              },
-              "isExperimental": true,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "26.12.02.r1",
-              "versionCodes": {
-                "ARM64_V8A": 261202911
-              },
-              "isExperimental": true,
-              "minSdk": 24,
               "description": null
             }
           ]

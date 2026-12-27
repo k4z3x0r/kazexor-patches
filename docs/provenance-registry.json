@@ -110,7 +110,7 @@
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
       "targetVersion": "26.12.01",
-      "patchCount": 85,
+      "patchCount": 88,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [

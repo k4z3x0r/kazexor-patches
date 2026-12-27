@@ -5,7 +5,7 @@
   "catalogVersion": "1.165.0-dev.16",
   "summary": {
     "totalApps": 7,
-    "totalPatches": 339,
+    "totalPatches": 342,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 7,
     "deviceVerifiedApps": 0,
@@ -133,7 +133,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 85,
+        "patchCount": 88,
         "declaredStableVersions": [
           "26.12.01"
         ],

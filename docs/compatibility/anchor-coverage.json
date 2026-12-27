@@ -468,7 +468,7 @@
     }
   },
   "com.locket.Locket": {
-    "targetSha256": "8cc5974a101de1209a7865056ac5f912f550dee781e21aabc1074da96838165d",
+    "targetSha256": "bbaa591fd4185ebe2919260467a673eb2199566850174fc9884488181513086b",
     "referenceVersion": "2.6.2",
     "requiredPatches": [
       "Locket 3D LUT Photo Grading",
@@ -947,7 +947,7 @@
     }
   },
   "com.zing.zalo": {
-    "targetSha256": "b2b3edb9f70c801e1e3e8fbdcd156f24f8e604c427377be5c0abcbaceb566ce6",
+    "targetSha256": "b558e6e105410f05259cf67b0152d6eb47740a39e5a0c07ebaf8eaec77ec7962",
     "referenceVersion": "26.12.02.r1",
     "requiredPatches": [
       "Zalo Core & Aurora Hub"
