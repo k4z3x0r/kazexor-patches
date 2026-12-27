@@ -430,6 +430,33 @@ public enum LocketPatchFeature {
             "Chỉ đổi số streak trên màn hình gửi của bạn.",
             false
     ),
+    HISTORY_REACTION_FIX(
+            "lk_kx_history_reaction_fix",
+            Section.FEED_GOLD,
+            "Fix reactions in History",
+            "Sửa thả cảm xúc trong Lịch sử",
+            "Include the from_memory flag on reactions sent from History so recipients receive them.",
+            "Gửi kèm cờ from_memory khi thả cảm xúc từ Lịch sử để người nhận nhận được.",
+            true
+    ),
+    HISTORY_SWIPE_FIX(
+            "lk_kx_history_swipe_fix",
+            Section.APPEARANCE_PERF,
+            "Fix history swipe stall",
+            "Sửa khựng vuốt Lịch sử",
+            "Disable overscroll stretch on History pagers and scroll containers so rapid swipes stay smooth.",
+            "Tắt co giãn quá cuộn ở trang Lịch sử để vuốt nhanh không bị khựng.",
+            true
+    ),
+    STREAK_SILENCER(
+            "lk_kx_streak_silencer",
+            Section.PRIVACY_SECURITY,
+            "Streak & nudge silencer",
+            "Tắt nhắc nhở chuỗi Streak",
+            "Silence daily streak reminder nudges and streak notification prompts.",
+            "Tắt thông báo nhắc nhở giữ chuỗi Streak hằng ngày.",
+            true
+    ),
     HISTORY_SOUND(
             "lk_kx_history_sound",
             Section.APPEARANCE_PERF,

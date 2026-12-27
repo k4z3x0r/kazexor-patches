@@ -1155,6 +1155,64 @@ internal fun MutableMethod.raiseCaptionLimits() {
     }
 }
 
+private val reactRequestSerializerFingerprint = Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    strings = listOf("com.locket.api.generated.ReactToMomentRequest", "from_memory"),
+)
+
+internal fun BytecodePatchContext.installHistoryReactionFixHook() {
+    val clinit = reactRequestSerializerFingerprint.methodOrNull ?: return
+    val serializerCls = mutableClassDefByOrNull(clinit.definingClass) ?: return
+    val serializeMethod = serializerCls.methods.firstOrNull {
+        it.name == "a" && it.parameterTypes.size == 2 && it.returnType == "V"
+    } ?: return
+    val checkCastType = serializeMethod.implementation?.instructions
+        ?.firstOrNull { it.opcode == Opcode.CHECK_CAST }
+        ?.let { ((it as? ReferenceInstruction)?.reference as? TypeReference)?.type }
+        ?: return
+    val reqCls = mutableClassDefByOrNull(checkCastType) ?: return
+    val ctor = reqCls.methods.firstOrNull { m ->
+        m.name == "<init>" && m.parameterTypes.size == 3 &&
+            m.parameterTypes[1].toString() == "Ljava/lang/String;" &&
+            m.parameterTypes[2].toString() == "Ljava/lang/String;"
+    } ?: return
+    val body = ctor.implementation?.instructions?.toList() ?: return
+    if (body.any { ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name == "shouldFixHistoryReactions" }) return
+    // The 4th field assignment in the 3-arg constructor stores Absent into from_memory.
+    val absentSgetIdx = body.indexOfFirst { it.opcode == Opcode.SGET_OBJECT }
+    val absentPutIdx = if (absentSgetIdx >= 0) {
+        (absentSgetIdx + 1 until body.size).firstOrNull { body[it].opcode == Opcode.IPUT_OBJECT } ?: -1
+    } else -1
+    if (absentSgetIdx < 0 || absentPutIdx < 0) return
+    val sgetInsn = body[absentSgetIdx]
+    val sgetRef = (sgetInsn as ReferenceInstruction).reference as FieldReference
+    val vAbsent = (sgetInsn as OneRegisterInstruction).registerA
+    val fieldType = sgetRef.type
+    var presentType: String? = null
+    classDefForEach { cd ->
+        if (presentType == null && cd.superclass == fieldType &&
+            cd.methods.any { m -> m.name == "<init>" && m.parameterTypes.map { it.toString() } == listOf("Ljava/lang/Object;") }
+        ) {
+            presentType = cd.type
+        }
+    }
+    val pType = presentType ?: return
+    val vTmp = if (vAbsent == 0) 1 else 0
+    ctor.addInstructionsWithLabels(
+        absentPutIdx,
+        """
+            invoke-static {}, $HOOKS_CLASS->shouldFixHistoryReactions()Z
+            move-result v$vTmp
+            if-eqz v$vTmp, :kx_keep_absent
+            new-instance v$vAbsent, $pType
+            sget-object v$vTmp, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+            invoke-direct {v$vAbsent, v$vTmp}, $pType;-><init>(Ljava/lang/Object;)V
+        """.trimIndent(),
+        ExternalLabel("kx_keep_absent", ctor.instructions.elementAt(absentPutIdx)),
+    )
+}
+
 private val historyPhotoFingerprint = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

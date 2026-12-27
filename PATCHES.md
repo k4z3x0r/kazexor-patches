@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.21** (`dev`) · **342 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.21** (`dev`) · **345 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -127,6 +127,8 @@
 | **Locket Extended Captions** | Raise the caption limit to 1000 characters and 100 lines. The server may still reject it. |
 | **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
 | **Locket Film Tones** | Apply warm film or monochrome tones to a photo copy. |
+| **Locket Fix History Reactions** | Include the from_memory flag on reactions sent from History so recipients receive them. |
+| **Locket Fix History Swipe Stall** | Disable overscroll stretch on History pagers and scroll containers so rapid swipes stay smooth. |
 | **Locket Forced-Update Bypass** | Skips mandatory version-wall prompts on patched Locket builds so updates never lock out the app. |
 | **Locket Friend Nicknames** | Give friends private nicknames and open their original avatar. |
 | **Locket Full Photo Fit** | Place a gallery photo on a blurred square instead of cropping it. |
@@ -172,6 +174,7 @@
 | **Locket Silent Video Copy** | Save an MP4 copy of a selected video without its audio track. |
 | **Locket Square Video Import** | Skip encoding compatible square videos. |
 | **Locket Stealth Moment &amp; Chat Ghost** | Stops moment view reports and chat read receipts. |
+| **Locket Streak Silencer** | Silence daily streak reminder nudges and streak notification prompts. |
 | **Locket Studio Share Sheet** | Save a JPEG copy and open the Android share sheet. |
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
 | **Locket Time Caption Offset** | Shift the time caption by the minutes you set. |

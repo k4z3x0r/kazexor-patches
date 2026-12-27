@@ -285,7 +285,12 @@ public final class LocketHooks {
             case "feature_discovery_popup_config":
             case "birthday_feature_config":
             case "daily_reminder_config":
-                return presetEnabled(LocketSettings.UiFlag.POPUPS_OFF) ? "" : stockValue;
+                return (presetEnabled(LocketSettings.UiFlag.POPUPS_OFF)
+                        || LocketSettings.isActive(LocketPatchFeature.STREAK_SILENCER)) ? "" : stockValue;
+            case "android_streak_reminder_enabled":
+            case "android_nudge_notifications_enabled":
+                if (LocketSettings.isActive(LocketPatchFeature.STREAK_SILENCER)) return "false";
+                break;
             case "caption_interaction_tips_enabled":
                 return presetEnabled(LocketSettings.UiFlag.POPUPS_OFF) ? "false" : stockValue;
             case "android_auth_config":
@@ -781,11 +786,32 @@ public final class LocketHooks {
     }
 
     private static boolean shouldSuppressNotificationNow(Notification notification) {
+        if (LocketSettings.isActive(LocketPatchFeature.STREAK_SILENCER) && isStreakNudgeNotification(notification)) {
+            AuroraHookHealth.recordHookHit("locket_streak_silencer");
+            return true;
+        }
         if (!LocketSettings.isActive(LocketPatchFeature.FRIEND_DND)) return false;
         if (!suppressDuringQuietHours(notification, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))) return false;
         AuroraHookHealth.recordHookHit("locket_dnd_suppress");
         android.util.Log.d("LocketRuntime", "Quiet hours suppressed a notification");
         return true;
+    }
+
+    static boolean isStreakNudgeNotification(Notification notification) {
+        if (notification == null) return false;
+        String channel = notification.getChannelId();
+        if (channel != null) {
+            String lc = channel.toLowerCase(java.util.Locale.US);
+            if (lc.contains("streak") || lc.contains("nudge") || lc.contains("reminder")) return true;
+        }
+        if (notification.extras != null) {
+            CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
+            CharSequence text = notification.extras.getCharSequence(Notification.EXTRA_TEXT);
+            String combined = ((title != null ? title.toString() : "") + " " + (text != null ? text.toString() : ""))
+                    .toLowerCase(java.util.Locale.US);
+            return combined.contains("streak") || combined.contains("nudge") || combined.contains("keep your");
+        }
+        return false;
     }
 
     static boolean suppressDuringQuietHours(Notification notification, int hour) {
@@ -839,6 +865,14 @@ public final class LocketHooks {
 
     public static int captionLineLimit() {
         return LocketSettings.isActive(LocketPatchFeature.LONG_CAPTIONS) ? 100 : 4;
+    }
+
+    public static boolean shouldFixHistoryReactions() {
+        if (LocketSettings.isActive(LocketPatchFeature.HISTORY_REACTION_FIX)) {
+            AuroraHookHealth.recordHookHit("locket_history_reaction_fix");
+            return true;
+        }
+        return false;
     }
 
     public static android.net.Uri fitPickedPhoto(android.net.Uri source) {

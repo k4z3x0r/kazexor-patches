@@ -107,6 +107,9 @@ public final class LocketSettings {
             case HISTORY_SOUND:
             case PRIVATE_UPLOAD:
             case STREAK_DISPLAY:
+            case HISTORY_REACTION_FIX:
+            case HISTORY_SWIPE_FIX:
+            case STREAK_SILENCER:
             case GOLD_ACCENT:
             case UPLOAD_NOTICE:
             case WEATHER_LOCATION:

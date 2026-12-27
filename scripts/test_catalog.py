@@ -54,7 +54,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 83, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 86, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 88, 'com.lemon.lvoverseas': 15,
                     'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
@@ -278,7 +278,10 @@ class CatalogTests(unittest.TestCase):
                      "locket-double-tap-like",
                      "locket-history-search-and-bookmarks",
                      "locket-widget-double-tap-like",
-                     "locket-widget-friend-filter"):
+                     "locket-widget-friend-filter",
+                     "locket-fix-history-reactions",
+                     "locket-fix-history-swipe-stall",
+                     "locket-streak-silencer"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))

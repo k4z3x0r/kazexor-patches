@@ -102,6 +102,9 @@ internal object LocketFeatureId {
     const val MONTHLY_ZIP = "lk_kx_monthly_zip"
     const val RECALL_VAULT = "lk_kx_recall_vault"
     const val CATCHUP_REWIND = "lk_kx_catchup_rewind"
+    const val HISTORY_REACTION_FIX = "lk_kx_history_reaction_fix"
+    const val HISTORY_SWIPE_FIX = "lk_kx_history_swipe_fix"
+    const val STREAK_SILENCER = "lk_kx_streak_silencer"
 
     // 05 · Privacy & Security (9)
     const val TELEMETRY_SHIELD = "lk_kx_telemetry_shield"
