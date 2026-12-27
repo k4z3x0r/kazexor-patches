@@ -37,7 +37,7 @@ public enum LocketPatchFeature {
             "Bỏ qua ép cập nhật",
             "Dismisses mandatory update walls on patched builds so Locket keeps launching smoothly.",
             "Bỏ qua màn hình bắt buộc cập nhật trên bản đã vá để Locket mở mượt mà.",
-            false
+            true
     ),
     EMAIL_LOGIN(
             "lk_kx_email_login",
@@ -46,7 +46,7 @@ public enum LocketPatchFeature {
             "Mở khóa đăng nhập Email",
             "Always exposes direct Email sign-in alongside phone authentication.",
             "Luôn hiển thị tùy chọn đăng nhập trực tiếp bằng Email song song với số điện thoại.",
-            false
+            true
     ),
     FLAG_LAB(
             "lk_kx_flag_lab",
@@ -55,7 +55,7 @@ public enum LocketPatchFeature {
             "Phòng thí nghiệm cờ cấu hình",
             "Choose app defaults or override nine display settings when Locket reloads them.",
             "Chọn mặc định hoặc điều chỉnh 9 tùy chọn giao diện khi Locket đọc lại cấu hình.",
-            false
+            true
     ),
     MULTI_WINDOW(
             "lk_kx_multi_window",
@@ -75,7 +75,7 @@ public enum LocketPatchFeature {
             "Bỏ thời gian chờ camera",
             "Skip the optional wait before capture. Focus can be less stable.",
             "Bỏ bước chờ trước khi chụp. Ảnh có thể kém nét.",
-            false
+            true
     ),
     SILENT_SHUTTER(
             "lk_kx_silent_shutter",
@@ -102,7 +102,7 @@ public enum LocketPatchFeature {
             "Camera góc siêu rộng",
             "Request the separate ultra-wide lens on supported devices.",
             "Hiện lựa chọn ống kính góc siêu rộng nếu máy hỗ trợ.",
-            false
+            true
     ),
     ZOOM_TAP_STOPS(
             "lk_kx_zoom_tap_stops",
@@ -111,7 +111,7 @@ public enum LocketPatchFeature {
             "Các mức thu phóng camera",
             "Cycle through available zoom ratios when tapping the zoom button.",
             "Bấm nút thu phóng để chuyển qua các mức camera hỗ trợ.",
-            false
+            true
     ),
     EXPOSURE_FOCUS(
             "lk_kx_exposure_focus",
@@ -129,7 +129,7 @@ public enum LocketPatchFeature {
             "Lưới và thước cân bằng",
             "Show a rule-of-thirds grid and a tilt indicator.",
             "Hiện lưới một phần ba và thanh chỉ độ nghiêng.",
-            false
+            true
     ),
     SELFIE_FLASH(
             "lk_kx_selfie_flash",
@@ -165,7 +165,7 @@ public enum LocketPatchFeature {
             "Chất lượng JPEG",
             "Use the JPEG compression quality selected in advanced settings.",
             "Dùng mức chất lượng nén JPEG đã chọn trong phần tinh chỉnh.",
-            false
+            true
     ),
     PHOTO_UPLOAD_SIZE(
             "lk_kx_photo_upload_size",
@@ -174,7 +174,7 @@ public enum LocketPatchFeature {
             "Dung lượng ảnh tải lên",
             "Show the local photo size in bytes before a new upload.",
             "Hiển thị số byte của ảnh trên máy trước lượt tải lên mới.",
-            false
+            true
     ),
     VIDEO_UPLOAD_SIZE(
             "lk_kx_video_upload_size",
@@ -183,7 +183,7 @@ public enum LocketPatchFeature {
             "Dung lượng video tải lên",
             "Show the local video size in bytes before a new upload.",
             "Hiển thị số byte của video trên máy trước lượt tải lên mới.",
-            false
+            true
     ),
     POCKET_SHUTTER(
             "lk_kx_pocket_shutter",
@@ -192,7 +192,7 @@ public enum LocketPatchFeature {
             "Chống chạm nhầm nút chụp",
             "Block camera taps when the proximity sensor detects a cover.",
             "Chặn thao tác chạm nút chụp khi cảm biến tiệm cận phát hiện vật che.",
-            false
+            true
     ),
     CAMERA_JPEG_LIMIT(
             "lk_kx_camera_jpeg_limit",
@@ -257,7 +257,7 @@ public enum LocketPatchFeature {
             "Model máy ảnh cho bản sao JPEG",
             "Add a camera model label to a new JPEG copy from Studio.",
             "Thêm nhãn model máy ảnh vào bản sao JPEG mới từ Studio.",
-            false
+            true
     ),
     STUDIO_SHARE(
             "lk_kx_studio_share",
@@ -302,7 +302,7 @@ public enum LocketPatchFeature {
             "Giữ đèn flash",
             "Keep the torch on while the camera is visible.",
             "Giữ đèn sáng khi camera đang hiển thị.",
-            false
+            true
     ),
     VIEWFINDER_TOOLS(
             "lk_kx_viewfinder_tools",
@@ -311,7 +311,7 @@ public enum LocketPatchFeature {
             "Ngăn công cụ camera",
             "Open camera controls from the viewfinder.",
             "Mở các công cụ ngay trên kính ngắm.",
-            false
+            true
     ),
     SKIP_CROP(
             "lk_kx_skip_crop",
@@ -320,7 +320,7 @@ public enum LocketPatchFeature {
             "Nhập video vuông",
             "With Gallery Video on, skip encoding compatible square videos.",
             "Khi bật Video từ thư viện, bỏ qua mã hóa lại video vuông tương thích.",
-            false
+            true
     ),
     MOTION_STILL(
             "lk_kx_motion_still",
@@ -347,7 +347,7 @@ public enum LocketPatchFeature {
             "Tìm và đánh dấu Lịch sử",
             "Search loaded moments by friend or date and bookmark them.",
             "Tìm khoảnh khắc đã tải theo bạn bè hoặc ngày và đánh dấu.",
-            false
+            true
     ),
     WIDGET_LIKE(
             "lk_kx_widget_like",
@@ -356,7 +356,7 @@ public enum LocketPatchFeature {
             "Chạm hai lần trên widget",
             "Double tap a widget to send a heart for that moment.",
             "Chạm hai lần lên widget để thả tim cho khoảnh khắc đó.",
-            false
+            true
     ),
     WIDGET_FRIENDS(
             "lk_kx_widget_friends",
@@ -365,7 +365,7 @@ public enum LocketPatchFeature {
             "Lọc bạn bè trên widget",
             "Show only selected friends on the widget.",
             "Chỉ hiện bạn bè đã chọn trên widget.",
-            false
+            true
     ),
     DEFAULT_BACK_CAMERA(
             "lk_kx_default_back_camera",
@@ -383,7 +383,7 @@ public enum LocketPatchFeature {
             "Pin trong ch\u00fa th\u00edch gi\u1edd",
             "Add the battery level to the time caption.",
             "Th\u00eam m\u1ee9c pin v\u00e0o ch\u00fa th\u00edch gi\u1edd.",
-            false
+            true
     ),
     TIME_OFFSET(
             "lk_kx_time_offset",
@@ -410,7 +410,7 @@ public enum LocketPatchFeature {
             "B\u00e1o khi t\u1ea3i l\u00ean l\u1ed7i",
             "Show a notification when a send fails.",
             "Hi\u1ec7n th\u00f4ng b\u00e1o khi g\u1eedi th\u1ea5t b\u1ea1i.",
-            false
+            true
     ),
     GOLD_ACCENT(
             "lk_kx_gold_accent",
@@ -437,7 +437,7 @@ public enum LocketPatchFeature {
             "\u00C2m thanh video l\u1ECBch s\u1EED",
             "Play videos in history with sound instead of muted.",
             "Ph\u00E1t video trong l\u1ECBch s\u1EED c\u00F3 ti\u1EBFng thay v\u00EC t\u1EAFt ti\u1EBFng.",
-            false
+            true
     ),
     VOLUME_ZOOM(
             "lk_kx_volume_zoom",
@@ -446,7 +446,7 @@ public enum LocketPatchFeature {
             "Zoom b\u1EB1ng ph\u00EDm \u00E2m l\u01B0\u1EE3ng",
             "Use the volume keys to zoom while the camera is open.",
             "D\u00F9ng ph\u00EDm \u00E2m l\u01B0\u1EE3ng \u0111\u1EC3 zoom khi camera \u0111ang m\u1EDF.",
-            false
+            true
     ),
     VIDEO_FX(
             "lk_kx_video_fx",
@@ -475,7 +475,7 @@ public enum LocketPatchFeature {
             "Mở khóa Gold cục bộ & ẩn mời nâng cấp",
             "Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts.",
             "Bật tiện ích giao diện Gold cục bộ cùng huy hiệu sao và ẩn biểu ngữ mời mua gói.",
-            false
+            true
     ),
     AD_SHIELD(
             "lk_kx_ad_shield",
@@ -493,7 +493,7 @@ public enum LocketPatchFeature {
             "Chú thích nhạc",
             "Show the music option in the native caption editor.",
             "Hiện tùy chọn nhạc trong trình soạn chú thích của Locket.",
-            false
+            true
     ),
     PHOTO_FIT(
             "lk_kx_photo_fit",
@@ -502,7 +502,7 @@ public enum LocketPatchFeature {
             "Giữ trọn ảnh thư viện",
             "Place a gallery photo on a blurred square instead of cropping it.",
             "Đặt ảnh từ thư viện lên nền vuông làm mờ thay vì cắt ảnh.",
-            false
+            true
     ),
     LONG_CAPTIONS(
             "lk_kx_long_captions",
@@ -511,7 +511,7 @@ public enum LocketPatchFeature {
             "Chú thích mở rộng",
             "Raise the caption limit to 1000 characters and 100 lines. The server may still reject it.",
             "Tăng giới hạn chú thích lên 1000 ký tự và 100 dòng. Máy chủ vẫn có thể từ chối.",
-            false
+            true
     ),
     CAPTION_PACKS(
             "lk_kx_caption_packs",
@@ -520,7 +520,7 @@ public enum LocketPatchFeature {
             "Mẫu chú thích",
             "Choose a preset caption to copy to the clipboard.",
             "Chọn một mẫu chú thích để sao chép vào bộ nhớ tạm.",
-            false
+            true
     ),
     CAPTION_PHRASES(
             "lk_kx_caption_phrases",
@@ -529,7 +529,7 @@ public enum LocketPatchFeature {
             "Dịch cụm từ chú thích ngoại tuyến",
             "Translate common captions between English and Vietnamese.",
             "Dịch chú thích thông dụng giữa tiếng Anh và tiếng Việt.",
-            false
+            true
     ),
     TIMESTAMPS_COPY(
             "lk_kx_timestamps_copy",
@@ -538,7 +538,7 @@ public enum LocketPatchFeature {
             "Sao chép giờ hiện tại",
             "Add the current time with seconds to the caption menu.",
             "Thêm giờ hiện tại kèm số giây vào trình đơn chú thích.",
-            false
+            true
     ),
     QUICK_REACTIONS(
             "lk_kx_quick_reactions",
@@ -556,7 +556,7 @@ public enum LocketPatchFeature {
             "Yêu cầu bản lưu tài khoản",
             "Show the export option in Locket settings. Locket controls delivery and contents.",
             "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
-            false
+            true
     ),
     GALLERY_VIDEO(
             "lk_kx_gallery_video",
@@ -565,7 +565,7 @@ public enum LocketPatchFeature {
             "Tải video, Motion Photo từ thư viện",
             "Pick a video or Motion Photo from the library and send it as a Locket video of up to 10 seconds.",
             "Chọn video hoặc Motion Photo trong thư viện và gửi thành video Locket tối đa 10 giây.",
-            false
+            true
     ),
     AUTO_SAVE(
             "lk_kx_auto_save",
@@ -583,7 +583,7 @@ public enum LocketPatchFeature {
             "ZIP ảnh và video theo tháng",
             "Archive local photos and videos by month.",
             "Lưu ảnh và video trên máy vào ZIP theo tháng.",
-            false
+            true
     ),
     RECALL_VAULT(
             "lk_kx_recall_vault",
@@ -592,7 +592,7 @@ public enum LocketPatchFeature {
             "Kho chống thu hồi khoảnh khắc",
             "Archives deleted lockets and unsent chat messages locally so nothing vanishes unexpectedly.",
             "Lưu trữ cục bộ các khoảnh khắc đã xóa và tin nhắn bị thu hồi.",
-            false
+            true
     ),
     CATCHUP_REWIND(
             "lk_kx_catchup_rewind",
@@ -601,7 +601,7 @@ public enum LocketPatchFeature {
             "Xem nhanh lịch sử",
             "Use the native Catch Up viewer when available.",
             "Dùng chế độ xem nhanh của Locket khi có sẵn.",
-            false
+            true
     ),
 
     // 05 · Privacy & Security Shields (8)
@@ -612,7 +612,7 @@ public enum LocketPatchFeature {
             "Hạn chế phân tích dữ liệu",
             "Block selected analytics services at startup.",
             "Chặn một số dịch vụ phân tích khi khởi động.",
-            false
+            true
     ),
     TLS_INTEGRITY(
             "lk_kx_tls_integrity",
@@ -621,7 +621,7 @@ public enum LocketPatchFeature {
             "Bỏ qua TLS Pinning & Play Integrity",
             "Optionally bypasses OkHttp CertificatePinner and Play Integrity checks for local diagnostics.",
             "Tùy chọn bỏ qua CertificatePinner của OkHttp và kiểm tra Play Integrity khi phân tích.",
-            false
+            true
     ),
     GHOST_MODE(
             "lk_kx_ghost_mode",
@@ -666,7 +666,7 @@ public enum LocketPatchFeature {
             "Xóa siêu dữ liệu JPEG",
             "Remove EXIF data and comments when encoding JPEG images.",
             "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
-            false
+            true
     ),
     CHAT_PEEK(
             "lk_kx_chat_peek",
@@ -695,7 +695,7 @@ public enum LocketPatchFeature {
             "Thanh hệ thống màu đen",
             "Request black status and navigation bars where Android allows it.",
             "Đặt thanh trạng thái và điều hướng thành màu đen nếu Android hỗ trợ.",
-            false
+            true
     ),
     CUSTOM_FONT(
             "lk_kx_custom_font",
@@ -704,7 +704,7 @@ public enum LocketPatchFeature {
             "Cỡ chữ",
             "Apply the text scale selected in advanced settings.",
             "Áp dụng tỷ lệ cỡ chữ đã chọn trong phần tinh chỉnh.",
-            false
+            true
     ),
     REFRESH_AWAKE(
             "lk_kx_refresh_awake",
@@ -713,7 +713,7 @@ public enum LocketPatchFeature {
             "Tần số quét và giữ sáng",
             "Request the selected refresh rate, keep the screen on and mute touch feedback.",
             "Yêu cầu tần số quét đã chọn, giữ sáng màn hình và tắt rung phản hồi.",
-            false
+            true
     ),
     AUTOPLAY_STORAGE(
             "lk_kx_autoplay_storage",
@@ -751,7 +751,7 @@ public enum LocketPatchFeature {
             "Kiểu ảnh tiện ích",
             "Round the widget photo corners and reduce brightness at night on the next update.",
             "Bo góc và giảm sáng ảnh tiện ích vào ban đêm ở lần cập nhật tiếp theo.",
-            false
+            true
     ),
     WIDGET_PRIVACY(
             "lk_kx_widget_privacy",

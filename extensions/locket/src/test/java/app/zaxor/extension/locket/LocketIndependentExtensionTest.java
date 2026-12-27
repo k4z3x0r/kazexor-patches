@@ -33,8 +33,8 @@ public class LocketIndependentExtensionTest {
         }
         assertFalse(LocketSettings.hasLiveControl(null));
         for (LocketPatchFeature restored : new LocketPatchFeature[] {
-                LocketPatchFeature.EMAIL_LOGIN, LocketPatchFeature.UPDATE_BYPASS,
-                LocketPatchFeature.GOLD_SUITE, LocketPatchFeature.RECALL_VAULT, LocketPatchFeature.GHOST_MODE}) {
+                LocketPatchFeature.GHOST_MODE, LocketPatchFeature.CHAT_PEEK,
+                LocketPatchFeature.AUTO_SAVE, LocketPatchFeature.PRIVATE_UPLOAD, LocketPatchFeature.APP_LOCK}) {
             assertTrue(LocketSettings.hasLiveControl(restored));
             assertFalse(restored.defaultEnabled);
         }
