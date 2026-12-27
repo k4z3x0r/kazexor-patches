@@ -1,3 +1,18 @@
+## [1.165.0-dev.21](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.20...v1.165.0-dev.21) (2026-12-27)
+
+### ✨ New Features
+
+* **zalo:** arrange composer buttons and play the dust effect on recalled messages ([ae8b644](https://github.com/k4z3x0r/kazexor-patches/commit/ae8b64465aad3dd1890274e89f2cab84f0fc1b8d))
+
+### 🐛 Bug Fixes
+
+* **zalo:** replace CustomLocationBridge bodies safely without IndexOutOfBoundsException ([284e3e1](https://github.com/k4z3x0r/kazexor-patches/commit/284e3e12ced6e871ba87c2b47912f924dd4c1364))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.21/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.21/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.21/NOTICE)
+
 ## [1.165.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.19...v1.165.0-dev.20) (2026-12-27)
 
 ### ✨ New Features
