@@ -10776,10 +10776,10 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomLocationPickerPatch.kt",
-          "line": 120,
+          "line": 127,
           "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
           "anchor": "invoke-static {p0, v$listReg}, $CUSTOM_LOCATION_PICKER->attachToPicker(Ljava/lang/Object;Landroid/widget/ListView;)V",
-          "originalLine": 120
+          "originalLine": 127
         },
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/CustomLocationPicker.java",
