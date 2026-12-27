@@ -954,4 +954,13 @@ public final class LocketHooks {
         if (fitted != source) AuroraHookHealth.recordHookHit("locket_photo_fit");
         return fitted;
     }
+
+    public static long resolveGoldVideoDurationMs(long stockMs) {
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_LONGER_VIDEO)
+                || LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) {
+            AuroraHookHealth.recordHookHit("locket_longer_video");
+            return Math.max(stockMs, 60_000L);
+        }
+        return stockMs;
+    }
 }

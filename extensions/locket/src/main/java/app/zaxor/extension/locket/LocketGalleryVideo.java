@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit;
  */
 public final class LocketGalleryVideo {
     /** The host recorder refuses anything longer. */
-    private static final long MAX_CLIP_US = 10_000_000L;
+    private static final long MAX_CLIP_US = 60_000_000L;
     private static final int DEFAULT_SIDE = 1080;
 
     private static volatile Object imageAndVideo;

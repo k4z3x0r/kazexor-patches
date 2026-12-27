@@ -24,10 +24,10 @@ public class LocketMomentControlsTest {
     }
 
     @Test public void squareImportRespectsDurationRotationAndResolution() {
-        assertTrue(LocketGalleryVideo.compatibleSquare(720,720,0,10000000,1080));
+        assertTrue(LocketGalleryVideo.compatibleSquare(720,720,0,60000000,1080));
         assertFalse(LocketGalleryVideo.compatibleSquare(720,721,0,1,1080));
         assertFalse(LocketGalleryVideo.compatibleSquare(720,720,90,1,1080));
-        assertFalse(LocketGalleryVideo.compatibleSquare(720,720,0,10000001,1080));
+        assertFalse(LocketGalleryVideo.compatibleSquare(720,720,0,60000001,1080));
         assertFalse(LocketGalleryVideo.compatibleSquare(1440,1440,0,1,1080));
     }
 

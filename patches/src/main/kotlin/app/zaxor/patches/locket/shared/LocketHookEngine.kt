@@ -1399,6 +1399,8 @@ private fun installGoldExtraHooks(
                 move-result p3
                 invoke-static {p4}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
                 move-result p4
+                invoke-static {p7, p8}, $HOOKS_CLASS->resolveGoldVideoDurationMs(J)J
+                move-result-wide p7
             """.trimIndent(),
         )
     }

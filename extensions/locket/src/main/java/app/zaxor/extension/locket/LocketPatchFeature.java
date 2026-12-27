@@ -311,7 +311,7 @@ public enum LocketPatchFeature {
             "Ngăn công cụ camera",
             "Open camera controls from the viewfinder.",
             "Mở các công cụ ngay trên kính ngắm.",
-            true
+            false
     ),
     SKIP_CROP(
             "lk_kx_skip_crop",
