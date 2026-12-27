@@ -1,3 +1,14 @@
+## [1.165.0-dev.26](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.25...v1.165.0-dev.26) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **locket:** support B-frame reordered samples in LocketVideoTrim ([5250187](https://github.com/k4z3x0r/kazexor-patches/commit/52501871602a3d00871ee6fb1625a3a3a08ef56c))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.26/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.26/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.26/NOTICE)
+
 ## [1.165.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.24...v1.165.0-dev.25) (2026-12-27)
 
 ### 🐛 Bug Fixes
