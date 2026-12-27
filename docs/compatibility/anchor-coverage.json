@@ -468,7 +468,7 @@
     }
   },
   "com.locket.Locket": {
-    "targetSha256": "bbaa591fd4185ebe2919260467a673eb2199566850174fc9884488181513086b",
+    "targetSha256": "8c6ee27c691d8a9a139339496f823221a0efb33ef8aea64bf5472401a2345b5e",
     "referenceVersion": "2.6.2",
     "requiredPatches": [
       "Locket 3D LUT Photo Grading",
