@@ -1,3 +1,14 @@
+## [1.165.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.23...v1.165.0-dev.24) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **locket:** unlock Gold status/fields, return FileProvider content URI in PhotoFit, and disable noisy touch/overlay defaults ([da1ff96](https://github.com/k4z3x0r/kazexor-patches/commit/da1ff9619d323b694efb29e4c5a1f7879cc3d394))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.24/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.24/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.24/NOTICE)
+
 ## [1.165.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.22...v1.165.0-dev.23) (2026-12-27)
 
 ### 🐛 Bug Fixes
