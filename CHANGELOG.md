@@ -1,3 +1,14 @@
+## [1.165.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.22...v1.165.0-dev.23) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **zalo:** stop inbox typing hook replacing chat names with ids ([6205ed5](https://github.com/k4z3x0r/kazexor-patches/commit/6205ed5834b497c5b13425ccaef6d374c09ac21b)), references [#429](https://github.com/k4z3x0r/kazexor-patches/issues/429) [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/NOTICE)
+
 ## [1.165.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.21...v1.165.0-dev.22) (2026-12-27)
 
 ### ✨ New Features
