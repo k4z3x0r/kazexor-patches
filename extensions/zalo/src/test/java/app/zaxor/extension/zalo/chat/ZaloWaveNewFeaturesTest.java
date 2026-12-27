@@ -28,6 +28,14 @@ public class ZaloWaveNewFeaturesTest {
     }
 
     @Test
+    public void stashedPreviewIsReturnedOnceWhenNobodyIsTyping() {
+        InboxTypingTracker.clearAllForTest();
+        InboxTypingTracker.stashPreview("hello");
+        assertEquals("hello", String.valueOf(InboxTypingTracker.interceptStashedPreview("42")));
+        assertNull(InboxTypingTracker.interceptStashedPreview("42"));
+    }
+
+    @Test
     public void conversationNotifGroupingDetectsChatGroupsAndKeys() {
         Notification msg = new Notification();
         msg.category = Notification.CATEGORY_MESSAGE;

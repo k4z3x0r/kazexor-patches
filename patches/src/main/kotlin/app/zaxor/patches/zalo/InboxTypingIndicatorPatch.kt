@@ -16,6 +16,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 private const val INBOX_TYPING_TRACKER = "Lapp/zaxor/extension/zalo/chat/InboxTypingTracker;"
 private const val TYPING_NORMAL_MSG_VIEW = "Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;"
@@ -61,8 +62,13 @@ internal val inboxTypingIndicatorPatch = patch {
             .filter { it.returnType == "V" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/CharSequence;") }
             .map { it.name }
 
-        val bindRow = normalMsgCls.methods.firstOrNull { method ->
+        // The sibling bind methods set the row's name through the same setter type; only the preview
+        // builder joins "sender: text". Hooking a name bind showed the conversation id as the name.
+        val bindRow = normalMsgCls.methods.singleOrNull { method ->
             method.returnType == "V" &&
+                method.implementation?.instructions?.any {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == ": "
+                } == true &&
                 method.parameterTypes.map(CharSequence::toString) == listOf(convRowType, "Z") &&
                 method.implementation?.instructions?.any { ins ->
                     val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@any false
@@ -83,14 +89,16 @@ internal val inboxTypingIndicatorPatch = patch {
             }
             if (callIdx >= 0) {
                 val invoke = insns[callIdx] as? Instruction35c
-                if (invoke != null && invoke.registerD <= 15 && bindRow.implementation!!.registerCount - 3 >= 1) {
+                if (invoke != null && invoke.registerD <= 15 && bindRow.implementation!!.registerCount - 3 >= 0) {
                     val previewReg = invoke.registerD
+                    // No scratch register: every low register is live here, so the preview is stashed first.
                     bindRow.addInstructions(
                         callIdx,
                         """
-                        invoke-virtual {p1}, $convRowType->${idGetter.name}()Ljava/lang/String;
-                        move-result-object v0
-                        invoke-static {v0, v$previewReg}, $INBOX_TYPING_TRACKER->interceptPreview(Ljava/lang/String;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        invoke-static {v$previewReg}, $INBOX_TYPING_TRACKER->stashPreview(Ljava/lang/CharSequence;)V
+                        invoke-virtual/range {p1 .. p1}, $convRowType->${idGetter.name}()Ljava/lang/String;
+                        move-result-object v$previewReg
+                        invoke-static {v$previewReg}, $INBOX_TYPING_TRACKER->interceptStashedPreview(Ljava/lang/String;)Ljava/lang/CharSequence;
                         move-result-object v$previewReg
                         """.trimIndent(),
                     )

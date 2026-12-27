@@ -121,9 +121,20 @@ public final class InboxTypingTracker {
         return span;
     }
 
-    /**
-     * Hook invoked from {@code NormalMsgModuleView} right after binding the conversation preview.
-     */
+    // Row binding is main-thread only, and the two hook calls are adjacent.
+    private static CharSequence stashedPreview;
+
+    /** Hook invoked from {@code NormalMsgModuleView} before the preview setter; pairs with the next method. */
+    public static void stashPreview(CharSequence originalPreview) {
+        stashedPreview = originalPreview;
+    }
+
+    public static CharSequence interceptStashedPreview(String conversationId) {
+        CharSequence originalPreview = stashedPreview;
+        stashedPreview = null;
+        return interceptPreview(conversationId, originalPreview);
+    }
+
     public static CharSequence interceptPreview(String conversationId, CharSequence originalPreview) {
         try {
             Context ctx = ZaxorPrefs.appContext();

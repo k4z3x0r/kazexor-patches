@@ -10818,14 +10818,14 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/InboxTypingIndicatorPatch.kt",
-          "line": 48,
+          "line": 49,
           "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
           "anchor": "invoke-static/range {p1 .. p1}, $INBOX_TYPING_TRACKER->onIncomingTypingObject(Ljava/lang/Object;)V",
           "originalLine": 48
         },
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/InboxTypingTracker.java",
-          "line": 127,
+          "line": 138,
           "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
           "anchor": "public static CharSequence interceptPreview(String conversationId, CharSequence originalPreview) {",
           "originalLine": 127
