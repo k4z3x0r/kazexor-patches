@@ -77,8 +77,9 @@ internal val hideZStyleBusinessPatch = patch {
 
         // 3. Server-driven zStyle entries, absent from older builds.
         val serverDriven = installServerDrivenGates()
+        val profileDecor = installProfileDecorGate()
 
-        registerHooks(PatchId.HIDE_ZSTYLE_AND_ZBUSINESS, chatMethod, personalMethod, profileVisit, *serverDriven)
+        registerHooks(PatchId.HIDE_ZSTYLE_AND_ZBUSINESS, chatMethod, personalMethod, profileVisit, profileDecor, *serverDriven)
         attachZaxorSettings("attachZStyleBusiness")
     }
 }
@@ -102,6 +103,28 @@ private object SwitchProfileGateFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(string("SWITCH_PROFILE_UI_TEMPLATE_")),
 )
+
+/** Header builder of the own profile: also adds the zStyle avatar-decor button, behind its own flag. */
+private object ProfileDecorEntryFingerprint : Fingerprint(
+    definingClass = "Lcom/zing/zalo/social/presentation/profile/own_profile/MyProfileView;",
+    returnType = "V",
+    custom = { method, _ ->
+        method.parameterTypes.singleOrNull()?.toString()?.endsWith("/ActionBarMenu;") == true &&
+            method.implementation?.instructions?.count { it.opcode == Opcode.SGET_BOOLEAN } == 1
+    },
+)
+
+private fun installProfileDecorGate(): MutableMethod {
+    val method = ProfileDecorEntryFingerprint.matchAll(1..1).single().method
+    val code = method.implementation!!.instructions.toList()
+    val read = code.indexOfFirst { it.opcode == Opcode.SGET_BOOLEAN }
+    val value = (code[read] as OneRegisterInstruction).registerA
+    method.addInstructions(read + 1, """
+        invoke-static/range {v$value .. v$value}, $ZAXOR_EXTRAS->filterZStyleVisitEnabled(Z)Z
+        move-result v$value
+    """.trimIndent())
+    return method
+}
 
 private fun MutableMethod.filterResultAfter(key: String, opcode: Opcode, filter: String) {
     val code = implementation!!.instructions.toList()
