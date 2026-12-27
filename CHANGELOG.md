@@ -1,3 +1,15 @@
+## [1.165.0-dev.25](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.24...v1.165.0-dev.25) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **locket:** exclude PRIVATE_UPLOAD and pocket locks from Enable All ([ac9f028](https://github.com/k4z3x0r/kazexor-patches/commit/ac9f02820c98ace603b11216a6264460c391fad2))
+* **zalo:** hide the zStyle avatar decor button on the own profile header ([99dbfe2](https://github.com/k4z3x0r/kazexor-patches/commit/99dbfe2c695092d3d11b3be03092e4c61439adb4)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.25/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.25/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.25/NOTICE)
+
 ## [1.165.0-dev.24](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.23...v1.165.0-dev.24) (2026-12-27)
 
 ### 🐛 Bug Fixes
