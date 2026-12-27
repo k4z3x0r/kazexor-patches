@@ -152,7 +152,7 @@ public final class LocketSettingsDialog {
         @Override public void setAllEnabled(boolean enabled) {
             for (LocketPatchFeature f : LocketPatchFeature.values()) {
                 if (!LocketSettings.hasLiveControl(f)) continue;
-                if (f == LocketPatchFeature.APP_LOCK) continue;
+                if (f == LocketPatchFeature.APP_LOCK || (enabled && (f == LocketPatchFeature.PRIVATE_UPLOAD || f == LocketPatchFeature.POCKET_SHUTTER || f == LocketPatchFeature.POCKET_TOUCH_LOCK))) continue;
                 LocketSettings.setEnabled(f, enabled);
             }
             applyLiveState(activity);
