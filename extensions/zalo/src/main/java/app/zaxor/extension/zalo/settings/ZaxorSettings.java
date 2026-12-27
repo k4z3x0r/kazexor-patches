@@ -422,6 +422,10 @@ public final class ZaxorSettings {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CALL_AUDIO_ROUTE_GUARD);
     }
 
+    public static void attachComposerIconArranger(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_COMPOSER_ICON_ARRANGER);
+    }
+
     public static void attachSmartwatchCallNotice(View root, View anchor) {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_SMARTWATCH_CALL_NOTICE);
     }

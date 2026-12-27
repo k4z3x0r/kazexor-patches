@@ -196,6 +196,7 @@ internal object PatchId {
     const val HIGHLIGHTED_CHAT_FILTER = "highlighted-chat-filter"
     const val LOCAL_OA_TIMED_MUTE = "local-oa-timed-mute"
     const val HIDE_QUICK_MEDIA_BUTTONS = "hide-quick-media-buttons"
+    const val COMPOSER_ICON_ARRANGER = "composer-icon-arranger"
     const val HIDDEN_ZALO_FEATURES = "hidden-zalo-features"
     const val IMPROVE_CAMERA_CAPTURE_QUALITY = "improve-camera-capture-quality"
     const val DELETE_ALL_CHAT_MEDIA = "delete-all-chat-media"

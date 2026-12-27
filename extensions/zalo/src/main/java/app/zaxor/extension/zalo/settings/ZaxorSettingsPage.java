@@ -400,6 +400,7 @@ public final class ZaxorSettingsPage {
     static final long FEATURE3_CALL_AUDIO_ROUTE_GUARD = 1L << 28;
 
     static final long FEATURE3_SMARTWATCH_CALL_NOTICE = 1L << 29;
+    static final long FEATURE3_COMPOSER_ICON_ARRANGER = 1L << 30;
     static final long FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT = 1L << 22;
     static final long FEATURE3_WATCH_AUDIO = 1L << 23;
     static final long FEATURE3_CONVERSATION_STYLE = 1L << 24;
@@ -636,7 +637,8 @@ public final class ZaxorSettingsPage {
                 | FEATURE3_VOICE_NOTE_DSP | FEATURE3_MEDIA_AUTO_PURGE
                 | FEATURE3_HIDDEN_CHAT_SHIELD
                 | FEATURE3_GROUP_NOTIFS_BY_CONVERSATION | FEATURE3_INBOX_TYPING_INDICATOR
-                | FEATURE3_CALL_AUDIO_ROUTE_GUARD | FEATURE3_SMARTWATCH_CALL_NOTICE)) != 0;
+                | FEATURE3_CALL_AUDIO_ROUTE_GUARD | FEATURE3_SMARTWATCH_CALL_NOTICE
+                | FEATURE3_COMPOSER_ICON_ARRANGER)) != 0;
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
@@ -1564,6 +1566,16 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SMARTWATCH_CALL_NOTICE, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(swRow), swLabel, swNote, darkMode);
             SettingsSearch.tagKeywords(swRow, "smartwatch watch call caller notification dong ho thong minh cuoc goi");
+        }
+        if ((features3 & FEATURE3_COMPOSER_ICON_ARRANGER) != 0) {
+            String iconLabel = vietnamese ? "Sắp xếp icon thanh nhập tin" : "Arrange composer buttons";
+            View iconRow = ZaloUi.row(context, iconLabel, ZaloUi.zdsIcon(context, "chat", darkMode),
+                true, darkMode, null);
+            iconRow.setOnClickListener(v -> app.zaxor.extension.zalo.chat.ComposerIconArranger.showDialog(context, vietnamese));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(iconRow), iconLabel, vietnamese
+                ? "Ẩn hoặc đổi thứ tự các nút cạnh ô nhập tin" : "Hide or reorder the buttons beside the message box", darkMode);
+            list.addView(iconRow);
+            SettingsSearch.tagKeywords(iconRow, "composer input bar icon button arrange hide reorder sap xep an thanh nhap tin");
         }
         if ((features2 & FEATURE2_MESSAGE_BOOKMARKS) != 0) {
             addMessageBookmarksRows(list, context, prefs, darkMode, vietnamese);
@@ -4867,7 +4879,7 @@ public final class ZaxorSettingsPage {
         ZaloUi.setRowNote(ZaloUi.rowTitle(instantRow), instantLabel, instantNote, darkMode);
         SettingsSearch.tagKeywords(instantRow, "instant delete message skip confirm snackbar xoa nhanh 1 cham");
 
-        String thanosLabel = vietnamese ? "Hiệu ứng tan biến Thanos khi xóa tin" : "Thanos dust effect on message delete";
+        String thanosLabel = vietnamese ? "Hiệu ứng tan biến Thanos khi xóa / thu hồi tin" : "Thanos dust effect on delete and recall";
         String thanosNote = vietnamese
             ? "Phát hiệu ứng hạt bụi tan biến khi xóa tin nhắn trong cuộc trò chuyện"
             : "Plays a particle dust disintegration animation over deleted chat message bubbles";

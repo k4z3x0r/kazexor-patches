@@ -444,6 +444,8 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.SETTINGS_LABEL,
             ZaxorPrefs.DEFAULT_INBOX_FILTER,
             ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES,
+            ZaxorPrefs.COMPOSER_ICONS_ORDER,
+            ZaxorPrefs.COMPOSER_ICONS_HIDDEN,
             ZaxorPrefs.CHAT_TAGS_DEFINITIONS_JSON,
             ZaxorPrefs.DEFAULT_PHOTO_QUALITY,
             ZaxorPrefs.INLINE_TRANSLATOR_LANG,

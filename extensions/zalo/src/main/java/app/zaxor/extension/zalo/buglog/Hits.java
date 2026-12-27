@@ -643,6 +643,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.LOCAL_OA_TIMED_MUTE);
     }
 
+    public static void composerIconArranger() {
+        ZaxorLog.hit(Patch.COMPOSER_ICON_ARRANGER);
+    }
+
     public static void hideQuickMediaButtons() {
         ZaxorLog.hit(Patch.HIDE_QUICK_MEDIA_BUTTONS);
     }

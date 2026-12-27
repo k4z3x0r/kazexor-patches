@@ -556,6 +556,7 @@ val zaloRichComposerVnCalculatorPatch = patch(
         richTextFormattingPatch,
         unlimitedQuickMessagesPatch,
         messageInputLinesPatch,
+        composerIconArrangerPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
 }

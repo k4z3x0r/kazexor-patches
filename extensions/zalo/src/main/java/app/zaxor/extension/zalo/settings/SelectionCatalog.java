@@ -145,7 +145,7 @@ final class SelectionCatalog {
         new SelectionReview("Recents Shield, Message Blur & Lockscreen Redactor", true, "10307908, 87d537c1, 8f36e02b", "POST_PROMOTED_NOTIFICATIONS",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.HIDE_PREVIEW_IN_RECENTS, Patch.MESSAGE_SHIELD, Patch.NOTIFICATION_PRIVACY_SHIELD),
         new SelectionReview("Rich Text Toolbar, Inline VN Calculator & Quick Replies", true, "ed75fb2e, efc20d2c", "",
-            SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED, Patch.MESSAGE_INPUT_LINES, Patch.RICH_TEXT_FORMATTING, Patch.UNLIMITED_QUICK_MESSAGES),
+            SelectionReview.Origin.UPSTREAM_SUBSTANTIALLY_MODIFIED, Patch.COMPOSER_ICON_ARRANGER, Patch.MESSAGE_INPUT_LINES, Patch.RICH_TEXT_FORMATTING, Patch.UNLIMITED_QUICK_MESSAGES),
         new SelectionReview("Scheduled Message Queue & Birthday Auto-Sender", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.CONFIRM_SEND_GUARD, Patch.LOCAL_MESSAGE_REMINDERS, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU, Patch.SCHEDULED_MESSAGES),
         new SelectionReview("Sculpted Glass Chat Controls", true, "71cc45cd", "",

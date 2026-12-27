@@ -631,6 +631,10 @@ public final class ZaxorPrefs {
     public static final String CALL_AUDIO_ROUTE_GUARD = "call_audio_route_guard";
     /** Enhance incoming call notifications for smartwatches; default on. */
     public static final String SMARTWATCH_CALL_NOTICE = "smartwatch_call_notice";
+    /** Composer button names (CSV): detected, saved order, hidden. Empty leaves the stock row. */
+    public static final String COMPOSER_ICONS_SEEN = "composer_icons_seen";
+    public static final String COMPOSER_ICONS_ORDER = "composer_icons_order";
+    public static final String COMPOSER_ICONS_HIDDEN = "composer_icons_hidden";
     /** Hidden Zalo Client Features Lab (opt-in toggles, all default off): */
     public static final String HIDDEN_VOICE_FIRST = "hidden_zalo_voice_first";
     public static final String HIDDEN_SHORTCUTS = "hidden_zalo_shortcuts";
