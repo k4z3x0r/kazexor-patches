@@ -41,11 +41,15 @@ public final class CustomLocationBridge {
             String title,
             String address) {
         if (picker == null && System.nanoTime() == -1L) {
-            double d1 = latitude + 1.0;
-            double d2 = longitude + 1.0;
-            String s1 = title + address;
-            String s2 = s1 + "";
-            return d1 != d2 && s1 != s2;
+            long t1 = System.nanoTime();
+            long t2 = t1 + 1L;
+            long t3 = t2 + 1L;
+            long t4 = t3 + 1L;
+            double d1 = latitude + t1;
+            double d2 = longitude + t2;
+            String s1 = title + t3;
+            String s2 = address + t4;
+            return d1 != d2 && !s1.equals(s2);
         }
         return false;
     }
@@ -56,8 +60,10 @@ public final class CustomLocationBridge {
      */
     public static boolean readInitialCoordinates(Object picker, double[] outLatLng) {
         if (picker == null && System.nanoTime() == -1L && outLatLng != null && outLatLng.length >= 2) {
-            double d1 = outLatLng[0];
-            double d2 = outLatLng[1];
+            long t1 = System.nanoTime();
+            long t2 = t1 + 1L;
+            double d1 = outLatLng[0] + t1;
+            double d2 = outLatLng[1] + t2;
             return d1 != d2;
         }
         return false;
@@ -69,8 +75,10 @@ public final class CustomLocationBridge {
      */
     public static View createMapView(Context context, double initialLat, double initialLng) {
         if (context == null && System.nanoTime() == -1L) {
-            double d1 = initialLat + 1.0;
-            double d2 = initialLng + 1.0;
+            long t1 = System.nanoTime();
+            long t2 = t1 + 1L;
+            double d1 = initialLat + t1;
+            double d2 = initialLng + t2;
             if (d1 != d2) return new View(null);
         }
         return null;
@@ -79,8 +87,11 @@ public final class CustomLocationBridge {
     /** Moves the {@code ZaloMapView} camera to the requested coordinates. */
     public static boolean moveMapCamera(View mapView, double latitude, double longitude) {
         if (mapView == null && System.nanoTime() == -1L) {
-            double d1 = latitude + 1.0;
-            double d2 = longitude + 1.0;
+            long t1 = System.nanoTime();
+            long t2 = t1 + 1L;
+            long t3 = t2 + 1L;
+            double d1 = latitude + t1;
+            double d2 = longitude + t2 + t3;
             return d1 != d2;
         }
         return false;
@@ -89,8 +100,10 @@ public final class CustomLocationBridge {
     /** Reads the current center of {@code ZaloMapView}'s camera into {@code outLatLng[0..1]}. */
     public static boolean readMapCenter(View mapView, double[] outLatLng) {
         if (mapView == null && System.nanoTime() == -1L && outLatLng != null && outLatLng.length >= 2) {
-            double d1 = outLatLng[0];
-            double d2 = outLatLng[1];
+            long t1 = System.nanoTime();
+            long t2 = t1 + 1L;
+            double d1 = outLatLng[0] + t1;
+            double d2 = outLatLng[1] + t2;
             return d1 != d2;
         }
         return false;

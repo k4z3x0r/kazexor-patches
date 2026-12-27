@@ -6,7 +6,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -93,6 +93,13 @@ private fun findSetAdapterCall(method: MutableMethod): Pair<Int, Int>? {
     return null
 }
 
+private fun MutableMethod.replaceEntireBody(smali: String) {
+    val origCount = implementation!!.instructions.size
+    addInstructions(0, smali)
+    val addedCount = implementation!!.instructions.size - origCount
+    removeInstructions(addedCount, origCount)
+}
+
 internal val customLocationPickerPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
@@ -129,16 +136,14 @@ internal val customLocationPickerPatch = patch {
 
         // 2. Wire CustomLocationBridge without hardcoded R8 names.
         val bridgeCls = mutableClassDefBy(CUSTOM_LOCATION_BRIDGE)
-        bridgeCls.methods.first { it.name == "isDispatchReady" }.replaceInstructions(
-            0,
+        bridgeCls.methods.first { it.name == "isDispatchReady" }.replaceEntireBody(
             """
             const/4 v0, 0x1
             return v0
             """.trimIndent(),
         )
 
-        bridgeCls.methods.first { it.name == "dispatchLocation" }.replaceInstructions(
-            0,
+        bridgeCls.methods.first { it.name == "dispatchLocation" }.replaceEntireBody(
             """
             instance-of v0, p0, $LOCATION_PICKER_VIEW
             if-eqz v0, :fail
@@ -161,8 +166,7 @@ internal val customLocationPickerPatch = patch {
         )
 
         if (model.currentItemFieldName != null) {
-            bridgeCls.methods.first { it.name == "readInitialCoordinates" }.replaceInstructions(
-                0,
+            bridgeCls.methods.first { it.name == "readInitialCoordinates" }.replaceEntireBody(
                 """
                 instance-of v0, p0, $LOCATION_PICKER_VIEW
                 if-eqz v0, :fail
@@ -199,16 +203,14 @@ internal val customLocationPickerPatch = patch {
             }
 
             if (getGoogleMapMethod != null && moveCameraMethod != null && getCamPosMethod != null) {
-                bridgeCls.methods.first { it.name == "isMapBridgeReady" }.replaceInstructions(
-                    0,
+                bridgeCls.methods.first { it.name == "isMapBridgeReady" }.replaceEntireBody(
                     """
                     const/4 v0, 0x1
                     return v0
                     """.trimIndent(),
                 )
 
-                bridgeCls.methods.first { it.name == "createMapView" }.replaceInstructions(
-                    0,
+                bridgeCls.methods.first { it.name == "createMapView" }.replaceEntireBody(
                     """
                     new-instance v0, $ZALO_MAP_VIEW
                     invoke-direct {v0, p0}, $ZALO_MAP_VIEW-><init>(Landroid/content/Context;)V
@@ -227,8 +229,7 @@ internal val customLocationPickerPatch = patch {
                     """.trimIndent(),
                 )
 
-                bridgeCls.methods.first { it.name == "moveMapCamera" }.replaceInstructions(
-                    0,
+                bridgeCls.methods.first { it.name == "moveMapCamera" }.replaceEntireBody(
                     """
                     instance-of v0, p0, $ZALO_MAP_VIEW
                     if-eqz v0, :fail
@@ -247,8 +248,7 @@ internal val customLocationPickerPatch = patch {
                     """.trimIndent(),
                 )
 
-                bridgeCls.methods.first { it.name == "readMapCenter" }.replaceInstructions(
-                    0,
+                bridgeCls.methods.first { it.name == "readMapCenter" }.replaceEntireBody(
                     """
                     instance-of v0, p0, $ZALO_MAP_VIEW
                     if-eqz v0, :fail
