@@ -52,7 +52,7 @@ final class LocketPhotoFit {
             canvas.drawColor(0x33000000);
             canvas.drawBitmap(photo, (side - width) / 2f, (side - height) / 2f, smooth);
 
-            File folder = new File(context.getCacheDir(), "kx_photo_fit");
+            File folder = new File(context.getCacheDir(), "shared-photos/kx_photo_fit");
             if (!folder.isDirectory() && !folder.mkdirs()) return source;
             File[] stale = folder.listFiles();
             long expired = System.currentTimeMillis() - 24L * 60 * 60 * 1000;
@@ -64,6 +64,17 @@ final class LocketPhotoFit {
             File output = File.createTempFile("fit", ".jpg", folder);
             try (OutputStream stream = new FileOutputStream(output)) {
                 if (!square.compress(Bitmap.CompressFormat.JPEG, 95, stream)) return source;
+            }
+            Class<?> fp = app.zaxor.aurora.AuroraReflectCache.findClass("androidx.core.content.FileProvider");
+            if (fp != null) {
+                Object provided = app.zaxor.aurora.AuroraReflectCache.invokeStatic(
+                        fp,
+                        "getUriForFile",
+                        new Class<?>[]{Context.class, String.class, File.class},
+                        context,
+                        context.getPackageName() + ".photos",
+                        output);
+                if (provided instanceof Uri) return (Uri) provided;
             }
             return Uri.fromFile(output);
         } catch (IOException | RuntimeException | OutOfMemoryError unreadable) {

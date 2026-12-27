@@ -184,14 +184,14 @@ internal fun BytecodePatchContext.installGoldEntitlementHook() {
                     ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBoolean"
                 }
             ) {
-                ctor.addInstructions(
-                    0,
+                ctor.addInstructions(0,
                     """
                         invoke-static {p1}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
                         move-result p1
                     """.trimIndent(),
                 )
             }
+            installGoldExtraHooks(checkMethod, ctor, mutable.methods.firstOrNull { it.returnType != "Z" && it.parameterTypes.map { p -> p.toString() } == listOf(enumType) })
         }
     }
 }
@@ -1379,4 +1379,51 @@ internal fun BytecodePatchContext.installWidgetBinding() {
         const-string v$tmp, "${id.name}"
         invoke-static {v$model, v$tmp}, $TAP->content($OBJECT$TEXT)V
     """.trimIndent())
+}
+
+private fun installGoldExtraHooks(
+    checkMethod: MutableMethod,
+    ctor: MutableMethod,
+    statusMethod: MutableMethod?,
+) {
+    if (ctor.instructions.take(8).none {
+            val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+            ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBoolean" &&
+                it.toString().contains("p3")
+        }
+    ) {
+        ctor.addInstructions(
+            0,
+            """
+                invoke-static {p3}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
+                move-result p3
+                invoke-static {p4}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
+                move-result p4
+            """.trimIndent(),
+        )
+    }
+    statusMethod ?: return
+    val entitledField = checkMethod.instructions.mapNotNull {
+        ((it as? ReferenceInstruction)?.reference as? FieldReference)
+            ?.takeIf { ref -> ref.type == statusMethod.returnType }
+    }.firstOrNull() ?: return
+    if (statusMethod.instructions.take(6).none {
+            val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+            ref?.definingClass == HOOKS_CLASS && ref.name == "resolveGoldBoolean"
+        }
+    ) {
+        statusMethod.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                invoke-static {v0}, $HOOKS_CLASS->resolveGoldBoolean(Z)Z
+                move-result v0
+                if-eqz v0, :kx_gold_orig
+                sget-object v0, ${entitledField.definingClass}->${entitledField.name}:${entitledField.type}
+                return-object v0
+                :kx_gold_orig
+                nop
+            """.trimIndent(),
+        )
+    }
 }

@@ -192,7 +192,7 @@ public enum LocketPatchFeature {
             "Chống chạm nhầm nút chụp",
             "Block camera taps when the proximity sensor detects a cover.",
             "Chặn thao tác chạm nút chụp khi cảm biến tiệm cận phát hiện vật che.",
-            true
+            false
     ),
     CAMERA_JPEG_LIMIT(
             "lk_kx_camera_jpeg_limit",
@@ -446,7 +446,7 @@ public enum LocketPatchFeature {
             "Sửa khựng vuốt Lịch sử",
             "Disable overscroll stretch on History pagers and scroll containers so rapid swipes stay smooth.",
             "Tắt co giãn quá cuộn ở trang Lịch sử để vuốt nhanh không bị khựng.",
-            true
+            false
     ),
     STREAK_SILENCER(
             "lk_kx_streak_silencer",
@@ -1201,7 +1201,7 @@ public enum LocketPatchFeature {
             "Lưới căn khung camera",
             "Display a rule-of-thirds grid on the viewfinder.",
             "Hiện lưới chia khung 3x3 trên kính ngắm.",
-            true
+            false
     ),
     CAM_LEVEL_LINE(
             "lk_kx_cam_level_line",
@@ -1327,7 +1327,7 @@ public enum LocketPatchFeature {
             "Bo góc ảnh Widget",
             "Apply custom rounded corners to home-screen widget photos.",
             "Tùy chỉnh độ bo góc cho ảnh trên widget.",
-            true
+            false
     ),
     WIDGET_NIGHT_DIM(
             "lk_kx_widget_night_dim",
@@ -1336,7 +1336,7 @@ public enum LocketPatchFeature {
             "Giảm sáng Widget ban đêm",
             "Dim widget photos automatically during night hours.",
             "Tự động giảm độ sáng ảnh widget vào ban đêm.",
-            true
+            false
     ),
     SYS_QUICK_TILE(
             "lk_kx_sys_quick_tile",

@@ -373,7 +373,7 @@ public final class LocketHooks {
     }
 
     public static boolean resolveGoldBoolean(boolean stockGold) {
-        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) {
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE) || LocketSettings.isActive(LocketPatchFeature.GOLD_ENTITLEMENTS) || LocketSettings.isActive(LocketPatchFeature.GOLD_PAYWALL_BLOCK)) {
             AuroraHookHealth.recordHookHit("locket_gold_boolean");
             return true;
         }
@@ -381,7 +381,7 @@ public final class LocketHooks {
     }
 
     public static Boolean resolveGoldBadgeState(Boolean server, Boolean pending) {
-        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE)) {
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_SUITE) || LocketSettings.isActive(LocketPatchFeature.GOLD_BADGE)) {
             AuroraHookHealth.recordHookHit("locket_gold_badge");
             return Boolean.TRUE;
         }
