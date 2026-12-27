@@ -1,3 +1,14 @@
+## [1.165.0-dev.20](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.19...v1.165.0-dev.20) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** enable core Gold, Photo Fit, Extended Captions, Video Upload and QoL perks by default ([4fec64e](https://github.com/k4z3x0r/kazexor-patches/commit/4fec64e749231eb11d1954a788fad5a5491bacf7))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.20/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.20/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.20/NOTICE)
+
 ## [1.165.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.18...v1.165.0-dev.19) (2026-12-27)
 
 ### ✨ New Features
