@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T19:25:24",
-  "description": "## [1.165.0-dev.22](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.21...v1.165.0-dev.22) (2026-12-27)\n\n### ✨ New Features\n\n* **locket:** add Fix History Reactions, Fix History Swipe Stall and Streak Silencer (86 patches) ([07d7b43](https://github.com/k4z3x0r/kazexor-patches/commit/07d7b436c0905b4244dc6ada093480a96ce6d6e6))\n* **locket:** expose 64 granular controls to reach 150 Locket patches ([fe81844](https://github.com/k4z3x0r/kazexor-patches/commit/fe81844700f3475efbb3b6b15823342109e7355a))\n\n### 🐛 Bug Fixes\n\n* **release:** sync SSOT totalPatches (409) and Locket anchor contract digest ([bb2e819](https://github.com/k4z3x0r/kazexor-patches/commit/bb2e819d9f376e77c2af3fc85ad1c431996b7b6a))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.22/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.22/patches-1.165.0-dev.22.mpp",
+  "created_at": "2026-12-27T19:47:18",
+  "description": "## [1.165.0-dev.23](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.22...v1.165.0-dev.23) (2026-12-27)\n\n### 🐛 Bug Fixes\n\n* **zalo:** stop inbox typing hook replacing chat names with ids ([6205ed5](https://github.com/k4z3x0r/kazexor-patches/commit/6205ed5834b497c5b13425ccaef6d374c09ac21b)), references [#429](https://github.com/k4z3x0r/kazexor-patches/issues/429) [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.23/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.23/patches-1.165.0-dev.23.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.22"
+  "version": "1.165.0-dev.23"
 }
