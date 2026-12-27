@@ -1,3 +1,20 @@
+## [1.165.0-dev.19](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.18...v1.165.0-dev.19) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** add a custom accent colour and a device-only streak number ([e589e5c](https://github.com/k4z3x0r/kazexor-patches/commit/e589e5c2dab6e6188be6fe3cfca76db48cf1f8d9))
+* **zalo:** add custom location picker, @GIF default, notif grouping, inbox typing & smartwatch call guard ([a367e61](https://github.com/k4z3x0r/kazexor-patches/commit/a367e61645b795a7c795de898a535ade9ddfe77c))
+* **zalo:** hide biometric-locked chats from the Share and Forward sheet ([0e80b22](https://github.com/k4z3x0r/kazexor-patches/commit/0e80b227033709364c61b495b7180ad6e7311f61))
+
+### 🐛 Bug Fixes
+
+* **release:** sync catalog, counts and contract hashes for the 88-patch Zalo catalog ([e3d4b5e](https://github.com/k4z3x0r/kazexor-patches/commit/e3d4b5e4cd017703972de0f540ce2ac22f7d6e7f))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.19/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.19/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.19/NOTICE)
+
 ## [1.165.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.17...v1.165.0-dev.18) (2026-12-27)
 
 ### ✨ New Features
