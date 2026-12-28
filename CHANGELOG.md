@@ -1,3 +1,14 @@
+## [1.166.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0-dev.1...v1.166.0-dev.2) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **zalo:** wire MapView lifecycle, getMapAsync, and touch handling for custom location picker ([7ee1005](https://github.com/k4z3x0r/kazexor-patches/commit/7ee1005643037bad371a284aeaaa2726f3e6acb3))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.2/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.2/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.2/NOTICE)
+
 ## [1.166.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0...v1.166.0-dev.1) (2026-12-28)
 
 ### ✨ New Features
