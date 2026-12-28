@@ -137,9 +137,10 @@ val kzxMetaAiSuppressorPatch = bytecodePatch(
                 target.addInstructionsWithLabels(
                     0,
                     """
-                        invoke-static {p1, p2}, $RUNTIME_CLASS->shouldSuppressMetaAiFlag(J)Z
+                        const/4 v0, 0x1
+                        invoke-static {p1, p2, v0}, $RUNTIME_CLASS->overrideMetaAiFlag(JZ)Z
                         move-result v0
-                        if-eqz v0, :kzx_keep_mc
+                        if-nez v0, :kzx_keep_mc
                         const/4 v0, 0x0
                         return v0
                     """.trimIndent(),
@@ -169,7 +170,7 @@ val kzxMetaAiSuppressorPatch = bytecodePatch(
             fabMethod.addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static {}, $RUNTIME_CLASS->isMetaAiHidden()Z
+                    invoke-static {}, $RUNTIME_CLASS->shouldRemoveMetaAi()Z
                     move-result v0
                     if-eqz v0, :kzx_keep_fab
                     const/4 v0, 0x0
@@ -184,7 +185,7 @@ val kzxMetaAiSuppressorPatch = bytecodePatch(
             drawerMethod.addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static {}, $RUNTIME_CLASS->isMetaAiHidden()Z
+                    invoke-static {}, $RUNTIME_CLASS->shouldRemoveMetaAi()Z
                     move-result v0
                     if-eqz v0, :kzx_keep_drawer
                     const/4 v0, 0x0
