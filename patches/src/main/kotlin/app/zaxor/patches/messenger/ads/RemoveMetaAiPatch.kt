@@ -56,7 +56,7 @@ private fun Instruction.writesAnyReg(targets: Set<Int>): Boolean = when (opcode)
 
 @Suppress("unused")
 val kzxMetaAiSuppressorPatch = bytecodePatch(
-    name = "Messenger Remove Meta AI",
+    name = "KazeXor AI Suppression Suite",
     description = "Suppress Meta AI search prompts, floating AI button, and AI drawer entry points.",
     default = true,
 ) {

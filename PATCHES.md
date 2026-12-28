@@ -490,6 +490,7 @@
 | Patch | Details |
 |---|---|
 | **Accidental call confirmation prompt** | Shows a localized confirmation dialog before starting an audio or video call so accidental taps never ring anyone. [Toggle in Settings: Live] |
+| **Advertising ID Strip** | Strip com.google.android.gms.permission.AD_ID from AndroidManifest.xml on Android 13+. |
 | **Anti-expiry version code guard** | Raises android:versionCode in AndroidManifest.xml (default 2147483647) to stop Play Store auto-updates while preserving Messenger's real versionCode for its own internal self-reads (AppComponentManager/JobScheduler/ACRA).<br><sub>Options: Spoofed versionCode, Spoofed versionName (optional)</sub> |
 | **Anti-scam &amp; spam message detector** | Detects common offline scam, fake courier, and phishing patterns in incoming messages and flags them with a high-visibility warning. [Toggle in Settings: Live] |
 | **Auto media cache hygiene** | Reclaims gigabytes of stale temporary Messenger media cache older than 7 days while preserving login sessions and preferences. [Toggle in Settings: Live] |
@@ -517,6 +518,7 @@
 | **Clear unread tab badge counters** | Hides badges on tabs, the Facebook button and the Vivo launcher icon. Keeps message notifications. [Toggle in Settings: Restart] |
 | **Clipboard image paste bridge** | Adds a one-tap bridge to paste copied images directly from the Android clipboard into your Messenger chat. [Toggle in Settings: Live] |
 | **Clone package authority &amp; IPC shim** | Fixes encrypted backup prefs, TAM attachment authority checks, and push dedup provider URIs so renamed/cloned Messenger copies run cleanly. [Always active when applied] |
+| **Coarse Location Gate** | Strip ACCESS_FINE_LOCATION from AndroidManifest.xml so Messenger only accesses approximate location. |
 | **Coexist beside official Meta suite** | Namespaces shared Meta signature permissions in AndroidManifest and DEX so patched Messenger installs cleanly beside Facebook and other Meta apps without breaking component security. |
 | **Compact inbox row density** | Reduces excess vertical row padding in the chat list so more conversations fit comfortably on screen at once. [Toggle in Settings: Live] |
 | **Composer &amp; blocked-list privacy tidy** | Collapses secondary composer tools into the + drawer, hides the top new-message pencil button, and masks contact avatars on the Blocked Users list. [Toggle in Settings: Live] |
@@ -576,9 +578,9 @@
 | **Inline floating video player** | Plays shared YouTube, TikTok, Instagram Reel, and Facebook Watch links in a floating window over your chat after phishing safety checks pass. [Toggle in Settings: Live] |
 | **Inline message translator** | Surfaces a quick Translate (X0R) action when long-pressing text messages with VI/EN/JA/KO/ZH target selection, local caching, and optional pinned [Translated] badges below bubbles. [Toggle in Settings: Live] |
 | **Invisible online presence mode** | Hides your online presence across MSYS, DGW PresenceWriteRequest, and MQTT /set_client_settings while keeping other people's green active dots visible. [Toggle in Settings: Live] |
-| **KazeXor Messenger Advertising ID Opt-out** | Strip com.google.android.gms.permission.AD_ID from AndroidManifest.xml on Android 13+. |
-| **KazeXor Messenger Coarse Location Only** | Strip ACCESS_FINE_LOCATION from AndroidManifest.xml so Messenger only accesses approximate location. |
-| **KazeXor Messenger Read-only Contacts** | Strip WRITE_CONTACTS from AndroidManifest.xml while keeping optional contact read access. |
+| **KazeXor AI Suppression Suite** | Suppress Meta AI search prompts, floating AI button, and AI drawer entry points. |
+| **KazeXor Fragment Picker Bridge** | Route legacy Messenger photo picker dispatches through Fragment.startActivityForResult so external gallery pickers return properly. |
+| **KazeXor Sibling Signer Bridge** | Preserve Meta sibling IPC trust, FBNS self-verification, and cross-app deep links on patched Messenger. |
 | **Keep screen awake while reading chats** | Applies FLAG_KEEP_SCREEN_ON while reading long conversations or documents inside Messenger and releases it automatically on exit. [Toggle in Settings: Live] |
 | **Keep taps in chat preview** | Prevents accidental taps on the long-press chat preview from opening the chat and sending Seen so you can safely scroll and interact inside the preview. [Toggle in Settings: Live] |
 | **Keyword message shield** | Masks live chat messages matching your custom diacritic-insensitive keyword list to block spoilers or unwanted spam. [Toggle in Settings: Live] |
@@ -604,10 +606,7 @@
 | **Message follow-up reminder** | Schedules local follow-up reminder notifications (15m / 1h / 3h / Tomorrow 08:00) via a Liquid Glass sheet so you never forget important messages. [Toggle in Settings: Live] |
 | **Messenger 120Hz display refresh lock** | Requests your chosen display refresh rate (60Hz, 90Hz, 120Hz, or Max) for Messenger windows with zero extra DEX hooks. [Toggle in Settings: Live] |
 | **Messenger Aurora Settings Hub** | Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.<br><sub>Options: Default settings language</sub> |
-| **Messenger Fix Photos Picker** | Route legacy Messenger photo picker dispatches through Fragment.startActivityForResult so external gallery pickers return properly. |
 | **Messenger MobileConfig &amp; Internal Developer Lab** | Adds a live privacy-guarded MobileConfig / Quick Experiments (QE) in-memory hook bridge, flag scanner, override studio, curated hidden Messenger presets, and structural Internal Developer Activity launcher inside Messenger X0R Hub. [Off by default, toggle live in Aurora X0R] |
-| **Messenger Remove Meta AI** | Suppress Meta AI search prompts, floating AI button, and AI drawer entry points. |
-| **Messenger Restore Family Trust** | Preserve Meta sibling IPC trust, FBNS self-verification, and cross-app deep links on patched Messenger. |
 | **Messenger True Black OLED Surface** | Applies pure #000000 AMOLED backgrounds, status bar, and navigation bar in Dark Mode at the Activity window layer with zero hot-path Context.getColor CPU overhead. [Toggle in Settings: Live] |
 | **Messenger side-by-side clone package** | Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]<br><sub>Options: Cloned package name, Cloned app label</sub> |
 | **Meta One &amp; hidden features unlocker** | Unlocks hidden Messenger features and Meta One paywall surfaces (Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats, Custom Reactions, Status Pog) with quick-launchers in X0R Hub. [Toggle in Settings: Live] |
@@ -637,6 +636,7 @@
 | **Pure OLED black system bars** | Applies pure #000000 status and navigation bars on Messenger windows for seamless AMOLED and Liquid Glass immersion. [Toggle in Settings: Live] |
 | **Quick macros &amp; slash commands** | Expands custom slash triggers (/stk, /dc, /calc 250000*4) inline in the chat composer and adds a Liquid Glass quick-reply snippet sheet. [Toggle in Settings: Live] |
 | **Quicksnap Daily Replay Vault &amp; saver** | Automatically archives every received/viewed Quicksnap photo into a per-day vault (YYYY-MM-DD) so you can replay all photos from today or any past day and export them to Gallery. [Toggle in Settings: Live] |
+| **Read-only Contacts Gate** | Strip WRITE_CONTACTS from AndroidManifest.xml while keeping optional contact read access. |
 | **Recalled message vault (keep all unsent messages)** | Keeps recalled text, photos, videos, voice notes, stickers, files, and links visible in-chat with a crimson [Recalled] badge, restores inbox previews, and archives recalled items into a searchable on-device Vault Studio. [Toggle in Settings: Live] |
 | **Repair chat-head inline video playback** | Uses TextureView over SurfaceView for videos in chat heads and Groot players to prevent black or stuck video frames (null-safe). [Toggle in Settings: Live] |
 | **Scheduled message dispatch queue** | Queues timed local message dispatches with automatic clipboard staging and high-priority send reminders at your chosen time. [Toggle in Settings: Live] |

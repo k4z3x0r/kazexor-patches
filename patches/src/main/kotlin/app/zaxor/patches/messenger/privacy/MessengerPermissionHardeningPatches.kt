@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/MessengerPermissionHardeningPatches.kt
-// Manifest permission hardening patches ported from Messenger 591.1.0.72.94 verification.
+// Manifest permission hardening patches for Messenger 591.1.0.72.94 & 590.0.0.61.199.
 
 package app.zaxor.patches.messenger.privacy
 
@@ -29,7 +29,7 @@ private fun removeManifestPermission(root: Element, permissionName: String) {
 
 @Suppress("unused")
 val kzxMessengerReadOnlyContactsPatch = resourcePatch(
-    name = "KazeXor Messenger Read-only Contacts",
+    name = "Read-only Contacts Gate",
     description = "Strip WRITE_CONTACTS from AndroidManifest.xml while keeping optional contact read access.",
     default = false,
 ) {
@@ -44,7 +44,7 @@ val kzxMessengerReadOnlyContactsPatch = resourcePatch(
 
 @Suppress("unused")
 val kzxMessengerApproxLocationPatch = resourcePatch(
-    name = "KazeXor Messenger Coarse Location Only",
+    name = "Coarse Location Gate",
     description = "Strip ACCESS_FINE_LOCATION from AndroidManifest.xml so Messenger only accesses approximate location.",
     default = false,
 ) {
@@ -59,7 +59,7 @@ val kzxMessengerApproxLocationPatch = resourcePatch(
 
 @Suppress("unused")
 val kzxMessengerAdIdOptOutPatch = resourcePatch(
-    name = "KazeXor Messenger Advertising ID Opt-out",
+    name = "Advertising ID Strip",
     description = "Strip com.google.android.gms.permission.AD_ID from AndroidManifest.xml on Android 13+.",
     default = true,
 ) {

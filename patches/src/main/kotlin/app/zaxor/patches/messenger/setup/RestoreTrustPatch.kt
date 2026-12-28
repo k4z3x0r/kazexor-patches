@@ -36,7 +36,7 @@ private const val TYPE_SIG_ARRAY = "[Landroid/content/pm/Signature;"
 
 @Suppress("unused")
 val kzxSignerBridgePatch = bytecodePatch(
-    name = "Messenger Restore Family Trust",
+    name = "KazeXor Sibling Signer Bridge",
     description = "Preserve Meta sibling IPC trust, FBNS self-verification, and cross-app deep links on patched Messenger.",
     default = true,
 ) {

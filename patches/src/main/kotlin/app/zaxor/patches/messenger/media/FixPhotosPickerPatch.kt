@@ -29,7 +29,7 @@ private const val TYPE_FRAGMENT = "Landroidx/fragment/app/Fragment;"
 
 @Suppress("unused")
 val kzxFragmentPickerBridgePatch = bytecodePatch(
-    name = "Messenger Fix Photos Picker",
+    name = "KazeXor Fragment Picker Bridge",
     description = "Route legacy Messenger photo picker dispatches through Fragment.startActivityForResult so external gallery pickers return properly.",
     default = true,
 ) {
