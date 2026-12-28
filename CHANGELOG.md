@@ -1,3 +1,14 @@
+## [1.166.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.1...v1.166.2) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **netflix:** restore libkxguard startup on Android 15+ and hook PlayerActivity gestures ([78065d3](https://github.com/k4z3x0r/kazexor-patches/commit/78065d36e76b6bd1e585dd7088a4037b0c0dade0))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.2/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.2/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.2/NOTICE)
+
 ## [1.166.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0...v1.166.1) (2026-12-28)
 
 ### 🐛 Bug Fixes
