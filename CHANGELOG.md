@@ -1,3 +1,14 @@
+## [1.165.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.29...v1.165.0-dev.30) (2026-12-28)
+
+### ✨ New Features
+
+* **photos:** stability fixes, safer media rewrites and flag snapshots ([175145a](https://github.com/k4z3x0r/kazexor-patches/commit/175145ad045fabd0acd3200d0d3f67537c4e7dc5))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/NOTICE)
+
 ## [1.165.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.28...v1.165.0-dev.29) (2026-12-28)
 
 ### ✨ New Features
