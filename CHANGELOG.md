@@ -1,3 +1,18 @@
+## [1.165.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.28...v1.165.0-dev.29) (2026-12-28)
+
+### ✨ New Features
+
+* **catalog:** remove CapCut support ([5a4b838](https://github.com/k4z3x0r/kazexor-patches/commit/5a4b83808c091b4030efd22fb957b3224c8bb07a))
+
+
+### Tiếng Việt
+
+* **catalog:** Gỡ toàn bộ 15 bản vá CapCut khỏi KazeXor.
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/NOTICE)
+
 ## [1.165.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.27...v1.165.0-dev.28) (2026-12-28)
 
 ### ✨ New Features
