@@ -24,6 +24,6 @@ python scripts/anchor_coverage.py --apk OUTPUT.apk --report MORPHE.json --log RU
 python scripts/anchor_coverage.py --apk OUTPUT.apk --report MORPHE.json --log RUN.log --candidate build/candidate.json
 ```
 
-A candidate is a separate file. Compare it against `docs/compatibility/anchor-coverage.json`, investigate lost sites and review new calls and patch selection before accepting it. Keep independent version profiles under `versions`. The fingerprint covers stock identity, patch names, defaults and targets. A version mismatch blocks a full audit. The initial Zalo and Booking references cover 26.12.02.r1 and 71.8.2 only. The CapCut reference covers Creator Accessibility. Other selections are recorded in `requiredPatches`.
+A candidate is a separate file. Compare it against `docs/compatibility/anchor-coverage.json`, investigate lost sites and review new calls and patch selection before accepting it. Keep independent version profiles under `versions`. The fingerprint covers stock identity, patch names, defaults and targets. A version mismatch blocks a full audit. The initial Zalo and Booking references cover 26.12.02.r1 and 71.8.2 only. Other selections are recorded in `requiredPatches`.
 
 `audit_apks_versions.py` prefers local REA inventory and falls back to public mirrors with current SSOT identities. `--inventory FILE` selects one input explicitly. Only verified local inventory may regenerate SSOT. Store history is updated separately by the watcher.

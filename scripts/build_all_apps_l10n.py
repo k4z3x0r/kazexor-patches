@@ -282,15 +282,6 @@ def extract_app_strings(ext_dir: pathlib.Path) -> List[str]:
             labels.update((title, detail))
         return sorted(labels)
 
-    if ext_dir.name == "capcut":
-        source = (ext_dir / "src/main/java/app/zaxor/extension/capcut/CreatorSettings.java").read_text(encoding="utf8")
-        labels = set(re.findall(r'AuroraI18n\.localize\(\s*"([^"\n]+)"', source))
-        for line in source.splitlines():
-            if re.match(r'^        [A-Z]+\("', line):
-                en, _, section, _ = JAVA_STR_RE.findall(line)
-                labels.update((en, section))
-        return sorted(labels)
-
     if ext_dir.name == "locket":
         # Read the English argument positions. Vietnamese strings can be entirely ASCII.
         source = (ext_dir / "src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java").read_text(encoding="utf8")

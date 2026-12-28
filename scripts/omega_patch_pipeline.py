@@ -46,7 +46,6 @@ DEFAULT_LOCAL_TEST_KS = pathlib.Path.home() / ".kazexor" / "signing" / "kazexor-
 DEFAULT_LOCAL_TEST_PASS_FILE = pathlib.Path.home() / ".kazexor" / "signing" / "kazexor-local-test.pass"
 
 CLONE_PATCH_NAMES: Dict[str, str] = {
-    "capcut": "CapCut Isolated Workspace",
     "warp1111": "WARP Side-by-Side Clone Package",
     "booking": "Booking Isolated Travel Profile",
     "duolingo": "Duolingo Side-by-Side Clone Package",
@@ -125,7 +124,7 @@ def prepare_stock_input(app_entry: Dict[str, Any]) -> Dict[str, Any]:
         if [p.name for p in splits] != ["split_executorch.apk"] or sha256_file(splits[0]) != baseline["executorchSha256"]:
             raise RuntimeError("Messenger requires the verified executorch split from the same installation")
     pinned = baseline.get("splitSha256")
-    if slug in {"capcut", "booking"} and not pinned:
+    if slug == "booking" and not pinned:
         raise RuntimeError(f"Missing verified {slug} split inventory")
     if pinned is not None:
         if len(splits) != baseline["splitCount"] or {sp.name for sp in splits} != set(pinned):
@@ -358,7 +357,7 @@ def patch_single_app(
             if clone_mode:
                 align_and_sign_with_local_keystore(out_apk, zipalign_bin, apksigner_bin)
             sig_info = verify_alignment_and_signature(out_apk, zipalign_bin, apksigner_bin)
-            # minSdk < 24 (e.g. CapCut minSdk=23) requires v1 JAR MANIFEST.MF in addition to v2/v3
+            # minSdk < 24 (e.g. minSdk=23) requires v1 JAR MANIFEST.MF in addition to v2/v3
             if not sig_info.get("apksignerPass") and "Missing META-INF/MANIFEST.MF" in (sig_info.get("apksignerError") or ""):
                 align_and_sign_with_local_keystore(out_apk, zipalign_bin, apksigner_bin)
                 sig_info = verify_alignment_and_signature(out_apk, zipalign_bin, apksigner_bin)
@@ -387,8 +386,6 @@ def patch_single_app(
 
     if not output_package or (not clone_mode and output_package != pkg) or (clone_mode and output_package == pkg):
         failed_steps.append(f'Unexpected output package {output_package!r} for {mode_tag}')
-    if slug == "capcut" and output_package != (pkg + ".x0r" if clone_mode else pkg):
-        failed_steps.append(f"Unexpected CapCut output package {output_package!r}")
 
     coverage = {'status': 'NOT_RUN'}
     if out_apk.is_file() and proc.returncode == 0:
@@ -410,7 +407,6 @@ def patch_single_app(
         and not failed_steps
         and proc.returncode == 0
         and out_apk.is_file()
-        and (slug != "capcut" or output_package == (pkg + ".x0r" if clone_mode else pkg))
         and isinstance(morphe_json, dict)
         and morphe_json.get("success") is True
         and not morphe_json.get("failedPatches")

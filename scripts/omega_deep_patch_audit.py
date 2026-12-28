@@ -42,7 +42,6 @@ PKG_TO_SLUG = {
     "com.instagram.android": "instagram",
     "com.locket.Locket": "locket",
     "com.facebook.orca": "messenger",
-    "com.lemon.lvoverseas": "capcut",
     "com.netflix.mediaclient": "netflix",
     "com.reddit.frontpage": "reddit",
     "com.soundcloud.android": "soundcloud",

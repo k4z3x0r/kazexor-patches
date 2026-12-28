@@ -2203,26 +2203,6 @@
       }
     }
   },
-  "com.lemon.lvoverseas": {
-    "targetSha256": "5fcd48b8f60a453957c167e79321cf1bd95b83eaf9f96da9f34b77707011d1a8",
-    "referenceVersion": "20.8.0",
-    "requiredPatches": [
-      "CapCut Creator Accessibility"
-    ],
-    "referenceSha256": "59f996da21aaf1ecccfa5d2a854141198e8d3c9590174851e58a52c3c8101344",
-    "sites": {
-      "com.vega.audio.library.MusicLiveWavePreviewContent.<init>:(Landroid/content/Context;Landroid/util/AttributeSet;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.audio:(Landroid/view/View;)V": 1,
-      "com.vega.audio.library.MusicWavePreviewContent.<init>:(Landroid/content/Context;Landroid/util/AttributeSet;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.audio:(Landroid/view/View;)V": 1,
-      "com.vega.edit.editpage.activity.EditActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.install:(Landroid/app/Activity;)V": 1,
-      "com.vega.edit.editpage.fragment.BaseEditTrackFragment.initView:(Landroid/view/View;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.timeline:(Landroid/view/View;)V": 1,
-      "com.vega.export.edit.view.BaseOriginExportMainPanel$progressTv$2.invoke:()Ljava/lang/Object; -> Lapp/zaxor/extension/capcut/CreatorSettings;.progress:(Ljava/lang/Object;)V": 1,
-      "com.vega.export.edit.view.ExportActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.install:(Landroid/app/Activity;)V": 1,
-      "com.vega.export.edit.view.ImageBaseOriginExportMainPanel$progressTv$2.invoke:()Ljava/lang/Object; -> Lapp/zaxor/extension/capcut/CreatorSettings;.progress:(Ljava/lang/Object;)V": 1,
-      "com.vega.export.edit.view.ImageExportActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.install:(Landroid/app/Activity;)V": 1,
-      "com.vega.main.MainActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.install:(Landroid/app/Activity;)V": 1,
-      "com.vega.nativesettings.SettingActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/capcut/CreatorSettings;.install:(Landroid/app/Activity;)V": 1
-    }
-  },
   "com.facebook.orca": {
     "targetSha256": "3cf68592b179599f4f5b7b50a1811cbed42b8da15f0c374b4176108996383170",
     "referenceVersion": "591.1.0.72.94",

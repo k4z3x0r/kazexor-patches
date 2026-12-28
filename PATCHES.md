@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.28** (`dev`) · **409 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.28** (`dev`) · **394 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -21,32 +21,6 @@
 | **Booking Stay Details Privacy** | Optionally omit dates, guest counts, child ages and room details from shared property links. |
 | **Booking Summary Spacing** | Set vertical gaps between sections on the first stay summary and the car rental summary. |
 | **Booking Travel Controls** | Adds local controls to Booking Settings with a launcher shortcut and an optional floating button. |
-
----
-
-## CapCut (com.lemon.lvoverseas)
-
-<img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
-
-**Supported versions:** `20.8.0`
-
-| Patch | Details |
-|---|---|
-| **CapCut Allow Asset Hosts** | Let CapCut API and asset domains pass the built-in network domain filter. Other domains keep the original rules. |
-| **CapCut Alternate API Endpoints** | Use the v2-boot hosts for editor, template, commerce and account requests. Stopped content from loading in testing; leave off unless the default hosts are blocked. |
-| **CapCut Block Login Screens** | Cancel every request to open the sign-in screen. You cannot sign in while this is applied. |
-| **CapCut Block Telemetry** | Opt out of Google and Firebase measurement, remove advertising ID permissions, and drop AppLog custom events. Other diagnostics may still be sent. |
-| **CapCut Bypass Region Blocks** | Ignore the on-device list of features hidden by region. Content refused by the server stays unavailable. |
-| **CapCut Creator Accessibility** | Highlight timeline and audio playheads, emphasize export progress, warn about low storage on export screens, and keep the export screen awake. Each option starts off. |
-| **CapCut Disable Forced Update** | Stop the server-controlled update popup from appearing. |
-| **CapCut Effects Compatibility** | Request effects as a desktop client without the device ID. Try only if effects fail to load. |
-| **CapCut Isolated Workspace** | Install as CapCut X0R with separate app storage beside the original CapCut installation. |
-| **CapCut Locale Slimmer** | Remove in-app translation files for languages you do not keep. English is always kept.<br><sub>Options: Languages to keep</sub> |
-| **CapCut Remove Ads** | Report splash and configured ad placements as disabled. Rewards that require watching an ad are not granted. |
-| **CapCut Remove Login Prompts** | Hide the sign-in prompts shown at startup and around export. Online features still need an account. |
-| **CapCut Skip Unsafe Package Warning** | Block the local unsafe-package page and do not save the verdict. The warning sent by the server still appears on 20.8.0. |
-| **CapCut Spoof US Region** | Report the United States as the SIM, network, system and app region. Your network address is unchanged. |
-| **CapCut VPN and Proxy Compatibility** | Report no VPN or proxy to app features. Traffic routing is unchanged and servers still see your network address. |
 
 ---
 

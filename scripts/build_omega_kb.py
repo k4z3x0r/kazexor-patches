@@ -29,7 +29,6 @@ OMEGA_OUT_DIR = ROOT / "engineering" / "omega"
 SLUG_TO_PKG: Dict[str, str] = {
     "warp1111": "com.cloudflare.onedotonedotonedotone",
     "booking": "com.booking",
-    "capcut": "com.lemon.lvoverseas",
     "duolingo": "com.duolingo",
     "facebook": "com.facebook.katana",
     "fblite": "com.facebook.lite",

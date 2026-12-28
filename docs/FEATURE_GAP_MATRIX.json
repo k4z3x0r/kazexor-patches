@@ -201,12 +201,6 @@
       "rationale": "Removed from active portfolio by repository owner directive."
     },
     {
-      "app_name": "CapCut",
-      "package_name": "com.lemon.lvoverseas",
-      "status": "EXCLUDED",
-      "rationale": "Removed in a9ea2658. Research retained under research/apps/capcut."
-    },
-    {
       "app_name": "1.1.1.1 WARP",
       "package_name": "com.cloudflare.onedotonedotonedotone",
       "status": "REMOVED_BY_OWNER",
@@ -5369,17 +5363,6 @@
           "rationale": "Engineered for Netflix 9.95.0 build 3 74836. Spec: Optional translucent corner pill inside PlayerActivity displaying live non-DRM adaptive streaming telemetry: estimated throughput (Mbps) from ThroughputHistoryPredictorHandler, audio stream config channels/bitrate, active display refresh rate (Hz), and device thermal headroom."
         }
       ]
-    },
-    "com.lemon.lvoverseas": {
-      "app_name": "CapCut",
-      "package_name": "com.lemon.lvoverseas",
-      "target_version": "20.8.0",
-      "target_version_code": 20800100,
-      "apk_sha256": "0d14ffb2247378382f48ab290de98dc88a79162a6edbd783b6d7415b0c9bb024",
-      "our_patch_count": 15,
-      "external_providers_count": 0,
-      "external_providers": [],
-      "candidates": []
     },
     "com.facebook.orca": {
       "app_name": "Messenger",

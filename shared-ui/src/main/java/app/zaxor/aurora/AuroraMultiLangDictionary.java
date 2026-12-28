@@ -534,7 +534,7 @@ public final class AuroraMultiLangDictionary {
     }
 
     private static final Set<String> NAMES = new java.util.HashSet<>(java.util.Arrays.asList(
-            "aurora", "booking", "capcut", "facebook", "google", "instagram", "lite", "locket",
+            "aurora", "booking", "facebook", "google", "instagram", "lite", "locket",
             "messenger", "netflix", "photos", "tiktok", "youtube", "zalo"));
 
     /** Product names, acronyms and tokens with digits may stay; any other English word may not. */

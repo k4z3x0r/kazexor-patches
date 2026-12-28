@@ -55,7 +55,7 @@ class CatalogTests(unittest.TestCase):
 
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 35,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 88, 'com.lemon.lvoverseas': 15,
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 88,
                     'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
         counts = {}
@@ -122,9 +122,6 @@ class CatalogTests(unittest.TestCase):
         zalo = next(a for a in baseline["apps"] if a["slug"] == "zalo")
         self.assertEqual(zalo["patchRegistry"]["declaredExperimentalVersions"],
                          [preview_contract.PREVIEW_TARGET[0], preview_contract.R1_PREVIEW_TARGET[0]])
-        capcut = next(a for a in baseline["apps"] if a["slug"] == "capcut")
-        self.assertEqual(capcut["activeBaseline"]["versionCode"], 20800100)
-        self.assertFalse(capcut["verification"]["deviceTested"])
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchCount"] for a in registry["applications"]}, expected)
 
@@ -250,22 +247,6 @@ class CatalogTests(unittest.TestCase):
         research = {("com.zing.zalo", name) for name in additions}
         self.assertEqual(len(research), 14)
         self.assertFalse(research & (allowed | restored))
-        capcut = {("com.lemon.lvoverseas", name) for name in
-                  ("CapCut Creator Accessibility",
-                   "CapCut Isolated Workspace",
-                   "CapCut Block Telemetry",
-                   "CapCut Remove Ads",
-                   "CapCut Remove Login Prompts",
-                   "CapCut Block Login Screens",
-                   "CapCut Disable Forced Update",
-                   "CapCut Locale Slimmer",
-                   "CapCut VPN and Proxy Compatibility",
-                   "CapCut Bypass Region Blocks",
-                   "CapCut Spoof US Region",
-                   "CapCut Effects Compatibility",
-                   "CapCut Allow Asset Hosts",
-                   "CapCut Skip Unsafe Package Warning",
-                   "CapCut Alternate API Endpoints")}
         locket_additions = set()
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
@@ -371,7 +352,7 @@ class CatalogTests(unittest.TestCase):
         decisions = [json.loads(p.read_bytes()) for p in (ROOT / "engineering/provenance-decisions").glob("booking-*.json")]
         booking = {(d["package"], d["patch"]) for d in decisions if d["classification"] == "ORIGINAL"}
         self.assertEqual(len(booking), 9)
-        self.assertEqual(booking | allowed | restored | research | capcut | locket_additions | zalo_ui | zalo_registered | messenger,
+        self.assertEqual(booking | allowed | restored | research | locket_additions | zalo_ui | zalo_registered | messenger,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
