@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T02:21:00",
-  "description": "## [1.165.0-dev.29](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.28...v1.165.0-dev.29) (2026-12-28)\n\n### ✨ New Features\n\n* **catalog:** remove CapCut support ([5a4b838](https://github.com/k4z3x0r/kazexor-patches/commit/5a4b83808c091b4030efd22fb957b3224c8bb07a))\n\n\n### Tiếng Việt\n\n* **catalog:** Gỡ toàn bộ 15 bản vá CapCut khỏi KazeXor.\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.29/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.29/patches-1.165.0-dev.29.mpp",
+  "created_at": "2026-12-28T02:29:20",
+  "description": "## [1.165.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.29...v1.165.0-dev.30) (2026-12-28)\n\n### ✨ New Features\n\n* **photos:** stability fixes, safer media rewrites and flag snapshots ([175145a](https://github.com/k4z3x0r/kazexor-patches/commit/175145ad045fabd0acd3200d0d3f67537c4e7dc5))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.30/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.30/patches-1.165.0-dev.30.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.29"
+  "version": "1.165.0-dev.30"
 }
