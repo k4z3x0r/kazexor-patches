@@ -1,3 +1,14 @@
+## [1.165.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.27...v1.165.0-dev.28) (2026-12-28)
+
+### ✨ New Features
+
+* **zalo:** fold chat header buttons into one menu with a fold-back delay ([44c07b8](https://github.com/k4z3x0r/kazexor-patches/commit/44c07b8907c70f3193c684c933e2daf1397f4fa2)), references [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/NOTICE)
+
 ## [1.165.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.26...v1.165.0-dev.27) (2026-12-27)
 
 ### 🐛 Bug Fixes
