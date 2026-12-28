@@ -54,7 +54,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 36,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 88,
                     'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
@@ -349,10 +349,13 @@ class CatalogTests(unittest.TestCase):
             "Custom Location Picker (Map, Search & Coordinates)", "Per-Conversation Notifications & Inbox Typing",
             "Smartwatch Call Notice & Bluetooth Audio Guard"} and p["classification"] == "ORIGINAL"}
         self.assertEqual(len(zalo_registered), 3)
+        photos = json.loads((ROOT / "engineering/provenance-decisions/photos-stability-fixes.json").read_bytes())
+        self.assertEqual((photos["package"], photos["classification"]), ("com.google.android.apps.photos", "ORIGINAL"))
+        photos_registered = {(photos["package"], photos["patch"])}
         decisions = [json.loads(p.read_bytes()) for p in (ROOT / "engineering/provenance-decisions").glob("booking-*.json")]
         booking = {(d["package"], d["patch"]) for d in decisions if d["classification"] == "ORIGINAL"}
         self.assertEqual(len(booking), 9)
-        self.assertEqual(booking | allowed | restored | research | locket_additions | zalo_ui | zalo_registered | messenger,
+        self.assertEqual(booking | allowed | restored | research | locket_additions | zalo_ui | zalo_registered | messenger | photos_registered,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]

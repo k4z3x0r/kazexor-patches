@@ -39,10 +39,12 @@ public final class PhotosCleanShareProvider extends ContentProvider {
 
     public static final String AUTHORITY_SUFFIX = ".zaxor.cleanshare";
     public static final String CACHE_SUBDIR = "zaxor_clean_share_v2";
-    public static final int MAX_BATCH_SHARE_ITEMS = 10;
+    public static final int MAX_BATCH_SHARE_ITEMS = 50;
     private static final long CACHE_TTL_MS = 15L * 60L * 1000L;
-    private static final int MAX_CACHED_FILES = 24;
-    private static final Pattern VALID_TOKEN_RE = Pattern.compile("^[a-f0-9]{16,32}\\.(jpg|heic)$");
+    private static final int MAX_CACHED_FILES = 60;
+    // Copies are made one after another, so the last item of a full batch waits for all the others.
+    private static final int WAIT_SECONDS = 180;
+    private static final Pattern VALID_TOKEN_RE = Pattern.compile("^[a-f0-9]{16,32}\\.(jpg|heic|mp4)$");
 
     private static final String[] DEFAULT_PROJECTION = {
             OpenableColumns.DISPLAY_NAME,
@@ -65,12 +67,21 @@ public final class PhotosCleanShareProvider extends ContentProvider {
     }
 
     private static final java.util.concurrent.ThreadPoolExecutor WORK = new java.util.concurrent.ThreadPoolExecutor(
-            1, 1, 30, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<>(24));
+            1, 1, 30, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<>(MAX_BATCH_SHARE_ITEMS));
     private static final java.util.concurrent.ConcurrentMap<String, java.util.concurrent.FutureTask<File>> PENDING =
             new java.util.concurrent.ConcurrentHashMap<>();
 
-    private static String token() {
-        return java.util.UUID.randomUUID().toString().replace("-", "") + ".jpg";
+    private static String token(String extension) {
+        return java.util.UUID.randomUUID().toString().replace("-", "") + extension;
+    }
+
+    private static boolean isVideoToken(String name) {
+        return name != null && name.endsWith(".mp4");
+    }
+
+    /** One type for the whole share: a mixed batch must not be offered only to photo apps. */
+    static String shareType(int videos, int total) {
+        return videos == 0 ? "image/jpeg" : videos == total ? "video/mp4" : "*/*";
     }
 
     private static Uri owned(Context ctx, String token) {
@@ -83,7 +94,8 @@ public final class PhotosCleanShareProvider extends ContentProvider {
             if (!isValidFileToken(source.getLastPathSegment())) throw new IllegalArgumentException();
             return owned(ctx, source.getLastPathSegment());
         }
-        String name = token();
+        String type = ctx.getContentResolver().getType(source);
+        String name = token(type != null && type.startsWith("video/") ? ".mp4" : ".jpg");
         java.util.concurrent.FutureTask<File> task = new java.util.concurrent.FutureTask<>(
                 () -> render(ctx, source, null, name, compact));
         PENDING.put(name, task);
@@ -131,12 +143,17 @@ public final class PhotosCleanShareProvider extends ContentProvider {
             boolean compact = PhotosSettings.isFeatureActive(PhotosPatchFeature.QUICK_SHARE_PROFILES)
                     && "compact_2mb".equals(PhotosSettings.getQuickShareProfile());
             ArrayList<Uri> copies = new ArrayList<>();
-            for (Uri source : originals) copies.add(schedule(ctx, source, compact));
+            int videos = 0;
+            for (Uri source : originals) {
+                Uri copy = schedule(ctx, source, compact);
+                if (isVideoToken(copy.getLastPathSegment())) videos++;
+                copies.add(copy);
+            }
             ClipData clean = ClipData.newRawUri("Photo", copies.get(0));
             for (int i = 1; i < copies.size(); i++) clean.addItem(new ClipData.Item(copies.get(i)));
             if (multi) intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, copies);
             else intent.putExtra(Intent.EXTRA_STREAM, copies.get(0));
-            intent.setType("image/jpeg");
+            intent.setType(shareType(videos, copies.size()));
             intent.setClipData(clean);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             PhotosHooks.recordHit(multi ? "auto_scrub_exif_share_batch" : "auto_scrub_exif_share");
@@ -158,13 +175,13 @@ public final class PhotosCleanShareProvider extends ContentProvider {
 
     public static Uri scrubUriToCleanProvider(Context ctx, Uri source) {
         if (ctx == null || source == null || !"content".equals(source.getScheme()) || isOwnedCleanShareUri(ctx, source)) return null;
-        String name = token();
+        String name = token(".jpg");
         return render(ctx, source, null, name, false) == null ? null : owned(ctx, name);
     }
 
     public static Uri publishCleanJpegBytes(Context ctx, byte[] bytes) {
         if (ctx == null || bytes == null) return null;
-        String name = token();
+        String name = token(".jpg");
         return render(ctx, null, bytes, name, false) == null ? null : owned(ctx, name);
     }
 
@@ -174,6 +191,14 @@ public final class PhotosCleanShareProvider extends ContentProvider {
         pruneStaleCacheFiles(dir, System.currentTimeMillis());
         File tmp = new File(dir, name + ".tmp"), target = new File(dir, name);
         try {
+            if (isVideoToken(name)) {
+                // Remuxing copies only the audio and video samples, so location, device tags and trailers stay behind.
+                try (ParcelFileDescriptor in = ctx.getContentResolver().openFileDescriptor(source, "r")) {
+                    if (in == null || !PhotosLosslessVideoEngine.remuxMp4Lossless(in.getFileDescriptor(),
+                            tmp.getPath(), 0L, -1L, PhotosLosslessVideoEngine.KEEP_ROTATION)) return null;
+                }
+                return tmp.length() > 0 && tmp.renameTo(target) ? target : null;
+            }
             try (java.io.BufferedInputStream in = new java.io.BufferedInputStream(bytes == null
                     ? ctx.getContentResolver().openInputStream(source) : new java.io.ByteArrayInputStream(bytes), 65536);
                  java.io.BufferedOutputStream out = new java.io.BufferedOutputStream(new FileOutputStream(tmp), 65536)) {
@@ -310,7 +335,7 @@ public final class PhotosCleanShareProvider extends ContentProvider {
         if (task != null) {
             if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) throw new FileNotFoundException("Pending");
             try {
-                if (task.get(30, java.util.concurrent.TimeUnit.SECONDS) == null) throw new FileNotFoundException();
+                if (task.get(WAIT_SECONDS, java.util.concurrent.TimeUnit.SECONDS) == null) throw new FileNotFoundException();
             } catch (Exception failure) { throw new FileNotFoundException("Clean copy unavailable"); }
         }
         File dir = resolveSafeCacheDir(ctx, false);
@@ -374,6 +399,7 @@ public final class PhotosCleanShareProvider extends ContentProvider {
     @Override
     public String getType(Uri uri) {
         String name = uri != null ? uri.getLastPathSegment() : null;
+        if (isVideoToken(name)) return "video/mp4";
         return name != null && name.endsWith(".heic") ? "image/heic" : "image/jpeg";
     }
 

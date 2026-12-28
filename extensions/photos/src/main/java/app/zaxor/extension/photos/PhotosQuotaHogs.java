@@ -17,11 +17,15 @@ import android.widget.Toast;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,12 +38,14 @@ public final class PhotosQuotaHogs {
         final String name;
         final long bytes;
         final boolean video;
+        final int year;
 
-        Item(String mediaKey, String name, long bytes, boolean video) {
+        Item(String mediaKey, String name, long bytes, boolean video, int year) {
             this.mediaKey = mediaKey;
             this.name = name;
             this.bytes = bytes;
             this.video = video;
+            this.year = year;
         }
     }
 
@@ -82,8 +88,11 @@ public final class PhotosQuotaHogs {
         }
         long total = 0, videoBytes = 0;
         int videos = 0;
+        TreeMap<Integer, Long> years = new TreeMap<>(Collections.reverseOrder());
         for (Item item : items) {
             total += item.bytes;
+            Long year = years.get(item.year);
+            years.put(item.year, (year == null ? 0 : year) + item.bytes);
             if (item.video) {
                 videos++;
                 videoBytes += item.bytes;
@@ -96,7 +105,12 @@ public final class PhotosQuotaHogs {
                 .append(" (").append(PhotosStorageHygieneEngine.formatBytes(videoBytes)).append(")")
                 .append(vi ? "\n• Ảnh: " : "\n• Photos: ").append(items.size() - videos)
                 .append(" (").append(PhotosStorageHygieneEngine.formatBytes(total - videoBytes)).append(")")
-                .append(vi ? "\n\nNặng nhất:" : "\n\nLargest:");
+                .append(vi ? "\n\nTheo năm chụp:" : "\n\nBy year taken:");
+        for (Map.Entry<Integer, Long> year : years.entrySet()) {
+            out.append("\n• ").append(year.getKey()).append(": ")
+                    .append(PhotosStorageHygieneEngine.formatBytes(year.getValue()));
+        }
+        out.append(vi ? "\n\nNặng nhất:" : "\n\nLargest:");
         for (int i = 0; i < Math.min(shown, items.size()); i++) {
             Item item = items.get(i);
             out.append("\n• ").append(PhotosStorageHygieneEngine.formatBytes(item.bytes))
@@ -119,13 +133,16 @@ public final class PhotosQuotaHogs {
             String sql = listSql(columns);
             if (sql == null) return null;
             SimpleDateFormat date = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+            Calendar taken = Calendar.getInstance();
             List<Item> items = new ArrayList<>();
             try (Cursor c = db.rawQuery(sql, null)) {
                 while (c.moveToNext()) {
                     String name = c.getString(0);
                     if (name == null || name.isEmpty()) name = date.format(new Date(c.getLong(3)));
+                    taken.setTimeInMillis(c.getLong(3));
                     // remote_media.type: 1 photo, 2 video.
-                    items.add(new Item(c.getString(4), name, c.getLong(1), c.getInt(2) == 2));
+                    items.add(new Item(c.getString(4), name, c.getLong(1), c.getInt(2) == 2,
+                            taken.get(Calendar.YEAR)));
                 }
             }
             return items;

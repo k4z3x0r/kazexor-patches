@@ -2893,6 +2893,46 @@
       ]
     },
     {
+      "name": "Fix wallpaper & permission crashes",
+      "description": "[3 Features] • Opens Photos' own cropper when the system wallpaper cropper rejects a picture • Ignores a second permission prompt while one is still on screen instead of closing the app • Creates the missing backup notification channel before a new install starts its first backup",
+      "default": true,
+      "category": "05 · MicroG & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "name": "Google Photos",
+          "description": "Google Photos viewer, sharing, local storage and privacy controls.",
+          "apkFileType": "APK",
+          "appIconColor": "#4285F4",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a",
+            "3257d599a49d2c961a471ca9843f59d341a405884583fc087df4237b733bbd6d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.1038368332",
+              "versionCodes": {
+                "ARM64_V8A": 52841733
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
       "description": "Enables touch-safe floating Mini Chat Heads, smart screen-edge clamping across rotations, and opt-in adaptive Dual-Pane split Messages layout on foldables & tablets.",
       "default": true,
@@ -3831,7 +3871,7 @@
     },
     {
       "name": "Lift 200 MiB media cap to 10 GiB (4K)",
-      "description": "Raises legacy 200 MiB client-side media size thresholds to 10 GiB so large 4K/60fps local videos back up smoothly.",
+      "description": "Raises the 200 MiB client-side media size limit of older Photos versions to 10 GiB. Changes nothing in versions without that limit, such as 8.4.",
       "default": true,
       "category": "01 · Camera & Local Media",
       "compatiblePackages": [
@@ -12205,7 +12245,7 @@
     },
     {
       "name": "Photos Phenotype & Dynamic Flag Lab",
-      "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
+      "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, presets for named Photos flags, flag snapshots with compare and restore, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
       "default": true,
       "category": "00 · Core Settings Hub",
       "compatiblePackages": [
@@ -13674,7 +13714,7 @@
     },
     {
       "name": "Smart 4K upload cap, grace window & power guard",
-      "description": "Live Smart Video Backup Cap (Unlimited, <50/200/500 MB, Photos-Only), Backup Grace Window (15m/1h/6h/24h hold for culling new shots), plus Charging-Only, Battery & Anti-Roaming backup guard.",
+      "description": "Live Smart Video Backup Cap (Unlimited, <50/200/500 MB, Photos-Only), Backup Grace Window (15m/1h/6h/24h hold for culling new shots), plus Charging-Only, Battery & Anti-Roaming backup guard. Optional priority background backup on Android 13+.",
       "default": true,
       "category": "01 · Camera & Local Media",
       "compatiblePackages": [

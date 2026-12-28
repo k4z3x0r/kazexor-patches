@@ -5,7 +5,7 @@
   "repositories_probed": 400,
   "active_external_providers": 21,
   "portfolio_apps_count": 7,
-  "total_live_kazexor_patches": 337,
+  "total_live_kazexor_patches": 410,
   "total_unique_external_candidates": 269,
   "global_status_counts": {
     "EXCLUDED": 105,
@@ -4364,7 +4364,7 @@
       "target_version": "8.4.0.1038368332",
       "target_version_code": 52841733,
       "apk_sha256": "1771d384d9ec1e61e082dcb67491191aafdc76868331d2fc499cc48a63b1e512",
-      "our_patch_count": 35,
+      "our_patch_count": 36,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -4991,7 +4991,7 @@
           "kazexor_patch_names": [
             "Photos Phenotype & Dynamic Flag Lab"
           ],
-          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Enhances PhotosPhenotypeLabPatch with up to 15 local timestamped JSON snapshots, color-coded diff viewer with domain risk badges (UI / VIEWER / EDITOR / SYNC), 1-tap JSON import/export, and automatic last-known-good rollback if CrashGuard detects 2 consecutive startup crashes."
+          "rationale": "In Photos Phenotype & Dynamic Flag Lab: keeps the latest 10 snapshots on the phone, lists added, removed and changed flags, and restores only the overrides the user set. Not included: risk colours, file import/export and automatic rollback after crashes."
         },
         {
           "external_patch_name": "[photos_lockfree_scanner_moov_parser] Lock-Free Background Scanner Snapshot & O(1) ISO-BMFF Video Header Indexer",
@@ -5011,9 +5011,9 @@
           "primary_commit_sha": "2026-12-15-omega",
           "license": "GPL-3.0",
           "kazexor_patch_names": [
-            "RAW retention & Locked Folder readiness"
+            "Photos Aurora Settings Hub"
           ],
-          "rationale": "Engineered for Google Photos 8.4.0.1038368332. Spec: Read-only local storage simulator estimating reclaimable GB across custom retention rules (Keep last 30/90 days on-device, Protect RAW/DNG & Favorites, Flag 4K videos > 200MB) and verifying SHA-256 presence on USB OTG or Immich/WebDAV LAN backup before moving anything to Android 11+ reversible System Trash."
+          "rationale": "Storage Rescue Planner in the backup repair menu: read-only estimate of local originals that have a confirmed, active cloud copy, largest first, keeping the last 30 days. It never removes a file. Not included: checking copies on USB or a NAS."
         },
         {
           "external_patch_name": "[photos_flyingsky_lifestory_declutter] Granular FlyingSky LifeStory, Suggestion Bottom-Sheet & Photo-Puzzle Declutter",

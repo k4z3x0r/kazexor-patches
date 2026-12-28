@@ -335,7 +335,9 @@ public final class PhotosBackupHealthMonitor {
                         activeSpec, "com.google.android.feature.PIXEL_2025_EXPERIENCE")
                 == PhotosDeviceProfileEngine.CapabilityDecision.SUPPRESS;
 
-        boolean cap10Gb = PhotosSettings.isFeatureActive(PhotosPatchFeature.LIFT_200MB_MEDIA_CAP);
+        // The patch is marked applied only when this Photos version really has the 200 MiB limit.
+        boolean cap10Gb = !PhotosSettings.isApplied(PhotosPatchFeature.LIFT_200MB_MEDIA_CAP)
+                || PhotosSettings.isFeatureActive(PhotosPatchFeature.LIFT_200MB_MEDIA_CAP);
         boolean smartCapOn = PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_VIDEO_BACKUP_CAP);
         int capMb = smartCapOn ? PhotosSettings.getVideoBackupCapMb() : -1;
 
@@ -395,8 +397,8 @@ public final class PhotosBackupHealthMonitor {
                         : (vi ? "⚠️ CHƯA BẬT HOẶC ĐANG DÙNG PROFILE KHÁC" : "⚠️ INACTIVE OR NON-XL PROFILE")).append('\n');
         sb.append(vi ? "• Cô lập Codec Media3/ExoPlayer/WorkManager: " : "• Media3/ExoPlayer/WorkManager Isolation: ")
                 .append(vi ? "✓ Đã bảo vệ (4K HW mượt)\n" : "✓ Protected (Native 4K HW decode)\n");
-        sb.append(vi ? "• Trần tải file 4K (10 GiB): " : "• 4K File Upload Cap (10 GiB): ")
-                .append(s.cap10GbActive ? (vi ? "✓ BẬT\n" : "✓ ON\n") : (vi ? "TẮT (200 MiB gốc)\n" : "OFF (200 MiB stock)\n"));
+        sb.append(vi ? "• Giới hạn 200 MiB mỗi tệp: " : "• 200 MiB per-file limit: ")
+                .append(s.cap10GbActive ? (vi ? "✓ Không có\n" : "✓ None\n") : (vi ? "Đang áp dụng\n" : "In effect\n"));
         sb.append(vi ? "• Bộ lọc Video sao lưu: " : "• Smart Video Backup Cap: ");
         if (!s.smartCapActive || s.videoBackupCapMb < 0) {
             sb.append(vi ? "Không giới hạn (Sao lưu mọi video 4K)\n" : "Unlimited (All 4K videos backed up)\n");
@@ -759,7 +761,9 @@ public final class PhotosBackupHealthMonitor {
                 PhotosI18n.t("Backup Doctor (not backed up, why, retry)",
                         "Bác sĩ Backup (file chưa sao lưu, lý do, thử lại)"),
                 PhotosI18n.t("Quota Hogs (what uses your Google storage)",
-                        "Ngốn dung lượng (mục đang chiếm bộ nhớ Google)")
+                        "Ngốn dung lượng (mục đang chiếm bộ nhớ Google)"),
+                PhotosI18n.t("Storage Rescue Planner (what could free space, preview only)",
+                        "Kế hoạch cứu dung lượng (mục nào giải phóng được, chỉ xem trước)")
         };
         PhotosAuroraModal.showActions(activity,
                 PhotosI18n.t("Backup Repair & Dry-Run Tools", "Công cụ cứu hộ & dự toán sao lưu"),
@@ -785,6 +789,8 @@ public final class PhotosBackupHealthMonitor {
                         PhotosBackupDoctor.open(activity);
                     } else if (which == 6) {
                         PhotosQuotaHogs.open(activity);
+                    } else if (which == 7) {
+                        PhotosStorageRescue.open(activity);
                     }
                 });
     }

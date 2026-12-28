@@ -32,9 +32,9 @@ public class PhotosQuotaHogsTest {
     @Test
     public void reportTotalsEverythingAndNamesOnlyTheLargest() {
         List<PhotosQuotaHogs.Item> items = Arrays.asList(
-                new PhotosQuotaHogs.Item("k1", "big.mp4", 3L * 1024 * 1024 * 1024, true),
-                new PhotosQuotaHogs.Item("k2", "mid.jpg", 1024 * 1024, false),
-                new PhotosQuotaHogs.Item("k3", "small.jpg", 1024, false));
+                new PhotosQuotaHogs.Item("k1", "big.mp4", 3L * 1024 * 1024 * 1024, true, 2024),
+                new PhotosQuotaHogs.Item("k2", "mid.jpg", 1024 * 1024, false, 2023),
+                new PhotosQuotaHogs.Item("k3", "small.jpg", 1024, false, 2023));
         String text = PhotosQuotaHogs.formatReport(items, false, 2);
         assertTrue(text.contains("3 items count against your storage"));
         assertTrue(text.contains("Videos: 1"));
@@ -43,6 +43,7 @@ public class PhotosQuotaHogsTest {
         assertTrue(text.contains("mid.jpg"));
         assertFalse(text.contains("small.jpg"));
         assertTrue(text.contains("+1 more"));
+        assertTrue("newest year first", text.indexOf("2024: ") > 0 && text.indexOf("2024: ") < text.indexOf("2023: "));
     }
 
     @Test

@@ -42,5 +42,9 @@ public class PhotosUsbAndDcimRegressionTest {
         PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.FIX_DCIM_CLASSIFICATION, true);
         assertEquals(1, PhotosHooks.cameraFolderDecision("/storage/emulated/0/DCIM/Camera/IMG_1.jpg"));
         assertEquals(0, PhotosHooks.cameraFolderDecision("/storage/emulated/0/DCIM/Screenshots/a.png"));
+        assertEquals(1, PhotosHooks.cameraFolderDecision(
+                "/storage/0000000000000000000000000000CAFEF00D2019/Camera/PXL_1.jpg"));
+        assertEquals(0, PhotosHooks.cameraFolderDecision(
+                "/storage/0000000000000000000000000000CAFEF00D2019/CameraRaw/PXL_1.dng"));
     }
 }

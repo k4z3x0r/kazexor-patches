@@ -776,8 +776,20 @@ public final class PhotosStorageHygieneEngine {
                     Toast.LENGTH_LONG).show();
             return false;
         }
-        List<Uri> bounded = uris.size() > MAX_TRASH_BATCH ? uris.subList(0, MAX_TRASH_BATCH) : uris;
-        return Api30MediaTrash.launch(activity, bounded);
+        int left = leftOutOfTrashBatch(uris.size());
+        boolean asked = Api30MediaTrash.launch(activity, left > 0 ? uris.subList(0, MAX_TRASH_BATCH) : uris);
+        if (asked && left > 0) {
+            Toast.makeText(activity,
+                    PhotosI18n.t("Trashing " + MAX_TRASH_BATCH + " items this time. " + left + " are left, so run the cleaner again.",
+                            "Lần này chuyển " + MAX_TRASH_BATCH + " mục vào Thùng rác. Còn " + left + " mục, hãy chạy dọn lại."),
+                    Toast.LENGTH_LONG).show();
+        }
+        return asked;
+    }
+
+    /** One system prompt takes a limited list; the caller's count may be larger, so the rest must be announced. */
+    static int leftOutOfTrashBatch(int requested) {
+        return Math.max(0, requested - MAX_TRASH_BATCH);
     }
 
     private static final class Api30MediaTrash {

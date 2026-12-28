@@ -214,12 +214,12 @@ val photosDeviceProfileSpoofPatch = patch(
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
         app.zaxor.patches.photos.shared.ensurePhotosPlayProtectGuardInstalled()
+        // Zoom Enhance (kepler) stays at Google's value.
+        // Forced on, the photo editor closes itself right after opening on a non-Pixel phone.
         listOf(
             "debug.photos.fondue",
             "debug.photos.fondue_triggering",
             "debug.photos.fondue_skip_face_count_check",
-            "debug.photos.kepler",
-            "debug.photos.kepler_gainmap",
         ).forEach { flagKey ->
             wirePhotosOptionalBooleanSupplier(flagKey, "LAB_FONDUE_KEPLER_SUPPLIER")
         }

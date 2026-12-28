@@ -503,6 +503,42 @@ public enum PhotosPatchFeature {
             Section.SYSTEM_COEXIST,
             true
     ),
+    FIX_SET_WALLPAPER_CRASH(
+            "fix_set_wallpaper_crash",
+            "Fix set wallpaper crash",
+            "Sửa lỗi văng khi đặt hình nền",
+            "Opens Photos' own cropper when the system wallpaper cropper rejects a picture.",
+            "Mở trình cắt ảnh của Photos khi trình đặt hình nền của máy không nhận ảnh.",
+            "Uses the stock wallpaper call, which closes Photos on phones without a matching system cropper.",
+            "Dùng lệnh đặt hình nền gốc, Photos sẽ tự đóng trên máy không có trình cắt ảnh phù hợp.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    FIX_PERMISSION_OVERLAP_CRASH(
+            "fix_permission_overlap_crash",
+            "Fix overlapping permission crash",
+            "Sửa lỗi văng khi xin quyền chồng nhau",
+            "Ignores a second permission prompt while one is still open. Repeat the action to ask again.",
+            "Bỏ qua yêu cầu quyền thứ hai khi yêu cầu đầu còn mở. Thao tác lại để được hỏi lại.",
+            "Photos closes when two permission prompts overlap.",
+            "Photos tự đóng khi hai yêu cầu quyền chồng lên nhau.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    FIX_BACKUP_NOTIFICATION_CRASH(
+            "fix_backup_notification_crash",
+            "Fix backup notification crash",
+            "Sửa lỗi văng do thông báo sao lưu",
+            "Creates the backup notification channel when it is missing, so the first backup can start on a new install.",
+            "Tạo kênh thông báo sao lưu khi còn thiếu, để lần sao lưu đầu trên bản mới cài chạy được.",
+            "On Android 14 and later, Photos can close if a backup starts before it has created its notification channels.",
+            "Từ Android 14, Photos có thể tự đóng nếu sao lưu chạy trước khi app tạo xong kênh thông báo.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
     CHANGE_PACKAGE_NAME(
             "change_package_name",
             "Install beside stock Photos (Clone)",
@@ -643,6 +679,18 @@ public enum PhotosPatchFeature {
             "Tạm giữ ảnh/video mới chụp trong 15p/1h/6h/24h trước khi đẩy lên Cloud để bạn lọc xóa ảnh lỗi trước.",
             "Uploads new captures immediately as soon as Google Photos schedules cloud backup.",
             "Tự động sao lưu ngay lập tức các ảnh và video mới chụp theo lịch mặc định của Google Photos.",
+            false,
+            Section.MEDIA_DCIM,
+            true
+    ),
+    PRIORITY_BACKUP_JOB(
+            "priority_backup_job",
+            "Priority background backup",
+            "Ưu tiên sao lưu chạy nền",
+            "Asks Android 13 or newer to run the backup job before other background work. Uses more battery.",
+            "Yêu cầu Android 13 trở lên chạy sao lưu trước các việc nền khác. Tốn pin hơn.",
+            "Backup runs with the priority Google Photos chooses.",
+            "Sao lưu chạy với mức ưu tiên do Google Photos chọn.",
             false,
             Section.MEDIA_DCIM,
             true

@@ -8,6 +8,7 @@ package app.zaxor.extension.photos;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.provider.MediaStore;
@@ -28,10 +29,16 @@ public final class PhotosBackupDoctor {
     private static final int STATE_FAILED = 3;
 
     private static final int NAMES_PER_REASON = 15;
+    private static final int LEDGER_DAYS = 30;
 
+    // Same reset Photos runs in its own failed-upload migration. Locked Folder rows are a separate backup.
     static final String RETRY_SQL = "UPDATE backup_item_status SET state = 2, permanent_failure_reason = 0, "
-            + "upload_attempt_count = 0, next_attempt_timestamp = 0 "
-            + "WHERE dedup_key = ? AND (state = 3 OR permanent_failure_reason > 0)";
+            + "logged_upload_started = 0, upload_attempt_count = 0, next_attempt_timestamp = 0 "
+            + "WHERE dedup_key = ? AND in_locked_folder = 0 AND (state = 3 OR permanent_failure_reason > 0)";
+
+    // Photos keeps a second copy of the verdict on the local row and skips the item while it is set.
+    static final String CLEAR_LOCAL_FAILURE_SQL = "UPDATE local_media SET has_upload_permanently_failed = 0 "
+            + "WHERE dedup_key = ? AND has_upload_permanently_failed = 1";
 
     enum Reason {
         FAILED("Upload failed", "Tải lên thất bại"),
@@ -66,10 +73,12 @@ public final class PhotosBackupDoctor {
     private PhotosBackupDoctor() {
     }
 
-    /** Null means Photos already finished this upload. {@code state} is null when there is no status row. */
-    static Reason classify(Integer state, int failureCode, int attempts, boolean folderBackedUp) {
+    /** Null means Photos already finished this upload. {@code state} is null when there is no status row,
+     * which Photos only writes once it starts on the item; until then the item may sit in the queue table alone. */
+    static Reason classify(Integer state, int failureCode, int attempts, boolean folderBackedUp, boolean inQueue) {
         if (state != null && state == STATE_FINISHED) return null;
         if (failureCode > 0 || (state != null && state == STATE_FAILED)) return Reason.FAILED;
+        if (state == null && inQueue) return Reason.WAITING;
         if (!folderBackedUp) return Reason.FOLDER_OFF;
         if (state == null) return Reason.NOT_QUEUED;
         return attempts > 0 ? Reason.RETRYING : Reason.WAITING;
@@ -77,17 +86,24 @@ public final class PhotosBackupDoctor {
 
     static String failureText(int code, boolean vi) {
         switch (code) {
+            case 1: return vi ? "Lỗi trên máy khi chuẩn bị tệp" : "Error on this phone while preparing the file";
+            case 2: return vi ? "Lỗi từ máy chủ Google" : "Google server error";
             case 3: return vi ? "Loại nội dung không hợp lệ" : "Invalid content type";
             case 4:
             case 5: return vi ? "Định dạng không được hỗ trợ" : "Format not supported";
             case 6: return vi ? "Tệp quá lớn" : "File too large";
             case 7: return vi ? "Độ phân giải quá cao" : "Resolution too high";
             case 8: return vi ? "Tệp hoặc độ phân giải quá lớn" : "File size or resolution too large";
+            case 9:
+            case 10:
+            case 11: return vi ? "Lỗi đồng bộ bản chỉnh sửa trên cloud" : "Cloud edit sync error";
+            case 12: return vi ? "Tệp bị thay đổi khi đang tải lên" : "File changed while it was uploading";
+            case 13: return vi ? "Không còn tệp trên máy" : "File is no longer on this phone";
             default: return (vi ? "Tải lên thất bại (mã " : "Upload failed (code ") + code + ")";
         }
     }
 
-    static String listSql(Set<String> local) {
+    static String listSql(Set<String> local, Set<String> remote, Set<String> queue) {
         boolean folder = local.contains("bucket_id") && local.contains("in_camera_folder");
         String name = local.contains("folder_name") ? "l.folder_name" : "NULL";
         String backed = folder
@@ -95,13 +111,48 @@ public final class PhotosBackupDoctor {
                 : "1";
         StringBuilder sql = new StringBuilder("SELECT l.dedup_key, l.content_uri, ").append(name)
                 .append(", MAX(").append(backed).append("), MAX(b.state), ")
-                .append("MAX(b.permanent_failure_reason), MAX(b.upload_attempt_count) ")
+                .append("MAX(b.permanent_failure_reason), MAX(b.upload_attempt_count), ")
+                .append(queue.contains("in_locked_folder")
+                        ? "EXISTS (SELECT 1 FROM backup_queue q WHERE q.dedup_key = l.dedup_key AND q.in_locked_folder = 0) "
+                        : "0 ")
                 .append("FROM local_media l LEFT JOIN backup_item_status b ON b.dedup_key = l.dedup_key ")
+                .append("AND b.in_locked_folder = 0 ")
                 .append("WHERE NOT EXISTS (SELECT 1 FROM remote_media r WHERE r.dedup_key = l.dedup_key ")
-                .append("AND r.state = 0)");
+                .append("AND r.state = 0")
+                // Photos writes a "local:" key before the server confirms the upload.
+                .append(remote.contains("remote_media_key") && remote.contains("media_key")
+                        ? " AND COALESCE(r.remote_media_key, r.media_key) NOT LIKE 'local:%')" : ")")
+                // Placeholder key until Photos has hashed the file: it can never match a cloud row.
+                .append(" AND l.dedup_key NOT LIKE 'fake:%'");
         if (local.contains("state")) sql.append(" AND l.state = 0");
         if (local.contains("trash_timestamp")) sql.append(" AND IFNULL(l.trash_timestamp, 0) = 0");
         return sql.append(" GROUP BY l.dedup_key ORDER BY MAX(l._id) DESC").toString();
+    }
+
+    /**
+     * One entry per day, "day:total:failed" separated by commas, newest last. {@code day} counts from 1970.
+     * A second look on the same day replaces that day's numbers.
+     */
+    static String recordDay(String ledger, long day, int total, int failed) {
+        List<String> kept = new ArrayList<>();
+        for (String entry : ledger.split(",")) {
+            if (entry.matches("\\d{1,9}:\\d{1,9}:\\d{1,9}") && Long.parseLong(entry.substring(0, entry.indexOf(':'))) < day) {
+                kept.add(entry);
+            }
+        }
+        kept.add(day + ":" + total + ":" + failed);
+        return String.join(",", kept.subList(Math.max(0, kept.size() - LEDGER_DAYS), kept.size()));
+    }
+
+    /** Oldest day against the latest one, or empty when there is only one day. */
+    static String trend(String ledger, boolean vi) {
+        String[] days = ledger.split(",");
+        if (days.length < 2) return "";
+        String[] first = days[0].split(":");
+        String[] last = days[days.length - 1].split(":");
+        long span = Long.parseLong(last[0]) - Long.parseLong(first[0]);
+        return (vi ? "So với " + span + " ngày trước: chưa sao lưu " : "Compared with " + span + " days ago: not backed up ")
+                + first[1] + " \u2192 " + last[1] + (vi ? ", lỗi " : ", failed ") + first[2] + " \u2192 " + last[2] + "\n\n";
     }
 
     static String formatReport(List<Item> items, boolean vi, int namesPerReason) {
@@ -144,16 +195,22 @@ public final class PhotosBackupDoctor {
         return SQLiteDatabase.openDatabase(file.getAbsolutePath(), null, flags);
     }
 
-    private static List<Item> scan(SQLiteDatabase db, Map<Long, String> fileNames) {
+    private static Set<String> columns(SQLiteDatabase db, String table) {
         Set<String> columns = new HashSet<>();
-        try (Cursor c = db.rawQuery("PRAGMA table_info(local_media)", null)) {
+        try (Cursor c = db.rawQuery("PRAGMA table_info(" + table + ")", null)) {
             while (c.moveToNext()) columns.add(c.getString(1));
         }
+        return columns;
+    }
+
+    private static List<Item> scan(SQLiteDatabase db, Map<Long, String> fileNames) {
         List<Item> items = new ArrayList<>();
-        try (Cursor c = db.rawQuery(listSql(columns), null)) {
+        try (Cursor c = db.rawQuery(listSql(columns(db, "local_media"), columns(db, "remote_media"),
+                columns(db, "backup_queue")), null)) {
             while (c.moveToNext()) {
                 int failure = c.getInt(5);
-                Reason reason = classify(c.isNull(4) ? null : c.getInt(4), failure, c.getInt(6), c.getInt(3) != 0);
+                Reason reason = classify(c.isNull(4) ? null : c.getInt(4), failure, c.getInt(6), c.getInt(3) != 0,
+                        c.getInt(7) != 0);
                 if (reason == null) continue;
                 String uri = c.getString(1);
                 String id = uri.substring(uri.lastIndexOf('/') + 1);
@@ -180,10 +237,12 @@ public final class PhotosBackupDoctor {
     }
 
     private static void retry(SQLiteDatabase db, List<Item> failed) {
+        boolean localFlag = columns(db, "local_media").contains("has_upload_permanently_failed");
         db.beginTransaction();
         try {
             for (Item item : failed) {
                 db.execSQL(RETRY_SQL, new Object[]{item.dedupKey});
+                if (localFlag) db.execSQL(CLEAR_LOCAL_FAILURE_SQL, new Object[]{item.dedupKey});
             }
             db.setTransactionSuccessful();
         } finally {
@@ -219,13 +278,19 @@ public final class PhotosBackupDoctor {
         for (Item item : items) {
             if (item.reason == Reason.FAILED) failed.add(item);
         }
+        // Kept per library, so switching accounts does not mix the numbers.
+        SharedPreferences history = activity.getSharedPreferences("zaxor_backup_ledger", Context.MODE_PRIVATE);
+        String ledger = recordDay(history.getString(file.getName(), ""),
+                System.currentTimeMillis() / 86_400_000L, items.size(), failed.size());
+        history.edit().putString(file.getName(), ledger).apply();
         String retryLabel = failed.isEmpty() ? null
                 : PhotosI18n.t("Retry failed", "Thử lại mục lỗi") + " (" + failed.size() + ")";
         PhotosAuroraModal.showMessage(activity,
                 PhotosI18n.t("Backup Doctor", "Bác sĩ Backup"),
                 PhotosI18n.t("Retry only resets the failed state inside Photos",
                         "Thử lại chỉ đặt lại trạng thái lỗi trong Photos"),
-                formatReport(items, PhotosI18n.isVietnamese(), NAMES_PER_REASON), false,
+                trend(ledger, PhotosI18n.isVietnamese())
+                        + formatReport(items, PhotosI18n.isVietnamese(), NAMES_PER_REASON), false,
                 retryLabel, failed.isEmpty() ? null : () -> new Thread(() -> {
                     String message;
                     try (SQLiteDatabase db = open(file, true)) {
