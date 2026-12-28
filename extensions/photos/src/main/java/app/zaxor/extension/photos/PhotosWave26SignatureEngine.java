@@ -85,6 +85,10 @@ public final class PhotosWave26SignatureEngine {
         return "original";
     }
 
+    static boolean requiresCleanCopy(String profile) {
+        return !"original".equals(normalizeShareProfile(profile));
+    }
+
     public static void openShareProfilesDialog(Activity host) {
         if (host == null) return;
         final String[] ids = {"original", "privacy_scrub", "compact_2mb", "copyright_stamp"};
@@ -147,7 +151,15 @@ public final class PhotosWave26SignatureEngine {
 
     public static void openFilenameExifRestorerDialog(Activity host) {
         if (host == null) return;
-        int candidates = countRestorableMedia(host, 120);
+        new Thread(() -> {
+            int candidates = countRestorableMedia(host, 120);
+            host.runOnUiThread(() -> {
+                if (!host.isFinishing() && !host.isDestroyed()) showRestorable(host, candidates);
+            });
+        }, "Photos-MediaSummary").start();
+    }
+
+    private static void showRestorable(Activity host, int candidates) {
         String body = PhotosI18n.isVietnamese()
                 ? String.format(Locale.US,
                         "• Ảnh tải về có tên chứa dấu thời gian (Zalo/FB/Pixel/Screenshot): %d tệp\n"
@@ -252,7 +264,15 @@ public final class PhotosWave26SignatureEngine {
     public static void openScreenshotExpiryDialog(Activity host) {
         if (host == null) return;
         int days = PhotosSettings.getScreenshotExpiryDays();
-        long[] stats = scanExpiredScreenshots(host, days, 200);
+        new Thread(() -> {
+            long[] stats = scanExpiredScreenshots(host, days, 200);
+            host.runOnUiThread(() -> {
+                if (!host.isFinishing() && !host.isDestroyed()) showExpiry(host, days, stats);
+            });
+        }, "Photos-MediaSummary").start();
+    }
+
+    private static void showExpiry(Activity host, int days, long[] stats) {
         double mb = stats[1] / (1024.0 * 1024.0);
         String body = PhotosI18n.isVietnamese()
                 ? String.format(Locale.US,
