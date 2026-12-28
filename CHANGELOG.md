@@ -1,3 +1,94 @@
+## [1.165.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0...v1.165.0) (2026-12-28)
+
+### ✨ New Features
+
+* **aurora:** move app hubs onto the shared Aurora Control Hub v7 ([31a620f](https://github.com/k4z3x0r/kazexor-patches/commit/31a620f01d9efad54506346326039845e1fad017))
+* **booking:** integrate nine 71.8.1 patches with Aurora, offline labels and provenance ([cd68274](https://github.com/k4z3x0r/kazexor-patches/commit/cd682742e8c37f9470d6380d2ed737b81fe143c7))
+* **capcut:** add privacy, interface and connectivity patches for 20.8.0 ([0b999e6](https://github.com/k4z3x0r/kazexor-patches/commit/0b999e60e9faddb132f6b3c2b4783a42ad7b7db9))
+* **catalog:** remove CapCut support ([5a4b838](https://github.com/k4z3x0r/kazexor-patches/commit/5a4b83808c091b4030efd22fb957b3224c8bb07a))
+* **locket:** add a custom accent colour and a device-only streak number ([e589e5c](https://github.com/k4z3x0r/kazexor-patches/commit/e589e5c2dab6e6188be6fe3cfca76db48cf1f8d9))
+* **locket:** add back-camera start, caption extras and weather location ([dd48f9d](https://github.com/k4z3x0r/kazexor-patches/commit/dd48f9dbe17e6e4e073b5c28c9567db5f8a3d369))
+* **locket:** add Fix History Reactions, Fix History Swipe Stall and Streak Silencer (86 patches) ([07d7b43](https://github.com/k4z3x0r/kazexor-patches/commit/07d7b436c0905b4244dc6ada093480a96ce6d6e6))
+* **locket:** add moment auto-save and chat peek; publish nicknames and history sound ([1ddc6d6](https://github.com/k4z3x0r/kazexor-patches/commit/1ddc6d611323afe82152779653a1c50346f6eb54))
+* **locket:** add private upload switch for self-only sends ([dfa801c](https://github.com/k4z3x0r/kazexor-patches/commit/dfa801c7dd7d0a3d834af1627b1e2da55e027423))
+* **locket:** enable core Gold, Photo Fit, Extended Captions, Video Upload and QoL perks by default ([4fec64e](https://github.com/k4z3x0r/kazexor-patches/commit/4fec64e749231eb11d1954a788fad5a5491bacf7))
+* **locket:** expose 64 granular controls to reach 150 Locket patches ([fe81844](https://github.com/k4z3x0r/kazexor-patches/commit/fe81844700f3475efbb3b6b15823342109e7355a))
+* **locket:** integrate build 688 camera, History, chat and widget controls in Aurora v7 ([91cb090](https://github.com/k4z3x0r/kazexor-patches/commit/91cb090b2a6996bdb1bf86a8520426e6ed43605b))
+* **locket:** port photo fit, extended captions and deleted moments guard to dev (62 patches) ([90d75aa](https://github.com/k4z3x0r/kazexor-patches/commit/90d75aa7e5b0d31cae7b8629af0da09446987b44))
+* **locket:** publish receipt, sound and nickname hooks; wire recall and email ([fc1cce3](https://github.com/k4z3x0r/kazexor-patches/commit/fc1cce3c771f767e3ee5a2b74bba90dcbefec832))
+* **locket:** report failed sends and allow still Motion Photo imports ([24dd152](https://github.com/k4z3x0r/kazexor-patches/commit/24dd1527abf0f32a3fcc9e5d5539446d6c54f667))
+* **locket:** send a held-back view report on request while Ghost Mode is on ([e548c00](https://github.com/k4z3x0r/kazexor-patches/commit/e548c00bc895882d5dd6fd9e11ab6cd2ee60ddfe))
+* **locket:** send library videos and Motion Photos ([0a36811](https://github.com/k4z3x0r/kazexor-patches/commit/0a36811299ba5019cc5053263b2efbd4519f8a31))
+* **messenger:** show unsent message text and lock chats ([c25a732](https://github.com/k4z3x0r/kazexor-patches/commit/c25a732ce46500c3901a2ed6cec29da5bc1358d6))
+* **photos:** add Backup Doctor to list unbacked files and retry failures ([0b744a9](https://github.com/k4z3x0r/kazexor-patches/commit/0b744a975c971ff082250c66053a9cc7835d3d35))
+* **photos:** add Quota Hogs to list the cloud items that use account storage ([be36b26](https://github.com/k4z3x0r/kazexor-patches/commit/be36b2671cbb509315261c414a177aef0c849f89))
+* **photos:** open a Quota Hogs item in Photos, with a warning before deleting ([8be797c](https://github.com/k4z3x0r/kazexor-patches/commit/8be797c59e200772e3c7d2e6dd2de572c78a5c09))
+* **photos:** stability fixes, safer media rewrites and flag snapshots ([175145a](https://github.com/k4z3x0r/kazexor-patches/commit/175145ad045fabd0acd3200d0d3f67537c4e7dc5))
+* **tooling:** audit release metadata and verify Morphe host hook coverage ([8beb267](https://github.com/k4z3x0r/kazexor-patches/commit/8beb2679a642028a4ffa70db4e41c0cf7518da3c))
+* **zalo:** add custom location picker, @GIF default, notif grouping, inbox typing & smartwatch call guard ([a367e61](https://github.com/k4z3x0r/kazexor-patches/commit/a367e61645b795a7c795de898a535ade9ddfe77c))
+* **zalo:** add opt-in per-chat AI replies to Smart Auto-Reply ([5be01d4](https://github.com/k4z3x0r/kazexor-patches/commit/5be01d4861e91062e32a9a7280a357132e9b6985))
+* **zalo:** arrange composer buttons and play the dust effect on recalled messages ([ae8b644](https://github.com/k4z3x0r/kazexor-patches/commit/ae8b64465aad3dd1890274e89f2cab84f0fc1b8d))
+* **zalo:** fold chat header buttons into one menu with a fold-back delay ([44c07b8](https://github.com/k4z3x0r/kazexor-patches/commit/44c07b8907c70f3193c684c933e2daf1397f4fa2)), references [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)
+* **zalo:** hide biometric-locked chats from the Share and Forward sheet ([0e80b22](https://github.com/k4z3x0r/kazexor-patches/commit/0e80b227033709364c61b495b7180ad6e7311f61))
+* **zalo:** notify about new friend requests ([e47b705](https://github.com/k4z3x0r/kazexor-patches/commit/e47b705e18423b73913db33ddc91cce3a1d12fcd))
+* **zalo:** send any point from the OSM map as a chat location ([455fe90](https://github.com/k4z3x0r/kazexor-patches/commit/455fe9091bab375e7e4f9cc64cb6e377111ab653))
+
+### 🐛 Bug Fixes
+
+* **aurora:** stop half-translated labels and translate the shared hub chrome ([98fd577](https://github.com/k4z3x0r/kazexor-patches/commit/98fd57730f40ae9fa622153f148d3ed9704d7289))
+* **aurora:** translate app settings strings into 23 more languages ([b40a0d5](https://github.com/k4z3x0r/kazexor-patches/commit/b40a0d598d172bd9eae5f4c07ae2e2036085f83c))
+* **aurora:** translate missing feature names and descriptions into id, ko, ja and zh-cn ([1b69907](https://github.com/k4z3x0r/kazexor-patches/commit/1b69907fbc9ce5833f62590ef424bed69eada6cd))
+* **booking:** synchronize version watcher and portfolio test with nine declarations ([8a0c090](https://github.com/k4z3x0r/kazexor-patches/commit/8a0c090ad81ee964a5d38e05599d2230e378d03b))
+* **capcut:** state device-test limits in two patch descriptions ([fa99956](https://github.com/k4z3x0r/kazexor-patches/commit/fa9995619932c52c4ae4ea599895510347b34000))
+* **l10n:** join surrogate pairs and drop lone halves before writing packs ([3000e9c](https://github.com/k4z3x0r/kazexor-patches/commit/3000e9c3ce9d0e882d4e9da2b3de5c341fadea9d))
+* **locket:** cache reaction lookups and align the portfolio test with 81 patches ([3a7467b](https://github.com/k4z3x0r/kazexor-patches/commit/3a7467be780b7658b43ebd5603a0d771e80b44b3))
+* **locket:** describe Ghost Mode as it works; record Netflix clone startup finding ([c5dd72b](https://github.com/k4z3x0r/kazexor-patches/commit/c5dd72bdf81eabcebde2f40a14b7a5871fba6639))
+* **locket:** exclude PRIVATE_UPLOAD and pocket locks from Enable All ([ac9f028](https://github.com/k4z3x0r/kazexor-patches/commit/ac9f02820c98ace603b11216a6264460c391fad2))
+* **locket:** guard the camera model constructor hook ([4997c82](https://github.com/k4z3x0r/kazexor-patches/commit/4997c82a98ed899373c015ececb77eb2b481ba86))
+* **locket:** raise video recording/upload limit to 60s and disable viewfinder drawer by default ([f5156c1](https://github.com/k4z3x0r/kazexor-patches/commit/f5156c10ab3d3d7f1ca7fbf004f12c57d1c707ee))
+* **locket:** support B-frame reordered samples in LocketVideoTrim ([5250187](https://github.com/k4z3x0r/kazexor-patches/commit/52501871602a3d00871ee6fb1625a3a3a08ef56c))
+* **locket:** unlock Gold status/fields, return FileProvider content URI in PhotoFit, and disable noisy touch/overlay defaults ([da1ff96](https://github.com/k4z3x0r/kazexor-patches/commit/da1ff9619d323b694efb29e4c5a1f7879cc3d394))
+* **locket:** wire Gold entitlement and star badge hooks for 688 ([d1e028e](https://github.com/k4z3x0r/kazexor-patches/commit/d1e028e7757b523eb40c1ceae3325a3d7d94b301))
+* **messenger:** refuse row getters that overwrite their parameters ([2e511ec](https://github.com/k4z3x0r/kazexor-patches/commit/2e511ecd12611c70b426f0ac311afcccbf849c48))
+* **netflix:** isolate Android 15 startup, clone permissions and Aurora player controls ([98f7b1b](https://github.com/k4z3x0r/kazexor-patches/commit/98f7b1b3131f53604b2069c88056af0f8ce57fbe))
+* **netflix:** press renamed skip click and read XOM code before hooking ([cb6daa7](https://github.com/k4z3x0r/kazexor-patches/commit/cb6daa76ba65fb8fb43746200cc79d8654127d9b)), references [#420](https://github.com/k4z3x0r/kazexor-patches/issues/420) [#413](https://github.com/k4z3x0r/kazexor-patches/issues/413)
+* **photos:** isolate clean shares, stream authenticated vault records and default to MicroG-RE 8 ([f29503e](https://github.com/k4z3x0r/kazexor-patches/commit/f29503e980569874aeb8572d94df69b1db034da6))
+* **photos:** name the account in the Quota Hogs link so Photos opens the item ([b7ae4c8](https://github.com/k4z3x0r/kazexor-patches/commit/b7ae4c835cfefd25c285b8a9d5caa91c6c98f75c))
+* **photos:** open Quota Hogs items by their cloud key, not the local placeholder ([119556f](https://github.com/k4z3x0r/kazexor-patches/commit/119556f45f9b08cf540a3907cefd160c4e17a128))
+* **photos:** show one close button, real unbacked total and a backup-off hint in Backup Doctor ([5cdcd38](https://github.com/k4z3x0r/kazexor-patches/commit/5cdcd388f7b70cc17d7f123a2a9ee04e4ef6c77f))
+* **photos:** stop USB scan writing .nomedia, scrub HEIC, classify DCIM by path ([875096d](https://github.com/k4z3x0r/kazexor-patches/commit/875096daf29937304114e2bd31f38f3239f4b5ee))
+* **release:** sync catalog, counts and contract hashes for the 88-patch Zalo catalog ([e3d4b5e](https://github.com/k4z3x0r/kazexor-patches/commit/e3d4b5e4cd017703972de0f540ce2ac22f7d6e7f))
+* **release:** sync SSOT totalPatches (409) and Locket anchor contract digest ([bb2e819](https://github.com/k4z3x0r/kazexor-patches/commit/bb2e819d9f376e77c2af3fc85ad1c431996b7b6a))
+* **zalo:** alert on unfriends while Zalo runs and read friends on 26.12.01 ([60256f2](https://github.com/k4z3x0r/kazexor-patches/commit/60256f29ca4314c016f54605445625fb0cfe8828))
+* **zalo:** distinguish the peer name formatter from two r1 status helpers ([ea589dc](https://github.com/k4z3x0r/kazexor-patches/commit/ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595))
+* **zalo:** hide server-driven zStyle entries on the Personal tab and profile ([1e4bde5](https://github.com/k4z3x0r/kazexor-patches/commit/1e4bde5739414d02fc31f3ac9af0537da9ac7f63)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+* **zalo:** hide the zStyle avatar decor button on the own profile header ([99dbfe2](https://github.com/k4z3x0r/kazexor-patches/commit/99dbfe2c695092d3d11b3be03092e4c61439adb4)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+* **zalo:** hook the location picker safely and refresh source anchors ([1cf094e](https://github.com/k4z3x0r/kazexor-patches/commit/1cf094e527219ff0ff7d1627600ef06046316cdc))
+* **zalo:** hook the Mini Chat visibility toggle on 26.12.02 ([0120d39](https://github.com/k4z3x0r/kazexor-patches/commit/0120d39fabe549c02d80abd6992a2706b2b0ad14))
+* **zalo:** keep the overflow button, drop the menu red dot, let chat tags work without filter tabs ([4d91b3d](https://github.com/k4z3x0r/kazexor-patches/commit/4d91b3dbedb0c809770d8491bc114494a5aaebb4)), references [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414) [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401) [#404](https://github.com/k4z3x0r/kazexor-patches/issues/404)
+* **zalo:** keep the Personal tab header below the floating search pill ([fb48703](https://github.com/k4z3x0r/kazexor-patches/commit/fb48703b907b8dd373a7d8735771dd485afa5d5e))
+* **zalo:** rebind call recording send and auto mute on 26.12.02 ([ac7f13d](https://github.com/k4z3x0r/kazexor-patches/commit/ac7f13d7738484dcebc4c9f2377f47c5a65fa3ff))
+* **zalo:** register the new zStyle filters with their patch ([3778427](https://github.com/k4z3x0r/kazexor-patches/commit/3778427dd28f76d68020cb41084a532155588685)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+* **zalo:** replace CustomLocationBridge bodies safely without IndexOutOfBoundsException ([284e3e1](https://github.com/k4z3x0r/kazexor-patches/commit/284e3e12ced6e871ba87c2b47912f924dd4c1364))
+* **zalo:** report unfriends that were silently dropped or late ([b6c7f19](https://github.com/k4z3x0r/kazexor-patches/commit/b6c7f19f0c4b0ca5600926f307cae8e8b4eeb16f))
+* **zalo:** resolve r1 call and chat hooks structurally, unify Aurora and select MicroG at runtime ([671b5ae](https://github.com/k4z3x0r/kazexor-patches/commit/671b5ae63e9697866bd7ac0de701d8cc49cd2238))
+* **zalo:** skip the Maps SDK credential patch when no key is supplied ([4ba18ac](https://github.com/k4z3x0r/kazexor-patches/commit/4ba18acf6e84dd456d65e2c055a60fad7b424d5d))
+* **zalo:** stop inbox typing hook replacing chat names with ids ([6205ed5](https://github.com/k4z3x0r/kazexor-patches/commit/6205ed5834b497c5b13425ccaef6d374c09ac21b)), references [#429](https://github.com/k4z3x0r/kazexor-patches/issues/429) [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)
+
+
+### Tiếng Việt
+
+* **catalog:** Gỡ toàn bộ 15 bản vá CapCut khỏi KazeXor.
+* **zalo:** Báo lên thanh thông báo khi có người gửi lời mời kết bạn (bật trong cài đặt)
+* **zalo:** Gửi vị trí bất kỳ: chọn điểm trên bản đồ OSM rồi bấm Gửi trong chat
+* **zalo:** Ảnh đại diện ở tab Cá nhân không còn bị thanh tìm kiếm che
+* **zalo:** Lịch sử xóa kết bạn chạy được trên 26.12.01 và báo ngay khi Zalo đang mở, không cần vào cài đặt
+* **zalo:** Chọn bản vá Maps SDK mà không nhập key không còn làm hỏng cả lần vá
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0/NOTICE)
+
 ## [1.165.0-dev.30](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.29...v1.165.0-dev.30) (2026-12-28)
 
 ### ✨ New Features
