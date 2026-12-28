@@ -119,6 +119,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.FRIEND_REQUEST_ALERT,
             ZaxorPrefs.HIDE_ONLINE_DOTS,
             ZaxorPrefs.COLLAPSE_CHAT_HEADER,
+            ZaxorPrefs.COLLAPSE_CHAT_HEADER_SECONDS,
             ZaxorPrefs.OSM_LOCATION_PICKER,
             ZaxorPrefs.HIDE_TYPING,
             ZaxorPrefs.HIDE_VOICE_RECORDING,

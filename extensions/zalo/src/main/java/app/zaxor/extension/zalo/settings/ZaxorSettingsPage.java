@@ -2608,8 +2608,8 @@ public final class ZaxorSettingsPage {
                     "Ẩn chấm xanh trên ảnh đại diện (cần khởi động lại Zalo)", "Hides the green dot on avatars (restart required)",
                     "online dot green cham xanh hoat dong" },
                 { ZaxorPrefs.COLLAPSE_CHAT_HEADER, "Thu gọn nút trên đầu khung chat", "Collapse chat header buttons",
-                    "Chỉ giữ nút menu ☰. Ẩn nút gọi và gọi video để tránh bấm nhầm",
-                    "Keeps only the ☰ menu button and hides the call buttons", "header call button nut goi thu gon" },
+                    "Gom các nút vào một nút ⋮ để tránh bấm nhầm. Chạm ⋮ để hiện lại",
+                    "Folds the buttons into one ⋮ to avoid mis-taps. Tap ⋮ to show them", "header call button nut goi thu gon" },
                 { ZaxorPrefs.OSM_LOCATION_PICKER, "Bản đồ OSM khi chia sẻ vị trí", "OSM map when sharing location",
                     "Thêm nút chọn điểm trên OpenStreetMap và chép link. Ô bản đồ tải từ openstreetmap.org",
                     "Adds an OpenStreetMap point picker that copies a link. Tiles load from openstreetmap.org",
@@ -2622,6 +2622,9 @@ public final class ZaxorSettingsPage {
                     (button, checked) -> prefs.edit().putBoolean(tweak[0], checked).apply());
                 ZaloUi.setRowNote(ZaloUi.rowTitle(tweakRow), tweakLabel, vietnamese ? tweak[3] : tweak[4], darkMode);
                 SettingsSearch.tagKeywords(tweakRow, tweak[5]);
+                if (tweak[0].equals(ZaxorPrefs.COLLAPSE_CHAT_HEADER)) {
+                    addHeaderFoldDelayRow(list, context, prefs, darkMode, vietnamese);
+                }
             }
         }
         if ((features2 & FEATURE2_MINIMAL_TOP_BAR) != 0) {
@@ -4525,6 +4528,32 @@ public final class ZaxorSettingsPage {
                 });
         });
         SettingsSearch.tagKeywords(row, "notification cooldown burst spam silent vibrate thong bao rung chuong lien tiep");
+        list.addView(row);
+    }
+
+    private static void addHeaderFoldDelayRow(LinearLayout list, Context context, SharedPreferences prefs,
+            boolean darkMode, boolean vietnamese) {
+        String title = vietnamese ? "Tự thu gọn lại sau" : "Fold back after";
+        View row = ZaloUi.row(context, title, ZaloUi.zdsIcon(context, "auto_clockwise", darkMode), true, darkMode, null);
+        TextView label = ZaloUi.rowTitle(row);
+        int[] choices = { 5, 10, 15 };
+        String[] labels = vietnamese
+            ? new String[] { "5 giây", "10 giây", "15 giây" }
+            : new String[] { "5 seconds", "10 seconds", "15 seconds" };
+        Runnable updateNote = () -> ZaloUi.setRowNote(label, title,
+            ZaxorPrefs.integer(context, ZaxorPrefs.COLLAPSE_CHAT_HEADER_SECONDS, 5) + (vietnamese ? " giây" : " seconds"),
+            ZaloUi.secondaryText(darkMode));
+        updateNote.run();
+        row.setOnClickListener(view -> {
+            int current = ZaxorPrefs.integer(context, ZaxorPrefs.COLLAPSE_CHAT_HEADER_SECONDS, 5);
+            ZaloUi.showGlassSingleChoice(context, title,
+                vietnamese ? "Thời gian các nút hiện sau khi chạm ⋮" : "How long the buttons stay after tapping ⋮",
+                labels, current == 15 ? 2 : current == 10 ? 1 : 0, which -> {
+                    prefs.edit().putInt(ZaxorPrefs.COLLAPSE_CHAT_HEADER_SECONDS, choices[which]).apply();
+                    updateNote.run();
+                });
+        });
+        SettingsSearch.tagKeywords(row, "header fold delay seconds thu gon thoi gian nut");
         list.addView(row);
     }
 

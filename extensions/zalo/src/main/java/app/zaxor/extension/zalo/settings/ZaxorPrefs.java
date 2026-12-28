@@ -420,6 +420,7 @@ public final class ZaxorPrefs {
     public static final String INLINE_TRANSLATOR_LANG = "inline_translator_lang";
     public static final String HIDE_ONLINE_DOTS = "hide_online_dots";
     public static final String COLLAPSE_CHAT_HEADER = "collapse_chat_header";
+    public static final String COLLAPSE_CHAT_HEADER_SECONDS = "collapse_chat_header_seconds";
     public static final String OSM_LOCATION_PICKER = "osm_location_picker";
     /** Notify when a friend leaves the local friend list. */
     public static final String UNFRIEND_ALERT = "unfriend_alert";
