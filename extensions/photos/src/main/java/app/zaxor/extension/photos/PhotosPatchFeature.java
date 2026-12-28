@@ -721,12 +721,12 @@ public enum PhotosPatchFeature {
     ),
     IMMICH_WEBDAV_NAS_BRIDGE(
             "immich_webdav_nas_bridge",
-            "Immich and WebDAV Configuration Preview",
-            "Xem trước cấu hình Immich và WebDAV",
-            "Preview local settings without connecting to a server or uploading media.",
-            "Xem trước cấu hình cục bộ, không kết nối máy chủ hay tải ảnh lên.",
-            "Hide the configuration preview.",
-            "Ẩn bản xem trước cấu hình.",
+            "Immich & WebDAV NAS Bridge",
+            "Cầu nối NAS Immich & WebDAV",
+            "Configure Immich or WebDAV endpoint (HTTPS/private LAN) and test server connectivity without automatic media upload.",
+            "Cấu hình máy chủ Immich hoặc WebDAV (HTTPS/LAN nội bộ) và kiểm tra kết nối trực tiếp, không tự động tải ảnh lên.",
+            "Hide Immich and WebDAV NAS configuration and connection test tools.",
+            "Ẩn công cụ cấu hình và kiểm tra kết nối máy chủ NAS Immich / WebDAV.",
             false,
             Section.SYSTEM_COEXIST,
             true
