@@ -1,3 +1,14 @@
+## [1.166.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0...v1.166.0-dev.1) (2026-12-28)
+
+### ✨ New Features
+
+* **photos:** implement EXIF copy restorer, NAS ping probe, and screenshot trash actions ([03e2400](https://github.com/k4z3x0r/kazexor-patches/commit/03e2400816af48db7477df4212725e17d4ef6a71))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.1/NOTICE)
+
 ## [1.165.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.164.0...v1.165.0) (2026-12-28)
 
 ### ✨ New Features
