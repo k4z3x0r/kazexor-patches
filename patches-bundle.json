@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T23:29:02",
-  "description": "## [1.165.0-dev.27](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.26...v1.165.0-dev.27) (2026-12-27)\n\n### 🐛 Bug Fixes\n\n* **locket:** raise video recording/upload limit to 60s and disable viewfinder drawer by default ([f5156c1](https://github.com/k4z3x0r/kazexor-patches/commit/f5156c10ab3d3d7f1ca7fbf004f12c57d1c707ee))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.27/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.27/patches-1.165.0-dev.27.mpp",
+  "created_at": "2026-12-28T01:48:17",
+  "description": "## [1.165.0-dev.28](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.27...v1.165.0-dev.28) (2026-12-28)\n\n### ✨ New Features\n\n* **zalo:** fold chat header buttons into one menu with a fold-back delay ([44c07b8](https://github.com/k4z3x0r/kazexor-patches/commit/44c07b8907c70f3193c684c933e2daf1397f4fa2)), references [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.28/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.28/patches-1.165.0-dev.28.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.27"
+  "version": "1.165.0-dev.28"
 }
