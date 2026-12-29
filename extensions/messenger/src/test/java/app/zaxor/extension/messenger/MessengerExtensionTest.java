@@ -143,6 +143,8 @@ public class MessengerExtensionTest {
     @Test
     public void mediaVideoPassthroughRespects25MbCapAndToggle() {
         MessengerSettings.markApplied(MessengerPatchFeature.ORIGINAL_VIDEO_PASSTHROUGH.id);
+        MessengerMediaHelpers.rememberCompare(1);
+        assertEquals(-1, MessengerMediaHelpers.videoPassthrough(18_000_000L));
         assertEquals(-1, MessengerMediaHelpers.videoPassthrough(1, 18_000_000L));
         assertEquals(1, MessengerMediaHelpers.videoPassthrough(1, 30_000_000L));
 

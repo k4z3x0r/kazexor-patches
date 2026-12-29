@@ -82,14 +82,15 @@ val originalVideoPassthroughPatch = bytecodePatch(
         val cmp = code[cmpIdx] as ThreeRegisterInstruction
         val resReg = cmp.registerA
         val sizeReg = cmp.registerB
-        if (resReg > 15 || sizeReg + 1 > 15 || resReg == sizeReg || resReg == sizeReg + 1) {
-            throw PatchException("Messenger originalVideoPassthrough: Registers out of 4-bit invoke range")
+        if (resReg == sizeReg || resReg == sizeReg + 1) {
+            throw PatchException("Messenger originalVideoPassthrough: Compare result overwrote the size")
         }
 
         worker.addInstructions(
             cmpIdx + 1,
             """
-                invoke-static {v$resReg, v$sizeReg, v${sizeReg + 1}}, $MEDIA_CLASS->videoPassthrough(IJ)I
+                invoke-static/range {v$resReg .. v$resReg}, $MEDIA_CLASS->rememberCompare(I)V
+                invoke-static/range {v$sizeReg .. v${sizeReg + 1}}, $MEDIA_CLASS->videoPassthrough(J)I
                 move-result v$resReg
             """.trimIndent(),
         )

@@ -212,6 +212,26 @@ val unsendSeveralMessagesPatch = bytecodePatch(
                 neutralHooked = true
             }
         }
+        // 591+: the neutral button calls an empty base method that the unsend dialog does not override.
+        if (!neutralHooked) {
+            classDefByOrNull(CONFIRM_DIALOG)?.let { confirmCls ->
+                val overridden = dlgCls.methods.filter { it.parameterTypes.isEmpty() }.map { it.name }.toSet()
+                val empty = confirmCls.methods.singleOrNull { cm ->
+                    !AccessFlags.STATIC.isSet(cm.accessFlags) &&
+                        cm.parameterTypes.isEmpty() &&
+                        cm.returnType == "V" &&
+                        cm.name !in overridden &&
+                        cm.implementation?.instructions?.singleOrNull()?.opcode == Opcode.RETURN_VOID
+                }
+                if (empty != null && dlgCls.superclass == CONFIRM_DIALOG) {
+                    mutableClassDefBy(confirmCls).methods.first { it.hookId() == empty.hookId() }.addInstruction(
+                        0,
+                        "invoke-static/range {p0 .. p0}, $INBOX_CHAT_CLASS->onConfirmActionNeutralClicked(Ljava/lang/Object;)V",
+                    )
+                    neutralHooked = true
+                }
+            }
+        }
         if (!neutralHooked) {
             throw PatchException("Messenger unsendSeveralMessages: ConfirmActionDialogFragment neutral click handler not found")
         }

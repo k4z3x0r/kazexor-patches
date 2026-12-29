@@ -26,6 +26,7 @@ import app.zaxor.patches.messenger.shared.invokeRegisters
 import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 import app.zaxor.patches.messenger.shared.stringConstants
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -63,6 +64,12 @@ private fun resolveFrscIds(bytes: ByteArray, wanted: Set<String>): Map<String, S
     }
     return out
 }
+
+private val SHARED_ROW_BLOCK = listOf(
+    Opcode.NEW_INSTANCE, Opcode.INVOKE_DIRECT, Opcode.CONST_4, Opcode.MOVE_OBJECT, Opcode.MOVE_FROM16,
+    Opcode.MOVE_FROM16, Opcode.MOVE_OBJECT_FROM16, Opcode.INVOKE_STATIC_RANGE, Opcode.MOVE_RESULT_OBJECT,
+    Opcode.INVOKE_VIRTUAL,
+)
 
 @Suppress("unused")
 val showRecoveryCodePatch = patch(
@@ -147,6 +154,50 @@ val showRecoveryCodePatch = patch(
 
             val origThen = m.getInstruction(i + 1)
             val recoveryHex = "0x" + Integer.toHexString(recoveryCodeId)
+
+            // Pattern C (591+): both arms load a label and a lambda case, then share one block that builds and adds the row.
+            val join = i + 5
+            val shared = (join..join + 9).map { code.getOrNull(it) }
+            if (shared.map { it?.opcode } == SHARED_ROW_BLOCK &&
+                code.getOrNull(elseIdx + 4)?.opcode in setOf(Opcode.GOTO, Opcode.GOTO_16) &&
+                code.branchTarget(elseIdx + 4) == join &&
+                code[i + 4] is NarrowLiteralInstruction && code[elseIdx + 3] is NarrowLiteralInstruction
+            ) {
+                fun reg(n: Int) = "v" + (shared[n] as OneRegisterInstruction).registerA
+                fun ref(n: Int) = (shared[n] as ReferenceInstruction).reference.toString()
+                fun move(n: Int) = (shared[n] as TwoRegisterInstruction).let { "v${it.registerA}, v${it.registerB}" }
+                val caseReg = (code[elseIdx + 3] as OneRegisterInstruction).registerA
+                val case = (code[elseIdx + 3] as NarrowLiteralInstruction).narrowLiteral
+                val init = shared[1]!!.invokeRegisters().joinToString(", ") { "v$it" }
+                val build = shared[7]!!.invokeRegisters()
+                val append = shared[9]!!.invokeRegisters().joinToString(", ") { "v$it" }
+                // Every register written here is written again by the stock arm and the shared block that follow.
+                m.addInstructionsWithLabels(
+                    i + 1,
+                    """
+                        invoke-static {}, $PRIVACY_SAFETY_CLASS->shouldShowRecoveryCodeRow()Z
+                        move-result v$flagReg
+                        if-eqz v$flagReg, :skip_recovery_row
+                        const v$idReg, $recoveryHex
+                        invoke-static {v${labelRegs[0]}, v$idReg}, $labelRef
+                        move-result-object v$strReg
+                        const/16 v$caseReg, $case
+                        new-instance ${reg(0)}, ${ref(0)}
+                        invoke-direct {$init}, ${ref(1)}
+                        const/4 ${reg(2)}, 0x0
+                        move-object ${move(3)}
+                        move/from16 ${move(4)}
+                        move/from16 ${move(5)}
+                        move-object/from16 ${move(6)}
+                        invoke-static/range {v${build.first()} .. v${build.last()}}, ${ref(7)}
+                        move-result-object ${reg(8)}
+                        invoke-virtual {$append}, ${ref(9)}
+                    """.trimIndent(),
+                    ExternalLabel("skip_recovery_row", origThen),
+                )
+                hooked = true
+                break
+            }
 
             // Pattern A (588/589): const rowCode + invoke-static 4-arg addRef
             val thenRowConst = code[i + 4]

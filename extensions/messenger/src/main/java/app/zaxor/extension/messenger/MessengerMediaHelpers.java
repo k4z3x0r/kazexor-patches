@@ -513,6 +513,18 @@ public final class MessengerMediaHelpers {
      * Returning -1 tells Messenger to pass through the original video without re-encoding,
      * strictly honoring a 24.5 MB anti-drop ceiling (leaving headroom for E2EE framing).
      */
+    // The compare result and the size sit in unrelated registers, so the host passes them one at a time.
+    private static final ThreadLocal<Integer> STOCK_COMPARE = new ThreadLocal<>();
+
+    public static void rememberCompare(int stockCompareResult) {
+        STOCK_COMPARE.set(stockCompareResult);
+    }
+
+    public static int videoPassthrough(long videoBytes) {
+        Integer stock = STOCK_COMPARE.get();
+        return videoPassthrough(stock == null ? 0 : stock, videoBytes);
+    }
+
     public static int videoPassthrough(int stockCompareResult, long videoBytes) {
         if (!MessengerSettings.isActive(MessengerPatchFeature.ORIGINAL_VIDEO_PASSTHROUGH)) {
             return stockCompareResult;
