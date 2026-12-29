@@ -8179,10 +8179,10 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/ChatCallWindow.java",
-          "line": 39,
-          "commit": "71cc45cd51ac8f8ef5296ee625c23f16c6217c83",
+          "line": 40,
+          "commit": "7e6ca6396593c16834dc750a285b0f3ed232ef97",
           "anchor": "static Dialog show(Object chat, boolean dark, String[] text, Runnable approved) {",
-          "originalLine": 39
+          "originalLine": 40
         }
       ],
       "upstream": [

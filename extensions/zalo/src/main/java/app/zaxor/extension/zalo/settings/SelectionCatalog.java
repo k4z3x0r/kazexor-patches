@@ -46,7 +46,7 @@ final class SelectionCatalog {
             SelectionReview.Origin.ORIGINAL, Patch.COMPACT_CLOSE_FRIEND_BIRTHDAY_CARDS),
         new SelectionReview("Composer Translation and Checked Copy", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_ZALO_FEATURES, Patch.INLINE_MESSAGE_TRANSLATOR, Patch.NATIVE_SIGNATURE_FIX, Patch.OFFLINE_CHAT_EXPORTER, Patch.RESTORE_DEV_TOOLS_MENU, Patch.RICH_TEXT_FORMATTING),
-        new SelectionReview("Confirm Calls in Floating Chats", true, "71cc45cd", "",
+        new SelectionReview("Confirm Calls in Floating Chats", true, "7e6ca639", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CONFIRM_BEFORE_CALL),
         new SelectionReview("Conversation Notification Groups and Quiet Hours", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.NOTIFICATION_PRIVACY_SHIELD),
