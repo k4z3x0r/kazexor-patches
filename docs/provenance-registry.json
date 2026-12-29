@@ -18434,7 +18434,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/MarkReadButtonPatch.kt",
-        "line": 24,
+        "line": 23,
         "commit": "8353fbf8b11d2c48bb12565ba778dedefe46a207",
         "anchor": "name = \"Mark as read button in chat\",",
         "originalLine": 24
@@ -18442,7 +18442,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/MarkReadButtonPatch.kt",
-          "line": 34,
+          "line": 33,
           "commit": "8353fbf8b11d2c48bb12565ba778dedefe46a207",
           "anchor": "markMessengerFeatureApplied(MessengerFeatureId.MARK_READ_BUTTON)",
           "originalLine": 34
@@ -20032,7 +20032,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/ShowRecoveryCodePatch.kt",
-        "line": 69,
+        "line": 76,
         "commit": "8353fbf8b11d2c48bb12565ba778dedefe46a207",
         "anchor": "name = \"Show 40-character recovery code\",",
         "originalLine": 69
@@ -20040,7 +20040,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/privacy/ShowRecoveryCodePatch.kt",
-          "line": 79,
+          "line": 86,
           "commit": "8353fbf8b11d2c48bb12565ba778dedefe46a207",
           "anchor": "markMessengerFeatureApplied(MessengerFeatureId.SHOW_RECOVERY_CODE)",
           "originalLine": 79

@@ -56,7 +56,9 @@ class CatalogTests(unittest.TestCase):
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 36,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 88,
-                    'com.facebook.orca': 62, 'com.booking': 9}
+                    'com.facebook.orca': 203, 'com.booking': 9, 'com.instagram.android': 116,
+                    'com.facebook.lite': 50, 'com.google.android.apps.maps': 50,
+                    'com.spotify.music': 49, 'com.soundcloud.android': 11}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
@@ -342,9 +344,11 @@ class CatalogTests(unittest.TestCase):
             if (patch["compatiblePackages"][0]["packageName"], patch["name"]) in zalo_ui:
                 self.assertFalse(patch["default"])
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
-        messenger = {(p["packageName"], p["name"]) for p in registry["patches"]
-                     if p["packageName"] == "com.facebook.orca" and p["classification"] == "ORIGINAL"}
-        self.assertEqual(len(messenger), 62)
+        # These apps record origin per registry row rather than one decision file per patch.
+        recorded = {(p["packageName"], p["name"]) for p in registry["patches"] if p["packageName"] in {
+            "com.facebook.orca", "com.instagram.android", "com.facebook.lite",
+            "com.google.android.apps.maps", "com.spotify.music", "com.soundcloud.android"}}
+        self.assertEqual(len(recorded), 479)
         zalo_registered = {(p["packageName"], p["name"]) for p in registry["patches"] if p["name"] in {
             "Custom Location Picker (Map, Search & Coordinates)", "Per-Conversation Notifications & Inbox Typing",
             "Smartwatch Call Notice & Bluetooth Audio Guard"} and p["classification"] == "ORIGINAL"}
@@ -355,7 +359,7 @@ class CatalogTests(unittest.TestCase):
         decisions = [json.loads(p.read_bytes()) for p in (ROOT / "engineering/provenance-decisions").glob("booking-*.json")]
         booking = {(d["package"], d["patch"]) for d in decisions if d["classification"] == "ORIGINAL"}
         self.assertEqual(len(booking), 9)
-        self.assertEqual(booking | allowed | restored | research | locket_additions | zalo_ui | zalo_registered | messenger | photos_registered,
+        self.assertEqual(booking | allowed | restored | research | locket_additions | zalo_ui | zalo_registered | recorded | photos_registered,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]
