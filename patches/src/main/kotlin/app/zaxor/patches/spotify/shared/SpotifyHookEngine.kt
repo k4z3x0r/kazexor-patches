@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * Portions derived from https://github.com/spicetify/morphe-patches, https://github.com/pablobaro/pablobaro-morphe-patches, https://github.com/sircoderin/morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt

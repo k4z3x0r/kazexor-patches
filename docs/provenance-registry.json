@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 6,
     "totalPatches": 395,
-    "upstreamDerivedSourceFiles": 216,
+    "upstreamDerivedSourceFiles": 221,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -1953,6 +1953,49 @@
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
         "https://github.com/Nezumi-2711/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidget.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/ShindouAris/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidgetReader.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/ShindouAris/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerMediaHelpers.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/SysAdminDoc/HushMessenger"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Allvoid/arsound",
+        "https://github.com/longthree1/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/pablobaro/pablobaro-morphe-patches",
+        "https://github.com/sircoderin/morphe-patches",
+        "https://github.com/spicetify/morphe-patches"
       ]
     }
   ],
