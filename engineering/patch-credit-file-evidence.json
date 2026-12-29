@@ -216,6 +216,11 @@
     {"path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SendPhotoAsFilePatch.kt", "status": "matching-lines", "sources": [{"url": "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/SendPhotoAsFilePatch.kt", "basis": "same-filename", "localStart": 86, "localEnd": 107, "upstreamStart": 62, "upstreamEnd": 83, "normalizedLineCount": 19}]},
     {"path": "patches/src/main/kotlin/app/zaxor/patches/zalo/UnlimitedQuickMessagesPatch.kt", "status": "matching-lines", "sources": [{"url": "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/UnlimitedQuickMessagesPatch.kt", "basis": "same-filename", "localStart": 90, "localEnd": 178, "upstreamStart": 95, "upstreamEnd": 183, "normalizedLineCount": 58}]},
     {"path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ViewOnlineStatusPrivatelyPatch.kt", "status": "matching-lines", "sources": [{"url": "https://github.com/Nezumi-2711/morphe-patches/blob/10a2e2032c0407a5118af7db40b1a570fe12828f/patches/src/main/kotlin/app/template/patches/zalo/ViewOnlineStatusPrivatelyPatch.kt", "basis": "same-filename", "localStart": 83, "localEnd": 260, "upstreamStart": 92, "upstreamEnd": 269, "normalizedLineCount": 150}]},
-    {"path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaxorSettingsCore.kt", "status": "repository-credit", "sources": []}
+    {"path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaxorSettingsCore.kt", "status": "repository-credit", "sources": []},
+    {"path": "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidget.java", "status": "repository-credit", "sources": []},
+    {"path": "extensions/maps/src/main/java/app/zaxor/extension/maps/MapsVietmapWidgetReader.java", "status": "repository-credit", "sources": []},
+    {"path": "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerMediaHelpers.java", "status": "repository-credit", "sources": []},
+    {"path": "patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt", "status": "repository-credit", "sources": []},
+    {"path": "patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt", "status": "repository-credit", "sources": []}
   ]
 }

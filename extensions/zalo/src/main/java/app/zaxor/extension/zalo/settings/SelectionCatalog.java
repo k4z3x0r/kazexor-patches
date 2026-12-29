@@ -154,7 +154,7 @@ final class SelectionCatalog {
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CLONE_PACKAGE),
         new SelectionReview("Smart Media & Cache Auto-Purge", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.MEDIA_AUTO_PURGE),
-        new SelectionReview("Smartwatch Call Notice & Bluetooth Audio Guard", true, "a367e616", "",
+        new SelectionReview("Smartwatch Call Notice & Bluetooth Audio Guard", true, "a367e616, da7dd9ca", "",
             SelectionReview.Origin.ORIGINAL, Patch.CALL_AUDIO_ROUTE_GUARD, Patch.SMARTWATCH_CALL_NOTICE),
         new SelectionReview("Stealth Hidden Chat Search & Biometric Shield", true, "eca75f51", "",
             SelectionReview.Origin.ORIGINAL, Patch.BIOMETRIC_APP_LOCK, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.HIDDEN_CHAT_SHIELD, Patch.MESSAGE_BOOKMARKS, Patch.NATIVE_SIGNATURE_FIX, Patch.NOTIFICATION_PRIVACY_SHIELD, Patch.RESTORE_DEV_TOOLS_MENU),
