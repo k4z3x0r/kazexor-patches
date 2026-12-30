@@ -95,7 +95,7 @@ internal val hideZStyleBusinessPatch = patch {
             tipMethod.addInstructionsWithLabels(
                 0,
                 """
-                    invoke-static {}, $ZAXOR_EXTRAS->shouldHideZStyleBusiness()Z
+                    invoke-static {}, $ZAXOR_EXTRAS->isZStyleBusinessHidden()Z
                     move-result v0
                     if-eqz v0, :zaxor_show_tabme_tip
                     return-void
