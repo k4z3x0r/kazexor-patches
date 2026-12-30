@@ -1658,11 +1658,11 @@ public final class ZaxorSettingsPage {
                 : new String[] { "Default (Real role)", "Group Owner (Local)", "Group Admin (Local)" };
             String roleLabel = vietnamese ? "Giả lập vai trò nhóm (Local UI)" : "Group role display override (Local)";
             View roleRow = ZaloUi.row(context, roleLabel, ZaloUi.zdsIcon(context, "shield", darkMode), true, darkMode, null);
-            ZaloUi.setRowSub(roleRow, roleNames[curRole]);
+            ZaloUi.setRowNote(ZaloUi.rowTitle(roleRow), roleLabel, roleNames[curRole], darkMode);
             roleRow.setOnClickListener(v -> {
                 int next = (app.zaxor.extension.zalo.chat.FakeGroupRoleController.getMode(context) + 1) % 3;
                 prefs.edit().putInt(ZaxorPrefs.FAKE_GROUP_ROLE_MODE, next).apply();
-                ZaloUi.setRowSub(roleRow, roleNames[next]);
+                ZaloUi.setRowNote(ZaloUi.rowTitle(roleRow), roleLabel, roleNames[next], darkMode);
             });
             list.addView(roleRow);
             SettingsSearch.tagKeywords(roleRow, "fake group role admin owner truong nhom pho nhom");
@@ -4990,14 +4990,14 @@ public final class ZaxorSettingsPage {
             ? (vietnamese ? "Mặc định của Zalo (❤️) — chạm để chọn, giữ để đặt lại" : "Zalo default (❤️) — tap to pick, long-press to reset")
             : (vietnamese ? "Đang chọn: " + currentDefault + " — chạm để đổi, giữ để đặt lại" : "Active: " + currentDefault + " — tap to change, long-press to reset");
         View defRow = ZaloUi.row(context, defLabel, ZaloUi.zdsIcon(context, "heart", darkMode), true, darkMode, null);
-        ZaloUi.setRowSub(defRow, defSub);
+        ZaloUi.setRowNote(ZaloUi.rowTitle(defRow), defLabel, defSub, darkMode);
         defRow.setOnClickListener(v -> app.zaxor.extension.zalo.chat.EmojiReactionDialog.show(context, darkMode, vietnamese, emoji -> {
             prefs.edit().putString(ZaxorPrefs.DEFAULT_REACTION_EMOJI, emoji).apply();
-            ZaloUi.setRowSub(defRow, vietnamese ? "Đang chọn: " + emoji + " — chạm để đổi, giữ để đặt lại" : "Active: " + emoji + " — tap to change, long-press to reset");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(defRow), defLabel, vietnamese ? "Đang chọn: " + emoji + " — chạm để đổi, giữ để đặt lại" : "Active: " + emoji + " — tap to change, long-press to reset", darkMode);
         }));
         defRow.setOnLongClickListener(v -> {
             prefs.edit().remove(ZaxorPrefs.DEFAULT_REACTION_EMOJI).apply();
-            ZaloUi.setRowSub(defRow, vietnamese ? "Mặc định của Zalo (❤️) — chạm để chọn, giữ để đặt lại" : "Zalo default (❤️) — tap to pick, long-press to reset");
+            ZaloUi.setRowNote(ZaloUi.rowTitle(defRow), defLabel, vietnamese ? "Mặc định của Zalo (❤️) — chạm để chọn, giữ để đặt lại" : "Zalo default (❤️) — tap to pick, long-press to reset", darkMode);
             return true;
         });
         group.addView(defRow);
