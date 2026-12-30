@@ -303,14 +303,15 @@ internal val customLocationPickerPatch = patch {
             if-eqz v0, :fail
             check-cast p0, $LOCATION_PICKER_VIEW
             new-instance v0, ${model.itemType}
-            move-wide v1, p1
-            move-wide v3, p3
-            # v5 is p0: keep the picker in p4, the upper half of the longitude just copied.
+            # Ln9f.<init>(DD, id, title, "", address) takes (longitude, latitude) in Zalo 26.12.x!
+            move-wide v1, p3
+            move-wide v3, p1
+            # Keep picker in p4 (upper half of longitude already copied to v2) before writing v5..v8.
             move-object p4, p0
-            move-object v5, p5
-            move-object v6, p6
+            const-string v5, ""
+            move-object v6, p5
             const-string v7, ""
-            const-string v8, ""
+            move-object v8, p6
             invoke-direct/range {v0 .. v8}, ${model.itemType}-><init>(DDLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
             invoke-virtual {p4, v0}, $LOCATION_PICKER_VIEW->${model.sendMethodName}(${model.itemType})V
             const/4 v0, 0x1
@@ -330,8 +331,9 @@ internal val customLocationPickerPatch = patch {
                 check-cast p0, $LOCATION_PICKER_VIEW
                 iget-object v0, p0, $LOCATION_PICKER_VIEW->${model.currentItemFieldName}:${model.itemType}
                 if-eqz v0, :fail
-                iget-wide v1, v0, ${model.itemType}->${model.latFieldName}:D
-                iget-wide v3, v0, ${model.itemType}->${model.lngFieldName}:D
+                # doubleFields[0] (f) is longitude, doubleFields[1] (g) is latitude in Ln9f.
+                iget-wide v1, v0, ${model.itemType}->${model.lngFieldName}:D
+                iget-wide v3, v0, ${model.itemType}->${model.latFieldName}:D
                 const/4 v5, 0x0
                 aput-wide v1, p1, v5
                 const/4 v5, 0x1
