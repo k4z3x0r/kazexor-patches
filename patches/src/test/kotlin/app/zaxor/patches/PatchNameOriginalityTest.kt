@@ -113,7 +113,7 @@ class PatchNameOriginalityTest {
                 "photos" to 36,
                 "soundcloud" to 11,
                 "spotify" to 49,
-                "zalo" to 88,
+                "zalo" to 89,
             ),
             perAppNames.mapValues { it.value.size },
         )

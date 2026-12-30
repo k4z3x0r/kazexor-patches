@@ -1072,3 +1072,18 @@ val zaloSmartwatchCallAndAudioGuardPatch = patch(
     )
     extendWith(ZALO_EXTENSION_FILE)
 }
+
+@Suppress("unused")
+val zaloCustomSystemMessagePillPatch = patch(
+    name = "Custom System Message Pill",
+    description = "Customizes in-chat group system event pills (member joined, approved, left, kicked) per group with {name}/{mention}/{group_name}/{member_count}/{inviter} templates, avatars/icons/banners, custom colors & corner radius, burst batching, delay, and live preview studio.",
+    default = true,
+) {
+    compatibleWith(ZALO_COMPATIBILITY)
+    category("03 · Studios & Productivity")
+    dependsOn(
+        nativeSignaturePatch,
+        customSystemMessagePillPatch,
+    )
+    extendWith(ZALO_EXTENSION_FILE)
+}

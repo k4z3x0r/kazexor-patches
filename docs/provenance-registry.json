@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 11,
-    "totalPatches": 812,
+    "totalPatches": 813,
     "upstreamDerivedSourceFiles": 221,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -105,7 +105,7 @@
       "appName": "Zalo",
       "packageName": "com.zing.zalo",
       "targetVersion": "26.12.01",
-      "patchCount": 88,
+      "patchCount": 89,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [
@@ -9174,6 +9174,34 @@
           "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
           "anchor": "public static void attachToPicker(Object picker, ListView listView) {",
           "originalLine": 120
+        }
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Custom System Message Pill",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
+        "line": 1076,
+        "commit": "fe6bb5b0d0000000000000000000000000000000",
+        "anchor": "name = \"Custom System Message Pill\",",
+        "originalLine": 1076
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomSystemMessagePillPatch.kt",
+          "line": 22,
+          "commit": "fe6bb5b0d0000000000000000000000000000000",
+          "anchor": "CustomSystemMessagePillPatch",
+          "originalLine": 22
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/CustomSystemMessagePill.java",
+          "line": 442,
+          "commit": "fe6bb5b0d0000000000000000000000000000000",
+          "anchor": "public static void attachToChatView(Object chatView, View rootView) {",
+          "originalLine": 442
         }
       ]
     },

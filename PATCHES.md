@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.166.0-dev.2** (`dev`) · **812 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.166.0-dev.2** (`dev`) · **813 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -870,6 +870,7 @@
 | **Custom &amp; Per-Contact Notification Ringtones** | Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection. |
 | **Custom Location Picker (Map, Search &amp; Coordinates)** | Adds 'Send custom location' inside Zalo's chat location sheet with interactive map pinning, address search, coordinate/URL parsing, and recent pins. |
 | **Custom Reactions, Thanos Delete &amp; Disable Chat FX** | Unlocks custom &amp; native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects. |
+| **Custom System Message Pill** | Customizes in-chat group system event pills (member joined, approved, left, kicked) per group with {name}/{mention}/{group_name}/{member_count}/{inviter} templates, avatars/icons/banners, custom colors &amp; corner radius, burst batching, delay, and live preview studio. |
 | **Custom Wallpaper, Typeface, Font Scale &amp; Timestamps** | Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%. |
 | **Draft Countdown and Text Attachments** | Delay text sends, check the recipient and share long drafts as UTF-8 files after confirmation. |
 | **Dynamic Accent Colors, Bubble Text &amp; Avatar Comet** | Personalizes header gradients, dynamic accent themes, 5-target chat text &amp; bubble colors, and animated avatar comet rings. |

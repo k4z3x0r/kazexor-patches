@@ -267,6 +267,7 @@ public enum Patch {
     STRIP_PHOTO_EXIF("strip-photo-exif", "media.ExifStripper"),
     INLINE_MESSAGE_TRANSLATOR("inline-message-translator", "chat.MessageTranslator"),
     CUSTOM_LOCATION_PICKER("custom-location-picker", "chat.CustomLocationPicker", "chat.CustomLocationBridge"),
+    CUSTOM_SYSTEM_MESSAGE_PILL("custom-system-message-pill", "chat.CustomSystemMessagePill"),
     GROUP_NOTIFICATIONS_BY_CONVERSATION("group-notifications-by-conversation", "chat.ConversationNotifGrouping"),
     INBOX_TYPING_INDICATOR("inbox-typing-indicator", "chat.InboxTypingTracker"),
     CALL_AUDIO_ROUTE_GUARD("call-audio-route-guard", "call.CallAudioRouteGuard"),

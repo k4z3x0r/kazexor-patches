@@ -624,6 +624,8 @@ public final class ZaxorPrefs {
     public static final String CALL_SHIELD_SHARE_QUIET_VIPS = "call_shield_share_quiet_vips";
     /** Custom map & coordinate location picker inside Zalo's chat location sheet; default on. */
     public static final String CUSTOM_LOCATION_PICKER = "custom_location_picker";
+    /** Custom system message pill styling, templates, and batching in group chats; default off. */
+    public static final String CUSTOM_SYSTEM_MESSAGE_PILL = "custom_system_message_pill";
     /** Separate Zalo message notifications into per-conversation groups; default on. */
     public static final String GROUP_NOTIFS_BY_CONVERSATION = "group_notifs_by_conversation";
     /** Show live typing status in Zalo's inbox list rows; default on. */

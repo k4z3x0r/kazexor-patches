@@ -95,6 +95,10 @@ public final class Hits {
         ZaxorLog.hit(Patch.CUSTOM_LOCATION_PICKER);
     }
 
+    public static void customSystemMessagePill() {
+        ZaxorLog.hit(Patch.CUSTOM_SYSTEM_MESSAGE_PILL);
+    }
+
     public static void groupNotificationsByConversation() {
         ZaxorLog.hit(Patch.GROUP_NOTIFICATIONS_BY_CONVERSATION);
     }

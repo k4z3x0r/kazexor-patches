@@ -158,6 +158,7 @@ internal object PatchId {
     const val STRIP_PHOTO_EXIF = "strip-photo-exif"
     const val INLINE_MESSAGE_TRANSLATOR = "inline-message-translator"
     const val CUSTOM_LOCATION_PICKER = "custom-location-picker"
+    const val CUSTOM_SYSTEM_MESSAGE_PILL = "custom-system-message-pill"
     const val GROUP_NOTIFICATIONS_BY_CONVERSATION = "group-notifications-by-conversation"
     const val INBOX_TYPING_INDICATOR = "inbox-typing-indicator"
     const val CALL_AUDIO_ROUTE_GUARD = "call-audio-route-guard"

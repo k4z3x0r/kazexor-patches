@@ -404,6 +404,7 @@ public final class ZaxorSettingsPage {
     static final long FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT = 1L << 22;
     static final long FEATURE3_WATCH_AUDIO = 1L << 23;
     static final long FEATURE3_CONVERSATION_STYLE = 1L << 24;
+    static final long FEATURE3_CUSTOM_SYSTEM_MESSAGE_PILL = 1L << 25;
 
     private static final String PREF_MASK_1 = "_x0r_cached_mask_1";
     private static final String PREF_MASK_2 = "_x0r_cached_mask_2";
@@ -638,7 +639,7 @@ public final class ZaxorSettingsPage {
                 | FEATURE3_HIDDEN_CHAT_SHIELD
                 | FEATURE3_GROUP_NOTIFS_BY_CONVERSATION | FEATURE3_INBOX_TYPING_INDICATOR
                 | FEATURE3_CALL_AUDIO_ROUTE_GUARD | FEATURE3_SMARTWATCH_CALL_NOTICE
-                | FEATURE3_COMPOSER_ICON_ARRANGER)) != 0;
+                | FEATURE3_COMPOSER_ICON_ARRANGER | FEATURE3_CUSTOM_SYSTEM_MESSAGE_PILL)) != 0;
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
@@ -1522,6 +1523,22 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CUSTOM_LOCATION_PICKER, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(locRow), locLabel, locNote, darkMode);
             SettingsSearch.tagKeywords(locRow, "custom location map pin coordinates fake gps gui vi tri tuy chon ban do toa do");
+        }
+        if ((features3 & FEATURE3_CUSTOM_SYSTEM_MESSAGE_PILL) != 0) {
+            String pillLabel = vietnamese ? "Tùy chỉnh thông báo hệ thống (Pill)" : "Custom System Message Pill";
+            String pillNote = vietnamese
+                ? "Biến dòng thông báo vào/rời/duyệt nhóm thành thẻ bo tròn riêng từng nhóm với {name}, {mention}, ảnh nền, gom nhóm và xem trước"
+                : "Styles group join/leave/approval notices into custom rounded pills per group with placeholders, media, batching & live preview";
+            View pillRow = ZaloUi.toggleRow(list, context, pillLabel, "chat",
+                prefs.getBoolean(ZaxorPrefs.CUSTOM_SYSTEM_MESSAGE_PILL, false), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CUSTOM_SYSTEM_MESSAGE_PILL, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(pillRow), pillLabel, pillNote, darkMode);
+            SettingsSearch.tagKeywords(pillRow, "custom system message pill group join leave approved template tuy chinh thong bao he thong nhom");
+            String studioTitle = vietnamese ? "Mở Studio thông báo hệ thống & Xem trước" : "Open System Pill Studio & Live Preview";
+            View pillStudioBtn = ZaloUi.row(context, studioTitle, ZaloUi.zdsIcon(context, "palette", darkMode), true, darkMode, null);
+            pillStudioBtn.setOnClickListener(v -> app.zaxor.extension.zalo.chat.CustomSystemMessagePill.showStudioDialog(context));
+            list.addView(pillStudioBtn);
+            SettingsSearch.tagKeywords(pillStudioBtn, "system pill studio preview template");
         }
         if ((features3 & FEATURE3_GROUP_NOTIFS_BY_CONVERSATION) != 0) {
             String grpLabel = vietnamese ? "Tách thông báo theo từng cuộc trò chuyện" : "Separate notifications per conversation";

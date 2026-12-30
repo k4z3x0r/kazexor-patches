@@ -410,6 +410,10 @@ public final class ZaxorSettings {
         ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_CUSTOM_LOCATION_PICKER);
     }
 
+    public static void attachCustomSystemMessagePill(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CUSTOM_SYSTEM_MESSAGE_PILL);
+    }
+
     public static void attachGroupNotifsByConversation(View root, View anchor) {
         ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_GROUP_NOTIFS_BY_CONVERSATION);
     }

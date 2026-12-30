@@ -55,7 +55,7 @@ class CatalogTests(unittest.TestCase):
 
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 36,
-                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 88,
+                    'com.netflix.mediaclient': 50, 'com.zing.zalo': 89,
                     'com.facebook.orca': 203, 'com.booking': 9, 'com.instagram.android': 116,
                     'com.facebook.lite': 50, 'com.google.android.apps.maps': 50,
                     'com.spotify.music': 49, 'com.soundcloud.android': 11}
@@ -350,9 +350,10 @@ class CatalogTests(unittest.TestCase):
             "com.google.android.apps.maps", "com.spotify.music", "com.soundcloud.android"}}
         self.assertEqual(len(recorded), 479)
         zalo_registered = {(p["packageName"], p["name"]) for p in registry["patches"] if p["name"] in {
-            "Custom Location Picker (Map, Search & Coordinates)", "Per-Conversation Notifications & Inbox Typing",
+            "Custom Location Picker (Map, Search & Coordinates)", "Custom System Message Pill",
+            "Per-Conversation Notifications & Inbox Typing",
             "Smartwatch Call Notice & Bluetooth Audio Guard"} and p["classification"] == "ORIGINAL"}
-        self.assertEqual(len(zalo_registered), 3)
+        self.assertEqual(len(zalo_registered), 4)
         photos = json.loads((ROOT / "engineering/provenance-decisions/photos-stability-fixes.json").read_bytes())
         self.assertEqual((photos["package"], photos["classification"]), ("com.google.android.apps.photos", "ORIGINAL"))
         photos_registered = {(photos["package"], photos["patch"])}
