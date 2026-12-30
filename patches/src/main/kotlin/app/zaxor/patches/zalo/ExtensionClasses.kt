@@ -134,6 +134,11 @@ internal const val NOTIFICATION_SOUND_GUARD = "$EXTENSION/sound/NotificationSoun
 internal const val CAMERA_QUALITY_ENGINE = "$EXTENSION/media/CameraQualityEngine;"
 internal const val CHAT_FILE_KEEPER = "$EXTENSION/media/ChatFileKeeper;"
 internal const val CHAT_MEDIA_PURGER = "$EXTENSION/media/ChatMediaPurger;"
+internal const val ZAXOR_FILE_OPENER = "$EXTENSION/chat/ZaxorFileOpener;"
+internal const val ZAXOR_DOCUMENT_VIEWER = "$EXTENSION/chat/ZaxorDocumentViewer;"
+internal const val LONG_TEXT_FILE_SENDER = "$EXTENSION/chat/LongTextFileSender;"
+internal const val CHAT_ROW_HIGHLIGHTER = "$EXTENSION/messages/ChatRowHighlighter;"
+internal const val FAKE_GROUP_ROLE_CONTROLLER = "$EXTENSION/chat/FakeGroupRoleController;"
 
 /** Descriptor prefix of every extension class; methods under it are Zaxor code, not Zalo code. */
 internal const val EXTENSION_DESCRIPTOR_PREFIX = "$EXTENSION/"

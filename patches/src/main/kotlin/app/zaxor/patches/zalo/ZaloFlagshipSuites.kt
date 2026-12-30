@@ -342,6 +342,8 @@ val zaloFileKeeperMediaPurgePatch = patch(
     dependsOn(
         nativeSignaturePatch,
         chatFileKeeperPatch,
+        installApkFilesPatch,
+        openDocumentsInAppPatch,
         deleteAllChatMediaPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
@@ -508,6 +510,7 @@ val zaloGroupNicknamesQuickRenamePatch = patch(
     dependsOn(
         nativeSignaturePatch,
         enableGroupNicknamesPatch,
+        fakeGroupRolePatch,
         quickRenameInChatHeaderPatch,
     )
     extendWith(ZALO_EXTENSION_FILE)
@@ -554,6 +557,7 @@ val zaloRichComposerVnCalculatorPatch = patch(
     dependsOn(
         nativeSignaturePatch,
         richTextFormattingPatch,
+        sendLongTextAsFilePatch,
         unlimitedQuickMessagesPatch,
         messageInputLinesPatch,
         composerIconArrangerPatch,
@@ -735,6 +739,7 @@ val zaloInboxBoxesOaDeclutterPatch = patch(
     dependsOn(
         cleanChatListPatch,
         compactInboxLayoutPatch,
+        highlightChatsPatch,
         hideMediaBoxPatch,
         hideBusinessBoxPatch,
     )

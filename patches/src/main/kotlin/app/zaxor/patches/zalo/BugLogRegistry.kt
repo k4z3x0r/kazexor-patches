@@ -212,6 +212,11 @@ internal object PatchId {
     const val READABLE_CHAT_RESUME_BUTTON = "readable-chat-resume-button"
     const val READABLE_MENTION_JUMP_BUTTONS = "readable-mention-jump-buttons"
     const val READABLE_PHOTO_SELECTION_COUNT = "readable-photo-selection-count"
+    const val INSTALL_APK_FILES_FROM_CHATS = "install-apk-files-from-chats"
+    const val OPEN_DOCUMENTS_IN_APP = "open-documents-in-app"
+    const val SEND_LONG_TEXT_AS_FILE = "send-long-text-as-file"
+    const val HIGHLIGHT_CHATS = "highlight-chats"
+    const val FAKE_GROUP_ROLE = "fake-group-role"
 }
 
 private class BugLogRegistry {

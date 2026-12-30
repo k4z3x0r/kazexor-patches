@@ -262,6 +262,7 @@ public final class RecordingLibrary {
 
     /** Called by {@code ChatInfoRows} when {@code CallRecordingPatch} is applied. */
     public static void registerChatInfoRows() {
+        registerMessageMenu();
         ChatInfoRows.register(new ChatInfoRows.Feature() {
             @Override public Patch patch() { return Patch.CALL_RECORDING; }
             @Override public int[] ids() { return new int[] { CHAT_INFO_ROW_ID }; }
@@ -289,6 +290,42 @@ public final class RecordingLibrary {
             public boolean onClick(int id, ChatInfoRows.Chat chat) {
                 showForConversation(null, chat.uid, chat.name());
                 return false;
+            }
+        });
+    }
+
+    private static volatile boolean messageMenuRegistered;
+
+    /** Adds a "Play call recordings" entry to the message long-press menu when recordings exist for the chat. */
+    public static void registerMessageMenu() {
+        if (messageMenuRegistered) return;
+        messageMenuRegistered = true;
+        MessageMenuRegistry.register(new MessageMenuRegistry.Feature() {
+            private static final int PLAY_RECORDING_MENU_ID = 0x7a78_0201;
+
+            @Override public Patch patch() { return Patch.CALL_RECORDING; }
+            @Override public int[] ids() { return new int[] { PLAY_RECORDING_MENU_ID }; }
+
+            @Override
+            public void addItems(MessageMenuRegistry.Message msg, List<MessageMenuRegistry.Item> items) {
+                if (msg == null || msg.convId == null || msg.convId.isEmpty()) return;
+                Context context = ZaloEnv.appContext(Patch.CALL_RECORDING);
+                if (!isCallRecordingEnabled(context)) return;
+                if (CallRecordingIndex.countForConversationCached(context, msg.convId, null) <= 0) return;
+                boolean vi = ZaloEnv.isVietnamese(Patch.CALL_RECORDING, context);
+                int icon = MessageMenuRegistry.resolveDrawableId(context, "zds_ic_call_line_24", "zds_ic_mic_line_24");
+                items.add(new MessageMenuRegistry.Item(
+                    PLAY_RECORDING_MENU_ID,
+                    icon,
+                    vi ? "Nghe ghi âm cuộc gọi" : "Play call recordings"
+                ));
+            }
+
+            @Override
+            public boolean onClick(int id, MessageMenuRegistry.Message msg) {
+                if (id != PLAY_RECORDING_MENU_ID || msg == null || msg.convId == null) return false;
+                showForConversation(null, msg.convId, null);
+                return true;
             }
         });
     }

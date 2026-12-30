@@ -348,7 +348,12 @@ public enum Patch {
     QUIET_REACTION_PICKER("quiet-reaction-picker"),
     READABLE_CHAT_RESUME_BUTTON("readable-chat-resume-button"),
     READABLE_MENTION_JUMP_BUTTONS("readable-mention-jump-buttons"),
-    READABLE_PHOTO_SELECTION_COUNT("readable-photo-selection-count", "media.SelectedPhotoReview");
+    READABLE_PHOTO_SELECTION_COUNT("readable-photo-selection-count", "media.SelectedPhotoReview"),
+    INSTALL_APK_FILES_FROM_CHATS("install-apk-files-from-chats", "chat.ZaxorFileOpener"),
+    OPEN_DOCUMENTS_IN_APP("open-documents-in-app", "chat.ZaxorDocumentViewer", "chat.ZaxorDocumentViewerActivity"),
+    SEND_LONG_TEXT_AS_FILE("send-long-text-as-file", "chat.LongTextFileSender"),
+    HIGHLIGHT_CHATS("highlight-chats", "messages.ChatRowHighlighter"),
+    FAKE_GROUP_ROLE("fake-group-role", "chat.FakeGroupRoleController");
 
     static final String EXTENSION_PACKAGE = "app.zaxor.extension.zalo.";
 
