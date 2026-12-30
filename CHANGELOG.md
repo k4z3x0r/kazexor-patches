@@ -1,3 +1,14 @@
+## [1.167.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.0...v1.167.1-dev.1) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* **zalo,netflix:** fix HighlightChats row binding/menu ([#445](https://github.com/k4z3x0r/kazexor-patches/issues/445)) and HidePauseAds ClassCastException ([#444](https://github.com/k4z3x0r/kazexor-patches/issues/444)) ([37c5928](https://github.com/k4z3x0r/kazexor-patches/commit/37c592897a4cea6a45d790a727d063ee18e80b58))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.1/NOTICE)
+
 ## [1.167.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.2...v1.167.0) (2026-12-30)
 
 ### ✨ New Features
