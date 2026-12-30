@@ -7,7 +7,7 @@
   "summary": {
     "totalApplications": 11,
     "totalPatches": 813,
-    "upstreamDerivedSourceFiles": 221,
+    "upstreamDerivedSourceFiles": 236,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
@@ -2057,6 +2057,127 @@
         "https://github.com/pablobaro/pablobaro-morphe-patches",
         "https://github.com/sircoderin/morphe-patches",
         "https://github.com/spicetify/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/microg/GmailMicrogSupportPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailAccountSwitcherVisibilityPatch.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Mlkem/Morphe"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailConstants.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches",
+        "https://github.com/Mlkem/Morphe"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailDexUtils.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailAccountVisibility.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/Mlkem/Morphe"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailAvatars.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailBackgroundSync.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailDone.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailLinks.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailMarkRead.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailNeedsMicrogActivity.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailPush.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
+      ]
+    },
+    {
+      "path": "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailSafe.java",
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches"
       ]
     }
   ],

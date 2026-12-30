@@ -391,6 +391,20 @@
       },
       "historicalVersions": [],
       "researchPath": "research/apps/soundcloud"
+    },
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "packageName": "com.google.android.gm",
+      "activeBaseline": {
+        "versionName": "2026.11.09.1019722178.Release",
+        "versionCode": 66177385,
+        "minSdk": 32,
+        "targetSdk": 37,
+        "apkFileType": "APKM",
+        "baseApkSha256": "0e67a9fdae19e252e286aadff7cec7488cd07ad9c919fcd460d38f4e556d29cc",
+        "verified": true
+      }
     }
   ]
 }
