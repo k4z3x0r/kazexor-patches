@@ -1,3 +1,20 @@
+## [1.166.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0-dev.3...v1.166.0-dev.4) (2026-12-30)
+
+### ✨ New Features
+
+* **zalo:** add APK installer, doc viewer, long-text export, default reaction, call playback, and chat highlight ([5c6c42d](https://github.com/k4z3x0r/kazexor-patches/commit/5c6c42dec776ae10f519ad4b918e8dc360254ef3))
+
+### 🐛 Bug Fixes
+
+* **zalo:** align MessageMenuRegistry, ConversationMenuRegistry, and ZaloUi calls ([0a36694](https://github.com/k4z3x0r/kazexor-patches/commit/0a36694bafd6d002b7146502c035f67ca9a4deb6))
+* **zalo:** call ZaxorExtras.isZStyleBusinessHidden in HideZStyleBusinessPatch ([07fff1c](https://github.com/k4z3x0r/kazexor-patches/commit/07fff1caa85689925901a4759af50b4b31c594ac))
+* **zalo:** fix swapped lng/lat in CustomLocationPicker and static junit imports ([db6e063](https://github.com/k4z3x0r/kazexor-patches/commit/db6e063a396091afbfefc99c31e17f2cadfa500c))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.4/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.4/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.4/NOTICE)
+
 ## [1.166.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0-dev.2...v1.166.0-dev.3) (2026-12-30)
 
 ### ✨ New Features
