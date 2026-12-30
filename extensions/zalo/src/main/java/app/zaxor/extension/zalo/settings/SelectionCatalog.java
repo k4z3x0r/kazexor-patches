@@ -83,7 +83,7 @@ final class SelectionCatalog {
         new SelectionReview("Highlighted Chat Filter", true, "71cc45cd", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.COMPACT_INBOX_LAYOUT, Patch.HIGHLIGHTED_CHAT_FILTER),
         new SelectionReview("Inbox Privacy Declutter & Compact Layout", true, "3ea9e5a2, 5f61326b, c9c28a0c", "",
-            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.CLEAN_CHAT_LIST, Patch.COMPACT_INBOX_LAYOUT, Patch.CONVERSATION_GLASS_MENU, Patch.HIDE_BUSINESS_BOX_IN_MESSAGES, Patch.HIDE_MEDIA_BOX_IN_MESSAGES, Patch.HIGHLIGHT_CHATS, Patch.LIQUID_GLASS_NAVIGATION_BAR, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
+            SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BUG_LOG, Patch.CHAT_MEDIA_CACHE_BREAKDOWN, Patch.CLEAN_CHAT_LIST, Patch.COMPACT_INBOX_LAYOUT, Patch.HIDE_BUSINESS_BOX_IN_MESSAGES, Patch.HIDE_MEDIA_BOX_IN_MESSAGES, Patch.HIGHLIGHT_CHATS, Patch.NATIVE_SIGNATURE_FIX, Patch.RESTORE_DEV_TOOLS_MENU),
         new SelectionReview("Inline 8-Language Chat Translator & Smart Auto-Reply", true, "d11c270e", "",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.INLINE_MESSAGE_TRANSLATOR, Patch.SMART_AUTO_REPLY),
         new SelectionReview("Local OA List and Timed Chat Mute", true, "71cc45cd", "BLUETOOTH_CONNECT",

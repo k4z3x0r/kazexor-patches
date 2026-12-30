@@ -6,18 +6,19 @@ package app.zaxor.extension.zalo.messages;
 
 import android.content.Context;
 import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
+import android.widget.Toast;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -30,19 +31,15 @@ import app.zaxor.extension.zalo.ui.ZaloUi;
 /**
  * Independent Aurora-styled chat row highlighter.
  * Lets the user long-press any conversation in the inbox to toggle a soft
- * Aurora highlight accent and left-edge indicator bar without altering unread state.
+ * Aurora highlight accent and border without altering unread state.
  */
 public final class ChatRowHighlighter {
     private static final String TAG = "ChatRowHighlighter";
     private static final int MENU_ITEM_ID = 0x7a78_0301;
-    private static final Paint FILL_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Paint BAR_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final int ORIG_BG_TAG = 0x7a78_0302;
+    private static final int HIGHLIGHT_ACTIVE_TAG = 0x7a78_0303;
+    private static final WeakHashMap<View, String> BOUND_ROWS = new WeakHashMap<>();
     private static volatile boolean menuRegistered;
-
-    static {
-        FILL_PAINT.setStyle(Paint.Style.FILL);
-        BAR_PAINT.setStyle(Paint.Style.FILL);
-    }
 
     private ChatRowHighlighter() { }
 
@@ -101,48 +98,72 @@ public final class ChatRowHighlighter {
             @Override
             public boolean handleClick(int itemId, Object menuView, Context context, String convId, Object conversationRow) {
                 if (itemId != MENU_ITEM_ID) return false;
-                toggleHighlight(context, convId);
+                Context ctx = context != null ? context : ZaloEnv.appContext(Patch.HIGHLIGHT_CHATS);
+                if (ctx == null || convId == null || convId.isEmpty()) return false;
+                boolean active = toggleHighlight(ctx, convId);
+                boolean vi = ZaloEnv.isVietnamese(Patch.HIGHLIGHT_CHATS, ctx);
+                Toast.makeText(
+                    ctx,
+                    active
+                        ? (vi ? "Đã đánh dấu nổi bật (Aurora)" : "Chat highlighted (Aurora)")
+                        : (vi ? "Đã bỏ đánh dấu nổi bật" : "Chat highlight removed"),
+                    Toast.LENGTH_SHORT
+                ).show();
+                refreshVisibleRows(convId, active);
                 return true;
             }
         });
     }
 
     public static void onBindRow(View rowView, Object rowModel) {
-        if (rowView == null || rowModel == null) return;
+        if (rowView == null) return;
         try {
             String convId = extractConvIdFromModel(rowModel);
-            rowView.setTag(MENU_ITEM_ID, (convId != null && !convId.isEmpty()) ? convId : null);
+            synchronized (BOUND_ROWS) {
+                if (convId != null && !convId.isEmpty()) {
+                    BOUND_ROWS.put(rowView, convId);
+                } else {
+                    BOUND_ROWS.remove(rowView);
+                }
+            }
+            boolean active = convId != null && !convId.isEmpty() && isHighlighted(rowView.getContext(), convId);
+            applyVisual(rowView, active);
         } catch (Throwable err) {
             ZaxorLog.swallowedOnce(Patch.HIGHLIGHT_CHATS, TAG, "onBindRow failed", err);
         }
     }
 
-    public static void drawHighlightOverlay(View rowView, Canvas canvas) {
-        if (rowView == null || canvas == null) return;
-        try {
-            Object tag = rowView.getTag(MENU_ITEM_ID);
-            if (!(tag instanceof String)) return;
-            String convId = (String) tag;
-            Context context = rowView.getContext();
-            if (!isHighlighted(context, convId)) return;
+    private static void refreshVisibleRows(String targetConvId, boolean active) {
+        synchronized (BOUND_ROWS) {
+            for (Map.Entry<View, String> entry : BOUND_ROWS.entrySet()) {
+                View v = entry.getKey();
+                if (v != null && targetConvId.equals(entry.getValue())) {
+                    v.post(() -> applyVisual(v, active));
+                }
+            }
+        }
+    }
 
-            boolean dark = isDarkUi(context);
-            FILL_PAINT.setColor(dark ? 0x1F38BDF8 : 0x140068FF);
-            BAR_PAINT.setColor(dark ? 0xFF38BDF8 : 0xFF0068FF);
-
-            int w = rowView.getWidth();
-            int h = rowView.getHeight();
-            if (w <= 0 || h <= 0) return;
-
-            float padV = ZaloUi.px(context, 3);
-            float barW = ZaloUi.px(context, 3);
-            float radius = ZaloUi.px(context, 8);
-            RectF bg = new RectF(0, padV, w, h - padV);
-            canvas.drawRoundRect(bg, radius, radius, FILL_PAINT);
-            RectF bar = new RectF(0, padV + radius * 0.5f, barW, h - padV - radius * 0.5f);
-            canvas.drawRoundRect(bar, barW * 0.5f, barW * 0.5f, BAR_PAINT);
-        } catch (Throwable err) {
-            ZaxorLog.swallowedOnce(Patch.HIGHLIGHT_CHATS, TAG, "drawHighlightOverlay failed", err);
+    private static void applyVisual(View rowView, boolean active) {
+        Boolean wasActive = (Boolean) rowView.getTag(HIGHLIGHT_ACTIVE_TAG);
+        if (active) {
+            if (wasActive == null || !wasActive) {
+                if (rowView.getTag(ORIG_BG_TAG) == null && rowView.getBackground() != null) {
+                    rowView.setTag(ORIG_BG_TAG, rowView.getBackground());
+                }
+                Context ctx = rowView.getContext();
+                boolean dark = isDarkUi(ctx);
+                GradientDrawable bg = new GradientDrawable();
+                bg.setCornerRadius(ZaloUi.px(ctx, 10));
+                bg.setColor(dark ? 0x2238BDF8 : 0x160068FF);
+                bg.setStroke(ZaloUi.px(ctx, 1), dark ? 0xAA38BDF8 : 0x990068FF);
+                rowView.setBackground(bg);
+                rowView.setTag(HIGHLIGHT_ACTIVE_TAG, Boolean.TRUE);
+            }
+        } else if (Boolean.TRUE.equals(wasActive)) {
+            Object orig = rowView.getTag(ORIG_BG_TAG);
+            rowView.setBackground(orig instanceof Drawable ? (Drawable) orig : null);
+            rowView.setTag(HIGHLIGHT_ACTIVE_TAG, Boolean.FALSE);
         }
     }
 
