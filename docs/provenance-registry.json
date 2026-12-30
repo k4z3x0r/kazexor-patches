@@ -9291,10 +9291,10 @@
         },
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/CustomLocationPicker.java",
-          "line": 120,
+          "line": 123,
           "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
           "anchor": "public static void attachToPicker(Object picker, ListView listView) {",
-          "originalLine": 120
+          "originalLine": 123
         }
       ]
     },
@@ -9304,25 +9304,25 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
-        "line": 1076,
+        "line": 1078,
         "commit": "fe6bb5b0d0000000000000000000000000000000",
         "anchor": "name = \"Custom System Message Pill\",",
-        "originalLine": 1076
+        "originalLine": 1078
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomSystemMessagePillPatch.kt",
           "line": 22,
           "commit": "fe6bb5b0d0000000000000000000000000000000",
-          "anchor": "CustomSystemMessagePillPatch",
+          "anchor": "\"invoke-static {p0, p1}, $CUSTOM_SYSTEM_MESSAGE_PILL->attachToChatView(Ljava/lang/Object;Landroid/view/View;)V\",",
           "originalLine": 22
         },
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/CustomSystemMessagePill.java",
-          "line": 442,
+          "line": 439,
           "commit": "fe6bb5b0d0000000000000000000000000000000",
           "anchor": "public static void attachToChatView(Object chatView, View rootView) {",
-          "originalLine": 442
+          "originalLine": 439
         }
       ]
     },
