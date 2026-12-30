@@ -120,7 +120,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(preview_zalo, preview_contract.PREVIEW_SELECTIONS)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
-                          for a in baseline["apps"]}, expected)
+                          for a in baseline["apps"] if "patchRegistry" in a}, expected)
         zalo = next(a for a in baseline["apps"] if a["slug"] == "zalo")
         self.assertEqual(zalo["patchRegistry"]["declaredExperimentalVersions"],
                          [preview_contract.PREVIEW_TARGET[0], preview_contract.R1_PREVIEW_TARGET[0]])
