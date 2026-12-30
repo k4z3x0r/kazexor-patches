@@ -592,6 +592,40 @@
       "options": []
     },
     {
+      "name": "Account switcher visibility",
+      "description": "Hide or show individual accounts in Gmail's account switcher via Gmail X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: https://github.com/Mlkem/Morphe).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ad, Ask Maps & Sign-In Prompt Declutter + Debug Export",
       "description": "Cleanly hides sponsored ad cards, Ask Maps promo chips, sign-in nags, and redundant account items, plus 1-tap runtime diagnostic snapshot export.",
       "default": true,
@@ -813,6 +847,68 @@
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Add microG-RE support",
+      "description": "Builds Gmail X0R side-by-side next to stock Gmail with MicroG-RE sign-in, push routing, and background sync (strictly preserves Play Protect checks; non-root; GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": false,
+      "category": "MicroG-RE",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "keepIconAndName",
+          "title": "Keep Gmail's icon and name",
+          "description": "No microG badge on the icon and no \"microG\" in the name. Still a separate app.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "The package microG Gmail installs under. com.google.android.gm only on phones without built-in Gmail.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "app.zaxor.android.gm.microg",
+          "values": null
+        },
+        {
+          "key": "syncMinutes",
+          "title": "Background sync (minutes)",
+          "description": "Extra mail check besides push (push needs MicroG-RE 7.4.0+). 0 = off.",
+          "required": true,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 15,
           "values": null
         }
       ]
@@ -1784,6 +1880,40 @@
       "options": []
     },
     {
+      "name": "Biometric & PIN mail lock",
+      "description": "Original X0R non-root local BiometricPrompt and Android Device-Credential lock for Gmail with configurable grace period (excluded from JSON backups).",
+      "default": false,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Biometric App Lock & Recents Privacy Shield",
       "description": "Protects Google Maps with fail-closed Biometric/PIN lock (AuroraBackGuard API 33–38) and blanks previews in Android Recents.",
       "default": true,
@@ -1901,6 +2031,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Black theme",
+      "description": "Pure #000000 AMOLED dark mode for Gmail Material 3 surfaces and message WebView stylesheets (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": false,
+      "category": "Theme & Layout",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -2138,6 +2302,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block remote images",
+      "description": "Live-toggleably sets account external images to Ask before displaying so tracking pixels do not load automatically (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -2786,6 +2984,50 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Change app name",
+      "description": "Renames Gmail cleanly on the home screen and app switcher without disturbing localized in-app text (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": false,
+      "category": "Display & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "appName",
+          "title": "App name",
+          "description": "Shown on the home screen and in the app switcher.",
+          "required": true,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "Mail",
+          "values": null
+        }
+      ]
     },
     {
       "name": "Chat & Profile menu declutter suite",
@@ -3850,6 +4092,40 @@
               },
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Confirm before Send & Delete",
+      "description": "Original X0R live-toggleable confirmation guard preventing accidental email sends or conversation deletions.",
+      "default": false,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -5771,6 +6047,40 @@
       "options": []
     },
     {
+      "name": "Display comfort & Floating X0R pill",
+      "description": "Original X0R OLED warm eye-comfort dimmer, Keep Screen Awake, 120Hz+ preferred refresh rate, non-blocking draggable X0R launcher pill, and CrashGuard Safe Mode diagnostics.",
+      "default": true,
+      "category": "Display & System",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Double-Back to Exit Navigation Guard",
       "description": "Requires pressing Back twice on MapsActivity so accidental back gestures never abort active navigation.",
       "default": true,
@@ -6379,6 +6689,84 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "External link safety guard",
+      "description": "Original X0R opt-in link preview dialog displaying the cleaned destination host before opening external http(s) links from email messages.",
+      "default": false,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Extra compact list",
+      "description": "Tightens the conversation list across all densities so more mail fits on screen, with optional live-toggleable square avatars (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": false,
+      "category": "Theme & Layout",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "squareAvatars",
+          "title": "Square sender pictures",
+          "description": "Sender pictures in the conversation list as classic rounded squares (live-toggleable in Aurora Hub).",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Facebook Lite Anti-Phishing Punycode Guard",
@@ -8669,6 +9057,40 @@
       "options": []
     },
     {
+      "name": "Hide AI",
+      "description": "Hides Gemini, Help me write, Polish, summaries, AI inbox, search/toolbar/Meet Gemini buttons while keeping scheduling & calendar detection (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Inbox & AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide AI & Gemini tools",
       "description": "[6 Features] • Live Toggleable Hiding of Ask Photos • Gemini Integration • Help Me Edit • Magic Editor • Remix & Photo-to-Video • Generative Create Tools",
       "default": true,
@@ -9356,6 +9778,40 @@
       "options": []
     },
     {
+      "name": "Hide ads",
+      "description": "Live-toggleable removal of sponsored mail from Primary, Promotions, and Social tabs (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide audiobooks upsell & podcast hero shelves",
       "description": "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in Aurora Hub).",
       "default": true,
@@ -9385,6 +9841,40 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide bottom Meet & Chat tabs",
+      "description": "Original X0R live-toggleable option hiding Gmail's bottom Chat, Spaces, and Meet navigation bar for a clean Mail-focused inbox.",
+      "default": false,
+      "category": "Inbox & AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -9574,6 +10064,40 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide upsells",
+      "description": "Hides dismissible storage nags, Google One storage cards, Gemini AI Pro promos, and Workspace offers while preserving critical storage-full alerts (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Inbox & AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -20296,6 +20820,40 @@
       "options": []
     },
     {
+      "name": "Mark as read in notifications",
+      "description": "Live-toggleably adds a native Mark as read button to new-mail notifications for Exchange, IMAP, and POP3 accounts (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Inbox & AI",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Mark chats read locally when opened",
       "description": "Marks conversations read locally on your phone (clearing bold text and badge counts) whenever Hide read receipts holds back Seen on chat open. [Toggle in Settings: Live]",
       "default": true,
@@ -23934,6 +24492,40 @@
       "options": []
     },
     {
+      "name": "Privacy recents shield",
+      "description": "Original X0R live-toggleable FLAG_SECURE privacy shield hiding sensitive Gmail messages in Android Recents and screenshots.",
+      "default": false,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Pro AI video boost, stabilization & relighting",
       "description": "Unlocks hidden Pro editor pipelines including Video Boost, Spotlight HDRNet/Kalman smoothing, Portrait Relighting high-res EPI, Sky native decrypt, Best Take face-count bypass, and cancellable video stabilization. [Off by default, toggle live in Aurora X0R]",
       "default": true,
@@ -24828,6 +25420,40 @@
       ]
     },
     {
+      "name": "Remove telemetry",
+      "description": "Stops Clearcut/Primes/Cronet telemetry, surveys, promo fetches, GrowthKit, and live-toggleable link-click tracking (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Repair chat-head inline video playback",
       "description": "Uses TextureView over SurfaceView for videos in chat heads and Groot players to prevent black or stuck video frames (null-safe). [Toggle in Settings: Live]",
       "default": true,
@@ -25424,6 +26050,40 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Settings menu",
+      "description": "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill.",
+      "default": true,
+      "category": "Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -27619,6 +28279,40 @@
       "options": []
     },
     {
+      "name": "Strip link trackers",
+      "description": "Live-toggleably opens links without Google's redirect and without utm/click-tracking parameters while preserving phishing warnings (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Strip photo GPS & EXIF before send",
       "description": "Losslessly strips GPS coordinates, camera make/model, serial number, timestamps, IPTC, and XMP metadata from JPEG photos before sending while preserving image pixels and orientation. [Toggle in Settings: Live]",
       "default": true,
@@ -28387,6 +29081,40 @@
               },
               "isExperimental": true,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Turn off Smart Compose",
+      "description": "Live-toggleably turns off Smart Compose and Smart Reply so typed drafts are not sent to Google for suggestions (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).",
+      "default": true,
+      "category": "Privacy & Security",
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.gm",
+          "name": "Gmail",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.11.09.1019722178.Release",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
               "description": null
             }
           ]

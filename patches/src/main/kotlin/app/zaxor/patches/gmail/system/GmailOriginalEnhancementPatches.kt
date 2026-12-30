@@ -35,7 +35,7 @@ val gmailHideMeetChatTabsPatch = bytecodePatch(
 
 @Suppress("unused")
 val gmailBiometricAppLockPatch = bytecodePatch(
-    name = "Biometric & PIN app lock",
+    name = "Biometric & PIN mail lock",
     description = "Original X0R non-root local BiometricPrompt and Android Device-Credential lock for Gmail with configurable grace period (excluded from JSON backups).",
     default = false,
 ) {

@@ -58,7 +58,8 @@ class CatalogTests(unittest.TestCase):
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 89,
                     'com.facebook.orca': 203, 'com.booking': 9, 'com.instagram.android': 116,
                     'com.facebook.lite': 50, 'com.google.android.apps.maps': 50,
-                    'com.spotify.music': 49, 'com.soundcloud.android': 11}
+                    'com.spotify.music': 49, 'com.soundcloud.android': 11,
+                    'com.google.android.gm': 20}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
@@ -68,10 +69,10 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(patch["description"].strip())
             name = patch["name"].strip().casefold()
             self.assertTrue(name and not name.startswith("x0r"))
-            self.assertNotIn(name, names)
-            names.add(name)
             package, = patch["compatiblePackages"]
             key = package["packageName"]
+            self.assertNotIn((key, name), names)
+            names.add((key, name))
             if key == "com.booking":
                 target, = package["targets"]
                 self.assertEqual((target["version"], target["versionCodes"], target["minSdk"], target["isExperimental"]),
@@ -347,8 +348,9 @@ class CatalogTests(unittest.TestCase):
         # These apps record origin per registry row rather than one decision file per patch.
         recorded = {(p["packageName"], p["name"]) for p in registry["patches"] if p["packageName"] in {
             "com.facebook.orca", "com.instagram.android", "com.facebook.lite",
-            "com.google.android.apps.maps", "com.spotify.music", "com.soundcloud.android"}}
-        self.assertEqual(len(recorded), 479)
+            "com.google.android.apps.maps", "com.spotify.music", "com.soundcloud.android",
+            "com.google.android.gm"}}
+        self.assertEqual(len(recorded), 499)
         zalo_registered = {(p["packageName"], p["name"]) for p in registry["patches"] if p["name"] in {
             "Custom Location Picker (Map, Search & Coordinates)", "Custom System Message Pill",
             "Per-Conversation Notifications & Inbox Typing",

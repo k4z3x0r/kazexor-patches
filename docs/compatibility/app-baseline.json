@@ -4,8 +4,8 @@
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "catalogVersion": "1.165.0-dev.16",
   "summary": {
-    "totalApps": 11,
-    "totalPatches": 812,
+    "totalApps": 12,
+    "totalPatches": 833,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 0,
     "deviceVerifiedApps": 0,
@@ -404,6 +404,14 @@
         "apkFileType": "APKM",
         "baseApkSha256": "0e67a9fdae19e252e286aadff7cec7488cd07ad9c919fcd460d38f4e556d29cc",
         "verified": true
+      },
+      "appName": "Gmail",
+      "patchRegistry": {
+        "patchCount": 20,
+        "declaredStableVersions": [
+          "2026.11.09.1019722178.Release"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailConstants.kt"
       }
     }
   ]

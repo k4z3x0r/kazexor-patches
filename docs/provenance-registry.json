@@ -5,8 +5,8 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 11,
-    "totalPatches": 813,
+    "totalApplications": 12,
+    "totalPatches": 833,
     "upstreamDerivedSourceFiles": 236,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -242,6 +242,20 @@
       ],
       "evidence": "Restored by 8353fbf8b. Files carrying earlier upstream code are listed under upstreamDerivedFiles with their credit headers. Other sources were compared with the credited versions in repository history on 2026-12-29.",
       "patchCount": 11
+    },
+    {
+      "slug": "gmail",
+      "appName": "Gmail",
+      "packageName": "com.google.android.gm",
+      "targetVersion": "2026.11.09.1019722178.Release",
+      "patchCount": 20,
+      "classification": "VERIFIED_UPSTREAM_DERIVED",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [
+        "https://github.com/bearinmindcat/morphe-patches",
+        "https://github.com/Mlkem/Morphe"
+      ],
+      "evidence": "Gmail X0R patches derived from bearinmindcat/morphe-patches and Mlkem/Morphe combined with original KazeXor Aurora v7.0 hub, biometric app lock, display comfort, and floating diagnostics pill."
     }
   ],
   "removedComponents": [
@@ -22151,6 +22165,486 @@
       ],
       "upstream": [],
       "note": "No earlier source credit for this code in repository history and no shared run with a credited version; compared 2026-12-29."
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Add microG-RE support",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/microg/GmailMicrogSupportPatch.kt",
+        "line": 337,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Add microG-RE support\",",
+        "originalLine": 337
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/microg/GmailMicrogSupportPatch.kt",
+          "line": 337,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Add microG-RE support\",",
+          "originalLine": 337
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Account switcher visibility",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailAccountSwitcherVisibilityPatch.kt",
+        "line": 35,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Account switcher visibility\",",
+        "originalLine": 35
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailAccountSwitcherVisibilityPatch.kt",
+          "line": 35,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Account switcher visibility\",",
+          "originalLine": 35
+        }
+      ],
+      "upstream": [
+        "https://github.com/Mlkem/Morphe/tree/a7adf20838df662407ee2b5d45b4316cec023173"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Hide ads",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 59,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Hide ads\",",
+        "originalLine": 59
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 59,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Hide ads\",",
+          "originalLine": 59
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Remove telemetry",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 197,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Remove telemetry\",",
+        "originalLine": 197
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 197,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Remove telemetry\",",
+          "originalLine": 197
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Block remote images",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 298,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Block remote images\",",
+        "originalLine": 298
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 298,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Block remote images\",",
+          "originalLine": 298
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Strip link trackers",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 364,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Strip link trackers\",",
+        "originalLine": 364
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 364,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Strip link trackers\",",
+          "originalLine": 364
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Turn off Smart Compose",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 396,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Turn off Smart Compose\",",
+        "originalLine": 396
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 396,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Turn off Smart Compose\",",
+          "originalLine": 396
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "External link safety guard",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+        "line": 434,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"External link safety guard\",",
+        "originalLine": 434
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt",
+          "line": 434,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"External link safety guard\",",
+          "originalLine": 434
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Settings menu",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/settings/GmailSettingsMenuPatch.kt",
+        "line": 41,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Settings menu\",",
+        "originalLine": 41
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/settings/GmailSettingsMenuPatch.kt",
+          "line": 41,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Settings menu\",",
+          "originalLine": 41
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Hide bottom Meet & Chat tabs",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+        "line": 22,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Hide bottom Meet & Chat tabs\",",
+        "originalLine": 22
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+          "line": 22,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Hide bottom Meet & Chat tabs\",",
+          "originalLine": 22
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Biometric & PIN mail lock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+        "line": 38,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Biometric & PIN mail lock\",",
+        "originalLine": 38
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+          "line": 38,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Biometric & PIN mail lock\",",
+          "originalLine": 38
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Privacy recents shield",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+        "line": 54,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Privacy recents shield\",",
+        "originalLine": 54
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+          "line": 54,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Privacy recents shield\",",
+          "originalLine": 54
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Confirm before Send & Delete",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+        "line": 70,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Confirm before Send & Delete\",",
+        "originalLine": 70
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+          "line": 70,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Confirm before Send & Delete\",",
+          "originalLine": 70
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Display comfort & Floating X0R pill",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+        "line": 86,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Display comfort & Floating X0R pill\",",
+        "originalLine": 86
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt",
+          "line": 86,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Display comfort & Floating X0R pill\",",
+          "originalLine": 86
+        }
+      ]
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Hide AI",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 98,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Hide AI\",",
+        "originalLine": 98
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 98,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Hide AI\",",
+          "originalLine": 98
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Hide upsells",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 283,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Hide upsells\",",
+        "originalLine": 283
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 283,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Hide upsells\",",
+          "originalLine": 283
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Black theme",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 506,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Black theme\",",
+        "originalLine": 506
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 506,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Black theme\",",
+          "originalLine": 506
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Extra compact list",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 637,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Extra compact list\",",
+        "originalLine": 637
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 637,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Extra compact list\",",
+          "originalLine": 637
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Mark as read in notifications",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 671,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Mark as read in notifications\",",
+        "originalLine": 671
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 671,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Mark as read in notifications\",",
+          "originalLine": 671
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "name": "Change app name",
+      "classification": "UPSTREAM_PERMITTED",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+        "line": 799,
+        "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+        "anchor": "name = \"Change app name\",",
+        "originalLine": 799
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt",
+          "line": 799,
+          "commit": "c50788fc59de98cdd7f75b3044f088fe95ce295d",
+          "anchor": "name = \"Change app name\",",
+          "originalLine": 799
+        }
+      ],
+      "upstream": [
+        "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
+      ],
+      "permission": "GPL-3.0-or-later"
     }
   ]
 }

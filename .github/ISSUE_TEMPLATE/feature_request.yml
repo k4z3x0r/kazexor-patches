@@ -19,6 +19,7 @@ body:
         # catalog:start
         - "Booking (com.booking)"
         - "Facebook Lite (com.facebook.lite)"
+        - "Gmail (com.google.android.gm)"
         - "Google Maps (com.google.android.apps.maps)"
         - "Google Photos (com.google.android.apps.photos)"
         - "Instagram (com.instagram.android)"

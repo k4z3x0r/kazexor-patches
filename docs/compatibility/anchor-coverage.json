@@ -1028,7 +1028,7 @@
     }
   },
   "com.zing.zalo": {
-    "targetSha256": "b558e6e105410f05259cf67b0152d6eb47740a39e5a0c07ebaf8eaec77ec7962",
+    "targetSha256": "5c83ce50fb101f64e6048b69e1c05089efb329153ae7f5179eb1542a5048c3d8",
     "referenceVersion": "26.12.02.r1",
     "requiredPatches": [
       "Zalo Core & Aurora Hub"
@@ -4202,6 +4202,16 @@
       "zkp.J:()V -> Lapp/zaxor/extension/maps/MapsThemeAndShapeEngine;.interceptGetColor:(Landroid/content/res/Resources;I)I": 5,
       "zn.x:(I)V -> Lapp/zaxor/extension/maps/MapsX0RRuntime;.interceptPerformHapticFeedback:(Landroid/view/View;I)Z": 1,
       "zt.a:()Ljava/lang/Object; -> Lapp/zaxor/extension/maps/MapsX0RRuntime;.interceptIntentPutExtraString:(Landroid/content/Intent;Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;": 2
+    }
+  },
+  "com.google.android.gm": {
+    "targetSha256": "77b7810b03035fa015ddd71c1d834ca214cd45911f9ce9fda1a058dd2c2f3448",
+    "referenceVersion": "2026.11.09.1019722178.Release",
+    "requiredPatches": [
+      "Settings menu"
+    ],
+    "sites": {
+      "com.google.android.gm.MainActivity.onCreate:(Landroid/os/Bundle;)V -> Lapp/zaxor/extension/gmail/GmailRuntime;.install:(Landroid/content/Context;)V": 1
     }
   }
 }

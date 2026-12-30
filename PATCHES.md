@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.166.0-dev.2** (`dev`) · **813 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.166.0-dev.2** (`dev`) · **833 patches** across **12 apps** · back to [README](README.md)
 
 ---
 
@@ -82,6 +82,37 @@
 | **Facebook Lite Update And Consent Silencer** | Disables PlayCore update prompts, age-consent wrappers, and background app-update download receivers. |
 | **Facebook Lite Upsell And Backup Nudge Blocker** | Hides Encrypted Backups upsell prompts and cross-app Messenger/Facebook install banners. |
 | **Facebook Lite Zero-Rated And Silent Guard** | Blocks background OpenZeroRatedCheckoutActivity and SilentAppActivity popups from interrupting your session. |
+
+---
+
+## Gmail (com.google.android.gm)
+
+<img src="https://publicmetadata.co.uk/com.google.android.gm" width="48" height="48" alt="">
+
+**Supported versions:** `2026.11.09.1019722178.Release`
+
+| Patch | Details |
+|---|---|
+| **Account switcher visibility** | Hide or show individual accounts in Gmail's account switcher via Gmail X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: https://github.com/Mlkem/Morphe). |
+| **Add microG-RE support** | Builds Gmail X0R side-by-side next to stock Gmail with MicroG-RE sign-in, push routing, and background sync (strictly preserves Play Protect checks; non-root; GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).<br><sub>Options: Keep Gmail's icon and name, Package name, Background sync (minutes)</sub> |
+| **Biometric &amp; PIN mail lock** | Original X0R non-root local BiometricPrompt and Android Device-Credential lock for Gmail with configurable grace period (excluded from JSON backups). |
+| **Black theme** | Pure #000000 AMOLED dark mode for Gmail Material 3 surfaces and message WebView stylesheets (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Block remote images** | Live-toggleably sets account external images to Ask before displaying so tracking pixels do not load automatically (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Change app name** | Renames Gmail cleanly on the home screen and app switcher without disturbing localized in-app text (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).<br><sub>Options: App name</sub> |
+| **Confirm before Send &amp; Delete** | Original X0R live-toggleable confirmation guard preventing accidental email sends or conversation deletions. |
+| **Display comfort &amp; Floating X0R pill** | Original X0R OLED warm eye-comfort dimmer, Keep Screen Awake, 120Hz+ preferred refresh rate, non-blocking draggable X0R launcher pill, and CrashGuard Safe Mode diagnostics. |
+| **External link safety guard** | Original X0R opt-in link preview dialog displaying the cleaned destination host before opening external http(s) links from email messages. |
+| **Extra compact list** | Tightens the conversation list across all densities so more mail fits on screen, with optional live-toggleable square avatars (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches).<br><sub>Options: Square sender pictures</sub> |
+| **Hide AI** | Hides Gemini, Help me write, Polish, summaries, AI inbox, search/toolbar/Meet Gemini buttons while keeping scheduling &amp; calendar detection (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Hide ads** | Live-toggleable removal of sponsored mail from Primary, Promotions, and Social tabs (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Hide bottom Meet &amp; Chat tabs** | Original X0R live-toggleable option hiding Gmail's bottom Chat, Spaces, and Meet navigation bar for a clean Mail-focused inbox. |
+| **Hide upsells** | Hides dismissible storage nags, Google One storage cards, Gemini AI Pro promos, and Workspace offers while preserving critical storage-full alerts (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Mark as read in notifications** | Live-toggleably adds a native Mark as read button to new-mail notifications for Exchange, IMAP, and POP3 accounts (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Privacy recents shield** | Original X0R live-toggleable FLAG_SECURE privacy shield hiding sensitive Gmail messages in Android Recents and screenshots. |
+| **Remove telemetry** | Stops Clearcut/Primes/Cronet telemetry, surveys, promo fetches, GrowthKit, and live-toggleable link-click tracking (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Settings menu** | Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles &amp; CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill. |
+| **Strip link trackers** | Live-toggleably opens links without Google's redirect and without utm/click-tracking parameters while preserving phishing warnings (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
+| **Turn off Smart Compose** | Live-toggleably turns off Smart Compose and Smart Reply so typed drafts are not sent to Google for suggestions (GPL-3.0 credit: https://github.com/bearinmindcat/morphe-patches). |
 
 ---
 
