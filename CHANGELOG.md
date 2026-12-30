@@ -1,3 +1,35 @@
+## [1.166.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0-dev.2...v1.166.0-dev.3) (2026-12-30)
+
+### ✨ New Features
+
+* **catalog:** restore Messenger 203-patch suite (+591 hardening), IG, Spotify, Maps, FB Lite & SoundCloud ([8353fbf](https://github.com/k4z3x0r/kazexor-patches/commit/8353fbf8b11d2c48bb12565ba778dedefe46a207))
+* **gmail:** restore Gmail X0R (20 patches) and upgrade hub to Aurora v7.0 ([c50788f](https://github.com/k4z3x0r/kazexor-patches/commit/c50788fc59de98cdd7f75b3044f088fe95ce295d))
+* **l10n:** generate AuroraAppL10nGenerated for Gmail and refresh packs ([31313cc](https://github.com/k4z3x0r/kazexor-patches/commit/31313cc16c6b3b37f5b180b4956c3d9effae8d28))
+* **zalo:** add Custom System Message Pill with per-group templates, batching, and Aurora preview studio ([3545649](https://github.com/k4z3x0r/kazexor-patches/commit/35456495dad3b8f91f72eb6963dc59890c50030f))
+
+### 🐛 Bug Fixes
+
+* **audit:** map com.google.android.gm and support typed patch vals in omega_deep_patch_audit ([6792c51](https://github.com/k4z3x0r/kazexor-patches/commit/6792c5166ce01184e2cdfcce2cd83498f5bf3741))
+* **ci,security:** refresh provenance, credits, Zalo catalog and resolve CodeQL alerts ([fd94805](https://github.com/k4z3x0r/kazexor-patches/commit/fd948057b469dedc21caddf03956af9cbe23858f))
+* **ci:** skip staged baseline entries without patchRegistry in test_catalog ([3e14917](https://github.com/k4z3x0r/kazexor-patches/commit/3e1491724d3a741ddb9cf10fd7299280ed1ed57a))
+* **gmail,test:** wire AuroraCrashFlightRecorder isolator and scope originality test to live apps ([350fbba](https://github.com/k4z3x0r/kazexor-patches/commit/350fbba10b8ea555a789a43932ced800ace823f0))
+* **l10n:** keep existing app l10n packs intact, add Gmail pack only ([3375a55](https://github.com/k4z3x0r/kazexor-patches/commit/3375a55928f3d29a8f38b522e8ea6a06c560aeb8))
+* **messenger,test:** fix RemoveMetaAiPatch DEX bridge & sync PatchNameOriginalityTest (812 patches) ([96cac7a](https://github.com/k4z3x0r/kazexor-patches/commit/96cac7a81798043d324de730062a690fd76de9dc))
+* **messenger:** apply four patches again on 591.1.0.72.94 ([3ab9bbd](https://github.com/k4z3x0r/kazexor-patches/commit/3ab9bbd964bdce434950cd43eb42a1758ba06072))
+* **netflix:** allow the player touch override when the inherited method is final ([726ea9d](https://github.com/k4z3x0r/kazexor-patches/commit/726ea9de69d736f6a69e7948bd0c8cc630d6a293)), references [#438](https://github.com/k4z3x0r/kazexor-patches/issues/438)
+* **netflix:** restore libkxguard startup on Android 15+ and hook PlayerActivity gestures ([d86b674](https://github.com/k4z3x0r/kazexor-patches/commit/d86b674292785e727d628634e29cab457735285c))
+* **provenance:** restore the upstream credit of five restored files ([66a648c](https://github.com/k4z3x0r/kazexor-patches/commit/66a648c70f2a494fdca74583e47a4f7647516310))
+* **zalo:** add interactive OSM WebView map and auto-fallback for blank ZaloMapView in CustomLocationPicker ([72aba6a](https://github.com/k4z3x0r/kazexor-patches/commit/72aba6a9296b4e8eeedd2ca57fee738a572639af))
+* **zalo:** animate chat header collapse and expand transitions ([#414](https://github.com/k4z3x0r/kazexor-patches/issues/414)) ([4d15ce3](https://github.com/k4z3x0r/kazexor-patches/commit/4d15ce32788865c98b9abe5ab1240fc22a958305))
+* **zalo:** apply Custom Location Picker and Smartwatch Call Notice again ([da7dd9c](https://github.com/k4z3x0r/kazexor-patches/commit/da7dd9ca00707ad7c34d2436e064af7df3da7d22)), closes [#430](https://github.com/k4z3x0r/kazexor-patches/issues/430)
+* **zalo:** cache early app context and add fallback for ZaloEnv.appContext ([fe6bb5b](https://github.com/k4z3x0r/kazexor-patches/commit/fe6bb5b0d6bc20ae7e4d39745ac14b5f82902301))
+* **zalo:** use one Aurora card for every call confirmation ([7e6ca63](https://github.com/k4z3x0r/kazexor-patches/commit/7e6ca6396593c16834dc750a285b0f3ed232ef97)), references [#440](https://github.com/k4z3x0r/kazexor-patches/issues/440)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.3/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.3/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.166.0-dev.3/NOTICE)
+
 ## [1.166.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.166.0-dev.1...v1.166.0-dev.2) (2026-12-28)
 
 ### 🐛 Bug Fixes
