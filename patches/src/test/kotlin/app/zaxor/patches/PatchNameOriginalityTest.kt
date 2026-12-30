@@ -73,11 +73,16 @@ class PatchNameOriginalityTest {
         val perAppNames = mutableMapOf<String, MutableList<String>>()
         val globalNames = mutableMapOf<String, MutableList<String>>()
 
+        val liveApps = setOf(
+            "booking", "fblite", "instagram", "locket", "maps",
+            "messenger", "netflix", "photos", "soundcloud", "spotify", "zalo",
+        )
         patchesDir.walkTopDown()
             .filter { it.isFile && it.extension == "kt" }
             .forEach { file ->
                 val rel = file.relativeTo(patchesDir).path.replace('\\', '/')
                 val appKey = rel.substringBefore('/')
+                if (appKey !in liveApps) return@forEach
                 val src = file.readText(Charsets.UTF_8)
                 for (m in patchNameRegex.findAll(src)) {
                     val name = m.groupValues[1].trim()

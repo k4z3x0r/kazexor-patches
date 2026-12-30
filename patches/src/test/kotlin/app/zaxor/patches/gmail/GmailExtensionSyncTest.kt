@@ -56,6 +56,6 @@ class GmailExtensionSyncTest {
         val dlg = File(root, "extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailSettingsDialog.java").readText()
         assertTrue(dlg.contains("AuroraControlHub.show("), "Missing AuroraControlHub.show")
         assertTrue(dlg.contains("extends AuroraControlHub.Host"), "Missing AuroraControlHub.Host")
-        assertTrue(dlg.contains("AuroraControlHub.registerIsolator("), "Missing AuroraControlHub.registerIsolator")
+        assertTrue(dlg.contains("AuroraCrashFlightRecorder.registerIsolator("), "Missing AuroraCrashFlightRecorder.registerIsolator")
     }
 }

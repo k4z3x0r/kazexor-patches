@@ -25,10 +25,10 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.zaxor.aurora.AuroraControlHub;
+import app.zaxor.aurora.AuroraCrashFlightRecorder;
 import app.zaxor.aurora.AuroraGraphics;
 import app.zaxor.aurora.AuroraHubChrome;
 import app.zaxor.aurora.AuroraI18n;
-import app.zaxor.aurora.AuroraIo;
 import app.zaxor.aurora.AuroraProfileBackup;
 import app.zaxor.aurora.AuroraSafeMode;
 import app.zaxor.aurora.AuroraTokens;
@@ -198,13 +198,16 @@ public final class GmailSettingsDialog {
         @Override
         public void registerIntegrations() {
             AuroraTokens.BrandSpec brand = brand();
-            AuroraControlHub.registerIsolator(
-                    brand.appName,
-                    GmailPatchFeature.values(),
-                    f -> f.featureId,
-                    f -> GmailSettings.isApplied(f) || GmailSettings.getAppliedCount() == 0,
-                    f -> GmailSettings.setFeatureEnabled(f, false)
-            );
+            AuroraCrashFlightRecorder.registerIsolator(brand.appName, (ctx, featureId) -> {
+                for (GmailPatchFeature f : GmailPatchFeature.values()) {
+                    if (f.featureId.equals(featureId)
+                            && (GmailSettings.isApplied(f) || GmailSettings.getAppliedCount() == 0)) {
+                        GmailSettings.setFeatureEnabled(f, false);
+                        return true;
+                    }
+                }
+                return false;
+            });
             AuroraSafeMode.registerAppHandler(brand.appName, (ctx, safe) -> {
                 GmailSettings.setMasterPaused(safe);
                 GmailRuntime.refreshActiveWindow();
@@ -212,8 +215,7 @@ public final class GmailSettingsDialog {
             AuroraProfileBackup.registerAppAdapter(brand.appName, new AuroraProfileBackup.AppProfileAdapter() {
                 @Override
                 public Map<String, Object> exportNonSensitivePrefs(Context ctx) {
-                    return Collections.singletonMap("gmail_profile_json",
-                            new AuroraProfileBackup.ProfileDocument(GmailSettings.exportJson()));
+                    return Collections.singletonMap("gmail_profile_json", GmailSettings.exportJson());
                 }
 
                 @Override
@@ -223,7 +225,9 @@ public final class GmailSettingsDialog {
                     if (raw == null) return 0;
                     boolean ok = GmailSettings.importJson(String.valueOf(raw));
                     if (ok) {
-                        AuroraIo.post(activity, GmailRuntime::refreshActiveWindow);
+                        if (activity != null) {
+                            activity.runOnUiThread(GmailRuntime::refreshActiveWindow);
+                        }
                         return 1;
                     }
                     return 0;
