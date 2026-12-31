@@ -1,3 +1,14 @@
+## [1.167.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.1-dev.1...v1.167.1-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep chat header auto-collapse smooth after opening conversation menu ([#452](https://github.com/k4z3x0r/kazexor-patches/issues/452)) ([faced01](https://github.com/k4z3x0r/kazexor-patches/commit/faced0188e34a1acaf6d682ac05da1b3a0195d25))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.2/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.2/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.167.1-dev.2/NOTICE)
+
 ## [1.167.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.0...v1.167.1-dev.1) (2026-12-30)
 
 ### 🐛 Bug Fixes
