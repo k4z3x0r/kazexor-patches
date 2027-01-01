@@ -2294,7 +2294,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideDeliveryReceiptsPatch.kt",
-          "line": 26,
+          "line": 27,
           "commit": "5f61326bf9a80dec3806f2d7eb58636cae56ff3a",
           "anchor": "sender.addInstructionsWithLabels(",
           "originalLine": 34
