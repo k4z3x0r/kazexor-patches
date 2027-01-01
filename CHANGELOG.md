@@ -1,3 +1,23 @@
+## [1.168.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.1...v1.168.0-dev.1) (2027-01-01)
+
+### ✨ New Features
+
+* **maps,zalo:** add transit bus-stop voice TTS & unified blocked contacts sync ([0d60a6e](https://github.com/k4z3x0r/kazexor-patches/commit/0d60a6e06cc6c7e9d814cc9d8f7324373b452c21))
+* **netflix,zalo:** add high-risk badges, quiet-hours @All block & incoming caller TTS ([fb98723](https://github.com/k4z3x0r/kazexor-patches/commit/fb9872333d9b9abb400d43d1b5909436bb7518a3))
+
+### 🐛 Bug Fixes
+
+* **photos,instagram:** fix edge gesture touch cancel & add configurable refresh rate ([5c89c9f](https://github.com/k4z3x0r/kazexor-patches/commit/5c89c9f815ba54d0f55db47d1043cdf679fd31ae))
+* **photos:** enable AMOLED dark theme and shared link sanitization by default ([8efd56c](https://github.com/k4z3x0r/kazexor-patches/commit/8efd56c73a2d655edcf17534b3148a02bc5a6698))
+* **zalo:** add FLAG_NOT_TOUCH_MODAL to EmojiReactionDialog overlay ([bb442a1](https://github.com/k4z3x0r/kazexor-patches/commit/bb442a12ffd0e09db308d9dbdb4651c6a090bdac))
+* **zalo:** fix duplicate CHECK_INCOMING and FQN ZaloWorkQuietSchedule in MuteMentionAll ([c3877f7](https://github.com/k4z3x0r/kazexor-patches/commit/c3877f71aef70ec47d4614623e85a60ba2c261d5))
+* **zalo:** keep Aurora quick-seen and message-shield eye toggles visible when collapsing chat header ([#451](https://github.com/k4z3x0r/kazexor-patches/issues/451)) ([81dcf7e](https://github.com/k4z3x0r/kazexor-patches/commit/81dcf7e4dddb0f41e08d105d7428f62e35f55bf4))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.168.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.168.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.168.0-dev.1/NOTICE)
+
 ## [1.167.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.0...v1.167.1) (2026-12-31)
 
 ### 🐛 Bug Fixes
