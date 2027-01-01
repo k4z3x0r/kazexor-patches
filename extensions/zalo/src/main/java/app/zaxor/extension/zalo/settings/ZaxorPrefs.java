@@ -623,6 +623,8 @@ public final class ZaxorPrefs {
     public static final String CALL_SHIELD_ENABLED = "call_shield_enabled";
     /** Announce incoming caller name via Android TextToSpeech. */
     public static final String CALL_ANNOUNCE_CALLER = "call_announce_caller";
+    /** Sync blocked contacts across NotificationRules and SmartCallShield. */
+    public static final String SYNC_BLOCKED_CONTACTS = "sync_blocked_contacts";
     /** Call Shield action mode: 0 = Silence ringer safely (default), 1 = Auto-decline incoming call. */
     public static final String CALL_SHIELD_MODE = "call_shield_mode";
     /** Call Shield caller scope: 0 = Strangers / non-friends only, 1 = All non-VIP calls. */

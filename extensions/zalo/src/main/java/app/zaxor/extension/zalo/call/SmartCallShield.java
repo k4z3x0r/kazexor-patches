@@ -578,9 +578,13 @@ public final class SmartCallShield {
             }
             boolean isVip = matchesIdentityList(callerUid, callerName, mergedVips);
             int scope = ZaxorPrefs.integer(context, ZaxorPrefs.CALL_SHIELD_SCOPE, SCOPE_ALL_NON_VIP);
+            List<String> combinedBlocked = new ArrayList<>(state.blocked);
+            if (ZaxorPrefs.bool(context, ZaxorPrefs.SYNC_BLOCKED_CONTACTS, false)) {
+                combinedBlocked.addAll(app.zaxor.extension.zalo.messages.NotificationRules.load(context).blockSenders);
+            }
             boolean isBlocked = scope == SCOPE_BLOCKLIST_ONLY
-                ? selected(callerUid, callerName, state.blocked)
-                : matchesIdentityList(callerUid, callerName, state.blocked);
+                ? selected(callerUid, callerName, combinedBlocked)
+                : matchesIdentityList(callerUid, callerName, combinedBlocked);
 
             boolean quietOnly = ZaxorPrefs.bool(context, ZaxorPrefs.CALL_SHIELD_QUIET_ONLY, true);
             int startH = ZaxorPrefs.integer(context, ZaxorPrefs.CALL_SHIELD_START_HOUR, DEFAULT_START_HOUR);

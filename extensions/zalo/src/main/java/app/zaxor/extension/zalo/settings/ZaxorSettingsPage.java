@@ -4333,6 +4333,17 @@ public final class ZaxorSettingsPage {
             (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CALL_ANNOUNCE_CALLER, checked).apply());
         ZaloUi.setRowNote(ZaloUi.rowTitle(announceRow), announceLabel, announceNote, darkMode);
         SettingsSearch.tagKeywords(announceRow, "announce caller name tts doc ten nguoi goi cuoc goi den giong noi");
+        list.addView(announceRow);
+
+        String syncBlockedLabel = vietnamese ? "Đồng bộ ẩn người bị chặn (Tin nhắn & Cuộc gọi)" : "Sync blocked users across Notifications & Calls";
+        String syncBlockedNote = vietnamese ? "Ẩn toàn bộ thông báo và chặn cuộc gọi của người trong danh sách chặn; tắt để hiện lại"
+            : "Hides notifications and silences calls from your blocked list; toggle off to restore";
+        View syncBlockedRow = ZaloUi.toggleRow(list, context, syncBlockedLabel, "block_user",
+            prefs.getBoolean(ZaxorPrefs.SYNC_BLOCKED_CONTACTS, false), darkMode,
+            (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SYNC_BLOCKED_CONTACTS, checked).apply());
+        ZaloUi.setRowNote(ZaloUi.rowTitle(syncBlockedRow), syncBlockedLabel, syncBlockedNote, darkMode);
+        SettingsSearch.tagKeywords(syncBlockedRow, "sync blocked contacts an tin nhan cuoc goi nguoi bi chan nhom group");
+        list.addView(syncBlockedRow);
 
         String retentionTitle = vietnamese ? "Tự động xóa bản ghi cũ" : "Auto-delete old recordings";
         View retentionRow = ZaloUi.row(context, retentionTitle, ZaloUi.zdsIcon(context, "auto_clockwise", darkMode),
