@@ -3336,7 +3336,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-        "line": 1272,
+        "line": 1271,
         "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
         "anchor": "name = \"Custom app name & launcher icons\",",
         "originalLine": 806
@@ -3344,7 +3344,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-          "line": 1375,
+          "line": 1374,
           "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
           "anchor": "aliasEl.setAttribute(\"android:label\", label)",
           "originalLine": 905
@@ -3725,7 +3725,7 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-        "line": 576,
+        "line": 575,
         "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
         "anchor": "name = \"GmsCore / MicroG-RE support\",",
         "originalLine": 386
@@ -4144,7 +4144,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-        "line": 961,
+        "line": 960,
         "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
         "anchor": "name = \"Install beside stock Photos (Clone)\",",
         "originalLine": 361
@@ -4152,7 +4152,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-          "line": 985,
+          "line": 984,
           "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
           "anchor": "root.setAttribute(\"package\", targetPkg)",
           "originalLine": 385
@@ -6017,7 +6017,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosViewerGesturesController.java",
-          "line": 79,
+          "line": 80,
           "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
           "anchor": "boolean gesturesOn = PhotosSettings.isFeatureActive(PhotosPatchFeature.VIEWER_SWIPE_GESTURES);",
           "originalLine": 83
@@ -6098,7 +6098,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
-          "line": 280,
+          "line": 277,
           "commit": "cffadd13857ca1367808c9ccf057fe40062883bb",
           "anchor": "mut.replaceInstruction(",
           "originalLine": 288
@@ -6669,7 +6669,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt",
-        "line": 1403,
+        "line": 1402,
         "commit": "bfebfe70d803a1362f9f314827c75c9645fabf8d",
         "anchor": "name = \"Photos Play Store update shield\",",
         "originalLine": 1231
