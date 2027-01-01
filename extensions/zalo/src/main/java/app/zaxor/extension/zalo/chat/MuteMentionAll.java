@@ -65,7 +65,7 @@ public final class MuteMentionAll {
             Context context = ZaloEnv.appContext(PATCH);
             if (context == null || ZaxorPrefs.isMasterPaused(context)) return false;
             if (ZaxorPrefs.bool(context, ZaxorPrefs.MUTE_ALL_IN_QUIET_HOURS, false)
-                    && ZaloWorkQuietSchedule.isQuietNow(context)) {
+                    && app.zaxor.extension.zalo.messages.ZaloWorkQuietSchedule.isQuietNow(context)) {
                 return true;
             }
             String account = ZaloEnv.currentAccount(PATCH);
