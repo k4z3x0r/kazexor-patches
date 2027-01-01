@@ -35,7 +35,7 @@ public class PhotosExtensionLogicTest {
 
     @Test
     public void testFeatureCountAndUniqueIds() {
-        assertEquals(60, PhotosPatchFeature.values().length);
+        assertEquals(61, PhotosPatchFeature.values().length);
         Set<String> ids = new HashSet<>();
         for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
             assertTrue("Duplicate id: " + f.id, ids.add(f.id));
@@ -622,7 +622,7 @@ public class PhotosExtensionLogicTest {
 
     @Test
     public void testAll38FeaturesProvideDistinctWhenOnAndWhenOffExplanations() {
-        assertEquals(60, PhotosPatchFeature.values().length);
+        assertEquals(61, PhotosPatchFeature.values().length);
         for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
             assertNotNull("Missing descEn for " + f.id, f.descEn);
             assertNotNull("Missing descVi for " + f.id, f.descVi);

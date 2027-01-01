@@ -9,6 +9,7 @@ package app.zaxor.patches.photos.privacy
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
@@ -134,7 +135,7 @@ val photosRecentsPrivacyShieldPatch = patch(
 // 5. Safe Delete & Cloud-Sync 2-Tap Warning Guard
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosSafeDeleteCloudGuardPatch = patch(
+val photosSafeDeleteCloudGuardPatch = bytecodePatch(
     name = "Safe Delete & Cloud-Sync 2-tap warning guard",
     description = "Requires tapping Trash/Delete twice within 4s while warning clearly that main Delete removes both Cloud and local device copies.",
     default = true,
