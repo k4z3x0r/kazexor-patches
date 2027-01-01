@@ -2777,7 +2777,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/privacy/PhotosPrivacyAndSecurityPatches.kt",
-        "line": 94,
+        "line": 100,
         "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
         "anchor": "name = \"Biometric & PBKDF2 PIN app lock\",",
         "originalLine": 113
@@ -3171,7 +3171,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/privacy/PhotosPrivacyAndSecurityPatches.kt",
-        "line": 33,
+        "line": 39,
         "commit": "2a46f3af8f7e128f85e21227ebde65dad740c593",
         "anchor": "name = \"Clean share, EXIF scrub, link sanitizer & profiles\",",
         "originalLine": 36
@@ -7083,7 +7083,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/privacy/PhotosPrivacyAndSecurityPatches.kt",
-        "line": 113,
+        "line": 119,
         "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
         "anchor": "name = \"Recents thumbnail & capture privacy shield\",",
         "originalLine": 132
@@ -7202,7 +7202,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/privacy/PhotosPrivacyAndSecurityPatches.kt",
-        "line": 132,
+        "line": 138,
         "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
         "anchor": "name = \"Safe Delete & Cloud-Sync 2-tap warning guard\",",
         "originalLine": 151

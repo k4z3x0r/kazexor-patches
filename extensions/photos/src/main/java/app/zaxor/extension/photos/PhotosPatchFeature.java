@@ -429,6 +429,18 @@ public enum PhotosPatchFeature {
             Section.PRIVACY_SECURITY,
             true
     ),
+    SKIP_TRASH_CONFIRMATION(
+            "skip_trash_confirmation",
+            "Skip Move to Trash confirmation",
+            "Bỏ qua xác nhận Chuyển vào thùng rác",
+            "Skips the \"Move to trash?\" confirmation prompt and moves selected items directly to Trash.",
+            "Bỏ qua hộp thoại hỏi xác nhận \"Chuyển vào thùng rác?\" để xóa nhanh chỉ với 1 chạm.",
+            "Shows Google Photos' standard \"Move to trash?\" confirmation dialog before moving items.",
+            "Hiển thị lại hộp thoại xác nhận \"Chuyển vào thùng rác?\" mặc định của Google Photos.",
+            false,
+            Section.PRIVACY_SECURITY,
+            true
+    ),
     CACHE_DIAGNOSTICS_CLEANER(
             "cache_diagnostics_cleaner",
             "Storage & cache cleaner (.nomedia)",
