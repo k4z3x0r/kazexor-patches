@@ -493,7 +493,6 @@ public final class SmartCallShield {
 
     // ==================== Runtime Incoming-Call Execution ====================
 
-    private static final Runnable CHECK_INCOMING = () -> evaluateIncomingRuntime(ZaloEnv.appContext(Patch.CALL_RECORDING));
     private static final Runnable ANNOUNCE_INCOMING = () -> announceCallerNameRuntime(ZaloEnv.appContext(Patch.CALL_RECORDING));
     private static volatile TextToSpeech callerTts;
 
