@@ -3097,6 +3097,13 @@ public final class ZaxorSettingsPage {
             View muteAll = ZaloUi.toggleRow(list, context, muteAllLabel, "mentioned_message",
                 MuteMentionAll.isEnabledGlobally(context), darkMode,
                 (button, checked) -> MuteMentionAll.setEnabledGlobally(context, checked));
+            String muteQuietLabel = vietnamese ? "Chặn @All trong Giờ yên tĩnh & cuối tuần" : "Block @All during Quiet Hours & weekends";
+            String muteQuietNote = vietnamese ? "Tự động tắt thông báo @All ngoài giờ làm việc và ngày nghỉ theo lịch Giờ yên tĩnh"
+                : "Suppresses @All notifications outside working hours and on weekends per Quiet Hours schedule";
+            View muteQuiet = ZaloUi.toggleRow(list, context, muteQuietLabel, "mentioned_message",
+                prefs.getBoolean(ZaxorPrefs.MUTE_ALL_IN_QUIET_HOURS, false), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.MUTE_ALL_IN_QUIET_HOURS, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(muteQuiet), muteQuietLabel, muteQuietNote, darkMode);
             app.zaxor.extension.zalo.messages.AutoMute.addSettingsRows(list, context, darkMode, vietnamese);
             ZaloUi.setRowNote(ZaloUi.rowTitle(muteAll), muteAllLabel, muteAllNote, darkMode);
         }
@@ -4317,6 +4324,15 @@ public final class ZaxorSettingsPage {
         shieldRow.setOnClickListener(view -> SmartCallShield.showSettingsPage(context, darkMode, vietnamese, updateShield));
         SettingsSearch.tagKeywords(shieldRow, "call shield block stranger quiet hours vip la chan cuoc goi la gio nghi tat chuong tu choi");
         list.addView(shieldRow);
+
+        String announceLabel = vietnamese ? "Đọc tên người gọi khi có cuộc gọi đến" : "Announce caller name on incoming call";
+        String announceNote = vietnamese ? "Dùng giọng nói hệ thống (TTS) đọc tên người đang gọi tới"
+            : "Speaks the incoming caller's name using system Text-to-Speech";
+        View announceRow = ZaloUi.toggleRow(list, context, announceLabel, "call_incoming",
+            prefs.getBoolean(ZaxorPrefs.CALL_ANNOUNCE_CALLER, false), darkMode,
+            (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CALL_ANNOUNCE_CALLER, checked).apply());
+        ZaloUi.setRowNote(ZaloUi.rowTitle(announceRow), announceLabel, announceNote, darkMode);
+        SettingsSearch.tagKeywords(announceRow, "announce caller name tts doc ten nguoi goi cuoc goi den giong noi");
 
         String retentionTitle = vietnamese ? "Tự động xóa bản ghi cũ" : "Auto-delete old recordings";
         View retentionRow = ZaloUi.row(context, retentionTitle, ZaloUi.zdsIcon(context, "auto_clockwise", darkMode),
