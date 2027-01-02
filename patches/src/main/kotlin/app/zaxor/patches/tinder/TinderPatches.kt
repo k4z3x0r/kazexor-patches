@@ -4,34 +4,15 @@ package app.zaxor.patches.tinder
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
-import app.morphe.patcher.patch.FormFactor
-import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
+import app.zaxor.patches.tinder.shared.TinderConstants
 import org.w3c.dom.Element
 
-private val target = Compatibility(
-    name = "Tinder",
-    packageName = "com.tinder",
-    description = "Tinder: Dating, Chat & Friends",
-    apkFileType = ApkFileType.APKS,
-    appIconColor = 0xFE3C72,
-    formFactor = FormFactor.MOBILE,
-    signatures = setOf("8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"),
-    targets = listOf(
-        AppTarget(
-            version = "17.48.2",
-            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 17480231),
-            minSdk = 32,
-        ),
-    ),
-)
+private val target = TinderConstants.COMPATIBILITY_TINDER
 
 private val analyticsSetCurrentScreen = Fingerprint(
     definingClass = "Lcom/google/firebase/analytics/FirebaseAnalytics;",
@@ -81,7 +62,7 @@ val tinderRemoveAds = patch(
     default = true,
 ) {
     compatibleWith(target)
-    category("Tinder · Ads")
+    category(TinderConstants.CATEGORY_ADS)
     execute {
         fbAdViewLoad.method.addInstructions(0, "return-void")
         fbAdViewLoadConfig.method.addInstructions(0, "return-void")
@@ -103,7 +84,7 @@ val tinderDisableTracking = patch(
     default = true,
 ) {
     compatibleWith(target)
-    category("Tinder · Privacy")
+    category(TinderConstants.CATEGORY_PRIVACY)
     execute {
         analyticsSetCurrentScreen.method.addInstructions(0, "return-void")
         val implTypes = mutableListOf<String>()
@@ -136,7 +117,7 @@ val tinderStripPrivacyPermissions = patch(
     default = true,
 ) {
     compatibleWith(target)
-    category("Tinder · Privacy")
+    category(TinderConstants.CATEGORY_PRIVACY)
     execute {
         document("AndroidManifest.xml").use { doc ->
             val nodes = doc.getElementsByTagName("uses-permission")
@@ -154,7 +135,7 @@ val tinderMultiWindow = patch(
     default = true,
 ) {
     compatibleWith(target)
-    category("Tinder · Appearance")
+    category(TinderConstants.CATEGORY_APPEARANCE)
     execute {
         document("AndroidManifest.xml").use { doc ->
             val apps = doc.getElementsByTagName("application")
@@ -175,7 +156,7 @@ val tinderCustomAppName = patch(
     default = false,
 ) {
     compatibleWith(target)
-    category("Tinder · Appearance")
+    category(TinderConstants.CATEGORY_APPEARANCE)
     val appNameOption = stringOption(
         key = "appName",
         default = "Tinder X0R",

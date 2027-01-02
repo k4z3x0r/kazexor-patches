@@ -856,13 +856,14 @@ internal fun ensureStoryRingHooked(): Boolean {
 }
 
 /**
- * Hooks Messenger's Search Section constructor (flexible 7/8-param for 588/589+) and PYMK result constructor once per run.
+ * Hooks Messenger's Search Section constructor (flexible 7/8-param for 588/589+) once per run.
+ * Note: the DataSource result wrapper returned by PeopleYouMayKnowSectionDataSource is shared across
+ * all Search DataSources, so PYMK filtering is done per-section via the section enum in filterSearchSectionItems.
  */
 internal fun ensureSearchSectionsHooked(): Boolean {
     val state = messengerRunState()
     if (state.searchSectionsHooked) return true
     var sectionEnumType: String? = null
-    var pymkResultType: String? = null
     classDefForEach { cls ->
         if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
         if (sectionEnumType == null && cls.superclass == "Ljava/lang/Enum;") {
@@ -870,17 +871,6 @@ internal fun ensureSearchSectionsHooked(): Boolean {
             val strs = clinit?.stringConstants().orEmpty()
             if ("NULL_STATE_AI_BOTS" in strs && "NULL_STATE_SUGGESTIONS" in strs) {
                 sectionEnumType = cls.type
-            }
-        }
-        if (pymkResultType == null) {
-            for (m in cls.methods) {
-                val strs = m.stringConstants()
-                if ("PeopleYouMayKnowSectionDataSource" in strs && "Failed to load people you may know" in strs) {
-                    val ret = m.returnType
-                    if (ret.startsWith("L") && ret != "Ljava/lang/Object;") {
-                        pymkResultType = ret
-                    }
-                }
             }
         }
     }
@@ -914,27 +904,6 @@ internal fun ensureSearchSectionsHooked(): Boolean {
                 )
                 hooked++
             }
-        }
-    }
-    val pymkType = pymkResultType
-    if (pymkType != null) {
-        val pymkCls = mutableClassDefByOrNull(pymkType)
-        val ctor = pymkCls?.methods?.firstOrNull {
-            it.name == "<init>" && it.implementation != null &&
-                it.parameterTypes.firstOrNull()?.toString() == IMMUTABLE_LIST
-        }
-        if (ctor != null) {
-            val listReg = ctor.parameterRegister(1)
-            val afterSuper = ctor.indexAfterSuperCall("<init>")
-            ctor.addInstructions(
-                afterSuper,
-                """
-                    invoke-static/range {v$listReg .. v$listReg}, $APPEARANCE_NAV_CLASS->filterPymkSearchList(Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object v$listReg
-                    check-cast v$listReg, $IMMUTABLE_LIST
-                """.trimIndent(),
-            )
-            hooked++
         }
     }
     if (hooked > 0) {
