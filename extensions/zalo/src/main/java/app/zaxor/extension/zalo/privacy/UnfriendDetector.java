@@ -28,6 +28,7 @@ import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -276,7 +277,7 @@ public final class UnfriendDetector {
             JSONObject obj = new JSONObject(profile == null ? "{}" : profile);
             String msg = obj.optString("msg", obj.optString("desc", obj.optString("status", ""))).trim();
             if (msg.isEmpty()) return true;
-            String lower = msg.toLowerCase(Locale.ROOT);
+            String lower = msg.toLowerCase(java.util.Locale.ROOT);
             return lower.contains("cho vay") || lower.contains("tuyen dung") || lower.contains("tuyển dụng")
                 || lower.contains("tai xiu") || lower.contains("tài xỉu") || lower.contains("casino")
                 || lower.contains("lo de") || lower.contains("lô đề") || lower.contains("kiem tien")
