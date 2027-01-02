@@ -3843,7 +3843,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaloRemoteConfig.java",
-          "line": 235,
+          "line": 239,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "public static boolean filterBool(String key, boolean original) {",
           "originalLine": 198
