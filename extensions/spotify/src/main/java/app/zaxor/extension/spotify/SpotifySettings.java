@@ -232,6 +232,11 @@ public final class SpotifySettings {
     public static void setFeatureToggledOn(SpotifyPatchFeature feature, boolean enabled) {
         if (feature == null || feature.prefKey == null) return;
         putBoolean(feature.prefKey, enabled);
+        if (feature == SpotifyPatchFeature.OLED_NIGHT_VEIL
+                && !SpotifyAudiophileApexSuite.isSchedulerApplyingVeil()) {
+            putString("sp_day_night_veil_manual_window",
+                    SpotifyAudiophileApexSuite.isNightWindowNow() ? "night" : "day");
+        }
         if (feature == SpotifyPatchFeature.PODCAST_SPONSORS) PodcastSponsors.sync();
         if (feature == SpotifyPatchFeature.CUSTOM_ACCENT_THEME_STUDIO) {
             SpotifyProAudioSuite.refreshAccentCache();
