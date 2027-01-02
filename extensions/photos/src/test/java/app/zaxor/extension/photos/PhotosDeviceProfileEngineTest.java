@@ -299,6 +299,27 @@ public class PhotosDeviceProfileEngineTest {
     }
 
     @Test
+    public void testDiagnosticsHybridConflictAndMicrogSummary() {
+        PhotosSettings.markApplied(PhotosPatchFeature.HIDE_AI_TOOLS.id);
+        PhotosSettings.markApplied(PhotosPatchFeature.DEVICE_PROFILE_SPOOF.id);
+        PhotosSettings.markApplied(PhotosPatchFeature.GMSCORE_SUPPORT.id);
+        PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_HYBRID_4K_AI);
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, true);
+
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.HIDE_AI_TOOLS, false);
+        assertFalse(PhotosSettings.hasHybridAiHideToolsConflict());
+        String cleanDiag = PhotosLogger.dumpDiagnostics();
+        assertTrue(cleanDiag.contains("MicroG: gmsSupport=true"));
+        assertTrue(cleanDiag.contains("mddDefaults="));
+        assertFalse(cleanDiag.contains("[WARN] Config conflict:"));
+
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.HIDE_AI_TOOLS, true);
+        assertTrue(PhotosSettings.hasHybridAiHideToolsConflict());
+        String conflictDiag = PhotosLogger.dumpDiagnostics();
+        assertTrue(conflictDiag.contains("[WARN] Config conflict: HIDE_AI_TOOLS is ON while hybrid_4k_ai"));
+    }
+
+    @Test
     public void testStockToggleOffAndMasterPausePassthrough() {
         PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_STOCK);
         assertNull(PhotosDeviceProfileEngine.activeSpecOrNull());

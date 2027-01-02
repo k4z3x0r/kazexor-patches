@@ -322,7 +322,7 @@ public enum MessengerPatchFeature {
             "Bypasses Meta's fail-closed external media picker filter on both new and legacy composers."
     ),
     X0R_QUICKSNAP_DAILY_VAULT(
-            "x0r_quicksnap_daily_vault", "msg_x0r_quicksnap_daily_vault", false, Section.MEDIA, true,
+            "x0r_quicksnap_daily_vault", "msg_x0r_quicksnap_daily_vault", true, Section.MEDIA, true,
             "Lưu ảnh Quicksnap & Kho xem lại cả ngày", "Quicksnap photo saver & Daily Replay Vault",
             "Tự động lưu lại toàn bộ ảnh Quicksnap theo từng ngày (YYYY-MM-DD) để xem lại hết cả ngày hôm đó bất cứ lúc nào và lưu ra Thư viện.",
             "Automatically archives received/viewed Quicksnap photos by day (YYYY-MM-DD) for full-day replay and one-tap Gallery export."
@@ -384,7 +384,7 @@ public enum MessengerPatchFeature {
             "Expands the long-press chat preview to 65% height and allows dragging to scroll back through messages."
     ),
     KEEP_TAPS_IN_CHAT_PREVIEW(
-            "keep_taps_in_chat_preview", "msg_keep_taps_in_chat_preview", false, Section.CONVERSATIONS, false,
+            "keep_taps_in_chat_preview", "msg_keep_taps_in_chat_preview", true, Section.CONVERSATIONS, false,
             "Giữ thao tác chạm bên trong khung xem trước", "Keep taps in the chat preview",
             "Chạm vào khung xem trước sẽ không tự mở đoạn chat mà gửi thao tác trực tiếp vào khung xem trước (thêm mục Mở đoạn chat bên dưới).",
             "Routes taps inside the long-press preview directly to the previewed chat and adds an Open chat action row."
@@ -656,13 +656,13 @@ public enum MessengerPatchFeature {
             "Plays your custom notification tone or system chime even while a conversation is currently open."
     ),
     X0R_META_ONE_APP_ICONS(
-            "x0r_meta_one_app_icons", "msg_x0r_meta_one_app_icons", false, Section.APPEARANCE, true,
+            "x0r_meta_one_app_icons", "msg_x0r_meta_one_app_icons", true, Section.APPEARANCE, true,
             "Bộ 12 biểu tượng KazeXor & Meta One (Đổi trực tiếp)", "KazeXor & Meta One App Icons (12 Live Icons)",
             "Mở khóa 5 logo KazeXor Adaptive Vector độc quyền (Aurora Cyan, AMOLED Đen, Kính Lỏng, Tím Hoàng Gia, Ẩn Danh) + 7 logo Meta One, chặn tự thu hồi và đổi trực tiếp.",
             "Unlocks 5 KazeXor Original Adaptive Vector icons (Aurora Cyan, AMOLED Black, Liquid Glass, Royal Violet, Stealth) + 7 Meta One icons, blocks auto-revert, and switches live."
     ),
     X0R_UNLOCK_HIDDEN_FEATURES(
-            "x0r_unlock_hidden_features", "msg_x0r_unlock_hidden_features", false, Section.APPEARANCE, true,
+            "x0r_unlock_hidden_features", "msg_x0r_unlock_hidden_features", true, Section.APPEARANCE, true,
             "Mở khóa toàn bộ tính năng ẩn & Meta One", "Unlock all hidden & Meta One features",
             "Mở khóa Branded Chat Themes, Accent Color gốc, Font từng chat, Early Access, Quicksnap, Third-Party Chats (EU), Custom Reactions & công cụ nội bộ Meta.",
             "Unlocks Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats (EU), Custom Reactions & Meta internal tools."
@@ -1390,19 +1390,19 @@ public enum MessengerPatchFeature {
             "Displays a frosted floating Dynamic Island pill below the cutout for incoming Messenger calls with iOS emerald Accept and crimson Decline buttons."
     ),
     X0R_IOS_ONGOING_CALL_PILL(
-            "x0r_ios_ongoing_call_pill", "msg_x0r_ios_ongoing_call_pill", false, Section.APPEARANCE, false,
+            "x0r_ios_ongoing_call_pill", "msg_x0r_ios_ongoing_call_pill", true, Section.APPEARANCE, false,
             "Viên thuốc Đảo động khi đang gọi kiểu iOS 27", "Live Activity ongoing call island",
             "Hiển thị viên thuốc kính lỏng nhỏ gọn ôm sát camera trên đỉnh màn hình với bộ đếm thời gian cuộc gọi và nút kết thúc một chạm khi thoát ra ngoài.",
             "Displays a compact Live Activity glass pill around the cutout with a live MM:SS call timer and 1-tap end button while multitasking."
     ),
     X0R_LIQUID_GLASS_CHAT_BUBBLES(
-            "x0r_liquid_glass_chat_bubbles", "msg_x0r_liquid_glass_chat_bubbles", false, Section.APPEARANCE, false,
+            "x0r_liquid_glass_chat_bubbles", "msg_x0r_liquid_glass_chat_bubbles", true, Section.APPEARANCE, false,
             "Bong bóng tin nhắn Kính Lỏng trong suốt iOS 27", "Liquid Glass iMessage chat bubbles",
             "Biến bong bóng tin nhắn trong phòng trò chuyện thành lớp kính lỏng trong suốt có viền sáng mịn giúp ảnh nền xuyên qua sắc nét.",
             "Renders chat message bubbles with translucent optical Liquid Glass depth and crisp specular borders so custom wallpapers shine through."
     ),
     X0R_LIQUID_GLASS_REACTION_PILL(
-            "x0r_liquid_glass_reaction_pill", "msg_x0r_liquid_glass_reaction_pill", false, Section.APPEARANCE, false,
+            "x0r_liquid_glass_reaction_pill", "msg_x0r_liquid_glass_reaction_pill", true, Section.APPEARANCE, false,
             "Thanh cảm xúc nhấn giữ Kính Lỏng nảy lò xo", "Liquid Glass reaction context pill",
             "Nâng cấp thanh chọn biểu cảm khi nhấn giữ tin nhắn thành viên thuốc kính lỏng sáng bóng kèm hiệu ứng bật lò xo mượt mà.",
             "Transforms the long-press message emoji reaction tray into a frosted Liquid Glass capsule with spring pop-in animation."
@@ -1414,13 +1414,13 @@ public enum MessengerPatchFeature {
             "Presents a translucent circular iPhone-style Liquid Glass passcode keypad over a blurred backdrop for chat and app unlocking."
     ),
     X0R_AURORA_STORY_RINGS(
-            "x0r_aurora_story_rings", "msg_x0r_aurora_story_rings", false, Section.APPEARANCE, false,
+            "x0r_aurora_story_rings", "msg_x0r_aurora_story_rings", true, Section.APPEARANCE, false,
             "Vòng tin quang phổ cực quang & thẻ hộp thư kính", "Aurora gradient Story rings & glass inbox",
             "Phủ vòng ánh sáng chuyển sắc cực quang quanh ảnh đại diện mục tin và đồng bộ viền kính lỏng nhẹ cho hộp thư.",
             "Wraps inbox Story avatars in smooth Aurora gradient halos and harmonizes inbox highlights with subtle Liquid Glass rims."
     ),
     X0R_IOS_MESSAGE_ISLAND(
-            "x0r_ios_message_island", "msg_x0r_ios_message_island", false, Section.CONVERSATIONS, false,
+            "x0r_ios_message_island", "msg_x0r_ios_message_island", true, Section.CONVERSATIONS, false,
             "Đảo động tin nhắn mới & trả lời nhanh ẩn đã xem", "iOS 27 Message Dynamic Island & quick reply",
             "Hiện viên thuốc kính lỏng nhỏ gọn khi có tin nhắn mới; chạm để mở ô trả lời nhanh ngay tại chỗ mà không thoát ứng dụng đang mở và không báo đã xem.",
             "Pops a frosted Message Dynamic Island on incoming messages; tap to expand an inline RemoteInput ghost quick-reply bar without leaving your current app."
@@ -1462,10 +1462,180 @@ public enum MessengerPatchFeature {
             "Runs a 100% offline local scan breaking down cached photos, videos, voice notes, and temporary files with zero telemetry."
     ),
     X0R_IOS_TAPTIC_HAPTICS(
-            "x0r_ios_taptic_haptics", "msg_x0r_ios_taptic_haptics", false, Section.APPEARANCE, false,
+            "x0r_ios_taptic_haptics", "msg_x0r_ios_taptic_haptics", true, Section.APPEARANCE, false,
             "Rung vi mô chuẩn Taptic iOS 27", "iOS 27 Taptic micro-haptics",
             "Phát nhịp rung vi mô siêu mịn chuẩn động cơ rung iPhone mỗi khi bung Đảo động, mở khay cảm xúc, bấm phím khóa hoặc nhận cuộc gọi.",
             "Delivers crisp Apple Taptic-style micro-haptics on Dynamic Island morphs, reaction trays, Glass PIN keys, and call confirmations."
+    ),
+    X0R_DAILY_COMMERCE_AD_SHIELD(
+            "x0r_daily_commerce_ad_shield", "msg_x0r_daily_commerce_ad_shield", true, Section.ADS_AI, false,
+            "Lá chắn quảng cáo TMĐT & Shopee hằng ngày", "Daily commerce & Shopee ad shield",
+            "Tự động chặn popup quảng cáo thương mại điện tử hằng ngày, link affiliate ép chuyển hướng (Shopee, Lazada, TikTok Shop) và thẻ quảng cáo tài trợ mà vẫn giữ nguyên link chat bình thường.",
+            "Blocks unsolicited daily commerce/affiliate ad popups, forced shopping redirects (Shopee, Lazada, TikTok Shop), and sponsored ad rows while preserving normal shared links."
+    ),
+
+    // ── 9. Wave P: Full 21-Feature Parity & Pro UX Suite (21 -> 260) ────────────────────────
+    X0R_CHAT_FOLDERS(
+            "x0r_chat_folders", "msg_x0r_chat_folders", false, Section.DECLUTTER, false,
+            "Thư mục phân loại đoạn chat", "Chat folders",
+            "Chia hộp thư thành các thư mục tùy chỉnh (Công việc, Gia đình, Đơn hàng, Riêng tư) để lọc đoạn chat nhanh gọn.",
+            "Organizes conversations into custom inbox folders (Work, Family, Orders, Private) for rapid filtering."
+    ),
+    X0R_CHAT_TAGS(
+            "x0r_chat_tags", "msg_x0r_chat_tags", false, Section.DECLUTTER, false,
+            "Gắn nhãn màu cho đoạn chat", "Chat tags",
+            "Gắn nhãn màu phân biệt trực tiếp cho từng cuộc trò chuyện ngay trên danh sách hộp thư.",
+            "Attaches custom colored tags to individual conversations in your inbox list."
+    ),
+    X0R_SHOW_SEARCH_TAB(
+            "x0r_show_search_tab", "msg_x0r_show_search_tab", false, Section.DECLUTTER, true,
+            "Hiện tab Tìm kiếm ở thanh đáy", "Show Search tab",
+            "Hiển thị tab Tìm kiếm riêng biệt trên thanh điều hướng đáy của Messenger.",
+            "Displays a dedicated Search tab in Messenger's bottom navigation bar."
+    ),
+    X0R_BUBBLE_CORNER_STYLE(
+            "x0r_bubble_corner_style", "msg_x0r_bubble_corner_style", false, Section.APPEARANCE, false,
+            "Kiểu góc bong bóng chat (Tròn / Vuông)", "Round or square chat bubbles",
+            "Tùy chọn bo tròn mềm mại hoặc góc vuông sắc nét cho bong bóng tin nhắn trong khung chat.",
+            "Switches chat message bubble corners between smooth rounded and crisp square styles."
+    ),
+    X0R_HIDE_STATUS_BAR(
+            "x0r_hide_status_bar", "msg_x0r_hide_status_bar", false, Section.APPEARANCE, false,
+            "Ẩn thanh trạng thái hệ thống", "Hide the status bar",
+            "Ẩn thanh trạng thái trên cùng để mở rộng tối đa không gian hiển thị khi nhắn tin.",
+            "Hides the system status bar for an immersive edge-to-edge chat experience."
+    ),
+    X0R_RECENT_THEMES_FIRST(
+            "x0r_recent_themes_first", "msg_x0r_recent_themes_first", true, Section.APPEARANCE, false,
+            "Ưu tiên chủ đề dùng gần đây lên đầu", "Recent themes first",
+            "Tự động đưa các chủ đề cuộc trò chuyện bạn vừa sử dụng lên đầu danh sách chọn.",
+            "Places your recently used conversation themes at the top of the theme picker."
+    ),
+    X0R_THICKER_CURSOR(
+            "x0r_thicker_cursor", "msg_x0r_thicker_cursor", false, Section.APPEARANCE, false,
+            "Con trỏ soạn tin dày dễ nhìn", "Thicker cursor in the message box",
+            "Tăng độ dày và độ tương phản của con trỏ nhập chữ trong ô soạn tin nhắn.",
+            "Renders a thicker, higher-contrast text cursor inside the message composer."
+    ),
+    X0R_FORWARD_SEVERAL(
+            "x0r_forward_several", "msg_x0r_forward_several", true, Section.CONVERSATIONS, false,
+            "Chuyển tiếp nhiều tin nhắn cùng lúc", "Forward several messages",
+            "Cho phép chọn hàng loạt nhiều tin nhắn trong cuộc trò chuyện để chuyển tiếp một lượt.",
+            "Lets you select and forward multiple messages in a single batch."
+    ),
+    X0R_HIDE_KEYBOARD_AFTER_SEND(
+            "x0r_hide_keyboard_after_send", "msg_x0r_hide_keyboard_after_send", false, Section.CONVERSATIONS, false,
+            "Tự ẩn bàn phím sau khi gửi", "Hide the keyboard after you send",
+            "Tự động thu gọn bàn phím ngay sau khi bạn bấm gửi tin nhắn.",
+            "Automatically dismisses the soft keyboard right after sending a message."
+    ),
+    X0R_KEEP_EMOTICONS_AS_TEXT(
+            "x0r_keep_emoticons_as_text", "msg_x0r_keep_emoticons_as_text", false, Section.CONVERSATIONS, false,
+            "Giữ nguyên ký tự cảm xúc dạng chữ", "Keep typed emoticons as text",
+            "Ngăn Messenger tự động biến :) :D <3 thành hình emoji khi bạn đang gõ.",
+            "Prevents Messenger from auto-converting typed ASCII emoticons like :) and <3 into graphical emojis."
+    ),
+    X0R_SEND_WITH_EFFECT(
+            "x0r_send_with_effect", "msg_x0r_send_with_effect", false, Section.CONVERSATIONS, false,
+            "Gửi mọi tin nhắn kèm hiệu ứng", "Send every message with an effect",
+            "Tự động gắn hiệu ứng mặc định (Tim, Pháo hoa, Lửa, Hộp quà) cho mọi tin nhắn gửi đi.",
+            "Automatically attaches your chosen visual effect to every outgoing message."
+    ),
+    X0R_SEND_WITH_ENTER(
+            "x0r_send_with_enter", "msg_x0r_send_with_enter", false, Section.CONVERSATIONS, false,
+            "Nhấn Enter trên bàn phím để gửi", "Send with Enter on a keyboard",
+            "Dùng phím Enter trên bàn phím ảo hoặc bàn phím rời để gửi tin nhắn ngay lập tức.",
+            "Pressing Enter on a hardware or soft keyboard immediately sends the message."
+    ),
+    X0R_KEEP_VOICE_PLAYING(
+            "x0r_keep_voice_playing", "msg_x0r_keep_voice_playing", true, Section.MEDIA, false,
+            "Giữ tin nhắn thoại phát liên tục", "Keep voice messages playing",
+            "Giữ tin nhắn thoại tiếp tục phát mượt mà ngay cả khi chuyển đoạn chat hoặc tắt màn hình.",
+            "Keeps voice messages playing smoothly when switching threads or locking the screen."
+    ),
+    X0R_PLAY_NEXT_VOICE(
+            "x0r_play_next_voice", "msg_x0r_play_next_voice", true, Section.MEDIA, false,
+            "Tự phát tin nhắn thoại tiếp theo", "Play the next voice message",
+            "Tự động nối tiếp phát tin nhắn thoại kế tiếp sau khi tin hiện tại kết thúc.",
+            "Automatically advances and plays the next voice message in sequence."
+    ),
+    X0R_REACT_STORY_ANY_EMOJI(
+            "x0r_react_story_any_emoji", "msg_x0r_react_story_any_emoji", true, Section.MEDIA, false,
+            "Thả cảm xúc Story bằng mọi emoji", "React to stories with any emoji",
+            "Mở khóa toàn bộ bảng emoji hệ thống để thả cảm xúc lên Story thay vì bị giới hạn 6 biểu tượng.",
+            "Unlocks the full emoji picker for Story reactions instead of the default preset row."
+    ),
+    X0R_HIDE_ADD_PEOPLE_IN_CALLS(
+            "x0r_hide_add_people_in_calls", "msg_x0r_hide_add_people_in_calls", false, Section.DECLUTTER, false,
+            "Ẩn nút Thêm người khi đang gọi", "Hide Add people in calls",
+            "Loại bỏ nút Thêm người trên màn hình cuộc gọi thoại/video để tránh bấm nhầm.",
+            "Hides the Add people button on active voice and video call screens."
+    ),
+    X0R_HIDE_GET_STARTED_TIP(
+            "x0r_hide_get_started_tip", "msg_x0r_hide_get_started_tip", true, Section.DECLUTTER, false,
+            "Ẩn thẻ gợi ý Bắt đầu ở chat mới", "Hide the Get started tip",
+            "Ẩn khung gợi ý Bắt đầu / Get started gây rối mắt ở các cuộc trò chuyện mới.",
+            "Hides the repetitive Get started tip banner in new conversations."
+    ),
+    X0R_QUIET_CHAT_HEADS_NOTICE(
+            "x0r_quiet_chat_heads_notice", "msg_x0r_quiet_chat_heads_notice", true, Section.SETUP, false,
+            "Tắt thông báo Bong bóng chat đang bật", "Quiet the chat heads notice",
+            "Làm im lặng thông báo hệ thống 'Bong bóng chat đang hoạt động' trên thanh trạng thái.",
+            "Silences the persistent system 'Chat heads active' notification."
+    ),
+    X0R_NOTIFY_MESSAGE_REQUESTS(
+            "x0r_notify_message_requests", "msg_x0r_notify_message_requests", false, Section.PRIVACY, false,
+            "Bật thông báo cho Tin nhắn chờ", "Notify for message requests",
+            "Đẩy thông báo ngay trên thiết bị khi có tin nhắn chờ mới từ người lạ.",
+            "Surfaces local alerts whenever a new message request arrives."
+    ),
+    X0R_OPEN_FB_LINKS_IN_FB_APP(
+            "x0r_open_fb_links_in_fb_app", "msg_x0r_open_fb_links_in_fb_app", false, Section.CONVERSATIONS, false,
+            "Mở link Facebook bằng app Facebook", "Open Facebook links in the Facebook app",
+            "Chuyển hướng các đường dẫn facebook.com / fb.com sang mở trực tiếp bằng ứng dụng Facebook nếu đã cài.",
+            "Routes facebook.com and fb.com links directly into the installed Facebook app."
+    ),
+    X0R_OPEN_CHAT_LIST_FROM_NOTIF(
+            "x0r_open_chat_list_from_notif", "msg_x0r_open_chat_list_from_notif", false, Section.CONVERSATIONS, false,
+            "Mở danh sách chat khi bấm thông báo", "Open the chat list from notifications",
+            "Khi nhấn vào thông báo tin nhắn sẽ mở về danh sách hộp thư chính thay vì vào thẳng đoạn chat.",
+            "Opens the main chat list instead of jumping directly into the thread when tapping a notification."
+    ),
+    X0R_BOOST_CALL_VOLUME(
+            "x0r_boost_call_volume", "msg_x0r_boost_call_volume", false, Section.MEDIA, false,
+            "Khuếch đại âm lượng cuộc gọi", "Boost call volume",
+            "Tăng cường âm lượng loa thoại và tai nghe khi đang gọi ở môi trường ồn ào.",
+            "Boosts earpiece and headphone voice gain during calls in noisy environments."
+    ),
+    X0R_SCROLL_HIDE_KEYBOARD(
+            "x0r_scroll_hide_keyboard", "msg_x0r_scroll_hide_keyboard", true, Section.CONVERSATIONS, false,
+            "Cuộn khung chat tự hạ bàn phím", "Scroll chat to auto-hide keyboard",
+            "Tự động thu gọn bàn phím khi bạn kéo cuộn danh sách tin nhắn lên xuống để xem lại đoạn chat.",
+            "Automatically hides the soft keyboard when scrolling through conversation messages."
+    ),
+    X0R_CONFIRM_SEND_MEDIA(
+            "x0r_confirm_send_media", "msg_x0r_confirm_send_media", false, Section.PRIVACY, false,
+            "Hỏi xác nhận trước khi gửi ảnh / sticker", "Confirm before sending media & stickers",
+            "Hiện hộp thoại xác nhận trước khi gửi ảnh, video hoặc sticker để tránh bấm nhầm.",
+            "Prompts for confirmation before dispatching photos, videos, or stickers to prevent mis-taps."
+    ),
+    X0R_OLED_BEDTIME_VEIL(
+            "x0r_oled_bedtime_veil", "msg_x0r_oled_bedtime_veil", false, Section.APPEARANCE, false,
+            "Màn đêm dịu mắt chống chói", "OLED bedtime comfort veil",
+            "Phủ lớp lọc ánh sáng xanh dịu mắt lên toàn bộ giao diện Messenger khi nhắn tin ban đêm.",
+            "Applies a gentle warm eye-comfort veil across Messenger windows for late-night chatting."
+    ),
+    X0R_AUTO_SAVE_RECALLED_MEDIA_TO_GALLERY(
+            "x0r_auto_save_recalled_media_to_gallery", "msg_x0r_auto_save_recalled_media_to_gallery", true, Section.PRIVACY, false,
+            "Tự lưu ảnh/video thu hồi vào Thư viện", "Auto-save recalled media to Gallery",
+            "Tự động lưu bản sao ảnh và video bị đối phương thu hồi vào thư mục Pictures/Messenger/Recalled (chống lưu trùng, 100% không cần root).",
+            "Automatically saves a deduplicated copy of recalled photos and videos into Pictures/Messenger/Recalled via MediaStore."
+    ),
+    X0R_META_VERIFIED_PREMIUM_UNLOCK(
+            "x0r_meta_verified_premium_unlock", "msg_x0r_meta_verified_premium_unlock", true, Section.APPEARANCE, false,
+            "Mở khóa quyền lợi ẩn Meta Verified & Custom Threads", "Meta Verified & hidden premium benefits unlocker",
+            "Mở khóa các công tắc ẩn trên Messenger 591 (Custom Threads, DMA Third-Party Chats, E2EE Custom Reactions, Meta One App Icon launcher và các gói chủ đề ẩn).",
+            "Unlocks hidden Messenger 591 premium gates (Custom Threads, DMA Third-Party Chats, E2EE Custom Reactions, native ChangeAppIcon launcher, and hidden theme benefits)."
     );
 
     public enum Section {

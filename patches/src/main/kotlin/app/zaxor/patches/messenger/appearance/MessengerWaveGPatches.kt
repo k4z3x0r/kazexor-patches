@@ -671,5 +671,31 @@ val x0rQuicksnapDailyVaultPatch = bytecodePatch(
                     """.trimIndent(),
                 )
             }
+
+        // 3b) Messenger 591+: block MsgrQuicksnapMarkSeenSyncWorker only (do not block
+        //     MsgrInstantsViewerSyncChainWorker so incoming Quicksnaps sync normally).
+        mutableClassDefByOrNull("Lcom/facebook/messaging/quicksnap/worker/viewersync/MsgrQuicksnapMarkSeenSyncWorker;")
+            ?.methods
+            ?.filter {
+                (it.name == "doWork" || it.name == "A00") &&
+                    it.returnType == "Ljava/lang/Object;" &&
+                    it.implementation != null &&
+                    it.localRegisterCount() >= 1
+            }
+            ?.forEach { m ->
+                m.addInstructions(
+                    0,
+                    """
+                        invoke-static {}, $QUICKSNAP_VAULT_CLASS->shouldBlockMarkSeen()Z
+                        move-result v0
+                        if-eqz v0, :x0r_qs_allow_worker
+                        invoke-static {}, $QUICKSNAP_VAULT_CLASS->workerSuccessResultOrNull()Ljava/lang/Object;
+                        move-result-object v0
+                        return-object v0
+                        :x0r_qs_allow_worker
+                        nop
+                    """.trimIndent(),
+                )
+            }
     }
 }

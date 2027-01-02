@@ -35,6 +35,11 @@ import app.zaxor.patches.messenger.appearance.x0rIosGlassPinRecallGuardPatch
 import app.zaxor.patches.messenger.appearance.x0rIosLiquidGlassBubblesSuitePatch
 import app.zaxor.patches.messenger.appearance.x0rSmartCallGroupNoiseShieldPatch
 import app.zaxor.patches.messenger.appearance.x0rStorageChatInsightsPatch
+import app.zaxor.patches.messenger.conversations.x0rBubbleShapeStatusCursorThemesPatch
+import app.zaxor.patches.messenger.conversations.x0rComposerPowerControlsPatch
+import app.zaxor.patches.messenger.conversations.x0rInboxFoldersTagsSearchPatch
+import app.zaxor.patches.messenger.conversations.x0rMetaVerifiedPremiumUnlockerPatch
+import app.zaxor.patches.messenger.conversations.x0rVoiceStoryCallsNotifParityPatch
 import app.zaxor.patches.messenger.appearance.translucentChatBarsPatch
 import app.zaxor.patches.messenger.appearance.useOwnFontPatch
 import app.zaxor.patches.messenger.appearance.useSystemEmojiPatch
@@ -431,6 +436,12 @@ class MessengerExtensionSyncTest {
         x0rSmartCallGroupNoiseShieldPatch,
         x0rCrossAppRefPinPatch,
         x0rStorageChatInsightsPatch,
+        // Wave P: Full 21-Feature Parity & Pro UX Suite (4 suites / 21 toggles -> 204 Morphe patches / 260 Hub features)
+        x0rInboxFoldersTagsSearchPatch,
+        x0rBubbleShapeStatusCursorThemesPatch,
+        x0rComposerPowerControlsPatch,
+        x0rVoiceStoryCallsNotifParityPatch,
+        x0rMetaVerifiedPremiumUnlockerPatch,
     )
 
     private fun resolveRepoRoot(): File {
@@ -444,7 +455,7 @@ class MessengerExtensionSyncTest {
 
     @Test
     fun `all 200 curated Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(200, allPatches.size)
+        assertEquals(205, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -726,8 +737,37 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.X0R_SENSITIVE_RECALL_TIMER,
             MessengerFeatureId.X0R_STORAGE_CHAT_INSIGHTS,
             MessengerFeatureId.X0R_IOS_TAPTIC_HAPTICS,
+            MessengerFeatureId.X0R_DAILY_COMMERCE_AD_SHIELD,
+            // Wave P: Full 21-Feature Parity & Pro UX Suite (21 -> 260 total)
+            MessengerFeatureId.X0R_CHAT_FOLDERS,
+            MessengerFeatureId.X0R_CHAT_TAGS,
+            MessengerFeatureId.X0R_SHOW_SEARCH_TAB,
+            MessengerFeatureId.X0R_BUBBLE_CORNER_STYLE,
+            MessengerFeatureId.X0R_HIDE_STATUS_BAR,
+            MessengerFeatureId.X0R_RECENT_THEMES_FIRST,
+            MessengerFeatureId.X0R_THICKER_CURSOR,
+            MessengerFeatureId.X0R_FORWARD_SEVERAL,
+            MessengerFeatureId.X0R_HIDE_KEYBOARD_AFTER_SEND,
+            MessengerFeatureId.X0R_KEEP_EMOTICONS_AS_TEXT,
+            MessengerFeatureId.X0R_SEND_WITH_EFFECT,
+            MessengerFeatureId.X0R_SEND_WITH_ENTER,
+            MessengerFeatureId.X0R_KEEP_VOICE_PLAYING,
+            MessengerFeatureId.X0R_PLAY_NEXT_VOICE,
+            MessengerFeatureId.X0R_REACT_STORY_ANY_EMOJI,
+            MessengerFeatureId.X0R_HIDE_ADD_PEOPLE_IN_CALLS,
+            MessengerFeatureId.X0R_HIDE_GET_STARTED_TIP,
+            MessengerFeatureId.X0R_QUIET_CHAT_HEADS_NOTICE,
+            MessengerFeatureId.X0R_NOTIFY_MESSAGE_REQUESTS,
+            MessengerFeatureId.X0R_OPEN_FB_LINKS_IN_FB_APP,
+            MessengerFeatureId.X0R_OPEN_CHAT_LIST_FROM_NOTIF,
+            MessengerFeatureId.X0R_BOOST_CALL_VOLUME,
+            MessengerFeatureId.X0R_SCROLL_HIDE_KEYBOARD,
+            MessengerFeatureId.X0R_CONFIRM_SEND_MEDIA,
+            MessengerFeatureId.X0R_OLED_BEDTIME_VEIL,
+            MessengerFeatureId.X0R_AUTO_SAVE_RECALLED_MEDIA_TO_GALLERY,
+            MessengerFeatureId.X0R_META_VERIFIED_PREMIUM_UNLOCK,
         )
-        assertEquals(238, kotlinIds.size)
+        assertEquals(266, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerPatchFeature.java")
@@ -753,6 +793,7 @@ class MessengerExtensionSyncTest {
             "MessengerPrivacySafetyHelpers.java",
             "MessengerAppearanceNavHelpers.java",
             "MessengerGlassTabBar.java",
+            "MessengerWave18ParityHelpers.java",
             "MessengerChatGlass.java",
             "MessengerSystemAndCallsHelpers.java",
             "MessengerPrivacyAndContactsHelpers.java",

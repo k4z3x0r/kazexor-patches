@@ -2285,7 +2285,7 @@
     }
   },
   "com.facebook.orca": {
-    "targetSha256": "a5f4f4fdbb08cf3095eedd2ac2d415b77c06598e5bc84730ba1dfd4f9e9ddbf0",
+    "targetSha256": "ce9582595ccdf91c67614c92636efa0feabfebc77d3035c0a0aacf1929ebb825",
     "referenceVersion": "591.1.0.72.94",
     "referenceSha256": "99485aa37fe05215ad41e23558286471a1358712fc1d29ff76f69a2840bdd274",
     "requiredPatches": [

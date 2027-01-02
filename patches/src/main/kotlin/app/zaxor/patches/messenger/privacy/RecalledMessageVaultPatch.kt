@@ -133,6 +133,7 @@ val recalledMessageVaultPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.RECALLED_MESSAGE_VAULT)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_AUTO_SAVE_RECALLED_MEDIA_TO_GALLERY)
 
         val bridge = LinkedHashMap<String, String>()
         var hookedLayers = 0

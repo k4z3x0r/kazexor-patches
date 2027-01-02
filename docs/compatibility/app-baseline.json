@@ -4,8 +4,8 @@
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "catalogVersion": "1.165.0-dev.16",
   "summary": {
-    "totalApps": 13,
-    "totalPatches": 845,
+    "totalApps": 15,
+    "totalPatches": 853,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 0,
     "deviceVerifiedApps": 0,

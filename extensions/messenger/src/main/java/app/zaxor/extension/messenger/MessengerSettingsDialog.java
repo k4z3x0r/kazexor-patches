@@ -965,7 +965,8 @@ public final class MessengerSettingsDialog {
         Object[][] profiles = {
                 {"ghost", MessengerI18n.t("Tàng hình", "Ghost"), MessengerVectorIcons.EYE_OFF, ui.light ? 0xFF2563EB : 0xFF60A5FA},
                 {"smooth", MessengerI18n.t("Siêu mượt", "120Hz"), MessengerVectorIcons.BOLT, ui.light ? 0xFF0891B2 : 0xFF22D3EE},
-                {"clean", MessengerI18n.t("Siêu gọn", "Clean"), MessengerVectorIcons.SPARKLES, ui.light ? 0xFF7C3AED : 0xFFA78BFA}
+                {"clean", MessengerI18n.t("Siêu gọn", "Clean"), MessengerVectorIcons.SPARKLES, ui.light ? 0xFF7C3AED : 0xFFA78BFA},
+                {"safe_all", MessengerI18n.t("Toàn bộ", "All Safe"), MessengerVectorIcons.SHIELD, ui.light ? 0xFF059669 : 0xFF34D399}
         };
         for (int i = 0; i < profiles.length; i++) {
             final String pKey = (String) profiles[i][0];
@@ -1117,6 +1118,21 @@ public final class MessengerSettingsDialog {
             LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             vlp.setMarginStart(ui.dp(10));
             quickGrid.addView(vaultTile, vlp);
+        }
+        if (MessengerSettings.isApplied(MessengerPatchFeature.X0R_QUICKSNAP_DAILY_VAULT)) {
+            int qsCount = MessengerQuicksnapVault.getTodayQuicksnapCount(activity);
+            LinearLayout qsTile = buildQuickBentoTile(
+                    activity, ui,
+                    MessengerVectorIcons.SPARKLES,
+                    0xFF2563EB,
+                    MessengerI18n.t("Quicksnap ngày", "Daily Quicksnap"),
+                    qsCount > 0
+                            ? MessengerI18n.t(qsCount + " mục hôm nay", qsCount + " today")
+                            : MessengerI18n.t("Xem lại cả ngày", "Replay today"),
+                    () -> MessengerQuicksnapVault.showQuicksnapDailyVaultSheet(activity));
+            LinearLayout.LayoutParams qlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            qlp.setMarginStart(ui.dp(10));
+            quickGrid.addView(qsTile, qlp);
         }
         ui.add(parent, quickGrid, 10);
 
@@ -2368,6 +2384,78 @@ public final class MessengerSettingsDialog {
             Button hBtn = ui.tonalButton(MessengerI18n.t("📳 Thử nhịp rung Taptic iOS 27 ngay", "📳 Test iOS 27 Taptic pulse now"));
             hBtn.setOnClickListener(v -> MessengerWave17ApexHelpers.playTapticPreview(activity));
             ui.add(box, hBtn, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_BUBBLE_CORNER_STYLE) {
+            LinearLayout box = ui.column();
+            LinearLayout row = ui.row();
+            Button defBtn = ui.tonalButton(MessengerI18n.t("Mặc định", "Default"));
+            Button rndBtn = ui.tonalButton(MessengerI18n.t("Bo tròn", "Round"));
+            Button sqrBtn = ui.tonalButton(MessengerI18n.t("Vuông", "Square"));
+            defBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave18ParityHelpers.setBubbleCornerStyle(MessengerWave18ParityHelpers.BUBBLE_DEFAULT);
+                Toast.makeText(activity, MessengerI18n.t("Góc bong bóng: Mặc định", "Bubble style: Default"), Toast.LENGTH_SHORT).show();
+            });
+            rndBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave18ParityHelpers.setBubbleCornerStyle(MessengerWave18ParityHelpers.BUBBLE_ROUND);
+                Toast.makeText(activity, MessengerI18n.t("Góc bong bóng: Bo tròn", "Bubble style: Round"), Toast.LENGTH_SHORT).show();
+            });
+            sqrBtn.setOnClickListener(v -> {
+                hapticTick(v);
+                MessengerWave18ParityHelpers.setBubbleCornerStyle(MessengerWave18ParityHelpers.BUBBLE_SQUARE);
+                Toast.makeText(activity, MessengerI18n.t("Góc bong bóng: Vuông", "Bubble style: Square"), Toast.LENGTH_SHORT).show();
+            });
+            row.addView(defBtn);
+            row.addView(rndBtn);
+            row.addView(sqrBtn);
+            ui.add(box, row, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_SEND_WITH_EFFECT) {
+            LinearLayout box = ui.column();
+            LinearLayout row = ui.row();
+            String[][] effs = {
+                    {MessengerWave18ParityHelpers.EFFECT_LOVE, MessengerI18n.t("Tim", "Love")},
+                    {MessengerWave18ParityHelpers.EFFECT_CELEBRATION, MessengerI18n.t("Pháo", "Party")},
+                    {MessengerWave18ParityHelpers.EFFECT_FIRE, MessengerI18n.t("Lửa", "Fire")},
+                    {MessengerWave18ParityHelpers.EFFECT_GIFT, MessengerI18n.t("Quà", "Gift")},
+            };
+            for (final String[] item : effs) {
+                Button b = ui.tonalButton(item[1]);
+                b.setOnClickListener(v -> {
+                    hapticTick(v);
+                    MessengerWave18ParityHelpers.setDefaultSendEffect(item[0]);
+                    Toast.makeText(activity, MessengerI18n.t("Hiệu ứng gửi: ", "Send effect: ") + item[1], Toast.LENGTH_SHORT).show();
+                });
+                row.addView(b);
+            }
+            ui.add(box, row, 4);
+            return box;
+        }
+
+        if (f == MessengerPatchFeature.X0R_BOOST_CALL_VOLUME) {
+            LinearLayout box = ui.column();
+            LinearLayout row = ui.row();
+            int[] gains = {400, 800, 1400};
+            String[] labels = {MessengerI18n.t("Nhẹ (+4dB)", "Low (+4dB)"),
+                    MessengerI18n.t("Vừa (+8dB)", "Mid (+8dB)"),
+                    MessengerI18n.t("Mạnh (+14dB)", "Max (+14dB)")};
+            for (int idx = 0; idx < gains.length; idx++) {
+                final int g = gains[idx];
+                final String lbl = labels[idx];
+                Button b = ui.tonalButton(lbl);
+                b.setOnClickListener(v -> {
+                    hapticTick(v);
+                    MessengerWave18ParityHelpers.setCallBoostGainMb(g);
+                    Toast.makeText(activity, MessengerI18n.t("Khuếch đại loa gọi: ", "Call boost: ") + lbl, Toast.LENGTH_SHORT).show();
+                });
+                row.addView(b);
+            }
+            ui.add(box, row, 4);
             return box;
         }
 

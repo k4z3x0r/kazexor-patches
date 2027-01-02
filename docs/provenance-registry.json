@@ -8345,7 +8345,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/ChatCallWindow.java",
-          "line": 40,
+          "line": 53,
           "commit": "7e6ca6396593c16834dc750a285b0f3ed232ef97",
           "anchor": "static Dialog show(Object chat, boolean dark, String[] text, Runnable approved) {",
           "originalLine": 40
@@ -22686,7 +22686,7 @@
         "line": 169,
         "anchor": "name = \"OpenInbox Remove Ads\",",
         "originalLine": 169,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
@@ -22694,7 +22694,7 @@
           "line": 175,
           "anchor": "execute {",
           "originalLine": 175,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22708,15 +22708,15 @@
         "line": 191,
         "anchor": "name = \"OpenInbox Client Premium Unlock\",",
         "originalLine": 191,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
-          "line": 175,
+          "line": 197,
           "anchor": "execute {",
-          "originalLine": 175,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "originalLine": 197,
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22730,15 +22730,15 @@
         "line": 263,
         "anchor": "name = \"OpenInbox Bypass Play License Check\",",
         "originalLine": 263,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
-          "line": 197,
+          "line": 269,
           "anchor": "execute {",
-          "originalLine": 197,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "originalLine": 269,
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22752,7 +22752,7 @@
         "line": 283,
         "anchor": "name = \"OpenInbox Disable Analytics & Crashlytics\",",
         "originalLine": 283,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
@@ -22760,7 +22760,7 @@
           "line": 289,
           "anchor": "execute {",
           "originalLine": 289,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22774,7 +22774,7 @@
         "line": 313,
         "anchor": "name = \"OpenInbox Clone Package\",",
         "originalLine": 313,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
@@ -22782,7 +22782,7 @@
           "line": 319,
           "anchor": "execute {",
           "originalLine": 319,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22796,7 +22796,7 @@
         "line": 332,
         "anchor": "name = \"OpenInbox Strip Ad Tracking Permissions\",",
         "originalLine": 332,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
@@ -22804,7 +22804,7 @@
           "line": 338,
           "anchor": "execute {",
           "originalLine": 338,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22818,7 +22818,7 @@
         "line": 350,
         "anchor": "name = \"OpenInbox Custom App Name\",",
         "originalLine": 350,
-        "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+        "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
       },
       "implementation": [
         {
@@ -22826,7 +22826,7 @@
           "line": 362,
           "anchor": "execute {",
           "originalLine": 362,
-          "commit": "cb31685b5af38a7eb6ad74cad260ee7fcea874c8"
+          "commit": "4b9a0b1e99d0ca0df0d1fdef726ae03d59010616"
         }
       ],
       "upstream": []
@@ -22947,16 +22947,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 65,
+        "line": 70,
         "anchor": "name = \"1.1.1.1 Disable Crashlytics & Analytics\",",
-        "originalLine": 65
+        "originalLine": 70,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 70,
+          "line": 76,
           "anchor": "execute {",
-          "originalLine": 70
+          "originalLine": 76,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -22967,16 +22969,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 91,
+        "line": 97,
         "anchor": "name = \"1.1.1.1 Strip AdServices Permissions\",",
-        "originalLine": 91
+        "originalLine": 97,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 96,
+          "line": 103,
           "anchor": "execute {",
-          "originalLine": 96
+          "originalLine": 103,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -22987,16 +22991,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 109,
+        "line": 115,
         "anchor": "name = \"1.1.1.1 Multi-Window Support\",",
-        "originalLine": 109
+        "originalLine": 115,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 114,
+          "line": 121,
           "anchor": "execute {",
-          "originalLine": 114
+          "originalLine": 121,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -23007,16 +23013,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 129,
+        "line": 136,
         "anchor": "name = \"1.1.1.1 Custom App Name\",",
-        "originalLine": 129
+        "originalLine": 136,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 134,
+          "line": 148,
           "anchor": "execute {",
-          "originalLine": 134
+          "originalLine": 148,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -23027,16 +23035,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 40,
+        "line": 44,
         "anchor": "name = \"Tinder Disable AppsFlyer & Firebase Screen Tracking\",",
-        "originalLine": 40
+        "originalLine": 44,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 45,
+          "line": 50,
           "anchor": "execute {",
-          "originalLine": 45
+          "originalLine": 50,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -23047,16 +23057,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 71,
+        "line": 77,
         "anchor": "name = \"Tinder Strip Ad ID & Screen-Capture Detection Permissions\",",
-        "originalLine": 71
+        "originalLine": 77,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 76,
+          "line": 83,
           "anchor": "execute {",
-          "originalLine": 76
+          "originalLine": 83,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -23067,16 +23079,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 89,
+        "line": 95,
         "anchor": "name = \"Tinder Multi-Window Support\",",
-        "originalLine": 89
+        "originalLine": 95,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 94,
+          "line": 101,
           "anchor": "execute {",
-          "originalLine": 94
+          "originalLine": 101,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []
@@ -23087,16 +23101,18 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 109,
+        "line": 116,
         "anchor": "name = \"Tinder Custom App Name\",",
-        "originalLine": 109
+        "originalLine": 116,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 114,
+          "line": 128,
           "anchor": "execute {",
-          "originalLine": 114
+          "originalLine": 128,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
       "upstream": []

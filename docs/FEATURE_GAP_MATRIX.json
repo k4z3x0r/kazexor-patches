@@ -5334,7 +5334,7 @@
       "target_version": "591.1.0.72.94",
       "target_version_code": 348119500,
       "apk_sha256": "c86fbb8f11d259b5236fa6d823a28c922e5f185431f1bb251375fb883155b84f",
-      "our_patch_count": 203,
+      "our_patch_count": 208,
       "external_providers_count": 0,
       "external_providers": [],
       "candidates": []
@@ -5409,6 +5409,16 @@
       "external_providers": [],
       "candidates": [],
       "research_note": "Restored to the catalog by c50788fc5. External candidate research has not been run for this app."
+    },
+    "io.openinbox.mobile": {
+      "app_name": "OpenInbox",
+      "package_name": "io.openinbox.mobile",
+      "target_version": "1.2.2",
+      "our_patch_count": 7,
+      "external_providers_count": 0,
+      "external_providers": [],
+      "candidates": [],
+      "research_note": "Original KazeXor app target. External candidate research has not been run for this app."
     }
   }
 }

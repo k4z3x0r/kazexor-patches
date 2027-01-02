@@ -295,15 +295,18 @@ public final class MessengerWave17ApexHelpers {
                     child.setTag("zaxor_aurora_ring");
                     GradientDrawable halo = new GradientDrawable(
                             GradientDrawable.Orientation.TL_BR,
-                            new int[]{0x4400C6FF, 0x446366F1, 0x44EC4899}
+                            new int[]{0x3000D4FF, 0x307C3AED, 0x30F43F5E}
                     );
                     halo.setShape(GradientDrawable.OVAL);
-                    halo.setStroke(dp(child.getContext(), 2), 0xCC60A5FA);
+                    halo.setStroke(Math.max(3, Math.round(2.4f * child.getResources().getDisplayMetrics().density)),
+                            dark ? 0xEE38BDF8 : 0xEE0284C7);
                     child.setForeground(halo);
                 }
             } else if (bubbles && cls.contains("messagebubble") && !"zaxor_bubble_glass".equals(child.getTag())) {
                 child.setTag("zaxor_bubble_glass");
-                child.setBackground(makeOpticalGlassDrawable(child.getContext(), dark, dp(child.getContext(), 20), 0x44FFFFFF));
+                int radiusPx = dp(child.getContext(), Math.round(MessengerWave18ParityHelpers.resolveBubbleRadiusDp(false)));
+                child.setBackground(makeOpticalGlassDrawable(child.getContext(), dark, radiusPx,
+                        dark ? 0x55E2E8F0 : 0x66FFFFFF));
             }
 
             if (child instanceof ViewGroup) {

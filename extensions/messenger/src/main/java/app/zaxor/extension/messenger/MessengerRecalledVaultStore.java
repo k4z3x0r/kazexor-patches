@@ -934,11 +934,102 @@ public final class MessengerRecalledVaultStore {
                 if (archived != null && archived.isFile() && archived.length() > 0L) {
                     attachArchivedPath(entry.primaryKey(), entry.offlineId, archived.getAbsolutePath());
                     enforceMediaLruQuota();
+                    if (entry.recalledTimestampMs > 0L) {
+                        exportArchivedMediaToGalleryIfEnabled(entry, archived);
+                    }
                 }
             } catch (Throwable t) {
                 MessengerLogger.w("Recalled media archive skipped: " + t.getMessage());
             }
         });
+    }
+
+    private static final java.util.Set<String> EXPORTED_GALLERY_KEYS =
+            java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<String>());
+
+    public static void exportArchivedMediaToGalleryAsync(final VaultEntry entry) {
+        if (entry == null || entry.archivedPath.isEmpty()) return;
+        if (!MessengerSettings.isActive(MessengerPatchFeature.X0R_AUTO_SAVE_RECALLED_MEDIA_TO_GALLERY)) return;
+        IO_EXEC.submit(() -> exportArchivedMediaToGalleryIfEnabled(entry, new File(entry.archivedPath)));
+    }
+
+    static String buildRecalledGalleryDisplayName(VaultEntry entry, File archivedFile) {
+        String key = entry != null && !entry.primaryKey().isEmpty() ? entry.primaryKey() : "recalled";
+        String name = archivedFile != null ? archivedFile.getName() : "media.jpg";
+        int dot = name.lastIndexOf('.');
+        String ext = dot >= 0 ? name.substring(dot) : ".jpg";
+        return "X0R_Recalled_" + sha256Prefix(key) + ext;
+    }
+
+    static boolean exportArchivedMediaToGalleryIfEnabled(VaultEntry entry, File archivedFile) {
+        if (entry == null || archivedFile == null || !archivedFile.isFile() || archivedFile.length() <= 0L) {
+            return false;
+        }
+        if (!MessengerSettings.isActive(MessengerPatchFeature.X0R_AUTO_SAVE_RECALLED_MEDIA_TO_GALLERY)) {
+            return false;
+        }
+        boolean isPhoto = TYPE_PHOTO.equals(entry.contentType);
+        boolean isVideo = TYPE_VIDEO.equals(entry.contentType);
+        if (!isPhoto && !isVideo) return false;
+
+        String dedupeKey = sha256Prefix(entry.primaryKey() + "|" + archivedFile.length());
+        if (!EXPORTED_GALLERY_KEYS.add(dedupeKey)) {
+            return false;
+        }
+        if (EXPORTED_GALLERY_KEYS.size() > 256) {
+            EXPORTED_GALLERY_KEYS.clear();
+            EXPORTED_GALLERY_KEYS.add(dedupeKey);
+        }
+
+        Context ctx = MessengerSettings.getAppContext();
+        if (ctx == null) return false;
+        String displayName = buildRecalledGalleryDisplayName(entry, archivedFile);
+        String lower = displayName.toLowerCase(Locale.ROOT);
+        String mime = isVideo ? "video/mp4"
+                : lower.endsWith(".png") ? "image/png"
+                : lower.endsWith(".webp") ? "image/webp"
+                : lower.endsWith(".gif") ? "image/gif"
+                : "image/jpeg";
+
+        try {
+            ContentResolver cr = ctx.getContentResolver();
+            if (cr == null) return false;
+            ContentValues cv = new ContentValues();
+            cv.put(MediaStore.MediaColumns.DISPLAY_NAME, displayName);
+            cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+            if (Build.VERSION.SDK_INT >= 29) {
+                String rel = (isVideo ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES)
+                        + "/Messenger/Recalled";
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, rel);
+                cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            }
+            Uri collection = isVideo
+                    ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                    : MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+            Uri itemUri = cr.insert(collection, cv);
+            if (itemUri == null) return false;
+
+            try (InputStream in = new FileInputStream(archivedFile);
+                 OutputStream out = cr.openOutputStream(itemUri)) {
+                if (out == null) return false;
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+                out.flush();
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues done = new ContentValues();
+                done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                cr.update(itemUri, done, null, null);
+            }
+            MessengerLogger.i("Exported recalled media to Gallery: " + displayName);
+            return true;
+        } catch (Throwable t) {
+            MessengerLogger.w("Gallery export skipped: " + t.getMessage());
+            return false;
+        }
     }
 
     /** Synchronous helper exposed package-privately for JVM unit tests. */

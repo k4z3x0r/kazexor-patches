@@ -33,7 +33,7 @@ public class MessengerAll224ToggleStressTest {
     @Test
     public void everySingleFeatureHasUniqueIdAndUniquePrefKeyAndTogglesCleanly() {
         MessengerPatchFeature[] all = MessengerPatchFeature.values();
-        assertEquals(238, all.length);
+        assertEquals(266, all.length);
 
         Set<String> ids = new HashSet<>();
         Set<String> prefKeys = new HashSet<>();

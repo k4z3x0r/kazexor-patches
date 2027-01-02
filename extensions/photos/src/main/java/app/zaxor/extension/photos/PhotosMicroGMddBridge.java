@@ -96,6 +96,10 @@ public final class PhotosMicroGMddBridge {
         }
     }
 
+    public static int getCompiledDefaultsCount() {
+        return COMPILED_DEFAULTS.size();
+    }
+
     static boolean isPhotosPhenotypeUri(String authority, String lastPathSegment) {
         if (authority == null || lastPathSegment == null) return false;
         if (!"com.google.android.gms.phenotype".equals(authority)

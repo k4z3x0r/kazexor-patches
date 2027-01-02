@@ -15,6 +15,7 @@ import android.app.TimePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -24,6 +25,8 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
+import android.view.animation.OvershootInterpolator;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -879,7 +882,7 @@ public final class MessengerInboxAndChatHelpers {
         if (!MessengerSettings.isActive(MessengerPatchFeature.BIGGER_CHAT_PREVIEW)) {
             return stockHeight;
         }
-        return Math.max(stockHeight, Math.round(maxHeight * 0.65f));
+        return Math.max(stockHeight, Math.round(maxHeight * 0.72f));
     }
 
     public static int previewChatMinHeight(int stockMin, int expandedHeight) {
@@ -888,6 +891,9 @@ public final class MessengerInboxAndChatHelpers {
         }
         return expandedHeight;
     }
+
+    private static final Map<View, Boolean> POLISHED_PEEK_CARDS =
+            Collections.synchronizedMap(new java.util.WeakHashMap<View, Boolean>());
 
     public static void adoptPreviewTapLayer(final View tapLayer) {
         if (tapLayer == null) return;
@@ -898,6 +904,63 @@ public final class MessengerInboxAndChatHelpers {
                     neutralizePreviewDismissClick(tapLayer);
                 }
             });
+        }
+        if (MessengerSettings.isActive(MessengerPatchFeature.BIGGER_CHAT_PREVIEW)
+                || MessengerSettings.isActive(MessengerPatchFeature.CHAT_PREVIEW_LONG_PRESS)) {
+            tapLayer.post(() -> applyIphonePeekGlassPolish(tapLayer));
+        }
+    }
+
+    private static void applyIphonePeekGlassPolish(View tapLayer) {
+        if (tapLayer == null) return;
+        try {
+            View card = (tapLayer.getParent() instanceof View) ? (View) tapLayer.getParent() : tapLayer;
+            if (Boolean.TRUE.equals(POLISHED_PEEK_CARDS.get(card))) return;
+            POLISHED_PEEK_CARDS.put(card, Boolean.TRUE);
+
+            float density = card.getResources().getDisplayMetrics().density;
+            final float radiusPx = 26f * density;
+            card.setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radiusPx);
+                }
+            });
+            card.setClipToOutline(true);
+            card.setElevation(18f * density);
+
+            if (Build.VERSION.SDK_INT >= 23 && MessengerSettings.isActive(MessengerPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+                GradientDrawable glassRim = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM,
+                        new int[]{Color.argb(36, 255, 255, 255), Color.TRANSPARENT, Color.argb(18, 120, 180, 255)}
+                );
+                glassRim.setCornerRadius(radiusPx);
+                glassRim.setStroke(Math.max(2, Math.round(1.35f * density)), Color.argb(120, 255, 255, 255));
+                card.setForeground(glassRim);
+            }
+
+            // Soft iPhone-style backdrop dim behind the peek card container
+            if (card.getParent() instanceof View) {
+                View backdrop = (View) card.getParent();
+                if (backdrop.getBackground() == null) {
+                    backdrop.setBackgroundColor(Color.argb(92, 6, 10, 18));
+                }
+            }
+
+            // Subtle iPhone Peek & Pop spring pop-in animation
+            card.setPivotX(card.getWidth() * 0.5f);
+            card.setPivotY(card.getHeight() * 0.5f);
+            card.setScaleX(0.91f);
+            card.setScaleY(0.91f);
+            card.setAlpha(0.70f);
+            card.animate()
+                    .scaleX(1.0f)
+                    .scaleY(1.0f)
+                    .alpha(1.0f)
+                    .setDuration(230L)
+                    .setInterpolator(new OvershootInterpolator(1.05f))
+                    .start();
+        } catch (Throwable ignored) {
         }
     }
 

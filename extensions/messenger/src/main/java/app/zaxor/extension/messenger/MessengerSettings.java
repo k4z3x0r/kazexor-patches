@@ -566,6 +566,23 @@ public final class MessengerSettings {
             for (MessengerPatchFeature f : on) {
                 if (isApplied(f)) setFeatureEnabled(f, true);
             }
+        } else if ("safe_all".equals(preset)) {
+            setPaused(false);
+            java.util.Set<String> skipKeys = new java.util.HashSet<>(java.util.Arrays.asList(
+                    "hide_stories_tab", "hide_stories_tray", "hide_instants_button",
+                    "x0r_disable_quicksnap_surfaces", "quicksnap_autosave",
+                    "x0r_hide_call_buttons", "x0r_hide_new_message_button",
+                    "x0r_hide_notifications_tab", "x0r_hide_people_tab",
+                    "x0r_hide_status_bar", "x0r_invisible_buttons",
+                    "x0r_privacy_blur_mode", "x0r_oled_bedtime_veil",
+                    "x0r_hide_chat_avatars_privacy", "x0r_shoulder_surf_name_mask",
+                    "hide_in_app_settings", "ui_light_theme", "appear_offline"
+            ));
+            for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
+                if (isApplied(f) && !skipKeys.contains(f.id)) {
+                    setFeatureEnabled(f, true);
+                }
+            }
         }
     }
 

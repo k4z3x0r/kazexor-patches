@@ -731,7 +731,7 @@ public class MessengerWave6Test {
 
         // 4. Redacted zero-PII diagnostics report
         String diag = MessengerWave13Helpers.buildRedactedDiagnosticsReport();
-        assertTrue(diag.contains("238"));
+        assertTrue(diag.contains("266"));
         assertTrue(diag.contains("Zero PII"));
 
         // 4d. Wave 16 (Wave N) name mask, VietQR detector & ghost quick-switch verification

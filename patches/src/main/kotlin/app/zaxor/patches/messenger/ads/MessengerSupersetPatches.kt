@@ -43,5 +43,6 @@ val disableAudienceNetworkPatch = bytecodePatch(
 
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.DISABLE_AUDIENCE_NETWORK)
+        markMessengerFeatureApplied(MessengerFeatureId.X0R_DAILY_COMMERCE_AD_SHIELD)
     }
 }

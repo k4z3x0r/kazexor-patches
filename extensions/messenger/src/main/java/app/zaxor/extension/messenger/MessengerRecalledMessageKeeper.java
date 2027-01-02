@@ -96,6 +96,8 @@ public final class MessengerRecalledMessageKeeper {
 
     private static final Map<Object, Boolean> RESTORED_INSTANCES =
             Collections.synchronizedMap(new WeakHashMap<>());
+    private static final java.util.Set<String> LOGGED_RECALL_MISS_IDS =
+            Collections.synchronizedSet(new java.util.LinkedHashSet<>());
 
     // Cached reflection handles (lazy initialized once per classloader)
     private static volatile boolean reflectionReady = false;
@@ -653,11 +655,20 @@ public final class MessengerRecalledMessageKeeper {
         }
 
         if (liveVsb == null && stored == null) {
-            MessengerLogger.w("Recall miss in ThreadView: msgId="
-                    + (!msgId.isEmpty()) + ", offlineId=" + (!offlineId.isEmpty())
-                    + ", isSelf=" + isSelf
-                    + ", thread=" + (!safeCurrentThreadKey().isEmpty())
-                    + ", vaultCount=" + MessengerRecalledVaultStore.getCount());
+            String missKey = !msgId.isEmpty() ? msgId : offlineId;
+            if (MessengerRecalledVaultStore.getCount() > 0
+                    && android.util.Log.isLoggable("ZaxorMessenger", android.util.Log.DEBUG)
+                    && LOGGED_RECALL_MISS_IDS.add(missKey)) {
+                if (LOGGED_RECALL_MISS_IDS.size() > 128) {
+                    LOGGED_RECALL_MISS_IDS.clear();
+                    LOGGED_RECALL_MISS_IDS.add(missKey);
+                }
+                MessengerLogger.w("Recall miss in ThreadView: msgId="
+                        + (!msgId.isEmpty()) + ", offlineId=" + (!offlineId.isEmpty())
+                        + ", isSelf=" + isSelf
+                        + ", thread=" + (!safeCurrentThreadKey().isEmpty())
+                        + ", vaultCount=" + MessengerRecalledVaultStore.getCount());
+            }
             return tombstoneVsb;
         }
 
@@ -724,6 +735,8 @@ public final class MessengerRecalledMessageKeeper {
                 }
                 if (!hasSurvivingFile(recallRecord.archivedPath)) {
                     MessengerRecalledVaultStore.archiveMediaAsync(recallRecord, true);
+                } else {
+                    MessengerRecalledVaultStore.exportArchivedMediaToGalleryAsync(recallRecord);
                 }
             }
         }
@@ -1954,6 +1967,20 @@ public final class MessengerRecalledMessageKeeper {
 
     public static boolean shouldKeepRecalledNotification() {
         return MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT);
+    }
+
+    public static boolean shouldKeepRecalledNotification(String clearReason) {
+        if (!MessengerSettings.isActive(MessengerPatchFeature.RECALLED_MESSAGE_VAULT)) {
+            return false;
+        }
+        if (clearReason == null || clearReason.trim().isEmpty()) {
+            return true;
+        }
+        String lower = clearReason.trim().toLowerCase(Locale.ROOT);
+        return lower.contains("unsend")
+                || lower.contains("recall")
+                || lower.contains("revoke")
+                || lower.contains("delete");
     }
 
     // ── Content Extraction Helpers ──────────────────────────────────────────
