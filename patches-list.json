@@ -125,7 +125,7 @@
     },
     {
       "name": "1.1.1.1 Bypass SNI Censorship",
-      "description": "Overrides the DoH SNI host on DnsCallData to evade SNI-based filtering.",
+      "description": "TLS SNI host used for DoH requests.",
       "default": false,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
@@ -165,8 +165,39 @@
       ]
     },
     {
+      "name": "1.1.1.1 Control Hub & Trace Studio",
+      "description": "Adds an in-app 1.1.1.1 Control Hub in Settings for live DoH/SNI/WARP endpoint overrides and /cdn-cgi/trace POP & Post-Quantum inspection.",
+      "default": true,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "1.1.1.1 Custom App Name",
-      "description": "Changes the launcher app label in AndroidManifest.xml.",
+      "description": "Custom launcher label for 1.1.1.1.",
       "default": false,
       "category": "1.1.1.1 · Appearance",
       "compatiblePackages": [
@@ -207,7 +238,7 @@
     },
     {
       "name": "1.1.1.1 Custom DNS Resolver Host",
-      "description": "Replaces the DoH resolver host list with a custom DNS-over-HTTPS host.",
+      "description": "Custom DNS-over-HTTPS resolver hostname or IP.",
       "default": false,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
@@ -372,7 +403,7 @@
     },
     {
       "name": "1.1.1.1 Endpoint Overrides",
-      "description": "Overrides DoH, WARP, and API endpoints on AppConfiguration.",
+      "description": "Optional API endpoint override (leave blank to keep default).",
       "default": false,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
@@ -403,7 +434,7 @@
         {
           "key": "overrideDohEndpoint",
           "title": "DoH endpoint override",
-          "description": "Optional DoH endpoint override (leave blank to keep default).",
+          "description": "",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "",
@@ -412,7 +443,7 @@
         {
           "key": "overrideWarpEndpoint",
           "title": "WARP endpoint override",
-          "description": "Optional WARP endpoint host:port override (leave blank to keep default).",
+          "description": "",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "",
@@ -421,7 +452,7 @@
         {
           "key": "overrideApiEndpoint",
           "title": "API endpoint override",
-          "description": "Optional API endpoint override (leave blank to keep default).",
+          "description": "",
           "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "",
@@ -431,7 +462,7 @@
     },
     {
       "name": "1.1.1.1 Force Families Block Type",
-      "description": "Forces 1.1.1.1 for Families DNS filtering mode (BLOCK_MALWARE or BLOCK_MALWARE_ADULT).",
+      "description": "BLOCK_MALWARE, BLOCK_MALWARE_ADULT, or NONE.",
       "default": false,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
@@ -565,8 +596,8 @@
     },
     {
       "name": "1.1.1.1 Post-Quantum Toggle",
-      "description": "Enables or disables post-quantum cryptography support on AppConfiguration.",
-      "default": false,
+      "description": "Forces PostQuantumSupport to ENABLED (or DISABLED when false).",
+      "default": true,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
         {
@@ -596,9 +627,9 @@
         {
           "key": "postQuantumEnabled",
           "title": "Enable Post-Quantum",
-          "description": "Forces PostQuantumSupport to ENABLED (or DISABLED when false).",
+          "description": "",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "java.lang.Boolean (Kotlin reflection is not available)",
           "default": true,
           "values": null
         }
@@ -699,7 +730,7 @@
     },
     {
       "name": "1.1.1.1 Tunnel Protocol Picker",
-      "description": "Forces or unlocks tunnel protocol selection (WIREGUARD or MASQUE).",
+      "description": "MASQUE or WIREGUARD.",
       "default": false,
       "category": "1.1.1.1 · Network",
       "compatiblePackages": [
@@ -29966,6 +29997,78 @@
       "options": []
     },
     {
+      "name": "Tinder Auto Swipe",
+      "description": "Long-press the Like button to toggle turbo auto-swiping with micro-jitter.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "intervalMs",
+          "title": "Base auto-swipe interval (ms)",
+          "description": "Base delay between automatic likes in milliseconds (80-10000); micro-jitter is added automatically.",
+          "required": false,
+          "type": "int (Kotlin reflection is not available)",
+          "default": 150,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Tinder Auto Unmatch Non-Repliers",
+      "description": "Captures session headers to scan and unmatch stale threads where your last message received no reply.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Block Nimbus & LiveRamp Ads",
       "description": "Short-circuits Nimbus ad callbacks and LiveRamp envelope ad reporting.",
       "default": true,
@@ -30059,6 +30162,37 @@
       "options": []
     },
     {
+      "name": "Tinder Control Hub",
+      "description": "Installs the in-app Aurora v7.0 Control Hub (floating X0R pill and Settings entry) for Tinder.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Custom App Name",
       "description": "Changes the launcher app label in AndroidManifest.xml.",
       "default": false,
@@ -30104,6 +30238,37 @@
       "description": "Disables AppsFlyer event/location/session reporting and Firebase screen tracking.",
       "default": true,
       "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Auto Top-Up Upsell",
+      "description": "Immediately closes AutoTopUpUpsellActivity when launched.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
       "compatiblePackages": [
         {
           "packageName": "com.tinder",
@@ -30352,6 +30517,37 @@
       "description": "Immediately dismisses the Secret Admirer upsell dialog fragment when created.",
       "default": true,
       "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Sentry Telemetry",
+      "description": "Prevents Sentry from configuring a DSN so crash/breadcrumb telemetry is never uploaded.",
+      "default": true,
+      "category": "Tinder · Privacy",
       "compatiblePackages": [
         {
           "packageName": "com.tinder",
