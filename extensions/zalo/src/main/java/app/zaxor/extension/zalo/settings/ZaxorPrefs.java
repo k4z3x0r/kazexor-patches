@@ -438,6 +438,11 @@ public final class ZaxorPrefs {
     /** Notify when a friend leaves the local friend list. */
     public static final String UNFRIEND_ALERT = "unfriend_alert";
     public static final String FRIEND_REQUEST_ALERT = "friend_request_alert";
+    /** Suppresses spam/empty friend request notifications in UnfriendDetector. */
+    public static final String FILTER_SPAM_FRIEND_REQUESTS = "filter_spam_friend_requests";
+    /** Automatically engages Ghost Mode during Quiet Hours. */
+    public static final String SCHEDULED_GHOST_MODE = "scheduled_ghost_mode";
+    public static final String SCHEDULED_GHOST_ENGAGED = "scheduled_ghost_engaged";
     /** Chat voice note playback speed in percent (100, 125, 150, 200); default 100. */
     public static final String VOICE_PLAYBACK_SPEED_PCT = "voice_playback_speed_pct";
     /** Enable Local Message Bookmarks in message menu & Chat Info; default on. */

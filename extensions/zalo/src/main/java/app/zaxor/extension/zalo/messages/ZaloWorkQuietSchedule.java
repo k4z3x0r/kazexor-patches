@@ -240,6 +240,7 @@ public final class ZaloWorkQuietSchedule {
         try {
             if (context == null || notification == null || isProtectedCall) return false;
             if (ZaxorPrefs.isMasterPaused(context)) return false;
+            app.zaxor.extension.zalo.chat.GhostMode.syncScheduledGhost(context);
             ScheduleConfig cfg = load(context);
             if (!cfg.enabled) return false;
             Calendar cal = Calendar.getInstance();
