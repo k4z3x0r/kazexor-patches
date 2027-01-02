@@ -1060,6 +1060,11 @@ internal fun MutableMethod.reportZoomState(setter: String) {
 private val deletedMomentsFingerprint = Fingerprint(
     returnType = "Ljava/lang/Object;",
     strings = listOf("users/*/deleted_moments"),
+    custom = { method, _ ->
+        method.implementation?.instructions?.any {
+            it.calls("Ljava/time/Instant;", "getEpochSecond")
+        } == true
+    },
 )
 
 internal fun BytecodePatchContext.installDeletedMomentsGuardHook() {
@@ -1297,9 +1302,11 @@ internal fun MethodReference.isCombinedClick() = definingClass.startsWith("Landr
 private fun BytecodePatchContext.chatRow(): MutableMethod? {
     val message = toStringWith("MessagePresentation(id=").methodOrNull?.definingClass ?: return null
     return Fingerprint(returnType = "V", custom = { method, _ ->
-        method.parameterTypes.firstOrNull() == message && method.implementation?.instructions?.any {
-            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.isCombinedClick() == true
-        } == true
+        method.parameterTypes.firstOrNull() == message &&
+            method.parameterTypes.getOrNull(1)?.toString() == "Z" &&
+            method.implementation?.instructions?.any {
+                ((it as? ReferenceInstruction)?.reference as? MethodReference)?.isCombinedClick() == true
+            } == true
     }).methodOrNull
 }
 
