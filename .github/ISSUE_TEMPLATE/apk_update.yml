@@ -25,6 +25,7 @@ body:
         - "Locket Widget (com.locket.Locket)"
         - "Messenger (com.facebook.orca)"
         - "Netflix (com.netflix.mediaclient)"
+        - "OpenInbox (io.openinbox.mobile)"
         - "SoundCloud (com.soundcloud.android)"
         - "Spotify (com.spotify.music)"
         - "Zalo (com.zing.zalo)"

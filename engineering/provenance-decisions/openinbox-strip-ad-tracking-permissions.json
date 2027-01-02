@@ -1,0 +1,24 @@
+{
+  "patch": "OpenInbox Strip Ad Tracking Permissions",
+  "package": "io.openinbox.mobile",
+  "classification": "ORIGINAL",
+  "inspiration": [
+    {
+      "kind": "own_analysis",
+      "url": "",
+      "note": "OpenInbox 1.2.2 (versionCode 26) AndroidManifest.xml permission inspection. No external patch source used."
+    }
+  ],
+  "implementation": {
+    "author": "KazeXor contributors",
+    "basis": "Removes AD_ID and AdServices uses-permission entries from AndroidManifest.xml.",
+    "third_party_source_viewed": false
+  },
+  "upstream": [],
+  "target": {
+    "versionName": "1.2.2",
+    "versionCode": 26,
+    "baseApkSha256": "4c8198772c0cad8b8f11f0f004a591443bd9b358f3e60c2926a8608205de8ebd"
+  },
+  "evidence": []
+}
