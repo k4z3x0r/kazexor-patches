@@ -2406,9 +2406,9 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
         "line": 76,
-        "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"120Hz gallery refresh & keep viewer awake\",",
-        "originalLine": 80
+        "originalLine": 76
       },
       "implementation": [
         {
@@ -2533,9 +2533,9 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
         "line": 35,
-        "commit": "52473618950d9849e99c4e87f1c998eeabdaa864",
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"AMOLED pure black dark theme\",",
-        "originalLine": 63
+        "originalLine": 35
       },
       "implementation": [
         {
@@ -3210,10 +3210,10 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1050,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "line": 1061,
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (PhotosCleanShareProvider.scrubShareIntentStreams(ctx, intent) && profileScrub) {",
-          "originalLine": 952
+          "originalLine": 1061
         }
       ]
     },
@@ -3400,10 +3400,10 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1198,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "line": 1209,
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (storyActivity == null || !PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_DOCK_STORY_TYPOGRAPHY)) {",
-          "originalLine": 1083
+          "originalLine": 1209
         }
       ],
       "upstream": [
@@ -3418,17 +3418,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
         "line": 77,
-        "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"DCIM Camera roll & per-folder backup control\",",
-        "originalLine": 74
+        "originalLine": 77
       },
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 532,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "&& !PhotosSettings.isFeatureActive(PhotosPatchFeature.ONLY_REAL_CAMERA_DCIM)) {",
-          "originalLine": 266
+          "originalLine": 532
         }
       ],
       "upstream": [
@@ -3892,9 +3892,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 428,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS)) {",
-          "originalLine": 174
+          "originalLine": 428
         }
       ],
       "upstream": [
@@ -3939,9 +3939,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 452,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_STORAGE_PROMOS)) {",
-          "originalLine": 198
+          "originalLine": 452
         }
       ],
       "upstream": [
@@ -3986,9 +3986,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 465,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_MEMORIES_NAGS)) {",
-          "originalLine": 211
+          "originalLine": 465
         }
       ],
       "upstream": [
@@ -4228,10 +4228,10 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 173,
-        "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+        "line": 174,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Lift 200 MiB media cap to 10 GiB (4K)\",",
-        "originalLine": 199
+        "originalLine": 174
       },
       "implementation": [
         {
@@ -4256,10 +4256,10 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
-        "line": 162,
-        "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
+        "line": 163,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Live EXIF & camera info viewer HUD\",",
-        "originalLine": 202
+        "originalLine": 163
       },
       "implementation": [
         {
@@ -4286,9 +4286,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 136,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.LOCAL_FACE_CLUSTERING_FILTERS);",
-          "originalLine": 128
+          "originalLine": 136
         }
       ]
     },
@@ -4299,17 +4299,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
         "line": 101,
-        "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Local, SD card & USB OTG media scanner\",",
-        "originalLine": 127
+        "originalLine": 101
       },
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1246,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "line": 1257,
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXTERNAL_USB_OTG_BRIDGE)) {",
-          "originalLine": 1131
+          "originalLine": 1257
         }
       ],
       "upstream": [
@@ -6040,10 +6040,10 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
-        "line": 143,
-        "commit": "3127328f7788712cf6d5a9a6ca5bc7839019fbb3",
+        "line": 144,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"MX-style edge brightness & volume viewer gestures\",",
-        "originalLine": 183
+        "originalLine": 144
       },
       "implementation": [
         {
@@ -6708,10 +6708,10 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
-          "line": 1027,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "line": 1038,
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_PLAY_AUTO_UPDATES);",
-          "originalLine": 309
+          "originalLine": 1038
         }
       ]
     },
@@ -6730,9 +6730,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 501,
-          "commit": "fe1e8c9120b77e232c5a140b52d9c6778938f364",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.REMOVE_TELEMETRY);",
-          "originalLine": 233
+          "originalLine": 501
         }
       ],
       "upstream": [
@@ -6864,9 +6864,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 126,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.PRO_VIDEO_BOOST_RELIGHTING);",
-          "originalLine": 118
+          "originalLine": 126
         }
       ]
     },
@@ -6917,9 +6917,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 93,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.PROACTIVE_AI_MODEL_PREFETCH);",
-          "originalLine": 95
+          "originalLine": 93
         }
       ],
       "upstream": [
@@ -7024,9 +7024,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 146,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.RAW_RETENTION_LOCKED_FOLDER_GUARD);",
-          "originalLine": 148
+          "originalLine": 146
         }
       ]
     },
@@ -7169,9 +7169,9 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 83,
-          "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.RESTORE_MADE_FOR_YOU_CREATIONS);",
-          "originalLine": 75
+          "originalLine": 83
         }
       ],
       "upstream": [
@@ -7391,18 +7391,18 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 227,
-        "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+        "line": 228,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Smart 4K upload cap, grace window & power guard\",",
-        "originalLine": 251
+        "originalLine": 228
       },
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 711,
-          "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_VIDEO_BACKUP_CAP)) {",
-          "originalLine": 335
+          "originalLine": 711
         }
       ],
       "upstream": [
@@ -7667,10 +7667,10 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
-        "line": 117,
-        "commit": "2a46f3af8f7e128f85e21227ebde65dad740c593",
+        "line": 118,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"TV Cast 2-tap guard & double-back exit\",",
-        "originalLine": 121
+        "originalLine": 118
       },
       "implementation": [
         {
@@ -7688,10 +7688,10 @@
       "classification": "UPSTREAM_PERMITTED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt",
-        "line": 282,
-        "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
+        "line": 286,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Timeline folder filter & filename EXIF date restorer\",",
-        "originalLine": 278
+        "originalLine": 286
       },
       "implementation": [
         {
@@ -8029,10 +8029,10 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
-        "line": 213,
-        "commit": "2a46f3af8f7e128f85e21227ebde65dad740c593",
+        "line": 214,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Video speed, loop, autoplay & grid preview guard\",",
-        "originalLine": 217
+        "originalLine": 214
       },
       "implementation": [
         {
@@ -8050,10 +8050,10 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt",
-        "line": 96,
-        "commit": "2a46f3af8f7e128f85e21227ebde65dad740c593",
+        "line": 97,
+        "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
         "anchor": "name = \"Viewer brightness, OLED night dimmer & Ultra HDR SDR\",",
-        "originalLine": 100
+        "originalLine": 97
       },
       "implementation": [
         {
@@ -10944,7 +10944,7 @@
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 962,
-          "commit": "99dbfe2c695092d3d11b3be03092e4c61439adb4",
+          "commit": "f4fc7e7c4844c58f5221a413ea2cc94d250fc2c7",
           "anchor": "public static void startSetWallpaper(Context context, Intent intent) {",
           "originalLine": 962
         }
