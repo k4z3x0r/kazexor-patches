@@ -33,6 +33,7 @@ KazeXor bổ sung các tính năng như kho tin nhắn đã thu hồi cho Zalo, 
 - **Google Photos 8.4** yêu cầu Android 12L (API 32) trở lên.
 - **Locket Widget 2.6.2** dùng gói gốc đã mở được màn hình đăng nhập trong lần thử. Bản `.x0r` dành cho thử giao diện. [Kết quả thử Locket](engineering/2026-12-20-locket-262-integration.md)
 - **Netflix** từng tự thoát khi dùng bản cài song song trên Android 15. [Kết quả thử Netflix](engineering/2026-12-22-baseline-verification.md)
+- **OpenInbox 1.2.2** đã chạy thực tế trên máy thử sau khi bật `OpenInbox Bypass Play License Check`. Nếu dùng `OpenInbox Clone Package`, hãy vá trên gói `.apks`/`.apkm` đầy đủ thay vì ghép `base.apk` đã đổi tên với các split gốc.
 - APK đã vá ký bằng khóa khác sẽ bị Android từ chối khi cài đè bản Play Store.
 
 <a id="ung-dung-ho-tro"></a>
@@ -42,7 +43,7 @@ KazeXor bổ sung các tính năng như kho tin nhắn đã thu hồi cho Zalo, 
 Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành cũ hơn, hãy mở danh mục tại thẻ Git tương ứng trong [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases).
 
 <!-- PATCHES_START_VI -->
-> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**844 bản vá** trên **13 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**845 bản vá** trên **13 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -53,7 +54,7 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 | 5 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 36 | `8.4.0.1038368332` | `Mục tiêu` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
 | 6 | <img src="https://publicmetadata.co.uk/com.instagram.android" width="24" height="24" align="absmiddle" alt=""> [**Instagram**](PATCHES.md#instagram-cominstagramandroid) | 116 | `459.1.0.56.68` | `Mục tiêu` | [`com.instagram.android`](https://play.google.com/store/apps/details?id=com.instagram.android) |
 | 7 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 150 | `2.6.2` | `Mục tiêu` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 8 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 207 | `591.1.0.72.94` | `Mục tiêu` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
+| 8 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 208 | `591.1.0.72.94` | `Mục tiêu` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
 | 9 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 50 | `9.96.1 build 16 74920` | `Mục tiêu` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
 | 10 | <img src="https://publicmetadata.co.uk/io.openinbox.mobile" width="24" height="24" align="absmiddle" alt=""> [**OpenInbox**](PATCHES.md#openinbox-ioopeninboxmobile) | 7 | `1.2.2` | `Mục tiêu` | [`io.openinbox.mobile`](https://play.google.com/store/apps/details?id=io.openinbox.mobile) |
 | 11 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 11 | `2026.12.04-release` | `Mục tiêu` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
@@ -118,6 +119,7 @@ KazeXor adds features such as a recalled-message archive for Zalo, photo editing
 - **Google Photos 8.4** requires Android 12L (API 32) or later.
 - **Locket Widget 2.6.2** reached the sign-in screen with its original package name in testing. The `.x0r` build is for UI testing. [Locket test results](engineering/2026-12-20-locket-262-integration.md)
 - **Netflix** previously exited on Android 15 in side-by-side testing. [Netflix test results](engineering/2026-12-22-baseline-verification.md)
+- **OpenInbox 1.2.2** passed on-device launch testing with `OpenInbox Bypass Play License Check`. When using `OpenInbox Clone Package`, patch a complete `.apks`/`.apkm` bundle rather than mixing a renamed `base.apk` with stock splits.
 - Android rejects updates to the Play Store installation if your patched APK is signed with a different key.
 
 <a id="supported-applications"></a>
@@ -129,10 +131,10 @@ The table reflects the current branch. For an older release, use the catalog at 
 <details>
 <summary>Show supported apps and versions</summary>
 
-![844 patches · 13 apps](https://img.shields.io/badge/844_patches-13_apps-10B981?style=for-the-badge)
+![845 patches · 13 apps](https://img.shields.io/badge/845_patches-13_apps-10B981?style=for-the-badge)
 
 <!-- PATCHES_START -->
-> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**844 patches** across **13 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**845 patches** across **13 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
@@ -143,7 +145,7 @@ The table reflects the current branch. For an older release, use the catalog at 
 | 5 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 36 | `8.4.0.1038368332` | `Target` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
 | 6 | <img src="https://publicmetadata.co.uk/com.instagram.android" width="24" height="24" align="absmiddle" alt=""> [**Instagram**](PATCHES.md#instagram-cominstagramandroid) | 116 | `459.1.0.56.68` | `Target` | [`com.instagram.android`](https://play.google.com/store/apps/details?id=com.instagram.android) |
 | 7 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 150 | `2.6.2` | `Target` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 8 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 207 | `591.1.0.72.94` | `Target` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
+| 8 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 208 | `591.1.0.72.94` | `Target` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
 | 9 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 50 | `9.96.1 build 16 74920` | `Target` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
 | 10 | <img src="https://publicmetadata.co.uk/io.openinbox.mobile" width="24" height="24" align="absmiddle" alt=""> [**OpenInbox**](PATCHES.md#openinbox-ioopeninboxmobile) | 7 | `1.2.2` | `Target` | [`io.openinbox.mobile`](https://play.google.com/store/apps/details?id=io.openinbox.mobile) |
 | 11 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 11 | `2026.12.04-release` | `Target` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
