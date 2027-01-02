@@ -71,6 +71,11 @@ public final class CloudflareHooks {
     public static String getPref(String key, String fallback) {
         SharedPreferences sp = prefs;
         if (sp == null) return fallback;
+        if (sp.getBoolean("paused", false)) return fallback;
+        String featKey = KEY_DOH_HOST.equals(key) ? "feat_cf_doh"
+            : KEY_SNI_HOST.equals(key) ? "feat_cf_sni"
+            : KEY_WARP_ENDPOINT.equals(key) ? "feat_cf_endpoint" : null;
+        if (featKey != null && !sp.getBoolean(featKey, true)) return fallback;
         String val = sp.getString(key, null);
         if (val == null) return fallback;
         String trimmed = val.trim();
