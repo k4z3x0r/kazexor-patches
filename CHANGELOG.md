@@ -1,3 +1,21 @@
+## [1.169.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.168.0...v1.169.0) (2027-01-01)
+
+### ✨ New Features
+
+* **photos:** add Skip Move to Trash confirmation toggle ([#432](https://github.com/k4z3x0r/kazexor-patches/issues/432)) ([dd0e60e](https://github.com/k4z3x0r/kazexor-patches/commit/dd0e60ec06191e975b4b2c31a6235385cef6391c))
+
+### 🐛 Bug Fixes
+
+* **messenger:** isolate cross-thread recall fallback and preserve recalled photo archive ([ffe59af](https://github.com/k4z3x0r/kazexor-patches/commit/ffe59af21df3beb33a6dafad3ee2650e85ef298f))
+* **photos:** avoid escaped quotes in SKIP_TRASH_CONFIRMATION description ([9d16f18](https://github.com/k4z3x0r/kazexor-patches/commit/9d16f1808c87c6a29803d909747fb02a598a1fa0))
+* **photos:** use bytecodePatch receiver and update feature count test ([ba681da](https://github.com/k4z3x0r/kazexor-patches/commit/ba681da368fcb11926b435383719c8d92eb67dbc))
+* **zalo:** preserve group/control ACKs, fix HighlightChats wrapper lookup, and remove duplicate settings addView ([c452155](https://github.com/k4z3x0r/kazexor-patches/commit/c4521559de49e6a70fff068a7047bdcd93c528f9))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.169.0/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.169.0/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.169.0/NOTICE)
+
 ## [1.168.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.167.1...v1.168.0-dev.1) (2027-01-01)
 
 ### ✨ New Features
