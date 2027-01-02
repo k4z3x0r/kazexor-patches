@@ -99,6 +99,14 @@
       "country": "us",
       "language": "en",
       "url": "https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en&gl=us"
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "appName": "OpenInbox",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=io.openinbox.mobile&hl=en&gl=us"
     }
   ]
 }

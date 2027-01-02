@@ -5,14 +5,12 @@
  */
 package app.zaxor.extension.zalo.ui;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.SweepGradient;
-import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 
@@ -22,7 +20,6 @@ import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
-import app.zaxor.extension.zalo.settings.Studio;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
@@ -46,8 +43,6 @@ public final class ChatAvatarComet {
     private static final ThreadLocal<WeakReference<Canvas>> ACTIVE_LIST_CANVAS = new ThreadLocal<>();
 
     private static final Rect VISIBLE = new Rect();
-    private static long motionSample = -1;
-    private static boolean reduced;
 
     private ChatAvatarComet() { }
 
@@ -176,25 +171,16 @@ public final class ChatAvatarComet {
             return false;
         }
         int color = clampColor(ZaxorPrefs.integer(context, ZaxorPrefs.AVATAR_COMET_COLOR, 0));
+        // Always animate when the user explicitly enables the comet border; feed eco/system animator
+        // flags should not freeze an opt-in cosmetic ring at 0 degrees.
         return paintRing(canvas, centerX, centerY, halfSize, view.getResources().getDisplayMetrics().density,
-                color, allowMotion());
+                color, true);
     }
 
     static boolean surfaceEnabled(SharedPreferences prefs, String key) {
         return prefs.getBoolean(ZaxorPrefs.AVATAR_COMET_ENABLED, false)
                 && !prefs.getBoolean(ZaxorPrefs.MASTER_PAUSE, false)
                 && (key == null || prefs.getBoolean(key, false));
-    }
-
-    private static boolean allowMotion() {
-        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) return false;
-        // Share the policy lookup across all rows. Static rings resume on the next host redraw.
-        long now = SystemClock.uptimeMillis();
-        if (motionSample < 0 || now < motionSample || now - motionSample >= 1000) {
-            reduced = Studio.eco();
-            motionSample = now;
-        }
-        return !reduced;
     }
 
     public static View preview(Context context) {

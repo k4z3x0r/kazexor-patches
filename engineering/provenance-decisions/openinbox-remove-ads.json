@@ -1,0 +1,24 @@
+{
+  "patch": "OpenInbox Remove Ads",
+  "package": "io.openinbox.mobile",
+  "classification": "ORIGINAL",
+  "inspiration": [
+    {
+      "kind": "own_analysis",
+      "url": "",
+      "note": "OpenInbox 1.2.2 (versionCode 26) DEX inspection of io.invertase.googlemobileads modules in classes4.dex. No external patch source used."
+    }
+  ],
+  "implementation": {
+    "author": "KazeXor contributors",
+    "basis": "Early-returns banner, interstitial, and app-open ad loaders/showers at the React Native Google Mobile Ads bridge while preserving rewarded ads.",
+    "third_party_source_viewed": false
+  },
+  "upstream": [],
+  "target": {
+    "versionName": "1.2.2",
+    "versionCode": 26,
+    "baseApkSha256": "4c8198772c0cad8b8f11f0f004a591443bd9b358f3e60c2926a8608205de8ebd"
+  },
+  "evidence": []
+}

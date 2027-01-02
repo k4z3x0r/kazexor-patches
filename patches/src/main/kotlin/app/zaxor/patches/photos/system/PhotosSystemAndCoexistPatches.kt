@@ -499,9 +499,8 @@ val photosDeviceProfileSpoofPatch = patch(
             }
 
             if (unlimitedFieldByEnum.isNotEmpty()) {
-                var hookedStorageInfo = false
                 classDefForEach { cls ->
-                    if (hookedStorageInfo || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+                    if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
                     val looksLikeStorageInfo = cls.photosHasString("StorageInfo{state=") ||
                         (cls.photosHasString("StorageInfo") && cls.fields.any { it.type in unlimitedFieldByEnum })
                     if (!looksLikeStorageInfo) return@classDefForEach
@@ -546,8 +545,6 @@ val photosDeviceProfileSpoofPatch = patch(
                             """.trimIndent(),
                             ExternalLabel("kazexor_keep_storage_state", returnInsn),
                         )
-                        hookedStorageInfo = true
-                        break
                     }
                 }
             }

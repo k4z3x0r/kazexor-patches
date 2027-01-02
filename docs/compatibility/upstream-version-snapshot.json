@@ -43,6 +43,13 @@
       "updatedMs": 1798095917000,
       "available": true,
       "sourceFingerprint": ""
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "version": "1.2.2",
+      "updatedMs": 1798862400000,
+      "available": true,
+      "sourceFingerprint": ""
     }
   ]
 }

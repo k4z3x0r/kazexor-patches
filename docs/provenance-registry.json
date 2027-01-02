@@ -5,8 +5,8 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 12,
-    "totalPatches": 833,
+    "totalApplications": 13,
+    "totalPatches": 840,
     "upstreamDerivedSourceFiles": 236,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -256,6 +256,17 @@
         "https://github.com/Mlkem/Morphe"
       ],
       "evidence": "Gmail X0R patches derived from bearinmindcat/morphe-patches and Mlkem/Morphe combined with original KazeXor Aurora v7.0 hub, biometric app lock, display comfort, and floating diagnostics pill."
+    },
+    {
+      "slug": "openinbox",
+      "appName": "OpenInbox",
+      "packageName": "io.openinbox.mobile",
+      "targetVersion": "1.2.2",
+      "patchCount": 7,
+      "classification": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [],
+      "evidence": "Stock split DEX inspection of io.openinbox.mobile 1.2.2 (versionCode 26). See engineering/provenance-decisions/openinbox-*.json."
     }
   ],
   "removedComponents": [
@@ -3832,7 +3843,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaloRemoteConfig.java",
-          "line": 235,
+          "line": 239,
           "commit": "40e1c581c4891d0503e2af82f35ae6ff3f12493b",
           "anchor": "public static boolean filterBool(String key, boolean original) {",
           "originalLine": 198
@@ -22645,6 +22656,146 @@
         "https://github.com/bearinmindcat/morphe-patches/tree/0dd40675d65965e0ec5ed6cc888019163564743a"
       ],
       "permission": "GPL-3.0-or-later"
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Remove Ads",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 84,
+        "anchor": "name = \"OpenInbox Remove Ads\",",
+        "originalLine": 84
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 90,
+          "anchor": "execute {",
+          "originalLine": 90
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Client Premium Unlock",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 105,
+        "anchor": "name = \"OpenInbox Client Premium Unlock\",",
+        "originalLine": 105
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 111,
+          "anchor": "execute {",
+          "originalLine": 111
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Bypass Play License Check",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 212,
+        "anchor": "name = \"OpenInbox Bypass Play License Check\",",
+        "originalLine": 212
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 218,
+          "anchor": "execute {",
+          "originalLine": 218
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Disable Analytics & Crashlytics",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 278,
+        "anchor": "name = \"OpenInbox Disable Analytics & Crashlytics\",",
+        "originalLine": 278
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 284,
+          "anchor": "execute {",
+          "originalLine": 284
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Clone Package",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 307,
+        "anchor": "name = \"OpenInbox Clone Package\",",
+        "originalLine": 307
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 313,
+          "anchor": "execute {",
+          "originalLine": 313
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Strip Ad Tracking Permissions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 326,
+        "anchor": "name = \"OpenInbox Strip Ad Tracking Permissions\",",
+        "originalLine": 326
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 332,
+          "anchor": "execute {",
+          "originalLine": 332
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "io.openinbox.mobile",
+      "name": "OpenInbox Custom App Name",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+        "line": 344,
+        "anchor": "name = \"OpenInbox Custom App Name\",",
+        "originalLine": 344
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt",
+          "line": 355,
+          "anchor": "execute {",
+          "originalLine": 355
+        }
+      ],
+      "upstream": []
     }
   ]
 }

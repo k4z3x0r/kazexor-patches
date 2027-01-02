@@ -8,6 +8,8 @@ import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -435,6 +437,9 @@ public final class ChatExporter {
         box.addView(sub);
 
         addOption(activity, box, darkMode,
+            vi ? "Sao chép nhanh 25 tin gần nhất (Clipboard)" : "Quick Copy last 25 messages (Clipboard)",
+            () -> { dialog.dismiss(); copyRecentSnippetAsync(activity.getApplicationContext(), convId, label, 25, scope, alreadyAuthorized); });
+        addOption(activity, box, darkMode,
             vi ? "HTML đẹp — 500 tin gần nhất" : "Styled HTML — last 500 messages",
             () -> { dialog.dismiss(); exportAsync(activity.getApplicationContext(), convId, label, 500, 1, scope, alreadyAuthorized); });
         addOption(activity, box, darkMode,
@@ -461,6 +466,44 @@ public final class ChatExporter {
             dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         dialog.show();
+    }
+
+    private static void copyRecentSnippetAsync(Context context, String convId, String chatName,
+            int limit, ChatReadScope scope, boolean alreadyAuthorized) {
+        if (context == null || !scope.canRead(context, alreadyAuthorized)) return;
+        boolean vi = ZaloEnv.isVietnamese(Patch.OFFLINE_CHAT_EXPORTER, context);
+        IO_EXECUTOR.execute(() -> {
+            try {
+                List<Record> rows = loadRecentRecordsForPeek(context, convId, limit, vi);
+                if (rows == null || rows.isEmpty()) {
+                    new Handler(Looper.getMainLooper()).post(() ->
+                        Toast.makeText(context, vi ? "Không có tin nhắn để sao chép" : "No messages to copy", Toast.LENGTH_SHORT).show());
+                    return;
+                }
+                SimpleDateFormat fmt = new SimpleDateFormat("HH:mm", Locale.US);
+                StringBuilder sb = new StringBuilder();
+                sb.append("=== ").append(chatName).append(" ===\n");
+                for (Record r : rows) {
+                    String who = r.outgoing ? (vi ? "Tôi" : "Me") : (r.sender.isEmpty() ? chatName : r.sender);
+                    String time = r.timestamp > 0L ? fmt.format(new Date(r.timestamp)) : "--:--";
+                    String text = r.body.isEmpty() ? (r.localPhotoPath != null ? "[Photo]" : "[Media]") : r.body;
+                    sb.append('[').append(time).append("] ").append(who).append(": ").append(text).append('\n');
+                }
+                String payload = sb.toString().trim();
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(ClipData.newPlainText("Zalo Chat Snippet", payload));
+                        Hits.offlineChatExporter();
+                        Toast.makeText(context,
+                            vi ? ("Đã sao chép " + rows.size() + " tin gần nhất") : ("Copied last " + rows.size() + " messages"),
+                            Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Throwable failure) {
+                ZaxorLog.swallowedOnce(Patch.OFFLINE_CHAT_EXPORTER, TAG, "quick copy snippet failed", failure);
+            }
+        });
     }
 
     private static void addOption(Activity activity, LinearLayout parent, boolean darkMode, String label, Runnable action) {

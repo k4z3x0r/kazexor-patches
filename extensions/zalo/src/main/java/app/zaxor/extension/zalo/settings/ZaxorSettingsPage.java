@@ -971,6 +971,19 @@ public final class ZaxorSettingsPage {
             ghostSwitchRef[0] = findSwitch(ghostRow);
             ZaloUi.setRowNote(ZaloUi.rowTitle(ghostRow), ghostLabel, ghostNote, darkMode);
             SettingsSearch.tagKeywords(ghostRow, "ghost stealth privacy incognito an danh 1 cham tat ca rieng tu");
+
+            String schedGhostLabel = vietnamese ? "Tự bật Ghost Mode theo lịch Giờ yên tĩnh" : "Auto-enable Ghost Mode during Quiet Hours";
+            String schedGhostNote = vietnamese
+                ? "Tự động bật chế độ Ẩn danh khi bước vào khung Giờ yên tĩnh / cuối tuần và tự tắt khi hết giờ"
+                : "Automatically toggles Ghost Mode on when Quiet Hours / weekends begin and restores when they end";
+            View schedGhostRow = ZaloUi.toggleRow(list, context, schedGhostLabel, "shield",
+                prefs.getBoolean(ZaxorPrefs.SCHEDULED_GHOST_MODE, false), darkMode,
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.SCHEDULED_GHOST_MODE, checked).apply();
+                    GhostMode.syncScheduledGhost(context);
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(schedGhostRow), schedGhostLabel, schedGhostNote, darkMode);
+            SettingsSearch.tagKeywords(schedGhostRow, "scheduled ghost mode quiet hours hen gio an danh gio yen tinh");
         }
         if (app.zaxor.extension.zalo.buglog.ZaxorLog.isAvailable()) {
             LinearLayout friendGroup = ZaloUi.linkedRows(list, context, darkMode);
@@ -1014,6 +1027,16 @@ public final class ZaxorSettingsPage {
                 ? "Luôn hiện thông báo của Zalo khi có người gửi lời mời kết bạn"
                 : "Always shows Zalo's notification when someone sends a friend request", darkMode);
             SettingsSearch.tagKeywords(requestRow, "friend request loi moi ket ban thong bao");
+
+            String spamReqLabel = vietnamese ? "Lọc lời mời kết bạn spam / trống lời nhắn" : "Filter spam & empty friend request alerts";
+            String spamReqNote = vietnamese
+                ? "Bỏ qua thông báo lời mời kết bạn không kèm lời nhắn hoặc chứa từ khóa rác/link lạ"
+                : "Suppresses friend request alerts with empty greetings or spam/link keywords";
+            View spamReqRow = ZaloUi.toggleRow(friendGroup, context, spamReqLabel, "shield",
+                prefs.getBoolean(ZaxorPrefs.FILTER_SPAM_FRIEND_REQUESTS, false), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.FILTER_SPAM_FRIEND_REQUESTS, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(spamReqRow), spamReqLabel, spamReqNote, darkMode);
+            SettingsSearch.tagKeywords(spamReqRow, "spam filter friend request loc ket ban rac");
         }
         if ((features3 & FEATURE3_RECALLED_MESSAGE_VAULT) != 0) {
             LinearLayout recallGroup = ZaloUi.linkedRows(list, context, darkMode);

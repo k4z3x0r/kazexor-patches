@@ -28,6 +28,7 @@ import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -250,10 +251,14 @@ public final class UnfriendDetector {
             String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
             if (account == null || account.isEmpty()) return "no account";
             Map<String, String> requests = new LinkedHashMap<>();
+            boolean filterSpam = ZaxorPrefs.bool(context, ZaxorPrefs.FILTER_SPAM_FRIEND_REQUESTS, false);
             try (Cursor rows = database().rawQuery("select uid, profile from friend_request_list_table", null)) {
                 while (rows.moveToNext()) {
                     String uid = rows.getString(0);
-                    if (uid != null) requests.put(uid, requestName(rows.getString(1), uid));
+                    String prof = rows.getString(1);
+                    if (uid != null && (!filterSpam || !isSpamFriendRequest(prof))) {
+                        requests.put(uid, requestName(prof, uid));
+                    }
                 }
             }
             if (!account.equals(ZaloEnv.currentAccount(Patch.BUG_LOG))) return "account changed";
@@ -263,6 +268,23 @@ public final class UnfriendDetector {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             ZaxorLog.swallowedOnce(Patch.BUG_LOG, TAG, "friend request check failed", failure);
             return failure.getClass().getSimpleName();
+        }
+    }
+
+    /** Returns true when a friend-request profile has an empty greeting or spam/scam keywords. */
+    public static boolean isSpamFriendRequest(String profile) {
+        try {
+            JSONObject obj = new JSONObject(profile == null ? "{}" : profile);
+            String msg = obj.optString("msg", obj.optString("desc", obj.optString("status", ""))).trim();
+            if (msg.isEmpty()) return true;
+            String lower = msg.toLowerCase(java.util.Locale.ROOT);
+            return lower.contains("cho vay") || lower.contains("tuyen dung") || lower.contains("tuyển dụng")
+                || lower.contains("tai xiu") || lower.contains("tài xỉu") || lower.contains("casino")
+                || lower.contains("lo de") || lower.contains("lô đề") || lower.contains("kiem tien")
+                || lower.contains("kiếm tiền") || lower.contains("http://") || lower.contains("https://")
+                || lower.contains("t.me/") || lower.contains("telegram") || lower.contains("zalo.me/g/");
+        } catch (JSONException malformed) {
+            return false;
         }
     }
 

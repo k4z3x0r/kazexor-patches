@@ -413,6 +413,43 @@
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailConstants.kt"
       }
+    },
+    {
+      "slug": "openinbox",
+      "name": "OpenInbox",
+      "appName": "OpenInbox",
+      "packageName": "io.openinbox.mobile",
+      "activeBaseline": {
+        "versionName": "1.2.2",
+        "versionCode": 26,
+        "minSdk": 24,
+        "targetSdk": 36,
+        "apkFileType": "APKS",
+        "baseApkSha256": "4c8198772c0cad8b8f11f0f004a591443bd9b358f3e60c2926a8608205de8ebd",
+        "splitSha256": {
+          "split_config.arm64_v8a.apk": "747d05b04d8d77d33877c50d000d9f5d27f50de3960af12e8ce73b8a989d379e",
+          "split_config.vi.apk": "31c35a1f4e5b16e818722b33b7d220a1a6f70899accd79fd8850dc0304e6e14c",
+          "split_config.xxhdpi.apk": "7fab241197f8412be2c3822380429e1c421ab82d57cfee39d20b492f4c68443d"
+        },
+        "splitCount": 3,
+        "totalDexCount": 4,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "verified": false
+      },
+      "patchRegistry": {
+        "patchCount": 7,
+        "declaredStableVersions": [
+          "1.2.2"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/openinbox/OpenInboxPatches.kt"
+      },
+      "verification": {
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Pulled stock split APKs from device 49d8c506. Morphe bundle build and on-device verification pending."
+      }
     }
   ]
 }

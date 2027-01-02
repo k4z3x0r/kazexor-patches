@@ -180,4 +180,23 @@ public final class GhostMode {
             return false;
         }
     }
+
+    /** Auto-toggles Ghost Mode when Quiet Hours enter or exit and SCHEDULED_GHOST_MODE is enabled. */
+    public static void syncScheduledGhost(Context context) {
+        if (context == null || ZaxorPrefs.isMasterPaused(context)) return;
+        if (!ZaxorPrefs.bool(context, ZaxorPrefs.SCHEDULED_GHOST_MODE, false)) return;
+        boolean quiet = app.zaxor.extension.zalo.messages.ZaloWorkQuietSchedule.isQuietNow(context);
+        SharedPreferences prefs = ZaxorPrefs.of(context);
+        boolean engagedBySchedule = prefs.getBoolean(ZaxorPrefs.SCHEDULED_GHOST_ENGAGED, false);
+        if (quiet && !isActive(context)) {
+            if (setEnabled(context, true)) {
+                prefs.edit().putBoolean(ZaxorPrefs.SCHEDULED_GHOST_ENGAGED, true).apply();
+            }
+        } else if (!quiet && engagedBySchedule) {
+            if (isActive(context)) {
+                setEnabled(context, false);
+            }
+            prefs.edit().putBoolean(ZaxorPrefs.SCHEDULED_GHOST_ENGAGED, false).apply();
+        }
+    }
 }

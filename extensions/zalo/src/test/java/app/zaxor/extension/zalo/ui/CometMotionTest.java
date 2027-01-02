@@ -64,4 +64,18 @@ public class CometMotionTest {
         assertEquals(720, v.getMeasuredWidth());
         assertEquals(Math.round(60 * c.getResources().getDisplayMetrics().density), v.getMeasuredHeight());
     }
+
+    @Test public void cometKeepsAnimatingWhenFeedEcoModeIsEnabled() {
+        Context c = RuntimeEnvironment.getApplication();
+        SharedPreferences prefs = ZaxorPrefs.of(c);
+        prefs.edit().clear()
+                .putBoolean(ZaxorPrefs.AVATAR_COMET_ENABLED, true)
+                .putBoolean("lab901d_eco", true)
+                .commit();
+        assertTrue(ChatAvatarComet.surfaceEnabled(prefs, null));
+        Bitmap b = Bitmap.createBitmap(80, 80, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(b);
+        assertTrue(ChatAvatarComet.paintRing(canvas, 40, 40, 35, 2, 0, true));
+        b.recycle();
+    }
 }

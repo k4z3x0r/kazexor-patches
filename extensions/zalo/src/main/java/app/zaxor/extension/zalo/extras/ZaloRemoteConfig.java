@@ -92,6 +92,10 @@ public final class ZaloRemoteConfig {
     public static final int BOOSTED_RTF_FONT_SIZE_MAX = 32;
     /** Boosted max parallel minimized tasks in unified in-app browser UI (inapp_browser_config@unified_ui@max_minimized_tasks). */
     public static final int BOOSTED_MAX_MINIMIZED_TASKS = 8;
+    /** Boosted pin cap across chats (features@pin_setting@max). */
+    public static final int BOOSTED_PIN_MAX = 50;
+    /** Boosted VoIP group call mute limit (features@voip@call_mute_limit). */
+    public static final int BOOSTED_VOIP_CALL_MUTE_LIMIT = 999;
 
     private static final long CACHE_TTL_MS = 2_000L;
     private static volatile int cachedFlags = -1;
@@ -512,6 +516,8 @@ public final class ZaloRemoteConfig {
             case "features@chat_sticker@sheet_store_enable":
             case "features@chat@keyboard_animation":
             case "features@pin_setting@enable_pin_stranger":
+            case "features@pin_setting@max":
+            case "features@bubble_chat@hide_entry_point":
             case "features@comm4work@chat_label@enable_chat_filter":
             case "features@comm4work@chat_label@enable_manage_tag":
             case "features@comm4work@chat_label@force_setting_focus_mode":
@@ -593,6 +599,8 @@ public final class ZaloRemoteConfig {
             case "features@voip@enable_item_base_on_system_ringtone_v2":
             case "features@voip@android_version_apply_pip":
             case "features@voip@feature_ringtone":
+            case "features@voip@call_mute_limit":
+            case "features@voip@limit_save_file_record_nw_data":
             // Toggle 7: Next-Gen JPEG XL (JXL)
             case "jxl_chat@enable_upload":
             case "jxl_chat@upload_e2ee":
@@ -664,7 +672,10 @@ public final class ZaloRemoteConfig {
             case "chat@message@wrong_message_timestamp@enable":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 1 : original;
             case "features@comm4work@chat_label@tag_show_beta_badge":
+            case "features@bubble_chat@hide_entry_point":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? 0 : original;
+            case "features@pin_setting@max":
+                return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, BOOSTED_PIN_MAX) : original;
             case "undo_delete_message@timeout":
                 return (flags & FLAG_HIDDEN_CHAT_UX) != 0 ? Math.max(original, UNDO_DELETE_TIMEOUT_MS) : original;
             case "features@comm4work@chat_label@max_conversation_ids":
@@ -753,7 +764,10 @@ public final class ZaloRemoteConfig {
             case "features@voip@feature_ringtone":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 1 : original;
             case "chat_translate@show_beta":
+            case "features@voip@limit_save_file_record_nw_data":
                 return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? 0 : original;
+            case "features@voip@call_mute_limit":
+                return (flags & FLAG_HIDDEN_SPEECH_TRANSLATE_CALL) != 0 ? Math.max(original, BOOSTED_VOIP_CALL_MUTE_LIMIT) : original;
 
             // --- Package 1 / Toggle 7: Next-Gen JPEG XL (JXL) ---
             case "jxl_chat@enable_upload":

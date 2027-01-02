@@ -59,4 +59,18 @@ public class ScreenTweaksTest {
         ScreenTweaks.syncHeader(buttons, false, 5);
         assertVisibility(buttons, View.VISIBLE, View.GONE, View.VISIBLE);
     }
+
+    @Test public void preservesAuroraAndZaxorTaggedButtonsWhenFolding() {
+        Context context = RuntimeEnvironment.getApplication();
+        LinearLayout buttons = header();
+        View quickSeen = new View(context);
+        quickSeen.setTag("zaxor_quick_seen_toggle");
+        View shield = new View(context);
+        shield.setTag("zaxor_chat_shield_toggle");
+        buttons.addView(quickSeen);
+        buttons.addView(shield);
+
+        ScreenTweaks.syncHeader(buttons, true, 5);
+        assertVisibility(buttons, View.GONE, View.GONE, View.GONE, View.VISIBLE, View.VISIBLE, View.VISIBLE);
+    }
 }

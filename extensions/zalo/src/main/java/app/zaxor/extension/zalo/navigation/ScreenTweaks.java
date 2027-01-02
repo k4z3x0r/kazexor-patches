@@ -85,9 +85,18 @@ public final class ScreenTweaks {
         decor.getViewTreeObserver().addOnGlobalLayoutListener(listener);
     }
 
+    private static int resolveId(Context context, String name, String defType) {
+        String pkg = context.getPackageName();
+        int id = context.getResources().getIdentifier(name, defType, pkg);
+        if (id == 0 && !"com.zing.zalo".equals(pkg)) {
+            id = context.getResources().getIdentifier(name, defType, "com.zing.zalo");
+        }
+        return id;
+    }
+
     private static View find(View root, Context context, String name) {
         // This runs on every layout pass, so look each name up once.
-        int id = IDS.computeIfAbsent(name, key -> context.getResources().getIdentifier(key, "id", "com.zing.zalo"));
+        int id = IDS.computeIfAbsent(name, key -> resolveId(context, key, "id"));
         return id == 0 || root == null ? null : root.findViewById(id);
     }
 
@@ -205,7 +214,7 @@ public final class ScreenTweaks {
     private static View createMore(Context context) {
         View more = null;
         Drawable icon = null;
-        int id = context.getResources().getIdentifier("zds_ic_more_vertical_line_24", "drawable", "com.zing.zalo");
+        int id = resolveId(context, "zds_ic_more_vertical_line_24", "drawable");
         if (id != 0) icon = context.getDrawable(id);
         try {
             Class<?> type = ZaloReflectCache.findClass("com.zing.zalo.ui.chat.actionbar.ChatViewActionBarButton");
