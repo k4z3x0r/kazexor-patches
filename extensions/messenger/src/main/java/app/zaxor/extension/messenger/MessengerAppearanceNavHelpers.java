@@ -856,15 +856,19 @@ public final class MessengerAppearanceNavHelpers {
 
     public static Object filterSearchSectionItems(Object sectionEnum, Object listObj) {
         if (!(listObj instanceof List<?>)) return listObj;
+        boolean hidePymk = MessengerSettings.isActive(MessengerPatchFeature.HIDE_PYMK);
         boolean hideSuggested = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_SUGGESTED);
         boolean hideStrangers = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_STRANGERS);
         boolean hideAi = MessengerSettings.isActive(MessengerPatchFeature.REMOVE_META_AI);
         boolean hideReels = MessengerSettings.isActive(MessengerPatchFeature.X0R_HIDE_RECENT_REELS_SEARCH);
-        if (!hideSuggested && !hideStrangers && !hideAi && !hideReels) return listObj;
+        if (!hidePymk && !hideSuggested && !hideStrangers && !hideAi && !hideReels) return listObj;
         try {
             if (sectionEnum instanceof Enum<?>) {
                 String name = ((Enum<?>) sectionEnum).name();
                 boolean dropAll = (hideSuggested && "NULL_STATE_SUGGESTIONS".equals(name))
+                        || ((hidePymk || hideSuggested) && ("NULL_STATE_PEOPLE_YOU_MAY_KNOW".equals(name)
+                        || "PEOPLE_YOU_MAY_KNOW".equals(name)
+                        || name.contains("PYMK")))
                         || (hideStrangers && ("SERVER_MORE_PEOPLE".equals(name)
                         || "LOCAL_NON_CONTACT_USERS".equals(name)
                         || "QUERY_MORE_PEOPLE".equals(name)
@@ -893,20 +897,6 @@ public final class MessengerAppearanceNavHelpers {
             return removed ? copyImmutable(listObj, kept) : listObj;
         } catch (Throwable t) {
             MessengerLogger.w("filterSearchSectionItems skipped: " + t.getMessage());
-            return listObj;
-        }
-    }
-
-    public static Object filterPymkSearchList(Object listObj) {
-        if (!(listObj instanceof List<?>)) return listObj;
-        boolean hidePymk = MessengerSettings.isActive(MessengerPatchFeature.HIDE_PYMK);
-        boolean hideSuggested = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_SUGGESTED);
-        if (!hidePymk && !hideSuggested) {
-            return listObj;
-        }
-        try {
-            return copyImmutable(listObj, Collections.emptyList());
-        } catch (Throwable ignored) {
             return listObj;
         }
     }
