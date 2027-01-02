@@ -50,6 +50,20 @@
       "updatedMs": 1798862400000,
       "available": true,
       "sourceFingerprint": ""
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "version": "6.38.12",
+      "updatedMs": 1798888000000,
+      "available": true,
+      "sourceFingerprint": ""
+    },
+    {
+      "packageName": "com.tinder",
+      "version": "17.48.2",
+      "updatedMs": 1798888000000,
+      "available": true,
+      "sourceFingerprint": ""
     }
   ]
 }

@@ -23,6 +23,7 @@ body:
       description: "Chọn đúng ứng dụng bị ảnh hưởng · Select the affected application."
       options:
         # catalog:start
+        - "1.1.1.1 (com.cloudflare.onedotonedotonedotone)"
         - "Booking (com.booking)"
         - "Facebook Lite (com.facebook.lite)"
         - "Gmail (com.google.android.gm)"
@@ -35,6 +36,7 @@ body:
         - "OpenInbox (io.openinbox.mobile)"
         - "SoundCloud (com.soundcloud.android)"
         - "Spotify (com.spotify.music)"
+        - "Tinder (com.tinder)"
         - "Zalo (com.zing.zalo)"
         # catalog:end
         - "Aurora X0R Shared UI / Localization (shared-ui)"
