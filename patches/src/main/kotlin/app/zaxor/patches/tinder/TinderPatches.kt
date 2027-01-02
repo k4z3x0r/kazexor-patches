@@ -40,6 +40,63 @@ private val analyticsSetCurrentScreen = Fingerprint(
     parameters = listOf("Landroid/app/Activity;", "Ljava/lang/String;", "Ljava/lang/String;"),
 )
 
+private val fbAdViewLoad = Fingerprint(
+    definingClass = "Lcom/facebook/ads/AdView;",
+    name = "loadAd",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
+private val fbAdViewLoadConfig = Fingerprint(
+    definingClass = "Lcom/facebook/ads/AdView;",
+    name = "loadAd",
+    returnType = "V",
+    parameters = listOf("Lcom/facebook/ads/AdView\$AdViewLoadConfig;"),
+)
+
+private val fbInterstitialLoad = Fingerprint(
+    definingClass = "Lcom/facebook/ads/InterstitialAd;",
+    name = "loadAd",
+    returnType = "V",
+    parameters = emptyList(),
+)
+
+private val fbInterstitialLoadConfig = Fingerprint(
+    definingClass = "Lcom/facebook/ads/InterstitialAd;",
+    name = "loadAd",
+    returnType = "V",
+    parameters = listOf("Lcom/facebook/ads/InterstitialAd\$InterstitialLoadAdConfig;"),
+)
+
+private val fbInterstitialShow = Fingerprint(
+    definingClass = "Lcom/facebook/ads/InterstitialAd;",
+    name = "show",
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+val tinderRemoveAds = patch(
+    name = "Tinder Remove Audience Network Ads",
+    description = "Blocks Facebook Audience Network AdView and InterstitialAd loading and display.",
+    default = true,
+) {
+    compatibleWith(target)
+    category("Tinder · Ads")
+    execute {
+        fbAdViewLoad.method.addInstructions(0, "return-void")
+        fbAdViewLoadConfig.method.addInstructions(0, "return-void")
+        fbInterstitialLoad.method.addInstructions(0, "return-void")
+        fbInterstitialLoadConfig.method.addInstructions(0, "return-void")
+        fbInterstitialShow.method.addInstructions(
+            0,
+            """
+            const/4 v0, 0x0
+            return v0
+            """.trimIndent(),
+        )
+    }
+}
+
 val tinderDisableTracking = patch(
     name = "Tinder Disable AppsFlyer & Firebase Screen Tracking",
     description = "Disables AppsFlyer event/location/session reporting and Firebase screen tracking.",

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **853 patches** across **15 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **854 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -918,6 +918,7 @@
 | **Tinder Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
 | **Tinder Disable AppsFlyer &amp; Firebase Screen Tracking** | Disables AppsFlyer event/location/session reporting and Firebase screen tracking. |
 | **Tinder Multi-Window Support** | Enables resizeableActivity on application and activities for split-screen and freeform windows. |
+| **Tinder Remove Audience Network Ads** | Blocks Facebook Audience Network AdView and InterstitialAd loading and display. |
 | **Tinder Strip Ad ID &amp; Screen-Capture Detection Permissions** | Removes AD_ID, DETECT_SCREEN_CAPTURE, and DETECT_SCREEN_RECORDING permissions from AndroidManifest.xml. |
 
 ---

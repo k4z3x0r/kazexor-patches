@@ -1,0 +1,24 @@
+{
+  "patch": "Tinder Remove Audience Network Ads",
+  "package": "com.tinder",
+  "classification": "ORIGINAL",
+  "inspiration": [
+    {
+      "kind": "own_analysis",
+      "url": "",
+      "note": "Original DEX inspection of com.facebook.ads.AdView and InterstitialAd in Tinder 17.48.2 (17480231). No external patch source used."
+    }
+  ],
+  "implementation": {
+    "author": "KazeXor contributors",
+    "basis": "Original Morphe bytecode patch early-returning Facebook Audience Network ad loaders and interstitial show.",
+    "third_party_source_viewed": false
+  },
+  "upstream": [],
+  "target": {
+    "versionName": "17.48.2",
+    "versionCode": 17480231,
+    "baseApkSha256": "3231a7688aa93a67492ebd4c8835f02b080d5e4375321fa71fbf95f1cc9818e1"
+  },
+  "evidence": []
+}

@@ -507,7 +507,7 @@
         "verified": false
       },
       "patchRegistry": {
-        "patchCount": 4,
+        "patchCount": 5,
         "declaredStableVersions": [
           "17.48.2"
         ],

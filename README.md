@@ -43,7 +43,7 @@ KazeXor bổ sung các tính năng như kho tin nhắn đã thu hồi cho Zalo, 
 Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành cũ hơn, hãy mở danh mục tại thẻ Git tương ứng trong [GitHub Releases](https://github.com/k4z3x0r/kazexor-patches/releases).
 
 <!-- PATCHES_START_VI -->
-> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**853 bản vá** trên **15 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
+> **[Danh mục mã nguồn](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**854 bản vá** trên **15 ứng dụng**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Danh mục đầy đủ](PATCHES.md)
 
 | # | Ứng dụng | Bản vá | Phiên bản mục tiêu | Trạng thái | Tên gói |
 |---:|---|---:|---|---|---|
@@ -60,7 +60,7 @@ Bảng dưới đây mô tả nhánh đang xem. Nếu dùng bản phát hành c�
 | 11 | <img src="https://publicmetadata.co.uk/io.openinbox.mobile" width="24" height="24" align="absmiddle" alt=""> [**OpenInbox**](PATCHES.md#openinbox-ioopeninboxmobile) | 7 | `1.2.2` | `Mục tiêu` | [`io.openinbox.mobile`](https://play.google.com/store/apps/details?id=io.openinbox.mobile) |
 | 12 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 11 | `2026.12.04-release` | `Mục tiêu` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
 | 13 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 49 | `9.2.8.2987` | `Mục tiêu` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
-| 14 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 4 | `17.48.2` | `Mục tiêu` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
+| 14 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 5 | `17.48.2` | `Mục tiêu` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 15 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 89 | `26.12.01` | `Mục tiêu` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END_VI -->
 
@@ -133,10 +133,10 @@ The table reflects the current branch. For an older release, use the catalog at 
 <details>
 <summary>Show supported apps and versions</summary>
 
-![853 patches · 15 apps](https://img.shields.io/badge/853_patches-15_apps-10B981?style=for-the-badge)
+![854 patches · 15 apps](https://img.shields.io/badge/854_patches-15_apps-10B981?style=for-the-badge)
 
 <!-- PATCHES_START -->
-> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**853 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
+> **[Source catalog](patches-list.json)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**854 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full catalog](PATCHES.md)
 
 | # | App | Patches | Target Version | Status | Package |
 |---:|---|---:|---|---|---|
@@ -153,7 +153,7 @@ The table reflects the current branch. For an older release, use the catalog at 
 | 11 | <img src="https://publicmetadata.co.uk/io.openinbox.mobile" width="24" height="24" align="absmiddle" alt=""> [**OpenInbox**](PATCHES.md#openinbox-ioopeninboxmobile) | 7 | `1.2.2` | `Target` | [`io.openinbox.mobile`](https://play.google.com/store/apps/details?id=io.openinbox.mobile) |
 | 12 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 11 | `2026.12.04-release` | `Target` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
 | 13 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 49 | `9.2.8.2987` | `Target` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
-| 14 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 4 | `17.48.2` | `Target` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
+| 14 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 5 | `17.48.2` | `Target` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
 | 15 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 89 | `26.12.01` | `Target` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 

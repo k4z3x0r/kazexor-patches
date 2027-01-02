@@ -29402,6 +29402,37 @@
       "options": []
     },
     {
+      "name": "Tinder Remove Audience Network Ads",
+      "description": "Blocks Facebook Audience Network AdView and InterstitialAd loading and display.",
+      "default": true,
+      "category": "Tinder · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Strip Ad ID & Screen-Capture Detection Permissions",
       "description": "Removes AD_ID, DETECT_SCREEN_CAPTURE, and DETECT_SCREEN_RECORDING permissions from AndroidManifest.xml.",
       "default": true,

@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 15,
-    "totalPatches": 853,
+    "totalPatches": 854,
     "upstreamDerivedSourceFiles": 236,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -282,7 +282,7 @@
       "appName": "Tinder",
       "packageName": "com.tinder",
       "targetVersion": "17.48.2",
-      "patchCount": 4,
+      "patchCount": 5,
       "classification": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
@@ -23035,17 +23035,17 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 44,
+        "line": 101,
         "anchor": "name = \"Tinder Disable AppsFlyer & Firebase Screen Tracking\",",
-        "originalLine": 44,
+        "originalLine": 101,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 50,
+          "line": 107,
           "anchor": "execute {",
-          "originalLine": 50,
+          "originalLine": 107,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -23057,17 +23057,17 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 77,
+        "line": 134,
         "anchor": "name = \"Tinder Strip Ad ID & Screen-Capture Detection Permissions\",",
-        "originalLine": 77,
+        "originalLine": 134,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 83,
+          "line": 140,
           "anchor": "execute {",
-          "originalLine": 83,
+          "originalLine": 140,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -23079,17 +23079,17 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 95,
+        "line": 152,
         "anchor": "name = \"Tinder Multi-Window Support\",",
-        "originalLine": 95,
+        "originalLine": 152,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 101,
+          "line": 158,
           "anchor": "execute {",
-          "originalLine": 101,
+          "originalLine": 158,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -23101,18 +23101,40 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 116,
+        "line": 173,
         "anchor": "name = \"Tinder Custom App Name\",",
-        "originalLine": 116,
+        "originalLine": 173,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 128,
+          "line": 185,
           "anchor": "execute {",
-          "originalLine": 128,
+          "originalLine": 185,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Remove Audience Network Ads",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+        "line": 79,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11",
+        "anchor": "name = \"Tinder Remove Audience Network Ads\",",
+        "originalLine": 79
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+          "line": 85,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11",
+          "anchor": "execute {",
+          "originalLine": 85
         }
       ],
       "upstream": []
