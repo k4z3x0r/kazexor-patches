@@ -3325,6 +3325,16 @@ public final class ZaxorSettingsPage {
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(trackRow), trackLabel, trackNote, darkMode);
             SettingsSearch.tagKeywords(trackRow, "tracker telemetry privacy location gps cpu ram memory webview wakeup sdk qos theo doi vi tri rieng tu");
+
+            String rootLabel = vietnamese ? "Ẩn trạng thái Root & Jailbreak (Chống phát hiện Root)" : "Disable root detection";
+            String rootNote = vietnamese
+                ? "Báo thiết bị chưa root để chặn hộp thoại cảnh báo và cờ ROOTED/jailbroken trong báo cáo"
+                : "Reports device as non-rooted to suppress root prompts and ROOTED/jailbroken flags";
+            View rootRow = ZaloUi.toggleRow(list, context, rootLabel, "shield",
+                prefs.getBoolean(ZaxorPrefs.DISABLE_ROOT_DETECTION, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.DISABLE_ROOT_DETECTION, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(rootRow), rootLabel, rootNote, darkMode);
+            SettingsSearch.tagKeywords(rootRow, "root jailbreak magisk su disable root detection an root chong phat hien root");
         }
         if ((features2 & FEATURE2_BLOCK_ZALO_TRACKING_ENDPOINTS) != 0) {
             String netTrackLabel = vietnamese ? "Chặn máy chủ theo dõi, QoS & nhật ký ngầm Zalo" : "Block Zalo tracking & QoS endpoints";

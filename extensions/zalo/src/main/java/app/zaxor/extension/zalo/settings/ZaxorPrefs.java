@@ -311,6 +311,8 @@ public final class ZaxorPrefs {
     public static final String APP_FONT_SCALE_PERCENT = "app_font_scale_percent";
     /** Block passive startup/gallery GPS location, CPU/RAM trackers, and social data sharing (opt-in); default off. */
     public static final String BLOCK_BACKGROUND_TRACKERS = "block_background_trackers";
+    /** Report device as non-rooted to suppress root prompt and ROOTED/jailbroken telemetry flags. */
+    public static final String DISABLE_ROOT_DETECTION = "disable_root_detection";
     /** Uncheck auto-sharing avatar, cover, and bio updates to Timeline feed by default (opt-in); default off. */
     public static final String DISABLE_AUTO_SHARE_PROFILE = "disable_auto_share_profile";
     /** Disable Timeline background video precaching and stop Timeline auto-reloading to top (opt-in); default off. */
