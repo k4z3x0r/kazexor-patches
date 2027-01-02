@@ -8204,7 +8204,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BlockBackgroundTrackersPatch.kt",
-          "line": 108,
+          "line": 110,
           "commit": "31605d7d099dad7fd0bd36ee653bfad3c769a98d",
           "anchor": "method.addInstructions(",
           "originalLine": 108
