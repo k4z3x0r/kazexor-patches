@@ -113,7 +113,7 @@ class PatchNameOriginalityTest {
                 "instagram" to 116,
                 "locket" to 150,
                 "maps" to 50,
-                "messenger" to 203,
+                "messenger" to 208,
                 "netflix" to 50,
                 "photos" to 36,
                 "soundcloud" to 11,

@@ -377,16 +377,39 @@ public final class SpotifyAudiophileApexSuite {
 
     // ---- 9. Day/Night Automatic Profile Scheduler ----
 
+    private static volatile boolean schedulerApplyingVeil = false;
+
     public static boolean isNightWindowHour(int hour24) {
         return hour24 >= 22 || hour24 < 6;
     }
 
+    public static boolean isNightWindowNow() {
+        return isNightWindowHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY));
+    }
+
+    public static boolean isSchedulerApplyingVeil() {
+        return schedulerApplyingVeil;
+    }
+
     public static void evaluateDayNightScheduler() {
         if (!SpotifySettings.isFeatureActive(SpotifyPatchFeature.DAY_NIGHT_AUDIO_SCHEDULER)) return;
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        boolean night = isNightWindowHour(hour);
-        if (night) {
-            SpotifySettings.setFeatureToggledOn(SpotifyPatchFeature.OLED_NIGHT_VEIL, true);
+        boolean night = isNightWindowNow();
+        String currentWindow = night ? "night" : "day";
+        String lastWindow = SpotifySettings.getString("sp_day_night_last_auto_window", "");
+        if (currentWindow.equals(lastWindow)) {
+            return;
+        }
+        SpotifySettings.putString("sp_day_night_last_auto_window", currentWindow);
+        String manualWindow = SpotifySettings.getString("sp_day_night_veil_manual_window", "");
+        if (currentWindow.equals(manualWindow)) {
+            return;
+        }
+        SpotifySettings.putString("sp_day_night_veil_manual_window", "");
+        schedulerApplyingVeil = true;
+        try {
+            SpotifySettings.setFeatureToggledOn(SpotifyPatchFeature.OLED_NIGHT_VEIL, night);
+        } finally {
+            schedulerApplyingVeil = false;
         }
     }
 

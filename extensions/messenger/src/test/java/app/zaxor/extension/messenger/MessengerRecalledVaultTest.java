@@ -291,4 +291,21 @@ public class MessengerRecalledVaultTest {
         // Self-recall must not claim an incoming non-self fallback
         assertNull(MessengerRecalledVaultStore.claimInboxFallbackForThread(threadB, "Person B", true, "mid.$real_self"));
     }
+
+    @Test
+    public void notificationRecallShieldAndGalleryExportNamingWorkCleanly() {
+        MessengerSettings.markApplied(MessengerPatchFeature.RECALLED_MESSAGE_VAULT.id);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.RECALLED_MESSAGE_VAULT, true);
+        assertTrue(MessengerRecalledMessageKeeper.shouldKeepRecalledNotification("UnsendMessage"));
+        assertTrue(MessengerRecalledMessageKeeper.shouldKeepRecalledNotification("new_message_notification_recalled_by_clearing"));
+        assertFalse(MessengerRecalledMessageKeeper.shouldKeepRecalledNotification("user_marked_read"));
+
+        MessengerRecalledVaultStore.VaultEntry photo = new MessengerRecalledVaultStore.VaultEntry(
+                "mid.$photo_recall_1", "", "ONE_TO_ONE:1:2", "2", "Alice", false,
+                MessengerRecalledVaultStore.TYPE_PHOTO, "", "https://example.com/a.jpg", "",
+                "/tmp/recalled_test.png", 0L, 1000L, 2000L, "threadview");
+        String display = MessengerRecalledVaultStore.buildRecalledGalleryDisplayName(photo, new java.io.File("recalled_test.png"));
+        assertTrue(display.startsWith("X0R_Recalled_"));
+        assertTrue(display.endsWith(".png"));
+    }
 }

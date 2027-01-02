@@ -35,6 +35,7 @@ public final class PhotosLogger {
 
     private static final ArrayDeque<String> RING = new ArrayDeque<>(MAX_ENTRIES);
     private static volatile SharedPreferences crashPrefs;
+    private static volatile Context appContext;
     private static volatile boolean safeModeActive;
     private static volatile boolean handlerInstalled;
 
@@ -55,7 +56,9 @@ public final class PhotosLogger {
         if (context == null) return;
         try {
             Context app = context.getApplicationContext();
-            SharedPreferences sp = (app != null ? app : context).getSharedPreferences(CRASH_PREFS, Context.MODE_PRIVATE);
+            Context resolved = app != null ? app : context;
+            appContext = resolved;
+            SharedPreferences sp = resolved.getSharedPreferences(CRASH_PREFS, Context.MODE_PRIVATE);
             crashPrefs = sp;
             safeModeActive = sp.getBoolean(KEY_SAFE_MODE, false);
             PhotosDeviceProfileEngine.invalidateCache();
@@ -182,7 +185,20 @@ public final class PhotosLogger {
                 .append(" | SafeMode: ").append(safeModeActive)
                 .append(" | MasterPause: ").append(PhotosSettings.isMasterPaused()).append('\n');
         sb.append("Hook hits: ").append(PhotosHooks.formatHitSummary()).append('\n');
-        sb.append(PhotosDeviceProfileEngine.formatDiagnosticLine()).append("\n\n");
+        sb.append(PhotosDeviceProfileEngine.formatDiagnosticLine()).append('\n');
+        boolean gmsApplied = PhotosSettings.isApplied(PhotosPatchFeature.GMSCORE_SUPPORT);
+        String microgPkg = PhotosMicroGNotice.getConfiguredMicroGPackage();
+        boolean microgInstalled = PhotosMicroGNotice.isPackageInstalled(appContext, microgPkg);
+        sb.append("MicroG: gmsSupport=").append(gmsApplied)
+                .append(" | pkg=").append(microgPkg)
+                .append(" (installed=").append(microgInstalled).append(')')
+                .append(" | mddDefaults=").append(PhotosMicroGMddBridge.getCompiledDefaultsCount())
+                .append(" | mddHits=").append(PhotosHooks.getHitCount("microg_mdd_manifest_augmented"))
+                .append('\n');
+        if (PhotosSettings.hasHybridAiHideToolsConflict()) {
+            sb.append("[WARN] Config conflict: HIDE_AI_TOOLS is ON while hybrid_4k_ai (Pixel 10 AI) is active; Magic Editor & AI tools are hidden.\n");
+        }
+        sb.append('\n');
         synchronized (RING) {
             for (String line : RING) {
                 sb.append(line).append('\n');

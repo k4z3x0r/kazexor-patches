@@ -44,6 +44,33 @@ public class ChatCallWindowTest {
             dialog=ChatCallWindow.show(chat,false,text,count::incrementAndGet);host.removeView(source);Shadows.shadowOf(Looper.getMainLooper()).idle();assertFalse(dialog.isShowing());assertEquals(1,count.get());
         }
     }
+    @Test public void overlayBubbleHostUsesApplicationOverlayWindowType() {
+        org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true);
+        android.content.Context svc = new android.view.ContextThemeWrapper(RuntimeEnvironment.getApplication(), 0);
+        WindowManager wm = (WindowManager) svc.getSystemService(android.content.Context.WINDOW_SERVICE);
+        FrameLayout bubbleRoot = new FrameLayout(svc);
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, 0, android.graphics.PixelFormat.TRANSLUCENT);
+        wm.addView(bubbleRoot, lp);
+        View source = new View(svc) {
+            @Override public boolean isShown() { return true; }
+            @Override public int getWindowVisibility() { return VISIBLE; }
+        };
+        bubbleRoot.addView(source);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertTrue(source.isAttachedToWindow());
+        assertNotNull(source.getWindowToken());
+        Object chat = new Object();
+        ChatCallWindow.bind(chat, source);
+        String[] text = CallConfirmation.buildDialogTexts(CallConfirmation.CallKind.VIDEO, "BubblePeer", true);
+        Dialog dialog = ChatCallWindow.show(chat, true, text, () -> { });
+        assertNotNull(dialog);
+        assertEquals(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, dialog.getWindow().getAttributes().type);
+        assertNull(dialog.getWindow().getAttributes().token);
+        dialog.dismiss();
+        wm.removeView(bubbleRoot);
+    }
     private static View button(Dialog dialog, String text) {
         java.util.ArrayList<View> found=new java.util.ArrayList<>();
         dialog.getWindow().getDecorView().findViewsWithText(found,text,View.FIND_VIEWS_WITH_TEXT);

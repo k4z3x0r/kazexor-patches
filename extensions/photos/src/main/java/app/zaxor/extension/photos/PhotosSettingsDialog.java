@@ -167,6 +167,12 @@ public final class PhotosSettingsDialog extends Dialog {
         private void apply(PhotosPatchFeature f, boolean enabled) {
             PhotosSettings.setFeatureToggledOn(f, enabled);
             if (f == PhotosPatchFeature.BIOMETRIC_APP_LOCK && enabled) PhotosAppLock.markSessionUnlocked();
+            if (f == PhotosPatchFeature.HIDE_AI_TOOLS && enabled && PhotosDeviceProfileEngine.isHybridAiEnabled()) {
+                Toast.makeText(host,
+                        PhotosI18n.t("Note: Hide AI Tools overrides Pixel 10 AI in Hybrid 4K+AI mode",
+                                "Lưu ý: Ẩn công cụ AI sẽ che tính năng Pixel 10 AI của chế độ Hybrid 4K+AI"),
+                        Toast.LENGTH_LONG).show();
+            }
             if (guarded(f)) {
                 AuroraComponents.registerSecureHost(host, PhotosAppLock.isRecentsShieldRequired());
                 PhotosAppLock.secureDialog(PhotosSettingsDialog.this);
@@ -960,8 +966,15 @@ public final class PhotosSettingsDialog extends Dialog {
                 PhotosI18n.t("Quick Profiles", "Hồ sơ nhanh 1 chạm"),
                 PhotosI18n.t("Apply curated presets with 1-tap undo", "Áp dụng nhanh cấu hình tối ưu kèm hoàn tác"),
                 labels, which -> {
-                    if (which == 0) PhotosSettings.applyQuickProfile("zen_clean");
-                    else if (which == 1) PhotosSettings.applyQuickProfile("oled_cinema");
+                    if (which == 0) {
+                        PhotosSettings.applyQuickProfile("zen_clean");
+                        if (PhotosDeviceProfileEngine.isHybridAiEnabled()) {
+                            Toast.makeText(host,
+                                    PhotosI18n.t("Zen Clean enabled Hide AI Tools (Pixel 10 AI hidden; turn off Hide AI Tools or Undo to restore)",
+                                            "Sạch tinh gọn đã bật Ẩn công cụ AI (đang che Pixel 10 AI; tắt Ẩn công cụ AI hoặc Hoàn tác nếu muốn giữ AI)"),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    } else if (which == 1) PhotosSettings.applyQuickProfile("oled_cinema");
                     else if (which == 2) PhotosSettings.applyQuickProfile("night_privacy");
                     else if (which == 3) PhotosSettings.undoLastProfile();
                     rebuildUi();

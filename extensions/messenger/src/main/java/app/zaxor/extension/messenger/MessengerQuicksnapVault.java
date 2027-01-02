@@ -145,6 +145,21 @@ public final class MessengerQuicksnapVault {
         return MessengerWave7Helpers.kotlinUnitOrNull();
     }
 
+    /**
+     * Returns {@code androidx.work.ListenableWorker.Result.success()} so intercepted
+     * {@code MsgrQuicksnapMarkSeenSyncWorker} / {@code MsgrInstantsViewerSyncChainWorker}
+     * invocations finish cleanly without reporting a seen receipt to Meta servers.
+     */
+    public static Object workerSuccessResultOrNull() {
+        try {
+            ClassLoader cl = MessengerQuicksnapVault.class.getClassLoader();
+            Class<?> resultCls = Class.forName("androidx.work.ListenableWorker$Result", false, cl);
+            return resultCls.getMethod("success").invoke(null);
+        } catch (Throwable ignored) {
+            return MessengerWave7Helpers.kotlinUnitOrNull();
+        }
+    }
+
     /** Strips volatile Facebook CDN signature query params (?oh=...&_nc_gid=...) for stable deduplication. */
     static String canonicalUrlKey(String uriStr) {
         if (uriStr == null) return "";
@@ -670,14 +685,41 @@ public final class MessengerQuicksnapVault {
         return out;
     }
 
+    private static boolean isVideoFile(File f) {
+        if (f == null || !f.isFile()) return false;
+        String lower = f.getName().toLowerCase(Locale.US);
+        if (lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm")) {
+            return true;
+        }
+        try (FileInputStream in = new FileInputStream(f)) {
+            byte[] hdr = new byte[12];
+            int n = in.read(hdr);
+            return n >= 8 && hdr[4] == 'f' && hdr[5] == 't' && hdr[6] == 'y' && hdr[7] == 'p';
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public static int getTodayQuicksnapCount(Context ctx) {
+        if (ctx == null) return 0;
+        try {
+            pruneExpiredDays(ctx);
+            return listEntriesForDate(ctx, todayDateKey()).size();
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
     public static boolean exportFileToGallery(Context ctx, File srcFile, String dateKey) {
         if (ctx == null || srcFile == null || !srcFile.isFile()) return false;
         try {
+            boolean isVideo = isVideoFile(srcFile);
             if (Build.VERSION.SDK_INT >= 29) {
-                return exportMediaStoreApi29(ctx, srcFile, dateKey);
+                return exportMediaStoreApi29(ctx, srcFile, dateKey, isVideo);
             }
             File pubDir = new File(
-                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+                    Environment.getExternalStoragePublicDirectory(
+                            isVideo ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES),
                     "Zaxor/Quicksnap/" + dateKey);
             if (!pubDir.exists() && !pubDir.mkdirs()) return false;
             File dst = new File(pubDir, srcFile.getName());
@@ -687,7 +729,11 @@ public final class MessengerQuicksnapVault {
                 int n;
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             }
-            MediaScannerConnection.scanFile(ctx, new String[]{dst.getAbsolutePath()}, new String[]{"image/jpeg"}, null);
+            MediaScannerConnection.scanFile(
+                    ctx,
+                    new String[]{dst.getAbsolutePath()},
+                    new String[]{isVideo ? "video/mp4" : "image/jpeg"},
+                    null);
             return true;
         } catch (Throwable ignored) {
             return false;
@@ -695,15 +741,25 @@ public final class MessengerQuicksnapVault {
     }
 
     @TargetApi(29)
-    private static boolean exportMediaStoreApi29(Context ctx, File srcFile, String dateKey) {
+    private static boolean exportMediaStoreApi29(Context ctx, File srcFile, String dateKey, boolean isVideo) {
         try {
             ContentResolver cr = ctx.getContentResolver();
             ContentValues cv = new ContentValues();
-            cv.put(MediaStore.Images.Media.DISPLAY_NAME, srcFile.getName());
-            cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-            cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Zaxor/Quicksnap/" + dateKey);
-            cv.put(MediaStore.Images.Media.IS_PENDING, 1);
-            Uri uri = cr.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+            if (isVideo) {
+                cv.put(MediaStore.Video.Media.DISPLAY_NAME, srcFile.getName());
+                cv.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
+                cv.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Zaxor/Quicksnap/" + dateKey);
+                cv.put(MediaStore.Video.Media.IS_PENDING, 1);
+            } else {
+                cv.put(MediaStore.Images.Media.DISPLAY_NAME, srcFile.getName());
+                cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Zaxor/Quicksnap/" + dateKey);
+                cv.put(MediaStore.Images.Media.IS_PENDING, 1);
+            }
+            Uri collection = isVideo
+                    ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                    : MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+            Uri uri = cr.insert(collection, cv);
             if (uri == null) return false;
             try (InputStream in = new FileInputStream(srcFile);
                  OutputStream out = cr.openOutputStream(uri)) {
@@ -713,7 +769,7 @@ public final class MessengerQuicksnapVault {
                 while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             }
             cv.clear();
-            cv.put(MediaStore.Images.Media.IS_PENDING, 0);
+            cv.put(isVideo ? MediaStore.Video.Media.IS_PENDING : MediaStore.Images.Media.IS_PENDING, 0);
             cr.update(uri, cv, null, null);
             return true;
         } catch (Throwable ignored) {
@@ -722,6 +778,152 @@ public final class MessengerQuicksnapVault {
     }
 
     // ── 4. Daily Replay Gallery UI (Replay All Photos of the Day) ───────────
+
+    /**
+     * Fullscreen sequential Quicksnap replay player for all photos cached today.
+     * Loops cleanly back to index 0 after the last photo, and exports to Gallery
+     * ONLY when the user explicitly taps the Save button (never auto-saves).
+     */
+    public static void showDayReplayCarousel(final Activity act, final java.util.List<java.io.File> files, final String dateKey) {
+        if (act == null || act.isFinishing()) return;
+        pruneExpiredDays(act);
+        if (files == null || files.isEmpty()) {
+            android.widget.Toast.makeText(act, "Chưa có ảnh tức thì nào hôm nay", android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            final android.app.Dialog dialog = new android.app.Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+            final float d = act.getResources().getDisplayMetrics().density;
+            android.widget.FrameLayout frame = new android.widget.FrameLayout(act);
+            frame.setBackgroundColor(0xFF0A0A0E);
+
+            final android.widget.ImageView photoView = new android.widget.ImageView(act);
+            photoView.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            frame.addView(photoView, new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+
+            final android.widget.VideoView videoView = new android.widget.VideoView(act);
+            android.widget.FrameLayout.LayoutParams vidLp = new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT);
+            vidLp.gravity = android.view.Gravity.CENTER;
+            videoView.setVisibility(android.view.View.GONE);
+            videoView.setOnPreparedListener(mp -> mp.setLooping(true));
+            frame.addView(videoView, vidLp);
+
+            android.widget.LinearLayout topBar = new android.widget.LinearLayout(act);
+            topBar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            topBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            topBar.setPadding((int) (16 * d), (int) (36 * d), (int) (16 * d), (int) (12 * d));
+            topBar.setBackgroundColor(0x88000000);
+
+            final android.widget.TextView titleTv = new android.widget.TextView(act);
+            titleTv.setTextColor(0xFFFFFFFF);
+            titleTv.setTextSize(15f);
+            titleTv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            android.widget.LinearLayout.LayoutParams titleLp = new android.widget.LinearLayout.LayoutParams(
+                    0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            topBar.addView(titleTv, titleLp);
+
+            android.widget.TextView closeBtn = new android.widget.TextView(act);
+            closeBtn.setText("Đóng");
+            closeBtn.setTextColor(0xFFFFFFFF);
+            closeBtn.setTextSize(14f);
+            closeBtn.setPadding((int) (12 * d), (int) (6 * d), (int) (12 * d), (int) (6 * d));
+            closeBtn.setOnClickListener(v -> {
+                try { videoView.stopPlayback(); } catch (Throwable ignored) {}
+                dialog.dismiss();
+            });
+            topBar.addView(closeBtn);
+
+            android.widget.FrameLayout.LayoutParams topLp = new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    android.view.Gravity.TOP);
+            frame.addView(topBar, topLp);
+
+            android.widget.LinearLayout bottomBar = new android.widget.LinearLayout(act);
+            bottomBar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            bottomBar.setGravity(android.view.Gravity.CENTER);
+            bottomBar.setPadding((int) (12 * d), (int) (12 * d), (int) (12 * d), (int) (28 * d));
+            bottomBar.setBackgroundColor(0x99000000);
+
+            final int[] idx = {0};
+            final Runnable render = () -> {
+                java.io.File f = files.get(idx[0]);
+                try { videoView.stopPlayback(); } catch (Throwable ignored) {}
+                if (isVideoFile(f)) {
+                    photoView.setVisibility(android.view.View.GONE);
+                    videoView.setVisibility(android.view.View.VISIBLE);
+                    videoView.setVideoPath(f.getAbsolutePath());
+                    videoView.start();
+                } else {
+                    videoView.setVisibility(android.view.View.GONE);
+                    photoView.setVisibility(android.view.View.VISIBLE);
+                    android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeFile(f.getAbsolutePath());
+                    photoView.setImageBitmap(bmp);
+                }
+                titleTv.setText("Quicksnap " + (idx[0] + 1) + " / " + files.size());
+            };
+
+            String[] labels = {"Trước", "Từ đầu", "Lưu ảnh", "Tiếp"};
+            int[] colors = {0xFF2C2C34, 0xFF2563EB, 0xFF10B981, 0xFF2C2C34};
+            for (int i = 0; i < labels.length; i++) {
+                final int btnIdx = i;
+                android.widget.TextView btn = new android.widget.TextView(act);
+                btn.setText(labels[i]);
+                btn.setTextColor(0xFFFFFFFF);
+                btn.setTextSize(13f);
+                btn.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                btn.setGravity(android.view.Gravity.CENTER);
+                btn.setPadding((int) (14 * d), (int) (10 * d), (int) (14 * d), (int) (10 * d));
+                android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+                bg.setColor(colors[i]);
+                bg.setCornerRadius(16 * d);
+                btn.setBackground(bg);
+                android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
+                        0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                lp.setMargins((int) (4 * d), 0, (int) (4 * d), 0);
+                btn.setOnClickListener(v -> {
+                    if (btnIdx == 0) {
+                        idx[0] = (idx[0] - 1 + files.size()) % files.size();
+                        render.run();
+                    } else if (btnIdx == 1) {
+                        idx[0] = 0;
+                        render.run();
+                    } else if (btnIdx == 2) {
+                        java.io.File current = files.get(idx[0]);
+                        boolean ok = exportFileToGallery(act, current, dateKey);
+                        android.widget.Toast.makeText(
+                                act,
+                                ok ? "Đã lưu ảnh tức thì vào Thư viện" : "Lưu ảnh thất bại",
+                                android.widget.Toast.LENGTH_SHORT).show();
+                    } else {
+                        idx[0] = (idx[0] + 1) % files.size();
+                        render.run();
+                    }
+                });
+                bottomBar.addView(btn, lp);
+            }
+
+            photoView.setOnClickListener(v -> {
+                idx[0] = (idx[0] + 1) % files.size();
+                render.run();
+            });
+
+            android.widget.FrameLayout.LayoutParams botLp = new android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    android.view.Gravity.BOTTOM);
+            frame.addView(bottomBar, botLp);
+
+            render.run();
+            dialog.setContentView(frame);
+            dialog.show();
+        } catch (Throwable ignored) {
+        }
+    }
 
     public static void showQuicksnapDailyVaultSheet(final Activity act) {
         if (act == null || act.isFinishing()) return;
@@ -815,6 +1017,36 @@ public final class MessengerQuicksnapVault {
                 galleryList.addView(empty);
                 return;
             }
+
+            // Replay from start button
+            TextView replayFromStart = new TextView(act);
+            replayFromStart.setText(MessengerI18n.t(
+                    "▶ Xem lại từ đầu (" + entries.size() + " ảnh ngày " + selectedDate[0] + ")",
+                    "▶ Replay from start (" + entries.size() + " photos from " + selectedDate[0] + ")"));
+            replayFromStart.setTextColor(0xFFFFFFFF);
+            replayFromStart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            replayFromStart.setTypeface(Typeface.DEFAULT_BOLD);
+            replayFromStart.setGravity(Gravity.CENTER);
+            replayFromStart.setPadding(dp(act, 12), dp(act, 10), dp(act, 12), dp(act, 10));
+            GradientDrawable replayBg = new GradientDrawable();
+            replayBg.setColor(0xFF2563EB);
+            replayBg.setCornerRadius(dp(act, 14));
+            replayFromStart.setBackground(replayBg);
+            replayFromStart.setOnClickListener(v -> {
+                haptic(v);
+                java.util.List<File> dayFiles = new java.util.ArrayList<>(entries.size());
+                for (VaultEntry e : entries) {
+                    if (e.filePath != null) {
+                        File f = new File(e.filePath);
+                        if (f.exists()) dayFiles.add(f);
+                    }
+                }
+                showDayReplayCarousel(act, dayFiles, selectedDate[0]);
+            });
+            LinearLayout.LayoutParams replayLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            replayLp.bottomMargin = dp(act, 8);
+            galleryList.addView(replayFromStart, replayLp);
 
             // Export all for day button
             TextView exportAll = new TextView(act);

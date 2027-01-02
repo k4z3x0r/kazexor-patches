@@ -51,6 +51,7 @@ PKG_TO_SLUG = {
     "com.tinder": "tinder",
     "com.waze": "waze",
     "com.zing.zalo": "zalo",
+    "io.openinbox.mobile": "openinbox",
 }
 
 DIRECT_MUTATION_MARKERS = [

@@ -131,7 +131,8 @@ public final class MessengerPhishingGuard {
         if (uri == null) return false;
         boolean phishingOn = MessengerSettings.isActive(MessengerPatchFeature.PHISHING_LINK_GUARD);
         boolean pipOn = MessengerSettings.isActive(MessengerPatchFeature.X0R_INLINE_VIDEO_PIP);
-        if (!phishingOn && !pipOn) return false;
+        boolean fbAppOn = MessengerSettings.isActive(MessengerPatchFeature.X0R_OPEN_FB_LINKS_IN_FB_APP);
+        if (!phishingOn && !pipOn && !fbAppOn) return false;
         try {
             String raw = uri.toString();
             if (raw == null || raw.isEmpty()) return false;
@@ -146,6 +147,13 @@ public final class MessengerPhishingGuard {
                         return false;
                     }
                     MAIN.post(() -> showWarningDialog(hostAct, report));
+                    return true;
+                }
+            }
+            if (fbAppOn && ctx != null) {
+                Intent fbIntent = MessengerWave18ParityHelpers.resolveFacebookAppIntent(ctx, cleaned);
+                if (fbIntent != null) {
+                    ctx.startActivity(fbIntent);
                     return true;
                 }
             }

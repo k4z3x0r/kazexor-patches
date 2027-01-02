@@ -322,6 +322,11 @@ public final class PhotosSettings {
         }
     }
 
+    public static boolean hasHybridAiHideToolsConflict() {
+        return PhotosDeviceProfileEngine.isHybridAiEnabled()
+                && isFeatureActive(PhotosPatchFeature.HIDE_AI_TOOLS);
+    }
+
     public static boolean isFeatureActive(PhotosPatchFeature feature) {
         if (feature == null || !isApplied(feature)) return false;
         // Security features are strictly immune to Master Pause & CrashGuard Safe Mode.

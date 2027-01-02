@@ -238,6 +238,15 @@ public class SpotifySuiteEngineTest {
         assertEquals("\"hello\",\"xin chao\",\"Track\"\n",
                 SpotifyAudiophileApexSuite.formatAnkiCsvLine("hello", "xin chao", "Track"));
         assertTrue(SpotifyAudiophileApexSuite.buildLrclibApiUrl("The Weeknd", "Blinding Lights").contains("lrclib.net/api/get"));
+
+        SpotifySettings.markApplied(SpotifyPatchFeature.DAY_NIGHT_AUDIO_SCHEDULER.id);
+        SpotifySettings.markApplied(SpotifyPatchFeature.OLED_NIGHT_VEIL.id);
+        SpotifySettings.setFeatureToggledOn(SpotifyPatchFeature.DAY_NIGHT_AUDIO_SCHEDULER, true);
+        String currentWindow = SpotifyAudiophileApexSuite.isNightWindowNow() ? "night" : "day";
+        SpotifySettings.putString("sp_day_night_last_auto_window", currentWindow);
+        SpotifySettings.setFeatureToggledOn(SpotifyPatchFeature.OLED_NIGHT_VEIL, false);
+        SpotifyAudiophileApexSuite.evaluateDayNightScheduler();
+        assertFalse(SpotifySettings.isFeatureToggledOn(SpotifyPatchFeature.OLED_NIGHT_VEIL));
     }
 
     @Test

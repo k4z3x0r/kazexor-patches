@@ -605,10 +605,20 @@ public final class MessengerWave13Helpers {
             "com.facebook.messaging.threadlist.statuspog.plugins.metadataloader.ThreadlistStatuspogMetadataloaderKillSwitch",
             "messaging.threadlist.statuspog.metadataloader.ThreadlistStatuspogMetadataloaderKillSwitch",
             "com.facebook.messaging.userstatus.plugins.userstatus.UserStatusReplyKillSwitch",
-            "messaging.userstatus.userstatus.UserStatusReplyKillSwitch"
+            "messaging.userstatus.userstatus.UserStatusReplyKillSwitch",
+            "com.facebook.messaging.customthreads.plugins.core.CustomthreadsCoreKillSwitch",
+            "messaging.customthreads.core.CustomthreadsCoreKillSwitch",
+            "com.facebook.messaging.customthreads.plugins.threadsettings.CustomthreadsThreadsettingsKillSwitch",
+            "messaging.customthreads.threadsettings.CustomthreadsThreadsettingsKillSwitch",
+            "com.facebook.messaging.dma.initparams.plugins.implementations.DmaInitparamsImplementationsKillSwitch",
+            "messaging.dma.initparams.implementations.DmaInitparamsImplementationsKillSwitch",
+            "com.facebook.messaging.advancedcrypto.plugins.msgrreaction.AdvancedcryptoMsgrreactionKillSwitch",
+            "messaging.advancedcrypto.msgrreaction.AdvancedcryptoMsgrreactionKillSwitch"
     ));
 
     private static final String[][] HIDDEN_ACTIVITY_LAUNCHERS = new String[][]{
+            {"🎨 Đổi Icon Ứng Dụng (Meta One)", "🎨 Meta One App Icon Switcher",
+                    "com.facebook.messaging.appicon.deeplink.ChangeAppIconDeeplinkActivity"},
             {"📸 Mở Quicksnap (Chụp & Xem ảnh nhanh)", "🚀 Launch Quicksnap",
                     "com.facebook.messaging.quicksnap.QuicksnapActivity"},
             {"🎨 Branded Chat Themes (Meta One)", "🎨 Branded Chat Themes (Meta One)",
@@ -642,7 +652,20 @@ public final class MessengerWave13Helpers {
                 || benefitName.contains("STORY_PREVIEW")
                 || benefitName.contains("STORY_VIEWER_LIST")
                 || benefitName.contains("SUPER_REACTIONS")
-                || benefitName.contains("CUSTOM_APP_THEME");
+                || benefitName.contains("CUSTOM_APP_THEME")
+                || benefitName.contains("META_VERIFIED")
+                || benefitName.contains("CUSTOM_THEMES")
+                || benefitName.contains("ENHANCED_PROFILE")
+                || benefitName.contains("EXCLUSIVE_STICKERS")
+                || benefitName.contains("THEME_PACK")
+                || benefitName.contains("META_ONE")
+                || benefitName.contains("VERIFIED_BADGE")
+                || benefitName.contains("ACCOUNT_THEME")
+                || benefitName.contains("APP_ICON")
+                || benefitName.contains("CHAT_THEMES")
+                || benefitName.contains("PROACTIVE_PROTECTION")
+                || benefitName.contains("LIVE_CHAT_SUPPORT")
+                || benefitName.contains("CUSTOM_LINK");
     }
 
     public static void showHiddenFeaturesStudioSheet(final Activity act) {

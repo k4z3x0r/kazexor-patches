@@ -4,9 +4,13 @@
  */
 package app.zaxor.extension.zalo.call;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Build;
 import android.os.IBinder;
+import android.provider.Settings;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -37,6 +41,15 @@ public final class ChatCallWindow {
             && source.getWindowToken() == token && source.isShown() && source.getWindowVisibility() == View.VISIBLE;
     }
 
+    private static Activity findActivity(Context context) {
+        Context cur = context;
+        for (int i = 0; i < 8 && cur instanceof ContextWrapper; i++) {
+            if (cur instanceof Activity) return (Activity) cur;
+            cur = ((ContextWrapper) cur).getBaseContext();
+        }
+        return cur instanceof Activity ? (Activity) cur : null;
+    }
+
     static Dialog show(Object chat, boolean dark, String[] text, Runnable approved) {
         View source = root(chat);
         IBinder token = source == null ? null : source.getWindowToken();
@@ -52,8 +65,21 @@ public final class ChatCallWindow {
         Window window = dialog.getWindow();
         if (window == null) return null;
         WindowManager.LayoutParams attrs = window.getAttributes();
-        attrs.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
-        attrs.token = token;
+        boolean isOverlayHost = findActivity(context) == null;
+        if (!isOverlayHost) {
+            View root = source.getRootView();
+            if (root != null && root.getLayoutParams() instanceof WindowManager.LayoutParams) {
+                isOverlayHost = ((WindowManager.LayoutParams) root.getLayoutParams()).type >= WindowManager.LayoutParams.FIRST_SYSTEM_WINDOW;
+            }
+        }
+        if (isOverlayHost && Build.VERSION.SDK_INT >= 26 && Settings.canDrawOverlays(context)) {
+            // Service-hosted Chat Heads cannot host TYPE_APPLICATION_ATTACHED_DIALOG.
+            attrs.type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+            attrs.token = null;
+        } else {
+            attrs.type = WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG;
+            attrs.token = token;
+        }
         window.setAttributes(attrs);
         View.OnAttachStateChangeListener listener = new View.OnAttachStateChangeListener() {
             @Override public void onViewAttachedToWindow(View v) { }

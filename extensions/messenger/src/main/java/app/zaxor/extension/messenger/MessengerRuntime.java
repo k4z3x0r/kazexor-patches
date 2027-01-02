@@ -191,9 +191,11 @@ public final class MessengerRuntime {
                 currentActivity = new WeakReference<>(activity);
                 applyActivityPolicies(activity);
                 String name = activity.getClass().getName();
-                if (name.endsWith(".MainActivity")
-                        && MessengerSettings.isApplied(MessengerPatchFeature.LIQUID_GLASS_TAB_BAR)) {
-                    MessengerGlassTabBar.attachToMainActivity(activity);
+                if (name.endsWith(".MainActivity")) {
+                    MessengerWave18ParityHelpers.stripNotificationThreadExtrasIfEnabled(activity);
+                    if (MessengerSettings.isApplied(MessengerPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+                        MessengerGlassTabBar.attachToMainActivity(activity);
+                    }
                 }
             }
 
@@ -214,6 +216,9 @@ public final class MessengerRuntime {
                 MessengerWave14Helpers.onActivityResumed(activity);
                 MessengerWave16Helpers.registerShakeListener(activity);
                 MessengerWave17ApexHelpers.applyApexVisualPolish(activity);
+                MessengerWave18ParityHelpers.applyStatusBarPolicy(activity);
+                MessengerWave18ParityHelpers.applyBedtimeVeilPolicy(activity);
+                MessengerWave18ParityHelpers.applyActivityViewParity(activity);
                 if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_TAB_BADGES)
                         || MessengerAppearanceNavHelpers.filterVivoLauncherBadge(1) == 0) {
                     AuroraOemBadgeSync.clearStaleVivoLauncherBadge(
@@ -863,7 +868,7 @@ public final class MessengerRuntime {
             int dropped = 0;
             for (Object row : original) {
                 Object summary = extractThreadSummary(row, summaryClass);
-                if (summary != null && adField.get(summary) != null) {
+                if (summary != null && (adField.get(summary) != null || MessengerCommerceAdShield.isSponsoredCommerceRow(summary))) {
                     dropped++;
                     continue;
                 }

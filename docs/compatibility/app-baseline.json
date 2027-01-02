@@ -4,8 +4,8 @@
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "catalogVersion": "1.165.0-dev.16",
   "summary": {
-    "totalApps": 12,
-    "totalPatches": 833,
+    "totalApps": 15,
+    "totalPatches": 853,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 0,
     "deviceVerifiedApps": 0,
@@ -170,7 +170,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 203,
+        "patchCount": 208,
         "declaredStableVersions": [
           "590.0.0.61.199",
           "591.1.0.72.94"
@@ -449,6 +449,74 @@
         "status": "REAL_DEVICE_TEST_REQUIRED",
         "deviceTested": false,
         "note": "Pulled stock split APKs from device 49d8c506. Morphe bundle build and on-device verification pending."
+      }
+    },
+    {
+      "slug": "cloudflare",
+      "name": "1.1.1.1",
+      "appName": "1.1.1.1",
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "activeBaseline": {
+        "versionName": "6.38.12",
+        "versionCode": 5722,
+        "minSdk": 24,
+        "targetSdk": 36,
+        "apkFileType": "APK",
+        "baseApkSha256": "45bf660a1073df75103bd28f1d29f53a64b06a63a5b0c2ab0df8c9201c564554",
+        "totalDexCount": 4,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "verified": false
+      },
+      "patchRegistry": {
+        "patchCount": 4,
+        "declaredStableVersions": [
+          "6.38.12"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt"
+      },
+      "verification": {
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Pulled from 49d8c506; Morphe and device verification pending."
+      }
+    },
+    {
+      "slug": "tinder",
+      "name": "Tinder",
+      "appName": "Tinder",
+      "packageName": "com.tinder",
+      "activeBaseline": {
+        "versionName": "17.48.2",
+        "versionCode": 17480231,
+        "minSdk": 32,
+        "targetSdk": 36,
+        "apkFileType": "APKS",
+        "baseApkSha256": "3231a7688aa93a67492ebd4c8835f02b080d5e4375321fa71fbf95f1cc9818e1",
+        "splitSha256": {
+          "split_config.arm64_v8a.apk": "e07f62a3d6805a5f1dd13087f096c1c87e6b55b5e7f74dec060a46dbcc3f3e03",
+          "split_config.vi.apk": "b4f16c48aecac0694a7e53da91c4cc8d781704d1155c00bc6eea041710186cfb",
+          "split_config.xxhdpi.apk": "8d739191db9dd3627c569bcbc302eb270ca5383ae0731d358b2845ee14739a3c"
+        },
+        "splitCount": 3,
+        "totalDexCount": 9,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "verified": false
+      },
+      "patchRegistry": {
+        "patchCount": 5,
+        "declaredStableVersions": [
+          "17.48.2"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt"
+      },
+      "verification": {
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Pulled from 49d8c506; Morphe and device verification pending."
       }
     }
   ]

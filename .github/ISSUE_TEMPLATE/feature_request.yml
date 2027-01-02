@@ -17,6 +17,7 @@ body:
       label: "📱 Ứng dụng mục tiêu / Target Application"
       options:
         # catalog:start
+        - "1.1.1.1 (com.cloudflare.onedotonedotonedotone)"
         - "Booking (com.booking)"
         - "Facebook Lite (com.facebook.lite)"
         - "Gmail (com.google.android.gm)"
@@ -29,6 +30,7 @@ body:
         - "OpenInbox (io.openinbox.mobile)"
         - "SoundCloud (com.soundcloud.android)"
         - "Spotify (com.spotify.music)"
+        - "Tinder (com.tinder)"
         - "Zalo (com.zing.zalo)"
         # catalog:end
         - "Toàn hệ sinh thái / All Apps (Aurora X0R v5.1 / Localization / Support Center)"

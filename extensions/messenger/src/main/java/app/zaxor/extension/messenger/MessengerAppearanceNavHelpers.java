@@ -639,7 +639,7 @@ public final class MessengerAppearanceNavHelpers {
         if (!MessengerSettings.isActive(MessengerPatchFeature.BIGGER_CHAT_PREVIEW) || maxAvailable <= 0) {
             return stockHeight;
         }
-        return Math.max(stockHeight, Math.round(maxAvailable * 0.65f));
+        return Math.max(stockHeight, Math.round(maxAvailable * 0.72f));
     }
 
     public static int previewLeast(int stockLeast, int previewHeight) {

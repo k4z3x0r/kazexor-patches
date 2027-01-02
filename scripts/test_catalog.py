@@ -56,10 +56,10 @@ class CatalogTests(unittest.TestCase):
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 150, 'com.google.android.apps.photos': 36,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 89,
-                    'com.facebook.orca': 203, 'com.booking': 9, 'com.instagram.android': 116,
+                    'com.facebook.orca': 208, 'com.booking': 9, 'com.instagram.android': 116,
                     'com.facebook.lite': 50, 'com.google.android.apps.maps': 50,
                     'com.spotify.music': 49, 'com.soundcloud.android': 11,
-                    'com.google.android.gm': 20}
+                    'com.google.android.gm': 20, 'io.openinbox.mobile': 7}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
@@ -349,8 +349,8 @@ class CatalogTests(unittest.TestCase):
         recorded = {(p["packageName"], p["name"]) for p in registry["patches"] if p["packageName"] in {
             "com.facebook.orca", "com.instagram.android", "com.facebook.lite",
             "com.google.android.apps.maps", "com.spotify.music", "com.soundcloud.android",
-            "com.google.android.gm"}}
-        self.assertEqual(len(recorded), 499)
+            "com.google.android.gm", "io.openinbox.mobile"}}
+        self.assertEqual(len(recorded), 511)
         zalo_registered = {(p["packageName"], p["name"]) for p in registry["patches"] if p["name"] in {
             "Custom Location Picker (Map, Search & Coordinates)", "Custom System Message Pill",
             "Per-Conversation Notifications & Inbox Typing",

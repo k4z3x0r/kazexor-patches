@@ -1,6 +1,21 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **833 patches** across **12 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **854 patches** across **15 apps** · back to [README](README.md)
+
+---
+
+## 1.1.1.1 (com.cloudflare.onedotonedotonedotone)
+
+<img src="https://publicmetadata.co.uk/com.cloudflare.onedotonedotonedotone" width="48" height="48" alt="">
+
+**Supported versions:** `6.38.12`
+
+| Patch | Details |
+|---|---|
+| **1.1.1.1 Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
+| **1.1.1.1 Disable Crashlytics &amp; Analytics** | Disables Firebase Crashlytics reporting and Firebase Analytics screen tracking while preserving WARP connectivity. |
+| **1.1.1.1 Multi-Window Support** | Enables resizeableActivity on application and activities for split-screen and freeform windows. |
+| **1.1.1.1 Strip AdServices Permissions** | Removes AdServices ad-ID and attribution permissions from AndroidManifest.xml. |
 
 ---
 
@@ -536,11 +551,13 @@
 | **Block Meta client analytics telemetry** | Stops Analytics2 upload services/receivers (releasing starter wakelocks cleanly), in-process upload starters, and native XAnalytics flush timers. [Toggle in Settings: Live] |
 | **Blur behind menus (Android 12+)** | Adds native GPU backdrop blur behind long-press message/chat menus, popup sheets, and dialogs on Android 12+. [Toggle in Settings: Live] |
 | **Bottom navigation tab layout studio** | Unlocks granular live switches in Messenger Aurora Hub to hide Notifications/People tabs or reveal Instants, Menu, People, and Settings bottom tabs. [Toggle in Settings: Restart] |
+| **Bubble shape, status bar, cursor &amp; recent themes studio** | Controls Round/Square chat bubble corners, immersive Status Bar hiding, thicker composer cursor, and Recent-Themes-First ordering. [Toggle in Settings: Live] |
 | **Business &amp; AI chat clutter surgeon** | Strips 3D Avatar stickers, business quick-reply/typing suggestions, inline event prompts, and mini-games in calls via individual Hub switches. [Toggle in Settings: Restart] |
 | **Bypass forced passkey login nag** | Skips passkey prompts during sign-in so re-signed builds avoid attestation loops and fall back to password or device approval. [Toggle in Settings: Live] |
 | **Cellular media preload saver** | Detects metered 4G/5G cellular connections and pauses background high-resolution media preloading to conserve mobile data. [Toggle in Settings: Live] |
 | **Chat &amp; Profile menu declutter suite** | Lets you hide header audio/video call buttons, thread info rows, Customize theme upsells, Mark as read in long-press menus, and noisy Profile drawer rows. [Toggle in Settings: Live/Restart] |
 | **Chat QR &amp; VietQR instant bridge** | Detects VietQR banking payloads and surfaces a quick QR image bridge inside Messenger Aurora without leaving the app. [Toggle in Settings: Live] |
+| **Chat folders, tags &amp; Search tab studio** | Adds custom inbox Chat Folders, colored per-thread Chat Tags, and an optional bottom Search tab toggle inside Aurora Hub. [Toggle in Settings: Live/Restart] |
 | **Chrome Custom Tabs link bridge** | Opens shared web links in Android Custom Tabs (Chrome / Brave) so you keep browser cookies and ad-blocking while returning straight to chat on Back. [Toggle in Settings: Live] |
 | **Classic emoji drawer &amp; caption studio** | Restores the classic emoji drawer layout, pins emoji search to the Emoji tab, and supports placing photo captions above media. [Toggle in Settings: Live/Restart] |
 | **Clean copy (Strip invisible trackers &amp; formatting)** | Automatically strips invisible zero-width tracking characters (ZWSP/BOM) and tracking URL parameters when copying text from Messenger. [Toggle in Settings: Live] |
@@ -642,6 +659,7 @@
 | **Messenger side-by-side clone package** | Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]<br><sub>Options: Cloned package name, Cloned app label</sub> |
 | **Meta One &amp; hidden features unlocker** | Unlocks hidden Messenger features and Meta One paywall surfaces (Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats, Custom Reactions, Status Pog) with quick-launchers in X0R Hub. [Toggle in Settings: Live] |
 | **Meta One custom app icons switcher** | Unlocks all 7 built-in Meta One icons plus 5 KazeXor original Adaptive Vector icons (Aurora Cyan, AMOLED Black, Liquid Glass, Royal Violet, Stealth) with Material You monochrome, blocks auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live] |
+| **Meta Verified &amp; hidden premium benefits unlocker** | Unlocks hidden Meta One &amp; Meta Verified gates discovered on Messenger 591 (Custom Threads, DMA Third-Party Chats, E2EE Custom Reactions, and native App Icon launcher). [Toggle in Settings: Live] |
 | **MicroG &amp; GmsCore push routing** | Routes Messenger push notifications cleanly through MicroG / GmsCore on Huawei and de-Googled devices without Google Play Services. [Packaging option] |
 | **Mini Chat rotation &amp; detach guard** | Clamps floating Chat Head / Mini Chat coordinates inside current screen bounds after portrait-landscape rotation or foldable resize, and automatically clears saved overlay state on window detach. [Toggle in Settings: Live] |
 | **Multi-photo to PDF bundler** | Combines multiple receipt or document photos into a single crisp on-device PDF file before sharing into Messenger. [Toggle in Settings: Live] |
@@ -687,6 +705,7 @@
 | **Smart auto-reply &amp; quiet mode** | Automatically replies to incoming messages matching your keyword rules or active Quiet Mode schedule via standard Android RemoteInput direct-reply with per-thread cooldown and anti-loop protection. [Toggle in Settings: Live] |
 | **Smart bank &amp; parcel extractor** | Automatically detects bank account numbers and courier parcel tracking IDs in chat messages for effortless one-tap copying. [Toggle in Settings: Live] |
 | **Smart call &amp; group noise shield** | Combines VIP keyword-only group alert filtering, stranger/spam call shielding, and automatic Bluetooth/gaming busy replies via individual Hub switches. [Toggle in Settings: Live] |
+| **Smart composer: multi-forward, Enter send &amp; effects** | Enables batch multi-message forwarding, auto-hide keyboard after send, plain-text ASCII emoticons, default send effects, and Enter-to-send. [Toggle in Settings: Live] |
 | **Smart text formatter &amp; splitter** | Formats numbered bullet lists and cleanly splits overly long text messages into readable chunks before sending. [Toggle in Settings: Live] |
 | **Stealth contact avatar privacy mask** | Hides contact profile pictures in the inbox and chat headers for public-space privacy or clean screen recordings. [Toggle in Settings: Live] |
 | **Stealth typing status blocker** | Prevents others from seeing 'Typing...' in both regular and E2EE MSYS conversations. [Toggle in Settings: Live] |
@@ -716,6 +735,7 @@
 | **Vault HTML evidence exporter (Print PDF)** | Exports your Recalled Message Vault into a styled, XSS-safe, print-ready A4 .html evidence dossier under Download/Zaxor/Messenger/Exports/. [Toggle in Settings: Live] |
 | **Vault retention &amp; auto-prune policy** | Configures automatic retention hygiene (Forever / 30 days / 90 days) for your local Recalled Message Vault via a Liquid Glass sheet. [Toggle in Settings: Live] |
 | **Voice audio route lock** | Locks voice note playback to your chosen audio route (earpiece or speaker) to stop Messenger from suddenly switching to loudspeaker in public. [Toggle in Settings: Live] |
+| **Voice autoplay, Story any-emoji &amp; notification parity** | Unlocks background voice playback, auto-play next voice note, any-emoji Story reactions, hiding Add-People in calls &amp; Get Started tips, quiet Chat Heads notice, message request alerts, Facebook app links, and inbox notification routing. [Toggle in Settings: Live] |
 | **Voice message quick-save button** | Hooks Messenger's message More/context menu params so voice messages expose a direct non-root Save audio action into Music/Messenger. [Toggle in Settings: Live] |
 | **Voice note offline transcriber** | Adds an on-device voice-to-text helper inside Messenger Aurora so you can read voice messages silently during meetings or classes. [Toggle in Settings: Live] |
 | **Wrong-chat send warning guard** | Highlights sensitive work or family group chats with a warning accent and prompts before sending photos or files. [Toggle in Settings: Live] |
@@ -784,6 +804,24 @@
 | **Watch-Time Binge Guard &amp; Sparkline** | Tracks local 7-day watch-time sparklines and provides gentle binge-session and bedtime pacer alerts.<br><sub>Options: Watch-time reminder interval</sub> |
 | **Zero-Telemetry &amp; Analytics Blocker** | Blocks Netflix telemetry beacons, AD_ID tracking, and background analytics.<br><sub>Options: Strip AD_ID &amp; Install Referrer permissions</sub> |
 | **libkxguard.so Native Launch Guard** | Widevine-L1-safe native tamper bypass and 16 KB BTI/PAC launch guard. |
+
+---
+
+## OpenInbox (io.openinbox.mobile)
+
+<img src="https://publicmetadata.co.uk/io.openinbox.mobile" width="48" height="48" alt="">
+
+**Supported versions:** `1.2.2`
+
+| Patch | Details |
+|---|---|
+| **OpenInbox Bypass Play License Check** | Disables PairIP Play Store installer and license verification dialogs for patched sideloaded builds. |
+| **OpenInbox Client Premium Unlock** | Injects active client-side RevenueCat entitlement entries (premium/pro) to unlock local UI gates; server-enforced backend limits remain server-validated. |
+| **OpenInbox Clone Package** | Renames the package to io.openinbox.mobile.x0r so the patched build can coexist with stock OpenInbox. |
+| **OpenInbox Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
+| **OpenInbox Disable Analytics &amp; Crashlytics** | Disables Firebase Analytics event logging and Crashlytics crash reporting. |
+| **OpenInbox Remove Ads** | Blocks Google Mobile Ads banner, interstitial, and app-open ads while preserving server-verified rewarded ads. |
+| **OpenInbox Strip Ad Tracking Permissions** | Removes AD_ID and AdServices attribution/topics permissions from AndroidManifest.xml. |
 
 ---
 
@@ -866,6 +904,22 @@
 | **Visual, Snake Game, Import &amp; Debug Hidden Lab** | Bundles 5 independent hidden power labs (Cover Art Snake &amp; Gestures, Custom Icons/Dynamic Colors/Widget, Import Music/Group Blends/Filters, Smart Glasses &amp; WearOS, Internal Developer &amp; Debug Tools) — each toggleable individually inside Aurora Hub. [Off by default] |
 | **Zero Advertising ID &amp; telemetry hygiene** | Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub. |
 | **Zero-wait Esperanto ad slot interceptor** | Intercepts all 4 Spotify Esperanto ad-slot RPCs (GetAds, CreateSlot, PrepareSlot, TriggerSlot) with clean empty responses (live-toggleable in Aurora Hub). |
+
+---
+
+## Tinder (com.tinder)
+
+<img src="https://publicmetadata.co.uk/com.tinder" width="48" height="48" alt="">
+
+**Supported versions:** `17.48.2`
+
+| Patch | Details |
+|---|---|
+| **Tinder Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
+| **Tinder Disable AppsFlyer &amp; Firebase Screen Tracking** | Disables AppsFlyer event/location/session reporting and Firebase screen tracking. |
+| **Tinder Multi-Window Support** | Enables resizeableActivity on application and activities for split-screen and freeform windows. |
+| **Tinder Remove Audience Network Ads** | Blocks Facebook Audience Network AdView and InterstitialAd loading and display. |
+| **Tinder Strip Ad ID &amp; Screen-Capture Detection Permissions** | Removes AD_ID, DETECT_SCREEN_CAPTURE, and DETECT_SCREEN_RECORDING permissions from AndroidManifest.xml. |
 
 ---
 
