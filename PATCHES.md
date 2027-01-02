@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **854 patches** across **15 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.170.0** (`main`) · **896 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -12,10 +12,27 @@
 
 | Patch | Details |
 |---|---|
+| **1.1.1.1 Bypass Manage-Devices Gate** | Grants all RolePermissions flags (change/rotate key, delete/rename devices, manage subscription) in the RolePermissions constructor. |
+| **1.1.1.1 Bypass SNI Censorship** | Overrides the DoH SNI host on DnsCallData to evade SNI-based filtering.<br><sub>Options: SNI host</sub> |
 | **1.1.1.1 Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
-| **1.1.1.1 Disable Crashlytics &amp; Analytics** | Disables Firebase Crashlytics reporting and Firebase Analytics screen tracking while preserving WARP connectivity. |
+| **1.1.1.1 Custom DNS Resolver Host** | Replaces the DoH resolver host list with a custom DNS-over-HTTPS host.<br><sub>Options: Custom DoH host</sub> |
+| **1.1.1.1 Disable Analytics &amp; Telemetry** | Disables Firebase Analytics screen tracking and internal AnalyticsService telemetry events while preserving WARP connectivity. |
+| **1.1.1.1 Disable Crash Reporting** | Disables Firebase Crashlytics exception recording and unsent report uploads. |
+| **1.1.1.1 Disable SSL Pinning** | Neutralizes OkHttp CertificatePinner checks for local TLS inspection. |
+| **1.1.1.1 Disable Update Nag** | Disables Google Play in-app update checks and update flow prompts. |
+| **1.1.1.1 Endpoint Overrides** | Overrides DoH, WARP, and API endpoints on AppConfiguration.<br><sub>Options: DoH endpoint override, WARP endpoint override, API endpoint override</sub> |
+| **1.1.1.1 Force Families Block Type** | Forces 1.1.1.1 for Families DNS filtering mode (BLOCK_MALWARE or BLOCK_MALWARE_ADULT).<br><sub>Options: Families block type</sub> |
+| **1.1.1.1 Hide Upsell &amp; Referral UI** | Closes WARP+ upsell interstitials immediately, hides the Account referral banner, and suppresses referral URL generation. |
+| **1.1.1.1 Managed Device Posture Bypass** | Clears posture check payloads and disables managed posture enforcement. |
 | **1.1.1.1 Multi-Window Support** | Enables resizeableActivity on application and activities for split-screen and freeform windows. |
+| **1.1.1.1 Post-Quantum Toggle** | Enables or disables post-quantum cryptography support on AppConfiguration.<br><sub>Options: Enable Post-Quantum</sub> |
+| **1.1.1.1 Quiet VPN Notification** | Lowers the VpnService notification channel importance to IMPORTANCE_MIN and silences alert sounds. |
+| **1.1.1.1 Spoof WARP+ Unlimited UI** | Forces WarpPlusState to UNLIMITED on every AccountData instance by intercepting the primary constructor before the account type field is written. |
 | **1.1.1.1 Strip AdServices Permissions** | Removes AdServices ad-ID and attribution permissions from AndroidManifest.xml. |
+| **1.1.1.1 Tunnel Protocol Picker** | Forces or unlocks tunnel protocol selection (WIREGUARD or MASQUE).<br><sub>Options: Tunnel protocol</sub> |
+| **1.1.1.1 Turn-Off Action** | Always includes the disconnect/turn-off action button in the VPN status notification. |
+| **1.1.1.1 Unlock Hidden Connection Options** | Reveals all hidden ConnectionOptionsActivity rows (including Tunnel Protocol and advanced reset/debug controls) and unlocks the debug 3-second pause duration. |
+| **1.1.1.1 Unlock Managed Connection Modes** | Clears switchLocked/managedMode restrictions on AppConfiguration and keeps connection mode switches enabled in WarpSettingsViewModel. |
 
 ---
 
@@ -915,11 +932,36 @@
 
 | Patch | Details |
 |---|---|
+| **Tinder AMOLED Theme** | Replaces dark grey night-mode surfaces with pure black (#000000) and elevated #0A0A0A. |
+| **Tinder Always Show Distance** | Forces profile distance formatting to always render even when hide-distance flag is set. |
+| **Tinder Block Nimbus &amp; LiveRamp Ads** | Short-circuits Nimbus ad callbacks and LiveRamp envelope ad reporting. |
+| **Tinder Chat Privacy** | Applies FLAG_SECURE to ChatActivity so chat screens cannot be captured or screen-recorded. |
+| **Tinder Clean Shares** | Strips AppsFlyer tracking parameters, campaign tags, and referrer UIDs from generated share links. |
 | **Tinder Custom App Name** | Changes the launcher app label in AndroidManifest.xml.<br><sub>Options: App name</sub> |
 | **Tinder Disable AppsFlyer &amp; Firebase Screen Tracking** | Disables AppsFlyer event/location/session reporting and Firebase screen tracking. |
+| **Tinder Disable Boost Upsell** | Immediately dismisses the Boost upsell dialog fragment when created. |
+| **Tinder Disable Consent Prompt** | Immediately closes CMP, TCF, and existing-user consent prompt activities. |
+| **Tinder Disable Headless Purchase Upsell** | Immediately closes HeadlessPurchaseUpsellActivity when launched. |
+| **Tinder Disable Message Ads** | Immediately closes MessageAdMatchProfileActivity and MessageAdProfileActivity. |
+| **Tinder Disable Paywall Flow** | Short-circuits Tinder's central PaywallFlow launcher so paywall sheets do not open. |
+| **Tinder Disable Platinum Likes Upsell** | Hides PlatinumMatchListUpsellView in the matches list. |
+| **Tinder Disable Primetime Boost Upsell** | Immediately closes PrimetimeBoostUpsellActivity when launched. |
+| **Tinder Disable Secret Admirer Upsell** | Immediately dismisses the Secret Admirer upsell dialog fragment when created. |
+| **Tinder Disable Swipeable Interstitial Ads** | Collapses swipe-stack interstitial ad containers to zero dimensions. |
+| **Tinder Disable Typing Indicator** | Suppresses outgoing typing indicator heartbeats by returning an empty Flowable. |
+| **Tinder Disable Watch-an-Ad &amp; Rewarded-Video Modal** | Blocks the RewardedVideoBottomSheet / Watch-an-Ad sheet from opening on Rewind. |
+| **Tinder Glass UI** | Applies translucent glassmorphic surface colors to night-mode sheets, cards, and elevated containers. |
+| **Tinder Hide AI Features** | Hides AI camera-roll scan suggested items and suppresses binding. |
+| **Tinder Hide Premium Settings** | Hides RevenueSettingsPurchaseView subscription upsell cards inside Settings. |
+| **Tinder Mod Config** | Writes KazeXor Tinder Mod configuration metadata into AndroidManifest.xml.<br><sub>Options: Enable mod debug metadata</sub> |
 | **Tinder Multi-Window Support** | Enables resizeableActivity on application and activities for split-screen and freeform windows. |
 | **Tinder Remove Audience Network Ads** | Blocks Facebook Audience Network AdView and InterstitialAd loading and display. |
+| **Tinder Remove Offer Pill** | Hides MatchListOfferUpsellView promotional offer pills in the matches list. |
+| **Tinder Remove Plan Banners** | Hides subscription plan promotional banners (legacy and rebrand). |
+| **Tinder Remove Rate Prompt** | Prevents the in-app rating and feedback dialog from appearing. |
 | **Tinder Strip Ad ID &amp; Screen-Capture Detection Permissions** | Removes AD_ID, DETECT_SCREEN_CAPTURE, and DETECT_SCREEN_RECORDING permissions from AndroidManifest.xml. |
+| **Tinder Unblur Likes You Preview** | Forces AvatarView blur flag to false so Likes You / FastMatch preview avatars render unblurred. |
+| **Tinder Unlimited Rewind** | Forces canRewind state to true in both active and empty card-stack states. |
 
 ---
 

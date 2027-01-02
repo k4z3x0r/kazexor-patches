@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 15,
-    "totalPatches": 854,
+    "totalPatches": 871,
     "upstreamDerivedSourceFiles": 236,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -271,7 +271,7 @@
       "appName": "1.1.1.1",
       "packageName": "com.cloudflare.onedotonedotonedotone",
       "targetVersion": "6.38.12",
-      "patchCount": 4,
+      "patchCount": 21,
       "classification": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
@@ -22943,21 +22943,43 @@
     },
     {
       "packageName": "com.cloudflare.onedotonedotonedotone",
-      "name": "1.1.1.1 Disable Crashlytics & Analytics",
+      "name": "1.1.1.1 Disable Analytics & Telemetry",
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 70,
-        "anchor": "name = \"1.1.1.1 Disable Crashlytics & Analytics\",",
-        "originalLine": 70,
+        "line": 94,
+        "anchor": "name = \"1.1.1.1 Disable Analytics & Telemetry\",",
+        "originalLine": 94,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 76,
+          "line": 100,
           "anchor": "execute {",
-          "originalLine": 76,
+          "originalLine": 100,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Disable Crash Reporting",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 120,
+        "anchor": "name = \"1.1.1.1 Disable Crash Reporting\",",
+        "originalLine": 120,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 126,
+          "anchor": "execute {",
+          "originalLine": 126,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -22969,17 +22991,347 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 97,
+        "line": 146,
         "anchor": "name = \"1.1.1.1 Strip AdServices Permissions\",",
-        "originalLine": 97,
+        "originalLine": 146,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 103,
+          "line": 152,
           "anchor": "execute {",
-          "originalLine": 103,
+          "originalLine": 152,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Disable SSL Pinning",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 189,
+        "anchor": "name = \"1.1.1.1 Disable SSL Pinning\",",
+        "originalLine": 189,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 195,
+          "anchor": "execute {",
+          "originalLine": 195,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Bypass SNI Censorship",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 210,
+        "anchor": "name = \"1.1.1.1 Bypass SNI Censorship\",",
+        "originalLine": 210,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 222,
+          "anchor": "execute {",
+          "originalLine": 222,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Custom DNS Resolver Host",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 246,
+        "anchor": "name = \"1.1.1.1 Custom DNS Resolver Host\",",
+        "originalLine": 246,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 258,
+          "anchor": "execute {",
+          "originalLine": 258,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Endpoint Overrides",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 308,
+        "anchor": "name = \"1.1.1.1 Endpoint Overrides\",",
+        "originalLine": 308,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 332,
+          "anchor": "execute {",
+          "originalLine": 332,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Force Families Block Type",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 365,
+        "anchor": "name = \"1.1.1.1 Force Families Block Type\",",
+        "originalLine": 365,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 377,
+          "anchor": "execute {",
+          "originalLine": 377,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Post-Quantum Toggle",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 394,
+        "anchor": "name = \"1.1.1.1 Post-Quantum Toggle\",",
+        "originalLine": 394,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 406,
+          "anchor": "execute {",
+          "originalLine": 406,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Tunnel Protocol Picker",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 427,
+        "anchor": "name = \"1.1.1.1 Tunnel Protocol Picker\",",
+        "originalLine": 427,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 439,
+          "anchor": "execute {",
+          "originalLine": 439,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Spoof WARP+ Unlimited UI",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 481,
+        "anchor": "name = \"1.1.1.1 Spoof WARP+ Unlimited UI\",",
+        "originalLine": 481,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 487,
+          "anchor": "execute {",
+          "originalLine": 487,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Bypass Manage-Devices Gate",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 503,
+        "anchor": "name = \"1.1.1.1 Bypass Manage-Devices Gate\",",
+        "originalLine": 503,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 509,
+          "anchor": "execute {",
+          "originalLine": 509,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Unlock Managed Connection Modes",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 531,
+        "anchor": "name = \"1.1.1.1 Unlock Managed Connection Modes\",",
+        "originalLine": 531,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 537,
+          "anchor": "execute {",
+          "originalLine": 537,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Managed Device Posture Bypass",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 573,
+        "anchor": "name = \"1.1.1.1 Managed Device Posture Bypass\",",
+        "originalLine": 573,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 579,
+          "anchor": "execute {",
+          "originalLine": 579,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Disable Update Nag",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 610,
+        "anchor": "name = \"1.1.1.1 Disable Update Nag\",",
+        "originalLine": 610,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 616,
+          "anchor": "execute {",
+          "originalLine": 616,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Hide Upsell & Referral UI",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 637,
+        "anchor": "name = \"1.1.1.1 Hide Upsell & Referral UI\",",
+        "originalLine": 637,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 643,
+          "anchor": "execute {",
+          "originalLine": 643,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Quiet VPN Notification",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 674,
+        "anchor": "name = \"1.1.1.1 Quiet VPN Notification\",",
+        "originalLine": 674,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 680,
+          "anchor": "execute {",
+          "originalLine": 680,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Turn-Off Action",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 708,
+        "anchor": "name = \"1.1.1.1 Turn-Off Action\",",
+        "originalLine": 708,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 714,
+          "anchor": "execute {",
+          "originalLine": 714,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -22991,17 +23343,17 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 115,
+        "line": 720,
         "anchor": "name = \"1.1.1.1 Multi-Window Support\",",
-        "originalLine": 115,
+        "originalLine": 720,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 121,
+          "line": 726,
           "anchor": "execute {",
-          "originalLine": 121,
+          "originalLine": 726,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -23013,17 +23365,39 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-        "line": 136,
+        "line": 741,
         "anchor": "name = \"1.1.1.1 Custom App Name\",",
-        "originalLine": 136,
+        "originalLine": 741,
         "commit": "24167e422283650a5a3c15e284eb976542f06d11"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
-          "line": 148,
+          "line": 753,
           "anchor": "execute {",
-          "originalLine": 148,
+          "originalLine": 753,
+          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "name": "1.1.1.1 Unlock Hidden Connection Options",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+        "line": 785,
+        "anchor": "name = \"1.1.1.1 Unlock Hidden Connection Options\",",
+        "originalLine": 785,
+        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/cloudflare/CloudflarePatches.kt",
+          "line": 791,
+          "anchor": "execute {",
+          "originalLine": 791,
           "commit": "24167e422283650a5a3c15e284eb976542f06d11"
         }
       ],
@@ -23031,66 +23405,110 @@
     },
     {
       "packageName": "com.tinder",
-      "name": "Tinder Disable AppsFlyer & Firebase Screen Tracking",
+      "name": "Tinder AMOLED Theme",
       "classification": "ORIGINAL",
       "declaration": {
-        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 101,
-        "anchor": "name = \"Tinder Disable AppsFlyer & Firebase Screen Tracking\",",
-        "originalLine": 101,
-        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+        "line": 48,
+        "anchor": "name = \"Tinder AMOLED Theme\",",
+        "originalLine": 48,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
       },
       "implementation": [
         {
-          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 107,
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+          "line": 54,
           "anchor": "execute {",
-          "originalLine": 107,
-          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+          "originalLine": 54,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
         }
       ],
       "upstream": []
     },
     {
       "packageName": "com.tinder",
-      "name": "Tinder Strip Ad ID & Screen-Capture Detection Permissions",
+      "name": "Tinder Always Show Distance",
       "classification": "ORIGINAL",
       "declaration": {
-        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 134,
-        "anchor": "name = \"Tinder Strip Ad ID & Screen-Capture Detection Permissions\",",
-        "originalLine": 134,
-        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+        "line": 113,
+        "anchor": "name = \"Tinder Always Show Distance\",",
+        "originalLine": 113,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
       },
       "implementation": [
         {
-          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 140,
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+          "line": 119,
           "anchor": "execute {",
-          "originalLine": 140,
-          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+          "originalLine": 119,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
         }
       ],
       "upstream": []
     },
     {
       "packageName": "com.tinder",
-      "name": "Tinder Multi-Window Support",
+      "name": "Tinder Block Nimbus & LiveRamp Ads",
       "classification": "ORIGINAL",
       "declaration": {
-        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 152,
-        "anchor": "name = \"Tinder Multi-Window Support\",",
-        "originalLine": 152,
-        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+        "line": 91,
+        "anchor": "name = \"Tinder Block Nimbus & LiveRamp Ads\",",
+        "originalLine": 91,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
       },
       "implementation": [
         {
-          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 158,
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+          "line": 97,
           "anchor": "execute {",
-          "originalLine": 158,
-          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+          "originalLine": 97,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Chat Privacy",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+        "line": 126,
+        "anchor": "name = \"Tinder Chat Privacy\",",
+        "originalLine": 126,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+          "line": 132,
+          "anchor": "execute {",
+          "originalLine": 132,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Clean Shares",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+        "line": 112,
+        "anchor": "name = \"Tinder Clean Shares\",",
+        "originalLine": 112,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+          "line": 118,
+          "anchor": "execute {",
+          "originalLine": 118,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
         }
       ],
       "upstream": []
@@ -23101,18 +23519,392 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 173,
+        "line": 154,
         "anchor": "name = \"Tinder Custom App Name\",",
-        "originalLine": 173,
-        "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+        "originalLine": 154,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 185,
+          "line": 166,
           "anchor": "execute {",
-          "originalLine": 185,
-          "commit": "24167e422283650a5a3c15e284eb976542f06d11"
+          "originalLine": 166,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable AppsFlyer & Firebase Screen Tracking",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+        "line": 82,
+        "anchor": "name = \"Tinder Disable AppsFlyer & Firebase Screen Tracking\",",
+        "originalLine": 82,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+          "line": 88,
+          "anchor": "execute {",
+          "originalLine": 88,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Boost Upsell",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 167,
+        "anchor": "name = \"Tinder Disable Boost Upsell\",",
+        "originalLine": 167,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 173,
+          "anchor": "execute {",
+          "originalLine": 173,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Consent Prompt",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+        "line": 74,
+        "anchor": "name = \"Tinder Disable Consent Prompt\",",
+        "originalLine": 74,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+          "line": 80,
+          "anchor": "execute {",
+          "originalLine": 80,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Headless Purchase Upsell",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 111,
+        "anchor": "name = \"Tinder Disable Headless Purchase Upsell\",",
+        "originalLine": 111,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 117,
+          "anchor": "execute {",
+          "originalLine": 117,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Message Ads",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+        "line": 105,
+        "anchor": "name = \"Tinder Disable Message Ads\",",
+        "originalLine": 105,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+          "line": 111,
+          "anchor": "execute {",
+          "originalLine": 111,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Paywall Flow",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 93,
+        "anchor": "name = \"Tinder Disable Paywall Flow\",",
+        "originalLine": 93,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 99,
+          "anchor": "execute {",
+          "originalLine": 99,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Platinum Likes Upsell",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 205,
+        "anchor": "name = \"Tinder Disable Platinum Likes Upsell\",",
+        "originalLine": 205,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 211,
+          "anchor": "execute {",
+          "originalLine": 211,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Primetime Boost Upsell",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 130,
+        "anchor": "name = \"Tinder Disable Primetime Boost Upsell\",",
+        "originalLine": 130,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 136,
+          "anchor": "execute {",
+          "originalLine": 136,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Secret Admirer Upsell",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 186,
+        "anchor": "name = \"Tinder Disable Secret Admirer Upsell\",",
+        "originalLine": 186,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 192,
+          "anchor": "execute {",
+          "originalLine": 192,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Swipeable Interstitial Ads",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+        "line": 72,
+        "anchor": "name = \"Tinder Disable Swipeable Interstitial Ads\",",
+        "originalLine": 72,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+          "line": 78,
+          "anchor": "execute {",
+          "originalLine": 78,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Typing Indicator",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+        "line": 93,
+        "anchor": "name = \"Tinder Disable Typing Indicator\",",
+        "originalLine": 93,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPrivacyPatches.kt",
+          "line": 99,
+          "anchor": "execute {",
+          "originalLine": 99,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Disable Watch-an-Ad & Rewarded-Video Modal",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+        "line": 60,
+        "anchor": "name = \"Tinder Disable Watch-an-Ad & Rewarded-Video Modal\",",
+        "originalLine": 60,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAdsPatches.kt",
+          "line": 66,
+          "anchor": "execute {",
+          "originalLine": 66,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Glass UI",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+        "line": 69,
+        "anchor": "name = \"Tinder Glass UI\",",
+        "originalLine": 69,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+          "line": 75,
+          "anchor": "execute {",
+          "originalLine": 75,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Hide AI Features",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+        "line": 90,
+        "anchor": "name = \"Tinder Hide AI Features\",",
+        "originalLine": 90,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderAppearancePatches.kt",
+          "line": 96,
+          "anchor": "execute {",
+          "originalLine": 96,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Hide Premium Settings",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 276,
+        "anchor": "name = \"Tinder Hide Premium Settings\",",
+        "originalLine": 276,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 282,
+          "anchor": "execute {",
+          "originalLine": 282,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Mod Config",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+        "line": 85,
+        "anchor": "name = \"Tinder Mod Config\",",
+        "originalLine": 85,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+          "line": 97,
+          "anchor": "execute {",
+          "originalLine": 97,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Multi-Window Support",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+        "line": 133,
+        "anchor": "name = \"Tinder Multi-Window Support\",",
+        "originalLine": 133,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+          "line": 139,
+          "anchor": "execute {",
+          "originalLine": 139,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
         }
       ],
       "upstream": []
@@ -23123,18 +23915,150 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-        "line": 79,
-        "commit": "24167e422283650a5a3c15e284eb976542f06d11",
+        "line": 60,
         "anchor": "name = \"Tinder Remove Audience Network Ads\",",
-        "originalLine": 79
+        "originalLine": 60,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
       },
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
-          "line": 85,
-          "commit": "24167e422283650a5a3c15e284eb976542f06d11",
+          "line": 66,
           "anchor": "execute {",
-          "originalLine": 85
+          "originalLine": 66,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Remove Offer Pill",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 228,
+        "anchor": "name = \"Tinder Remove Offer Pill\",",
+        "originalLine": 228,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 234,
+          "anchor": "execute {",
+          "originalLine": 234,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Remove Plan Banners",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 251,
+        "anchor": "name = \"Tinder Remove Plan Banners\",",
+        "originalLine": 251,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 257,
+          "anchor": "execute {",
+          "originalLine": 257,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Remove Rate Prompt",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+        "line": 149,
+        "anchor": "name = \"Tinder Remove Rate Prompt\",",
+        "originalLine": 149,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPaywallPatches.kt",
+          "line": 155,
+          "anchor": "execute {",
+          "originalLine": 155,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Strip Ad ID & Screen-Capture Detection Permissions",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+        "line": 115,
+        "anchor": "name = \"Tinder Strip Ad ID & Screen-Capture Detection Permissions\",",
+        "originalLine": 115,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderPatches.kt",
+          "line": 121,
+          "anchor": "execute {",
+          "originalLine": 121,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Unblur Likes You Preview",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+        "line": 73,
+        "anchor": "name = \"Tinder Unblur Likes You Preview\",",
+        "originalLine": 73,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+          "line": 79,
+          "anchor": "execute {",
+          "originalLine": 79,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.tinder",
+      "name": "Tinder Unlimited Rewind",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+        "line": 56,
+        "anchor": "name = \"Tinder Unlimited Rewind\",",
+        "originalLine": 56,
+        "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/tinder/TinderUnlockPatches.kt",
+          "line": 62,
+          "anchor": "execute {",
+          "originalLine": 62,
+          "commit": "7344b45051dc141a1da031c920d248e3b396c1c6"
         }
       ],
       "upstream": []

@@ -93,6 +93,78 @@
       "options": []
     },
     {
+      "name": "1.1.1.1 Bypass Manage-Devices Gate",
+      "description": "Grants all RolePermissions flags (change/rotate key, delete/rename devices, manage subscription) in the RolePermissions constructor.",
+      "default": false,
+      "category": "1.1.1.1 · Account",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Bypass SNI Censorship",
+      "description": "Overrides the DoH SNI host on DnsCallData to evade SNI-based filtering.",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "sniHost",
+          "title": "SNI host",
+          "description": "TLS SNI host used for DoH requests.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "cloudflare-dns.com",
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "1.1.1.1 Custom App Name",
       "description": "Changes the launcher app label in AndroidManifest.xml.",
       "default": false,
@@ -134,10 +206,306 @@
       ]
     },
     {
-      "name": "1.1.1.1 Disable Crashlytics & Analytics",
-      "description": "Disables Firebase Crashlytics reporting and Firebase Analytics screen tracking while preserving WARP connectivity.",
+      "name": "1.1.1.1 Custom DNS Resolver Host",
+      "description": "Replaces the DoH resolver host list with a custom DNS-over-HTTPS host.",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "resolverHost",
+          "title": "Custom DoH host",
+          "description": "Custom DNS-over-HTTPS resolver hostname or IP.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "1.1.1.1",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 Disable Analytics & Telemetry",
+      "description": "Disables Firebase Analytics screen tracking and internal AnalyticsService telemetry events while preserving WARP connectivity.",
       "default": true,
       "category": "1.1.1.1 · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Disable Crash Reporting",
+      "description": "Disables Firebase Crashlytics exception recording and unsent report uploads.",
+      "default": true,
+      "category": "1.1.1.1 · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Disable SSL Pinning",
+      "description": "Neutralizes OkHttp CertificatePinner checks for local TLS inspection.",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Disable Update Nag",
+      "description": "Disables Google Play in-app update checks and update flow prompts.",
+      "default": true,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Endpoint Overrides",
+      "description": "Overrides DoH, WARP, and API endpoints on AppConfiguration.",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "overrideDohEndpoint",
+          "title": "DoH endpoint override",
+          "description": "Optional DoH endpoint override (leave blank to keep default).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "overrideWarpEndpoint",
+          "title": "WARP endpoint override",
+          "description": "Optional WARP endpoint host:port override (leave blank to keep default).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        },
+        {
+          "key": "overrideApiEndpoint",
+          "title": "API endpoint override",
+          "description": "Optional API endpoint override (leave blank to keep default).",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 Force Families Block Type",
+      "description": "Forces 1.1.1.1 for Families DNS filtering mode (BLOCK_MALWARE or BLOCK_MALWARE_ADULT).",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "familiesBlockType",
+          "title": "Families block type",
+          "description": "BLOCK_MALWARE, BLOCK_MALWARE_ADULT, or NONE.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "BLOCK_MALWARE",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 Hide Upsell & Referral UI",
+      "description": "Closes WARP+ upsell interstitials immediately, hides the Account referral banner, and suppresses referral URL generation.",
+      "default": true,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Managed Device Posture Bypass",
+      "description": "Clears posture check payloads and disables managed posture enforcement.",
+      "default": false,
+      "category": "1.1.1.1 · Account",
       "compatiblePackages": [
         {
           "packageName": "com.cloudflare.onedotonedotonedotone",
@@ -196,10 +564,247 @@
       "options": []
     },
     {
+      "name": "1.1.1.1 Post-Quantum Toggle",
+      "description": "Enables or disables post-quantum cryptography support on AppConfiguration.",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "postQuantumEnabled",
+          "title": "Enable Post-Quantum",
+          "description": "Forces PostQuantumSupport to ENABLED (or DISABLED when false).",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 Quiet VPN Notification",
+      "description": "Lowers the VpnService notification channel importance to IMPORTANCE_MIN and silences alert sounds.",
+      "default": false,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Spoof WARP+ Unlimited UI",
+      "description": "Forces WarpPlusState to UNLIMITED on every AccountData instance by intercepting the primary constructor before the account type field is written.",
+      "default": false,
+      "category": "1.1.1.1 · Account",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "1.1.1.1 Strip AdServices Permissions",
       "description": "Removes AdServices ad-ID and attribution permissions from AndroidManifest.xml.",
       "default": true,
       "category": "1.1.1.1 · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Tunnel Protocol Picker",
+      "description": "Forces or unlocks tunnel protocol selection (WIREGUARD or MASQUE).",
+      "default": false,
+      "category": "1.1.1.1 · Network",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "tunnelProtocol",
+          "title": "Tunnel protocol",
+          "description": "MASQUE or WIREGUARD.",
+          "required": false,
+          "type": "java.lang.String (Kotlin reflection is not available)",
+          "default": "MASQUE",
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 Turn-Off Action",
+      "description": "Always includes the disconnect/turn-off action button in the VPN status notification.",
+      "default": true,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Unlock Hidden Connection Options",
+      "description": "Reveals all hidden ConnectionOptionsActivity rows (including Tunnel Protocol and advanced reset/debug controls) and unlocks the debug 3-second pause duration.",
+      "default": false,
+      "category": "1.1.1.1 · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "name": "1.1.1.1",
+          "description": "1.1.1.1 + WARP: Safer Internet",
+          "apkFileType": "APK",
+          "appIconColor": "#F38020",
+          "signatures": [
+            "9740dbe3d7f20a4c47c50219ecf6051cb33d4e7fb7d5c35f58177bc3478e053c"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "6.38.12",
+              "versionCodes": {
+                "ARM64_V8A": 5722
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "1.1.1.1 Unlock Managed Connection Modes",
+      "description": "Clears switchLocked/managedMode restrictions on AppConfiguration and keeps connection mode switches enabled in WarpSettingsViewModel.",
+      "default": false,
+      "category": "1.1.1.1 · Account",
       "compatiblePackages": [
         {
           "packageName": "com.cloudflare.onedotonedotonedotone",
@@ -29299,6 +29904,161 @@
       "options": []
     },
     {
+      "name": "Tinder AMOLED Theme",
+      "description": "Replaces dark grey night-mode surfaces with pure black (#000000) and elevated #0A0A0A.",
+      "default": false,
+      "category": "Tinder · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Always Show Distance",
+      "description": "Forces profile distance formatting to always render even when hide-distance flag is set.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Block Nimbus & LiveRamp Ads",
+      "description": "Short-circuits Nimbus ad callbacks and LiveRamp envelope ad reporting.",
+      "default": true,
+      "category": "Tinder · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Chat Privacy",
+      "description": "Applies FLAG_SECURE to ChatActivity so chat screens cannot be captured or screen-recorded.",
+      "default": false,
+      "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Clean Shares",
+      "description": "Strips AppsFlyer tracking parameters, campaign tags, and referrer UIDs from generated share links.",
+      "default": true,
+      "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Custom App Name",
       "description": "Changes the launcher app label in AndroidManifest.xml.",
       "default": false,
@@ -29371,6 +30131,481 @@
       "options": []
     },
     {
+      "name": "Tinder Disable Boost Upsell",
+      "description": "Immediately dismisses the Boost upsell dialog fragment when created.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Consent Prompt",
+      "description": "Immediately closes CMP, TCF, and existing-user consent prompt activities.",
+      "default": true,
+      "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Headless Purchase Upsell",
+      "description": "Immediately closes HeadlessPurchaseUpsellActivity when launched.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Message Ads",
+      "description": "Immediately closes MessageAdMatchProfileActivity and MessageAdProfileActivity.",
+      "default": true,
+      "category": "Tinder · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Paywall Flow",
+      "description": "Short-circuits Tinder's central PaywallFlow launcher so paywall sheets do not open.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Platinum Likes Upsell",
+      "description": "Hides PlatinumMatchListUpsellView in the matches list.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Primetime Boost Upsell",
+      "description": "Immediately closes PrimetimeBoostUpsellActivity when launched.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Secret Admirer Upsell",
+      "description": "Immediately dismisses the Secret Admirer upsell dialog fragment when created.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Swipeable Interstitial Ads",
+      "description": "Collapses swipe-stack interstitial ad containers to zero dimensions.",
+      "default": true,
+      "category": "Tinder · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Typing Indicator",
+      "description": "Suppresses outgoing typing indicator heartbeats by returning an empty Flowable.",
+      "default": true,
+      "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Disable Watch-an-Ad & Rewarded-Video Modal",
+      "description": "Blocks the RewardedVideoBottomSheet / Watch-an-Ad sheet from opening on Rewind.",
+      "default": true,
+      "category": "Tinder · Ads",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Glass UI",
+      "description": "Applies translucent glassmorphic surface colors to night-mode sheets, cards, and elevated containers.",
+      "default": false,
+      "category": "Tinder · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Hide AI Features",
+      "description": "Hides AI camera-roll scan suggested items and suppresses binding.",
+      "default": false,
+      "category": "Tinder · Appearance",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Hide Premium Settings",
+      "description": "Hides RevenueSettingsPurchaseView subscription upsell cards inside Settings.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Mod Config",
+      "description": "Writes KazeXor Tinder Mod configuration metadata into AndroidManifest.xml.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "debugLogging",
+          "title": "Enable mod debug metadata",
+          "description": "Marks KazeXor mod debug flag in application meta-data.",
+          "required": false,
+          "type": "boolean (Kotlin reflection is not available)",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Tinder Multi-Window Support",
       "description": "Enables resizeableActivity on application and activities for split-screen and freeform windows.",
       "default": true,
@@ -29433,10 +30668,165 @@
       "options": []
     },
     {
+      "name": "Tinder Remove Offer Pill",
+      "description": "Hides MatchListOfferUpsellView promotional offer pills in the matches list.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Remove Plan Banners",
+      "description": "Hides subscription plan promotional banners (legacy and rebrand).",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Remove Rate Prompt",
+      "description": "Prevents the in-app rating and feedback dialog from appearing.",
+      "default": true,
+      "category": "Tinder · Paywalls & Upsells",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tinder Strip Ad ID & Screen-Capture Detection Permissions",
       "description": "Removes AD_ID, DETECT_SCREEN_CAPTURE, and DETECT_SCREEN_RECORDING permissions from AndroidManifest.xml.",
       "default": true,
       "category": "Tinder · Privacy",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Unblur Likes You Preview",
+      "description": "Forces AvatarView blur flag to false so Likes You / FastMatch preview avatars render unblurred.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
+      "compatiblePackages": [
+        {
+          "packageName": "com.tinder",
+          "name": "Tinder",
+          "description": "Tinder: Dating, Chat & Friends",
+          "apkFileType": "APKS",
+          "appIconColor": "#FE3C72",
+          "signatures": [
+            "8ab14fd750b820574d20c35441ea14a9b5d1959a31040cec12b46bb290f4da1b"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "17.48.2",
+              "versionCodes": {
+                "ARM64_V8A": 17480231
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tinder Unlimited Rewind",
+      "description": "Forces canRewind state to true in both active and empty card-stack states.",
+      "default": true,
+      "category": "Tinder · Unlocks & Features",
       "compatiblePackages": [
         {
           "packageName": "com.tinder",
