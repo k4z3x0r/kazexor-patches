@@ -848,3 +848,54 @@ val cloudflareUnlockHiddenConnectionOptions = patch(
         }
     }
 }
+
+
+private val warpSettingsOnCreate = Fingerprint(
+    definingClass = "Lcom/cloudflare/app/presentation/settings/WarpSettingsActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
+private val settingsActivityOnCreate = Fingerprint(
+    definingClass = "Lcom/cloudflare/app/presentation/settings/SettingsActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+)
+
+val cloudflareControlHub = patch(
+    name = "1.1.1.1 Control Hub & Trace Studio",
+    description = "Adds an in-app 1.1.1.1 Control Hub in Settings for live DoH/SNI/WARP endpoint overrides and /cdn-cgi/trace POP & Post-Quantum inspection.",
+    default = true,
+) {
+    compatibleWith(target)
+    extendWith("extensions/cloudflare.mpe")
+    category("1.1.1.1 · Appearance")
+    execute {
+        val warpMethod = warpSettingsOnCreate.method
+        warpMethod.addInstructions(
+            warpMethod.implementation!!.instructions.lastIndex,
+            "invoke-static {p0}, Lapp/zaxor/extension/cloudflare/CloudflareHooks;->attachSettingsRow(Landroid/app/Activity;)V",
+        )
+        val settingsMethod = settingsActivityOnCreate.method
+        settingsMethod.addInstructions(
+            settingsMethod.implementation!!.instructions.lastIndex,
+            "invoke-static {p0}, Lapp/zaxor/extension/cloudflare/CloudflareHooks;->attachSettingsRow(Landroid/app/Activity;)V",
+        )
+        val cfgMethod = appConfigurationInit.method
+        cfgMethod.addInstructions(
+            cfgMethod.implementation!!.instructions.lastIndex,
+            """
+            iget-object v4, p0, Lcom/cloudflare/app/data/warpapi/AppConfiguration;->r:Ljava/lang/String;
+            invoke-static {v4}, Lapp/zaxor/extension/cloudflare/CloudflareHooks;->resolveDohHost(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v4
+            iput-object v4, p0, Lcom/cloudflare/app/data/warpapi/AppConfiguration;->r:Ljava/lang/String;
+            iget-object v4, p0, Lcom/cloudflare/app/data/warpapi/AppConfiguration;->s:Ljava/lang/String;
+            invoke-static {v4}, Lapp/zaxor/extension/cloudflare/CloudflareHooks;->resolveWarpEndpoint(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v4
+            iput-object v4, p0, Lcom/cloudflare/app/data/warpapi/AppConfiguration;->s:Ljava/lang/String;
+            """.trimIndent(),
+        )
+    }
+}
