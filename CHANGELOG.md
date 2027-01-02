@@ -1,3 +1,15 @@
+## [1.170.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.169.0...v1.170.0-dev.1) (2027-01-02)
+
+### ✨ New Features
+
+* **locket:** unsend anytime, compact DPI, Vietnamese captions, draft & birthday tracker ([5f71740](https://github.com/k4z3x0r/kazexor-patches/commit/5f7174092f66a77fe99c1f4e0655c7cda5d23373))
+* **zalo:** add Disable root detection toggle & hook ([#451](https://github.com/k4z3x0r/kazexor-patches/issues/451)+) ([f7b1d9b](https://github.com/k4z3x0r/kazexor-patches/commit/f7b1d9b186bc5f8b3a6457ff309a1181e9bd50cb))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/NOTICE)
+
 ## [1.169.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.168.0...v1.169.0) (2027-01-01)
 
 ### ✨ New Features
