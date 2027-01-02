@@ -1,4 +1,4 @@
-## [1.170.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.169.0...v1.170.0-dev.1) (2027-01-02)
+## [1.170.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.169.0...v1.170.0) (2027-01-02)
 
 ### ✨ New Features
 
@@ -8,7 +8,7 @@
 
 ### Nguồn mã của bản phát hành / Release credits
 
-[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0-dev.1/NOTICE)
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/NOTICE)
 
 ## [1.169.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.168.0...v1.169.0) (2027-01-01)
 
