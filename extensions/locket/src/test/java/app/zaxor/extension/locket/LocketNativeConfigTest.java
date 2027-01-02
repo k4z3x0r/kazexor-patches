@@ -219,5 +219,8 @@ public class LocketNativeConfigTest {
         String[] viItems = LocketStudioSheets.captionItems(true, "18:00:00");
         assertTrue(viItems.length >= 18);
         assertEquals("Sài Gòn mưa nhẹ", viItems[0]);
+        LocketSettings.setSavedCaptionDraft("");
+        LocketSettings.setBirthdayNotes("");
+        LocketSettings.setCompactDensityPct(100);
     }
 }
